@@ -67,7 +67,6 @@ jobs:
       contents: write
       pull-requests: write
       statuses: write
-      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -120,11 +119,29 @@ jobs:
           gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" -f state="$state" \
             -f context="Outside apps' text is translated" -f description="$text" >/dev/null
 
-      # The same reason: a PR opened here starts no checks of its own, and the merge lock waits for them.
-      - name: Run the pull request checks
+  # Also when the PR is open and nothing is newer, so a PR whose checks never ran or failed gets them again.
+  checks:
+    name: Run the pull request checks
+    needs: [look, pr]
+    if: >-
+      !cancelled() && needs.look.result == 'success'
+      && (needs.pr.result == 'success' || needs.look.outputs.base != 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      statuses: write
+      actions: write
+    steps:
+      # This workflow's copy of the script; the checks themselves run on the PR's branch.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Run the checks and put their results on the PR
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for flow in rules.yml docs.yml translations.yml build.yml; do
-            gh workflow run "$flow" --ref "$BRANCH"
-          done
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$BRANCH" --jq .sha)
+          python3 build_files/run-pr-checks.py "$BRANCH" "$sha"
