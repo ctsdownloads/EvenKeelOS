@@ -44,28 +44,43 @@ def disk_unlock(state):
     return rc
 
 
+def turn_updates_on():
+    PAUSE.unlink(missing_ok=True)
+    return subprocess.run([ADMIN, "updates", "on"], check=False).returncode
+
+
+def pause_updates():
+    PAUSE.parent.mkdir(parents=True, exist_ok=True)
+    PAUSE.write_text(f"{int(time.time()) + PAUSE_DAYS * 86400}\n")
+    return 0
+
+
+def resume_updates():
+    PAUSE.unlink(missing_ok=True)
+    return 0
+
+
+def free_space():
+    rc = subprocess.run(["/usr/bin/rpm-ostree", "cleanup", "-bm"], check=False).returncode
+    flatpaks = subprocess.run(["/usr/bin/flatpak", "uninstall", "--system", "--unused", "-y",
+                               "--noninteractive"], check=False).returncode
+    return rc or flatpaks
+
+
+UPDATE_ACTIONS = {"on": turn_updates_on, "pause": pause_updates, "resume": resume_updates}
+
+
 def main(argv):
     if os.geteuid() != 0:
         print("This helper runs as root, through polkit.")
         return 1
     match argv[1:]:
-        case ["updates", "on"]:
-            PAUSE.unlink(missing_ok=True)
-            return subprocess.run([ADMIN, "updates", "on"], check=False).returncode
-        case ["updates", "pause"]:
-            PAUSE.parent.mkdir(parents=True, exist_ok=True)
-            PAUSE.write_text(f"{int(time.time()) + PAUSE_DAYS * 86400}\n")
-            return 0
-        case ["updates", "resume"]:
-            PAUSE.unlink(missing_ok=True)
-            return 0
+        case ["updates", action] if action in UPDATE_ACTIONS:
+            return UPDATE_ACTIONS[action]()
         case ["disk-unlock", ("on" | "off") as state]:
             return disk_unlock(state)
         case ["free-space"]:
-            rc = subprocess.run(["/usr/bin/rpm-ostree", "cleanup", "-bm"], check=False).returncode
-            flatpaks = subprocess.run(["/usr/bin/flatpak", "uninstall", "--system", "--unused", "-y",
-                                       "--noninteractive"], check=False).returncode
-            return rc or flatpaks
+            return free_space()
     print(__doc__)
     return 2
 

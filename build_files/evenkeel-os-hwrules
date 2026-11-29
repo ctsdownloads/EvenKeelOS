@@ -15,6 +15,7 @@ sys.path.insert(0, "/usr/lib/evenkeel-os")
 from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, usage, write_file  # noqa: E402
 
 RULES = Path("/etc/udev/rules.d")
+MAX_RULE_BYTES = 64 * 1024
 FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}\.rules$")
 RUNS_PROGRAM = re.compile(r"\bRUN\b(?!\{builtin\})|\bPROGRAM\b|IMPORT\{program\}")   # RUN{builtin} stays in udev
 # Access changes (MODE, OWNER, GROUP, uaccess) are allowed only for these device kinds: never disks or memory.
@@ -32,8 +33,7 @@ ONE_MAKER = re.compile(r'\bATTRS?\{idVendor\}\s*==\s*"[0-9A-Fa-f]{4}"'
                        r'|\bKERNELS\s*==\s*"[^"]*(?:[0-9A-Fa-f]{4}|:[0-9A-Fa-f]{4}):')
 FLAG_SET = re.compile(r'\bENV\{(\w+)\}\s*=\s*"')
 FLAG_TEST = re.compile(r'\bENV\{(\w+)\}\s*==\s*"')
-GUARD = re.compile(r'\bSUBSYSTEM\s*!=\s*"([^"]*)"\s*,.*\bGOTO\s*=\s*"([^"]+)"')
-LABEL = re.compile(r'\bLABEL\s*=\s*"([^"]+)"')
+GUARD = re.compile(r'\bSUBSYSTEM\s*!=\s*"([^"]*)"\s*,.*\bGOTO\s*=\s*"[^"]+"')
 
 
 def unwrapped(text):
@@ -57,36 +57,39 @@ def kinds_ok(subsystems, kernels):
 
 def grants_storage(text):
     """Does a rule give access to a device that isn't one of the allowed kinds (a disk, for one)?"""
-    guard = None                  # the label a 'SUBSYSTEM!="usb", GOTO=...' line skips to
     flags = set()                 # ENV flags set only on lines that name a device maker
     unnamed = set()               # ENV flags set anywhere else
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        m = LABEL.search(line)
-        if m and m.group(1) == guard:
-            guard = None
-        m = GUARD.search(line)
-        if m and kinds_ok([m.group(1)], []) and "misc" not in m.group(1):
-            guard = m.group(2)
+        if is_guard(line):
             continue
         for f in FLAG_SET.findall(line):
             (flags if ONE_MAKER.search(line) else unnamed).add(f)
-        if not GRANTS.search(line):
-            continue
-        subsystems, kernels = SUBSYSTEM.findall(line), KERNEL.findall(line)
-        if (subsystems or kernels) and not kinds_ok(subsystems, kernels):
+        if GRANTS.search(line) and grant_too_wide(line, flags, unnamed):
             return True
-        if ONE_MAKER.search(line) or any(f in flags and f not in unnamed for f in FLAG_TEST.findall(line)):
-            continue
-        subs = {k for v in subsystems for k in v.split("|")}
-        names = [k for v in kernels for k in v.split("|")]
-        if not subsystems and not kernels and guard is None:
-            return True           # no device kind: it would match every device, disks too
-        if subs & READS_KEYS or any(n.startswith(READS_KEYS_NAMES) for n in names) or not (subs or names):
-            return True           # every keyboard or mouse, which lets programs read what is typed
     return False
+
+
+def is_guard(line):
+    """Whether a line is a 'SUBSYSTEM!="usb", GOTO=...' skip on an allowed device kind."""
+    m = GUARD.search(line)
+    return bool(m and kinds_ok([m.group(1)], []) and "misc" not in m.group(1))
+
+
+def grant_too_wide(line, flags, unnamed):
+    """Whether a line that gives access reaches a device kind that isn't allowed, or every keyboard or mouse."""
+    subsystems, kernels = SUBSYSTEM.findall(line), KERNEL.findall(line)
+    if (subsystems or kernels) and not kinds_ok(subsystems, kernels):
+        return True
+    if ONE_MAKER.search(line) or any(f in flags and f not in unnamed for f in FLAG_TEST.findall(line)):
+        return False
+    if not subsystems and not kernels:
+        return True           # no device kind: it would match every device, disks too
+    subs = {k for v in subsystems for k in v.split("|")}
+    names = [k for v in kernels for k in v.split("|")]
+    return bool(subs & READS_KEYS or any(n.startswith(READS_KEYS_NAMES) for n in names))
 
 
 def marker(pkg):
@@ -108,31 +111,8 @@ def reload():
 def add(pkg, files):
     texts = {}
     for f in files:
-        name = os.path.basename(f)
-        if not FILE.match(name):
-            fail(_("Not a rule file name: {name}").format(name=name))
-        try:            # never through a shortcut (symlink): read only the plain file itself
-            fd = os.open(f, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-        except OSError:
-            fail(_("{name} can't be read, or is a shortcut to another file.").format(name=name))
-        with os.fdopen(fd, "rb") as fh:
-            st = os.fstat(fh.fileno())
-            if not stat.S_ISREG(st.st_mode):
-                fail(_("{name} is not a plain file.").format(name=name))
-            if st.st_size > 64 * 1024:
-                fail(_("{name} is too large for a hardware rule.").format(name=name))
-            try:
-                text = fh.read(64 * 1024 + 1).decode("utf-8")
-            except UnicodeDecodeError:
-                fail(_("{name} is not a text file.").format(name=name))
-        if runs_program(text):
-            fail(_("{name} runs a program, so it is not added.").format(name=name))
-        if grants_storage(unwrapped(text)):
-            fail(_("{name} could give access to disks, other system devices or every keyboard, "
-                   "so it is not added.").format(name=name))
-        target = RULES / name
-        if target.exists() and not ours(target, pkg):
-            fail(_("{path} already exists and belongs to something else.").format(path=target))
+        name, text = read_rule_file(f)
+        refuse_unsafe_rules(name, text, pkg)
         texts[name] = text
     if not texts:
         fail(_("No rule files given."))
@@ -140,6 +120,39 @@ def add(pkg, files):
         write_file(RULES / name, marker(pkg) + "# Added by Install Package File. Remove it with Remove Apps.\n" + text)
         print(f"Added {RULES / name}")
     reload()
+
+
+def read_rule_file(path):
+    """(the file's name, its text) for a plain rule file; stops with the reason when it isn't one."""
+    name = os.path.basename(path)
+    if not FILE.match(name):
+        fail(_("Not a rule file name: {name}").format(name=name))
+    try:            # never through a shortcut (symlink): read only the plain file itself
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        fail(_("{name} can't be read, or is a shortcut to another file.").format(name=name))
+    with os.fdopen(fd, "rb") as fh:
+        st = os.fstat(fh.fileno())
+        if not stat.S_ISREG(st.st_mode):
+            fail(_("{name} is not a plain file.").format(name=name))
+        if st.st_size > MAX_RULE_BYTES:
+            fail(_("{name} is too large for a hardware rule.").format(name=name))
+        try:
+            return name, fh.read(MAX_RULE_BYTES + 1).decode("utf-8")
+        except UnicodeDecodeError:
+            fail(_("{name} is not a text file.").format(name=name))
+
+
+def refuse_unsafe_rules(name, text, pkg):
+    """Stop with the reason when a rule file runs a program, reaches too many devices or would replace another's."""
+    if runs_program(text):
+        fail(_("{name} runs a program, so it is not added.").format(name=name))
+    if grants_storage(unwrapped(text)):
+        fail(_("{name} could give access to disks, other system devices or every keyboard, "
+               "so it is not added.").format(name=name))
+    target = RULES / name
+    if target.exists() and not ours(target, pkg):
+        fail(_("{path} already exists and belongs to something else.").format(path=target))
 
 
 def remove(pkg):

@@ -101,108 +101,159 @@ def ago(secs):
         n=round(secs / SECONDS_PER_MINUTE))
 
 
+LAYERS_NEEDED = re.compile(r"layers needed: (\d+) \(([^)]*)\)")
+PART_DONE = re.compile(r"\[(\d+)/(\d+)\]")
+
+
+class Progress:
+    """Where one update is up to: the progress text and bar moves for zenity, from the updater's log lines."""
+
+    def __init__(self):
+        self.step, self.since, self.shown = "", 0.0, 0
+        self.parts = self.done = 0
+        self.size_text, self.size, self.base, self.said = "", None, None, 0.0
+        self.low, self.width = 0.0, 0.0        # the part of the bar that belongs to the system step
+        self.order, self.stage, self.began = [], "", 0.0
+
+    def bar(self, frac):
+        if self.width:
+            print(int(self.low + self.width * min(max(frac, 0.0), 1.0)))
+
+    def install(self, name):
+        self.stage, self.began, self.said = name, time.time(), time.time()
+        k = self.order.index(name)
+        self.bar(0.7 + 0.3 * k / len(self.order))
+        # Translators: {stage} is a phrase that ends the sentence, such as "unpacking the new version"
+        print("# " + _("Updating the system: step {step} of {total}, {stage}.").format(
+            step=k + 1, total=len(self.order), stage=_(STAGES[name])))
+
+    def start_step(self, d):
+        """The updater began a new step (a part of the system, an app): reset the bar to its share."""
+        self.step = _("Updating {title}: {description}").format(title=d["title"],
+                                                                description=d.get("description", ""))
+        self.since, self.shown = time.time(), 0
+        self.parts = self.done = 0
+        self.stage = ""
+        self.low, self.width = float(d.get("overall", 0)), 0.0
+        if d["title"] == UUPD_SYSTEM:
+            self.width = 100.0 / max(int(d.get("total", 1) or 1), 1)
+            self.order = ["unpack", "apps", "save"] if added_to_system() else ["unpack", "save"]
+        print(int(self.low))
+        print("# " + self.step)
+
+    def layers_text(self, layers):
+        self.parts += int(layers.group(1))
+        raw = layers.group(2).replace("\u00a0", " ")
+        self.size, self.base = nbytes(raw), received()
+        self.size_text = human(self.size / 1e6) if self.size else raw     # in the person's language
+        return ngettext("Updating the system: downloading the new version, {size} in {n} parts.",
+                        "Updating the system: downloading the new version, {size} in {n} parts.",
+                        self.parts).format(size=self.size_text, n=self.parts)
+
+    def part_text(self, part):
+        self.done, self.parts = map(int, part.groups())
+        if self.done < self.parts:
+            self.bar(0.7 * self.done / self.parts)
+            return _("Updating the system: downloaded part {done} of {total}.").format(
+                done=self.done, total=self.parts)
+        if self.order:
+            self.install("unpack")
+        return None
+
+    def text_for(self, msg):
+        """The progress text a log line gives (None for none), moving the bar and the stage as it says."""
+        layers = LAYERS_NEEDED.search(msg)
+        if layers:
+            return self.layers_text(layers)
+        part = PART_DONE.match(msg)
+        if part and msg.endswith("done"):
+            return self.part_text(part)
+        if msg.startswith("Pulling manifest"):
+            return _("Updating the system: checking for a new version.")
+        return self.install_text(msg)
+
+    def install_text(self, msg):
+        if msg.startswith("Checking out tree") and self.order:
+            self.install(self.order[1])
+        elif msg.startswith("Writing OSTree commit") and self.stage == "apps":
+            self.install("save")
+        elif msg.startswith("Staging deployment") and msg.endswith("done"):
+            self.stage = ""
+            self.bar(1.0)
+            return _("Updating the system: the new version is installed. It starts at your next restart.")
+        elif msg.startswith("No upgrade available"):
+            return _("Updating the system: it is already up to date.")
+        return None
+
+    def read_line(self, line):
+        d = message(line)
+        if d is None:
+            return
+        msg = str(d.get("msg", ""))
+        if msg == UUPD_UPDATING and "title" in d:
+            self.start_step(d)
+            return
+        text = self.text_for(msg)
+        if text:
+            self.since, self.shown, self.said = time.time(), 0, time.time()
+            print("# " + text)
+
+    def report_quiet_time(self):
+        """Nothing came in for a while: say how a long install step or download is going, or that it's still working."""
+        if self.stage:
+            self.report_stage_time()
+        elif self.is_downloading_quietly():
+            self.report_download()
+        elif self.step:
+            self.report_still_working()
+
+    def is_downloading_quietly(self):
+        return bool(self.parts and self.done < self.parts and self.size and self.base is not None
+                    and time.time() - self.said >= PROGRESS_INTERVAL)
+
+    def report_stage_time(self):
+        if time.time() - self.said >= PROGRESS_INTERVAL:
+            self.said = time.time()
+            k = self.order.index(self.stage)
+            # Translators: {stage} is a phrase such as "unpacking the new version"; {elapsed} is the time so far
+            print("# " + _("Updating the system: step {step} of {total}, {stage} ({elapsed}).").format(
+                step=k + 1, total=len(self.order), stage=_(STAGES[self.stage]),
+                elapsed=ago(int(time.time() - self.began))))
+
+    def report_download(self):
+        now = received()
+        if now is not None:
+            got = min(max(now - self.base, 0), self.size)
+            self.said = time.time()
+            self.bar(0.7 * got / self.size)
+            print("# " + _("Updating the system: downloading part {part} of {total}, "
+                           "about {got} of {size} so far.").format(
+                part=min(self.done + 1, self.parts), total=self.parts, got=human(got / 1e6), size=self.size_text))
+
+    def report_still_working(self):
+        mins = int(time.time() - self.since) // 60
+        if mins > self.shown:
+            self.shown = mins
+            print("# " + _("{step}  (still working, {n} min so far)").format(step=self.step, n=mins))
+
+
 def progress():
     """Turn the updater's log lines on stdin into progress text and bar moves for zenity."""
     sys.stdout.reconfigure(line_buffering=True)
-    step, since, shown, buf = "", 0.0, 0, b""
-    parts = done = 0
-    size_text, size, base, said = "", None, None, 0.0
-    low, width = 0.0, 0.0        # the part of the bar that belongs to the system step
-    order, stage, began = [], "", 0.0
-
-    def bar(frac):
-        if width:
-            print(int(low + width * min(max(frac, 0.0), 1.0)))
-
-    def install(name):
-        nonlocal stage, began, said
-        stage, began, said = name, time.time(), time.time()
-        k = order.index(name)
-        bar(0.7 + 0.3 * k / len(order))
-        # Translators: {stage} is a phrase that ends the sentence, such as "unpacking the new version"
-        print("# " + _("Updating the system: step {step} of {total}, {stage}.").format(
-            step=k + 1, total=len(order), stage=_(STAGES[name])))
-
+    update = Progress()
+    buf = b""
     while True:
         ready, _w, _x = select.select([sys.stdin], [], [], 5)
-        if ready:
-            chunk = os.read(sys.stdin.fileno(), 65536)
-            if not chunk:
-                break
-            buf += chunk
-            *lines, buf = buf.split(b"\n")
-            for line in lines:
-                d = message(line)
-                if d is None:
-                    continue
-                msg = str(d.get("msg", ""))
-                if msg == UUPD_UPDATING and "title" in d:
-                    step = _("Updating {title}: {description}").format(title=d["title"],
-                                                                       description=d.get("description", ""))
-                    since, shown = time.time(), 0
-                    parts = done = 0
-                    stage = ""
-                    low, width = float(d.get("overall", 0)), 0.0
-                    if d["title"] == UUPD_SYSTEM:
-                        width = 100.0 / max(int(d.get("total", 1) or 1), 1)
-                        order = ["unpack", "apps", "save"] if added_to_system() else ["unpack", "save"]
-                    print(int(low))
-                    print("# " + step)
-                    continue
-                text = None
-                m = re.search(r"layers needed: (\d+) \(([^)]*)\)", msg)
-                if m:
-                    parts += int(m.group(1))
-                    raw = m.group(2).replace("\u00a0", " ")
-                    size, base = nbytes(raw), received()
-                    size_text = human(size / 1e6) if size else raw     # in the person's language
-                    text = ngettext("Updating the system: downloading the new version, {size} in {n} parts.",
-                                    "Updating the system: downloading the new version, {size} in {n} parts.",
-                                    parts).format(size=size_text, n=parts)
-                elif re.match(r"\[(\d+)/(\d+)\]", msg) and msg.endswith("done"):
-                    done, parts = map(int, re.match(r"\[(\d+)/(\d+)\]", msg).groups())
-                    if done < parts:
-                        text = _("Updating the system: downloaded part {done} of {total}.").format(
-                            done=done, total=parts)
-                        bar(0.7 * done / parts)
-                    elif order:
-                        install("unpack")
-                elif msg.startswith("Pulling manifest"):
-                    text = _("Updating the system: checking for a new version.")
-                elif msg.startswith("Checking out tree") and order:
-                    install(order[1])
-                elif msg.startswith("Writing OSTree commit") and stage == "apps":
-                    install("save")
-                elif msg.startswith("Staging deployment") and msg.endswith("done"):
-                    stage = ""
-                    bar(1.0)
-                    text = _("Updating the system: the new version is installed. It starts at your next restart.")
-                elif msg.startswith("No upgrade available"):
-                    text = _("Updating the system: it is already up to date.")
-                if text:
-                    since, shown, said = time.time(), 0, time.time()
-                    print("# " + text)
-        elif stage:
-            if time.time() - said >= PROGRESS_INTERVAL:
-                said = time.time()
-                k = order.index(stage)
-                # Translators: {stage} is a phrase such as "unpacking the new version"; {elapsed} is the time so far
-                print("# " + _("Updating the system: step {step} of {total}, {stage} ({elapsed}).").format(
-                    step=k + 1, total=len(order), stage=_(STAGES[stage]), elapsed=ago(int(time.time() - began))))
-        elif parts and done < parts and size and base is not None and time.time() - said >= PROGRESS_INTERVAL:
-            now = received()
-            if now is not None:
-                got = min(max(now - base, 0), size)
-                said = time.time()
-                bar(0.7 * got / size)
-                print("# " + _("Updating the system: downloading part {part} of {total}, "
-                               "about {got} of {size} so far.").format(
-                    part=min(done + 1, parts), total=parts, got=human(got / 1e6), size=size_text))
-        elif step:
-            mins = int(time.time() - since) // 60
-            if mins > shown:
-                shown = mins
-                print("# " + _("{step}  (still working, {n} min so far)").format(step=step, n=mins))
+        if not ready:
+            update.report_quiet_time()
+            continue
+        chunk = os.read(sys.stdin.fileno(), 65536)
+        if not chunk:
+            break
+        buf += chunk
+        *lines, buf = buf.split(b"\n")
+        for line in lines:
+            update.read_line(line)
 
 
 def whats_new():

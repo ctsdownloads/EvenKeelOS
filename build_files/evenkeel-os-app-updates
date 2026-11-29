@@ -57,7 +57,11 @@ def main():
     if staged:          # what's found today is checked again after the restart
         print("A new version is waiting for a restart; checking again after it.")
         return 0
-    repos = vpn_sources()
+    return stage_newer_versions(names, vpn_sources())
+
+
+def stage_newer_versions(names, repos):
+    """Check the named apps and the download sources for newer versions; stage them when there are some."""
     if not names and not repos:
         return 0
     found = set()

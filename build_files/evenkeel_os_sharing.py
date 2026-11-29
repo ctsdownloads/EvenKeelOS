@@ -49,18 +49,18 @@ def folder_problem(path, user):
         st = os.lstat(path)
     except (KeyError, OSError):
         return _("That folder wasn't found.")
-    if not path.startswith("/") or os.path.realpath(path) != path or not clean(path) or "%" in path \
-            or "\\" in path or path != path.strip() or len(path) > MAX_PATH_LENGTH:
-        return _("That folder's name can't be shared. Rename it or pick another.")
-    if not stat.S_ISDIR(st.st_mode):
-        return _("Pick a folder, not a file.")
-    if path == home or not path.startswith(home + "/"):
-        return _("Pick a folder inside your home folder.")
-    if any(part.startswith(".") for part in path[len(home) + 1:].split("/")):
-        return _("Hidden folders hold settings and keys. They can't be shared.")
-    if st.st_uid != account.pw_uid:
-        return _("That folder belongs to someone else.")
-    return ""
+    problems = ((unshareable_name(path), _("That folder's name can't be shared. Rename it or pick another.")),
+                (not stat.S_ISDIR(st.st_mode), _("Pick a folder, not a file.")),
+                (path == home or not path.startswith(home + "/"), _("Pick a folder inside your home folder.")),
+                (any(part.startswith(".") for part in path[len(home) + 1:].split("/")),
+                 _("Hidden folders hold settings and keys. They can't be shared.")),
+                (st.st_uid != account.pw_uid, _("That folder belongs to someone else.")))
+    return next((text for found, text in problems if found), "")
+
+
+def unshareable_name(path):
+    return not path.startswith("/") or os.path.realpath(path) != path or not clean(path) or "%" in path \
+        or "\\" in path or path != path.strip() or len(path) > MAX_PATH_LENGTH
 
 
 def share_name(path, taken):

@@ -1,6 +1,9 @@
 """Tests load the repository's own files: programs the code expects in /usr come from build_files instead."""
+import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 BUILD_FILES = Path(__file__).resolve().parent.parent / "build_files"
 sys.path.insert(0, str(BUILD_FILES))
@@ -18,3 +21,45 @@ def repo_program(path, name):
 
 
 evenkeel_os_ui.load_program = repo_program
+
+
+class FakeCommands:
+    """Stands in for subprocess.run: answers each command from the answers given, and keeps what was asked."""
+
+    def __init__(self):
+        self.ran = []
+        self.answers = []
+
+    def answer(self, *words, returncode=0, stdout="", stderr="", error=None):
+        """Answer a command that starts with these words; with error, raise it instead of answering."""
+        self.answers.append((list(words), error or subprocess.CompletedProcess(words, returncode, stdout, stderr)))
+
+    def __call__(self, cmd, *_args, **_kwargs):
+        cmd = [str(word) for word in cmd]
+        self.ran.append(cmd)
+        for words, result in reversed(self.answers):
+            if cmd[:len(words)] == words:
+                if isinstance(result, Exception):
+                    raise result
+                return result
+        raise AssertionError(f"a real command would have run: {cmd}")
+
+
+@pytest.fixture(autouse=True)
+def commands(monkeypatch):
+    """No test runs a real command: each one that is run has to be given an answer first."""
+    fake = FakeCommands()
+    monkeypatch.setattr(subprocess, "run", fake)
+    monkeypatch.setattr(subprocess, "Popen", fake)
+    return fake
+
+
+@pytest.fixture
+def refused(capsys):
+    """Calls something that must stop the helper with exit code 1; gives what it said."""
+    def call(function, *args):
+        with pytest.raises(SystemExit) as stopped:
+            function(*args)
+        assert stopped.value.code == 1
+        return capsys.readouterr().out.strip()
+    return call

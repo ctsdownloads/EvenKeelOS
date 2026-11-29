@@ -151,6 +151,19 @@ def firmware():
         say(_("Couldn't check for firmware updates. Check your internet connection and try again."), "warning",
             title=w)
         return 1
+    devices = firmware_update_lines(w)
+    if devices is None:
+        return 1
+    if not devices:
+        say(up_to_date, title=w)
+        return 0
+    if not firmware_update_accepted(devices, w):
+        return 1
+    return install_firmware(up_to_date, w)
+
+
+def firmware_update_lines(w):
+    """The firmware updates waiting, one line each; None, after saying so, when they couldn't be checked."""
     r = ui.answer(["fwupdmgr", "get-updates", "--json", "--no-unreported-check", "--no-metadata-check"], 120)
     try:
         found = json.loads(r.stdout).get("Devices", []) if r and r.returncode == 0 else []
@@ -161,19 +174,22 @@ def firmware():
         r = None
     if not r or r.returncode not in (0, FWUPD_NOTHING_TO_DO):
         say(_("Couldn't check for firmware updates. Try again later."), "warning", title=w)
-        return 1
-    if not devices:
-        say(up_to_date, title=w)
-        return 0
+        return None
+    return devices
+
+
+def firmware_update_accepted(devices, w):
     note = ""
     if DISK_UNLOCK_ON.exists():
         note = "\n\n" + _("Unlock disk automatically is on. After some firmware updates, the computer asks for the "
                           "disk password once. Then turn Unlock disk automatically on again in Wheelhouse.")
-    if ask(_("Firmware updates are available for:") + "\n" + "\n".join(devices) + "\n\n" +
-           _("Firmware is the software built into the computer's own parts, like the BIOS.") + "\n\n" +
-           _("Recommended: Update. Keep the computer plugged in. Some updates finish while the computer restarts.") +
-           note, ok=_("Update"), title=w) != "ok":
-        return 1
+    return ask(_("Firmware updates are available for:") + "\n" + "\n".join(devices) + "\n\n" +
+               _("Firmware is the software built into the computer's own parts, like the BIOS.") + "\n\n" +
+               _("Recommended: Update. Keep the computer plugged in. Some updates finish while the computer "
+                 "restarts.") + note, ok=_("Update"), title=w) == "ok"
+
+
+def install_firmware(up_to_date, w):
     rc = run_with_progress(N_("Updating firmware. Keep the computer plugged in."),
                            ["fwupdmgr", "update", "--assume-yes", "--no-reboot-check", "--no-remote-check",
                             "--no-metadata-check", "--no-unreported-check"], title=w)
@@ -197,42 +213,53 @@ def disk_unlock(in_checklist=False):
         say(_("This computer has no security chip (TPM) that can do this, so the disk password stays."), title=w)
         return 0
     if DISK_UNLOCK_ON.exists():
-        if ask(_("Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n\n"
-                 "Turn off: you type the disk password at every start again."), ok=_("Turn off"),
-               cancel=_("Keep it on"), title=w) != "ok":
-            return 1
-        pw = password(_("Type the disk password (the one you type when the computer starts):"))
-        if not pw:
-            return 1
-        rc = run_with_progress(N_("Turning off automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "off"],
-                               stdin=pw, title=w)
-        return done_disk(rc, _("Unlock disk automatically is off. From your next start, the computer asks for the "
-                               "disk password again."), w)
-    if health.secure_boot_on() is False:
-        a = ask(_("Right now you type the disk password every time the computer starts.\n\nSecure Boot is off on "
-                  "this computer, so this would be less safe: someone could change how the computer starts and still "
-                  "get the disk unlocked.\n\nRecommended: Cancel, then turn Secure Boot on in the BIOS settings first "
-                  "(Restart into BIOS settings, in Wheelhouse).\n\nOr Turn on anyway."), ok=_("Turn on anyway"),
-                title=w)
-    else:
-        a = ask(_("Right now you type the disk password every time the computer starts.\n\nRecommended: Turn on. The "
-                  "computer's security chip unlocks the disk for you. If the disk is ever taken out of this computer, "
-                  "or its startup settings change, it asks for the password as before.\n\nNeeds the disk password "
-                  "one last time, then a restart."), ok=_("Turn on"), title=w)
-    if a != "ok":
+        return turn_off_disk_unlock(w)
+    return turn_on_disk_unlock(in_checklist, w)
+
+
+def turn_off_disk_unlock(w):
+    if ask(_("Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n\n"
+             "Turn off: you type the disk password at every start again."), ok=_("Turn off"),
+           cancel=_("Keep it on"), title=w) != "ok":
+        return 1
+    pw = password(_("Type the disk password (the one you type when the computer starts):"))
+    if not pw:
+        return 1
+    rc = run_with_progress(N_("Turning off automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "off"],
+                           stdin=pw, title=w)
+    return done_disk(rc, _("Unlock disk automatically is off. From your next start, the computer asks for the "
+                           "disk password again."), w)
+
+
+def turn_on_disk_unlock(in_checklist, w):
+    if ask_to_turn_on_disk_unlock(w) != "ok":
         return 1
     pw = password(_("Type the disk password (the one you type when the computer starts):"))
     if not pw:
         return 1
     rc = run_with_progress(N_("Turning on automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "on"],
                            stdin=pw, title=w)
-    if rc == 0:
-        if in_checklist:    # the checklist offers the restart at its end, so its last steps aren't lost
-            say(_("It's on. From your next restart, the disk unlocks by itself."), title=w)
-        else:
-            offer_restart(_("It's on. From your next restart, the disk unlocks by itself."))
-        return 0
-    return done_disk(rc, "", w)
+    if rc != 0:
+        return done_disk(rc, "", w)
+    text = _("It's on. From your next restart, the disk unlocks by itself.")
+    if in_checklist:    # the checklist offers the restart at its end, so its last steps aren't lost
+        say(text, title=w)
+    else:
+        offer_restart(text)
+    return 0
+
+
+def ask_to_turn_on_disk_unlock(w):
+    if health.secure_boot_on() is False:
+        return ask(_("Right now you type the disk password every time the computer starts.\n\nSecure Boot is off on "
+                     "this computer, so this would be less safe: someone could change how the computer starts and "
+                     "still get the disk unlocked.\n\nRecommended: Cancel, then turn Secure Boot on in the BIOS "
+                     "settings first (Restart into BIOS settings, in Wheelhouse).\n\nOr Turn on anyway."),
+                   ok=_("Turn on anyway"), title=w)
+    return ask(_("Right now you type the disk password every time the computer starts.\n\nRecommended: Turn on. The "
+                 "computer's security chip unlocks the disk for you. If the disk is ever taken out of this computer, "
+                 "or its startup settings change, it asks for the password as before.\n\nNeeds the disk password "
+                 "one last time, then a restart."), ok=_("Turn on"), title=w)
 
 
 def failure(rc, other):
@@ -375,87 +402,123 @@ def undo_update():
     later = ("\n\n" + _("Automatic updates then pause for 3 days, so the bad update doesn't come straight back. If "
                         "the problem returns after that, turn off Automatic updates in Wheelhouse and tell your "
                         "helper.") if updates_on() else "")
+    waiting_options = waiting_boot_options(ds, booted)
+    if waiting_options:
+        return drop_waiting_boot_options(waiting_options, w)
+    if staged:
+        return drop_waiting_update(staged, booted, later, w)
+    return undo_without_waiting(ds, booted, later, w)
+
+
+def waiting_boot_options(ds, booted):
+    """The version waiting to start that is this system with other boot options (not an update), or None."""
     nxt = ds[0] if ds and not ds[0].get("booted") else None
     if nxt and booted and nxt.get("checksum") == booted.get("checksum") and \
             int(nxt.get("serial", 0)) > int(booted.get("serial", 0)):
-        # The same system with other boot options (Wheelhouse, Boot options), not an update.
-        if ask(_("A change to the boot options is waiting. It starts at your next restart. It isn't an "
-                 "update.\n\nIf you don't want it: Don't use it. The computer starts with the boot options it has "
-                 "now, and automatic updates aren't paused.\n\nOr Keep it."), ok=_("Don't use it"),
-               cancel=_("Keep it"), title=w) != "ok":
-            return 1
-        drop = ["rpm-ostree", "cleanup", "-p"] if nxt.get("staged") else ["rpm-ostree", "rollback"]
-        if run_with_progress(N_("Removing the waiting change."), drop, title=w) != 0:
-            not_changed(w)
-            return 1
-        say(_("Done. The computer starts with the boot options it has now."), title=w)
-        return 0
-    if staged:
-        # Translators: {booted} is a date such as "Oct 14", or the words "before it" when the date isn't known.
-        if ask(_("An update from {staged} is waiting. It starts at your next restart. The version you're using now "
-                 "is from {booted}.\n\nIf you don't want it: Don't use it. Your computer keeps the version it has "
-                 "now. A boot options change made since the update came is dropped with it.").format(
-                     staged=when(staged, booted), booted=when(booted, staged) if booted else _("before it")) +
-               later + "\n\n" + _("Or Keep it."),
-               ok=_("Don't use it"), cancel=_("Keep it"), title=w) != "ok":
-            return 1
-        rc = run_with_progress(N_("Removing the waiting update."), ["rpm-ostree", "cleanup", "-p"], title=w)
-        if rc != 0:
-            not_changed(w)
-            return 1
-        note = pause_updates(w)
-        say(_("Done. Your computer keeps the version it has now.") + (f"\n\n{note}" if note else ""), title=w)
-        return 0
+        return nxt
+    return None
+
+
+def drop_waiting_boot_options(waiting, w):
+    if ask(_("A change to the boot options is waiting. It starts at your next restart. It isn't an "
+             "update.\n\nIf you don't want it: Don't use it. The computer starts with the boot options it has "
+             "now, and automatic updates aren't paused.\n\nOr Keep it."), ok=_("Don't use it"),
+           cancel=_("Keep it"), title=w) != "ok":
+        return 1
+    drop = ["rpm-ostree", "cleanup", "-p"] if waiting.get("staged") else ["rpm-ostree", "rollback"]
+    if run_with_progress(N_("Removing the waiting change."), drop, title=w) != 0:
+        not_changed(w)
+        return 1
+    say(_("Done. The computer starts with the boot options it has now."), title=w)
+    return 0
+
+
+def drop_waiting_update(staged, booted, later, w):
+    # Translators: {booted} is a date such as "Oct 14", or the words "before it" when the date isn't known.
+    if ask(_("An update from {staged} is waiting. It starts at your next restart. The version you're using now "
+             "is from {booted}.\n\nIf you don't want it: Don't use it. Your computer keeps the version it has "
+             "now. A boot options change made since the update came is dropped with it.").format(
+                 staged=when(staged, booted), booted=when(booted, staged) if booted else _("before it")) +
+           later + "\n\n" + _("Or Keep it."),
+           ok=_("Don't use it"), cancel=_("Keep it"), title=w) != "ok":
+        return 1
+    rc = run_with_progress(N_("Removing the waiting update."), ["rpm-ostree", "cleanup", "-p"], title=w)
+    if rc != 0:
+        not_changed(w)
+        return 1
+    note = pause_updates(w)
+    say(_("Done. Your computer keeps the version it has now.") + (f"\n\n{note}" if note else ""), title=w)
+    return 0
+
+
+def explain_start_on_other_version(booted, newest, w):
+    if int(newest.get("timestamp", 0)) <= int(booted.get("timestamp", 0)):
+        # An earlier undo: the older version is set to start next time.
+        offer_restart(_("It's already set: the version from {date} starts at your next restart.").format(
+            date=when(newest, booted)))
+    else:
+        # Started from the boot menu on the older version: the newer one is still the one that starts.
+        say(_("You're using the version from {current}, picked when the computer started. At your next restart "
+              "the newer version, from {newer}, starts again.\n\nTo stay on this one, pick it again when the "
+              "computer starts, and tell your helper.").format(current=when(booted, newest),
+                                                               newer=when(newest, booted)), title=w)
+    return 0
+
+
+def undo_without_waiting(ds, booted, later, w):
+    """Undo when no update or boot options change is waiting: by what the older version is."""
     if booted is not None and ds and ds[0] is not booted:
-        if int(ds[0].get("timestamp", 0)) <= int(booted.get("timestamp", 0)):
-            # An earlier undo: the older version is set to start next time.
-            offer_restart(_("It's already set: the version from {date} starts at your next restart.").format(
-                date=when(ds[0], booted)))
-        else:
-            # Started from the boot menu on the older version: the newer one is still the one that starts.
-            say(_("You're using the version from {current}, picked when the computer started. At your next restart "
-                  "the newer version, from {newer}, starts again.\n\nTo stay on this one, pick it again when the "
-                  "computer starts, and tell your helper.").format(current=when(booted, ds[0]),
-                                                                   newer=when(ds[0], booted)), title=w)
-        return 0
+        return explain_start_on_other_version(booted, ds[0], w)
     older = next((d for d in ds if not d.get("booted") and not d.get("staged")), None)
     if older is None:
         say(_("There's no earlier version on this computer to go back to. Only the version you're using now is "
               "kept."), title=w)
         return 0
     if booted is not None and int(older.get("timestamp", 0)) > int(booted.get("timestamp", 0)):
-        # The version not in use is the newer one, so an update was undone.
-        if ask(_("You're using an earlier version, from {current}, after an undo. The newer one, from {newer}, is "
-                 "still on this computer.\n\nIf the problem is fixed or you want it back: Use the newer version. It "
-                 "starts at your next restart.\n\nOr Cancel: the newer version comes back with the next update after "
-                 "the pause.").format(current=when(booted, older), newer=when(older, booted)),
-               ok=_("Use the newer version"), title=w) != "ok":
-            return 1
-        rc = run_with_progress(N_("Setting the newer version to start next time."), ["rpm-ostree", "rollback"], title=w)
-        if rc != 0:
-            not_changed(w, rc)
-            return 1
-        back = ""
-        if paused_until():
-            run_with_progress(N_("Turning automatic updates back on."), ["pkexec", SAFE, "updates", "resume"], title=w)
-            back = (_("Automatic updates are still paused after the undo. Resume them in Automatic updates.")
-                    if paused_until() else _("Automatic updates are back on."))
-        offer_restart(_("Done. The version from {date} starts at your next restart.").format(
-            date=when(older, booted)), back)
-        return 0
+        return use_newer_version(booted, older, w)
     if booted and older.get("checksum") == booted.get("checksum"):
-        # The version running now differs from the one before only in its boot options.
-        if ask(_("The version you're using now is the one before it with boot options changed in "
-                 "Wheelhouse.\n\nUndo the change: the computer starts with the boot options it had before, at your "
-                 "next restart. Automatic updates aren't paused.\n\nOr Cancel."), ok=_("Undo the change"),
-               title=w) != "ok":
-            return 1
-        if run_with_progress(N_("Setting the earlier boot options to start next time."), ["rpm-ostree", "rollback"],
-                             title=w) != 0:
-            not_changed(w)
-            return 1
-        offer_restart(_("Done. The earlier boot options start at your next restart."))
-        return 0
+        return undo_boot_options_change(w)
+    return undo_to_older_version(booted, older, later, w)
+
+
+def use_newer_version(booted, older, w):
+    """The version not in use is the newer one, so an update was undone."""
+    if ask(_("You're using an earlier version, from {current}, after an undo. The newer one, from {newer}, is "
+             "still on this computer.\n\nIf the problem is fixed or you want it back: Use the newer version. It "
+             "starts at your next restart.\n\nOr Cancel: the newer version comes back with the next update after "
+             "the pause.").format(current=when(booted, older), newer=when(older, booted)),
+           ok=_("Use the newer version"), title=w) != "ok":
+        return 1
+    rc = run_with_progress(N_("Setting the newer version to start next time."), ["rpm-ostree", "rollback"], title=w)
+    if rc != 0:
+        not_changed(w, rc)
+        return 1
+    back = ""
+    if paused_until():
+        run_with_progress(N_("Turning automatic updates back on."), ["pkexec", SAFE, "updates", "resume"], title=w)
+        back = (_("Automatic updates are still paused after the undo. Resume them in Automatic updates.")
+                if paused_until() else _("Automatic updates are back on."))
+    offer_restart(_("Done. The version from {date} starts at your next restart.").format(
+        date=when(older, booted)), back)
+    return 0
+
+
+def undo_boot_options_change(w):
+    """The version running now differs from the one before only in its boot options."""
+    if ask(_("The version you're using now is the one before it with boot options changed in "
+             "Wheelhouse.\n\nUndo the change: the computer starts with the boot options it had before, at your "
+             "next restart. Automatic updates aren't paused.\n\nOr Cancel."), ok=_("Undo the change"),
+           title=w) != "ok":
+        return 1
+    if run_with_progress(N_("Setting the earlier boot options to start next time."), ["rpm-ostree", "rollback"],
+                         title=w) != 0:
+        not_changed(w)
+        return 1
+    offer_restart(_("Done. The earlier boot options start at your next restart."))
+    return 0
+
+
+def undo_to_older_version(booted, older, later, w):
     # Translators: {current} is a date such as "Oct 14", or the words "the last update" when the date isn't known.
     if ask(_("The version you're using now is from {current}. The one from before it, from {older}, is still on this "
              "computer.\n\nIf something stopped working after the last update: Undo the update. The version from "
@@ -724,17 +787,7 @@ def test_rollback():
     w = _("Test automatic rollback")
     kind = health.running_test()
     if kind:
-        name = _(next((t for k, t, _see in ROLLBACK_TESTS if k == kind), kind))
-        if ask(_("This computer is running a test copy ({name}) as its normal version, so a new test can't start "
-                 "from it.\n\nRecommended: Remove the test marker. The version without it starts at your next "
-                 "restart. Needs your password.").format(name=name), ok=_("Remove the test marker"), title=w) != "ok":
-            return 1
-        rc = run_with_progress(N_("Removing the test marker."), ["pkexec", ADMIN, "test-rollback", "clear"], title=w)
-        if rc != 0:
-            not_changed(w, rc)
-            return 1
-        offer_restart(_("The test marker is removed. The version without it starts at your next restart."))
-        return 0
+        return remove_test_marker(kind, w)
     i = pick_from_list(_("Pick a problem to test. Your computer should fix it by itself."),
                        [_("Problem"), _("What happens")],
                        [(_(t), _(TEST_SHORT[k])) for k, t, _see in ROLLBACK_TESTS] +
@@ -743,7 +796,24 @@ def test_rollback():
         return 1
     if i == len(ROLLBACK_TESTS):
         return test_settings(w)
-    kind, name, see = ROLLBACK_TESTS[i]
+    return start_rollback_test(*ROLLBACK_TESTS[i], w)
+
+
+def remove_test_marker(kind, w):
+    name = _(next((t for k, t, _see in ROLLBACK_TESTS if k == kind), kind))
+    if ask(_("This computer is running a test copy ({name}) as its normal version, so a new test can't start "
+             "from it.\n\nRecommended: Remove the test marker. The version without it starts at your next "
+             "restart. Needs your password.").format(name=name), ok=_("Remove the test marker"), title=w) != "ok":
+        return 1
+    rc = run_with_progress(N_("Removing the test marker."), ["pkexec", ADMIN, "test-rollback", "clear"], title=w)
+    if rc != 0:
+        not_changed(w, rc)
+        return 1
+    offer_restart(_("The test marker is removed. The version without it starts at your next restart."))
+    return 0
+
+
+def start_rollback_test(kind, name, see, w):
     name, see = _(name), _(see)
     if kind in AFTER_LOGIN_TESTS:
         see = f"{see} {_(AFTER_LOGIN)}"
@@ -759,7 +829,20 @@ def test_rollback():
            ok=_("Start the test"), title=w) != "ok":
         return 1
     rc = run_with_progress(N_("Making the test copy."), ["pkexec", ADMIN, "test-rollback", kind], title=w)
-    problems = {
+    problem = rollback_test_problems(name).get(rc)
+    if problem:
+        say(problem, "warning", title=w)
+        return 1
+    if rc != 0:
+        not_changed(w, rc)
+        return 1
+    offer_restart(_("The test copy ({name}) is ready. It starts at your next restart.").format(name=name), see)
+    return 0
+
+
+def rollback_test_problems(name):
+    """What to say for each exit code that means the test couldn't start."""
+    return {
         **test_refusals(),
         health.NO_SAVED_LIST: _("Your computer saves its list of what works 4 minutes after a good start, and it "
                                 "hasn't saved one yet. Wait a few minutes and try again."),
@@ -767,14 +850,6 @@ def test_rollback():
                                    "this start, so there's nothing for the test to break.").format(name=name),
         health.BUILT_IN_DRIVERS: _("{name} can't run here: the driver is built into the system, so it can't be "
                                    "blocked.").format(name=name)}
-    if rc in problems:
-        say(problems[rc], "warning", title=w)
-        return 1
-    if rc != 0:
-        not_changed(w, rc)
-        return 1
-    offer_restart(_("The test copy ({name}) is ready. It starts at your next restart.").format(name=name), see)
-    return 0
 
 
 def test_settings(w):
@@ -956,51 +1031,68 @@ def restart_question(kind, start):
     test = next((_(t) for k, t, _see in ROLLBACK_TESTS if k == kind and k in AFTER_LOGIN_TESTS), None)
     last = start == "last"
     if test:
-        found = (_("This start found these still broken, as the test expects:") if last else
-                 _("This start found these broken, as the test expects:"))
-        then = (_("Restart now: the computer restarts back on this version, and the test copy is removed. At login, a "
-                  "note says the test worked.") if last else
-                _("Restart now: the computer restarts and tries the test copy once more. About 3 minutes after you "
-                  "log in, this window shows once more, and the start after that is back on this version, with the "
-                  "test copy removed."))
-        text = (_("{test}: the test is working.").format(test=test) + f"\n\n{found}\n{broke}\n\n{then}\n\n" +
-                _("Not yet: nothing restarts until you click Restart now, so you can save your work first."))
-        if kind == "graphics":
-            text += "\n\n" + _("No answer in 2 minutes: it restarts by itself, because this test can leave the "
-                               "screen black.")
-        ok, other, timed = _("Restart now"), _("Not yet"), kind == "graphics"
+        text, ok, other = restart_test_wording(test, kind, last, broke)
+        timed = kind == "graphics"
     elif kind in ("update", "boot-options"):
-        if last:
-            head = (_("Still not working after a restart.\n\nThese still don't work since the update:\n{broke}")
-                    if kind == "update" else
-                    _("Still not working after a restart.\n\nThese still don't work since the Boot options "
-                      "change:\n{broke}")).format(broke=broke)
-            go = (_("Recommended: Go back now. The computer restarts on the version that worked before. Your files "
-                    "and apps aren't touched. If automatic updates are on, they pause for 3 days, so the same update "
-                    "doesn't come straight back.") if kind == "update" else
-                  _("Recommended: Go back now. The computer restarts with the boot options you had before."))
-            ok = _("Go back now")
-        else:
-            head = (_("Something stopped working after the update.\n\nThese worked before the update and don't "
-                      "now:\n{broke}") if kind == "update" else
-                    _("Something stopped working after the Boot options change.\n\nThese worked before the Boot "
-                      "options change and don't now:\n{broke}")).format(broke=broke)
-            go = _("Recommended: Restart now. The computer restarts and tries once more. If it's still broken, this "
-                   "window asks once more about 3 minutes after you log in, and then it can go back.")
-            ok = _("Restart now")
-        other = _("Keep this update") if kind == "update" else _("Keep these options")
-        later = (_("Undo the last update in Wheelhouse can still take you back later.") if kind == "update" else
-                 _("Boot options in Wheelhouse can change them back later."))
-        text = (f"{head}\n\n{go}\n\n" +
-                _("{other}: no more automatic restarts, and what broke stays broken. Needs an administrator to "
-                  "approve it.").format(other=other) + f" {later}\n\n" +
-                (_("No answer in 2 minutes: it goes back by itself.") if last else
-                 _("No answer in 2 minutes: it restarts by itself.")))
+        text, ok, other = restart_update_wording(kind, last, broke)
         timed = True
     else:
         return 1
     if not GUI:
         return 1
+    return ask_before_restart(text, ok, other, timed, bool(test))
+
+
+def restart_test_wording(test, kind, last, broke):
+    """(the question, the button that restarts, the other button) for a test that runs after login."""
+    found = (_("This start found these still broken, as the test expects:") if last else
+             _("This start found these broken, as the test expects:"))
+    then = (_("Restart now: the computer restarts back on this version, and the test copy is removed. At login, a "
+              "note says the test worked.") if last else
+            _("Restart now: the computer restarts and tries the test copy once more. About 3 minutes after you "
+              "log in, this window shows once more, and the start after that is back on this version, with the "
+              "test copy removed."))
+    text = (_("{test}: the test is working.").format(test=test) + f"\n\n{found}\n{broke}\n\n{then}\n\n" +
+            _("Not yet: nothing restarts until you click Restart now, so you can save your work first."))
+    if kind == "graphics":
+        text += "\n\n" + _("No answer in 2 minutes: it restarts by itself, because this test can leave the "
+                           "screen black.")
+    return text, _("Restart now"), _("Not yet")
+
+
+def restart_update_wording(kind, last, broke):
+    """(the question, the button that restarts or goes back, the button that keeps it) for an update or boot options."""
+    if last:
+        head = (_("Still not working after a restart.\n\nThese still don't work since the update:\n{broke}")
+                if kind == "update" else
+                _("Still not working after a restart.\n\nThese still don't work since the Boot options "
+                  "change:\n{broke}")).format(broke=broke)
+        go = (_("Recommended: Go back now. The computer restarts on the version that worked before. Your files "
+                "and apps aren't touched. If automatic updates are on, they pause for 3 days, so the same update "
+                "doesn't come straight back.") if kind == "update" else
+              _("Recommended: Go back now. The computer restarts with the boot options you had before."))
+        ok = _("Go back now")
+    else:
+        head = (_("Something stopped working after the update.\n\nThese worked before the update and don't "
+                  "now:\n{broke}") if kind == "update" else
+                _("Something stopped working after the Boot options change.\n\nThese worked before the Boot "
+                  "options change and don't now:\n{broke}")).format(broke=broke)
+        go = _("Recommended: Restart now. The computer restarts and tries once more. If it's still broken, this "
+               "window asks once more about 3 minutes after you log in, and then it can go back.")
+        ok = _("Restart now")
+    other = _("Keep this update") if kind == "update" else _("Keep these options")
+    later = (_("Undo the last update in Wheelhouse can still take you back later.") if kind == "update" else
+             _("Boot options in Wheelhouse can change them back later."))
+    text = (f"{head}\n\n{go}\n\n" +
+            _("{other}: no more automatic restarts, and what broke stays broken. Needs an administrator to "
+              "approve it.").format(other=other) + f" {later}\n\n" +
+            (_("No answer in 2 minutes: it goes back by itself.") if last else
+             _("No answer in 2 minutes: it restarts by itself.")))
+    return text, ok, other
+
+
+def ask_before_restart(text, ok, other, timed, waits_for_restart_click):
+    """Show the question until it's answered (see restart_question for the exit codes)."""
     # zenity's own exit code 1 is a window that couldn't open or lost the screen; Esc opens it again.
     os.environ.update(ZENITY_CANCEL=str(ZENITY_CANCEL_CODE), ZENITY_ESC=str(ZENITY_ESC_CODE))
     notify(_("Your computer needs an answer before it restarts."))
@@ -1023,21 +1115,26 @@ def restart_question(kind, start):
             continue
         if r.returncode != ZENITY_CANCEL_CODE:
             return 1
-        if test:
+        if waits_for_restart_click:
             if not waiting:
                 text = _("Restart now is waiting: click it once your work is saved.") + "\n\n" + text
                 waiting = True
             end = None                  # Not yet: no restart until Restart now
             continue
-        # The password window gets what's left of the countdown, and at least a minute to type in.
-        try:
-            rc = subprocess.run(["pkexec", ADMIN, "keep-update"], capture_output=True,
-                                timeout=max(int(end - time.monotonic()), 60), check=False).returncode
-        except subprocess.TimeoutExpired:
-            return 0
-        if rc == 0:
-            return health.KEEP_ANSWER
-        # The password wasn't given: the same question again, and the countdown carries on.
+        answer = ask_administrator_to_keep(end)
+        if answer is not None:
+            return answer
+
+
+def ask_administrator_to_keep(end):
+    """Ask for the password to keep the update: 0 when time ran out, the keep answer when given, else None."""
+    # The password window gets what's left of the countdown, and at least a minute to type in.
+    try:
+        rc = subprocess.run(["pkexec", ADMIN, "keep-update"], capture_output=True,
+                            timeout=max(int(end - time.monotonic()), 60), check=False).returncode
+    except subprocess.TimeoutExpired:
+        return 0
+    return health.KEEP_ANSWER if rc == 0 else None
 
 
 def cert_alerts():
@@ -1069,34 +1166,52 @@ def certificates():
                        [_("Certificate"), _("Problem"), _("Where it's from")], rows, **CERT_LIST_SIZE)
     if i is None:
         return 0
-    a = alerts[i]
+    return explain_certificate(alerts[i], w)
+
+
+def explain_certificate(a, w):
+    """Say what to do about one alert; an expired certificate added here can be removed."""
+    warning = certificate_warning(a)
+    if warning:
+        say(warning, "warning", title=w)
+        if a["kind"] == "removed":
+            mark_alert_seen(a["fingerprint"])
+        return 0
+    return remove_expired_certificate(a, w)
+
+
+def certificate_warning(a):
+    """What to tell the person about an alert that can't be dealt with here; None when it can be removed."""
     name = a["name"]
     if a["kind"] == "removed":
-        say(_("The certificate \"{name}\" was added to this computer and has been removed, so it's no longer "
-              "trusted. If you didn't remove it, tell your helper.").format(name=name), "warning", title=w)
-        subprocess.run([CERTS, "seen", a["fingerprint"]], capture_output=True,
-                       check=False)    # if it fails, it's shown again
-        return 0
+        return _("The certificate \"{name}\" was added to this computer and has been removed, so it's no longer "
+                 "trusted. If you didn't remove it, tell your helper.").format(name=name)
     if not a["added"]:
-        say(_("\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's current list at every start, "
-              "so an update replaces or drops it; keep automatic updates on. If this alert stays after updating and "
-              "restarting, tell your helper.").format(name=name), "warning", title=w)
-        return 0
+        return _("\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's current list at every "
+                 "start, so an update replaces or drops it; keep automatic updates on. If this alert stays after "
+                 "updating and restarting, tell your helper.").format(name=name)
     if a["kind"] == "expiring":
-        say(_("\"{name}\" was added to this computer and expires on {date}. Ask whoever gave it to you for a new "
-              "one before then.").format(name=name, date=a["ends"][:10]), "warning", title=w)
-        return 0
+        return _("\"{name}\" was added to this computer and expires on {date}. Ask whoever gave it to you for a new "
+                 "one before then.").format(name=name, date=a["ends"][:10])
     if not a["file"] or not CERT_FILE.fullmatch(a["file"]):
-        say(_("\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell your helper.").format(
-            name=name), "warning", title=w)
-        return 0
+        return _("\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell your helper.").format(
+            name=name)
     if a.get("in_file", 1) > 1:
-        say(ngettext("\"{name}\" has expired, but its file ({file}) holds {n} certificate, and removing it would "
-                     "remove them all, the good ones too. Tell your helper.",
-                     "\"{name}\" has expired, but its file ({file}) holds {n} certificates, and removing it would "
-                     "remove them all, the good ones too. Tell your helper.", a["in_file"]).format(
-                         name=name, file=a["file"], n=a["in_file"]), "warning", title=w)
-        return 0
+        return ngettext("\"{name}\" has expired, but its file ({file}) holds {n} certificate, and removing it would "
+                        "remove them all, the good ones too. Tell your helper.",
+                        "\"{name}\" has expired, but its file ({file}) holds {n} certificates, and removing it would "
+                        "remove them all, the good ones too. Tell your helper.", a["in_file"]).format(
+                            name=name, file=a["file"], n=a["in_file"])
+    return None
+
+
+def mark_alert_seen(fingerprint):
+    """Drop a removed certificate's alert; if that fails, it's shown again."""
+    subprocess.run([CERTS, "seen", fingerprint], capture_output=True, check=False)
+
+
+def remove_expired_certificate(a, w):
+    name = a["name"]
     if ask(_("\"{name}\" was added to this computer and expired on {date}. An expired certificate shouldn't be "
              "relied on. Remove it if you no longer need it; if you do, ask whoever gave it to you for a new one. "
              "Removing it needs your password.").format(name=name, date=a["ends"][:10]),
@@ -1110,8 +1225,7 @@ def certificates():
                     else _("It didn't work.\n\nThe details are in {log}").format(log=LOG)), "warning", title=w)
         return 1
     cert_alerts()
-    # removed here: no "removed" alert
-    subprocess.run([CERTS, "seen", a["fingerprint"]], capture_output=True, check=False)
+    mark_alert_seen(a["fingerprint"])      # removed here: no "removed" alert
     still = subprocess.run([CERTS, "trusted", a["fingerprint"]], capture_output=True, check=False).returncode
     if still == CERTS_UNCHECKED:
         say(_("The certificates couldn't be checked."), "warning", title=w)
@@ -1177,25 +1291,30 @@ def main(argv):
         import evenkeel_os_panel  # noqa: PLC0415  # GTK loads only when a window opens
         return evenkeel_os_panel.open_window(sys.modules[__name__], page or "overview")
     if len(argv) > 1:
-        match argv[1:]:
-            case ["setup", "--first-login"]:
-                return setup_checklist(first_login=True)
-            case ["guide", "--first-login"]:
-                return guide_at_login()
-            case ["rolled-back", "--at-login"]:
-                return max(rolled_back_note(), settings_note())
-            case ["restart-question", kind, ("first" | "last") as start]:
-                return restart_question(kind, start)
-            case [tool]:
-                for key, name, _about, fn in TOOLS:
-                    if tool == key:
-                        ui.TITLE = _(name)     # its windows carry its own name, not Wheelhouse's
-                        return fn()
-        print(__doc__)
-        return 2
+        return run_command(argv[1:])
     i = pick_from_list(_("Which tool do you want?"), [_("Tool"), _("What it does")],
                        [[_(name), _(about)] for _key, name, about, _fn in TOOLS], **TOOL_LIST_SIZE)
     return TOOLS[i][3]() if i is not None else 1
+
+
+def run_command(args):
+    """Do what a command line asks for; the usage text and 2 when it isn't one of the commands."""
+    match args:
+        case ["setup", "--first-login"]:
+            return setup_checklist(first_login=True)
+        case ["guide", "--first-login"]:
+            return guide_at_login()
+        case ["rolled-back", "--at-login"]:
+            return max(rolled_back_note(), settings_note())
+        case ["restart-question", kind, ("first" | "last") as start]:
+            return restart_question(kind, start)
+        case [tool]:
+            for key, name, _about, fn in TOOLS:
+                if tool == key:
+                    ui.TITLE = _(name)     # its windows carry its own name, not Wheelhouse's
+                    return fn()
+    print(__doc__)
+    return 2
 
 
 if __name__ == "__main__":

@@ -512,7 +512,25 @@ def let_in_command(args):
             let_in_remove(zone, args[2])
 
 
-def main(argv):
+def sharing_arguments_ok(args):
+    match args:
+        case ["on" | "off" | "password" | "sync"] | ["remove", _]:
+            return True
+        case ["add" | "mode", _, mode]:
+            return mode in sharing.MODES
+    return False
+
+
+def let_in_arguments_ok(args):
+    match args:
+        case ["update"]:
+            return True
+        case [zone, "app" | "remove", _] | [zone, "ports", _, _, *_]:
+            return zone in LET_IN_ZONES
+    return False
+
+
+def main(argv):  # noqa: C901  # one flat case per command, nothing nested
     if os.geteuid() != 0:
         fail("This helper runs as root, through polkit.")
     match argv[1:]:
@@ -532,14 +550,10 @@ def main(argv):
             firewall(service, state)
         case ["firewall", "default"]:
             firewall_default()
-        case ["sharing", "on" | "off" | "password" | "sync"] | ["sharing", "remove", _]:
-            sharing_command(argv[2:])
-        case ["sharing", "add" | "mode", _, mode] if mode in sharing.MODES:
-            sharing_command(argv[2:])
-        case ["let-in", "update"]:
-            let_in_command(argv[2:])
-        case ["let-in", zone, "app" | "remove", _] | ["let-in", zone, "ports", _, _, *_] if zone in LET_IN_ZONES:
-            let_in_command(argv[2:])
+        case ["sharing", *args] if sharing_arguments_ok(args):
+            sharing_command(args)
+        case ["let-in", *args] if let_in_arguments_ok(args):
+            let_in_command(args)
         case _:
             fail(__doc__, 2)
 

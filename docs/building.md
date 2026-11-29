@@ -180,6 +180,10 @@ well.
 
 - **Python:** Ruff (errors, unclear code, unexplained numbers, unchecked
   programs), Pylint (copied code) and Vulture (unused code).
+- **Function size:** Ruff keeps each function short and easy to follow: at most
+  10 paths through it, 12 branches, 6 returns, 50 statements and 5 arguments.
+  Files still being split are listed under `per-file-ignores` in
+  `pyproject.toml`, and leave that list as they are split.
 - **Shell scripts:** ShellCheck. **Workflows:** actionlint. **Security:**
   Bandit, on the parts that run as root.
 - **Tests:** the tests in `tests/` run with pytest, and every line of Python a

@@ -103,13 +103,9 @@ def problem(setting):
 def risk(setting):
     """Why a setting is risky ("" when it isn't)."""
     key, value = name(setting), number(setting.partition("=")[2])
-    if key in ALWAYS_RISKY:
-        return _(ALWAYS_RISKY[key])
-    if key in SHELLS:
-        return "" if value in OFF else _(SHELL)
-    if key in RISKY_WHEN:
-        values, why = RISKY_WHEN[key]
-        return _(why) if value in values else ""
+    listed = listed_risk(key, value)
+    if listed is not None:
+        return listed
     if key in ("systemd.unit", "rd.systemd.unit") and value != "graphical.target":
         return _(NO_DESKTOP)
     if "blacklist" in key:
@@ -118,6 +114,18 @@ def risk(setting):
     if key.endswith(".modeset") and value == "0":
         return _(NO_PICTURE)
     return ""
+
+
+def listed_risk(key, value):
+    """Why a setting with its own entry in the risky lists is risky ("" when its value is fine); None when unlisted."""
+    if key in ALWAYS_RISKY:
+        return _(ALWAYS_RISKY[key])
+    if key in SHELLS:
+        return "" if value in OFF else _(SHELL)
+    if key in RISKY_WHEN:
+        values, why = RISKY_WHEN[key]
+        return _(why) if value in values else ""
+    return None
 
 
 def merged(current, adding):

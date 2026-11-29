@@ -451,20 +451,41 @@ def gather():
 
 def holds(n):
     """Whether what a lost item needs is still there."""
-    if "usb" in n:
-        dev = usb_devices().get(n["usb"])
-        return dev is not None and not removable(dev)
-    if "enabled" in n:
-        return any(command_output(["systemctl", "is-enabled", u])[1].strip() in ("enabled", "static")
-                   for u in n["enabled"])
-    if "file" in n:
-        return host_path(n["file"]).exists()
-    if "lid" in n:                         # a closed lid can leave the screen's brightness control out
-        return not any("closed" in attr(d, "state") for d in listed("/proc/acpi/button/lid", r".+"))
-    if "pcrs" in n:
-        return n["pcrs"] == pcrs()
-    if "config" in n:
-        return bool(boot_options() if n["config"] == "boot-options" else shared_folders())
+    for key, still_there in NEEDS:
+        if key in n:
+            return still_there(n)
+    return device_there(n)
+
+
+def usb_there(n):
+    dev = usb_devices().get(n["usb"])
+    return dev is not None and not removable(dev)
+
+
+def service_enabled(n):
+    return any(command_output(["systemctl", "is-enabled", u])[1].strip() in ("enabled", "static")
+               for u in n["enabled"])
+
+
+def file_there(n):
+    return host_path(n["file"]).exists()
+
+
+def lid_not_closed(n):
+    """A closed lid can leave the screen's brightness control out."""
+    return not any("closed" in attr(d, "state") for d in listed("/proc/acpi/button/lid", r".+"))
+
+
+def pcrs_unchanged(n):
+    return n["pcrs"] == pcrs()
+
+
+def config_set(n):
+    return bool(boot_options() if n["config"] == "boot-options" else shared_folders())
+
+
+def device_there(n):
+    """Whether a device (named by its path) is present, is the same one, and its battery or ACPI device is there."""
     d = host_path(n["path"])
     if not d.exists() or link_name(d / "driver") in VM_DRIVERS:     # a device given to a virtual machine
         return False
@@ -475,6 +496,11 @@ def holds(n):
     status = attr(d, "status")
     present = 0x10 if n.get("battery") else 0x01           # ACPI's "battery present" and "device present" bits
     return not status.isdigit() or bool(int(status) & present)
+
+
+# What a lost item needs, by the key that says so; the first key an item has decides.
+NEEDS = (("usb", usb_there), ("enabled", service_enabled), ("file", file_there), ("lid", lid_not_closed),
+         ("pcrs", pcrs_unchanged), ("config", config_set))
 
 
 # Boot options may switch hardware or SELinux off on purpose, so a start that only changed them checks just these.
@@ -609,22 +635,27 @@ def test_args(kind):
     if rec is None or rec.get("machine") != machine():
         return NO_SAVED_LIST
     if kind in DRIVER_TESTS:
-        probe, prefix = DRIVER_TESTS[kind]
-        now = probe()
-        working = [i for k, i in now.items() if k.startswith(prefix) and k in rec["items"]]
-        if not working:
-            return NOTHING_TO_BREAK
-        # Devices whose drivers can all be blocked (a built-in one, like a basic startup screen, stays working).
-        mods = {m for i in working if all(loadable(m) for m in i["modules"]) for m in i["modules"]}
-        if not mods:
-            return BUILT_IN_DRIVERS
-        # One module_blacklist= counts (the last), so the owner's own blocks stay in it.
-        own = [m for a in read("/proc/cmdline").split() if a.startswith("module_blacklist=")
-               for m in a.split("=", 1)[1].split(",") if m]
-        return [f"module_blacklist={','.join(dict.fromkeys(own + sorted(mods)))}"]
+        return driver_test_args(kind, rec)
     if kind in SOFTWARE_TESTS:
         return [] if SOFTWARE_TESTS[kind] in rec["items"] else NOTHING_TO_BREAK
     return [] if any(f"service:{u}" in rec["items"] for u in TEST_SERVICES) else NOTHING_TO_BREAK
+
+
+def driver_test_args(kind, rec):
+    """The module_blacklist= argument a driver test needs, or an exit code: 8 nothing to break, 9 built in."""
+    probe, prefix = DRIVER_TESTS[kind]
+    now = probe()
+    working = [i for k, i in now.items() if k.startswith(prefix) and k in rec["items"]]
+    if not working:
+        return NOTHING_TO_BREAK
+    # Devices whose drivers can all be blocked (a built-in one, like a basic startup screen, stays working).
+    mods = {m for i in working if all(loadable(m) for m in i["modules"]) for m in i["modules"]}
+    if not mods:
+        return BUILT_IN_DRIVERS
+    # One module_blacklist= counts (the last), so the owner's own blocks stay in it.
+    own = [m for a in read("/proc/cmdline").split() if a.startswith("module_blacklist=")
+           for m in a.split("=", 1)[1].split(",") if m]
+    return [f"module_blacklist={','.join(dict.fromkeys(own + sorted(mods)))}"]
 
 
 def load(path=RECORD):

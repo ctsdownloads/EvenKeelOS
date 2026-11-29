@@ -107,12 +107,30 @@ def check(notify):
     except OSError as e:
         print(f"The trusted certificate list couldn't be read: {e}")
         return 1
+    alerts = expiry_alerts(trusted, mine, built_in, now)
+    removed, known = removed_alerts(mine)
+    alerts += removed
+    save_json(KNOWN, known)
+    save_json(ALERTS, alerts)
+    if notify:
+        notify_when_changed(alerts)
+    print(f"{len(trusted)} trusted certificates, {len(mine)} added here; {len(alerts)} alerts.")
+    return 0
+
+
+def expiry_alerts(trusted, mine, built_in, now):
+    """An alert for each trusted certificate that has expired or expires soon, the soonest first."""
     alerts = []
     for fp, d in sorted(trusted.items(), key=lambda kv: kv[1]["ends"]):
         ends = datetime.datetime.fromisoformat(d["ends"])
         kind = "expired" if ends <= now else "expiring" if ends - now <= SOON else None
         if kind:
             alerts.append({**d, "kind": kind, "added": fp in mine or (bool(built_in) and fp not in built_in)})
+    return alerts
+
+
+def removed_alerts(mine):
+    """(an alert for each added certificate seen before that is gone, the added certificates to remember now)"""
     known = load(KNOWN, {})
     try:
         removed_here = set(REMOVED_HERE.read_text().split())
@@ -120,29 +138,27 @@ def check(notify):
         removed_here = set()
     for fp in removed_here:
         known.pop(fp, None)     # taken out on purpose in Wheelhouse: no alert for anyone
-    for fp, d in known.items():
-        if fp not in mine:
-            alerts.append({**d, "kind": "removed", "added": True})
-    save_json(KNOWN, {**known, **mine})
-    save_json(ALERTS, alerts)
-    if notify:
-        keys = sorted(f"{a['kind']} {a['fingerprint']}" for a in alerts)
-        if not alerts:
+    alerts = [{**d, "kind": "removed", "added": True} for fp, d in known.items() if fp not in mine]
+    return alerts, {**known, **mine}
+
+
+def notify_when_changed(alerts):
+    """Show a notification when the alerts differ from the ones last shown."""
+    keys = sorted(f"{a['kind']} {a['fingerprint']}" for a in alerts)
+    if not alerts:
+        save_json(NOTIFIED, keys)
+    elif keys != load(NOTIFIED, []) and os.path.exists(NOTIFY):
+        n = len(alerts)
+        text = ngettext("{n} security certificate expired, expire within 30 days or were removed. "
+                        "Open Wheelhouse to see which.",
+                        "{n} security certificates expired, expire within 30 days or were removed. "
+                        "Open Wheelhouse to see which.", n).format(n=n)
+        r = subprocess.run([NOTIFY, "--app-name=Wheelhouse", "--icon=security-high-symbolic",
+                            _("Certificate alert"), text], capture_output=True, text=True, check=False)
+        if r.returncode == 0:       # marked as shown only once it was: tried again at the next check otherwise
             save_json(NOTIFIED, keys)
-        elif keys != load(NOTIFIED, []) and os.path.exists(NOTIFY):
-            n = len(alerts)
-            text = ngettext("{n} security certificate expired, expire within 30 days or were removed. "
-                            "Open Wheelhouse to see which.",
-                            "{n} security certificates expired, expire within 30 days or were removed. "
-                            "Open Wheelhouse to see which.", n).format(n=n)
-            r = subprocess.run([NOTIFY, "--app-name=Wheelhouse", "--icon=security-high-symbolic",
-                                _("Certificate alert"), text], capture_output=True, text=True, check=False)
-            if r.returncode == 0:       # marked as shown only once it was: tried again at the next check otherwise
-                save_json(NOTIFIED, keys)
-            else:
-                print(f"The notification couldn't be shown: {r.stderr.strip()}")
-    print(f"{len(trusted)} trusted certificates, {len(mine)} added here; {len(alerts)} alerts.")
-    return 0
+        else:
+            print(f"The notification couldn't be shown: {r.stderr.strip()}")
 
 
 def seen(fp):
