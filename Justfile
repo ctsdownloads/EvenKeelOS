@@ -8,7 +8,7 @@ export image_desc := env_var("IMAGE_DESC")
 export default_tag := env_var("DEFAULT_TAG")
 
 # The commit, when the working tree has no changes: it names the image's labels and tags.
-git_sha := `[ -z "$(git status -s)" ] && git rev-parse --short HEAD || true`
+git_sha := `if [ -z "$(git status -s 2>/dev/null)" ] && sha=$(git rev-parse --short HEAD 2>/dev/null); then echo "$sha"; fi`
 
 [private]
 default:
@@ -17,6 +17,31 @@ default:
 # Check the Justfile's syntax
 check:
     just --unstable --fmt --check -f Justfile
+
+# Save the latest code checks' report and log for this branch to ~/Downloads, if they failed
+failed-log:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    branch=$(git branch --show-current)
+    latest=$(gh run list --workflow rules.yml --branch "$branch" --limit 1 --json databaseId,conclusion \
+        --jq '.[0] | "\(.databaseId) \(.conclusion)"')
+    read -r run result <<<"$latest"
+    if [ -z "$run" ] || [ "$run" = null ]; then
+        echo "No code checks have run on $branch yet."
+        exit 0
+    fi
+    if [ "$result" != failure ]; then
+        echo "The latest code checks on $branch didn't fail (${result:-still running})."
+        exit 0
+    fi
+    gh run view "$run" --log-failed > ~/Downloads/code-checks-log-"$run".txt
+    echo "Saved ~/Downloads/code-checks-log-$run.txt"
+    if gh run download "$run" --name code-checks-report --dir ~/Downloads/code-checks-report-"$run"; then
+        echo "Saved ~/Downloads/code-checks-report-$run/"
+    else
+        echo "That run has no report file: it stopped before the code was checked, and the log says why."
+    fi
 
 # Build the image
 build $target_image=image_name $tag=default_tag:

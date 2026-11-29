@@ -9,6 +9,9 @@ from evenkeel_os_ui import _, ask, launch, say
 from evenkeel_os_packages import app_list, artcraft, boxes, common, flathub, installed, repo_apps, vpn, zoom
 
 LIST = "/usr/share/evenkeel-os/windows-apps.json"
+MIN_NAME_LENGTH = 3
+MIN_NAME_PREFIX_LENGTH = 4
+MIN_ALIAS_PREFIX_LENGTH = 5
 JUNK = ("the", "team", "software", "inc", "llc", "ltd", "limited", "corporation", "corp", "gmbh", "project",
         "foundation", "developers", "developer", "contributors", "community", "org", "labs")
 FILE_WORDS = r"(x86_64|x64|win64|win32|64bit|32bit|amd64|x86|setup|installer|install|windows|win|gui|full|offline|" \
@@ -51,20 +54,20 @@ def file_stem(path):
     n = re.sub(r"\.(exe|msi)$", "", os.path.basename(path).lower())
     n = re.sub(rf"(?<![a-z]){FILE_WORDS}(?![a-z])", "", n)
     n = re.sub(r"[^a-z]+", "", re.sub(r"v?\d+([._-]\d+)*", "", n))
-    while (end := re.search(GLUED_WORDS, n)) and end.start() >= 3:      # 'ZoomInstallerFull' -> 'zoom'
+    while (end := re.search(GLUED_WORDS, n)) and end.start() >= MIN_NAME_LENGTH:      # 'ZoomInstallerFull' -> 'zoom'
         n = n[:end.start()]
     return n
 
 
 def read_msi(path):
-    r = subprocess.run(["msiinfo", "export", path, "Property"], capture_output=True, text=True, timeout=60)
+    r = subprocess.run(["msiinfo", "export", path, "Property"], capture_output=True, text=True, timeout=60, check=False)
     props = dict(line.split("\t", 1) for line in r.stdout.splitlines() if "\t" in line)
     return {"name": props.get("ProductName", "").strip(), "maker": props.get("Manufacturer", "").strip(),
             "code": props.get("ProductCode", "").strip().lower(), "about": props.get("ARPCOMMENTS", "").strip()}
 
 
 def read_exe(path):
-    import pefile
+    import pefile  # noqa: PLC0415  # only .exe files need it
     pe = pefile.PE(path, fast_load=True)
     pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_RESOURCE"]])
     info = {}
@@ -87,7 +90,7 @@ def read_installer(path):
         if head.startswith(b"\xd0\xcf\x11\xe0"):        # MSI files are this container format
             return read_msi(path)
         return read_exe(path) if head.startswith(b"MZ") else empty
-    except Exception:       # a damaged or unusual file: identify it by its file name only
+    except Exception:       # noqa: BLE001  # a damaged or unusual file: identify it by its file name only
         return empty
 
 
@@ -124,11 +127,11 @@ def identify(path, programs, info):
     stem = file_stem(path)
     name = norm(re.sub(r"\s+-\s+https?://\S+", "", info["name"]))
     steps = [("product code", lambda p: info["code"] and info["code"] in p["codes"]),
-             ("name and maker", lambda p: len(name) >= 3 and name in p["names"]),
-             ("file name", lambda p: len(stem) >= 3 and (stem in p["names"] or stem in p["aliases"])),
+             ("name and maker", lambda p: len(name) >= MIN_NAME_LENGTH and name in p["names"]),
+             ("file name", lambda p: len(stem) >= MIN_NAME_LENGTH and (stem in p["names"] or stem in p["aliases"])),
              # the file name starts with its name or usual file name: 'AcroRdrDCx642600322110_en_US.exe'
-             ("file name", lambda p: any(len(n) >= 4 and stem.startswith(n) for n in p["names"]) or
-              any(len(a) >= 5 and stem.startswith(a) for a in p["aliases"]))]
+             ("file name", lambda p: any(len(n) >= MIN_NAME_PREFIX_LENGTH and stem.startswith(n) for n in p["names"]) or
+              any(len(a) >= MIN_ALIAS_PREFIX_LENGTH and stem.startswith(a) for a in p["aliases"]))]
     # every step is tried, so a hand-picked replacement beats an app of the same kind found by product code
     found = [(rank(p), i, -max(map(len, p["names"] or [""])), len(k), k, how)
              for i, (how, test) in enumerate(steps) for k, p in programs.items()

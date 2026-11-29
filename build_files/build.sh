@@ -39,6 +39,9 @@ gpg_home() {      # runs a command with a temporary gpg home folder: the image's
   rm -rf "$home"
   return $rc
 }
+schemas() {       # grep finding nothing but deprecation notes is fine; a schema error still stops the build
+  glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | { grep -v 'deprecated' || [ $? -eq 1 ]; }
+}
 mapfile -t pkgs < <(locked copr scottames/ghostty | tr ' ' -)
 dnf5 -y install "${pkgs[@]}" || locked_failed Ghostty
 rm -f /etc/yum.repos.d/ghostty.repo
@@ -152,8 +155,8 @@ install -Dm644 -t /usr/share/icons/hicolor/scalable/apps /ctx/branding/evenkeel-
 gtk-update-icon-cache -f /usr/share/icons/hicolor
 grep -qa evenkeel-os-wheelhouse /usr/share/icons/hicolor/icon-theme.cache \
   || fail "Wheelhouse's icon isn't in the icon cache"
-grep -qx "Icon=evenkeel-os-wheelhouse" /usr/share/applications/evenkeel-os-tools.desktop && grep -qx "Name=Wheelhouse" \
-  /usr/share/applications/evenkeel-os-tools.desktop || fail "Wheelhouse's launcher has the wrong name or icon"
+if ! { grep -qx "Icon=evenkeel-os-wheelhouse" /usr/share/applications/evenkeel-os-tools.desktop && grep -qx "Name=Wheelhouse" \
+  /usr/share/applications/evenkeel-os-tools.desktop; }; then fail "Wheelhouse's launcher has the wrong name or icon"; fi
 # The setup checklist opens once at a new user's first login.
 install -Dm644 /ctx/evenkeel-os-setup-checklist.desktop /etc/xdg/autostart/evenkeel-os-setup-checklist.desktop
 install -Dm644 /ctx/evenkeel-os-rolled-back.desktop /etc/xdg/autostart/evenkeel-os-rolled-back.desktop
@@ -205,8 +208,9 @@ install -Dm644 /ctx/samba/wsdd-evenkeel-os.conf /usr/lib/systemd/system/wsdd.ser
 install -Dm755 /ctx/samba/50-evenkeel-os-sharing /usr/lib/NetworkManager/dispatcher.d/50-evenkeel-os-sharing
 install -Dm644 /ctx/evenkeel_os_sharing.py /usr/lib/evenkeel-os/evenkeel_os_sharing.py
 for u in smb nmb wsdd; do
-  state=$(systemctl is-enabled "$u.service" 2>/dev/null || true)
-  [ "$state" = disabled ] || fail "$u.service must start off, not $state"
+  if state=$(systemctl is-enabled "$u.service" 2>/dev/null) || [ "$state" != disabled ]; then
+    fail "$u.service must be installed and start off (systemctl says: ${state:-nothing})"
+  fi
 done
 for f in /usr/bin/smbpasswd /usr/bin/smbcontrol /usr/bin/testparm /usr/sbin/setsebool /usr/sbin/avahi-daemon \
          /usr/lib/systemd/system/smb.service /usr/lib/systemd/system/wsdd.service; do
@@ -238,9 +242,12 @@ opens_in evenkeel-os-zoom-link.desktop x-scheme-handler/zoommtg x-scheme-handler
 python3 -I /ctx/check-zoom-links.py || fail 'Zoom links do not turn into the right web addresses'
 for c in distrobox podman flatpak rpm2archive pkexec zenity dnf5; do command -v "$c" >/dev/null || fail "$c is missing: Install Package File needs it"; done
 # distrobox 1.8.2.5 writes "ro:rslave", which podman rejects; the check fails when that line changes.
+# shellcheck disable=SC2016
 sed -i 's/:ro${rslave}"/:ro${rslave:+,rslave}"/' /usr/bin/distrobox-create
-grep -qF ':ro${rslave:+,rslave}"' /usr/bin/distrobox-create && ! grep -qF ':ro${rslave}"' /usr/bin/distrobox-create \
-  || fail "distrobox-create changed; check whether the ro,rslave fix is still needed"
+# shellcheck disable=SC2016
+if ! { grep -qF ':ro${rslave:+,rslave}"' /usr/bin/distrobox-create && ! grep -qF ':ro${rslave}"' /usr/bin/distrobox-create; }; then
+  fail "distrobox-create changed; check whether the ro,rslave fix is still needed"
+fi
 mkdir -p /tmp/pkgtest && (cd /tmp/pkgtest && dnf5 -q download gnome-mines openvpn solaar-udev fedora-repos-archive)
 python3 -I /ctx/check-packages.py /tmp/pkgtest || fail 'Install Package File does not read packages correctly'
 python3 -I /ctx/check-printer-drivers.py /usr/lib/evenkeel-os || fail 'printer drivers are not recognized'
@@ -441,7 +448,6 @@ install -Dm644 /ctx/flathub.flatpakrepo /usr/share/evenkeel-os/flathub.flatpakre
 install -Dm644 /ctx/evenkeel-os-flathub.service /usr/lib/systemd/system/evenkeel-os-flathub.service
 # Default apps from Flathub, installed on the first start with internet.
 install -Dm644 /ctx/flathub-apps.txt /usr/share/evenkeel-os/flathub-apps.txt
-# Resources, the Logo Menu's system monitor, is one of them.
 grep -qx net.nokyan.Resources /usr/share/evenkeel-os/flathub-apps.txt || fail "Resources (net.nokyan.Resources) is not in the Flathub apps list, so the Logo Menu's system monitor would be missing"
 install -Dm755 /ctx/evenkeel-os-flathub-apps /usr/libexec/evenkeel-os-flathub-apps
 systemctl disable flatpak-add-fedora-repos.service
@@ -459,18 +465,19 @@ install -Dm644 /ctx/rpmfusion-free.repo /usr/share/evenkeel-os/rpmfusion-free.re
 install -Dm644 /ctx/rpmfusion-free-updates.repo /usr/share/evenkeel-os/rpmfusion-free-updates.repo
 [ -s "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-$(rpm -E %fedora)" ] || fail 'the RPM Fusion signing key is missing'
 # Test-run both codec swaps so a new Fedora can't ship them broken.
+# shellcheck source=build_files/evenkeel-os-codecs-lib.sh
 ( . /ctx/evenkeel-os-codecs-lib.sh   # subshell: keeps its PATH and umask to itself
   keys_before=$(rpm -qa gpg-pubkey --qf '%{VERSION}\n')
   cp /usr/share/evenkeel-os/rpmfusion-free.repo /usr/share/evenkeel-os/rpmfusion-free-updates.repo /etc/yum.repos.d/
   swap_ok=1
-  read -ra free_now <<< "$(present $FREE)"
+  read -ra free_now <<< "$(present "${FREE[@]}")"
   dnf5 -y --setopt=tsflags=test --setopt=clean_requirements_on_remove=0 'do' \
     --action=remove "${free_now[@]}" \
-    --action=install --from-repo=rpmfusion-free,rpmfusion-free-updates $FULL || swap_ok=0
+    --action=install --from-repo=rpmfusion-free,rpmfusion-free-updates "${FULL[@]}" || swap_ok=0
   rm -f /etc/yum.repos.d/rpmfusion-free.repo /etc/yum.repos.d/rpmfusion-free-updates.repo
   # Same test for Web video only.
   web_ok=1
-  rpm -q $STAND_IN >/dev/null && dnf5 -y --setopt=tsflags=test 'do' --action=remove $STAND_IN --action=install $WEB \
+  rpm -q "$STAND_IN" >/dev/null && dnf5 -y --setopt=tsflags=test 'do' --action=remove "$STAND_IN" --action=install "${WEB[@]}" \
     || web_ok=0
   for k in $(rpm -qa gpg-pubkey --qf '%{VERSION}\n'); do
     grep -qx "$k" <<<"$keys_before" || rpmkeys --delete "$k"
@@ -483,9 +490,9 @@ systemctl enable evenkeel-os-flathub.service evenkeel-os-flatpak-apps.service ev
 install -Dm644 /ctx/branding/wallpaper.png /usr/share/backgrounds/evenkeel-os/wallpaper.png  # the default before Nov 16, 2026
 install -Dm644 -t /usr/share/backgrounds/evenkeel-os /ctx/branding/wallpapers/*.jpg
 install -Dm644 /ctx/branding/evenkeel-os.xml /usr/share/gnome-background-properties/evenkeel-os.xml
-for f in $(grep -o '/usr/share/backgrounds/[^<]*' /usr/share/gnome-background-properties/evenkeel-os.xml); do
+while IFS= read -r f; do
   [ -s "$f" ] || fail "Settings lists the wallpaper $f, which is missing"
-done
+done < <(grep -o '/usr/share/backgrounds/[^<]*' /usr/share/gnome-background-properties/evenkeel-os.xml)
 [ "$(grep -c '<filename-dark>' /usr/share/gnome-background-properties/evenkeel-os.xml)" = 7 ] \
   || fail "not every wallpaper has a night picture for dark mode"
 # New users' picture: the logo (AccountsService uses ~/.face); also offered in Settings, Users.
@@ -501,7 +508,7 @@ install -Dm644 /ctx/zz-evenkeel-os-no-tour.gschema.override /usr/share/glib-2.0/
 install -Dm644 /ctx/zz-evenkeel-os-desktop.gschema.override /usr/share/glib-2.0/schemas/zz-evenkeel-os-desktop.gschema.override
 install -Dm644 /ctx/zz-evenkeel-os-login.gschema.override /usr/share/glib-2.0/schemas/zz-evenkeel-os-login.gschema.override
 install -Dm644 /ctx/branding/evenkeel-os-gdm-logo.png /usr/share/pixmaps/evenkeel-os-gdm-logo.png
-glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | { grep -v 'deprecated' || true; }
+schemas
 got=$(GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri)
 [ "$got" = "'file:///usr/share/backgrounds/evenkeel-os/main-day.jpg'" ] || fail "the default wallpaper is $got, not the EvenKeelOS one"
 got=$(GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri-dark)
@@ -565,7 +572,7 @@ gnome_shell=$(rpm -q --qf '%{VERSION}' gnome-shell | cut -d. -f1)
 grep -q "\"$gnome_shell\"" /usr/share/gnome-shell/extensions/logomenu@aryan_k/metadata.json || fail "Logo Menu does not support GNOME $gnome_shell"
 install -Dm644 /ctx/branding/logo-EvenKeel-mark.svg /usr/share/evenkeel-os/logo-menu-icon.svg
 install -Dm644 /ctx/evenkeel-os-logo-menu.dconf /etc/dconf/db/distro.d/50-evenkeel-os-logo-menu
-command -v bazaar >/dev/null && command -v ghostty >/dev/null || fail "Logo Menu's software center (bazaar) or terminal (ghostty) is missing"
+if ! { command -v bazaar >/dev/null && command -v ghostty >/dev/null; }; then fail "Logo Menu's software center (bazaar) or terminal (ghostty) is missing"; fi
 
 # Windows-style layout: Dash to Panel (from Fedora's build archive, signature checked) and ArcMenu, at locked versions.
 read -r _ d2p < <(locked fedora gnome-shell-extension-dash-to-panel)
@@ -581,7 +588,7 @@ dnf5 -y install /tmp/dash-to-panel.rpm
 rm /tmp/dash-to-panel.rpm
 [ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' gnome-shell-extension-dash-to-panel)" = "$d2p" ] || locked_failed "Dash to Panel"
 extension arcmenu@arcmenu.com org.gnome.shell.extensions.arcmenu.gschema.xml
-glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | { grep -v 'deprecated' || true; }
+schemas
 for e in arcmenu@arcmenu.com dash-to-panel@jderose9.github.com; do
   grep -q "\"$gnome_shell\"" "/usr/share/gnome-shell/extensions/$e/metadata.json" || fail "$e does not support GNOME $gnome_shell"
 done
@@ -654,7 +661,6 @@ install -Dm644 /ctx/evenkeel-os-no-bootc.tuned.conf /usr/lib/tuned/profiles/even
 printf '%s\n' evenkeel-os-no-bootc > /etc/tuned/post_loaded_profile
 python3 -I /ctx/check-tuned.py
 
-# Check fingerprint login is on.
 authselect current | grep -qw with-fingerprint || fail "authselect does not have with-fingerprint, so GNOME would not offer fingerprint login"
 grep -qw pam_fprintd.so /etc/pam.d/system-auth || fail "pam_fprintd is not in the PAM stack, so fingerprint would not be used"
 [ "$(systemctl is-enabled fprintd.service)" = enabled ] || fail "fprintd is not enabled, so it would not be running at login"
@@ -675,8 +681,9 @@ grep -qi '^about=.*fedora' "$ffdist" && fail "Firefox's About window still says 
 install -Dm644 /ctx/fastfetch-logo.txt /usr/share/evenkeel-os/fastfetch-logo.txt
 install -Dm644 /ctx/fastfetch-config.jsonc /etc/xdg/fastfetch/config.jsonc
 out=$(HOME=/tmp fastfetch --pipe false -s OS 2>&1)
-printf '%s' "$out" | grep -qF '_____________________' && printf '%s' "$out" | grep -qF 'EvenKeelOS' \
-  || fail "fastfetch does not show the EvenKeelOS logo: $(head -5 <<<"$out")"
+if ! { printf '%s' "$out" | grep -qF '_____________________' && printf '%s' "$out" | grep -qF 'EvenKeelOS'; }; then
+  fail "fastfetch does not show the EvenKeelOS logo: $(head -5 <<<"$out")"
+fi
 
 # EvenKeelOS's own translations (po/): message files, plus the translated names in its launchers and password prompts.
 while read -r lang; do
@@ -694,7 +701,10 @@ done
 # Dash to Panel, ArcMenu, Logo Menu, Bazaar and Ghostty: their makers' translations, with ours filling the gaps.
 bash /ctx/install-app-translations.sh /ctx/po
 langs=$(grep -c . /ctx/po/LINGUAS)
-[ "$(ls /usr/share/locale/*/LC_MESSAGES/evenkeel-os.mo | wc -l)" -eq "$langs" ] \
+shopt -s nullglob
+mo=(/usr/share/locale/*/LC_MESSAGES/evenkeel-os.mo)
+shopt -u nullglob
+[ "${#mo[@]}" -eq "$langs" ] \
   || fail "not every language in po/LINGUAS has its messages"
 grep -q '^Name\[de\]=' /usr/share/applications/evenkeel-os-tools.desktop \
   || fail "the launchers have no translated names"

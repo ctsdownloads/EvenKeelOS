@@ -5,6 +5,8 @@ import subprocess
 import sys
 import tempfile
 
+FINGERPRINT_LENGTH = 40
+
 
 def key_id(key_file):
     """The 16-character key ID rpm shows for packages signed by this key."""
@@ -12,7 +14,7 @@ def key_id(key_file):
         out = subprocess.run(["gpg", "--batch", "--show-keys", "--with-colons", key_file], capture_output=True,
                              text=True, check=True, env={**os.environ, "GNUPGHOME": home}).stdout
     fingerprints = [line.split(":")[9] for line in out.splitlines() if line.startswith("fpr:")]
-    if len(fingerprints) != 1 or len(fingerprints[0]) != 40:
+    if len(fingerprints) != 1 or len(fingerprints[0]) != FINGERPRINT_LENGTH:
         sys.exit(f"ERROR: {key_file} is not one signing key")
     return fingerprints[0][-16:].lower()
 

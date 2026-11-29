@@ -21,7 +21,7 @@ def box_version(kind, name):
         cmd = f"rpm -q --qf '{RPM_VERSION}' {shlex.quote(name)}"
     else:
         cmd = f"dpkg-query -W -f='${{db:Status-Status}} ${{Version}}' {shlex.quote(name)}"
-    r = subprocess.run(boxes.in_box(box, "sh", "-c", cmd), capture_output=True, text=True)
+    r = subprocess.run(boxes.in_box(box, "sh", "-c", cmd), capture_output=True, text=True, check=False)
     out = r.stdout.strip()
     if r.returncode != 0 or not out:
         return ""
@@ -32,7 +32,7 @@ def box_version(kind, name):
 
 
 def host_version(name):
-    r = subprocess.run(["rpm", "-q", "--qf", RPM_VERSION, name], capture_output=True, text=True)
+    r = subprocess.run(["rpm", "-q", "--qf", RPM_VERSION, name], capture_output=True, text=True, check=False)
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
@@ -42,16 +42,16 @@ def compare(kind, a, b):
         return 0
     if kind == "rpm":
         lua = f"%{{lua: print(rpm.vercmp('{a}', '{b}'))}}"
-        r = subprocess.run(["rpm", "--eval", lua], capture_output=True, text=True)
+        r = subprocess.run(["rpm", "--eval", lua], capture_output=True, text=True, check=False)
         try:
             return max(-1, min(1, int(r.stdout.strip())))
         except ValueError:
             return 0
     box = common.BOXES["deb"]["name"]
-    for op, res in (("lt", -1), ("gt", 1)):
+    for op, outcome in (("lt", -1), ("gt", 1)):
         cmp = boxes.in_box(box, "dpkg", "--compare-versions", a, op, b)
-        if subprocess.run(cmp, capture_output=True).returncode == 0:
-            return res
+        if subprocess.run(cmp, capture_output=True, check=False).returncode == 0:
+            return outcome
     return 0
 
 
@@ -67,7 +67,8 @@ def system_requested():
 
 
 def flatpak_installed(app_id):
-    return bool(app_id) and subprocess.run(["flatpak", "info", app_id], capture_output=True).returncode == 0
+    return bool(app_id) and subprocess.run(["flatpak", "info", app_id], capture_output=True,
+                                           check=False).returncode == 0
 
 
 def norm_name(s):
@@ -129,7 +130,7 @@ def already_installed(pkg, info, title):
             return False, "", 1
         return True, "system-update", 0
 
-    # 2. In its box
+    # 2. Installed in the box for this kind of file
     bv = box_version(pkg.kind, pkg.name)
     if bv:
         mine = next((r for r in records if r["where"] == ours and r["package"] == pkg.name),

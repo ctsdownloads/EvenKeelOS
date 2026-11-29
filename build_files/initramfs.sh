@@ -6,7 +6,6 @@ kvers=(/usr/lib/modules/*/)
 [ "${#kvers[@]}" -eq 1 ] || { echo "ERROR: expected exactly one kernel, found ${#kvers[@]}"; exit 1; }
 KVER=$(basename "${kvers[0]}")
 IMG=/usr/lib/modules/$KVER/initramfs.img
-# A kernel updated during the build has no initramfs yet.
 if [ -f "$IMG" ]; then mode=$(stat -c %a "$IMG"); else mode=600; echo "no initramfs yet for $KVER (kernel updated during the build), making one"; fi
 
 # Blank logos instead of generic-logos' mascot.

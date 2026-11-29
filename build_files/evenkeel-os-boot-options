@@ -35,7 +35,7 @@ def change(settings):
     mine = [s for s in settings if s not in before or s in bootopts.added()]
     cmd = ["/usr/bin/rpm-ostree", "kargs", "--unchanged-exit-77"]
     cmd += [f"--delete-if-present={s}" for s in out] + [f"--append-if-missing={s}" for s in settings]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if r.returncode not in (0, 77):
         fail(_("The boot options didn't change: {reason}").format(reason=" ".join((r.stderr or r.stdout).split())))
     save_json(bootopts.STATE, {"options": mine})

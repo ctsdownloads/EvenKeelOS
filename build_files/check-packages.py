@@ -5,13 +5,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_expect import expect, problems  # noqa: E402
+
 folder = Path(sys.argv[1])
-problems = []
-
-
-def expect(ok, problem):
-    if not ok:
-        problems.append(problem)
 
 
 def check(name):

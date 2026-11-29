@@ -1,9 +1,11 @@
 #!/usr/bin/bash
 # Root checks of the trial check, run by boot-check through sudo in the test copy only; each break is put back.
+# shellcheck disable=SC2329 # its check functions are called through wait_for
 set -uo pipefail
 
 # shellcheck source=boot_test/check-lib.sh
 . /usr/libexec/evenkeel-os-boot-check-lib.sh
+indent() { sed 's/^/  /'; }
 H=/usr/libexec/evenkeel-os-health
 REC=/var/lib/evenkeel-os/health-record.json
 started() {
@@ -18,7 +20,7 @@ broken() {
   if [ "$rc" -eq 1 ] && grep -qF "Stopped working: $2" <<<"$out"; then pass "the trial check catches $1"
   else
     fail "the trial check doesn't catch $1"
-    sed 's/^/  /' <<<"$out"
+    indent <<<"$out"
   fi
 }
 
@@ -31,7 +33,7 @@ else fail "the list of what works wasn't saved: $out"; fi
 if out=$("$H" compare --no-wait 2>&1); then pass "a working computer passes the trial check"
 else
   fail "a working computer fails the trial check"
-  sed 's/^/  /' <<<"$out"
+  indent <<<"$out"
 fi
 
 # A made-up item that's missing must count as broken.
@@ -58,7 +60,7 @@ systemctl start cups.socket cups.path
 if out=$("$H" compare --no-wait 2>&1); then pass "everything put back passes the trial check again"
 else
   fail "the computer still fails the trial check after putting things back"
-  sed 's/^/  /' <<<"$out"
+  indent <<<"$out"
 fi
 systemctl stop evenkeel-os-boot-test-ns.service
 exit "$failed"

@@ -25,16 +25,17 @@ def enabled():
 
 def main():
     now = enabled()
-    if len(sys.argv) == 1:
-        print("windows" if set(LAYOUTS["windows"]) <= set(now) else "current")
-        return
-    if len(sys.argv) != 2 or sys.argv[1] not in LAYOUTS:
-        sys.exit(__doc__)
-    # Keep any extensions the user turned on themselves.
-    new = [uuid for uuid in now if uuid not in OURS] + LAYOUTS[sys.argv[1]]
-    subprocess.run(["gsettings", "set", *KEY, str(new)], check=True)
-    # Translators: {layout} is a layout keyword that stays English: windows or current
-    print(_("Layout set to {layout}. Log out and back in to finish.").format(layout=sys.argv[1]))
+    match sys.argv[1:]:
+        case []:
+            print("windows" if set(LAYOUTS["windows"]) <= set(now) else "current")
+        case [layout] if layout in LAYOUTS:
+            # Keep any extensions the user turned on themselves.
+            new = [uuid for uuid in now if uuid not in OURS] + LAYOUTS[layout]
+            subprocess.run(["gsettings", "set", *KEY, str(new)], check=True)
+            # Translators: {layout} is a layout keyword that stays English: windows or current
+            print(_("Layout set to {layout}. Log out and back in to finish.").format(layout=layout))
+        case _:
+            sys.exit(__doc__)
 
 
 if __name__ == "__main__":

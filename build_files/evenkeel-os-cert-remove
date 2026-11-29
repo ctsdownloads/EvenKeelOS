@@ -41,12 +41,10 @@ def fingerprints(data):
     return [hashlib.sha256(d).hexdigest() for d in ders]
 
 
-def main(argv):
-    if len(argv) != 3 or not NAME.fullmatch(argv[1]) or not FINGERPRINT.fullmatch(argv[2]):
-        fail(__doc__, 2)
+def remove(name, fingerprint):
     if os.geteuid() != 0:
         fail("This helper runs as root, through polkit.", 2)
-    p = ANCHORS / argv[1]
+    p = ANCHORS / name
     try:
         before = os.lstat(p)    # the type first: a device or pipe is never opened
     except FileNotFoundError:
@@ -66,7 +64,7 @@ def main(argv):
     # Several certificates in one file all go with it, the good ones too: that's for a person to decide.
     if found is None or len(found) != 1:
         fail("That file holds more than one certificate, or one Wheelhouse can't check.", 3)
-    if found[0] != argv[2]:
+    if found[0] != fingerprint:
         fail("That file no longer holds the certificate you confirmed; nothing was removed.", 3)
     now = os.lstat(p)
     if (now.st_dev, now.st_ino) != (before.st_dev, before.st_ino):
@@ -74,9 +72,17 @@ def main(argv):
     p.unlink()
     REMOVED.parent.mkdir(parents=True, exist_ok=True)
     with open(REMOVED, "a") as f:
-        f.write(argv[2] + "\n")
+        f.write(fingerprint + "\n")
     REMOVED.chmod(0o644)
-    sys.exit(subprocess.run(["/usr/bin/update-ca-trust", "extract"]).returncode)
+    sys.exit(subprocess.run(["/usr/bin/update-ca-trust", "extract"], check=False).returncode)
+
+
+def main(argv):
+    match argv[1:]:
+        case [name, fingerprint] if NAME.fullmatch(name) and FINGERPRINT.fullmatch(fingerprint):
+            remove(name, fingerprint)
+        case _:
+            fail(__doc__, 2)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ import evenkeel_os_health as health  # noqa: E402
 
 
 def busy():
-    return any(subprocess.run(["systemctl", "is-active", "--quiet", u]).returncode == 0
+    return any(subprocess.run(["systemctl", "is-active", "--quiet", u], check=False).returncode == 0
                for u in ("uupd.service", "uupd-manual.service"))
 
 
@@ -35,7 +35,7 @@ def newer(names=(), repos=()):
     if repos:
         cmd.append("--repo=" + ",".join(repos))
     try:
-        r = subprocess.run(cmd + list(names), capture_output=True, text=True, timeout=1800)
+        r = subprocess.run(cmd + list(names), capture_output=True, text=True, timeout=1800, check=False)
     except subprocess.TimeoutExpired:
         print("The download sources didn't answer in time.")
         return None
@@ -71,7 +71,7 @@ def main():
     print("Newer versions: " + ", ".join(sorted(found)), flush=True)
     if busy():
         return 0
-    return subprocess.run(["rpm-ostree", "upgrade"]).returncode
+    return subprocess.run(["rpm-ostree", "upgrade"], check=False).returncode
 
 
 if __name__ == "__main__":

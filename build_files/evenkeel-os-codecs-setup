@@ -17,7 +17,7 @@ case "$1" in
 esac
 
 if [ "$1" = skip ] && ! window_open; then
-  echo "$(gettext "The one-time setup window is already closed.")"
+  gettext "The one-time setup window is already closed."; echo
   exit 3
 fi
 

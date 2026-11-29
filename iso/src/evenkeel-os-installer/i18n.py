@@ -20,7 +20,7 @@ _current = "en_US.UTF-8"
 
 def use(loc):
     """Show the installer in a locale such as "pt_BR.UTF-8"; English where there is no translation."""
-    global _now, _current
+    global _now, _current  # noqa: PLW0603  # the language every screen reads
     _now = gettext.translation(DOMAIN, languages=[loc], fallback=True)
     _current = loc
 

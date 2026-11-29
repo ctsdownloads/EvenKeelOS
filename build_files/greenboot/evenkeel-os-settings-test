@@ -17,6 +17,8 @@ import evenkeel_os_health as health  # noqa: E402
 from evenkeel_os_ui import fail  # noqa: E402
 
 SETTINGS = "/usr/libexec/evenkeel-os-settings"
+NO_SAVED_COPY = 7
+STOPPED_PARTWAY = 10
 # Starts greenboot's retry counter, so a start that hangs before the checks still counts (see start_counter).
 ARM = ["/usr/libexec/evenkeel-os-boot-writable", "/usr/bin/grub2-editenv", "/boot/grub2/grubenv", "set",
        "boot_counter=1"]
@@ -27,7 +29,7 @@ def check_ready():
     code, why, ds = health.test_refusal()
     if code:
         fail(why, code)
-    if len(ds) < 2:
+    if len(ds) <= 1:
         fail("There's no earlier version to fall back to.", 8)
     # After Undo or a boot menu pick, the restart starts another version, so nothing would be tested.
     if not ds[0].get("booted"):
@@ -36,7 +38,7 @@ def check_ready():
     fallback = ds[1].get("checksum", "")
     if not re.fullmatch(r"[0-9a-f]{64}", fallback) or subprocess.run(
             ["/usr/bin/ostree", "ls", "--repo=/ostree/repo", fallback, "/usr/libexec/evenkeel-os-settings"],
-            capture_output=True).returncode != 0:
+            capture_output=True, check=False).returncode != 0:
         fail("The earlier version doesn't have the settings repair.", 11)
     if not os.path.ismount("/boot"):
         fail("/boot isn't mounted.")
@@ -48,17 +50,17 @@ def main(argv):
     if os.geteuid() != 0:
         fail("This helper runs as root, through polkit.", 2)
     check_ready()
-    rc = subprocess.run([SETTINGS, "fresh"]).returncode
+    rc = subprocess.run([SETTINGS, "fresh"], check=False).returncode
     if rc != 0:
-        sys.exit(7 if rc == 7 else 1)
-    if subprocess.run(["/usr/bin/unshare", "--mount", "--propagation", "private", *ARM]).returncode != 0:
+        sys.exit(NO_SAVED_COPY if rc == NO_SAVED_COPY else 1)
+    if subprocess.run(["/usr/bin/unshare", "--mount", "--propagation", "private", *ARM], check=False).returncode != 0:
         fail("The retry counter couldn't be started; nothing was deleted.")
-    rc = subprocess.run([SETTINGS, "test-delete"]).returncode
-    if rc == 10:
+    rc = subprocess.run([SETTINGS, "test-delete"], check=False).returncode
+    if rc == STOPPED_PARTWAY:
         fail("Deleting stopped partway: some settings are already deleted. Restart now.", 10)
     if rc != 0:
-        fail("The settings weren't deleted.", 7 if rc == 7 else 1)
-    if subprocess.run(["/usr/bin/systemctl", "reboot"]).returncode != 0:
+        fail("The settings weren't deleted.", NO_SAVED_COPY if rc == NO_SAVED_COPY else 1)
+    if subprocess.run(["/usr/bin/systemctl", "reboot"], check=False).returncode != 0:
         fail("The settings are deleted, but the restart didn't start. Restart now.", 10)
     sys.exit(0)
 

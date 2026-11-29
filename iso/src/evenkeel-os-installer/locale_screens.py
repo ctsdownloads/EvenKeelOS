@@ -13,6 +13,7 @@ from i18n import _, N_
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_network as net  # noqa: E402
 
+CLOCK_MODE_ROWS = 2
 MONTHS = [N_("January"), N_("February"), N_("March"), N_("April"), N_("May"), N_("June"), N_("July"),
           N_("August"), N_("September"), N_("October"), N_("November"), N_("December")]
 
@@ -63,12 +64,12 @@ class LanguageScreen(screens.ListScreen):
                 if not self.c.locale.startswith(self.lang + "_"):
                     self.c.locale = options[0][0]
                 i18n.use(self.c.locale)
-                self.choose(to_chosen=True)
+                self.redraw_list(to_chosen=True)
                 return
         else:
             self.c.locale = data.locales(self.lang)[i][0]
         i18n.use(self.c.locale)
-        self.choose()
+        self.redraw_list()
 
     def status(self):
         return _("Chosen: {name}.").format(name=i18n.language(self.c.locale))
@@ -107,7 +108,7 @@ class KeyboardScreen(screens.ListScreen):
         else:
             self.c.layouts.append(k)
         self.c.layouts_chosen_by_hand = True
-        self.choose()
+        self.redraw_list()
 
     def status(self):
         return _("Chosen: {names}.").format(names=", ".join(data.keyboard_name(k) for k in self.c.layouts))
@@ -147,7 +148,7 @@ class BootKeyboardScreen(screens.ListScreen):
             self.c.boot_layout = None if i == 0 else self.order[i - 1]
         else:
             self.c.boot_layout = self.order[i]
-        self.choose()
+        self.redraw_list()
 
     def status(self):
         k = self.c.boot_layout or self.c.layouts[0]
@@ -213,12 +214,12 @@ class NetworkScreen(screens.ListScreen):
                          _("{network} couldn't be saved as {place}. EvenKeelOS asks again at the "
                            "first login.").format(network=network.name, place=place))
             self.placing = None
-            self.choose()
+            self.redraw_list()
             return
         self.chosen = self.wifi[i]
         if self.chosen["secured"]:
             self.password.set_text("")
-            self.choose()
+            self.redraw_list()
             self.password.grab_focus()
         else:
             self.connect_wifi()
@@ -236,7 +237,7 @@ class NetworkScreen(screens.ListScreen):
         if self.chosen["secured"]:
             args += ["password", self.password.get_text()]
         self.busy = _("Connecting to {network}...").format(network=ssid)
-        self.choose()
+        self.redraw_list()
         proc = Gio.Subprocess.new(args, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE)
         proc.wait_check_async(None, self._connected, ssid)
 
@@ -253,7 +254,7 @@ class NetworkScreen(screens.ListScreen):
                 self.placing = next((n for n in joined if n.name == ssid), joined[0] if joined else None)
             self.chosen = None
         self.wired, self.wifi = data.network()
-        self.choose()
+        self.redraw_list()
 
     def ready(self):
         return not self.placing      # pick a place, or Back to leave it for the first login
@@ -261,11 +262,11 @@ class NetworkScreen(screens.ListScreen):
     def go_back(self):
         if self.placing:       # not answered here: the installed system asks at the first login
             self.placing = None
-            self.choose()
+            self.redraw_list()
             return True
         if self.chosen:
             self.chosen, self.busy = None, ""
-            self.choose()
+            self.redraw_list()
             return True
         return False
 
@@ -317,14 +318,14 @@ class TimeZoneScreen(screens.ListScreen):
             self.c.timezone = None
         else:
             self.region = self.regions[i - 1]
-            self.choose(to_chosen=True)
+            self.redraw_list(to_chosen=True)
             return
-        self.choose()
+        self.redraw_list()
 
     def go_back(self):
         if self.region:
             self.region = None
-            self.choose(to_chosen=True)
+            self.redraw_list(to_chosen=True)
             return True
         return False
 
@@ -337,14 +338,14 @@ class DateTimeScreen(screens.ListScreen):
     title = N_("Date and time")
     step = N_("Date and time")
     first_stage = "main"
-    FIELDS = ["Year", "Month", "Day", "Hour", "Minute"]         # also the stage names; shown through FIELD_NAMES
-    FIELD_NAMES = {"Year": N_("Year"), "Month": N_("Month"), "Day": N_("Day"), "Hour": N_("Hour"),
-                   "Minute": N_("Minute")}
-    FIELD_INTROS = {"Year": N_("Pick the year. Back keeps it as it is."),
-                    "Month": N_("Pick the month. Back keeps it as it is."),
-                    "Day": N_("Pick the day. Back keeps it as it is."),
-                    "Hour": N_("Pick the hour. Back keeps it as it is."),
-                    "Minute": N_("Pick the minute. Back keeps it as it is.")}
+    FIELDS = ["year", "month", "day", "hour", "minute"]         # also the stage names; shown through FIELD_NAMES
+    FIELD_NAMES = {"year": N_("Year"), "month": N_("Month"), "day": N_("Day"), "hour": N_("Hour"),
+                   "minute": N_("Minute")}
+    FIELD_INTROS = {"year": N_("Pick the year. Back keeps it as it is."),
+                    "month": N_("Pick the month. Back keeps it as it is."),
+                    "day": N_("Pick the day. Back keeps it as it is."),
+                    "hour": N_("Pick the hour. Back keeps it as it is."),
+                    "minute": N_("Pick the minute. Back keeps it as it is.")}
 
     def build(self):
         self.server = Adw.EntryRow()
@@ -370,13 +371,13 @@ class DateTimeScreen(screens.ListScreen):
 
     def values(self):
         t = self.c.manual_time
-        if self.stage == "Year":
+        if self.stage == "year":
             return [str(y) for y in range(t.year - 1, t.year + 5)]
-        if self.stage == "Month":
+        if self.stage == "month":
             return MONTHS
-        if self.stage == "Day":
+        if self.stage == "day":
             return [str(d) for d in range(1, calendar.monthrange(t.year, t.month)[1] + 1)]
-        if self.stage == "Hour":
+        if self.stage == "hour":
             return [f"{h:02d}" for h in range(24)]
         return [f"{m:02d}" for m in range(60)]
 
@@ -384,14 +385,14 @@ class DateTimeScreen(screens.ListScreen):
         t = self.c.manual_time
         if self.stage == "servers":
             return [(s, "", False) for s in self.c.time_servers]
-        now = {"Year": str(t.year), "Month": MONTHS[t.month - 1], "Day": str(t.day), "Hour": f"{t.hour:02d}",
-               "Minute": f"{t.minute:02d}"}
+        now = {"year": str(t.year), "month": MONTHS[t.month - 1], "day": str(t.day), "hour": f"{t.hour:02d}",
+               "minute": f"{t.minute:02d}"}
         if self.stage in self.FIELDS:
-            return [(_(v) if self.stage == "Month" else v, "", v == now[self.stage]) for v in self.values()]
+            return [(_(v) if self.stage == "month" else v, "", v == now[self.stage]) for v in self.values()]
         out = [(_("Automatic"), _("From time servers on the internet (recommended)"), self.c.time_automatic),
                (_("Set it myself"), "", not self.c.time_automatic)]
         if not self.c.time_automatic:
-            out += [(_(self.FIELD_NAMES[f]), _(now[f]) if f == "Month" else now[f], False) for f in self.FIELDS]
+            out += [(_(self.FIELD_NAMES[f]), _(now[f]) if f == "month" else now[f], False) for f in self.FIELDS]
         return out
 
     def refresh(self, to_chosen=True):
@@ -404,22 +405,22 @@ class DateTimeScreen(screens.ListScreen):
             del self.c.time_servers[i]
         elif self.stage in self.FIELDS:
             v = self.values()[i]
-            if self.stage in ("Year", "Month"):         # the day is kept, or made the month's last day
-                year, month = (int(v), t.month) if self.stage == "Year" else (t.year, i + 1)
+            if self.stage in ("year", "month"):         # the day is kept, or made the month's last day
+                year, month = (int(v), t.month) if self.stage == "year" else (t.year, i + 1)
                 t = t.replace(year=year, month=month, day=min(t.day, calendar.monthrange(year, month)[1]))
-            elif self.stage == "Day":
+            elif self.stage == "day":
                 t = t.replace(day=int(v))
-            elif self.stage == "Hour":
+            elif self.stage == "hour":
                 t = t.replace(hour=int(v))
             else:
                 t = t.replace(minute=int(v))
             self.c.manual_time = t
             self.stage = "main"
-        elif i < 2:
+        elif i < CLOCK_MODE_ROWS:
             self.c.time_automatic = i == 0
         else:
-            self.stage = self.FIELDS[i - 2]
-        self.choose(to_chosen=self.stage != "main")
+            self.stage = self.FIELDS[i - CLOCK_MODE_ROWS]
+        self.redraw_list(to_chosen=self.stage != "main")
 
     def actions(self):
         if self.stage == "servers":
@@ -430,7 +431,7 @@ class DateTimeScreen(screens.ListScreen):
 
     def open_servers(self):
         self.stage = "servers"
-        self.choose(to_chosen=True)
+        self.redraw_list(to_chosen=True)
         self.server.grab_focus()
 
     def add_server(self):
@@ -438,7 +439,7 @@ class DateTimeScreen(screens.ListScreen):
         if re.fullmatch(r"[a-z0-9.-]+", name) and name not in self.c.time_servers:
             self.c.time_servers.append(name)
             self.server.set_text("")
-        self.choose()
+        self.redraw_list()
 
     def ready(self):
         return self.stage == "main"
@@ -464,7 +465,7 @@ class ClockScreen(screens.ListScreen):
 
     def pick(self, i):
         self.c.clock_24 = i == 1
-        self.choose()
+        self.redraw_list()
 
     def status(self):
         return _("Chosen: {name}.").format(name=next(t for t, _x, chosen in self.items() if chosen))

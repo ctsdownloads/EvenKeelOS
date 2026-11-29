@@ -50,12 +50,12 @@ def serve(server):
 def ask(args, answer, stdin=""):
     answers.append(answer)
     r = subprocess.run([program, *args], input=stdin, capture_output=True, text=True,
-                       env={**os.environ, "EVENKEEL_OS_PANEL": sock}, timeout=20)
+                       env={**os.environ, "EVENKEEL_OS_PANEL": sock}, timeout=20, check=False)
     return r.returncode, r.stdout
 
 
-with tempfile.TemporaryDirectory() as tmp:
-    sock = os.path.join(tmp, "dialogs")
+with tempfile.TemporaryDirectory() as work_dir:
+    sock = os.path.join(work_dir, "dialogs")
     server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     server.bind(sock)
     server.listen(4)
@@ -87,11 +87,11 @@ with tempfile.TemporaryDirectory() as tmp:
     ]
     answers.clear()
     # Wheelhouse closed: the tool gets a window of its own from zenity, as before
-    Path(tmp, "zenity").write_text('#!/bin/sh\necho "zenity $*"\n')
-    Path(tmp, "zenity").chmod(0o755)
+    Path(work_dir, "zenity").write_text('#!/bin/sh\necho "zenity $*"\n')
+    Path(work_dir, "zenity").chmod(0o755)
     r = subprocess.run([program, "--info", "--text=x"], capture_output=True, text=True, timeout=20,
-                       env={**os.environ, "EVENKEEL_OS_PANEL": os.path.join(tmp, "gone"),
-                            "PATH": f"{tmp}:{os.environ.get('PATH', '')}"})
+                       env={**os.environ, "EVENKEEL_OS_PANEL": os.path.join(work_dir, "gone"),
+                            "PATH": f"{work_dir}:{os.environ.get('PATH', '')}"}, check=False)
     checks.append(("Wheelhouse closed", (r.returncode, r.stdout), (0, "zenity --info --text=x\n")))
     for name, got, want in checks:
         if got != want:

@@ -19,7 +19,7 @@ def check(path):
                       "apps": list(info["apps"]), "bins": info["bins"], "rules": list(info["safe_rules"]),
                       "rules_only": info["rules_only"], "source_only": info["source_only"],
                       "needs_root": info["needs_root"],
-                      "sources": [n for _, n, on in info["sources"] if on], "needs_system": info["blocking"],
+                      "sources": [n for _id, n, on in info["sources"] if on], "needs_system": info["blocking"],
                       "wont_work_in_box": info["notes"]}, indent=1))
     return 0
 
@@ -84,10 +84,17 @@ def doing_now():
         return _("Install Package File")
 
 
+def valid_command(args):
+    match args:
+        case ["check" | "windows" | "check-windows" | "zoom", _, *_]:
+            return True
+        case ["install" | "remove" | "after-restart" | "repair" | "login" | "vpn", *_]:
+            return True
+    return False
+
+
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("install", "remove", "check", "after-restart", "repair", "login", "windows",
-                                        "check-windows", "zoom", "vpn") or \
-            (argv[1] in ("check", "windows", "check-windows", "zoom") and len(argv) < 3):
+    if not valid_command(argv[1:]):
         print(_(USAGE))
         return 2
     if argv[1] == "check":
@@ -99,7 +106,7 @@ def main(argv):
             and not artcraft.update_due():
         return 0
     common.CACHE.mkdir(parents=True, exist_ok=True)
-    lock = open(common.CACHE / ".lock", "w")
+    lock = open(common.CACHE / ".lock", "w")  # noqa: SIM115  # held open for the whole run: it keeps the lock
     if argv[1] == "zoom":       # a meeting opens at once; Chrome is offered only while no other tool is installing
         ui.TITLE = "Zoom"
         return zoom.open_link(argv[2], may_install=try_lock(lock))
@@ -113,21 +120,24 @@ def main(argv):
     busy = {"install": N_("Install Package File is open"), "remove": N_("Remove Apps is open"),
             "repair": N_("Repair App Boxes is open"), "login": N_("Start Apps at Login is open"),
             "windows": N_("Windows Program is open"), "vpn": N_("Get a VPN is open")}
-    windows.mark_busy(_(busy.get(argv[1], N_("Starting"))))
+    windows.BUSY.write_text(_(busy.get(argv[1], N_("Starting"))))
     if argv[1] == "after-restart":
         after_restart.after_restart()
         return artcraft.update(artcraft.update_due())
     if argv[1] == "repair":
         return boxes.repair_command(only_broken="--if-broken" in argv)
     if argv[1] == "install":
-        return install_file.install(argv[2] if len(argv) > 2 else None)
+        return install_file.install(argv[2] if argv[2:] else None)
     if argv[1] == "login":
         return login_apps.login()
     if argv[1] == "windows":
         return windows_file.open_file(argv[2])
     if argv[1] == "vpn":
-        if len(argv) > 2 and argv[2] not in vpn.load():
-            print(_(USAGE))
-            return 2
-        return vpn.install(argv[2]) if len(argv) > 2 else vpn.pick()
+        match argv[2:]:
+            case []:
+                return vpn.pick()
+            case [name, *_] if name in vpn.load():
+                return vpn.install(name)
+        print(_(USAGE))
+        return 2
     return remove_apps.remove()

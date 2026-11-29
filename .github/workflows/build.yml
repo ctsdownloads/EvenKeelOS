@@ -50,19 +50,6 @@ jobs:
         with:
           fetch-depth: 60     # the last changes' titles, for the list of changes below
 
-      # Every shell script, found by its first line (a sourced one starts with "# shellcheck shell=bash").
-      - name: Check root scripts
-        run: |
-          git ls-files -z | while IFS= read -r -d '' f; do
-            if head -n1 "$f" | grep -qE '^(#!/(usr/)?bin/(env )?(ba)?sh|# shellcheck shell=bash)'; then printf '%s\0' "$f"; fi
-          done | xargs -0 shellcheck -x -s bash -S warning
-          cd build_files
-          pipx run --spec bandit==1.9.4 bandit -q -ll evenkeel-os-tools-admin evenkeel-os-tools-safe evenkeel-os-hwrules \
-            evenkeel-os-vpn evenkeel-os-app-updates check-root-helpers.py check-vpns.py greenboot/evenkeel-os-settings \
-            check-settings-repair.py greenboot/evenkeel-os-settings-test evenkeel-os-cert-remove evenkeel-os-certs \
-            check-locked-versions.py evenkeel-os-boot-options evenkeel_os_health.py greenboot/evenkeel-os-health \
-            check-health.py
-
       - name: Maximize build space
         uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
 

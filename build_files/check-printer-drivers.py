@@ -19,7 +19,6 @@ cases = [
         "/opt/epson-inkjet-printer-escpr2/cups/lib/filter/epson-escpr2",
         "/opt/epson-inkjet-printer-escpr2/cups/lib/filter/epson-escpr-wrapper2",
         "/opt/epson-inkjet-printer-escpr2/ppds/Epson/Epson-ET-2850_Series-epson-inkjet-printer-escpr2.ppd.gz"])),
-    # Lexmark's older packages: a print filter under /usr/local/lexmark
     ("Lexmark filter, under /usr/local", True, package("lexmark-legacy-wJRE-driver", [
         "/usr/local/lexmark/legacy/bin/printfilter", "/usr/local/lexmark/legacy/etc/lxk.conf"])),
     ("an install step that adds a printer", True, package("printer-setup", ["/opt/maker/bin/setup"],

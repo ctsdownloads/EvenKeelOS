@@ -3,7 +3,7 @@
 set -euo pipefail
 
 fedora=$(rpm -E %fedora)
-plan=$(dnf5 install --assumeno --allowerasing generic-logos generic-release 2>&1 || true)
+plan=$(dnf5 install --assumeno --allowerasing generic-logos generic-release 2>&1) || [ -n "$plan" ]
 # dnf5 shows removals as "Removing ..." or "replacing NAME".
 removed=$(printf '%s\n' "$plan" | awk '
 /^Removing[A-Za-z ]*:$/ {rm=1; next}
@@ -13,8 +13,8 @@ rm && NF {print $1; next}
 if [ -z "$removed" ]; then
   echo "ERROR: the rebranding plan removes nothing. Did dnf's output change?"; printf '%s\n' "$plan" | tail -20; exit 1
 fi
-bad=$(printf '%s\n' "$removed" | grep -vE '^(fedora-logos|fedora-release(-[a-z0-9-]+)?)$' || true)
-if [ -n "$bad" ]; then echo "ERROR: rebranding would also remove: $(echo $bad)"; exit 1; fi
+bad=$(printf '%s\n' "$removed" | grep -vE '^(fedora-logos|fedora-release(-[a-z0-9-]+)?)$') || [ $? -eq 1 ]
+if [ -n "$bad" ]; then echo "ERROR: rebranding would also remove: ${bad//$'\n'/ }"; exit 1; fi
 
 # Keep Fedora's service presets: copy out the ones fedora-release packages own.
 presets=$(ls /usr/lib/systemd/system-preset/*.preset /usr/lib/systemd/user-preset/*.preset)

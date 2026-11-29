@@ -39,7 +39,7 @@ class ChoiceList(Gtk.ScrolledWindow):
                 self.rows.append((row, mark))
             self.titles = titles
         first = None
-        for (row, mark), (_t, subtitle, chosen) in zip(self.rows, lines):
+        for (row, mark), (_t, subtitle, chosen) in zip(self.rows, lines, strict=True):
             row.set_subtitle(GLib.markup_escape_text(subtitle))
             mark.set_visible(chosen)
             (row.add_css_class if chosen else row.remove_css_class)("chosen")

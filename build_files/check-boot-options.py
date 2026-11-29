@@ -7,14 +7,16 @@ sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_bootopts as bootopts  # noqa: E402
 
 problems = []
-r = subprocess.run(["rpm-ostree", "kargs", "--help"], capture_output=True, text=True)
+r = subprocess.run(["rpm-ostree", "kargs", "--help"], capture_output=True, text=True, check=False)
 if r.returncode != 0 or not all(o in r.stdout for o in ("--append-if-missing", "--delete-if-present",
                                                         "--unchanged-exit-77")):
     problems.append("rpm-ostree kargs in this image can't add and take out settings the way Boot options needs")
 for settings, title, _fixes in bootopts.COMMON:
-    for s in settings:
-        if bootopts.problem(s) or bootopts.risk(s):
-            problems.append(f"the common fix {s} ({title}) is refused or warned about")
+    problems.extend(
+        f"the common fix {s} ({title}) is refused or warned about"
+        for s in settings
+        if bootopts.problem(s) or bootopts.risk(s)
+    )
 risky = ["selinux=0", "selinux=00", "selinux=0x0", "SELINUX=0", "enforcing=0", "lsm=landlock", "security=none",
          "lockdown=none", "module.sig_enforce=0", "module.sig-enforce=n", "mitigations=off", "mitigations=OFF",
          "nopti", "pti=off", "spectre_v2=off", "nospectre_v2", "nokaslr", "iommu=off", "intel_iommu=off",
@@ -27,23 +29,20 @@ risky = ["selinux=0", "selinux=00", "selinux=0x0", "SELINUX=0", "enforcing=0", "
          "rd.shell=t", "spectre_v2_user=off", "spec_store_bypass_disable=off", "nospec_store_bypass_disable",
          "l1tf=off", "mds=off", "retbleed=off", "tsx=on", "nosmap", "nosmep", "kvm.nx_huge_pages=off", "memmap=2G@1G",
          "nolapic", "acpi=noirq", "noefi"]
-for s in risky:
-    if bootopts.problem(s) or not bootopts.risk(s):
-        problems.append(f"{s} doesn't get a warning")
-for s in ("selinux=1", "enforcing=1", "module.sig_enforce=1", "mitigations=auto,nosmt", "rd.shell=0",
-          "systemd.debug_shell=0", "systemd.unit=graphical.target", "quiet", "acpi_osi=!", "video=eDP-1:1920x1080@60",
-          "resume=UUID=1234-abcd", "5", "rd.shell=f"):
-    if bootopts.problem(s) or bootopts.risk(s):
-        problems.append(f"{s} is refused or warned about, but it's harmless")
+problems.extend(f"{s} doesn't get a warning" for s in risky if bootopts.problem(s) or not bootopts.risk(s))
+harmless = ("selinux=1", "enforcing=1", "module.sig_enforce=1", "mitigations=auto,nosmt", "rd.shell=0",
+            "systemd.debug_shell=0", "systemd.unit=graphical.target", "quiet", "acpi_osi=!", "video=eDP-1:1920x1080@60",
+            "resume=UUID=1234-abcd", "5", "rd.shell=f")
+problems.extend(
+    f"{s} is refused or warned about, but it's harmless" for s in harmless if bootopts.problem(s) or bootopts.risk(s)
+)
 refused = ["root=/dev/sda1", "rootflags=subvol=x", "ostree=/ostree/boot.0/x", "rw", "ro", "BOOT_IMAGE=x", "initrd=x",
            "rd.luks.uuid=x", "rd.luks.options=x", "luks=no", "rd.lvm.lv=x", "rd.md=0", "rd.auto", "fstab=0",
            "systemd.volatile=yes", "mount.usr=x", "composefs=0", "ostree.prepare-root.composefs=0",
            "evenkeel_os.test_rollback=quick", "init=/bin/sh", "rdinit=/bin/sh", "systemd.run=/x",
            "systemd.run_success_action=reboot", "--source=x", "-x", "a b", "a;id", "$(id)",
            "a=b c", 'acpi_osi="Windows 2020"', "é=1", "", "x" * 65, "a=" + "b" * 129, "a=b\nc", "=1"]
-for s in refused:
-    if not bootopts.problem(s):
-        problems.append(f"{s!r} is accepted")
+problems.extend(f"{s!r} is accepted" for s in refused if not bootopts.problem(s))
 if bootopts.merged(["amdgpu.dcdebugmask=0x10", "quiet"], ["amdgpu.dcdebugmask=0x410", "quiet", "quiet"]) != \
         ["amdgpu.dcdebugmask=0x410", "quiet"]:
     problems.append("adding a setting doubles it, or keeps two values for one name")

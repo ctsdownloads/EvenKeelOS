@@ -14,6 +14,11 @@ sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health  # noqa: E402
 from evenkeel_os_ui import N_, _, human, ngettext  # noqa: E402
 
+SECONDS_PER_MINUTE = 60
+PROGRESS_INTERVAL = 10
+UUPD_UPDATING = "Updating"
+UUPD_SYSTEM = "System"
+
 
 def staged():
     """Exit 0 when a new system is waiting for a restart."""
@@ -59,7 +64,7 @@ def low_battery():
 def received():
     total = 0
     try:
-        for line in open("/proc/net/dev").read().splitlines()[2:]:
+        for line in Path("/proc/net/dev").read_text().splitlines()[2:]:
             name, data = line.split(":", 1)
             if name.strip() != "lo":
                 total += int(data.split()[0])
@@ -90,9 +95,10 @@ STAGES = {"unpack": N_("unpacking the new version"),
 
 
 def ago(secs):
-    if secs < 60:
+    if secs < SECONDS_PER_MINUTE:
         return ngettext("{n} second so far", "{n} seconds so far", secs).format(n=secs)
-    return ngettext("about {n} min so far", "about {n} min so far", round(secs / 60)).format(n=round(secs / 60))
+    return ngettext("about {n} min so far", "about {n} min so far", round(secs / SECONDS_PER_MINUTE)).format(
+        n=round(secs / SECONDS_PER_MINUTE))
 
 
 def progress():
@@ -130,14 +136,14 @@ def progress():
                 if d is None:
                     continue
                 msg = str(d.get("msg", ""))
-                if msg == "Updating" and "title" in d:
+                if msg == UUPD_UPDATING and "title" in d:
                     step = _("Updating {title}: {description}").format(title=d["title"],
                                                                        description=d.get("description", ""))
                     since, shown = time.time(), 0
                     parts = done = 0
                     stage = ""
                     low, width = float(d.get("overall", 0)), 0.0
-                    if d["title"] == "System":
+                    if d["title"] == UUPD_SYSTEM:
                         width = 100.0 / max(int(d.get("total", 1) or 1), 1)
                         order = ["unpack", "apps", "save"] if added_to_system() else ["unpack", "save"]
                     print(int(low))
@@ -177,13 +183,13 @@ def progress():
                     since, shown, said = time.time(), 0, time.time()
                     print("# " + text)
         elif stage:
-            if time.time() - said >= 10:
+            if time.time() - said >= PROGRESS_INTERVAL:
                 said = time.time()
                 k = order.index(stage)
                 # Translators: {stage} is a phrase such as "unpacking the new version"; {elapsed} is the time so far
                 print("# " + _("Updating the system: step {step} of {total}, {stage} ({elapsed}).").format(
                     step=k + 1, total=len(order), stage=_(STAGES[stage]), elapsed=ago(int(time.time() - began))))
-        elif parts and done < parts and size and base is not None and time.time() - said >= 10:
+        elif parts and done < parts and size and base is not None and time.time() - said >= PROGRESS_INTERVAL:
             now = received()
             if now is not None:
                 got = min(max(now - base, 0), size)
@@ -205,7 +211,7 @@ def whats_new():
         ds = health.deployments() or []
         new = next(d for d in ds if d.get("staged"))
         now = next(d for d in ds if d.get("booted"))
-        root = Path("/ostree/deploy/%s/deploy/%s.%s" % (new["osname"], new["checksum"], new["serial"]))
+        root = Path(f"/ostree/deploy/{new['osname']}/deploy/{new['checksum']}.{new['serial']}")
         lines = (root / "usr/share/evenkeel-os/changes.txt").read_text().splitlines()
     except (KeyError, StopIteration, OSError):
         sys.exit()
@@ -233,6 +239,8 @@ COMMANDS = {"staged": staged, "failed-parts": failed_parts, "low-battery": low_b
             "whats-new": whats_new}
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
-        sys.exit("usage: evenkeel-os-update-helper " + "|".join(COMMANDS))
-    COMMANDS[sys.argv[1]]()
+    match sys.argv[1:]:
+        case [command] if command in COMMANDS:
+            COMMANDS[command]()
+        case _:
+            sys.exit("usage: evenkeel-os-update-helper " + "|".join(COMMANDS))

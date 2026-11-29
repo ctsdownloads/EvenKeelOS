@@ -9,6 +9,8 @@ from pathlib import Path
 from evenkeel_os_ui import _, N_, load_program
 from evenkeel_os_packages import common, update_notes
 
+AR_HEADER_SIZE = 60
+
 
 class Package:
     def __init__(self, path):
@@ -49,9 +51,10 @@ def norm(p):
 
 def wanted_text(p):
     base = os.path.basename(p)
-    return (p.endswith(".rules") and "/udev/rules.d/" in p) or p.endswith(".desktop") \
+    return (p.endswith(".rules") and "/udev/rules.d/" in p) \
+        or p.endswith((".desktop", ".metainfo.xml", ".appdata.xml")) \
         or bool(update_notes.REPO_FILE.match(p)) \
-        or p.endswith((".metainfo.xml", ".appdata.xml")) or base in ("Makefile", "Kbuild") or \
+        or base in ("Makefile", "Kbuild") or \
         p.startswith(("/usr/lib/systemd/system-preset/", "/usr/lib/systemd/user-preset/")) or \
         (p.startswith("/usr/share/polkit-1/actions/") and p.endswith(".policy"))
 
@@ -79,7 +82,7 @@ def read_tar(pkg, fileobj, mode):
 def read_rpm(pkg):
     def q(*args):
         r = subprocess.run(["rpm", "-qp", "--nosignature", "--nodigest", *args, str(pkg.path)],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=False)
         if r.returncode != 0:
             raise ValueError(r.stderr.strip() or _("rpm could not read it"))
         return r.stdout
@@ -105,8 +108,8 @@ def read_deb(pkg):
         if f.read(8) != b"!<arch>\n":
             raise ValueError(_("it is not a .deb package"))
         while True:
-            head = f.read(60)
-            if len(head) < 60:
+            head = f.read(AR_HEADER_SIZE)
+            if len(head) < AR_HEADER_SIZE:
                 break
             name = head[:16].decode().strip().rstrip("/")
             size = int(head[48:58].decode().strip())
@@ -160,8 +163,8 @@ def read_package(path):
 def desktop_entry(text):
     """(visible, name) for a .desktop file."""
     sect, fields = None, {}
-    for line in text.splitlines():
-        line = line.strip()
+    for raw in text.splitlines():
+        line = raw.strip()
         if line.startswith("["):
             sect = line
         elif sect == "[Desktop Entry]" and "=" in line:
@@ -241,8 +244,8 @@ def classify(pkg):
                   if p.startswith("/usr/lib/systemd/user/") and p.endswith(".service")]
     presets = "\n".join(t for p, t in pkg.texts.items() if "/systemd/system-preset/" in p)
     turned_on = script_on = False      # script_on: the script itself does it, which this system ignores
-    for line in pkg.scripts.splitlines():
-        line = line.strip()
+    for raw in pkg.scripts.splitlines():
+        line = raw.strip()
         if line.startswith("#"):
             continue
         user = bool(re.search(r"--user\b|--global\b", line))
@@ -300,8 +303,10 @@ def classify(pkg):
     # One app: its own name; several: the package name, capitalized like an app's.
     if len(apps) == 1:
         title = next(iter(apps.values()))
+    elif apps:
+        title = pkg.name.capitalize()
     else:
-        title = pkg.name.capitalize() if apps else pkg.name
+        title = pkg.name
     return {"apps": apps, "bins": bins, "safe_rules": safe_rules, "blocking": blocking, "notes": notes,
             "rules_only": rules_only, "source_only": source_only,
             "needs_root": bool(apps) and bool(root_programs or root_launch), "turns_on": script_on,

@@ -4,7 +4,7 @@ import re
 import subprocess
 import time
 
-from evenkeel_os_ui import _, notify, say
+from evenkeel_os_ui import SECONDS_PER_DAY, _, notify, say
 from evenkeel_os_packages import app_list, boxes, common, windows
 
 KEYRING = "/usr/share/evenkeel-os/artcraft-keyring.gpg"
@@ -29,7 +29,8 @@ def latest(app):
     """The newest release version of an ArtCraft app, or '' when GitHub can't be reached."""
     try:
         r = subprocess.run(["git", "ls-remote", "--tags", f"https://github.com/storytold/{app}"],
-                           capture_output=True, text=True, timeout=60, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+                           capture_output=True, text=True, timeout=60, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+                           check=False)
     except subprocess.TimeoutExpired:
         return ""
     found = re.findall(r"refs/tags/v(\d+(?:\.\d+)*)$", r.stdout, re.M)
@@ -38,7 +39,7 @@ def latest(app):
 
 def signed_by_artcraft(signature, path):
     r = subprocess.run(["gpgv", "--status-fd", "1", "--keyring", KEYRING, str(signature), str(path)],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, check=False)
     return r.returncode == 0 and re.search(rf"^\[GNUPG:\] VALIDSIG .* {FINGERPRINT}$", r.stdout, re.M) is not None
 
 
@@ -107,7 +108,7 @@ def install(app):
 def update_due():
     """The installed ArtCraft apps when a day has passed since the last check, else nothing."""
     ours = [r for r in app_list.load() if r["where"] == "artcraft"]
-    return ours if ours and not (CHECKED.exists() and time.time() - CHECKED.stat().st_mtime < 86400) else []
+    return ours if ours and not (CHECKED.exists() and time.time() - CHECKED.stat().st_mtime < SECONDS_PER_DAY) else []
 
 
 def update(ours):

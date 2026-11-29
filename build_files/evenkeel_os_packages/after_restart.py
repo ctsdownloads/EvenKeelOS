@@ -46,7 +46,7 @@ def add_pending(entry):
 
 def where_line(package):
     """Where to find a package added to the system, from the files it installed."""
-    r = subprocess.run(["rpm", "-ql", package], capture_output=True, text=True)
+    r = subprocess.run(["rpm", "-ql", package], capture_output=True, text=True, check=False)
     files = r.stdout.splitlines() if r.returncode == 0 else []
     return update_notes.where_to_find(
         any(f.startswith("/usr/share/applications/") and f.endswith(".desktop") for f in files),

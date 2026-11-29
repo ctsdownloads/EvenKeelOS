@@ -21,6 +21,7 @@
   evenkeel-os-tools setup --first-login   the same, once, at a new user's first login
   evenkeel-os-tools guide --first-login   New to EvenKeelOS?, at login until "Don't show this again" is ticked
 """
+import getpass
 import json
 import os
 import re
@@ -33,9 +34,12 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health
 import evenkeel_os_ui as ui
-from evenkeel_os_ui import GUI, N_, _, ask, choose, free_mb, human, ngettext, notify, offer_restart, say
+from evenkeel_os_ui import GUI, N_, _, ask, free_mb, human, ngettext, notify, offer_restart, pick_from_list, say
 
 TITLE = N_("EvenKeelOS Wheelhouse")
+TEST_LIST_SIZE = {"width": 560, "height": 620}
+CERT_LIST_SIZE = {"width": 760, "height": 420}
+TOOL_LIST_SIZE = {"width": 900, "height": 500}
 ui.TITLE = _(TITLE)
 ui.ICON = "applications-system-symbolic"
 ADMIN = "/usr/libexec/evenkeel-os-tools-admin"
@@ -64,15 +68,23 @@ ROLLED_BACK_SHOWN = STATE / "rolled-back-shown"     # the automatic rollback not
 SETTINGS_REPAIRED = Path("/var/lib/evenkeel-os/settings-repaired")
 SETTINGS_SHOWN = STATE / "settings-repaired-shown"   # the settings repair note this user has seen
 CERT_ALERTS = STATE / "cert-alerts.json"      # written by evenkeel-os-certs
+FWUPD_NOTHING_TO_DO = 2
+CERT_FILE_CHANGED = 3
+CERTS_UNCHECKED = 2
+LISTED_PATHS = 10
+MAX_LISTED_NAMES = 12
+ZENITY_CANCEL_CODE = 4
+ZENITY_ESC_CODE = 9
+ZENITY_TIMEOUT_CODE = 5
+QUICK_CLOSE_LIMIT = 3
 
 
 def password(text):
     """The disk password, typed. None when cancelled."""
     if GUI:
         r = subprocess.run([ui.DIALOGS, f"--title={ui.TITLE}", "--password", f"--text={text}"],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=False)
         return r.stdout.rstrip("\n") if r.returncode == 0 and r.stdout.strip() else None
-    import getpass
     try:
         return getpass.getpass(text + " ") or None
     except EOFError:
@@ -87,7 +99,7 @@ def busy(text, title=None):
     return ui.progress(text, title=title)
 
 
-def run(text, cmd, stdin=None, title=None):
+def run_with_progress(text, cmd, stdin=None, title=None):
     """Run one command with a progress window; its exit code. text is English (N_): the log keeps it as is."""
     CACHE.mkdir(parents=True, exist_ok=True)
     with open(LOG, "a") as log:
@@ -95,7 +107,8 @@ def run(text, cmd, stdin=None, title=None):
         log.flush()
         bar = busy(_(text), title)
         try:
-            rc = subprocess.run(cmd, input=stdin, stdout=log, stderr=subprocess.STDOUT, text=True).returncode
+            rc = subprocess.run(cmd, input=stdin, stdout=log, stderr=subprocess.STDOUT, text=True,
+                                check=False).returncode
         except OSError as e:
             log.write(f"{e}\n")
             rc = 127
@@ -121,7 +134,7 @@ def pause_updates(w):
     """After an undo: pause automatic updates, so the next one doesn't bring the update straight back."""
     if not updates_on():
         return ""
-    run(N_("Pausing automatic updates."), ["pkexec", SAFE, "updates", "pause"], title=w)
+    run_with_progress(N_("Pausing automatic updates."), ["pkexec", SAFE, "updates", "pause"], title=w)
     until = paused_until()
     if not until:
         return _("Automatic updates could not be paused, so the next one may bring the update back. If it does, turn "
@@ -134,7 +147,7 @@ def firmware():
     w = _("Update firmware")
     up_to_date = _("Your computer's firmware is up to date.")
     refresh = ["fwupdmgr", "refresh", "--force", "--no-remote-check", "--no-metadata-check", "--no-unreported-check"]
-    if run(N_("Checking for firmware updates."), refresh, title=w) not in (0, 2):
+    if run_with_progress(N_("Checking for firmware updates."), refresh, title=w) not in (0, FWUPD_NOTHING_TO_DO):
         say(_("Couldn't check for firmware updates. Check your internet connection and try again."), "warning",
             title=w)
         return 1
@@ -146,7 +159,7 @@ def firmware():
             new=(d.get("Releases") or [{}])[0].get("Version", "?")) for d in found]
     except (ValueError, AttributeError):
         r = None
-    if not r or r.returncode not in (0, 2):     # 2: no updates
+    if not r or r.returncode not in (0, FWUPD_NOTHING_TO_DO):
         say(_("Couldn't check for firmware updates. Try again later."), "warning", title=w)
         return 1
     if not devices:
@@ -161,10 +174,10 @@ def firmware():
            _("Recommended: Update. Keep the computer plugged in. Some updates finish while the computer restarts.") +
            note, ok=_("Update"), title=w) != "ok":
         return 1
-    rc = run(N_("Updating firmware. Keep the computer plugged in."),
-             ["fwupdmgr", "update", "--assume-yes", "--no-reboot-check", "--no-remote-check", "--no-metadata-check",
-              "--no-unreported-check"], title=w)
-    if rc == 2:     # nothing to do after all
+    rc = run_with_progress(N_("Updating firmware. Keep the computer plugged in."),
+                           ["fwupdmgr", "update", "--assume-yes", "--no-reboot-check", "--no-remote-check",
+                            "--no-metadata-check", "--no-unreported-check"], title=w)
+    if rc == FWUPD_NOTHING_TO_DO:     # nothing to do after all
         say(up_to_date, title=w)
         return 0
     if rc != 0:
@@ -191,7 +204,8 @@ def disk_unlock(in_checklist=False):
         pw = password(_("Type the disk password (the one you type when the computer starts):"))
         if not pw:
             return 1
-        rc = run(N_("Turning off automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "off"], stdin=pw, title=w)
+        rc = run_with_progress(N_("Turning off automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "off"],
+                               stdin=pw, title=w)
         return done_disk(rc, _("Unlock disk automatically is off. From your next start, the computer asks for the "
                                "disk password again."), w)
     if health.secure_boot_on() is False:
@@ -210,7 +224,8 @@ def disk_unlock(in_checklist=False):
     pw = password(_("Type the disk password (the one you type when the computer starts):"))
     if not pw:
         return 1
-    rc = run(N_("Turning on automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "on"], stdin=pw, title=w)
+    rc = run_with_progress(N_("Turning on automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "on"],
+                           stdin=pw, title=w)
     if rc == 0:
         if in_checklist:    # the checklist offers the restart at its end, so its last steps aren't lost
             say(_("It's on. From your next restart, the disk unlocks by itself."), title=w)
@@ -235,9 +250,9 @@ def done_disk(rc, text, w):
     if rc == 0:
         say(text, title=w)
         return 0
-    if rc == 3:
+    if rc == health.WRONG_DISK_PASSWORD:
         say(_("That isn't the disk password, so nothing was changed. Try again."), "warning", title=w)
-    elif rc == 4:
+    elif rc == health.DISK_PASSWORD_LOCKED:
         say(_("That was the wrong disk password too many times, so it's locked for an hour. Nothing was changed. "
               "Try again after that."), "warning", title=w)
     else:
@@ -265,7 +280,7 @@ def free_space():
                   (N_("Removing old command-line tool downloads."), [brew, "cleanup"])]
     for text, cmd in steps:
         if shutil.which(cmd[0]) or cmd[0].startswith("/"):
-            run(text, cmd, title=w)
+            run_with_progress(text, cmd, title=w)
     after = free_mb()
     if before is not None and after is not None:
         freed = max(after - before, 0)
@@ -324,7 +339,7 @@ def updates():
             return 1
         step, cmd, text = (N_("Turning on automatic updates."), ["pkexec", SAFE, "updates", "on"],
                            _("Automatic updates are on."))
-    rc = run(step, cmd, title=w)
+    rc = run_with_progress(step, cmd, title=w)
     if rc == 0:
         say(text, title=w)
         return 0
@@ -370,7 +385,7 @@ def undo_update():
                cancel=_("Keep it"), title=w) != "ok":
             return 1
         drop = ["rpm-ostree", "cleanup", "-p"] if nxt.get("staged") else ["rpm-ostree", "rollback"]
-        if run(N_("Removing the waiting change."), drop, title=w) != 0:
+        if run_with_progress(N_("Removing the waiting change."), drop, title=w) != 0:
             not_changed(w)
             return 1
         say(_("Done. The computer starts with the boot options it has now."), title=w)
@@ -384,7 +399,7 @@ def undo_update():
                later + "\n\n" + _("Or Keep it."),
                ok=_("Don't use it"), cancel=_("Keep it"), title=w) != "ok":
             return 1
-        rc = run(N_("Removing the waiting update."), ["rpm-ostree", "cleanup", "-p"], title=w)
+        rc = run_with_progress(N_("Removing the waiting update."), ["rpm-ostree", "cleanup", "-p"], title=w)
         if rc != 0:
             not_changed(w)
             return 1
@@ -409,20 +424,20 @@ def undo_update():
               "kept."), title=w)
         return 0
     if booted is not None and int(older.get("timestamp", 0)) > int(booted.get("timestamp", 0)):
-        # After an undo: the other version on disk is the newer one.
+        # The version not in use is the newer one, so an update was undone.
         if ask(_("You're using an earlier version, from {current}, after an undo. The newer one, from {newer}, is "
                  "still on this computer.\n\nIf the problem is fixed or you want it back: Use the newer version. It "
                  "starts at your next restart.\n\nOr Cancel: the newer version comes back with the next update after "
                  "the pause.").format(current=when(booted, older), newer=when(older, booted)),
                ok=_("Use the newer version"), title=w) != "ok":
             return 1
-        rc = run(N_("Setting the newer version to start next time."), ["rpm-ostree", "rollback"], title=w)
+        rc = run_with_progress(N_("Setting the newer version to start next time."), ["rpm-ostree", "rollback"], title=w)
         if rc != 0:
             not_changed(w, rc)
             return 1
         back = ""
         if paused_until():
-            run(N_("Turning automatic updates back on."), ["pkexec", SAFE, "updates", "resume"], title=w)
+            run_with_progress(N_("Turning automatic updates back on."), ["pkexec", SAFE, "updates", "resume"], title=w)
             back = (_("Automatic updates are still paused after the undo. Resume them in Automatic updates.")
                     if paused_until() else _("Automatic updates are back on."))
         offer_restart(_("Done. The version from {date} starts at your next restart.").format(
@@ -435,8 +450,8 @@ def undo_update():
                  "next restart. Automatic updates aren't paused.\n\nOr Cancel."), ok=_("Undo the change"),
                title=w) != "ok":
             return 1
-        if run(N_("Setting the earlier boot options to start next time."), ["rpm-ostree", "rollback"],
-               title=w) != 0:
+        if run_with_progress(N_("Setting the earlier boot options to start next time."), ["rpm-ostree", "rollback"],
+                             title=w) != 0:
             not_changed(w)
             return 1
         offer_restart(_("Done. The earlier boot options start at your next restart."))
@@ -449,7 +464,7 @@ def undo_update():
            later + "\n\n" + _("Or Cancel."),
            ok=_("Undo the update"), title=w) != "ok":
         return 1
-    rc = run(N_("Setting the earlier version to start next time."), ["rpm-ostree", "rollback"], title=w)
+    rc = run_with_progress(N_("Setting the earlier version to start next time."), ["rpm-ostree", "rollback"], title=w)
     if rc != 0:
         not_changed(w, rc)
         return 1
@@ -481,7 +496,7 @@ DETAILS = [
 def tail(text, n):
     lines = text.splitlines()
     cut = len(lines) - n
-    return ("(... %d earlier lines left out ...)\n" % cut if cut > 0 else "") + "\n".join(lines[-n:])
+    return (f"(... {cut} earlier lines left out ...)\n" if cut > 0 else "") + "\n".join(lines[-n:])
 
 
 def problem_details():
@@ -527,7 +542,7 @@ def problem_details():
 
 
 def codecs_added():
-    return any(subprocess.run(["rpm", "-q", "--quiet", p]).returncode == 0
+    return any(subprocess.run(["rpm", "-q", "--quiet", p], check=False).returncode == 0
                for p in ("x264-libs", "mozilla-openh264")) if shutil.which("rpm") else False
 
 
@@ -541,7 +556,7 @@ def codecs_step(w):
     STATE.mkdir(parents=True, exist_ok=True)
     CODECS_ASKED.touch()
     # --no-restart: the codecs window doesn't offer its own restart; the checklist offers it at its end.
-    subprocess.run(["/usr/bin/evenkeel-os-codecs", "gui", "--no-restart"])
+    subprocess.run(["/usr/bin/evenkeel-os-codecs", "gui", "--no-restart"], check=False)
 
 
 def disk_step(w):
@@ -583,10 +598,9 @@ def apps_step(w):
 
 def setup_checklist(first_login=False):
     w = _("Setup checklist")
-    if first_login:
-        # Once per user, at first login; not for users set up before the checklist existed.
-        if not GUI or SETUP_SHOWN.exists() or CODECS_ASKED.exists():
-            return 0
+    # Once per user, at first login; not for users set up before the checklist existed.
+    if first_login and (not GUI or SETUP_SHOWN.exists() or CODECS_ASKED.exists()):
+        return 0
     a = ask(_("Welcome. A few things to set up, one at a time.\n\n"
               "1. Media codecs, for web video\n2. Skip the disk password at startup\n3. How to get apps\n\n"
               "Each can be skipped.\n\nRecommended: Start. Or Later: this opens again at the next login. Or Don't "
@@ -629,7 +643,7 @@ def layout():
              "in.\n\nOr Keep it.").format(now=_(LAYOUTS[now]), new=_(LAYOUTS[new])),
            ok=_("Switch"), cancel=_("Keep it"), title=w) != "ok":
         return 1
-    if run(N_("Switching the desktop layout."), [LAYOUT, new], title=w) != 0:
+    if run_with_progress(N_("Switching the desktop layout."), [LAYOUT, new], title=w) != 0:
         not_changed(w)
         return 1
     say(_("Done. Log out and back in to see the new layout."), title=w)
@@ -715,15 +729,16 @@ def test_rollback():
                  "from it.\n\nRecommended: Remove the test marker. The version without it starts at your next "
                  "restart. Needs your password.").format(name=name), ok=_("Remove the test marker"), title=w) != "ok":
             return 1
-        rc = run(N_("Removing the test marker."), ["pkexec", ADMIN, "test-rollback", "clear"], title=w)
+        rc = run_with_progress(N_("Removing the test marker."), ["pkexec", ADMIN, "test-rollback", "clear"], title=w)
         if rc != 0:
             not_changed(w, rc)
             return 1
         offer_restart(_("The test marker is removed. The version without it starts at your next restart."))
         return 0
-    i = choose(_("Pick a problem to test. Your computer should fix it by itself."), [_("Problem"), _("What happens")],
-               [(_(t), _(TEST_SHORT[k])) for k, t, _see in ROLLBACK_TESTS] +
-               [(_(SETTINGS_TEST_ROW[0]), _(TEST_SHORT["settings"]))], width=560, height=620)
+    i = pick_from_list(_("Pick a problem to test. Your computer should fix it by itself."),
+                       [_("Problem"), _("What happens")],
+                       [(_(t), _(TEST_SHORT[k])) for k, t, _see in ROLLBACK_TESTS] +
+                       [(_(SETTINGS_TEST_ROW[0]), _(TEST_SHORT["settings"]))], **TEST_LIST_SIZE)
     if i is None:
         return 1
     if i == len(ROLLBACK_TESTS):
@@ -743,14 +758,15 @@ def test_rollback():
              "until the next update.").format(name=name, steps=see, save=first),
            ok=_("Start the test"), title=w) != "ok":
         return 1
-    rc = run(N_("Making the test copy."), ["pkexec", ADMIN, "test-rollback", kind], title=w)
+    rc = run_with_progress(N_("Making the test copy."), ["pkexec", ADMIN, "test-rollback", kind], title=w)
     problems = {
         **test_refusals(),
-        7: _("Your computer saves its list of what works 4 minutes after a good start, and it hasn't saved one yet. "
-             "Wait a few minutes and try again."),
-        8: _("{name} can't run here: this computer doesn't have it, or it wasn't working at this start, so there's "
-             "nothing for the test to break.").format(name=name),
-        9: _("{name} can't run here: the driver is built into the system, so it can't be blocked.").format(name=name)}
+        health.NO_SAVED_LIST: _("Your computer saves its list of what works 4 minutes after a good start, and it "
+                                "hasn't saved one yet. Wait a few minutes and try again."),
+        health.NOTHING_TO_BREAK: _("{name} can't run here: this computer doesn't have it, or it wasn't working at "
+                                   "this start, so there's nothing for the test to break.").format(name=name),
+        health.BUILT_IN_DRIVERS: _("{name} can't run here: the driver is built into the system, so it can't be "
+                                   "blocked.").format(name=name)}
     if rc in problems:
         say(problems[rc], "warning", title=w)
         return 1
@@ -773,7 +789,7 @@ def test_settings(w):
              "earlier version kept for Undo the last update, which has its own copy of these "
              "settings.").format(name=name, steps=see), ok=_("Delete and restart"), title=w) != "ok":
         return 1
-    rc = run(N_("Deleting the settings."), ["pkexec", SETTINGS_TEST], title=w)
+    rc = run_with_progress(N_("Deleting the settings."), ["pkexec", SETTINGS_TEST], title=w)
     problems = {
         **test_refusals(),
         7: _("The computer hasn't saved a copy of its settings since this start yet. Wait a few minutes and try "
@@ -820,7 +836,8 @@ def settings_note():
     paths = lines[1:]
     named = [_(SETTINGS_NAMES[p]) for p in paths if p in SETTINGS_NAMES]
     rest = [p for p in paths if p not in SETTINGS_NAMES]
-    what = ", ".join(named + rest[:10]) + (" " + _("and {n} more").format(n=len(rest) - 10) if len(rest) > 10 else "")
+    what = ", ".join(named + rest[:LISTED_PATHS]) + (
+        " " + _("and {n} more").format(n=len(rest) - LISTED_PATHS) if len(rest) > LISTED_PATHS else "")
     if kind == "test":
         notify(_("The settings repair test worked."))
         say(ngettext("The test worked. At the next start your computer found important settings missing, put back "
@@ -847,14 +864,14 @@ def settings_note():
 def what_broke(stamp):
     """What the trial check found broken on the newer version, in plain words, if it was this rollback's cause."""
     try:
-        lines = ROLLED_BACK_WHY.read_text().splitlines()
-        found = int(lines[0])
-    except (OSError, ValueError, IndexError):
+        found, *names = ROLLED_BACK_WHY.read_text().splitlines()
+        found = int(found)
+    except (OSError, ValueError):
         return ""
     # Written by the failed start, shortly before the rollback's note.
-    if not 0 <= int(stamp) - found <= 86400 or len(lines) < 2:
+    if not 0 <= int(stamp) - found <= ui.SECONDS_PER_DAY or not names:
         return ""
-    return bullets(list(dict.fromkeys(n for n in lines[1:] if n)))
+    return bullets(list(dict.fromkeys(n for n in names if n)))
 
 
 def rolled_back_note():
@@ -925,8 +942,8 @@ RESTART_QUESTION = Path(health.QUESTION)    # the boot ID, then what broke
 
 def bullets(names):
     """Saved item names as a list in the person's language, at most 12 and a count of the rest."""
-    more = "\n  " + _("and {n} more").format(n=len(names) - 12) if len(names) > 12 else ""
-    return "\n".join(f"  \u2022 {health.display(n)}" for n in names[:12]) + more
+    more = "\n  " + _("and {n} more").format(n=len(names) - MAX_LISTED_NAMES) if len(names) > MAX_LISTED_NAMES else ""
+    return "\n".join(f"  \u2022 {health.display(n)}" for n in names[:MAX_LISTED_NAMES]) + more
 
 
 def restart_question(kind, start):
@@ -985,7 +1002,7 @@ def restart_question(kind, start):
     if not GUI:
         return 1
     # zenity's own exit code 1 is a window that couldn't open or lost the screen; Esc opens it again.
-    os.environ.update(ZENITY_CANCEL="4", ZENITY_ESC="9")
+    os.environ.update(ZENITY_CANCEL=str(ZENITY_CANCEL_CODE), ZENITY_ESC=str(ZENITY_ESC_CODE))
     notify(_("Your computer needs an answer before it restarts."))
     end = time.monotonic() + health.COUNTDOWN if timed else None
     quick = 0
@@ -997,14 +1014,14 @@ def restart_question(kind, start):
         opened = time.monotonic()
         r = ui.zenity("--question", "--no-markup", f"--text={text}", f"--ok-label={ok}", f"--cancel-label={other}",
                       *([f"--timeout={left}"] if end else []), title=_("Automatic rollback"))
-        if r.returncode in (0, 5):      # Restart now (or Go back now), or no answer in time
+        if r.returncode in (0, ZENITY_TIMEOUT_CODE):      # Restart now (or Go back now), or no answer in time
             return 0
-        if r.returncode == 9:
+        if r.returncode == ZENITY_ESC_CODE:
             quick = quick + 1 if time.monotonic() - opened < 1 else 0
-            if quick >= 3:              # it closes as soon as it opens: it can't show
+            if quick >= QUICK_CLOSE_LIMIT:              # it closes as soon as it opens: it can't show
                 return 1
             continue
-        if r.returncode != 4:
+        if r.returncode != ZENITY_CANCEL_CODE:
             return 1
         if test:
             if not waiting:
@@ -1015,17 +1032,17 @@ def restart_question(kind, start):
         # The password window gets what's left of the countdown, and at least a minute to type in.
         try:
             rc = subprocess.run(["pkexec", ADMIN, "keep-update"], capture_output=True,
-                                timeout=max(int(end - time.monotonic()), 60)).returncode
+                                timeout=max(int(end - time.monotonic()), 60), check=False).returncode
         except subprocess.TimeoutExpired:
             return 0
         if rc == 0:
-            return 3
+            return health.KEEP_ANSWER
         # The password wasn't given: the same question again, and the countdown carries on.
 
 
 def cert_alerts():
     """The certificate alerts (see evenkeel-os-certs), checked now; None when they can't be checked or read."""
-    if subprocess.run([CERTS, "check"], capture_output=True).returncode != 0:
+    if subprocess.run([CERTS, "check"], capture_output=True, check=False).returncode != 0:
         return None
     try:
         return json.loads(CERT_ALERTS.read_text())
@@ -1048,8 +1065,8 @@ def certificates():
               "removed": lambda a: _("Removed")}
     rows = [(a["name"], status[a["kind"]](a),
              _("Added to this computer") if a["added"] else _("Comes with the system")) for a in alerts]
-    i = choose(_("These security certificates need attention. Pick one to see what to do."),
-               [_("Certificate"), _("Problem"), _("Where it's from")], rows, width=760, height=420)
+    i = pick_from_list(_("These security certificates need attention. Pick one to see what to do."),
+                       [_("Certificate"), _("Problem"), _("Where it's from")], rows, **CERT_LIST_SIZE)
     if i is None:
         return 0
     a = alerts[i]
@@ -1057,7 +1074,8 @@ def certificates():
     if a["kind"] == "removed":
         say(_("The certificate \"{name}\" was added to this computer and has been removed, so it's no longer "
               "trusted. If you didn't remove it, tell your helper.").format(name=name), "warning", title=w)
-        subprocess.run([CERTS, "seen", a["fingerprint"]], capture_output=True)    # if it fails, it's shown again
+        subprocess.run([CERTS, "seen", a["fingerprint"]], capture_output=True,
+                       check=False)    # if it fails, it's shown again
         return 0
     if not a["added"]:
         say(_("\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's current list at every start, "
@@ -1084,16 +1102,18 @@ def certificates():
              "Removing it needs your password.").format(name=name, date=a["ends"][:10]),
            ok=_("Remove it"), cancel=_("Keep it"), title=w) != "ok":
         return 0
-    rc = run(N_("Removing the certificate."), ["pkexec", CERT_REMOVE, a["file"], a["fingerprint"]], title=w)
+    rc = run_with_progress(N_("Removing the certificate."), ["pkexec", CERT_REMOVE, a["file"], a["fingerprint"]],
+                           title=w)
     if rc != 0:
         say(failure(rc, _("Its file changed or holds more than one certificate, so nothing was removed. Tell "
-                          "your helper.") if rc == 3 else _("It didn't work.\n\nThe details are in {log}").format(
-                              log=LOG)), "warning", title=w)
+                          "your helper.") if rc == CERT_FILE_CHANGED
+                    else _("It didn't work.\n\nThe details are in {log}").format(log=LOG)), "warning", title=w)
         return 1
     cert_alerts()
-    subprocess.run([CERTS, "seen", a["fingerprint"]], capture_output=True)    # removed here: no "removed" alert
-    still = subprocess.run([CERTS, "trusted", a["fingerprint"]], capture_output=True).returncode
-    if still == 2:
+    # removed here: no "removed" alert
+    subprocess.run([CERTS, "seen", a["fingerprint"]], capture_output=True, check=False)
+    still = subprocess.run([CERTS, "trusted", a["fingerprint"]], capture_output=True, check=False).returncode
+    if still == CERTS_UNCHECKED:
         say(_("The certificates couldn't be checked."), "warning", title=w)
         return 1
     if still == 0:
@@ -1105,7 +1125,7 @@ def certificates():
 
 
 def get_vpn():
-    return subprocess.run(["/usr/bin/evenkeel-os-packages", "vpn"]).returncode
+    return subprocess.run(["/usr/bin/evenkeel-os-packages", "vpn"], check=False).returncode
 
 
 TOOLS = [("firmware", N_("Update firmware"), N_("Updates for the computer's own parts, like the BIOS"), firmware),
@@ -1147,32 +1167,34 @@ def guide_at_login():
     time.sleep(5)               # the checklist starts a few seconds earlier
     while checklist_open():
         time.sleep(5)
-    import evenkeel_os_panel
-    return evenkeel_os_panel.run(sys.modules[__name__], "guide", first_login=True)
+    import evenkeel_os_panel  # noqa: PLC0415  # GTK loads only when a window opens
+    return evenkeel_os_panel.open_window(sys.modules[__name__], "guide", first_login=True)
 
 
 def main(argv):
     page = next((a.split("=", 1)[1] for a in argv[1:2] if a.startswith("--page=")), None)
     if GUI and (len(argv) == 1 or page):
-        import evenkeel_os_panel
-        return evenkeel_os_panel.run(sys.modules[__name__], page or "overview")
+        import evenkeel_os_panel  # noqa: PLC0415  # GTK loads only when a window opens
+        return evenkeel_os_panel.open_window(sys.modules[__name__], page or "overview")
     if len(argv) > 1:
-        if argv[1:] == ["setup", "--first-login"]:
-            return setup_checklist(first_login=True)
-        if argv[1:] == ["guide", "--first-login"]:
-            return guide_at_login()
-        if argv[1:] == ["rolled-back", "--at-login"]:
-            return max(rolled_back_note(), settings_note())
-        if argv[1:2] == ["restart-question"] and len(argv) == 4 and argv[3] in ("first", "last"):
-            return restart_question(argv[2], argv[3])
-        for key, name, _about, fn in TOOLS:
-            if argv[1] == key and len(argv) == 2:
-                ui.TITLE = _(name)     # its windows carry its own name, not Wheelhouse's
-                return fn()
+        match argv[1:]:
+            case ["setup", "--first-login"]:
+                return setup_checklist(first_login=True)
+            case ["guide", "--first-login"]:
+                return guide_at_login()
+            case ["rolled-back", "--at-login"]:
+                return max(rolled_back_note(), settings_note())
+            case ["restart-question", kind, ("first" | "last") as start]:
+                return restart_question(kind, start)
+            case [tool]:
+                for key, name, _about, fn in TOOLS:
+                    if tool == key:
+                        ui.TITLE = _(name)     # its windows carry its own name, not Wheelhouse's
+                        return fn()
         print(__doc__)
         return 2
-    i = choose(_("Which tool do you want?"), [_("Tool"), _("What it does")],
-               [[_(name), _(about)] for _key, name, about, _fn in TOOLS], width=900, height=500)
+    i = pick_from_list(_("Which tool do you want?"), [_("Tool"), _("What it does")],
+                       [[_(name), _(about)] for _key, name, about, _fn in TOOLS], **TOOL_LIST_SIZE)
     return TOOLS[i][3]() if i is not None else 1
 
 

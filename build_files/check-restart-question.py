@@ -7,11 +7,14 @@ import tempfile
 from pathlib import Path
 
 TOOLS = sys.argv[1] if len(sys.argv) > 1 else "/usr/bin/evenkeel-os-tools"
-LIB = sys.argv[2] if len(sys.argv) > 2 else "/usr/lib/evenkeel-os"
+LIB = sys.argv[2] if sys.argv[2:] else "/usr/lib/evenkeel-os"
 os.environ["WAYLAND_DISPLAY"] = "wayland-0"     # a desktop, so the window is shown (to the made-up zenity)
 sys.path.insert(0, LIB)
 import evenkeel_os_health as health  # noqa: E402
 from evenkeel_os_ui import load_program  # noqa: E402
+
+PASSWORD_WAIT_MIN = 60
+EXPECTED_COUNTDOWN = 120
 
 
 def die(msg):
@@ -19,6 +22,8 @@ def die(msg):
 
 
 tools = load_program(TOOLS, "tools")
+if health.COUNTDOWN != EXPECTED_COUNTDOWN:
+    die(f"the countdown is {health.COUNTDOWN} seconds, not {EXPECTED_COUNTDOWN}")
 real_run = subprocess.run
 tools.RESTART_QUESTION = Path(tempfile.mkdtemp(), "restart-question")
 
@@ -38,12 +43,12 @@ class Fake:
             die(f"the window opened again after the last answer: {self.windows[-1]}")
         return subprocess.CompletedProcess(args, self.answers.pop(0), "", "")
 
-    def run(self, cmd, *args, **kw):
+    def fake_subprocess_run(self, cmd, *args, **kw):
         if cmd[0] == "pkexec":
             if cmd[1:] != [tools.ADMIN, "keep-update"]:
                 die(f"Keep runs {cmd}")
             self.asked += 1
-            if not 60 <= kw.get("timeout", 0) <= 120:
+            if not PASSWORD_WAIT_MIN <= kw.get("timeout", 0) <= EXPECTED_COUNTDOWN:
                 die(f"the password window gets {kw.get('timeout')} seconds")
             rc = self.passwords.pop(0)
             if rc == "slow":
@@ -55,7 +60,7 @@ class Fake:
 def ask(kind, start, answers, passwords=(), names=("Sound (snd_hda_intel)",)):
     f = Fake(answers, passwords)
     tools.ui.zenity = f.zenity
-    tools.subprocess.run = f.run
+    tools.subprocess.run = f.fake_subprocess_run
     tools.notify = lambda text: None
     tools.RESTART_QUESTION.write_text("".join(f"{n}\n" for n in ("b00t", *names)))
     try:
@@ -88,8 +93,9 @@ for kind, name, _about in tools.ROLLBACK_TESTS:
             die(f"{kind} {start}: the window says the wrong next step")
 # Not yet holds the restart: no countdown after it, even for Graphics; Esc opens the window again.
 for kind in ("sound", "graphics"):
-    rc, f = ask(kind, "first", [4, 9, 4, 0])
-    if rc != 0 or len(f.windows) != 4 or any("timeout" in w for w in f.windows[1:]):
+    answers = [4, 9, 4, 0]
+    rc, f = ask(kind, "first", answers)
+    if rc != 0 or len(f.windows) != len(answers) or any("timeout" in w for w in f.windows[1:]):
         die(f"{kind}: Not yet, Esc, Not yet, Restart now gave exit {rc}, windows {f.windows}")
     if not all(w["text"].startswith("Restart now is waiting") for w in f.windows[1:]):
         die(f"{kind}: after Not yet the window doesn't say Restart now is waiting")
@@ -100,7 +106,8 @@ for kind, other in (("update", "Keep this update"), ("boot-options", "Keep these
     for start, ok in (("first", "Restart now"), ("last", "Go back now")):
         rc, f = ask(kind, start, [0])
         w = f.windows[0]
-        if rc != 0 or (w["ok-label"], w["cancel-label"]) != (ok, other) or not 0 < int(w["timeout"]) <= 120:
+        if rc != 0 or (w["ok-label"], w["cancel-label"]) != (ok, other) \
+                or not 0 < int(w["timeout"]) <= EXPECTED_COUNTDOWN:
             die(f"{kind} {start}: exit {rc}, buttons {w['ok-label']!r} {w['cancel-label']!r}, "
                 f"timeout {w.get('timeout')}")
         if "• Sound (snd_hda_intel)" not in w["text"] or "No answer in 2 minutes" not in w["text"]:
@@ -108,8 +115,10 @@ for kind, other in (("update", "Keep this update"), ("boot-options", "Keep these
     rc, f = ask(kind, "first", [5])
     if rc != 0:
         die(f"{kind}: no answer in time gave exit {rc}, not a restart")
-    rc, f = ask(kind, "last", [4, 4], passwords=[126, 0])
-    if rc != 3 or f.asked != 2 or not 0 < int(f.windows[1]["timeout"]) <= int(f.windows[0]["timeout"]):
+    passwords = [126, 0]
+    rc, f = ask(kind, "last", [4, 4], passwords=passwords)
+    if rc != health.KEEP_ANSWER or f.asked != len(passwords) \
+            or not 0 < int(f.windows[1]["timeout"]) <= int(f.windows[0]["timeout"]):
         die(f"{kind}: Keep, password refused, Keep, password given gave exit {rc} ({f.asked} password asks)")
     rc, f = ask(kind, "first", [4, 0], passwords=[127])
     if rc != 0:

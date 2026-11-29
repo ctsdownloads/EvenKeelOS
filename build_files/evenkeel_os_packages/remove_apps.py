@@ -1,7 +1,7 @@
 """Remove Apps."""
 import subprocess
 
-from evenkeel_os_ui import _, ask, choose, human, notify, offer_restart, say
+from evenkeel_os_ui import _, ask, human, notify, offer_restart, pick_from_list, say
 from evenkeel_os_packages import (
     after_restart, app_list, boxes, common, installed, launchers, update_notes, vpn, windows,
 )
@@ -22,9 +22,9 @@ def remove():
         say(_("Nothing has been installed with Install Package File yet."))
         return 0
     space = boxes.sizes_line()
-    i = choose(_("Which app do you want to remove?") + (f"\n{space}" if space else ""),
-               [_("App"), _("Installed in")],
-               [[r["title"], _(common.WHERE.get(r["where"], r["where"]))] for r in records])
+    i = pick_from_list(_("Which app do you want to remove?") + (f"\n{space}" if space else ""),
+                       [_("App"), _("Installed in")],
+                       [[r["title"], _(common.WHERE.get(r["where"], r["where"]))] for r in records])
     if i is None:
         return 1
     entry = records[i]
@@ -39,7 +39,8 @@ def remove():
             [["flatpak", "uninstall", "--user" if where == "artcraft" else "--system", "-y", "--noninteractive",
               entry["package"]]])
         if ok and where == "artcraft":      # the sandbox setting made at install goes too
-            subprocess.run(["flatpak", "override", "--user", "--reset", entry["package"]], capture_output=True)
+            subprocess.run(["flatpak", "override", "--user", "--reset", entry["package"]], capture_output=True,
+                           check=False)
     elif where == "system" and entry.get("vpn"):     # its services and download source go too
         ok = windows.run_steps(_("Removing {title} from the system.").format(title=title),
                                [["pkexec", vpn.HELPER, "remove", entry["vpn"]]])

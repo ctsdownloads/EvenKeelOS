@@ -15,6 +15,9 @@ SCHEDULES = {"off": N_("Off"), "sun": N_("Sunset to sunrise"), "custom": N_("Cus
 EVERY = {"hour": N_("Every hour"), "day": N_("Every day"), "login": N_("At each login")}
 FONT_NAMES = ("font-name", "document-font-name", "monospace-font-name")
 FONT_KEYS = (*FONT_NAMES, "text-scaling-factor")
+LINK_FIELDS = 3
+MINUTE_SECOND_DIGITS = 4
+ZONE_TAB_COLUMNS = 3
 
 
 def load():
@@ -81,7 +84,7 @@ def links(zi):
     """{old name: the zone it stands for}, from the time zone database's "L target name" lines."""
     try:
         with open(zi) as f:
-            return {c[2]: c[1] for c in (line.split() for line in f) if len(c) == 3 and c[0] == "L"}
+            return {c[2]: c[1] for c in (line.split() for line in f) if len(c) == LINK_FIELDS and c[0] == "L"}
     except OSError:
         return {}
 
@@ -90,13 +93,13 @@ def city(zone, tables):
     def degrees(text, width):
         sign, digits = (-1 if text[0] == "-" else 1), text[1:]
         whole, rest = int(digits[:width]), digits[width:]
-        return sign * (whole + int(rest[:2]) / 60 + (int(rest[2:4]) / 3600 if len(rest) >= 4 else 0))
+        return sign * (whole + int(rest[:2]) / 60 + (int(rest[2:4]) / 3600 if len(rest) >= MINUTE_SECOND_DIGITS else 0))
     for table in tables:
         try:
             with open(table) as f:
                 for line in f:
                     cols = line.split("\t")
-                    if not line.startswith("#") and len(cols) >= 3 and cols[2].strip() == zone:
+                    if not line.startswith("#") and len(cols) >= ZONE_TAB_COLUMNS and cols[2].strip() == zone:
                         coords = cols[1]
                         split = max(coords.rfind("+"), coords.rfind("-"))
                         return degrees(coords[:split], 2), degrees(coords[split:], 3)
@@ -123,13 +126,13 @@ def sun_times(lat, lon, day):
     if not -1 <= cos_ha <= 1:
         return None
     ha = math.degrees(math.acos(cos_ha))
-    midnight = datetime.datetime(day.year, day.month, day.day, tzinfo=datetime.timezone.utc)
+    midnight = datetime.datetime(day.year, day.month, day.day, tzinfo=datetime.UTC)
     return tuple(midnight + datetime.timedelta(minutes=720 - 4 * (lon + s * ha) - eqtime) for s in (1, -1))
 
 
 def sun_up(lat, lon, when):
     """Whether the sun is up (its top above the horizon) at a moment, by the same NOAA formulas."""
-    when = when.astimezone(datetime.timezone.utc)
+    when = when.astimezone(datetime.UTC)
     hours = when.hour + when.minute / 60 + when.second / 3600
     g = 2 * math.pi / 365 * (when.timetuple().tm_yday - 1 + (hours - 12) / 24)
     eqtime, decl = solar(g)
@@ -141,7 +144,7 @@ def sun_up(lat, lon, when):
 def sun_period(lat, lon, now):
     """"dark" or "light" and when it began, on a 5-minute grid; "dark long" (or light) in a polar night or day."""
     step = datetime.timedelta(minutes=5)
-    utc = now.astimezone(datetime.timezone.utc)
+    utc = now.astimezone(datetime.UTC)
     t = utc.replace(minute=utc.minute - utc.minute % 5, second=0, microsecond=0)
     up = sun_up(lat, lon, t)
     name = "light" if up else "dark"
@@ -209,10 +212,9 @@ def apply(state, now=None, login=False, zone=None):
     now = now or datetime.datetime.now().astimezone()
     changed = False
     p = period(state, now, zone)
-    if p and p != state.get("period"):
-        if gsettings("set", "org.gnome.desktop.interface", "color-scheme",
-                     "prefer-dark" if p.startswith("dark") else "default") is not None:
-            state["period"], changed = p, True
+    if p and p != state.get("period") and gsettings("set", "org.gnome.desktop.interface", "color-scheme",
+                                                    "prefer-dark" if p.startswith("dark") else "default") is not None:
+        state["period"], changed = p, True
     shown = pictures(state["slideshow"]) if state["slideshow"] else []
     s = slot(state, now, login)
     if shown and s != state.get("slot"):

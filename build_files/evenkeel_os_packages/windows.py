@@ -13,69 +13,66 @@ from evenkeel_os_packages import common
 
 CANCELLED = False      # set by run_steps when the person pressed Cancel
 BUSY = common.CACHE / ".busy"   # what this run is doing, for a second window that has to wait for it
-
-
-def mark_busy(text):
-    BUSY.write_text(text)
+LOG_LIMIT = 2_000_000
+LOG_KEPT = 500_000
 
 
 def run_steps(text, steps, cancel=False, quiet=False):
     """Run (label, command) steps with a progress window (quiet: none, as a login task does); True if all worked."""
     steps = [st if isinstance(st, tuple) else (text, st) for st in steps]
     if quiet:
-        return all(subprocess.run(cmd, capture_output=True).returncode == 0 for _label, cmd in steps)
-    global CANCELLED
+        return all(subprocess.run(cmd, capture_output=True, check=False).returncode == 0 for _label, cmd in steps)
+    global CANCELLED  # noqa: PLW0603  # other modules read windows.CANCELLED
     CANCELLED = False
     common.CACHE.mkdir(parents=True, exist_ok=True)
-    if common.LOG.exists() and common.LOG.stat().st_size > 2_000_000:     # keep the log from growing without end
-        common.LOG.write_bytes(common.LOG.read_bytes()[-500_000:])
-    log = open(common.LOG, "a")
-    log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {text}\n")
-    mark_busy(text)
-    bar = None
-    if GUI:
-        bar = ui.progress(text, pulsate=len(steps) == 1, cancel=cancel)
-    else:
-        print(text)
+    if common.LOG.exists() and common.LOG.stat().st_size > LOG_LIMIT:     # keep the log from growing without end
+        common.LOG.write_bytes(common.LOG.read_bytes()[-LOG_KEPT:])
+    with open(common.LOG, "a") as log:
+        log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {text}\n")
+        BUSY.write_text(text)
+        bar = None
+        if GUI:
+            bar = ui.progress(text, pulsate=len(steps) == 1, cancel=cancel)
+        else:
+            print(text)
 
-    def show(*lines):
-        if bar:
-            ui.feed(bar, *lines)
+        def show(*lines):
+            if bar:
+                ui.feed(bar, *lines)
 
-    ok = True
-    for i, (label, cmd) in enumerate(steps):
-        show(*([str(int(100 * i / len(steps)))] if len(steps) > 1 else []), "# " + html.escape(label))
-        if not bar:
-            print("  " + label)
-        log.write("$ " + " ".join(cmd) + "\n")
-        log.flush()
-        try:
-            # English output, in any language: explain() reads the log for the usual reasons a step fails.
-            proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                                    start_new_session=True, env={**os.environ, "LC_ALL": "C.UTF-8"})
-        except OSError as e:
-            log.write(f"{e}\n")
-            ok = False
-            break
-        began, shown = time.time(), 0
-        while proc.poll() is None:
-            time.sleep(1)
-            if bar and bar.poll() is not None:          # the window was closed: Cancel
-                if cancel:
-                    CANCELLED = True
-                    if proc.poll() is None:
-                        os.killpg(proc.pid, signal.SIGTERM)
-                    proc.wait()
-                    break
-                bar = None
-            mins = int(time.time() - began) // 60
-            if mins > shown:
-                shown = mins
-                show("# " + html.escape(_("{label}  ({mins} min so far)").format(label=label, mins=mins)))
-        if CANCELLED or proc.returncode != 0:
-            ok = False
-            break
-    log.close()
+        ok = True
+        for i, (label, cmd) in enumerate(steps):
+            show(*([str(int(100 * i / len(steps)))] if len(steps) > 1 else []), "# " + html.escape(label))
+            if not bar:
+                print("  " + label)
+            log.write("$ " + " ".join(cmd) + "\n")
+            log.flush()
+            try:
+                # English output, in any language: explain() reads the log for the usual reasons a step fails.
+                proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                        start_new_session=True, env={**os.environ, "LC_ALL": "C.UTF-8"})
+            except OSError as e:
+                log.write(f"{e}\n")
+                ok = False
+                break
+            began, shown = time.time(), 0
+            while proc.poll() is None:
+                time.sleep(1)
+                if bar and bar.poll() is not None:          # the window was closed: Cancel
+                    if cancel:
+                        CANCELLED = True
+                        if proc.poll() is None:
+                            os.killpg(proc.pid, signal.SIGTERM)
+                        proc.wait()
+                        break
+                    bar = None
+                mins = int(time.time() - began) // 60
+                if mins > shown:
+                    shown = mins
+                    show("# " + html.escape(_("{label}  ({mins} min so far)").format(label=label, mins=mins)))
+            if CANCELLED or proc.returncode != 0:
+                ok = False
+                break
     if bar:
         ui.finish(bar)
     return ok

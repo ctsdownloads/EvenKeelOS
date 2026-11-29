@@ -63,7 +63,7 @@ def later_checks():
     with tempfile.TemporaryDirectory() as d:
         old = Path(d, "note")
         old.write_text("test 1\n")
-        rc = subprocess.run(["bash", "-C", "-c", f'echo "test 2" >|"{old}"']).returncode
+        rc = subprocess.run(["bash", "-C", "-c", f'echo "test 2" >|"{old}"'], check=False).returncode
         if rc != 0 or old.read_text() != "test 2\n":
             sys.exit("ERROR: >| doesn't replace a file under noclobber")
     # greenboot must never wait for the login screen: the Stuck test holds the login screen forever.
@@ -121,7 +121,7 @@ def main():
             cmdline.write_text("root=x rhgb quiet" + (f" evenkeel_os.test_rollback={running}" if running else ""))
             for kind in ("no-login-screen", "no-networking", "login-loop", "printing", "firewall", "service"):
                 rc = subprocess.run(["bash", "-c", script.replace("/proc/cmdline", str(cmdline)), "x", kind],
-                                    capture_output=True).returncode
+                                    capture_output=True, check=False).returncode
                 want = 3 if kind == running else 0
                 if rc != want:
                     sys.exit(f"ERROR: evenkeel-os-test-fail {kind} exits {rc} while running {running}, not {want}")

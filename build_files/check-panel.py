@@ -18,44 +18,58 @@ pages = {k for k, _, _ in panel.PAGES}
 SHOWN = {"object-select-symbolic", "emblem-important-symbolic", "go-next-symbolic", "document-send-symbolic",
          "view-refresh-symbolic", "edit-copy-symbolic", "go-previous-symbolic", "help-about-symbolic"}
 icons = {t.icon for t in tools} | {i for _, _, i in panel.PAGES} | set(dialogs.ICONS.values()) | SHOWN
-for i in sorted(icons):
-    if not any(next(d.rglob(f"{i}.svg"), None) for d in ICONS):
-        problems.append(f"icon {i} is not in this image")
+problems.extend(
+    f"icon {i} is not in this image" for i in sorted(icons) if not any(next(d.rglob(f"{i}.svg"), None) for d in ICONS)
+)
 topics = {t[0] for t in guide.TOPICS}
+
+
+def is_there(show):
+    kind, _, key = show.partition(":")
+    panel_file = Path(f"/usr/share/applications/gnome-{key}-panel.desktop")
+    return (kind == "page" and key in pages) or (kind == "topic" and key in topics) or (
+        kind == "settings" and panel_file.exists())
+
+
 for _key, title, _icon, _about, articles in guide.TOPICS:
     for heading, steps in articles:
-        for text, show in steps:
-            kind, _, key = show.partition(":")
-            panel_file = Path(f"/usr/share/applications/gnome-{key}-panel.desktop")
-            if show and not ((kind == "page" and key in pages) or (kind == "topic" and key in topics) or
-                             (kind == "settings" and panel_file.exists())):
-                problems.append(f"Guide, {title}, {heading}: {text[:40]!r} shows something that isn't there: {show}")
+        problems.extend(
+            f"Guide, {title}, {heading}: {text[:40]!r} shows something that isn't there: {show}"
+            for text, show in steps
+            if show and not is_there(show)
+        )
 for t in tools:
     if t.page not in pages:
         problems.append(f"{t.title} is on a page that doesn't exist: {t.page}")
-    if isinstance(t.run, list) and not shutil.which(t.run[0]):
-        problems.append(f"{t.title} runs {t.run[0]}, which isn't in this image")
+    if isinstance(t.action, list) and not shutil.which(t.action[0]):
+        problems.append(f"{t.title} runs {t.action[0]}, which isn't in this image")
 # Every Wheelhouse job and every Install Package File job has a row in the window.
 tools_module = load_program("/usr/bin/evenkeel-os-tools", "tools")
 jobs = {key for key, _, _, _ in tools_module.TOOLS} - {"layout", "vpn"}     # layout: its picker; vpn: Get a VPN
-runs = {" ".join(t.run[:2]) for t in tools if isinstance(t.run, list)}
-for job in sorted(jobs):
-    if f"/usr/bin/evenkeel-os-tools {job}" not in runs:
-        problems.append(f"evenkeel-os-tools {job} has no row in the window")
-for job in ("install", "remove", "login", "repair", "vpn"):
-    if f"/usr/bin/evenkeel-os-packages {job}" not in runs:
-        problems.append(f"evenkeel-os-packages {job} has no row in the window")
+runs = {" ".join(t.action[:2]) for t in tools if isinstance(t.action, list)}
+problems.extend(
+    f"evenkeel-os-tools {job} has no row in the window"
+    for job in sorted(jobs)
+    if f"/usr/bin/evenkeel-os-tools {job}" not in runs
+)
+problems.extend(
+    f"evenkeel-os-packages {job} has no row in the window"
+    for job in ("install", "remove", "login", "repair", "vpn")
+    if f"/usr/bin/evenkeel-os-packages {job}" not in runs
+)
 # The dialog program takes the same kinds of window the Wheelhouse window can show.
 if set(load_program("/usr/libexec/evenkeel-os-dialog", "dialog").KINDS) != set(dialogs.ICONS):
     problems.append("evenkeel-os-dialog's KINDS and evenkeel_os_dialogs.ICONS name different kinds of window")
 # Every evenkeel-os-tools name the window code calls is still in evenkeel-os-tools.
 for f in sorted(Path("/usr/lib/evenkeel-os").glob("*.py")):
-    for name in sorted(set(re.findall(r"\bself\.t\.(\w+)", f.read_text()))):
-        if not hasattr(tools_module, name):
-            problems.append(f"{f.name} calls evenkeel-os-tools {name}, which isn't there")
-for special in ("windows", "zoom"):
-    if not any(t.run == special for t in tools):
-        problems.append(f"the window has no {special} row")
+    problems.extend(
+        f"{f.name} calls evenkeel-os-tools {name}, which isn't there"
+        for name in sorted(set(re.findall(r"\bself\.t\.(\w+)", f.read_text())))
+        if not hasattr(tools_module, name)
+    )
+problems.extend(
+    f"the window has no {special} row" for special in ("windows", "zoom") if not any(t.action == special for t in tools)
+)
 if problems:
     print("ERROR: Wheelhouse window check failed:")
     for p in problems:

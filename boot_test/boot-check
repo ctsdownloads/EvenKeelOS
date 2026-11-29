@@ -1,5 +1,6 @@
 #!/usr/bin/bash
 # Boot test checks, run as the test user over SSH inside the test copy. One PASS or FAIL line each.
+# shellcheck disable=SC2329 # its check functions are called through wait_for
 set -uo pipefail
 
 # shellcheck source=boot_test/check-lib.sh

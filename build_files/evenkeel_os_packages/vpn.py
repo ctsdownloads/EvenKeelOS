@@ -2,7 +2,7 @@
 import json
 import subprocess
 
-from evenkeel_os_ui import _, N_, ask, choose, load_program, notify, say
+from evenkeel_os_ui import _, N_, ask, load_program, notify, pick_from_list, say
 from evenkeel_os_packages import after_restart, app_list, common, installed, windows
 
 HELPER = "/usr/libexec/evenkeel-os-vpn"
@@ -41,8 +41,9 @@ def pick():
         return 1
     keys = list(vpns)
     rows = [[vpns[k]["title"], _("Installed") if is_installed(k) else ""] for k in keys]
-    i = choose(_("Which VPN do you want? Each one comes from its company's own download source and keeps updating. "
-                 "To connect, you need an account with that company."), [_("VPN"), _("Status")], rows)
+    i = pick_from_list(_("Which VPN do you want? Each one comes from its company's own download source and "
+                         "keeps updating. To connect, you need an account with that company."),
+                       [_("VPN"), _("Status")], rows)
     return install(keys[i]) if i is not None else 1
 
 
@@ -82,7 +83,7 @@ def offer_for_file(name, pkg):
 
 def run_helper(*args):
     """The root helper's answer; None when the password wasn't given."""
-    r = subprocess.run(["pkexec", HELPER, *args], capture_output=True, text=True)
+    r = subprocess.run(["pkexec", HELPER, *args], capture_output=True, text=True, check=False)
     return None if r.returncode in (126, 127) else r
 
 

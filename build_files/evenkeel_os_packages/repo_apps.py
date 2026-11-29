@@ -7,7 +7,7 @@ from evenkeel_os_packages import app_list, boxes, common, installed, launchers, 
 
 def package_files(box, kind, name):
     cmd = ["rpm", "-ql", name] if kind == "rpm" else ["dpkg", "-L", name]
-    r = subprocess.run(boxes.in_box(box, *cmd), capture_output=True, text=True)
+    r = subprocess.run(boxes.in_box(box, *cmd), capture_output=True, text=True, check=False)
     return r.stdout.split() if r.returncode == 0 else []
 
 

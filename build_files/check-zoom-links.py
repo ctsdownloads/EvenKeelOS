@@ -47,11 +47,11 @@ wrong = [f"{link}\n  gave {zoom.web_address(link)}\n  want {want}" for link, wan
 def opens(link, chrome=None, choice=None, answer=None, may_install=True, zoom_app=False):
     """What opening a link runs, with Chrome installed or not, a remembered choice, and an answer to the question."""
     ran, asked = [], []
-    with tempfile.TemporaryDirectory() as tmp:
-        zoom.CHOICE = Path(tmp) / "zoom-browser"
+    with tempfile.TemporaryDirectory() as work_dir:
+        zoom.CHOICE = Path(work_dir) / "zoom-browser"
         if choice:
             zoom.CHOICE.write_text(choice)
-        app = Path(tmp) / "us.zoom.Zoom.desktop"
+        app = Path(work_dir) / "us.zoom.Zoom.desktop"
         if zoom_app:
             app.touch()
         zoom.ZOOM_APP = [app]

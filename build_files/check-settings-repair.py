@@ -13,10 +13,10 @@ sys.path.insert(0, "/usr/lib/evenkeel-os")
 from evenkeel_os_ui import load_program  # noqa: E402
 
 HELPER = Path(sys.argv[1] if len(sys.argv) > 1 else "/usr/libexec/evenkeel-os-settings")
-GB = Path(sys.argv[2] if len(sys.argv) > 2 else "/usr/lib/greenboot")
-DROPIN = Path(sys.argv[3] if len(sys.argv) > 3 else
+GB = Path(sys.argv[2] if sys.argv[2:] else "/usr/lib/greenboot")
+DROPIN = Path(sys.argv[3] if sys.argv[3:] else
               "/usr/lib/systemd/system/greenboot-healthcheck.service.d/50-evenkeel-os.conf")
-TMPFILES = Path(sys.argv[4] if len(sys.argv) > 4 else "/usr/lib/tmpfiles.d")
+TMPFILES = Path(sys.argv[4] if sys.argv[4:] else "/usr/lib/tmpfiles.d")
 
 
 def die(msg):
@@ -83,8 +83,8 @@ def main():
         die("sudoers.d is put back: a removed admin grant would come back")
     if st.shown(["pam.d/login", "pam.d/sudo", "fstab", "selinux/targeted"]) != ["pam.d", "fstab", "selinux/targeted"]:
         die("a folder put back isn't counted as one")
-    with tempfile.TemporaryDirectory() as d:
-        d = Path(d)
+    with tempfile.TemporaryDirectory() as work_dir:
+        d = Path(work_dir)
         etc, saved, usr_etc, factory = d / "etc", d / "saved", d / "usr-etc", d / "factory"
         write(etc, FILES)
         for rel, target in LINKS.items():
@@ -164,9 +164,10 @@ def main():
             returncode, stdout = 0, ""
         st.own_namespace, st.grubenv, st.RETRIED = (lambda: True), (lambda: ["boot_counter=0"]), Path(d, "retried")
         st.subprocess = types.SimpleNamespace(run=lambda a, **k: calls.append(a) or Done())
-        for saved_time in (5, 5, 6):
+        saved_times = (5, 5, 6)
+        for saved_time in saved_times:
             st.start_counter(saved_time)
-        if sum("boot_counter=1" in c for c in calls) != 2:
+        if sum("boot_counter=1" in c for c in calls) != len(set(saved_times)):
             die("a repair adds a retry more than once for the same saved copy (it could restart forever)")
     if "machine-id" in st.CORE_FILES:
         die("machine-id is checked: systemd makes a new one when it's missing, so it can't be put back")

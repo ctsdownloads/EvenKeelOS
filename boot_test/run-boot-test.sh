@@ -8,6 +8,7 @@ BIB=quay.io/centos-bootc/bootc-image-builder@sha256:dab86ee6b46dcade411b37f4e70b
 TEST_IMAGE=localhost/evenkeel-os-boot-test:latest
 OUT=${RUNNER_TEMP:-/tmp}/boot-test-results
 SSH_WAIT=600                 # seconds a start may take before it counts as failed
+# shellcheck source=boot_test/vm.sh
 . "$(dirname "$0")/vm.sh"
 # The disk and key are kept in $VM for the rollback tests.
 sudo rm -rf "$VM"
@@ -17,7 +18,7 @@ mkdir -p "$OUT" "$VM"
 summary() { [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$1" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 
 # The virtual machine runs as root, so its screenshots and logs are handed back for the upload step.
-trap 'sudo chown -R "$(id -u):$(id -g)" "$OUT" || true' EXIT
+trap 'sudo chown -R "$(id -u):$(id -g)" "$OUT" || echo "The results in $OUT could not be handed back." >&2' EXIT
 # A step that stops the script still leaves a line in the report and the summary.
 trap 'say "FAIL: the boot test stopped at line $LINENO, before the checks finished."; \
       summary "Boot test failed before the checks finished. The details are in the build log."' ERR
@@ -83,11 +84,12 @@ attempt() {
   else
     "${SSH[@]}" /usr/libexec/evenkeel-os-boot-check > "$VM/checks.txt" 2>&1 && rc=0 || rc=1
     tee -a "$OUT/report.txt" < "$VM/checks.txt"
-    "${SSH[@]}" journalctl -b -p warning --no-pager > "$OUT/warnings-$n.txt" 2>&1 || true
+    "${SSH[@]}" journalctl -b -p warning --no-pager > "$OUT/warnings-$n.txt" 2>&1 ||
+      say "Note: the warnings of start $n couldn't be saved."
   fi
-  vm_monitor "screendump $OUT/desktop-$n.png -f png" || true
-  sleep 2
-  [ -s "$OUT/desktop-$n.png" ] || say "Note: the screenshot of start $n couldn't be taken."
+  if ! vm_monitor "screendump $OUT/desktop-$n.png -f png" || ! sleep 2 || [ ! -s "$OUT/desktop-$n.png" ]; then
+    say "Note: the screenshot of start $n couldn't be taken."
+  fi
   vm_stop
   return "$rc"
 }

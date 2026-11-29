@@ -175,7 +175,6 @@ org.gnome.settings-daemon.plugins.power power-saver-profile-on-low-battery false
 org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
 org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type 'nothing'
 EOF
-# Live Logo Menu opens gnome-system-monitor.
 [ "$(HOME=/tmp gsettings get org.gnome.shell.extensions.logo-menu menu-button-system-monitor)" = "'gnome-system-monitor'" ] \
   || fail "the live USB's Logo Menu system monitor is not gnome-system-monitor"
 # bootc steps: copy, write settings, then finish.

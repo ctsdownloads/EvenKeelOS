@@ -6,7 +6,7 @@ import shlex
 import shutil
 import subprocess
 
-from evenkeel_os_ui import _, ask, choose, say
+from evenkeel_os_ui import _, ask, pick_from_list, say
 from evenkeel_os_packages import app_list, boxes, common, targets, windows
 
 
@@ -16,14 +16,14 @@ FROM_SOURCE = common.CACHE / "from-source"
 def source_packages(kind, box, sources):
     """[(package, summary)] offered by the download sources the box just got."""
     if kind == "rpm":
-        ids = [i for i, _, on in sources if on]
+        ids = [i for i, _name, on in sources if on]
         r = subprocess.run(boxes.in_box(box, "dnf", "-q", "repoquery", "--repo=" + ",".join(ids), "--latest-limit=1",
                                         f"--arch={platform.machine()},noarch", "--queryformat=%{name}\t%{summary}\n"),
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=False)
         rows = [line.split("\t", 1) for line in r.stdout.splitlines() if "\t" in line]
     else:
         # Ubuntu keeps each source's package list compressed, named after its address, one per processor type.
-        marks = [re.sub(r"^\w+://", "", url).rstrip("/").replace("/", "_") + "_" for url, _, on in sources if on]
+        marks = [re.sub(r"^\w+://", "", url).rstrip("/").replace("/", "_") + "_" for url, _name, on in sources if on]
         arch = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine(), platform.machine())
         new = [f for f in apt_lists(box) if any(os.path.basename(f).startswith(m) for m in marks) and
                re.search(rf"_binary-({arch}|all)_Packages(\.\w+)?$", f)]
@@ -31,15 +31,16 @@ def source_packages(kind, box, sources):
         if new:
             r = subprocess.run(boxes.in_box(box, "sh", "-c", "for f in " + " ".join(shlex.quote(f) for f in new) +
                                             "; do /usr/lib/apt/apt-helper cat-file \"$f\"; done | "
-                                            "grep -E '^(Package|Description):'"), capture_output=True, text=True)
+                                            "grep -E '^(Package|Description):'"), capture_output=True, text=True,
+                               check=False)
             for line in r.stdout.splitlines():
                 if line.startswith("Package:"):
                     rows.append([line.split(":", 1)[1].strip(), ""])
                 elif line.startswith("Description:") and rows and not rows[-1][1]:
                     rows[-1][1] = line.split(":", 1)[1].strip()
     seen, out = set(), []
-    for n, summary in sorted(rows, key=lambda r: r[0].lower()):
-        n = n.strip()
+    for raw, summary in sorted(rows, key=lambda r: r[0].lower()):
+        n = raw.strip()
         if n and n not in seen and not re.search(r"-(devel|dev|debuginfo|debugsource|dbg|doc|docs)$", n):
             seen.add(n)
             out.append((n, summary.strip()))
@@ -48,7 +49,7 @@ def source_packages(kind, box, sources):
 
 def apt_lists(box):
     r = subprocess.run(boxes.in_box(box, "sh", "-c", "ls -d /var/lib/apt/lists/*_Packages* 2>/dev/null"),
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, check=False)
     return r.stdout.split()
 
 
@@ -68,23 +69,22 @@ def install_source(pkg, info, install):
         text += "\n\n" + intro
     if ask(text, ok=_("Set up and add it") if new_box else _("Add it")) != "ok":
         return 1
-    if new_box:
-        if not boxes.room_for(boxes.setup_need(size)) or not boxes.setup_box(pkg.kind, size):
-            return 1
+    if new_box and (not boxes.room_for(boxes.setup_need(size)) or not boxes.setup_box(pkg.kind, size)):
+        return 1
     have = next((r for r in app_list.load() if r["where"] == box["name"] and r["package"] == pkg.name), None)
     if not have and targets.box_install(pkg, info, title, quiet=True) != 0:
         return windows.failed(_("Adding the download source {name}").format(name=pkg.name))
-    if pkg.kind == "deb":
-        if not windows.run_steps(_("Getting the list of apps from the new download source."),
-                                 [boxes.in_box(box["name"], "sudo", "apt-get", "update")]):
-            return windows.failed(_("Reading the download source {name}").format(name=pkg.name))
-    windows.mark_busy(_("Reading the list of apps from the new download source"))
+    if pkg.kind == "deb" and not windows.run_steps(_("Getting the list of apps from the new download source."),
+                                                   [boxes.in_box(box["name"], "sudo", "apt-get", "update")]):
+        return windows.failed(_("Reading the download source {name}").format(name=pkg.name))
+    windows.BUSY.write_text(_("Reading the list of apps from the new download source"))
     apps = source_packages(pkg.kind, box["name"], info["sources"])
     if not apps:
         say(_("The download source was added, but it has no apps to show right now. Check your internet "
               "connection, then open {filename} again.").format(filename=pkg.path.name), "warning")
         return 0
-    i = choose(_("Which app do you want? Start typing its name."), [_("App"), _("About it")], [list(a) for a in apps])
+    i = pick_from_list(_("Which app do you want? Start typing its name."), [_("App"), _("About it")],
+                       [list(a) for a in apps])
     if i is None:
         say(_("The download source stays. Open {filename} again to pick an app, or remove it in Wheelhouse, "
               "Apps, Remove apps.").format(filename=pkg.path.name))

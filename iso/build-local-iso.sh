@@ -55,7 +55,6 @@ echo "== Checking every change inside the built system and the USB system"
 iso/verify-image.sh localhost/evenkeel-os localhost/evenkeel-os-live
 
 echo "== 3 of 3: the ISO"
-# titanoboa at the commit locked in build_files/locked-versions.txt.
 tb=$(awk '$1 == "git" && $2 == "ublue-os/titanoboa" {print $4}' build_files/locked-versions.txt)
 [[ $tb =~ ^[0-9a-f]{40}$ ]] || { echo "No titanoboa commit in build_files/locked-versions.txt. Stopping."; exit 1; }
 [ -d "$HOME/titanoboa" ] || git clone --quiet https://github.com/ublue-os/titanoboa.git "$HOME/titanoboa"

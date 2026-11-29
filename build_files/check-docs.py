@@ -92,9 +92,9 @@ for page, (lines, page_anchors, _h) in pages.items():
 # No guide left unlinked
 linked = {str((Path("README.md").parent / t.partition("#")[0]).as_posix())
           for line in readme for t in re.findall(r"\]\(([^)]+)\)", line) if t.partition("#")[0]}
-for page in PAGES[1:]:
-    if page not in linked:
-        errors.append(f"{page} is not linked from README.md, so nobody will find it")
+errors.extend(
+    f"{page} is not linked from README.md, so nobody will find it" for page in PAGES[1:] if page not in linked
+)
 
 # The guide matches Wheelhouse's own text
 sys.path.insert(0, str(ROOT / "build_files"))
