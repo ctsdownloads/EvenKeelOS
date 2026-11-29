@@ -606,7 +606,7 @@ for a in evenkeel-os-update evenkeel-os-install-package evenkeel-os-remove-apps 
     || fail "$a still shows in Show Apps; it belongs inside Wheelhouse"
 done
 install -Dm644 /ctx/evenkeel_os_dialogs.py /usr/lib/evenkeel-os/evenkeel_os_dialogs.py
-install -Dm644 /ctx/evenkeel_os_panel.py /usr/lib/evenkeel-os/evenkeel_os_panel.py
+install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_panel.py /ctx/evenkeel_os_panel_words.py
 # The EvenKeelOS guide in Wheelhouse, Get help; New to EvenKeelOS? at login after the setup checklist until ticked.
 install -Dm644 /ctx/evenkeel_os_guide.py /usr/lib/evenkeel-os/evenkeel_os_guide.py
 install -Dm644 /ctx/evenkeel-os-guide.desktop /etc/xdg/autostart/evenkeel-os-guide.desktop

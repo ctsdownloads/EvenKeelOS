@@ -26,6 +26,9 @@ PRIVATE = []                 # what was typed (names), kept out of the log
 # In the new user's home: New to EvenKeelOS? stays closed at login (evenkeel-os-tools' GUIDE_HIDDEN).
 GUIDE_HIDDEN = ".local/state/evenkeel-os/guide-hidden"
 NEW_PARTITIONS = 3
+CMDLINE = "/proc/cmdline"
+PREPARE_ROOT = "/etc/ostree/prepare-root.conf"
+LIVE_NETWORKS = f"/{NETWORKS}"       # the live session's saved networks
 
 
 class StopError(Exception):
@@ -123,19 +126,16 @@ def write(path, text):
     log(f"wrote {path}")
 
 
-def install(c):
-    if c.get("experience") not in ("windows", "linux"):
-        raise StopError(N_("Unknown experience {experience}."), experience=c.get("experience"))
-    disk = chosen_disk(c)
-    keymap = console_keymap(c["boot_layout"])
-    if not c["time_automatic"]:
-        set_clock(c)                     # first, so the new system's files are dated by the clock as set
-    # Loaded before the disk is touched: some computers start the USB stick without them.
+def load_file_systems():
+    """Load the file systems before the disk is touched: some computers start the USB stick without them."""
     for fs in ("xfs", "ext4", "vfat"):
         run_logged("modprobe", fs,
                    problem=StopError(N_("The {fs} file system could not be loaded, so the disk can't be "
                                         "prepared."), fs=fs))
 
+
+def make_partitions(disk):
+    """Free and erase the disk and give it the three new partitions; returns their paths."""
     say(progress=0.02, step=_("Freeing the disk"))
     free_disk(disk)
     say(progress=0.05, step=_("Erasing the disk"))
@@ -150,39 +150,61 @@ def install(c):
     parts = partitions(disk)
     if len(parts) != NEW_PARTITIONS:
         raise StopError(N_("The new partitions did not show up."))
-    esp, boot, root = parts
+    return parts
 
+
+def kernel_arguments(keymap):
+    """Kernel arguments as Anaconda sets them, keeping nomodeset if the USB used it."""
+    kargs = ["rhgb", "quiet", f"vconsole.keymap={keymap}"]
+    with open(CMDLINE) as f:
+        if "nomodeset" in f.read().split():
+            kargs.append("nomodeset")
+    return kargs
+
+
+def encrypt_root(root, password):
+    """Encrypt the root partition and open it; returns the opened volume's name."""
+    say(progress=0.15, step=_("Encrypting the disk"))
+    run_logged("cryptsetup", "luksFormat", "--type", "luks2", "--batch-mode", "--key-file=-", root, secret=password)
+    uuid = run_logged("cryptsetup", "luksUUID", root).stdout.strip()
+    opened = f"luks-{uuid}"
+    run_logged("cryptsetup", "open", "--key-file=-", root, opened, secret=password)
+    OPENED.append(opened)
+    return opened
+
+
+def format_partitions(parts, c, keymap):
+    """Format the partitions, encrypting the root one if asked; returns the root's device and the kernel arguments."""
+    esp, boot, root = parts
     say(progress=0.12, step=_("Formatting"))
     run_logged("mkfs.fat", "-F", "32", "-n", "EFI", esp)
     run_logged("mkfs.ext4", "-q", "-F", "-L", "boot", boot)
-    # Kernel arguments as Anaconda sets them, keeping nomodeset if the USB used it.
-    kargs = ["rhgb", "quiet", f"vconsole.keymap={keymap}"]
-    with open("/proc/cmdline") as f:
-        if "nomodeset" in f.read().split():
-            kargs.append("nomodeset")
+    kargs = kernel_arguments(keymap)
     root_fs = root
     if c["encrypt"]:
-        say(progress=0.15, step=_("Encrypting the disk"))
-        run_logged("cryptsetup", "luksFormat", "--type", "luks2", "--batch-mode", "--key-file=-", root,
-                   secret=c["disk_password"])
-        uuid = run_logged("cryptsetup", "luksUUID", root).stdout.strip()
-        run_logged("cryptsetup", "open", "--key-file=-", root, f"luks-{uuid}", secret=c["disk_password"])
-        OPENED.append(f"luks-{uuid}")
-        root_fs = f"/dev/mapper/luks-{uuid}"
-        kargs.append(f"rd.luks.uuid=luks-{uuid}")      # the form Wheelhouse's automatic unlock looks for
+        opened = encrypt_root(root, c["disk_password"])
+        root_fs = f"/dev/mapper/{opened}"
+        kargs.append(f"rd.luks.uuid={opened}")      # the form Wheelhouse's automatic unlock looks for
     run_logged("mkfs.xfs", "-q", "-f", "-L", "root", root_fs)
+    return root_fs, kargs
 
+
+def mount_target(root_fs, boot, esp):
+    """Mount the new system's partitions under TARGET; returns the boot partition's UUID."""
     os.makedirs(TARGET, exist_ok=True)
     run_logged("mount", "-t", "xfs", root_fs, TARGET)
     os.makedirs(f"{TARGET}/boot")
     run_logged("mount", "-t", "ext4", boot, f"{TARGET}/boot")
     os.makedirs(f"{TARGET}/boot/efi")
     run_logged("mount", "-t", "vfat", esp, f"{TARGET}/boot/efi")
-    boot_uuid = run_logged("blkid", "-s", "UUID", "-o", "value", boot).stdout.strip()
+    return run_logged("blkid", "-s", "UUID", "-o", "value", boot).stdout.strip()
 
+
+def copy_system(kargs, boot_uuid):
+    """Copy the system onto the mounted disk with bootc."""
     # bootc expects this file on the system it runs from (bootc issues 1400, 1410).
-    if not os.path.exists("/etc/ostree/prepare-root.conf"):
-        write("/etc/ostree/prepare-root.conf", "[ostree]\nsysroot=/sysroot\n")
+    if not os.path.exists(PREPARE_ROOT):
+        write(PREPARE_ROOT, "[ostree]\nsysroot=/sysroot\n")
 
     say(pulse=True, step=_("Copying EvenKeelOS to the disk"))
     # grub as Anaconda passes it (bootc issue 1778); --skip-finalize keeps it writable for the settings.
@@ -190,7 +212,10 @@ def install(c):
                *[f"--karg={k}" for k in kargs], f"--boot-mount-spec=UUID={boot_uuid}",
                f"--source-imgref=containers-storage:{IMAGE}", f"--target-imgref={IMAGE}", TARGET,
                problem=StopError(N_("Copying EvenKeelOS to the disk failed.")))
-    # greenboot's counter reaches the boot menu only here, at install; without it there's no automatic rollback.
+
+
+def log_rollback_counter():
+    """Log whether the boot menu has greenboot's counter: without it there's no automatic rollback."""
     try:
         with open(f"{TARGET}/boot/grub2/grub.cfg") as f:
             counting = "boot_counter" in f.read()
@@ -200,21 +225,38 @@ def install(c):
     log("boot menu has the rollback counter" if counting else "WARNING: boot menu has no rollback counter; "
         "automatic rollback won't work on this install")
 
+
+def install(c):
+    if c.get("experience") not in ("windows", "linux"):
+        raise StopError(N_("Unknown experience {experience}."), experience=c.get("experience"))
+    disk = chosen_disk(c)
+    keymap = console_keymap(c["boot_layout"])
+    if not c["time_automatic"]:
+        set_clock(c)                     # first, so the new system's files are dated by the clock as set
+    load_file_systems()
+    parts = make_partitions(disk)
+    root_fs, kargs = format_partitions(parts, c, keymap)
+    esp, boot, _root = parts
+    boot_uuid = mount_target(root_fs, boot, esp)
+    copy_system(kargs, boot_uuid)
+    log_rollback_counter()
+
     say(progress=0.85, step=_("Setting up the new system"))
     configure(c, keymap)
     say(progress=0.95, step=_("Finishing"))
     run_logged("bootc", "install", "finalize", TARGET, problem=StopError(N_("The install could not be finished.")))
 
 
-def configure(c, keymap):
-    """Write the choices into the new system: the deployment's /etc, its /var, and its users."""
+def find_deployment():
+    """The new system's deployment folder and its stateroot's name."""
     deploy = run_logged("ostree", "admin", f"--sysroot={TARGET}", "--print-current-dir").stdout.strip()
     if not deploy.startswith(TARGET):
         deploy = TARGET + deploy
-    stateroot = deploy.split("/ostree/deploy/")[1].split("/")[0]
-    etc = f"{deploy}/etc"
+    return deploy, deploy.split("/ostree/deploy/")[1].split("/")[0]
 
-    # Updates come signed from GitHub: bootc wrote the unsigned image name, as given to it.
+
+def use_signed_updates():
+    """Updates come signed from GitHub: bootc wrote the unsigned image name, as given to it."""
     for origin in glob.glob(f"{TARGET}/ostree/deploy/*/deploy/*.origin"):
         with open(origin) as f:
             text = f.read()
@@ -223,18 +265,19 @@ def configure(c, keymap):
             raise StopError(N_("The new system could not be set to take signed updates."))
         write(origin, text)
 
-    write(f"{etc}/locale.conf", f"LANG={c['locale']}\n")
-    write(f"{etc}/vconsole.conf", f"KEYMAP={keymap}\n")
-    layouts = [(k.split("(")[0], k.split("(")[1].rstrip(")") if "(" in k else "") for k in c["layouts"]]
-    write(f"{etc}/X11/xorg.conf.d/00-keyboard.conf",
-          'Section "InputClass"\n        Identifier "system-keyboard"\n        MatchIsKeyboard "on"\n'
-          f'        Option "XkbLayout" "{",".join(lay for lay, _v in layouts)}"\n'
-          + (f'        Option "XkbVariant" "{",".join(v for _l, v in layouts)}"\n' if any(v for _l, v in layouts)
-             else "") + "EndSection\n")
-    write(f"{etc}/hostname", c["hostname"] + "\n")
 
-    # Copy the live session's networks so the new system is online at first start; names stay out of the log.
-    saved = glob.glob(f"/{NETWORKS}/*.nmconnection")
+def keyboard_conf(layout_ids):
+    """The X11 keyboard settings for layout ids such as "us" or "us(intl)"."""
+    layouts = [(k.split("(")[0], k.split("(")[1].rstrip(")") if "(" in k else "") for k in layout_ids]
+    return ('Section "InputClass"\n        Identifier "system-keyboard"\n        MatchIsKeyboard "on"\n'
+            f'        Option "XkbLayout" "{",".join(lay for lay, _v in layouts)}"\n'
+            + (f'        Option "XkbVariant" "{",".join(v for _l, v in layouts)}"\n' if any(v for _l, v in layouts)
+               else "") + "EndSection\n")
+
+
+def copy_networks(deploy):
+    """Copy the live session's networks so the new system is online at first start; names stay out of the log."""
+    saved = glob.glob(f"{LIVE_NETWORKS}/*.nmconnection")
     os.makedirs(f"{deploy}/{NETWORKS}", mode=0o700, exist_ok=True)
     for conn in saved:
         dest = f"{deploy}/{NETWORKS}/{os.path.basename(conn)}"
@@ -242,6 +285,9 @@ def configure(c, keymap):
         os.chmod(dest, 0o600)
     log(f"copied {len(saved)} saved network connection(s)")
 
+
+def configure_time(c, etc):
+    """The time zone, the time servers, and whether the clock is kept by the computer or set by hand."""
     if c["timezone"]:
         if c["timezone"] not in zoneinfo.available_timezones():
             raise StopError(N_("Unknown time zone {timezone}."), timezone=c["timezone"])
@@ -259,6 +305,9 @@ def configure(c, keymap):
         for link in glob.glob(f"{etc}/systemd/system/*.wants/chronyd.service"):
             os.remove(link)
 
+
+def write_dconf(c, deploy, etc):
+    """The clock format, time zone and desktop layout as the new system's default settings."""
     gnome = f"[org/gnome/desktop/interface]\nclock-format='{'24h' if c['clock_24'] else '12h'}'\n"
     if not c["timezone"]:
         gnome += "\n[org/gnome/desktop/datetime]\nautomatic-timezone=true\n"
@@ -271,9 +320,9 @@ def configure(c, keymap):
             raise StopError(N_("The new system's settings database could not be found."))
     write(f"{etc}/dconf/db/local.d/00-evenkeel-os-install", gnome)
 
-    if c["admin"]:
-        add_group(deploy, "wheel")
 
+def create_account(c, deploy, stateroot):
+    """Make the person's account (and the root password if given) inside the new system, then label the new files."""
     say(progress=0.9, step=_("Creating your account"))
     var = f"{TARGET}/ostree/deploy/{stateroot}/var"
     os.makedirs(f"{var}/home", exist_ok=True)
@@ -302,6 +351,23 @@ def configure(c, keymap):
     finally:
         for _how, _src, dst in reversed(mounts):
             run_logged("umount", "--recursive", "--lazy", f"{deploy}/{dst}", check=False)
+
+
+def configure(c, keymap):
+    """Write the choices into the new system: the deployment's /etc, its /var, and its users."""
+    deploy, stateroot = find_deployment()
+    etc = f"{deploy}/etc"
+    use_signed_updates()
+    write(f"{etc}/locale.conf", f"LANG={c['locale']}\n")
+    write(f"{etc}/vconsole.conf", f"KEYMAP={keymap}\n")
+    write(f"{etc}/X11/xorg.conf.d/00-keyboard.conf", keyboard_conf(c["layouts"]))
+    write(f"{etc}/hostname", c["hostname"] + "\n")
+    copy_networks(deploy)
+    configure_time(c, etc)
+    write_dconf(c, deploy, etc)
+    if c["admin"]:
+        add_group(deploy, "wheel")
+    create_account(c, deploy, stateroot)
 
 
 def layout_extensions(deploy, layout):

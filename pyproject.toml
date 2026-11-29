@@ -12,8 +12,6 @@ ignore = ["TRY003", "TRY300"]
 "build_files/check-rollback-tests.py" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917"]
 "build_files/check-settings-repair.py" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917"]
 "build_files/check-zoom-links.py" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917"]
-"build_files/evenkeel_os_panel.py" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917"]
-"iso/src/evenkeel-os-install-engine" = ["C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917"]
 
 [tool.ruff.lint.pep8-naming]
 ignore-names = ["N_"]
@@ -30,7 +28,7 @@ min-similarity-lines = 4
 
 [tool.vulture]
 min_confidence = 60
-ignore_names = ["do_activate", "set_data"]
+ignore_names = ["__getattr__", "do_activate", "set_data"]
 
 [tool.house-rules]
 unclear-names = [
@@ -44,8 +42,8 @@ filler-openings = [
 ]
 no-tests = [
     "build_files/evenkeel-os-network-ask", "build_files/evenkeel_os_dialogs.py", "build_files/evenkeel_os_letin_page.py",
-    "build_files/evenkeel_os_panel.py", "build_files/evenkeel_os_yours.py", "iso/src/evenkeel-os-install-engine",
-    "iso/src/evenkeel-os-installer/disk_screens.py", "iso/src/evenkeel-os-installer/evenkeel-os-installer",
+    "build_files/evenkeel_os_yours.py", "iso/src/evenkeel-os-installer/disk_screens.py",
+    "iso/src/evenkeel-os-installer/evenkeel-os-installer",
     "iso/src/evenkeel-os-installer/finish_screens.py", "iso/src/evenkeel-os-installer/locale_screens.py",
     "iso/src/evenkeel-os-installer/screens.py", "iso/src/evenkeel-os-installer/widgets.py",
     "iso/src/evenkeel-os-live-welcome",

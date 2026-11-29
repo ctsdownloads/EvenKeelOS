@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 BUILD_FILES = Path(__file__).resolve().parent.parent / "build_files"
+ISO_SRC = BUILD_FILES.parent / "iso" / "src"
 sys.path.insert(0, str(BUILD_FILES))
 
 import evenkeel_os_ui  # noqa: E402  # after the path above
@@ -14,9 +15,10 @@ installed_program = evenkeel_os_ui.load_program
 
 
 def repo_program(path, name):
-    found = [p for p in BUILD_FILES.rglob(Path(path).name) if not {"windows-data", "__pycache__"} & set(p.parts)]
+    found = [p for root in (BUILD_FILES, ISO_SRC) for p in root.rglob(Path(path).name)
+             if not {"windows-data", "__pycache__"} & set(p.parts)]
     if len(found) != 1:
-        raise FileNotFoundError(f"{path}: {len(found)} copies in build_files, not one")
+        raise FileNotFoundError(f"{path}: {len(found)} copies in build_files and iso/src, not one")
     return installed_program(found[0], name)
 
 
