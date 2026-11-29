@@ -102,9 +102,10 @@ def read_rpm(pkg):
             raise ValueError(problem or _("rpm could not read it"))
 
 
-def read_deb(pkg):
+def deb_parts(path):
+    """The control archive and the data archive inside a .deb, as bytes."""
     data = control = None
-    with open(pkg.path, "rb") as f:
+    with open(path, "rb") as f:
         if f.read(8) != b"!<arch>\n":
             raise ValueError(_("it is not a .deb package"))
         while True:
@@ -122,6 +123,11 @@ def read_deb(pkg):
                 data = body
     if control is None or data is None:
         raise ValueError(_("the .deb is incomplete"))
+    return control, data
+
+
+def deb_control(control):
+    """(fields, install scripts) from a .deb's control archive; field names are lowercase."""
     fields, scripts = {}, []
     with tarfile.open(fileobj=io.BytesIO(control), mode="r:*") as tar:
         for m in tar:
@@ -134,6 +140,12 @@ def read_deb(pkg):
                     fields[k.lower()] = v
             elif base in ("preinst", "postinst", "prerm", "postrm"):
                 scripts.append(text)
+    return fields, scripts
+
+
+def read_deb(pkg):
+    control, data = deb_parts(pkg.path)
+    fields, scripts = deb_control(control)
     pkg.kind = "deb"
     pkg.name = fields.get("package", "").strip()
     pkg.version = fields.get("version", "").strip()
@@ -190,128 +202,185 @@ def starts(p, *prefixes):
     return any(p.startswith(x) for x in prefixes)
 
 
-def classify(pkg):
-    """What the package has that a box cannot provide, in plain words."""
-    files = pkg.files
+def is_driver_file(p):
+    return starts(p, "/usr/lib/modules/", "/usr/src/akmods/", "/etc/modprobe.d/", "/usr/lib/modprobe.d/",
+                  "/etc/modules-load.d/", "/usr/lib/modules-load.d/", "/etc/dkms/") \
+        or re.search(r"\.ko(\.(xz|zst|gz))?$", p) or (p.startswith("/usr/src/") and p.endswith("/dkms.conf"))
+
+
+def is_printer_file(p):
+    """Printer drivers by what they hold, in any folder: makers like Epson and Lexmark use /opt or /usr/local."""
+    return starts(p, "/usr/lib/cups/", "/usr/share/cups/model/", "/usr/share/cups/drv/", "/usr/share/ppd/") \
+        or (PRINTER_FILE.search(p) and not NOT_PRINTER.search(p))
+
+
+def is_scanner_file(p):
+    return starts(p, "/etc/sane.d/") or re.match(r"/usr/lib(64)?/(x86_64-linux-gnu/)?sane/", p)
+
+
+def is_login_file(p):
+    return starts(p, "/etc/pam.d/", "/usr/lib/pam.d/", "/etc/security/", "/etc/sudoers.d/", "/etc/selinux/",
+                  "/usr/share/selinux/") or re.match(r"/usr/lib(64)?/(x86_64-linux-gnu/)?security/", p)
+
+
+def system_unit(p):
+    return starts(p, "/usr/lib/systemd/system/", "/etc/systemd/system/") and re.search(
+        r"\.(service|socket|timer|path)$", p)
+
+
+def is_service_file(p):
+    return system_unit(p) or starts(p, "/etc/init.d/", "/usr/share/dbus-1/system-services/",
+                                    "/usr/share/dbus-1/system.d/", "/etc/dbus-1/system.d/")
+
+
+# What a package's files can hold that a box can't give: (key in NEEDS or in the notes, test for one file).
+FILE_TESTS = (
+    ("driver", is_driver_file),
+    ("firmware", lambda p: p.startswith("/usr/lib/firmware/")),
+    ("printer", is_printer_file),
+    ("scanner", is_scanner_file),
+    ("login", is_login_file),
+    ("network", lambda p: starts(p, "/usr/lib/NetworkManager/", "/usr/lib64/NetworkManager/",
+                                 "/etc/NetworkManager/", "/usr/lib/firewalld/", "/etc/firewalld/")),
+    ("service", is_service_file),
+    ("settings", lambda p: starts(p, "/usr/lib/sysctl.d/", "/etc/sysctl.d/", "/usr/lib/udev/hwdb.d/",
+                                  "/etc/udev/hwdb.d/")),
+    ("admin", lambda p: starts(p, "/usr/share/polkit-1/", "/etc/polkit-1/")),
+)
+BOX_BLOCKERS = ("driver", "firmware", "printer", "scanner", "login", "network")
+SOFT_NOTES = (("settings", N_("system settings (these will not apply)")),
+              ("admin", N_("parts that need administrator rights (these may not work)")))
+DOCS = ("/usr/share/doc/", "/usr/share/licenses/", "/usr/share/man/", "/usr/share/metainfo/",
+        "/usr/share/appdata/", "/usr/lib/.build-id/", "/usr/share/lintian/")
+# a download source (a repository) and its signing key
+KEYS = ("/etc/pki/rpm-gpg/", "/usr/share/distribution-gpg-keys/", "/etc/apt/trusted.gpg.d/", "/etc/apt/keyrings/",
+        "/usr/share/keyrings/", "/etc/debsig/", "/usr/share/debsig/")
+ROOT_EXEC = re.compile(r"(?m)^Exec=\s*(\S*/)?(pkexec|sudo|gksu|gksudo|kdesu|su-to-root)\b")
+
+
+def visible_apps(pkg):
+    """{desktop file: app name} for the launchers the package puts in Show Apps."""
     apps = {}
-    for p in files:
+    for p in pkg.files:
         if p.startswith("/usr/share/applications/") and p.endswith(".desktop") and p in pkg.texts:
             visible, name = desktop_entry(pkg.texts[p])
             if visible:
                 apps[p] = name or os.path.basename(p)[:-8]
-    rules = {p: pkg.texts.get(p, "") for p in files if "/udev/rules.d/" in p and p.endswith(".rules")}
+    return apps
+
+
+def udev_rules(pkg):
+    """(safe rules as {file: text}, the files of rules that run a program)."""
+    rules = {p: pkg.texts.get(p, "") for p in pkg.files if "/udev/rules.d/" in p and p.endswith(".rules")}
     safe_rules = {p: t for p, t in rules.items() if t and not rule_runs_program(t)}
-    program_rules = [p for p in rules if p not in safe_rules]
+    return safe_rules, [p for p in rules if p not in safe_rules]
 
-    found = {}
 
-    def flag(key, test):
-        if any(test(p) for p in files):
-            found[key] = True
+def user_services(files):
+    return [os.path.basename(p) for p in files if p.startswith("/usr/lib/systemd/user/") and p.endswith(".service")]
 
-    flag("driver", lambda p: starts(p, "/usr/lib/modules/", "/usr/src/akmods/", "/etc/modprobe.d/",
-                                    "/usr/lib/modprobe.d/", "/etc/modules-load.d/", "/usr/lib/modules-load.d/",
-                                    "/etc/dkms/")
-         or re.search(r"\.ko(\.(xz|zst|gz))?$", p) or (p.startswith("/usr/src/") and p.endswith("/dkms.conf")))
-    if re.search(r"(^|[\s,(])(dkms|akmods|kernel-devel|linux-headers[\w.-]*)([\s,()]|$)", pkg.depends):
-        found["driver"] = True
-    # driver source built when the package is installed (VirtualBox does this): a kernel module makefile
-    if any(t for p, t in pkg.texts.items() if os.path.basename(p) in ("Makefile", "Kbuild") and "obj-m" in t):
-        found["driver"] = True
-    if re.search(r"(^|[\s;|&(])(modprobe|insmod|depmod|dkms)\s", pkg.scripts):
-        found["driver"] = True
-    flag("firmware", lambda p: p.startswith("/usr/lib/firmware/"))
-    # Printer drivers by what they hold, in any folder: makers like Epson and Lexmark use /opt or /usr/local.
-    flag("printer", lambda p: starts(p, "/usr/lib/cups/", "/usr/share/cups/model/", "/usr/share/cups/drv/",
-                                     "/usr/share/ppd/") or (PRINTER_FILE.search(p) and not NOT_PRINTER.search(p)))
-    if ADDS_PRINTER.search(pkg.scripts):
-        found["printer"] = True
-    flag("scanner", lambda p: starts(p, "/etc/sane.d/") or re.match(r"/usr/lib(64)?/(x86_64-linux-gnu/)?sane/", p))
-    flag("login", lambda p: starts(p, "/etc/pam.d/", "/usr/lib/pam.d/", "/etc/security/", "/etc/sudoers.d/",
-                                   "/etc/selinux/", "/usr/share/selinux/")
-         or re.match(r"/usr/lib(64)?/(x86_64-linux-gnu/)?security/", p))
-    flag("network", lambda p: starts(p, "/usr/lib/NetworkManager/", "/usr/lib64/NetworkManager/",
-                                     "/etc/NetworkManager/", "/usr/lib/firewalld/", "/etc/firewalld/"))
 
-    def system_unit(p):
-        return starts(p, "/usr/lib/systemd/system/", "/etc/systemd/system/") and re.search(
-            r"\.(service|socket|timer|path)$", p)
-    flag("service", lambda p: system_unit(p) or starts(p, "/etc/init.d/", "/usr/share/dbus-1/system-services/",
-                                                       "/usr/share/dbus-1/system.d/", "/etc/dbus-1/system.d/"))
+def script_line_starts(line, units, user_units):
+    """(starts a service, enables one itself) for one line of an install script."""
+    user = bool(re.search(r"--user\b|--global\b", line))
+    if re.search(r"\bsystemctl\b.*\b(enable|start|restart|reenable)\b", line):
+        if (units and not user) or (user_units and user):
+            return True, not user and bool(re.search(r"\b(enable|reenable)\b", line))
+    elif user and user_units and re.search(r"\bsystemctl\b.*\bdaemon-reload\b", line):
+        return True, False      # reload so its own service can start (Docker Desktop)
+    return False, False
+
+
+def services_turned_on(pkg, user_units):
+    """(a service is turned on, the script itself enables one); the second is ignored by this system."""
     # Services the package's install script turns on are needed; preset ones are optional.
-    units = [os.path.basename(p) for p in files if system_unit(p) or p.startswith("/etc/init.d/")]
-    user_units = [os.path.basename(p) for p in files
-                  if p.startswith("/usr/lib/systemd/user/") and p.endswith(".service")]
+    units = [os.path.basename(p) for p in pkg.files if system_unit(p) or p.startswith("/etc/init.d/")]
     presets = "\n".join(t for p, t in pkg.texts.items() if "/systemd/system-preset/" in p)
-    turned_on = script_on = False      # script_on: the script itself does it, which this system ignores
-    for raw in pkg.scripts.splitlines():
-        line = raw.strip()
-        if line.startswith("#"):
-            continue
-        user = bool(re.search(r"--user\b|--global\b", line))
-        if re.search(r"\bsystemctl\b.*\b(enable|start|restart|reenable)\b", line):
-            if (units and not user) or (user_units and user):
-                turned_on = True
-                script_on = script_on or (not user and bool(re.search(r"\b(enable|reenable)\b", line)))
-        elif user and user_units and re.search(r"\bsystemctl\b.*\bdaemon-reload\b", line):
-            turned_on = True        # reload so its own service can start (Docker Desktop)
-    if re.search(r"^\s*enable\s", presets, re.M):
-        turned_on = True
-    # Apps that run as root (pkexec or sudo) can't work in a box.
-    own = set(files)
-    root_programs = [m for p, t in pkg.texts.items() if p.startswith("/usr/share/polkit-1/actions/")
-                     for m in re.findall(r"org\.freedesktop\.policykit\.exec\.path\">\s*([^<\s]+)", t)
-                     if norm(m) in own]
-    root_exec = re.compile(r"(?m)^Exec=\s*(\S*/)?(pkexec|sudo|gksu|gksudo|kdesu|su-to-root)\b")
-    root_launch = any(root_exec.search(pkg.texts.get(p, "")) for p in apps)
-    if turned_on:
-        found["needed_service"] = True
-    elif user_units:
-        found["user_service"] = True
-    flag("settings", lambda p: starts(p, "/usr/lib/sysctl.d/", "/etc/sysctl.d/", "/usr/lib/udev/hwdb.d/",
-                                      "/etc/udev/hwdb.d/"))
-    flag("admin", lambda p: starts(p, "/usr/share/polkit-1/", "/etc/polkit-1/"))
+    lines = [raw.strip() for raw in pkg.scripts.splitlines() if not raw.strip().startswith("#")]
+    effects = [script_line_starts(line, units, user_units) for line in lines]
+    turned_on = any(on for on, _itself in effects) or bool(re.search(r"^\s*enable\s", presets, re.M))
+    return turned_on, any(itself for _on, itself in effects)
 
-    if program_rules:
-        found["programrules"] = True
-    blocking = [NEEDS[k] for k in ("driver", "firmware", "printer", "scanner", "login", "network") if k in found]
+
+def driver_built_on_install(pkg):
+    """Whether the dependencies, a kernel module makefile or the install script show a driver is built."""
+    # driver source built when the package is installed (VirtualBox does this): a kernel module makefile
+    return bool(re.search(r"(^|[\s,(])(dkms|akmods|kernel-devel|linux-headers[\w.-]*)([\s,()]|$)", pkg.depends)) \
+        or any(t for p, t in pkg.texts.items() if os.path.basename(p) in ("Makefile", "Kbuild") and "obj-m" in t) \
+        or bool(re.search(r"(^|[\s;|&(])(modprobe|insmod|depmod|dkms)\s", pkg.scripts))
+
+
+def parts_found(pkg, turned_on, user_units, has_program_rules):
+    """The kinds of parts the package has that a box can't give, as keys."""
+    found = {key for key, test in FILE_TESTS if any(test(p) for p in pkg.files)}
+    if driver_built_on_install(pkg):
+        found.add("driver")
+    if ADDS_PRINTER.search(pkg.scripts):
+        found.add("printer")
+    if turned_on:
+        found.add("needed_service")
+    elif user_units:
+        found.add("user_service")
+    if has_program_rules:
+        found.add("programrules")
+    return found
+
+
+def sort_findings(found, apps):
+    """(parts that stop a box install, parts of it that won't work in a box), in words people see."""
+    blocking = [NEEDS[k] for k in BOX_BLOCKERS if k in found]
     notes = []
+    flexible = notes if apps else blocking
     if "needed_service" in found:
         blocking.append(NEEDS["needed_service"])
     elif "service" in found:
-        (notes if apps else blocking).append(NEEDS["service"])
+        flexible.append(NEEDS["service"])
     if "user_service" in found:
         notes.append(NEEDS["user_service"])
     if "programrules" in found:
-        (notes if apps else blocking).append(NEEDS["programrules"])
-    if "settings" in found:
-        notes.append(N_("system settings (these will not apply)"))
-    if "admin" in found:
-        notes.append(N_("parts that need administrator rights (these may not work)"))
+        flexible.append(NEEDS["programrules"])
+    notes += [text for key, text in SOFT_NOTES if key in found]
+    return blocking, notes
 
-    docs = ("/usr/share/doc/", "/usr/share/licenses/", "/usr/share/man/", "/usr/share/metainfo/",
-            "/usr/share/appdata/", "/usr/lib/.build-id/", "/usr/share/lintian/")
-    rules_only = bool(safe_rules) and not blocking and \
-        all(p in safe_rules or starts(p, *docs) for p in files)
-    # a package that only adds a download source (a repository) and its signing key, and no app
-    keys = ("/etc/pki/rpm-gpg/", "/usr/share/distribution-gpg-keys/", "/etc/apt/trusted.gpg.d/", "/etc/apt/keyrings/",
-            "/usr/share/keyrings/", "/etc/debsig/", "/usr/share/debsig/")
-    repo_files = {p: t for p, t in pkg.texts.items() if update_notes.REPO_FILE.match(p)}
-    source_only = bool(repo_files) and not blocking and \
-        all(update_notes.REPO_FILE.match(p) or starts(p, *keys, *docs) for p in files)
-    bins = sorted(p for p in files if re.match(r"/usr/bin/[^/]+$", p))[:10]
-    # One app: its own name; several: the package name, capitalized like an app's.
+
+def runs_as_root(pkg, apps):
+    """Whether an app runs as root (pkexec or sudo), which can't work in a box."""
+    own = set(pkg.files)
+    root_programs = [m for p, t in pkg.texts.items() if p.startswith("/usr/share/polkit-1/actions/")
+                     for m in re.findall(r"org\.freedesktop\.policykit\.exec\.path\">\s*([^<\s]+)", t)
+                     if norm(m) in own]
+    root_launch = any(ROOT_EXEC.search(pkg.texts.get(p, "")) for p in apps)
+    return bool(apps) and bool(root_programs or root_launch)
+
+
+def app_title(pkg, apps):
+    """One app: its own name; several: the package name, capitalized like an app's."""
     if len(apps) == 1:
-        title = next(iter(apps.values()))
-    elif apps:
-        title = pkg.name.capitalize()
-    else:
-        title = pkg.name
-    return {"apps": apps, "bins": bins, "safe_rules": safe_rules, "blocking": blocking, "notes": notes,
+        return next(iter(apps.values()))
+    if apps:
+        return pkg.name.capitalize()
+    return pkg.name
+
+
+def classify(pkg):
+    """What the package has that a box cannot provide, in plain words."""
+    files = pkg.files
+    apps = visible_apps(pkg)
+    safe_rules, program_rules = udev_rules(pkg)
+    user_units = user_services(files)
+    turned_on, script_on = services_turned_on(pkg, user_units)
+    blocking, notes = sort_findings(parts_found(pkg, turned_on, user_units, bool(program_rules)), apps)
+    rules_only = bool(safe_rules) and not blocking and all(p in safe_rules or starts(p, *DOCS) for p in files)
+    repo_files = {p: t for p, t in pkg.texts.items() if update_notes.REPO_FILE.match(p)}
+    # a package that only adds a download source (a repository) and its signing key, and no app
+    source_only = bool(repo_files) and not blocking and \
+        all(update_notes.REPO_FILE.match(p) or starts(p, *KEYS, *DOCS) for p in files)
+    return {"apps": apps, "bins": sorted(p for p in files if re.match(r"/usr/bin/[^/]+$", p))[:10],
+            "safe_rules": safe_rules, "blocking": blocking, "notes": notes,
             "rules_only": rules_only, "source_only": source_only,
-            "needs_root": bool(apps) and bool(root_programs or root_launch), "turns_on": script_on,
+            "needs_root": runs_as_root(pkg, apps), "turns_on": script_on,
             "sources": source_names(repo_files, pkg.kind),
-            "title": title}
+            "title": app_title(pkg, apps)}
 
 
 def source_names(repo_files, kind):

@@ -44,10 +44,8 @@ def flathub_get(url, data=None):
     return json.load(urllib.request.urlopen(req, timeout=8))
 
 
-def flathub_match(pkg, info):
-    """(app id, name) of the same app on Flathub, or None; looser name matches only for verified apps."""
-    if not shutil.which("flatpak"):
-        return None
+def same_app_id(pkg, info):
+    """(app id, name) when Flathub has an app under an ID the package names itself by, else None."""
     for app_id in app_ids(pkg)[:4]:
         try:
             data = flathub_get(f"https://flathub.org/api/v2/appstream/{app_id}")
@@ -55,8 +53,11 @@ def flathub_match(pkg, info):
                 return data["id"], data.get("name") or info["title"]
         except (OSError, ValueError):       # Flathub unreachable or its answer unreadable: no match from it
             continue
-    want = {installed.norm_name(s) for s in (pkg.name, info["title"]) if s} - {""}
-    loose = {base_name(s) for s in (pkg.name, info["title"]) if s} - {""}
+    return None
+
+
+def search_hits(pkg, info):
+    """What Flathub's search finds for the app's title and the package name, without repeats."""
     hits, seen = [], set()
     for query in dict.fromkeys([info["title"], pkg.name]):
         try:
@@ -66,16 +67,39 @@ def flathub_match(pkg, info):
                     hits.append(h)
         except (OSError, ValueError):       # Flathub unreachable or its answer unreadable: no match from it
             continue
+    return hits
+
+
+def same_name(hits, want):
+    """(app id, name) of the first hit whose name or last ID part is one of the wanted names, else None."""
     for h in hits:
         app_id, name = h.get("app_id", ""), h.get("name", "")
         if installed.norm_name(name) in want or installed.norm_name(app_id.rsplit(".", 1)[-1]) in want:
             return app_id, name
+    return None
+
+
+def verified_like(hits, loose):
+    """(app id, name) of the first verified hit whose base name is a wanted one, else None."""
     for h in hits:
         app_id, name = h.get("app_id", ""), h.get("name", "")
         if h.get("verification_verified") and (base_name(name) in loose or
                                                base_name(app_id.rsplit(".", 1)[-1]) in loose):
             return app_id, name
     return None
+
+
+def flathub_match(pkg, info):
+    """(app id, name) of the same app on Flathub, or None; looser name matches only for verified apps."""
+    if not shutil.which("flatpak"):
+        return None
+    found = same_app_id(pkg, info)
+    if found:
+        return found
+    want = {installed.norm_name(s) for s in (pkg.name, info["title"]) if s} - {""}
+    loose = {base_name(s) for s in (pkg.name, info["title"]) if s} - {""}
+    hits = search_hits(pkg, info)
+    return same_name(hits, want) or verified_like(hits, loose)
 
 
 def install(app_id, name, announce=True):

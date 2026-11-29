@@ -188,6 +188,83 @@ def installed_record(where, package):
     return next((r for r in app_list.load() if r["where"] == box and r["package"] == package), None)
 
 
+def offer_web(shown, name, package):
+    """The Windows program's web version: offer to open it in the browser."""
+    if ask(_("{filename} is the Windows version of {name}. Here, {name} runs in the web browser instead of its "
+             "own app.\n\nRecommended: Open {name} in the browser.").format(filename=shown, name=name),
+           ok=_("Open {name}").format(name=name), cancel=_("Close")) != "ok":
+        return 1
+    if zoom.zoom_host(urlsplit(package).hostname or ""):
+        return zoom.open_page(package)
+    launch(["gio", "open", package])
+    return 0
+
+
+def offer_vpn(shown, name, package):
+    """The Windows program is a VPN: say it is installed, or offer its Linux version."""
+    if installed_record("vpn", package):
+        say(_("{filename} is the Windows version of {name}. Its Linux version is already installed. Find it in "
+              "Show Apps.").format(filename=shown, name=name))
+        return 0
+    return vpn.install(package, intro=_("{filename} is the Windows version of {name}. Windows programs can't run "
+                                        "here, but {name} has a Linux version.").format(filename=shown, name=name)
+                       + "\n\n")
+
+
+def job_texts(o):
+    """(already installed, not yet installed) wording, for a program with or without a stated job."""
+    if "job" not in o:
+        return (_("{filename} is the Windows version of {name}. Windows programs can't run here, but {name} has a "
+                  "Linux version, and it is already installed."),
+                _("{filename} is the Windows version of {name}. Windows programs can't run here, but {name} has a "
+                  "Linux version. It comes from {source}."))
+    return (_("{filename} is a Windows program, and Windows programs can't run here. For {job}, {name} does the "
+              "same job on Linux, and it is already installed."),
+            _("{filename} is a Windows program, and Windows programs can't run here. For {job}, {name} does the "
+              "same job on Linux. It comes from {source}."))
+
+
+def source_and_how(where):
+    """Where the Linux app comes from, and how it updates."""
+    if where == "flathub":
+        return _("Bazaar, the app store (Flathub)"), _("It updates by itself.")
+    if where == "artcraft":
+        return "ArtCraft", _("ArtCraft's signature is checked first, and it updates once a day.")
+    first = "" if boxes.box_exists(common.BOXES[where]["name"]) else " " + boxes.first_time(where)[0]
+    source = "Fedora" if where == "rpm" else "Ubuntu"
+    how = _("It goes in the {label} and updates with System Update.").format(label=_(common.BOXES[where]["label"]))
+    return source, how + first
+
+
+def install_app(where, package, name):
+    """Install the Linux app from where it comes from."""
+    if where == "artcraft":
+        return artcraft.install(package)
+    if where != "flathub":
+        return repo_apps.install(where, package, name)
+    return flathub.install(package, name)
+
+
+def offer_app(o, shown, where, package):
+    """The Windows program has a Linux app that does its job: open it if it is installed, else offer it."""
+    name = o["title"]
+    # job: what the Windows program does, from windows-replacements.json (make-pot.sh collects those for translators)
+    shows = {"filename": shown, "name": name, "job": _(o["job"]) if o.get("job") else ""}
+    have, new = job_texts(o)
+    record = installed_record(where, package)
+    if record:
+        if ask(have.format(**shows) + "\n\n" + _("Recommended: Open it."), ok=_("Open {name}").format(name=name),
+               cancel=_("Close")) == "ok":
+            installed.open_app({**record, "title": name})
+            return 0
+        return 1
+    source, how = source_and_how(where)
+    if ask(new.format(source=source, **shows) + "\n\n" + _("Recommended: Install {name}.").format(name=name) + " " +
+           how, ok=_("Install {name}").format(name=name), cancel=_("Cancel")) != "ok":
+        return 1
+    return install_app(where, package, name)
+
+
 def open_file(path):
     o = match(path)[0]
     shown = os.path.basename(path)
@@ -196,58 +273,9 @@ def open_file(path):
               "Look for a Linux version on the maker's website, or search Bazaar, the app store.")
             .format(filename=shown))
         return 1
-    name = o["title"]
     where, package = offer(o)
     if where == "web":
-        if ask(_("{filename} is the Windows version of {name}. Here, {name} runs in the web browser instead of its "
-                 "own app.\n\nRecommended: Open {name} in the browser.").format(filename=shown, name=name),
-               ok=_("Open {name}").format(name=name), cancel=_("Close")) != "ok":
-            return 1
-        if zoom.zoom_host(urlsplit(package).hostname or ""):
-            return zoom.open_page(package)
-        launch(["gio", "open", package])
-        return 0
+        return offer_web(shown, o["title"], package)
     if where == "vpn":
-        if installed_record(where, package):
-            say(_("{filename} is the Windows version of {name}. Its Linux version is already installed. Find it in "
-                  "Show Apps.").format(filename=shown, name=name))
-            return 0
-        return vpn.install(package, intro=_("{filename} is the Windows version of {name}. Windows programs can't run "
-                                            "here, but {name} has a Linux version.").format(filename=shown, name=name)
-                           + "\n\n")
-    # job: what the Windows program does, from windows-replacements.json (make-pot.sh collects those for translators)
-    shows = {"filename": shown, "name": name, "job": _(o["job"]) if o.get("job") else ""}
-    if "job" not in o:
-        have = _("{filename} is the Windows version of {name}. Windows programs can't run here, but {name} has a "
-                 "Linux version, and it is already installed.")
-        new = _("{filename} is the Windows version of {name}. Windows programs can't run here, but {name} has a "
-                "Linux version. It comes from {source}.")
-    else:
-        have = _("{filename} is a Windows program, and Windows programs can't run here. For {job}, {name} does the "
-                 "same job on Linux, and it is already installed.")
-        new = _("{filename} is a Windows program, and Windows programs can't run here. For {job}, {name} does the "
-                "same job on Linux. It comes from {source}.")
-    record = installed_record(where, package)
-    if record:
-        if ask(have.format(**shows) + "\n\n" + _("Recommended: Open it."), ok=_("Open {name}").format(name=name),
-               cancel=_("Close")) == "ok":
-            installed.open_app({**record, "title": name})
-            return 0
-        return 1
-    if where == "flathub":
-        source, how = _("Bazaar, the app store (Flathub)"), _("It updates by itself.")
-    elif where == "artcraft":
-        source, how = "ArtCraft", _("ArtCraft's signature is checked first, and it updates once a day.")
-    else:
-        first = "" if boxes.box_exists(common.BOXES[where]["name"]) else " " + boxes.first_time(where)[0]
-        source = "Fedora" if where == "rpm" else "Ubuntu"
-        how = _("It goes in the {label} and updates with System Update.").format(
-            label=_(common.BOXES[where]["label"])) + first
-    if ask(new.format(source=source, **shows) + "\n\n" + _("Recommended: Install {name}.").format(name=name) + " " +
-           how, ok=_("Install {name}").format(name=name), cancel=_("Cancel")) != "ok":
-        return 1
-    if where == "artcraft":
-        return artcraft.install(package)
-    if where != "flathub":
-        return repo_apps.install(where, package, name)
-    return flathub.install(package, name)
+        return offer_vpn(shown, o["title"], package)
+    return offer_app(o, shown, where, package)

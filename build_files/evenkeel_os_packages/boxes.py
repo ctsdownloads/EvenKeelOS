@@ -141,15 +141,15 @@ def helper_steps(kind):
                            "apt-get install -y " + " ".join(HELPERS[kind])))]
 
 
-def install_steps(kind, title, target, doing=INSTALLING, dnf_verb="install", apt_extra=()):
+def install_steps(kind, title, target, doing=INSTALLING, verbs=common.PLAIN_INSTALL):
     """Steps that install a package file or a package name into its box; doing is the step's name, with {title}."""
     box = common.BOXES[kind]["name"]
     step = _(doing).format(title=title)
     if kind == "rpm":
-        return [(step, in_box(box, "sudo", "dnf", "-y", dnf_verb, target))]
+        return [(step, in_box(box, "sudo", "dnf", "-y", verbs.dnf, target))]
     return [(_("Getting Ubuntu's list of packages"), in_box(box, "sudo", "apt-get", "update")),
             (step, in_box(box, "sudo", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install",
-                          "-y", *apt_extra, target))]
+                          "-y", *verbs.apt, target))]
 
 
 def ensure_helpers(kind, quiet=False):
@@ -203,21 +203,56 @@ def box_works(name):
         return False
 
 
+def repair_question(kind, why, inside, size):
+    """The question that asks whether to rebuild a box, with the apps that would be put back."""
+    label = _(common.BOXES[kind]["label"])
+    names = ", ".join(r["title"] for r in inside) or _("none")
+    if size == 0 or size is None:
+        rebuild = _("Repair: rebuilds it and puts back its apps: {names}.")
+    else:
+        rebuild = _("Repair: rebuilds it (downloads about {size} MB) and puts back its apps: {names}.")
+    return (why or _("The {label} is not working.").format(label=label)) + "\n\n" + \
+        rebuild.format(names=names, size=size) + "\n\n" + \
+        _("Your files are not touched. Anything added to the box another way is not put back.")
+
+
+def put_back(r, box):
+    """Install a repaired box's app again from its kept file; False when that can't be done."""
+    f = r.get("file")
+    if not f or not Path(f).exists():
+        app_list.forget(r)
+        return False
+    try:
+        pkg = reading.read_package(f)
+    except (OSError, ValueError, tarfile.TarError, EOFError):
+        app_list.forget(r)
+        return False
+    if targets.box_install(pkg, reading.classify(pkg), r["title"], quiet=True) == 0:
+        if r.get("rules"):          # its hardware rule is still on the system
+            entry = next(x for x in app_list.load() if x["package"] == r["package"] and x["where"] == box)
+            app_list.remember({**entry, "rules": True})
+        return True
+    return False
+
+
+def repaired_text(label, back, missing):
+    """What the person is told when the box is made again: the apps put back and the ones that were not."""
+    text = _("The {label} is repaired.").format(label=label)
+    if back:
+        text += "\n\n" + _("Put back: {apps}.").format(apps=", ".join(back))
+    if missing:
+        text += "\n\n" + _("Not put back (open their files again to install them): {apps}.").format(
+            apps=", ".join(missing))
+    return text
+
+
 def repair(kind, why="", confirm=True):
     """Make a broken box again from scratch and put back the apps that were installed in it."""
     label = _(common.BOXES[kind]["label"])
     box = common.BOXES[kind]["name"]
     inside = [r for r in app_list.load() if r["where"] == box]
-    names = ", ".join(r["title"] for r in inside) or _("none")
     size = image_size(common.BOXES[kind]["image"])
-    if size == 0 or size is None:
-        rebuild = _("Repair: rebuilds it and puts back its apps: {names}.")
-    else:
-        rebuild = _("Repair: rebuilds it (downloads about {size} MB) and puts back its apps: {names}.")
-    if confirm and ask((why or _("The {label} is not working.").format(label=label)) + "\n\n" +
-                       rebuild.format(names=names, size=size) + "\n\n" +
-                       _("Your files are not touched. Anything added to the box another way is not put back."),
-                       ok=_("Repair")) != "ok":
+    if confirm and ask(repair_question(kind, why, inside, size), ok=_("Repair")) != "ok":
         return 1
     for r in inside:
         launchers.unexport(r)
@@ -226,32 +261,9 @@ def repair(kind, why="", confirm=True):
         return 1
     back, missing = [], []
     for r in inside:
-        f = r.get("file")
-        if not f or not Path(f).exists():
-            missing.append(r["title"])
-            app_list.forget(r)
-            continue
-        try:
-            pkg = reading.read_package(f)
-        except (OSError, ValueError, tarfile.TarError, EOFError):
-            missing.append(r["title"])
-            app_list.forget(r)
-            continue
-        if targets.box_install(pkg, reading.classify(pkg), r["title"], quiet=True) == 0:
-            if r.get("rules"):          # its hardware rule is still on the system
-                entry = next(x for x in app_list.load() if x["package"] == r["package"] and x["where"] == box)
-                app_list.remember({**entry, "rules": True})
-            back.append(r["title"])
-        else:
-            missing.append(r["title"])
-    text = _("The {label} is repaired.").format(label=label)
-    if back:
-        text += "\n\n" + _("Put back: {apps}.").format(apps=", ".join(back))
-    if missing:
-        text += "\n\n" + _("Not put back (open their files again to install them): {apps}.").format(
-            apps=", ".join(missing))
+        (back if put_back(r, box) else missing).append(r["title"])
     notify(_("The {label} is repaired.").format(label=label))
-    say(text)
+    say(repaired_text(label, back, missing))
     return 0
 
 
