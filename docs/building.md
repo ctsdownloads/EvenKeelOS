@@ -56,7 +56,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `build_files/evenkeel-os-shell-theme.sh` | Adds one rule to GNOME Shell's own style file at build time so the lock screen's password box uses the accent color; fails the build if GNOME renames that part |
 | `build_files/evenkeel-os-no-bootc.tuned.conf` | Keeps tuned from running bootc, and waiting on updates, at every power-mode switch |
 | `build_files/check-*.py` | Build tests: packages are read correctly, printer drivers are recognized in any folder (`check-printer-drivers.py`), power modes skip bootc, docs keep up, and (`check-root-helpers.py`) every root helper refuses hostile input, bad device rules are refused and no-password rules stay at the computer. |
-| `build_files/locked-versions.txt`, `locked.sh`, `check-locked-versions.py`, `update-locked-versions.sh`, `.github/workflows/check-versions.yml` | The exact versions of the outside packages and the ISO build tool, the build check that they match, and the daily check for newer ones (see [Locked versions](#locked-versions)) |
+| `build_files/locked-versions.txt`, `locked.sh`, `check-locked-versions.py`, `update-locked-versions.sh`, `run-pr-checks.py`, `.github/workflows/check-versions.yml` | The exact versions of the outside packages and the ISO build tool, the build check that they match, and the daily check for newer ones (see [Locked versions](#locked-versions)) |
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
@@ -206,8 +206,10 @@ updates. To change a version by hand, edit the `.in` file, then run
 When a check fails, the run keeps a `code-checks-report` file with one line per
 problem. If the newest run on the current branch failed, `just failed-log` saves its
 report and log to `~/Downloads`. To run the checks locally, install the tools
-from `.github/code-checks/requirements.txt` and run
-`build_files/run-code-checks.sh`.
+from `.github/code-checks/requirements.txt`, commit your changes, and run
+`build_files/run-code-checks.sh`. It refuses to run while anything isn't
+committed, because the checks find files and changed lines through git and would
+miss that work without saying so.
 
 ## Locked versions
 
@@ -252,11 +254,15 @@ change, so anything you changed on that branch is kept. If the branch changes
 while the check runs, it stops and tries again the next day.
 
 Nothing changes in the image until that pull request is merged. Review it and
-merge it. A pull request opened by a workflow starts no checks of its own (a
-GitHub rule), so the daily check starts them itself on the branch: Code checks,
-the README and guides check, the translatable text check and the image build.
-The pull request can't be merged until they pass. A build from any branch but
-`main` publishes nothing.
+merge it. A pull request opened by a workflow starts no checks of its own, and
+checks a workflow starts don't count for a pull request (both GitHub rules). So the
+daily check (`build_files/run-pr-checks.py`) starts them itself on the branch,
+waits for each one, and puts its result on the pull request under the check's own
+name: Code checks, the README and guides check, the translatable text check and
+the image build. The pull request can't be merged until they pass. If they failed
+or never ran, the next daily check runs them again, even when nothing is newer; if
+they all passed, it runs nothing. A build from any branch but `main` publishes
+nothing.
 
 ### Things to know
 

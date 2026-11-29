@@ -2,6 +2,13 @@
 # Every code check, run from the top of the repository; each one's findings go in one report file.
 set -uo pipefail
 
+# The checks find files and changed lines through git, so work not yet committed would be missed without a word.
+if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+  echo "Commit every change first, so every check sees it. Not committed:"
+  git status --short --untracked-files=all
+  exit 1
+fi
+
 report=${1:-code-checks-report.txt}
 : > "$report"
 failed=0
