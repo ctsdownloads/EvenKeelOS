@@ -2,6 +2,7 @@
 import os
 import platform
 from pathlib import Path
+from typing import NamedTuple
 
 import evenkeel_os_ui as ui
 from evenkeel_os_ui import _, N_
@@ -32,6 +33,15 @@ SOURCED = set()      # packages installed from a download source in this run: Sy
 FLATPAK_PLACES = ("flathub", "artcraft")     # apps installed as Flatpaks: from Flathub, or ArtCraft's own
 WHERE = {"evenkeel-fedora": N_("Fedora box"), "evenkeel-ubuntu": N_("Ubuntu box"), "system": N_("System"),
          "flathub": "Flathub", "artcraft": "ArtCraft", "rules": N_("Hardware rule")}
+
+
+class Verbs(NamedTuple):
+    """The package tools' words for an install: dnf's verb, and apt's extra options."""
+    dnf: str = "install"
+    apt: tuple = ()
+
+
+PLAIN_INSTALL = Verbs()
 
 
 def plain_list(items):

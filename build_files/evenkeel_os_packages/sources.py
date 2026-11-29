@@ -53,12 +53,11 @@ def apt_lists(box):
     return r.stdout.split()
 
 
-def install_source(pkg, info, install):
-    """A package that only adds a download source: add it to the box, then pick an app from it and install() it."""
+def confirm_source(pkg, info):
+    """Ask to add the download source, and make the box first if it is new; False when it stops there."""
     box = common.BOXES[pkg.kind]
     names = [n for sid, n, on in info["sources"] if on] or [pkg.name]
     shown = "\n".join("  - " + n for n in names[:6])
-    title = _("{name} (download source)").format(name=pkg.name)
     new_box = not boxes.box_exists(box["name"])
     text = _("{filename} has no app in it. It adds a place to download apps from:\n{sources}\n\n"
              "Add it: adds it to the {label}, then you pick an app from it. Apps from it update "
@@ -68,35 +67,49 @@ def install_source(pkg, info, install):
         intro, size = boxes.first_time(pkg.kind)
         text += "\n\n" + intro
     if ask(text, ok=_("Set up and add it") if new_box else _("Add it")) != "ok":
-        return 1
-    if new_box and (not boxes.room_for(boxes.setup_need(size)) or not boxes.setup_box(pkg.kind, size)):
-        return 1
+        return False
+    return not new_box or (boxes.room_for(boxes.setup_need(size)) and boxes.setup_box(pkg.kind, size))
+
+
+def add_source(pkg, info, title):
+    """Put the package that adds the source in its box; None when it worked, else the exit code."""
+    box = common.BOXES[pkg.kind]
     have = next((r for r in app_list.load() if r["where"] == box["name"] and r["package"] == pkg.name), None)
     if not have and targets.box_install(pkg, info, title, quiet=True) != 0:
         return windows.failed(_("Adding the download source {name}").format(name=pkg.name))
     if pkg.kind == "deb" and not windows.run_steps(_("Getting the list of apps from the new download source."),
                                                    [boxes.in_box(box["name"], "sudo", "apt-get", "update")]):
         return windows.failed(_("Reading the download source {name}").format(name=pkg.name))
+    return None
+
+
+def pick_source_app(pkg, info):
+    """The name of the app the person picks from the new source; None when there is none to pick."""
     windows.BUSY.write_text(_("Reading the list of apps from the new download source"))
-    apps = source_packages(pkg.kind, box["name"], info["sources"])
+    apps = source_packages(pkg.kind, common.BOXES[pkg.kind]["name"], info["sources"])
     if not apps:
         say(_("The download source was added, but it has no apps to show right now. Check your internet "
               "connection, then open {filename} again.").format(filename=pkg.path.name), "warning")
-        return 0
+        return None
     i = pick_from_list(_("Which app do you want? Start typing its name."), [_("App"), _("About it")],
                        [list(a) for a in apps])
     if i is None:
         say(_("The download source stays. Open {filename} again to pick an app, or remove it in Wheelhouse, "
               "Apps, Remove apps.").format(filename=pkg.path.name))
-        return 0
-    name = apps[i][0]
+        return None
+    return apps[i][0]
+
+
+def download_and_install(pkg, name, install):
+    """Download the app from the source into the cache and install() it; says why when the download fails."""
     folder = FROM_SOURCE / pkg.kind
     if folder.exists():
         shutil.rmtree(folder)
     folder.mkdir(parents=True)
     cmd = ["dnf", "-q", "download", f"--destdir={folder}", name] if pkg.kind == "rpm" else \
         ["sh", "-c", f"cd {shlex.quote(str(folder))} && apt-get download {shlex.quote(name)}"]
-    if not windows.run_steps(_("Downloading {name}.").format(name=name), [boxes.in_box(box["name"], *cmd)]):
+    if not windows.run_steps(_("Downloading {name}.").format(name=name),
+                             [boxes.in_box(common.BOXES[pkg.kind]["name"], *cmd)]):
         return windows.failed(_("Downloading {name}").format(name=name))
     files = sorted(folder.glob("*.rpm" if pkg.kind == "rpm" else "*.deb"))
     if not files:
@@ -107,3 +120,17 @@ def install_source(pkg, info, install):
     shutil.move(str(files[0]), keep)
     common.SOURCED.add(name)
     return install(str(keep))
+
+
+def install_source(pkg, info, install):
+    """A package that only adds a download source: add it to the box, then pick an app from it and install() it."""
+    title = _("{name} (download source)").format(name=pkg.name)
+    if not confirm_source(pkg, info):
+        return 1
+    failure = add_source(pkg, info, title)
+    if failure is not None:
+        return failure
+    name = pick_source_app(pkg, info)
+    if name is None:
+        return 0
+    return download_and_install(pkg, name, install)

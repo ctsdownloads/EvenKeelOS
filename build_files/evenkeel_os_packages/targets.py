@@ -1,7 +1,9 @@
 """Installing into a box or onto the system."""
+import functools
 import platform
 import shlex
 import shutil
+from typing import NamedTuple
 
 import evenkeel_os_health as health
 from evenkeel_os_ui import _, N_, ask, notify, offer_restart, say
@@ -19,69 +21,107 @@ def staged_copy(pkg):
     return dest
 
 
-def box_install(pkg, info, title, quiet=False, mode="install"):
-    """Install into the existing box; mode is install, reinstall, update or older."""
+DOING = {"reinstall": N_("Reinstalling {title}"), "update": N_("Updating {title}"),
+         "older": N_("Installing the older version of {title}")}
+DOING_IN_BOX = {"reinstall": N_("Reinstalling {title} in the {label}."),
+                "update": N_("Updating {title} in the {label}."),
+                "older": N_("Installing the older version of {title} in the {label}.")}
+DONE = {"reinstall": N_("{title} is reinstalled."), "update": N_("{title} is updated to version {version}."),
+        "older": N_("{title} is now version {version}.")}
+VERBS = {"reinstall": common.Verbs(dnf="reinstall", apt=("--reinstall",)),
+         "older": common.Verbs(dnf="downgrade", apt=("--allow-downgrades",))}
+
+
+def run_box_steps(pkg, title, target, mode):
+    """Run the box's package tool on the staged file; True if it worked."""
+    doing = DOING.get(mode, N_("Installing {title}"))
+    doing_in_box = DOING_IN_BOX.get(mode, N_("Installing {title} in the {label}."))
+    steps = boxes.install_steps(pkg.kind, title, target, doing, VERBS.get(mode, common.PLAIN_INSTALL))
     label = _(common.BOXES[pkg.kind]["label"])
+    return windows.run_steps(_(doing_in_box).format(title=title, label=label), steps)
+
+
+def repair_then_install(pkg, info, title):
+    """Rebuild the box, then install the file again; the exit code."""
+    if boxes.repair(pkg.kind, confirm=False) != 0:
+        return 1
+    return box_install(pkg, info, title)
+
+
+def box_failed(pkg, info, title):
+    """Say the install into the box failed, and offer to repair the box when that is why."""
+    if not boxes.box_works(common.BOXES[pkg.kind]["name"]):
+        label = _(common.BOXES[pkg.kind]["label"])
+        return windows.failed(_("Installing {title}").format(title=title),
+                              offer=(_("Repair the box"), functools.partial(repair_then_install, pkg, info, title)),
+                              reason=_("The {label} isn't working.\n\nRecommended: Repair the box. It rebuilds "
+                                       "the box, puts your apps back, then installs {title}. Your files aren't "
+                                       "touched.").format(label=label, title=title))
+    return windows.failed(_("Installing {title}").format(title=title))
+
+
+class BoxBefore(NamedTuple):
+    """The box before an install: its hardware rules and its download sources."""
+    rules: object
+    repos: object
+
+
+def box_before(box, kind):
+    return BoxBefore(rules=hwrules.box_rules(box), repos=update_notes.box_repos(box, kind))
+
+
+def record_install(pkg, info, title, target, before):
+    """Put the app in Show Apps and Remove Apps; before is the box as it was before the install."""
     box = common.BOXES[pkg.kind]["name"]
-    f = str(staged_copy(pkg))
-    boxes.ensure_helpers(pkg.kind, quiet=quiet)      # boxes made before the helpers were part of the setup
-    rules_before = hwrules.box_rules(box)
-    repos_before = update_notes.box_repos(box, pkg.kind)
-    doing = {"reinstall": N_("Reinstalling {title}"), "update": N_("Updating {title}"),
-             "older": N_("Installing the older version of {title}")}.get(mode, N_("Installing {title}"))
-    doing_in_box = {"reinstall": N_("Reinstalling {title} in the {label}."),
-                    "update": N_("Updating {title} in the {label}."),
-                    "older": N_("Installing the older version of {title} in the {label}.")
-                    }.get(mode, N_("Installing {title} in the {label}."))
-    steps = boxes.install_steps(pkg.kind, title, f, doing,
-                                dnf_verb={"reinstall": "reinstall", "older": "downgrade"}.get(mode, "install"),
-                                apt_extra={"reinstall": ["--reinstall"], "older": ["--allow-downgrades"]}.get(mode, []))
-    if not windows.run_steps(_(doing_in_box).format(title=title, label=label), steps):
-        if quiet:
-            return 1
-        if not boxes.box_works(box):
-            def repair_then_install():
-                if boxes.repair(pkg.kind, confirm=False) != 0:
-                    return 1
-                return box_install(pkg, info, title)
-            return windows.failed(_("Installing {title}").format(title=title),
-                                  offer=(_("Repair the box"), repair_then_install),
-                                  reason=_("The {label} isn't working.\n\nRecommended: Repair the box. It rebuilds "
-                                           "the box, puts your apps back, then installs {title}. Your files aren't "
-                                           "touched.").format(label=label, title=title))
-        return windows.failed(_("Installing {title}").format(title=title))
     apps, bins = launchers.export(box, info)
-    hwrules.new_box_rules(box, rules_before, info)
+    hwrules.new_box_rules(box, before.rules, info)
     old = next((r for r in app_list.load() if r["where"] == box and r["package"] == pkg.name), {})
     # Updates: the package (or its install script, as Chrome's and VS Code's do) added a download source
-    updates = update_notes.adds_source(pkg) or bool(set(update_notes.box_repos(box, pkg.kind)) - set(repos_before)) or \
+    updates = update_notes.adds_source(pkg) or bool(set(update_notes.box_repos(box, pkg.kind)) - set(before.repos)) or \
         bool(old.get("updates")) or pkg.name in common.SOURCED
     entry = {"title": title, "package": pkg.name, "where": box, "apps": apps, "bins": bins,
-             "rules": bool(old.get("rules")), "file": f, "version": pkg.evr, "updates": updates}
+             "rules": bool(old.get("rules")), "file": target, "version": pkg.evr, "updates": updates}
     if info.get("source_only"):
         entry["source"] = True
     app_list.remember(entry)
-    extra = ""
+    return entry
+
+
+def add_device_rule(pkg, info, entry):
+    """Put the package's hardware rule on the system; the note about it for the person."""
+    ok, out = update_notes.add_rules(pkg, info)
+    if not ok:
+        return "\n\n" + _("The device rule wasn't added, so the device may not work.\n{details}").format(details=out)
+    entry["rules"] = True
+    app_list.remember(entry)
+    return "\n\n" + _("Unplug the device and plug it back in so it works.")
+
+
+def say_installed(pkg, title, entry, mode, extra):
+    """Tell the person the app is in the box, and how to find it and how it updates."""
+    where = update_notes.where_to_find(entry["apps"], entry["bins"],
+                                       _("It has no app of its own; other apps in the box use it."))
+    done = _(DONE.get(mode, N_("{title} is installed."))).format(title=title, version=installed.plain_version(pkg.evr))
+    notify(done)
+    how = update_notes.updates_line(update_notes.UPDATES_FEDORA) if entry["updates"] else _(update_notes.UPDATES_NO)
+    say(done + " " + where + extra + "\n\n" + how)
+
+
+def box_install(pkg, info, title, quiet=False, mode="install"):
+    """Install into the existing box; mode is install, reinstall, update or older."""
+    box = common.BOXES[pkg.kind]["name"]
+    f = str(staged_copy(pkg))
+    boxes.ensure_helpers(pkg.kind, quiet=quiet)      # boxes made before the helpers were part of the setup
+    before = box_before(box, pkg.kind)
+    if not run_box_steps(pkg, title, f, mode):
+        return 1 if quiet else box_failed(pkg, info, title)
+    entry = record_install(pkg, info, title, f, before)
     if quiet:
         return 0
-    if info["safe_rules"]:
-        ok, out = update_notes.add_rules(pkg, info)
-        if ok:
-            entry["rules"] = True
-            app_list.remember(entry)
-            extra = "\n\n" + _("Unplug the device and plug it back in so it works.")
-        else:
-            extra = "\n\n" + _("The device rule wasn't added, so the device may not work.\n{details}").format(
-                details=out)
+    extra = add_device_rule(pkg, info, entry) if info["safe_rules"] else ""
     if info["notes"]:
         extra += "\n\n" + _("In the box, these won't work:") + "\n" + common.plain_list(info["notes"])
-    where = update_notes.where_to_find(apps, bins, _("It has no app of its own; other apps in the box use it."))
-    done = {"reinstall": N_("{title} is reinstalled."), "update": N_("{title} is updated to version {version}."),
-            "older": N_("{title} is now version {version}.")}.get(mode, N_("{title} is installed."))
-    done = _(done).format(title=title, version=installed.plain_version(pkg.evr))
-    notify(done)
-    how = update_notes.updates_line(update_notes.UPDATES_FEDORA) if updates else _(update_notes.UPDATES_NO)
-    say(done + " " + where + extra + "\n\n" + how)
+    say_installed(pkg, title, entry, mode, extra)
     return 0
 
 

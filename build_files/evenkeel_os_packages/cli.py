@@ -93,51 +93,80 @@ def valid_command(args):
     return False
 
 
-def main(argv):
-    if not valid_command(argv[1:]):
-        print(_(USAGE))
-        return 2
-    if argv[1] == "check":
-        return check(argv[2])
-    if argv[1] == "check-windows":
-        return windows_file.check(argv[2])
-    if argv[1] == "after-restart" and not after_restart.pending() and not after_restart.boxes_missing_helpers() \
-            and not launchers.launchers_to_fix() and not login_apps.app_login_files_to_fix() \
-            and not artcraft.update_due():
-        return 0
+TITLES = {"remove": N_("Remove Apps"), "repair": N_("Repair App Boxes"), "login": N_("Start Apps at Login"),
+          "windows": N_("Windows Program"), "vpn": N_("Get a VPN")}
+BUSY_TEXTS = {"install": N_("Install Package File is open"), "remove": N_("Remove Apps is open"),
+              "repair": N_("Repair App Boxes is open"), "login": N_("Start Apps at Login is open"),
+              "windows": N_("Windows Program is open"), "vpn": N_("Get a VPN is open")}
+
+
+def nothing_after_restart():
+    """True when no login task has anything to do."""
+    return not after_restart.pending() and not after_restart.boxes_missing_helpers() \
+        and not launchers.launchers_to_fix() and not login_apps.app_login_files_to_fix() \
+        and not artcraft.update_due()
+
+
+def after_restart_command():
+    """The login task: fix what older versions left, report packages added to the system, update ArtCraft."""
+    after_restart.after_restart()
+    return artcraft.update(artcraft.update_due())
+
+
+def vpn_command(args):
+    """Add a VPN by name, or pick one when there is no name."""
+    match args:
+        case []:
+            return vpn.pick()
+        case [name, *_] if name in vpn.load():
+            return vpn.install(name)
+    print(_(USAGE))
+    return 2
+
+
+def run_command(argv):  # noqa: PLR0911  # one flat case per command, nothing nested
+    """Run one of the commands that hold the lock; with no other name, Remove Apps."""
+    match argv[1]:
+        case "after-restart":
+            return after_restart_command()
+        case "repair":
+            return boxes.repair_command(only_broken="--if-broken" in argv)
+        case "install":
+            return install_file.install(argv[2] if argv[2:] else None)
+        case "login":
+            return login_apps.login()
+        case "windows":
+            return windows_file.open_file(argv[2])
+        case "vpn":
+            return vpn_command(argv[2:])
+        case _:
+            return remove_apps.remove()
+
+
+def run_locked(argv):
+    """The commands that open windows: one install, removal or repair at a time."""
     common.CACHE.mkdir(parents=True, exist_ok=True)
     lock = open(common.CACHE / ".lock", "w")  # noqa: SIM115  # held open for the whole run: it keeps the lock
     if argv[1] == "zoom":       # a meeting opens at once; Chrome is offered only while no other tool is installing
         ui.TITLE = "Zoom"
         return zoom.open_link(argv[2], may_install=try_lock(lock))
-    # each window carries the name of what it is part of
-    titles = {"remove": N_("Remove Apps"), "repair": N_("Repair App Boxes"), "login": N_("Start Apps at Login"),
-              "windows": N_("Windows Program"), "vpn": N_("Get a VPN")}
-    if argv[1] in titles:
-        ui.TITLE = _(titles[argv[1]])
+    if argv[1] in TITLES:      # each window carries the name of what it is part of
+        ui.TITLE = _(TITLES[argv[1]])
     if not take_lock(lock, quiet=argv[1] == "after-restart"):
         return 1
-    busy = {"install": N_("Install Package File is open"), "remove": N_("Remove Apps is open"),
-            "repair": N_("Repair App Boxes is open"), "login": N_("Start Apps at Login is open"),
-            "windows": N_("Windows Program is open"), "vpn": N_("Get a VPN is open")}
-    windows.BUSY.write_text(_(busy.get(argv[1], N_("Starting"))))
-    if argv[1] == "after-restart":
-        after_restart.after_restart()
-        return artcraft.update(artcraft.update_due())
-    if argv[1] == "repair":
-        return boxes.repair_command(only_broken="--if-broken" in argv)
-    if argv[1] == "install":
-        return install_file.install(argv[2] if argv[2:] else None)
-    if argv[1] == "login":
-        return login_apps.login()
-    if argv[1] == "windows":
-        return windows_file.open_file(argv[2])
-    if argv[1] == "vpn":
-        match argv[2:]:
-            case []:
-                return vpn.pick()
-            case [name, *_] if name in vpn.load():
-                return vpn.install(name)
+    windows.BUSY.write_text(_(BUSY_TEXTS.get(argv[1], N_("Starting"))))
+    return run_command(argv)
+
+
+def main(argv):
+    if not valid_command(argv[1:]):
         print(_(USAGE))
         return 2
-    return remove_apps.remove()
+    match argv[1]:
+        case "check":
+            return check(argv[2])
+        case "check-windows":
+            return windows_file.check(argv[2])
+        case "after-restart" if nothing_after_restart():
+            return 0
+    return run_locked(argv)
