@@ -2,6 +2,7 @@
 # No-password codecs helper for an admin at the computer: web, full or skip only.
 set -uo pipefail
 export TEXTDOMAIN=evenkeel-os
+# shellcheck source=build_files/evenkeel-os-codecs-lib.sh
 . /usr/libexec/evenkeel-os-codecs-lib.sh
 need_root
 
