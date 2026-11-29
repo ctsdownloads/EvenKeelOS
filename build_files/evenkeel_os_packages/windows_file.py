@@ -14,7 +14,7 @@ MIN_NAME_PREFIX_LENGTH = 4
 MIN_ALIAS_PREFIX_LENGTH = 5
 JUNK = ("the", "team", "software", "inc", "llc", "ltd", "limited", "corporation", "corp", "gmbh", "project",
         "foundation", "developers", "developer", "contributors", "community", "org", "labs")
-FILE_WORDS = r"(x86_64|x64|win64|win32|64bit|32bit|amd64|x86|setup|installer|install|windows|win|gui|full|offline|" \
+FILE_WORDS = r"(x86_64|x64|win64|win32|(64|32)-?bit|amd64|x86|setup|installer|install|windows|win|gui|full|offline|" \
              r"standalone|silent|user|enterprise)"
 GLUED_WORDS = r"(setup|installer|install|full|standalone|offline|silent|user|win|enterprise)$"
 

@@ -38,6 +38,8 @@ jobs:
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
 
       - name: Code
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
         run: build_files/run-code-checks.sh code-checks-report.txt
 
       - name: Keep the report

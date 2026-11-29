@@ -60,6 +60,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
+| `tests/`, `build_files/check-tests.py` | The tests, and the check that every changed line of Python is run by one (see [Code checks](#code-checks)) |
 | `build_files/run-code-checks.sh`, `check-rules.py`, `.github/code-checks/`, `pyproject.toml`, `.shellcheckrc`, `.github/workflows/rules.yml` | The code checks on every pull request (see [Code checks](#code-checks)) |
 
 **The build fails, and nothing is published,** if:
@@ -181,6 +182,11 @@ well.
   programs), Pylint (copied code) and Vulture (unused code).
 - **Shell scripts:** ShellCheck. **Workflows:** actionlint. **Security:**
   Bandit, on the parts that run as root.
+- **Tests:** the tests in `tests/` run with pytest, and every line of Python a
+  pull request changes must be run by a test. Code that draws windows or
+  partitions disks can't be run by a test; those files are listed under
+  `no-tests` in `pyproject.toml`. A file added to that list counts only after
+  the change that adds it is merged, so it's always its own pull request.
 - **House rules** (`check-rules.py`): comments are one line, say why, and don't
   repeat the code; no divider lines; no hidden errors (`except: pass`,
   `|| true`); no function that only passes its arguments on; no copied

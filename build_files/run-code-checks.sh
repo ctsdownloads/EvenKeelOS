@@ -34,6 +34,12 @@ check "Unused code (Vulture)" vulture "${python[@]}"
 check "Security (Bandit)" bandit -q -ll "${root_helpers[@]/#/build_files/}" iso/src/evenkeel-os-install-engine
 check "Shell scripts (ShellCheck)" shellcheck -x -s bash "${shell[@]}"
 check "Workflows (actionlint)" go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+check "Tests (pytest)" coverage run --source=build_files,iso/src -m pytest -q tests
+if [ -n "${BASE:-}" ]; then
+  check "Changed lines have tests" python3 build_files/check-tests.py "$BASE"
+else
+  echo "Skipped: Changed lines have tests (it compares a pull request with main)"
+fi
 
 [ "$failed" = 0 ] || printf '\nThe findings are in %s, one line per problem, with its file and line.\n' "$report"
 exit "$failed"

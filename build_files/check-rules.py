@@ -253,7 +253,7 @@ def file_problems(path, text, k, style):
         yield from ((i, "|| true hides a failure: handle it") for i, line in enumerate(lines, 1)
                     if HIDDEN_FAILURE.search(line) and i not in rows)
     if k == "python":
-        texts = set() if Path(path).name.startswith("check-") else style["texts"]
+        texts = set() if Path(path).name.startswith("check-") or path.startswith("tests/") else style["texts"]
         yield from python_problems(path, text, names, texts)
 
 
