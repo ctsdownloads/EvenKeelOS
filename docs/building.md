@@ -171,8 +171,11 @@ repository is used only during the build.
 
 ## Code checks
 
-Every pull request runs **Code checks**, and a pull request can't be merged
-until it passes. A person reviews every change as well.
+A pull request can't be merged until **Code checks**, the README and guides
+check, the translatable text check and **Image build** all pass. Image build
+passes when the image built and passed its boot test, or when the pull request
+changes only writing (`.md` files and `docs/`). A person reviews every change as
+well.
 
 - **Python:** Ruff (errors, unclear code, unexplained numbers, unchecked
   programs), Pylint (copied code) and Vulture (unused code).
@@ -239,11 +242,11 @@ change, so anything you changed on that branch is kept. If the branch changes
 while the check runs, it stops and tries again the next day.
 
 Nothing changes in the image until that pull request is merged. Review it and
-merge it. Pull requests opened by a workflow don't start the image build checks
-(a GitHub rule). The build and its checks run after the merge, and a failed
-build publishes nothing. To run every check before merging: Actions tab, **Build
-container image**, **Run workflow**, pick the branch `update-locked-versions`,
-**Run workflow**. A build from any branch but `main` publishes nothing.
+merge it. A pull request opened by a workflow starts no checks of its own (a
+GitHub rule), so the daily check starts them itself on the branch: Code checks,
+the README and guides check, the translatable text check and the image build.
+The pull request can't be merged until they pass. A build from any branch but
+`main` publishes nothing.
 
 ### Things to know
 

@@ -1,13 +1,9 @@
 ---
 name: Build container image
 on:
-  # Writing-only changes build no image; docs.yml checks them.
   pull_request:
     branches:
       - main
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
   schedule:
     - cron: '05 10 * * *'
   push:
@@ -31,8 +27,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Writing-only pull requests build no image; docs.yml checks them.
+  changes:
+    name: What changed
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.files.outputs.build }}
+    steps:
+      - name: Checkout
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Files
+        id: files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          build=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            changed=$(git diff --no-renames --name-only "$BASE...$HEAD")
+            if ! grep -qvE '\.md$|^docs/' <<<"$changed"; then
+              build=false
+            fi
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
   build_push:
     name: Build and push image
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-24.04
 
     permissions:
@@ -217,4 +245,26 @@ jobs:
             fi
           elif [ -n "$issue" ]; then
             gh issue close "$issue" --comment "The image build works again. $RUN"
+          fi
+
+  # The check the merge lock waits for: the image built and passed its boot test, or only writing changed.
+  image:
+    name: Image build
+    needs: [changes, build_push]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions: {}
+    env:
+      BUILD: ${{ needs.changes.outputs.build }}
+      RESULT: ${{ needs.build_push.result }}
+    steps:
+      - name: Result
+        run: |
+          if [ "$BUILD" = false ]; then
+            echo "Only writing changed: there is no image to build."
+          elif [ "$RESULT" = success ]; then
+            echo "The image built and passed its boot test."
+          else
+            echo "The image build did not pass: $RESULT"
+            exit 1
           fi

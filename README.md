@@ -154,8 +154,9 @@ other projects, under their own licenses, with their source available there:
   started by hand. See [Rollback tests](docs/building.md#rollback-tests).
 - **Code checks:** every pull request must pass standard code checkers (Ruff,
   Pylint, Vulture, Bandit, ShellCheck, actionlint) and the project's own rules
-  (comments that say why, no hidden errors, no copied or unused code)
-  before it can be merged, and a person reviews every change. See
+  (comments that say why, no hidden errors, no copied or unused code), and, unless
+  it only changes writing, its image must build and pass the boot test, before it
+  can be merged. A person reviews every change. See
   [Code checks](docs/building.md#code-checks).
 - **Boot files:** before making them, the build matches the zstd tool to its
   library version, since a Fedora update can bring one without the other. See
