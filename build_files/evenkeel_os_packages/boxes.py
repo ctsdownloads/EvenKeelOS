@@ -6,12 +6,12 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-from evenkeel_os_ui import _, N_, ask, choose, free_mb, human, notify, say
+from evenkeel_os_ui import _, N_, ask, free_mb, human, notify, pick_from_list, say
 from evenkeel_os_packages import app_list, common, launchers, reading, targets, windows
 
 
 def box_exists(name):
-    return subprocess.run(["podman", "container", "exists", name], capture_output=True).returncode == 0
+    return subprocess.run(["podman", "container", "exists", name], capture_output=True, check=False).returncode == 0
 
 
 def in_box(box, *cmd):
@@ -20,7 +20,7 @@ def in_box(box, *cmd):
 
 def image_size(image):
     """Download size of a box image in MB: 0 if it is already on this computer, None if it cannot be found out."""
-    if subprocess.run(["podman", "image", "exists", image], capture_output=True).returncode == 0:
+    if subprocess.run(["podman", "image", "exists", image], capture_output=True, check=False).returncode == 0:
         return 0
     reg, _slash, rest = image.partition("/")
     repo, _colon, tag = rest.rpartition(":")
@@ -53,7 +53,8 @@ def box_sizes(names):
         return {}
     try:
         r = subprocess.run(["podman", "ps", "-a", "--size", "--format", "json",
-                            *[f"--filter=name=^{n}$" for n in names]], capture_output=True, text=True, timeout=20)
+                            *[f"--filter=name=^{n}$" for n in names]], capture_output=True, text=True, timeout=20,
+                           check=False)
         out = {}
         for c in json.loads(r.stdout):
             name = (c.get("Names") or [""])[0]
@@ -98,7 +99,7 @@ def delete_box(kind):
     ok = windows.run_steps(_("Deleting the {label}.").format(label=_(box["label"])),
                            [["distrobox", "rm", "--force", box["name"]]])
     if ok:     # the box's system image too, unless something else still uses it
-        subprocess.run(["podman", "image", "rm", box["image"]], capture_output=True)
+        subprocess.run(["podman", "image", "rm", box["image"]], capture_output=True, check=False)
         helpers_mark(kind).unlink(missing_ok=True)
     return ok
 
@@ -119,6 +120,7 @@ def first_time(kind):
 # Desktop helpers .rpm and .deb apps expect (zenity, notify-send); xdg-open already reaches the desktop.
 HELPERS = {"rpm": ["zenity", "libnotify"], "deb": ["zenity", "libnotify-bin"]}
 HELPER_CHECK = "command -v zenity >/dev/null && command -v notify-send >/dev/null"
+INSTALLING = N_("Installing {title}")
 
 
 def helpers_mark(kind):
@@ -139,7 +141,7 @@ def helper_steps(kind):
                            "apt-get install -y " + " ".join(HELPERS[kind])))]
 
 
-def install_steps(kind, title, target, doing=N_("Installing {title}"), dnf_verb="install", apt_extra=()):
+def install_steps(kind, title, target, doing=INSTALLING, dnf_verb="install", apt_extra=()):
     """Steps that install a package file or a package name into its box; doing is the step's name, with {title}."""
     box = common.BOXES[kind]["name"]
     step = _(doing).format(title=title)
@@ -155,10 +157,10 @@ def ensure_helpers(kind, quiet=False):
     box = common.BOXES[kind]["name"]
     if helpers_mark(kind).exists() or not box_exists(box):
         return True
-    if subprocess.run(in_box(box, "sh", "-c", HELPER_CHECK), capture_output=True).returncode != 0:
-        if not windows.run_steps(_("Preparing the {label}.").format(label=_(common.BOXES[kind]["label"])),
-                                 helper_steps(kind), quiet=quiet):
-            return False
+    if subprocess.run(in_box(box, "sh", "-c", HELPER_CHECK), capture_output=True, check=False).returncode != 0 \
+            and not windows.run_steps(_("Preparing the {label}.").format(label=_(common.BOXES[kind]["label"])),
+                                      helper_steps(kind), quiet=quiet):
+        return False
     helpers_added(kind)
     return True
 
@@ -186,7 +188,7 @@ def setup_box(kind, size=None, again=False):
     if windows.run_steps(heading, steps, cancel=True):
         helpers_added(kind)
         return True
-    subprocess.run(["distrobox", "rm", "--force", box["name"]], capture_output=True)
+    subprocess.run(["distrobox", "rm", "--force", box["name"]], capture_output=True, check=False)
     if windows.CANCELLED:
         say(_("Setting up the {label} was stopped. Nothing was installed.").format(label=label))
     else:
@@ -196,7 +198,7 @@ def setup_box(kind, size=None, again=False):
 
 def box_works(name):
     try:
-        return subprocess.run(in_box(name, "true"), capture_output=True, timeout=300).returncode == 0
+        return subprocess.run(in_box(name, "true"), capture_output=True, timeout=300, check=False).returncode == 0
     except subprocess.TimeoutExpired:
         return False
 
@@ -219,7 +221,7 @@ def repair(kind, why="", confirm=True):
         return 1
     for r in inside:
         launchers.unexport(r)
-    subprocess.run(["distrobox", "rm", "--force", box], capture_output=True)
+    subprocess.run(["distrobox", "rm", "--force", box], capture_output=True, check=False)
     if not setup_box(kind, size, again=True):
         return 1
     back, missing = [], []
@@ -270,7 +272,8 @@ def repair_command(only_broken=False):
     if len(kinds) == 1:
         i = 0
     else:
-        i = choose(_("Which box do you want to repair?"), [_("Box")], [[_(common.BOXES[k]["label"])] for k in kinds])
+        i = pick_from_list(_("Which box do you want to repair?"), [_("Box")],
+                           [[_(common.BOXES[k]["label"])] for k in kinds])
         if i is None:
             return 1
     label = _(common.BOXES[kinds[i]]["label"])

@@ -34,9 +34,9 @@ def disk_unlock(state):
     wrong = recent_wrong()
     if len(wrong) >= MAX_WRONG:
         print("Too many wrong disk passwords. Try again in an hour.")
-        return 4
-    rc = subprocess.run([ADMIN, "disk-unlock", state]).returncode     # the disk password goes through on stdin
-    if rc == 3:             # wrong disk password
+        return health.DISK_PASSWORD_LOCKED
+    rc = subprocess.run([ADMIN, "disk-unlock", state], check=False).returncode    # the disk password goes in on stdin
+    if rc == health.WRONG_DISK_PASSWORD:             # wrong disk password
         FAILURES.parent.mkdir(parents=True, exist_ok=True)
         FAILURES.write_text(" ".join(str(t) for t in wrong + [time.time()]))
     elif rc == 0:
@@ -48,23 +48,24 @@ def main(argv):
     if os.geteuid() != 0:
         print("This helper runs as root, through polkit.")
         return 1
-    if argv[1:] == ["updates", "on"]:
-        PAUSE.unlink(missing_ok=True)
-        return subprocess.run([ADMIN, "updates", "on"]).returncode
-    if argv[1:] == ["updates", "pause"]:
-        PAUSE.parent.mkdir(parents=True, exist_ok=True)
-        PAUSE.write_text(f"{int(time.time()) + PAUSE_DAYS * 86400}\n")
-        return 0
-    if argv[1:] == ["updates", "resume"]:
-        PAUSE.unlink(missing_ok=True)
-        return 0
-    if len(argv) == 3 and argv[1] == "disk-unlock" and argv[2] in ("on", "off"):
-        return disk_unlock(argv[2])
-    if argv[1:] == ["free-space"]:
-        rc = subprocess.run(["/usr/bin/rpm-ostree", "cleanup", "-bm"]).returncode
-        flatpaks = subprocess.run(["/usr/bin/flatpak", "uninstall", "--system", "--unused", "-y",
-                                   "--noninteractive"]).returncode
-        return rc or flatpaks
+    match argv[1:]:
+        case ["updates", "on"]:
+            PAUSE.unlink(missing_ok=True)
+            return subprocess.run([ADMIN, "updates", "on"], check=False).returncode
+        case ["updates", "pause"]:
+            PAUSE.parent.mkdir(parents=True, exist_ok=True)
+            PAUSE.write_text(f"{int(time.time()) + PAUSE_DAYS * 86400}\n")
+            return 0
+        case ["updates", "resume"]:
+            PAUSE.unlink(missing_ok=True)
+            return 0
+        case ["disk-unlock", ("on" | "off") as state]:
+            return disk_unlock(state)
+        case ["free-space"]:
+            rc = subprocess.run(["/usr/bin/rpm-ostree", "cleanup", "-bm"], check=False).returncode
+            flatpaks = subprocess.run(["/usr/bin/flatpak", "uninstall", "--system", "--unused", "-y",
+                                       "--noninteractive"], check=False).returncode
+            return rc or flatpaks
     print(__doc__)
     return 2
 

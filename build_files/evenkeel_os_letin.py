@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+from evenkeel_os_ui import has_control_characters
+
 STATE = Path("/etc/evenkeel-os/let-in.json")
 APPS = Path("/usr/share/evenkeel-os/let-in-apps.json")
 SERVICES = Path("/usr/lib/firewalld/services")
@@ -11,6 +13,7 @@ SERVICE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.+-]{0,63}$")
 PORT = re.compile(r"^([0-9]{1,5})(?:-([0-9]{1,5}))?/(tcp|udp)$")
 MAX_PORTS = 20
 MAX_LABEL = 60
+MAX_PORT = 65535
 
 
 def port(spec):
@@ -19,7 +22,7 @@ def port(spec):
     if not m:
         return ""
     low, high = int(m[1]), int(m[2] or m[1])
-    if not 1 <= low <= high <= 65535:
+    if not 1 <= low <= high <= MAX_PORT:
         return ""
     return f"{low}/{m[3]}" if low == high else f"{low}-{high}/{m[3]}"
 
@@ -33,7 +36,7 @@ def ports(specs):
 def label(text):
     """The name shown for an opening, tidied; "" when it can't be used."""
     text = " ".join(text.split())
-    ok = 0 < len(text) <= MAX_LABEL and not any(ord(c) < 32 or ord(c) == 127 for c in text)
+    ok = 0 < len(text) <= MAX_LABEL and not has_control_characters(text)
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:

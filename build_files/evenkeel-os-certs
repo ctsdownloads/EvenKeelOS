@@ -101,7 +101,7 @@ def trusted_now():
 
 
 def check(notify):
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     try:
         trusted, mine, built_in = trusted_now()
     except OSError as e:
@@ -136,7 +136,7 @@ def check(notify):
                             "{n} security certificates expired, expire within 30 days or were removed. "
                             "Open Wheelhouse to see which.", n).format(n=n)
             r = subprocess.run([NOTIFY, "--app-name=Wheelhouse", "--icon=security-high-symbolic",
-                                _("Certificate alert"), text], capture_output=True, text=True)
+                                _("Certificate alert"), text], capture_output=True, text=True, check=False)
             if r.returncode == 0:       # marked as shown only once it was: tried again at the next check otherwise
                 save_json(NOTIFIED, keys)
             else:
@@ -163,10 +163,13 @@ def trusted(fp):
 
 
 def main(argv):
-    if argv[1:] in (["check"], ["check", "--notify"]):
-        return check(len(argv) == 3)
-    if len(argv) == 3 and argv[1] in ("seen", "trusted") and FINGERPRINT.fullmatch(argv[2]):
-        return (seen if argv[1] == "seen" else trusted)(argv[2])
+    match argv[1:]:
+        case ["check"]:
+            return check(False)
+        case ["check", "--notify"]:
+            return check(True)
+        case [("seen" | "trusted") as action, fingerprint] if FINGERPRINT.fullmatch(fingerprint):
+            return (seen if action == "seen" else trusted)(fingerprint)
     print(__doc__)
     return 2
 

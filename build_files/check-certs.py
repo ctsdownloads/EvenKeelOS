@@ -16,6 +16,8 @@ sys.path.insert(0, "/usr/lib/evenkeel-os")
 from evenkeel_os_ui import load_program  # noqa: E402
 
 HELPER = Path(sys.argv[1] if len(sys.argv) > 1 else "/usr/libexec/evenkeel-os-certs")
+BAD_ARGUMENTS = 2
+CERTS_IN_TWO_CERT_FILE = 2
 
 
 def die(msg):
@@ -24,7 +26,7 @@ def die(msg):
 
 def make(name, days_left):
     key = ec.generate_private_key(ec.SECP256R1())
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     subject = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, name)])
     return (x509.CertificateBuilder().subject_name(subject).issuer_name(subject).public_key(key.public_key())
             .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=400))
@@ -45,8 +47,8 @@ def read_removed(m):
 def main():
     m = load_program(HELPER, "certs")
     real = m.TRUSTED
-    with tempfile.TemporaryDirectory() as d:
-        d = Path(d)
+    with tempfile.TemporaryDirectory() as work_dir:
+        d = Path(work_dir)
         m.TRUSTED, m.BUILT_IN, m.ADDED, m.STATE = d / "trusted.pem", d / "built-in.pem", d / "anchors", d / "state"
         m.ALERTS, m.KNOWN, m.NOTIFIED = m.STATE / "a.json", m.STATE / "k.json", m.STATE / "n.json"
         m.ADDED.mkdir()
@@ -75,7 +77,8 @@ def main():
         m.check(False)
         if kinds(m) != want:
             die("a removed certificate's alert stays after it was read")
-        if m.main(["", "seen", "../../x"]) != 2 or m.main(["", "trusted", "a" * 64 + "\n"]) != 2:
+        if (m.main(["", "seen", "../../x"]) != BAD_ARGUMENTS
+                or m.main(["", "trusted", "a" * 64 + "\n"]) != BAD_ARGUMENTS):
             die("a bad fingerprint isn't refused")
         fp = {a["name"]: a["fingerprint"] for a in json.loads(m.ALERTS.read_text())}
         if m.trusted(fp["Mine expired"]) != 0:
@@ -85,7 +88,7 @@ def main():
         (m.ADDED / "two.pem").write_bytes(two)
         m.check(False)
         both = [a for a in json.loads(m.ALERTS.read_text()) if a["name"] == "Two A"]
-        if not both or both[0].get("in_file") != 2:
+        if not both or both[0].get("in_file") != CERTS_IN_TWO_CERT_FILE:
             die("a file with two certificates isn't counted as two")
         (m.ADDED / "old.pem").unlink()
         m.check(False)

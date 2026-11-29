@@ -8,6 +8,7 @@ from evenkeel_os_ui import _, notify, say
 from evenkeel_os_packages import app_list, installed, update_notes, windows
 
 
+MIN_ID_DOTS = 2
 GENERIC = re.compile(r"(^|\s)(web browser|browser|desktop|for linux|client|launcher|app|stable|beta|bin)$")
 
 
@@ -24,12 +25,14 @@ def app_ids(pkg):
     ids = []
     for p in pkg.files:
         b = os.path.basename(p)
-        for end in (".metainfo.xml", ".appdata.xml", ".desktop"):
-            if b.endswith(end) and b.count(".") >= 2 + end.count("."):
-                ids.append(b[:-len(end)])
+        ids.extend(
+            b[:-len(end)]
+            for end in (".metainfo.xml", ".appdata.xml", ".desktop")
+            if b.endswith(end) and b.count(".") >= MIN_ID_DOTS + end.count(".")
+        )
         if b.endswith((".metainfo.xml", ".appdata.xml")):
             m = re.search(r"<id>\s*([^<\s]+?)(\.desktop)?\s*</id>", pkg.texts.get(p, ""))
-            if m and m.group(1).count(".") >= 2:
+            if m and m.group(1).count(".") >= MIN_ID_DOTS:
                 ids.append(m.group(1))
     return list(dict.fromkeys(ids))
 

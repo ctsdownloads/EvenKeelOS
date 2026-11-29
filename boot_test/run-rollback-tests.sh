@@ -4,6 +4,7 @@ set -uo pipefail
 
 OUT=${RUNNER_TEMP:-/tmp}/rollback-test-results
 HERE=$(dirname "$0")
+# shellcheck source=boot_test/vm.sh
 . "$HERE/vm.sh"
 # The names in a list assigned in a Python file: $1 the file, $2 the list (read the way the build check reads it).
 assigned() {
@@ -27,7 +28,7 @@ DEVICES=(-device intel-hda -audiodev "none,id=snd" -device "hda-duplex,audiodev=
          -device pvpanic -action "panic=shutdown")
 mkdir -p "$OUT"
 : > "$OUT/report.txt"
-trap 'sudo chown -R "$(id -u):$(id -g)" "$OUT" || true' EXIT
+trap 'sudo chown -R "$(id -u):$(id -g)" "$OUT" || echo "The results in $OUT could not be handed back." >&2' EXIT
 
 failed=0
 why=""
@@ -134,7 +135,7 @@ step add-package > "$OUT/add-package.txt" 2>&1 || { fail "the package wasn't add
 next_start now settled
 
 say "The failure this image fixes, with rpm-ostreed's old 60-second idle exit:"
-step idle-exit 60 && step mark-test append || { fail "the old setting or the new version couldn't be made."; exit 1; }
+if ! { step idle-exit 60 && step mark-test append; }; then fail "the old setting or the new version couldn't be made."; exit 1; fi
 next_start settled
 if ! on 'grep -q evenkeel_os.boot_test=1 /proc/cmdline'; then
   fail "the new version didn't start, so the old setting wasn't shown."
@@ -143,7 +144,7 @@ elif marked; then
 else
   say "PASS: as on the laptop, the new version wasn't marked for trial."
 fi
-step idle-exit 0 && step mark-test delete || { fail "the fix or the next version couldn't be made."; exit 1; }
+if ! { step idle-exit 0 && step mark-test delete; }; then fail "the fix or the next version couldn't be made."; exit 1; fi
 next_start
 if on 'grep -q evenkeel_os.boot_test=1 /proc/cmdline'; then fail "the next version didn't start."
 elif marked; then say "PASS: with the fix, the new version was marked for trial."
@@ -187,6 +188,7 @@ for kind in "${TESTS[@]}"; do
   fi
   if [ "$rc" -ne 0 ]; then
     fail "$kind: the test copy wasn't made: $out"
+    # shellcheck disable=SC2016
     on 'for d in /sys/class/drm/card[0-9]* /sys/class/sound/card[0-9]*; do
           echo "$d: $(readlink -f "$d/device/driver") module $(readlink "$d/device/driver/module")"; done' \
       | sed 's/^/  driver: /' | tee -a "$OUT/report.txt"

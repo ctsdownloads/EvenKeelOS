@@ -108,9 +108,8 @@ def broken(saved, etc, usr_etc, factory):
     out = []
     for p in core(saved, usr_etc):
         have, keep = etc / p, saved / "etc" / p
-        if not os.path.lexists(have):
-            out.append(p)
-        elif os.path.lexists(factory / p) and same(have, factory / p) and not same(keep, factory / p):
+        if not os.path.lexists(have) or (os.path.lexists(factory / p) and same(have, factory / p)
+                                         and not same(keep, factory / p)):
             out.append(p)
     return out
 
@@ -125,14 +124,14 @@ def restore(saved, etc, usr_etc, factory):
         # --ignore-times: a replaced file can have the same size and time as the saved one.
         r = subprocess.run([*RSYNC, "--ignore-times", "--from0", "--files-from=-", "--out-format=%n",
                             f"{saved / 'etc'}/", f"{etc}/"], input="".join(p + "\0" for p in todo),
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=False)
         done = {n.rstrip("/") for n in r.stdout.splitlines()}
         put = [p for p in todo if p in done]
         if r.returncode != 0:
             errors.append(f"rsync {r.returncode}: {r.stderr.strip()}")
     for rel in trees:
         r = subprocess.run([*RSYNC, "--mkpath", f"{saved / 'etc' / rel}/", f"{etc / rel}/"], capture_output=True,
-                           text=True)
+                           text=True, check=False)
         if r.returncode != 0:
             errors.append(f"rsync {r.returncode} on {rel}: {r.stderr.strip()}")
         else:
@@ -184,13 +183,14 @@ def mount_boot():
     except (OSError, StopIteration):
         print("/boot isn't mounted, and the saved disk list has no /boot line.")
         return
-    if subprocess.run(["/usr/bin/mount", "-o", "ro", src, "/boot"]).returncode == 0:
+    if subprocess.run(["/usr/bin/mount", "-o", "ro", src, "/boot"], check=False).returncode == 0:
         print(f"/boot wasn't mounted; mounted {src} read-only for greenboot.")
 
 
 def grubenv():
     try:
-        r = subprocess.run(["/usr/bin/grub2-editenv", str(GRUBENV), "list"], capture_output=True, text=True)
+        r = subprocess.run(["/usr/bin/grub2-editenv", str(GRUBENV), "list"], capture_output=True, text=True,
+                           check=False)
     except OSError:
         return None
     return r.stdout.splitlines() if r.returncode == 0 else None
@@ -208,7 +208,7 @@ def start_counter(saved_time):
     if counter not in (None, "0"):
         return
     if subprocess.run(["/usr/libexec/evenkeel-os-boot-writable", "/usr/bin/grub2-editenv", str(GRUBENV), "set",
-                       "boot_counter=1"]).returncode != 0:
+                       "boot_counter=1"], check=False).returncode != 0:
         print("The retry counter couldn't be started.")
         return
     RETRIED.parent.mkdir(parents=True, exist_ok=True)
@@ -217,10 +217,10 @@ def start_counter(saved_time):
 
 def write_note(kind, saved_time, put):
     NOTE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = NOTE.with_name(NOTE.name + ".new")
-    tmp.write_text(f"{kind} {int(time.time())} {saved_time}\n" + "".join(f"/etc/{p}\n" for p in shown(put)))
-    tmp.chmod(0o644)
-    os.replace(tmp, NOTE)
+    part_file = NOTE.with_name(NOTE.name + ".new")
+    part_file.write_text(f"{kind} {int(time.time())} {saved_time}\n" + "".join(f"/etc/{p}\n" for p in shown(put)))
+    part_file.chmod(0o644)
+    os.replace(part_file, NOTE)
 
 
 def repair():
@@ -245,7 +245,7 @@ def repair():
         start_counter(at[1])
         if not os.path.ismount("/boot"):
             print("/boot isn't mounted, so greenboot can't restart the computer: restarting now.", flush=True)
-            subprocess.run(["/usr/bin/systemctl", "reboot", "--no-block"])
+            subprocess.run(["/usr/bin/systemctl", "reboot", "--no-block"], check=False)
     else:
         print("No important settings needed putting back.")
     return 1 if errors else 0
@@ -260,17 +260,18 @@ def save():
     if not own_namespace():
         print("Not in a separate mount namespace (or it couldn't be checked); nothing was saved.")
         return 1
-    if os.statvfs("/sysroot").f_flag & os.ST_RDONLY:
-        if subprocess.run(["/usr/bin/mount", "-o", "remount,rw", "/sysroot"]).returncode != 0:
-            print("/sysroot couldn't be made writable; nothing was saved.")
-            return 1
+    if (os.statvfs("/sysroot").f_flag & os.ST_RDONLY) and \
+            subprocess.run(["/usr/bin/mount", "-o", "remount,rw", "/sysroot"], check=False).returncode != 0:
+        print("/sysroot couldn't be made writable; nothing was saved.")
+        return 1
     BASE.mkdir(mode=0o700, exist_ok=True)
     BASE.chmod(0o700)
     new, old = BASE / "settings.new", BASE / "settings.old"
     shutil.rmtree(new, ignore_errors=True)
     new.mkdir(mode=0o700)
     link = ["--link-dest", str(SAVED / "etc")] if (SAVED / "etc").is_dir() else []
-    r = subprocess.run([*RSYNC, "--delete", *link, f"{ETC}/", f"{new / 'etc'}/"], capture_output=True, text=True)
+    r = subprocess.run([*RSYNC, "--delete", *link, f"{ETC}/", f"{new / 'etc'}/"], capture_output=True, text=True,
+                       check=False)
     if r.returncode not in (0, 24):     # 24: a file went away while copying
         print(f"The settings couldn't be saved (rsync {r.returncode}): {r.stderr.strip()}")
         shutil.rmtree(new, ignore_errors=True)
@@ -321,14 +322,14 @@ def test_delete():
 
 def main(argv):
     jobs = {"save": save, "check": check, "repair": repair, "fresh": fresh, "test-delete": test_delete}
-    if len(argv) < 2 or argv[1] not in jobs or argv[2:] not in ([], ["--own-namespace"]) \
-            or (argv[2:] and argv[1] != "save"):
-        print(__doc__)
-        return 2
-    if os.geteuid() != 0:
-        print("This helper runs as root.")
-        return 2
-    return jobs[argv[1]]()
+    match argv[1:]:
+        case [job] | [("save" as job), "--own-namespace"] if job in jobs:
+            if os.geteuid() != 0:
+                print("This helper runs as root.")
+                return 2
+            return jobs[job]()
+    print(__doc__)
+    return 2
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 #!/usr/bin/python3 -I
 """Build check: the root helpers refuse hostile input, and no-password permissions stay at the computer only."""
+import hashlib
 import os
 import re
 import signal
@@ -14,18 +15,19 @@ from evenkeel_os_ui import PACKAGE_NAME, load_program  # noqa: E402
 LIBEXEC = Path("/usr/libexec")
 RULES_D = Path("/usr/share/polkit-1/rules.d")
 ACTIONS = Path("/usr/share/polkit-1/actions")
+GROUP_MEMBERS_FIELD = 3
 problems = []
 # A helper that hangs (on a pipe, say) fails the build instead of stalling it.
 signal.signal(signal.SIGALRM, lambda *_args: sys.exit("ERROR: a root helper hung on hostile input"))
 signal.alarm(300)
 
 
-def refuses(helper, args, codes=(2,)):
+def refuses(program, args, codes=(2,)):
     """The helper exits with a refusal code before doing anything."""
-    r = subprocess.run([str(LIBEXEC / helper), *args], capture_output=True, text=True, stdin=subprocess.DEVNULL,
-                       timeout=60)
+    r = subprocess.run([str(LIBEXEC / program), *args], capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                       timeout=60, check=False)
     if r.returncode not in codes:
-        problems.append(f"{helper} {args!r} exited {r.returncode}, not {codes}: it didn't refuse")
+        problems.append(f"{program} {args!r} exited {r.returncode}, not {codes}: it didn't refuse")
 
 
 HOSTILE = ["", "x", "--help", "-rf /", "a b", "../../etc/shadow", "$(id)", "`id`", "; id", "| id", "&& id",
@@ -102,7 +104,7 @@ for args in ([], ["add", "x"], ["--help"], ["set;id"]):
     refuses("evenkeel-os-boot-options", args)
 for args in (["sharing", "password"], ["sharing", "add", "/root", "rw"], ["sharing", "on"]):    # root can't share
     r = subprocess.run([str(LIBEXEC / "evenkeel-os-tools-admin"), *args], capture_output=True, text=True,
-                       stdin=subprocess.DEVNULL, env={**os.environ, "PKEXEC_UID": "0"}, timeout=60)
+                       stdin=subprocess.DEVNULL, env={**os.environ, "PKEXEC_UID": "0"}, timeout=60, check=False)
     if r.returncode != 1:
         problems.append(f"evenkeel-os-tools-admin {args!r} as root exited {r.returncode}: root could share folders")
 refuses("evenkeel-os-settings", ["check", "--own-namespace"])
@@ -116,8 +118,7 @@ refuses("evenkeel-os-cert-remove", ["a.pem", "a" * 64 + "\n"])
 
 def cert_remove_refusals():
     """What evenkeel-os-cert-remove must leave alone, set up in the real anchors folder and taken out again."""
-    import hashlib
-    from cryptography.hazmat.primitives.serialization import Encoding
+    from cryptography.hazmat.primitives.serialization import Encoding  # noqa: PLC0415  # only this part needs it
     make = load_program(Path(__file__).with_name("check-certs.py"), "check_certs").make
     one, two = make("Check one", 1), make("Check two", 1)
     fp = hashlib.sha256(one.public_bytes(Encoding.DER)).hexdigest()
@@ -249,22 +250,26 @@ if uupd.exists():
 for f in sorted(ACTIONS.glob("io.github.ctsdownloads.evenkeel-os.*.policy")):
     t = f.read_text()
     for kind in ("allow_any", "allow_inactive"):
-        for v in re.findall(rf"<{kind}>([^<]*)</{kind}>", t):
-            if v not in ("no", "auth_admin", "auth_admin_keep"):
-                problems.append(f"{f.name}: {kind} is {v}, so someone not at the computer could act")
-    for v in re.findall(r"<allow_active>([^<]*)</allow_active>", t):
-        if v not in ("auth_admin", "auth_admin_keep"):
-            problems.append(f"{f.name}: allow_active is {v}; a no-password action needs a rule limited to the computer")
+        problems.extend(
+            f"{f.name}: {kind} is {v}, so someone not at the computer could act"
+            for v in re.findall(rf"<{kind}>([^<]*)</{kind}>", t)
+            if v not in ("no", "auth_admin", "auth_admin_keep")
+        )
+    problems.extend(
+        f"{f.name}: allow_active is {v}; a no-password action needs a rule limited to the computer"
+        for v in re.findall(r"<allow_active>([^<]*)</allow_active>", t)
+        if v not in ("auth_admin", "auth_admin_keep")
+    )
 
 # Settings test, certificate removal and boot options: no rule may skip the password.
 policy = (ACTIONS / "io.github.ctsdownloads.evenkeel-os.tools.policy").read_text()
-for name, helper in (("settings-test", "evenkeel-os-settings-test"), ("cert-remove", "evenkeel-os-cert-remove"),
-                     ("boot-options", "evenkeel-os-boot-options")):
+for name, polkit_program in (("settings-test", "evenkeel-os-settings-test"), ("cert-remove", "evenkeel-os-cert-remove"),
+                             ("boot-options", "evenkeel-os-boot-options")):
     m = re.search(rf'<action id="io\.github\.ctsdownloads\.evenkeel-os\.{name}">(.*?)</action>', policy, re.S)
-    if not m or f"/usr/libexec/{helper}</annotate>" not in m.group(1):
-        problems.append(f"{helper} has no polkit action of its own")
+    if not m or f"/usr/libexec/{polkit_program}</annotate>" not in m.group(1):
+        problems.append(f"{polkit_program} has no polkit action of its own")
     elif sorted(re.findall(r"<allow_\w+>([^<]*)</allow_\w+>", m.group(1))) != ["auth_admin"] * 3:
-        problems.append(f"{helper}'s polkit action doesn't ask for the admin password every time")
+        problems.append(f"{polkit_program}'s polkit action doesn't ask for the admin password every time")
 RULE_FILES = sorted([*RULES_D.glob("*.rules"), *Path("/etc/polkit-1/rules.d").glob("*.rules")])
 for f in RULE_FILES:
     t = f.read_text()
@@ -278,8 +283,9 @@ for f in RULE_FILES:
 # systemd's empower.rules says yes to everything for its "empower" group (run0 --empower): nobody may be in it.
 for line in [*Path("/etc/group").read_text().splitlines(), *Path("/usr/lib/group").read_text().splitlines()]:
     f = line.split(":")
-    if f[0] == "empower" and len(f) > 3 and f[3].strip():
-        problems.append(f"the empower group has members ({f[3]}): they could do anything without a password")
+    if f[0] == "empower" and len(f) > GROUP_MEMBERS_FIELD and f[GROUP_MEMBERS_FIELD].strip():
+        problems.append(f"the empower group has members ({f[GROUP_MEMBERS_FIELD]}): "
+                        "they could do anything without a password")
 
 if problems:
     print("ERROR: root helper or permission check failed:")

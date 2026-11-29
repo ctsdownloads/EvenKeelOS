@@ -21,6 +21,9 @@ import i18n  # noqa: E402
 from i18n import _, N_  # noqa: E402
 
 INSTALLER = "/usr/bin/evenkeel-os-installer"
+WINDOW_WIDTH = 640
+WINDOW_HEIGHT = 720
+SPINNER_SIZE = 32
 ICONS = {fitcheck.GOOD: ("object-select-symbolic", "success"),
          fitcheck.LIMITED: ("dialog-warning-symbolic", "warning"),
          fitcheck.BAD: ("dialog-error-symbolic", "error")}
@@ -30,7 +33,8 @@ INTRO = N_("This is a live session: it runs from the USB stick, nothing here is 
 
 class Welcome(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title=_("Welcome to EvenKeelOS"), default_width=640, default_height=720)
+        super().__init__(application=app, title=_("Welcome to EvenKeelOS"), default_width=WINDOW_WIDTH,
+                         default_height=WINDOW_HEIGHT)
         self.results = []
         self.toasts = Adw.ToastOverlay()
         view = Adw.ToolbarView()
@@ -39,7 +43,7 @@ class Welcome(Adw.ApplicationWindow):
         page.add(Adw.PreferencesGroup(title=_("Welcome to EvenKeelOS"), description=_(INTRO)))
         self.group = Adw.PreferencesGroup(title=_("Will this computer work?"),
                                           description=_("Checking this computer's parts..."))
-        self.spinner = Adw.Spinner(halign=Gtk.Align.CENTER, height_request=32)
+        self.spinner = Adw.Spinner(halign=Gtk.Align.CENTER, height_request=SPINNER_SIZE)
         self.group.add(self.spinner)
         page.add(self.group)
         view.set_content(page)
@@ -60,7 +64,7 @@ class Welcome(Adw.ApplicationWindow):
     def run_check(self):
         try:
             results = fitcheck.check()
-        except Exception as e:          # the window still offers Install and Try it first
+        except Exception as e:          # noqa: BLE001  # the window still offers Install and Try it first
             results = [(fitcheck.LIMITED, fitcheck.words(N_("Fit check")),
                         fitcheck.words(N_("The check couldn't finish.")), str(e))]
         GLib.idle_add(self.show_results, results)
@@ -68,7 +72,7 @@ class Welcome(Adw.ApplicationWindow):
     def show_results(self, results):
         self.results = results
         self.group.remove(self.spinner)
-        bad = any(level == fitcheck.BAD for level, *_ in results)
+        bad = any(level == fitcheck.BAD for level, *_rest in results)
         self.group.set_description(_("Something here won't work. Read it before installing.") if bad else
                                    _("Install EvenKeelOS puts it on this computer. Or Try it first: Install "
                                      "EvenKeelOS is also in the dock."))

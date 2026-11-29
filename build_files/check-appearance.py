@@ -14,6 +14,8 @@ set_to = []
 a.gsettings = lambda *args: set_to.append(args) or ""
 a.STATE = Path(tempfile.mkdtemp(), "appearance.json")
 LA = "America/Los_Angeles"
+SUN_TOLERANCE_MINUTES = 6
+MAX_FLIPS_PER_DAY = 2
 
 
 def at(text, zone=LA):
@@ -31,7 +33,7 @@ for zone, day, rise, sets in SUN:
     now = at(f"{day}T12:00", zone)
     got = a.dark_hours(a.load() | {"schedule": "sun"}, now, zone)
     want = (datetime.time.fromisoformat(sets), datetime.time.fromisoformat(rise))
-    if not got or any(abs(minutes(g) - minutes(w)) > 6 for g, w in zip(got, want)):
+    if not got or any(abs(minutes(g) - minutes(w)) > SUN_TOLERANCE_MINUTES for g, w in zip(got, want, strict=True)):
         problems.append(f"{zone} on {day}: dark from/light from {got}, expected about {want}")
 if a.sun_times(78.2, 15.6, datetime.date(2026, 12, 15)) is not None:
     problems.append("the polar night has a sunrise")
@@ -140,7 +142,7 @@ for m in range(0, 24 * 60, 5):
     now = at("2027-04-19T00:00", north) + datetime.timedelta(minutes=m)
     p = a.period(sun, now, north).split()[0]
     flips, last = flips + (last is not None and p != last), p
-if flips > 2:
+if flips > MAX_FLIPS_PER_DAY:
     problems.append(f"Longyearbyen on 2027-04-19 switches {flips} times in a day")
 # A damaged settings file: defaults, never a crash.
 for text in ("null", "[]", '{"schedule": "x", "every": 3, "dark_from": "25:99", "slide": "2", "slideshow": 7}'):
@@ -150,7 +152,7 @@ for text in ("null", "[]", '{"schedule": "x", "every": 3, "dark_from": "25:99", 
         a.apply(d, at("2026-11-25T22:00"))
         if (d["schedule"], d["every"], d["dark_from"], d["slideshow"]) != ("off", "day", "20:00", ""):
             problems.append(f"settings file {text!r} gives {d}")
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001  # any crash on a bad settings file is the finding
         problems.append(f"settings file {text!r} crashes: {e!r}")
 if problems:
     sys.exit("ERROR: Make it yours, light and dark and slideshow:\n  " + "\n  ".join(problems))

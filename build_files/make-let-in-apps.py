@@ -10,6 +10,9 @@ sys.path.insert(0, sys.argv[1])
 import evenkeel_os_letin as letin  # noqa: E402
 
 IANA = Path("/etc/services")
+ROW_COLUMNS = 4
+MIN_FIREWALLD_SERVICES = 200
+MIN_IANA_ENTRIES = 1000
 problems = []
 
 
@@ -20,7 +23,7 @@ def checked(path):
         if not line.strip() or line.startswith("#"):
             continue
         cols = [c.strip() for c in line.split("|")]
-        if len(cols) != 4:
+        if len(cols) != ROW_COLUMNS:
             problems.append(f"{path} line {n}: needs NAME | PORTS | LINK | ABOUT")
             continue
         name, specs, link, about = cols
@@ -73,9 +76,9 @@ def iana():
 
 everything = checked(sys.argv[2]) + firewalld() + iana()
 counts = {s: sum(a["source"] == s for a in everything) for s in ("checked", "firewalld", "IANA")}
-if counts["firewalld"] < 200:
+if counts["firewalld"] < MIN_FIREWALLD_SERVICES:
     problems.append(f"only {counts['firewalld']} firewalld services were found in {letin.SERVICES}")
-if counts["IANA"] < 1000:
+if counts["IANA"] < MIN_IANA_ENTRIES:
     problems.append(f"only {counts['IANA']} IANA entries were found in {IANA}")
 if problems:
     sys.exit("ERROR: Let an app in's list:\n  " + "\n  ".join(problems))

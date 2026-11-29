@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Every code check, run from the top of the repository; each one's findings go in one report file.
+set -uo pipefail
+
+report=${1:-code-checks-report.txt}
+: > "$report"
+failed=0
+listed=$(python3 build_files/check-rules.py --list python) || exit 1
+mapfile -t python <<<"$listed"
+listed=$(python3 build_files/check-rules.py --list shell) || exit 1
+mapfile -t shell <<<"$listed"
+root_helpers=(evenkeel-os-tools-admin evenkeel-os-tools-safe evenkeel-os-hwrules evenkeel-os-vpn evenkeel-os-app-updates
+  evenkeel-os-cert-remove evenkeel-os-certs evenkeel-os-boot-options evenkeel_os_health.py greenboot/evenkeel-os-settings
+  greenboot/evenkeel-os-settings-test greenboot/evenkeel-os-health check-root-helpers.py check-vpns.py
+  check-settings-repair.py check-locked-versions.py check-health.py evenkeel_os_sharing.py evenkeel_os_letin.py
+  evenkeel_os_ui.py evenkeel_os_network.py)
+
+check() {     # $1: what is checked; the rest: the command
+  local name=$1
+  shift
+  printf '\n== %s\n' "$name" >> "$report"
+  if "$@" >> "$report" 2>&1; then
+    echo "Passed: $name"
+  else
+    echo "Failed: $name"
+    failed=1
+  fi
+}
+
+check "House rules" python3 build_files/check-rules.py
+check "Python code (Ruff)" ruff check --output-format concise "${python[@]}"
+check "Copied code (Pylint)" pylint --score=n "${python[@]}"
+check "Unused code (Vulture)" vulture "${python[@]}"
+check "Security (Bandit)" bandit -q -ll "${root_helpers[@]/#/build_files/}" iso/src/evenkeel-os-install-engine
+check "Shell scripts (ShellCheck)" shellcheck -x -s bash "${shell[@]}"
+check "Workflows (actionlint)" go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+[ "$failed" = 0 ] || printf '\nThe findings are in %s, one line per problem, with its file and line.\n' "$report"
+exit "$failed"

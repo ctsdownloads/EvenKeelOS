@@ -18,6 +18,9 @@ ICONS = {"question": "dialog-question-symbolic", "info": "dialog-information-sym
          "warning": "dialog-warning-symbolic", "error": "dialog-error-symbolic", "list": "view-list-symbolic",
          "password": "dialog-password-symbolic", "progress": "view-refresh-symbolic",
          "file-selection": "document-open-symbolic"}
+FULL_PERCENT = 100
+LIST_MAX_HEIGHT = 420
+SPINNER_SIZE = 32
 
 
 def set_text(label, text, markup):
@@ -105,8 +108,8 @@ class Request:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         if len(columns) > 1:
             box.append(Gtk.Label(label=" · ".join(columns), xalign=0, css_classes=["dim-label", "caption"]))
-        box.append(Gtk.ScrolledWindow(child=self.rows, propagate_natural_height=True, max_content_height=420,
-                                      hscrollbar_policy=Gtk.PolicyType.NEVER))
+        box.append(Gtk.ScrolledWindow(child=self.rows, propagate_natural_height=True,
+                                      max_content_height=LIST_MAX_HEIGHT, hscrollbar_policy=Gtk.PolicyType.NEVER))
         return box
 
     def on_selected(self, _rows, row):
@@ -181,8 +184,8 @@ class Request:
         except ValueError:
             return
         if not self.pulse:
-            self.bar.set_fraction(min(max(percent, 0), 100) / 100)
-        if percent >= 100 and "auto-close" in self.flags:
+            self.bar.set_fraction(min(max(percent, 0), FULL_PERCENT) / FULL_PERCENT)
+        if percent >= FULL_PERCENT and "auto-close" in self.flags:
             self.reply("ok")
 
     def pick_file(self, window):
@@ -279,7 +282,7 @@ class Dialogs:
             self.open[-1].focus()
             return
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_top=72, valign=Gtk.Align.START)
-        box.append(Adw.Spinner(width_request=32, height_request=32))
+        box.append(Adw.Spinner(width_request=SPINNER_SIZE, height_request=SPINNER_SIZE))
         box.append(Gtk.Label(label=_("{title}: working…").format(title=self.title) if self.title else _("Working…"),
                              wrap=True, css_classes=["title-4"]))
         self.view.set_child(box)

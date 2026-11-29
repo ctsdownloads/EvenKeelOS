@@ -15,7 +15,7 @@ problems = []
 
 
 def testparm(conf):
-    r = subprocess.run(["testparm", "-s", "-v", str(conf)], capture_output=True, text=True)
+    r = subprocess.run(["testparm", "-s", "-v", str(conf)], capture_output=True, text=True, check=False)
     if r.returncode != 0 or "Unknown parameter" in r.stderr or "Ignoring unknown" in r.stderr:
         problems.append(f"testparm doesn't take {conf}: {r.stderr.strip()}")
     return {k.strip().lower(): v.strip() for k, eq, v in (line.partition("=") for line in r.stdout.splitlines())
@@ -35,11 +35,11 @@ smb_conf = sharing.SMB_CONF.read_text()
 if "[homes]" in smb_conf or "usershare" in smb_conf:
     problems.append("smb.conf shares home folders or user shares on its own")
 if subprocess.run(["systemctl", "is-enabled", "avahi-daemon.service"], capture_output=True,
-                  text=True).stdout.strip() != "enabled":
+                  text=True, check=False).stdout.strip() != "enabled":
     problems.append("avahi-daemon isn't on: Macs and Linux computers couldn't find this computer")
 
 r = subprocess.run(["firewall-offline-cmd", f"--info-service={sharing.FIREWALL_SERVICE}"], capture_output=True,
-                   text=True)
+                   text=True, check=False)
 info = {k.strip(): v.strip() for k, colon, v in (line.partition(":") for line in r.stdout.splitlines()) if colon}
 if info.get("ports") != "445/tcp" or info.get("includes") != "wsdd":
     problems.append(f"the {sharing.FIREWALL_SERVICE} firewall service is {info}, not 445/tcp plus wsdd")
@@ -93,7 +93,7 @@ with tempfile.TemporaryDirectory() as scratch:
         {"path": pics, "owner": "nobody-with-no-password", "mode": "rw", "name": "Other"}]}
     conf = Path(d, "smb.conf")
     conf.write_text("[global]\n\tmap to guest = Never\n" + sharing.shares_conf(state))
-    shares = subprocess.run(["testparm", "-s", str(conf)], capture_output=True, text=True).stdout
+    shares = subprocess.run(["testparm", "-s", str(conf)], capture_output=True, text=True, check=True).stdout
     if "[Pictures]" not in shares or "valid users = root" not in shares or "[Other]" in shares:
         problems.append(f"the shares written for Wheelhouse's list aren't what it says:\n{shares}")
     if "read only = No" in shares:

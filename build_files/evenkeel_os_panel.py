@@ -30,6 +30,9 @@ PACKAGES = "/usr/bin/evenkeel-os-packages"
 LAYOUT = "/usr/bin/evenkeel-os-layout"
 OURS = (TOOLS, PACKAGES, "/usr/bin/evenkeel-os-update", "/usr/bin/evenkeel-os-codecs")   # their windows show here
 PACKAGE_TYPES = (".rpm", ".deb")
+WINDOW_WIDTH = 1040
+WINDOW_HEIGHT = 760
+DISK_BAR_WIDTH = 180
 WINDOWS_TYPES = (".exe", ".msi")
 CSS = b"""
 .ek-banner { background: #12355b; color: #f4f1ea; border-radius: 18px; padding: 24px; }
@@ -99,7 +102,7 @@ def banner(icon, title="", text=""):
 
 
 def current_layout():
-    return subprocess.run([LAYOUT], capture_output=True, text=True).stdout.strip()
+    return subprocess.run([LAYOUT], capture_output=True, text=True, check=False).stdout.strip()
 
 
 def restart_now():
@@ -110,9 +113,9 @@ def restart_now():
 class Tool:
     """One row: where it lives, what it says, and what it runs (a command line, or a function of the window)."""
 
-    def __init__(self, page, group, title, about, icon, run, command="", keywords=""):
+    def __init__(self, page, group, title, about, icon, action, command="", keywords=""):
         self.page, self.group, self.title, self.about, self.icon = page, group, title, about, icon
-        self.run, self.command, self.keywords = run, command, keywords
+        self.action, self.command, self.keywords = action, command, keywords
 
     def matches(self, words):
         text = " ".join([tr(self.title), self.title, tr(self.about), self.about, self.command,
@@ -248,7 +251,8 @@ def tool_list():
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, tools_module):
-        super().__init__(application=app, title=_("EvenKeelOS Wheelhouse"), default_width=1040, default_height=760)
+        super().__init__(application=app, title=_("EvenKeelOS Wheelhouse"), default_width=WINDOW_WIDTH,
+                         default_height=WINDOW_HEIGHT)
         self.t = tools_module
         self.tools = tool_list()
         self.toasts = Adw.ToastOverlay()
@@ -329,7 +333,7 @@ class Window(Adw.ApplicationWindow):
         if key == "sharing":
             self.sharing_page(page)
         for tool in self.tools:
-            if tool.page != key or tool.run in ("layout", "yours", "network", "sharing", "bootopts"):  # a section
+            if tool.page != key or tool.action in ("layout", "yours", "network", "sharing", "bootopts"):  # a section
                 continue
             if tool.group not in groups:
                 groups[tool.group] = Adw.PreferencesGroup(title=_(tool.group))
@@ -390,7 +394,7 @@ class Window(Adw.ApplicationWindow):
     def disk_space(self):
         g = Adw.PreferencesGroup(title=_("Disk space"))
         self.disk_row = Adw.ActionRow(title=_("Reading the disk"))
-        self.disk_bar = Gtk.LevelBar(min_value=0, max_value=1, valign=Gtk.Align.CENTER, width_request=180)
+        self.disk_bar = Gtk.LevelBar(min_value=0, max_value=1, valign=Gtk.Align.CENTER, width_request=DISK_BAR_WIDTH)
         self.disk_row.add_suffix(self.disk_bar)
         g.add(self.disk_row)
         return g
@@ -592,7 +596,8 @@ class Window(Adw.ApplicationWindow):
         names = [_(v) for v in net.PLACES.values()]
         for n in nets:
             zone = n.zone or default or net.PUBLIC
-            about = _("{kind}, connected now").format(kind=_(n.kind)) if n.device else _(n.kind)
+            kind_name = _(net.KIND_NAMES[n.kind])
+            about = _("{kind}, connected now").format(kind=kind_name) if n.device else kind_name
             if n.fixed_public:
                 if zone == net.PUBLIC:
                     row = Adw.ActionRow(title=n.name, use_markup=False, subtitle=_(
@@ -609,7 +614,7 @@ class Window(Adw.ApplicationWindow):
                 self.net_list.add(row)
                 self.net_rows.append(row)
                 continue
-            if n.kind == "Wired":
+            if n.kind == net.WIRED:
                 about = _("{about}. Applies to every cable you plug in, not only this one").format(about=about)
             choices = names + ([] if zone in net.PLACES else [_("Other ({zone})").format(zone=zone)])
             row = Adw.ComboRow(title=n.name, model=Gtk.StringList.new(choices), subtitle=about, use_markup=False)
@@ -764,7 +769,7 @@ class Window(Adw.ApplicationWindow):
         if not running:
             return (_("Sharing didn't start"), _("Turn sharing off and on again. If this stays, use Save problem "
                                                  "details in Get help."), True)
-        wired = any(n.kind == "Wired" for n in home)
+        wired = any(n.kind == net.WIRED for n in home)
         return (_("Sharing on {networks}").format(networks=", ".join(n.name for n in home)),
                 _("Other computers find this one as {host}: in Files under Network on Linux, in Finder "
                   "under Network on a Mac, and under Network in File Explorer on Windows.").format(
@@ -826,7 +831,7 @@ class Window(Adw.ApplicationWindow):
         def typed(*_args):
             pw = first.get_text()
             d.set_response_enabled("save", pw == again.get_text() and
-                                   sharing.MIN_PASSWORD <= len(pw) <= 127 and sharing.clean(pw))
+                                   sharing.MIN_PASSWORD <= len(pw) <= sharing.MAX_PASSWORD and sharing.clean(pw))
         first.connect("changed", typed)
         again.connect("changed", typed)
 
@@ -1100,25 +1105,25 @@ class Window(Adw.ApplicationWindow):
             r.set_subtitle(text)
 
     def activate_tool(self, tool):
-        if tool.run == "windows":
+        if tool.action == "windows":
             self.pick_windows_file()
-        elif tool.run == "zoom":
+        elif tool.action == "zoom":
             self.zoom_choice()
-        elif tool.run in ("layout", "yours"):
+        elif tool.action in ("layout", "yours"):
             self.show("yours")
-        elif tool.run in ("network", "sharing"):
-            self.show(tool.run)
-        elif tool.run == "bootopts":
+        elif tool.action in ("network", "sharing"):
+            self.show(tool.action)
+        elif tool.action == "bootopts":
             self.show("disk")
-        elif tool.run == "guide":
+        elif tool.action == "guide":
             self.open_guide()
-        elif isinstance(tool.run, str) and tool.run.startswith("guide-"):
-            self.go(tool.run)
-        elif tool.run == "codecs-remove":
+        elif isinstance(tool.action, str) and tool.action.startswith("guide-"):
+            self.go(tool.action)
+        elif tool.action == "codecs-remove":
             self.remove_codecs()
-        elif tool.run[0] in OURS:
-            self.run_tool(tool.title, tool.run)
-        elif not spawn(tool.run):
+        elif tool.action[0] in OURS:
+            self.run_tool(tool.title, tool.action)
+        elif not spawn(tool.action):
             self.toast(_("{name} didn't start.").format(name=tr(tool.title)))
 
     def busy(self):
@@ -1308,7 +1313,7 @@ class Window(Adw.ApplicationWindow):
             return
         if current_layout() == key:
             return
-        if subprocess.run([LAYOUT, key], capture_output=True).returncode == 0:
+        if subprocess.run([LAYOUT, key], capture_output=True, check=False).returncode == 0:
             self.toast(_("Log out and back in to see the new layout."))
             return
         self.toast(_("The layout didn't change."))
@@ -1329,7 +1334,7 @@ class Window(Adw.ApplicationWindow):
         self.sidebar.get_selected_row().grab_focus()      # not the search box, so its hint stays readable
 
 
-def run(tools_module, page="overview", first_login=False):
+def open_window(tools_module, page="overview", first_login=False):
     """Open the window, or bring it to the front on the page asked for; first_login shows the guide."""
     app = Adw.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     provider = Gtk.CssProvider()

@@ -11,10 +11,15 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 from evenkeel_os_packages.artcraft import APPS as ARTCRAFT  # noqa: E402
-from evenkeel_os_packages.windows_file import file_stem, makers_overlap, norm, norm_maker, trim  # noqa: E402
+from evenkeel_os_packages.windows_file import (  # noqa: E402
+    MIN_NAME_LENGTH, file_stem, makers_overlap, norm, norm_maker, trim)
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vpns.json")) as f:
     VPNS = json.load(f)
+
+MIN_APP_ID_PARTS = 3
+MIN_MAKER_KEY_LENGTH = 4
+MIN_WORD_LENGTH = 4
 
 FILL = {"for", "windows", "desktop", "app", "client", "x64", "x86", "64", "bit", "32", "portable", "setup",
         "installer", "edition", "the", "beta", "stable", "lts", "esr", "msix", "exe", "msi"}
@@ -65,7 +70,9 @@ def untranslated(comp, path):
 def appstream_xml(path, flatpak):
     """Apps in an AppStream file: id, package (Flatpak id or Fedora package), untranslated name, maker."""
     apps = []
-    for comp in ET.parse(gzip.open(path)).getroot().findall("component"):
+    with gzip.open(path) as f:
+        components = ET.parse(f).getroot().findall("component")
+    for comp in components:
         if comp.get("type") not in ("desktop-application", "desktop"):
             continue
         name = untranslated(comp, "name")
@@ -88,49 +95,50 @@ def appstream_xml(path, flatpak):
 def ubuntu_yaml(path):
     """Apps in Ubuntu's AppStream file (YAML): only the fields used here, read line by line."""
     apps, doc, key = [], {}, None
-    for line in gzip.open(path, "rt", encoding="utf-8"):
-        if line.startswith("---"):
-            if doc.get("Type") in ("desktop-application", "desktop") and doc.get("Package") and doc.get("Name"):
-                apps.append({"id": re.sub(r"\.desktop$", "", doc.get("ID", "")), "package": doc["Package"],
-                             "name": doc["Name"], "dev": doc.get("DeveloperName", ""), "verified": False})
-            doc, key = {}, None
-        elif line[:1] not in (" ", "\n") and ":" in line:
-            key, value = line.split(":", 1)
-            if value.strip():
-                doc[key] = value.strip().strip("'\"")
-        elif key in ("Name", "DeveloperName") and line.startswith("  C: "):
-            doc[key] = line[5:].strip().strip("'\"")
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("---"):
+                if doc.get("Type") in ("desktop-application", "desktop") and doc.get("Package") and doc.get("Name"):
+                    apps.append({"id": re.sub(r"\.desktop$", "", doc.get("ID", "")), "package": doc["Package"],
+                                 "name": doc["Name"], "dev": doc.get("DeveloperName", ""), "verified": False})
+                doc, key = {}, None
+            elif line[:1] not in (" ", "\n") and ":" in line:
+                key, value = line.split(":", 1)
+                if value.strip():
+                    doc[key] = value.strip().strip("'\"")
+            elif key in ("Name", "DeveloperName") and line.startswith("  C: "):
+                doc[key] = line[5:].strip().strip("'\"")
     return apps
 
 
 def maker_keys(app):
     parts = app["id"].lower().split(".")
-    return {norm_maker(app["dev"])} | ({parts[1]} if len(parts) >= 3 else set())
+    return {norm_maker(app["dev"])} | ({parts[1]} if len(parts) >= MIN_APP_ID_PARTS else set())
 
 
 def find(pkgs, apps):
     """{winget id: app} for the Windows programs whose maker has this app."""
     by_name, by_maker = collections.defaultdict(list), collections.defaultdict(list)
     for a in apps:
-        if len(norm(a["name"])) >= 3:
+        if len(norm(a["name"])) >= MIN_NAME_LENGTH:
             by_name[norm(a["name"])].append(a)
         for k in maker_keys(a):
-            if len(k) >= 4:
+            if len(k) >= MIN_MAKER_KEY_LENGTH:
                 by_maker[k].append(a)
 
     found = {}
     for pid, p in pkgs.items():
         n = norm(p["name"])
         hit = next((a for a in by_name.get(n, []) if makers_overlap(maker_keys(a), p["pub"], least=4)), None)
-        if not hit and len(n) >= 3:
+        if not hit and len(n) >= MIN_NAME_LENGTH:
             words = set(re.findall(r"[a-z0-9+]+", re.sub(r"\(.*?\)", "", p["name"].lower())))
-            maker_words = {w for x in p["pub"] for w in words if len(w) >= 4 and w in x}
+            maker_words = {w for x in p["pub"] for w in words if len(w) >= MIN_WORD_LENGTH and w in x}
             for a in (a for x in p["pub"] for a in by_maker.get(x, [])):
                 fw = set(re.findall(r"[a-z0-9+]+", a["name"].lower()))
                 last = a["id"].lower().split(".")[-1]
                 extra = FILL | maker_words | DESCRIBE
                 if (fw - maker_words and fw <= words and not words - fw - extra) or \
-                        (len(last) >= 4 and last not in GENERIC and
+                        (len(last) >= MIN_WORD_LENGTH and last not in GENERIC and
                          (last == n or (last in words and not words - {last} - extra))):
                     hit = a
                     break

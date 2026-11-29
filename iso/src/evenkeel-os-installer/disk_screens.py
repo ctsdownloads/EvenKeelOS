@@ -13,6 +13,9 @@ import screens
 from i18n import _, N_
 
 
+LAYOUT_PREVIEW_WIDTH, LAYOUT_PREVIEW_HEIGHT = 320, 213
+
+
 def disk_name(disk):
     return f"{disk['model']}, {disk['size']}"
 
@@ -40,7 +43,7 @@ class DiskScreen(screens.ListScreen):
 
     def pick(self, i):
         self.c.disk = self.disks[i]
-        self.choose()
+        self.redraw_list()
 
     def actions(self):
         return [(_("Refresh"), self.enter)]
@@ -98,7 +101,7 @@ class EncryptionScreen(screens.PasswordChoiceScreen):
 
     def pick(self, i):
         self.c.encrypt = i == 0
-        self.choose()
+        self.redraw_list()
 
     def keep(self, password):
         self.c.disk_password = password
@@ -129,7 +132,7 @@ class RootScreen(screens.PasswordChoiceScreen):
 
     def pick(self, i):
         self.c.root_enabled = i == 1
-        self.choose()
+        self.redraw_list()
 
     def keep(self, password):
         self.c.root_password = password
@@ -228,7 +231,7 @@ class UserScreen(screens.ListScreen):
 
     def pick(self, i):
         self.c.admin = not self.c.admin
-        self.choose()
+        self.redraw_list()
 
     def ready(self):
         return not self.full_name_problem() and not self.username_problem() and self.pair.ready()
@@ -304,7 +307,7 @@ class ExperienceScreen(screens.ListScreen):
         self.c.experience = self.CHOICES[i][0]
         if not self.c.layout_chosen_by_hand:
             self.c.layout = "windows" if self.c.experience == "windows" else "current"
-        self.choose()
+        self.redraw_list()
 
     def ready(self):
         return self.c.experience is not None
@@ -333,10 +336,10 @@ class LayoutScreen(screens.Screen):
     def build(self):
         row = Gtk.Box(spacing=18, homogeneous=True)
         self.cards, self.names, self.abouts = {}, {}, {}
-        for key, name, about in self.CHOICES:
+        for key, _name, _about in self.CHOICES:
             card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_top=6, margin_bottom=6)
             picture = Gtk.Picture.new_for_filename(os.path.join(screens.HERE, f"layout-{key}.png"))
-            picture.set_size_request(320, 213)
+            picture.set_size_request(LAYOUT_PREVIEW_WIDTH, LAYOUT_PREVIEW_HEIGHT)
             card.append(picture)
             self.names[key] = Gtk.Label(css_classes=["title-4"])
             self.abouts[key] = Gtk.Label(wrap=True, justify=Gtk.Justification.CENTER, css_classes=["dim-label"])

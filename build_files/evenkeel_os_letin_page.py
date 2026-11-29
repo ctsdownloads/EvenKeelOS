@@ -9,6 +9,8 @@ import evenkeel_os_network as net  # noqa: E402
 from evenkeel_os_ui import _, N_, icon_button  # noqa: E402
 
 KEYS = {net.HOME: "home", net.WORK: "work", net.PUBLIC: "public"}
+DIALOG_WIDTH = 480
+DIALOG_HEIGHT = 560
 # Translators: Home, Work and Public place are the names of kinds of network place; one whole sentence for each.
 CLOSED_AGAIN = {net.HOME: N_("{name} is closed again on Home."), net.WORK: N_("{name} is closed again on Work."),
                 net.PUBLIC: N_("{name} is closed again on a Public place.")}
@@ -81,7 +83,7 @@ class LetIn:
         if self.everything is None:
             self.everything = letin.apps()
         zone = self.zone()
-        d = Adw.Dialog(title=_(LET_APP_IN[zone]), content_width=480, content_height=560)
+        d = Adw.Dialog(title=_(LET_APP_IN[zone]), content_width=DIALOG_WIDTH, content_height=DIALOG_HEIGHT)
         search = Gtk.SearchEntry(placeholder_text=_("App, game or port number"), margin_start=12, margin_end=12,
                                  margin_top=6, margin_bottom=6)
         shown = Gtk.ListBox(css_classes=["boxed-list"], selection_mode=Gtk.SelectionMode.NONE, margin_start=12,
@@ -105,7 +107,7 @@ class LetIn:
                                     subtitle=_("{ports}. {source}").format(ports=where,
                                                                            source=_(SOURCES[a["source"]])),
                                     use_markup=False)
-                row.connect("activated", lambda *_args, a=a: (d.close(), self.choose(zone, a)))
+                row.connect("activated", lambda *_args, a=a: (d.close(), self.confirm_picked_app(zone, a)))
                 shown.append(row)
             if not found:
                 shown.append(Adw.ActionRow(title=_("Nothing matches"), subtitle=_("Use Open a port with its number.")))
@@ -113,7 +115,7 @@ class LetIn:
         fill()
         d.present(self.window)
 
-    def choose(self, zone, app):
+    def confirm_picked_app(self, zone, app):
         if app["service"]:
             args = ["let-in", KEYS[zone], "app", app["service"]]
         else:

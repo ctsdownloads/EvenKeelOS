@@ -84,7 +84,7 @@ def export(box, info):
     done_apps, done_bins = [], []
     for path in info["apps"]:
         r = subprocess.run(boxes.in_box(box, "distrobox-export", "--app", path, "--export-label", "none"),
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=False)
         exported = common.launcher(box, path)
         if r.returncode == 0 and exported.exists():
             fix_launcher(exported, box)
@@ -95,7 +95,7 @@ def export(box, info):
         common.BIN_DIR.mkdir(parents=True, exist_ok=True)
         for b in info["bins"]:
             r = subprocess.run(boxes.in_box(box, "distrobox-export", "--bin", b, "--export-path", str(common.BIN_DIR)),
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, check=False)
             if r.returncode == 0:
                 done_bins.append(b)
     return done_apps, done_bins
@@ -117,17 +117,18 @@ def unexport(entry):
             m = None
         if m and os.access(BOX_RUN, os.X_OK):
             subprocess.run([BOX_RUN, "--stop", m.group(1)], capture_output=True,
-                           env={**os.environ, "EVENKEEL_QUIET": "1"})
+                           env={**os.environ, "EVENKEEL_QUIET": "1"}, check=False)
     login_apps.set_login(entry, False)
     for path in entry.get("apps", []):
         if boxes.box_exists(box):
-            subprocess.run(boxes.in_box(box, "distrobox-export", "--app", path, "--delete"), capture_output=True)
+            subprocess.run(boxes.in_box(box, "distrobox-export", "--app", path, "--delete"), capture_output=True,
+                           check=False)
         common.launcher(box, path).unlink(missing_ok=True)
     for b in entry.get("bins", []):
         if boxes.box_exists(box):
             subprocess.run(boxes.in_box(box, "distrobox-export", "--bin", b,
                                         "--export-path", str(common.BIN_DIR), "--delete"),
-                           capture_output=True)
+                           capture_output=True, check=False)
         (common.BIN_DIR / os.path.basename(b)).unlink(missing_ok=True)
     if entry.get("apps"):
         icons_changed()

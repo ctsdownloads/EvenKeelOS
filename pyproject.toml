@@ -1,0 +1,32 @@
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "B", "N", "UP", "SIM", "RET", "PIE", "ERA", "PL", "BLE", "S110", "S112", "TRY", "PERF"]
+ignore = ["TRY003", "TRY300", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917"]
+
+[tool.ruff.lint.pep8-naming]
+ignore-names = ["N_"]
+
+[tool.pylint.main]
+disable = ["all"]
+enable = ["duplicate-code"]
+
+[tool.pylint.similarities]
+min-similarity-lines = 4
+
+[tool.vulture]
+min_confidence = 60
+ignore_names = ["do_activate", "set_data"]
+
+[tool.house-rules]
+unclear-names = [
+    "run", "choose", "do", "caller", "tmp", "temp", "foo", "baz", "stuff", "thing", "things", "obj", "val", "res",
+    "ret", "retval", "helper", "handle", "manager", "util", "utils", "misc", "dummy", "blah"
+]
+filler-openings = [
+    "this function", "this method", "this class", "this helper", "helper", "note:", "todo", "fixme", "xxx",
+    "hack", "we ", "now we", "here we", "simply", "just ", "basically", "make sure", "ensure that",
+    "the following", "as you can see", "obviously"
+]

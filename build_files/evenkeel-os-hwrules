@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
-from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, write_file  # noqa: E402
+from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, usage, write_file  # noqa: E402
 
 RULES = Path("/etc/udev/rules.d")
 FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}\.rules$")
@@ -60,8 +60,8 @@ def grants_storage(text):
     guard = None                  # the label a 'SUBSYSTEM!="usb", GOTO=...' line skips to
     flags = set()                 # ENV flags set only on lines that name a device maker
     unnamed = set()               # ENV flags set anywhere else
-    for line in text.splitlines():
-        line = line.strip()
+    for raw in text.splitlines():
+        line = raw.strip()
         if not line or line.startswith("#"):
             continue
         m = LABEL.search(line)
@@ -100,7 +100,7 @@ def ours(path, pkg):
 def reload():
     """Apply the rules now; when udev can't, they still apply from the next start."""
     for args in (["control", "--reload"], ["trigger", "--action=change"]):
-        if subprocess.run(["/usr/bin/udevadm", *args]).returncode != 0:
+        if subprocess.run(["/usr/bin/udevadm", *args], check=False).returncode != 0:
             print(f"udevadm {args[0]} failed; the rules apply from the next start")
             return
 
@@ -153,15 +153,14 @@ def remove(pkg):
 def main(argv):
     if os.geteuid() != 0:
         fail("This helper runs through polkit (pkexec).")
-    if len(argv) >= 3 and argv[1] in ("add", "remove") and PACKAGE_NAME.fullmatch(argv[2]):
-        if argv[1] == "add" and len(argv) > 3:
-            add(argv[2], argv[3:])
+    match argv[1:]:
+        case ["add", pkg, *files] if files and PACKAGE_NAME.fullmatch(pkg):
+            add(pkg, files)
             return 0
-        if argv[1] == "remove" and len(argv) == 3:
-            remove(argv[2])
+        case ["remove", pkg] if PACKAGE_NAME.fullmatch(pkg):
+            remove(pkg)
             return 0
-    print(__doc__.split("\n\n")[1])
-    return 2
+    return usage(__doc__)
 
 
 if __name__ == "__main__":

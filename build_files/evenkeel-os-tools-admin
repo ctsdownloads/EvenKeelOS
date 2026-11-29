@@ -67,7 +67,7 @@ def disk():
 def tpm_enrolled(dev):
     """Does the disk's LUKS header hold a TPM enrollment? None when the header can't be read."""
     r = subprocess.run(["/usr/sbin/cryptsetup", "luksDump", "--dump-json-metadata", dev],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, check=False)
     if r.returncode != 0:
         return None
     try:
@@ -99,7 +99,7 @@ def disk_unlock_check():
 def updates(state):
     cmd = ["/usr/bin/systemctl", "enable", "--now", "uupd.timer"] if state == "on" else \
         ["/usr/bin/systemctl", "disable", "--now", "uupd.timer"]
-    sys.exit(subprocess.run(cmd).returncode)
+    sys.exit(subprocess.run(cmd, check=False).returncode)
 
 
 def disk_unlock(state):
@@ -109,8 +109,8 @@ def disk_unlock(state):
         fail("No disk password was given.")
     # A wrong password changes nothing: check it before anything else.
     if subprocess.run(["/usr/sbin/cryptsetup", "open", "--test-passphrase", "--key-file=-", dev], input=pw.encode(),
-                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
-        fail("That is not the disk password.", 3)
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False).returncode != 0:
+        fail("That is not the disk password.", health.WRONG_DISK_PASSWORD)
     env = {"PATH": "/usr/sbin:/usr/bin", "PASSWORD": pw}
     if state == "on":
         if not health.has_tpm():
@@ -120,7 +120,7 @@ def disk_unlock(state):
                "--tpm2-pcrs=" + "+".join(health.TPM_PCRS), dev]
     else:
         cmd = ["/usr/bin/systemd-cryptenroll", "--wipe-slot=tpm2", dev]
-    r = subprocess.run(cmd, env=env, stdin=subprocess.DEVNULL)
+    r = subprocess.run(cmd, env=env, stdin=subprocess.DEVNULL, check=False)
     if r.returncode != 0:
         fail("systemd-cryptenroll did not finish.")
     # Check the disk itself, not the command's exit code alone, and keep the note in step with it.
@@ -148,7 +148,7 @@ def test_rollback_clear():
     running = Path("/proc/cmdline").read_text().split()
     cmd = ["/usr/bin/rpm-ostree", "kargs", f"--delete=evenkeel_os.test_rollback={kind}"]
     cmd += [f"--delete={a}" for a in extra if a in running]
-    rc = subprocess.run(cmd).returncode
+    rc = subprocess.run(cmd, check=False).returncode
     if rc == 0:
         TEST_ARGS.unlink(missing_ok=True)
     sys.exit(rc)
@@ -160,17 +160,19 @@ def test_rollback(kind):
     if code:
         fail(why, code)
     extra = health.test_args(kind)
-    if extra == 7:
-        fail("No list of what works has been saved yet: it is saved 4 minutes after a good start.", 7)
-    if extra == 8:
-        fail("This computer doesn't have what this test breaks, or it wasn't working at this start.", 8)
-    if extra == 9:
-        fail("The driver is built into the system, so it can't be blocked.", 9)
+    if extra == health.NO_SAVED_LIST:
+        fail("No list of what works has been saved yet: it is saved 4 minutes after a good start.",
+             health.NO_SAVED_LIST)
+    if extra == health.NOTHING_TO_BREAK:
+        fail("This computer doesn't have what this test breaks, or it wasn't working at this start.",
+             health.NOTHING_TO_BREAK)
+    if extra == health.BUILT_IN_DRIVERS:
+        fail("The driver is built into the system, so it can't be blocked.", health.BUILT_IN_DRIVERS)
     TEST_ARGS.parent.mkdir(parents=True, exist_ok=True)
     TEST_ARGS.write_text(json.dumps(extra) + "\n")
     Path(health.LOST).unlink(missing_ok=True)
     cmd = ["/usr/bin/rpm-ostree", "kargs", f"--append=evenkeel_os.test_rollback={kind}"]
-    sys.exit(subprocess.run(cmd + [f"--append={a}" for a in extra]).returncode)
+    sys.exit(subprocess.run(cmd + [f"--append={a}" for a in extra], check=False).returncode)
 
 
 def keep_update():
@@ -200,14 +202,15 @@ def firewall(service, state):
         cmd = ["/usr/bin/systemctl", "enable" if state == "on" else "disable", "--now", "sshd.service"]
     else:                       # printers plugged into this computer, shared with the network or not
         cmd = ["/usr/bin/cupsctl", "--share-printers" if state == "on" else "--no-share-printers"]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if r.returncode != 0:
         home_lets_in(service, "off" if state == "on" else "on")       # put the firewall back as it was
         fail(f"{service} didn't change, so the firewall was left as it was: {(r.stderr or r.stdout).strip()}")
 
 
 def firewall_default():
-    r = subprocess.run(["/usr/bin/firewall-cmd", "--set-default-zone=evenkeel-public"], capture_output=True, text=True)
+    r = subprocess.run(["/usr/bin/firewall-cmd", "--set-default-zone=evenkeel-public"], capture_output=True, text=True,
+                       check=False)
     if r.returncode != 0:
         fail(f"The firewall didn't take the change: {r.stderr.strip()}")
 
@@ -219,7 +222,7 @@ IFACE = re.compile(r"^[A-Za-z0-9_.-]{1,15}$")
 SHARING_LOCK = Path("/run/evenkeel-os/sharing.lock")
 
 
-def caller():
+def asking_user_name():
     """The person who asked, through pkexec."""
     try:
         user = pwd.getpwuid(int(os.environ.get("PKEXEC_UID", "")))
@@ -235,7 +238,7 @@ SHARING_FAILED = []      # what Shared folders couldn't do this run; the run the
 
 def system(*cmd):
     """Run a Shared folders step; what fails is printed (the caller keeps it in its log) and remembered."""
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if r.returncode != 0:
         SHARING_FAILED.append(cmd[0])
         print(f"{' '.join(cmd)} failed: {(r.stderr or r.stdout).strip()}")
@@ -288,7 +291,7 @@ def sharing_switch(want):
     if on and not sharing.set_up():
         fail(_("{path} was changed on this computer and no longer reads the shared folders list.").format(
             path=sharing.SMB_CONF))
-    if on and caller() not in state["passwords"]:
+    if on and asking_user_name() not in state["passwords"]:
         fail(_("Set a sharing password first."), 3)
     problem = home_lets_in(sharing.FIREWALL_SERVICE, want)
     if problem:
@@ -310,7 +313,7 @@ def real_folder(path, user):
 
 
 def sharing_folder(verb, path, mode=None):
-    user = caller()
+    user = asking_user_name()
     state = sharing.load()
     real = real_folder(path, user) if verb == "add" else path      # remove and mode take the path as listed
     mine = next((f for f in state["folders"] if f["path"] == real and f["owner"] == user), None)
@@ -330,13 +333,13 @@ def sharing_folder(verb, path, mode=None):
 
 
 def sharing_password():
-    user = caller()
+    user = asking_user_name()
     pw = sys.stdin.read(1024)
     pw = pw[:-1] if pw.endswith("\n") else pw          # echo adds one
-    if not sharing.clean(pw) or not sharing.MIN_PASSWORD <= len(pw) <= 127:
+    if not sharing.clean(pw) or not sharing.MIN_PASSWORD <= len(pw) <= sharing.MAX_PASSWORD:
         fail(_("Use {min} to 127 characters, on one line.").format(min=sharing.MIN_PASSWORD), 3)
     r = subprocess.run(["/usr/bin/smbpasswd", "-s", "-a", user], input=f"{pw}\n{pw}\n", capture_output=True,
-                       text=True)
+                       text=True, check=False)
     if r.returncode != 0:
         fail(_("The password wasn't saved: {reason}").format(reason=(r.stderr or r.stdout).strip()))
     state = sharing.load()
@@ -350,16 +353,17 @@ def sharing_command(args):
     SHARING_LOCK.parent.mkdir(parents=True, exist_ok=True)
     with open(SHARING_LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if len(args) == 1 and args[0] in ("on", "off"):
-            sharing_switch(args[0])
-        elif len(args) == 3 and args[0] in ("add", "mode") and args[2] in sharing.MODES:
-            sharing_folder(args[0], args[1], args[2])
-        elif len(args) == 2 and args[0] == "remove":
-            sharing_folder("remove", args[1])
-        elif args == ["password"]:
-            sharing_password()
-        elif args == ["sync"]:
-            sharing_sync()
+        match args:
+            case [("on" | "off") as state]:
+                sharing_switch(state)
+            case [("add" | "mode") as action, folder, mode] if mode in sharing.MODES:
+                sharing_folder(action, folder, mode)
+            case ["remove", folder]:
+                sharing_folder("remove", folder)
+            case ["password"]:
+                sharing_password()
+            case ["sync"]:
+                sharing_sync()
     if SHARING_FAILED:
         sys.exit(1)
 
@@ -379,10 +383,10 @@ def firewall_change(zone, flags, mend=()):
         if problem and flag not in mend:
             continue
         r = subprocess.run(["/usr/bin/firewall-cmd", "--permanent", f"--zone={zone}", flag],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, check=False)
         if r.returncode != 0 and not any(w in r.stderr for w in ("ALREADY_ENABLED", "NOT_ENABLED")):
             problem = problem or _("The firewall didn't take the change: {reason}").format(reason=r.stderr.strip())
-    if subprocess.run(["/usr/bin/firewall-cmd", "--reload"], capture_output=True).returncode != 0:
+    if subprocess.run(["/usr/bin/firewall-cmd", "--reload"], capture_output=True, check=False).returncode != 0:
         problem = problem or _("The firewall didn't reload.")
     return problem
 
@@ -511,32 +515,33 @@ def let_in_command(args):
 def main(argv):
     if os.geteuid() != 0:
         fail("This helper runs as root, through polkit.")
-    if len(argv) == 3 and argv[1] == "updates" and argv[2] in ("on", "off"):
-        updates(argv[2])
-    elif len(argv) == 3 and argv[1] == "disk-unlock" and argv[2] == "check":
-        disk_unlock_check()
-    elif len(argv) == 3 and argv[1] == "disk-unlock" and argv[2] in ("on", "off"):
-        disk_unlock(argv[2])
-    elif argv[1:] == ["test-rollback", "clear"]:
-        test_rollback_clear()
-    elif len(argv) == 3 and argv[1] == "test-rollback" and argv[2] in TEST_KINDS:
-        test_rollback(argv[2])
-    elif argv[1:] == ["keep-update"]:
-        keep_update()
-    elif len(argv) == 4 and argv[1] == "firewall" and argv[2] in FIREWALL_SERVICES and argv[3] in ("on", "off"):
-        firewall(argv[2], argv[3])
-    elif argv[1:] == ["firewall", "default"]:
-        firewall_default()
-    elif argv[1:2] == ["sharing"] and (argv[2:] in (["on"], ["off"], ["password"], ["sync"]) or
-                                       (len(argv) == 5 and argv[2] in ("add", "mode") and argv[4] in sharing.MODES)
-                                       or (len(argv) == 4 and argv[2] == "remove")):
-        sharing_command(argv[2:])
-    elif argv[1:] == ["let-in", "update"] or (len(argv) >= 5 and argv[1] == "let-in" and argv[2] in LET_IN_ZONES and
-                                              ((argv[3] in ("app", "remove") and len(argv) == 5) or
-                                               (argv[3] == "ports" and len(argv) >= 6))):
-        let_in_command(argv[2:])
-    else:
-        fail(__doc__, 2)
+    match argv[1:]:
+        case ["updates", ("on" | "off") as state]:
+            updates(state)
+        case ["disk-unlock", "check"]:
+            disk_unlock_check()
+        case ["disk-unlock", ("on" | "off") as state]:
+            disk_unlock(state)
+        case ["test-rollback", "clear"]:
+            test_rollback_clear()
+        case ["test-rollback", kind] if kind in TEST_KINDS:
+            test_rollback(kind)
+        case ["keep-update"]:
+            keep_update()
+        case ["firewall", service, ("on" | "off") as state] if service in FIREWALL_SERVICES:
+            firewall(service, state)
+        case ["firewall", "default"]:
+            firewall_default()
+        case ["sharing", "on" | "off" | "password" | "sync"] | ["sharing", "remove", _]:
+            sharing_command(argv[2:])
+        case ["sharing", "add" | "mode", _, mode] if mode in sharing.MODES:
+            sharing_command(argv[2:])
+        case ["let-in", "update"]:
+            let_in_command(argv[2:])
+        case ["let-in", zone, "app" | "remove", _] | ["let-in", zone, "ports", _, _, *_] if zone in LET_IN_ZONES:
+            let_in_command(argv[2:])
+        case _:
+            fail(__doc__, 2)
 
 
 if __name__ == "__main__":

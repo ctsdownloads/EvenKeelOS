@@ -15,7 +15,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `build_files/default-apps.txt`, `flathub-apps.txt`, `evenkeel-os-flathub-apps`, `evenkeel-os-flatpak-apps.service`, `evenkeel-os-flathub.service`, `flathub.flatpakrepo` | Default apps, and the Flathub ones installed at the first start with internet |
 | `build_files/evenkeel_os_ui.py` | Windows, notices and disk sizes shared by Wheelhouse and Install Package File, and its translation (`_`) |
 | `build_files/make-pot.sh`, `po/`, `build_files/check-translatable.py`, `build_files/check-translations.sh` | [Translations](#translations): the list of words to translate, every language's file, and the checks that no screen text skips it and every language is complete |
-| `build_files/check-rules.py`, `.github/workflows/rules.yml` | The code rules, checked on every change: comments and docstrings one line (shell, Python, YAML, polkit rules, config and list files), no Python `except` that does nothing and no `contextlib.suppress`, none of the forbidden words in any file. A program's help text, printed from its docstring, may be longer. Shell `2>/dev/null` isn't checked: it's often a fair yes/no test |
+| `build_files/check-rules.py`, `.github/workflows/rules.yml` | The code rules, checked on every change: comments and docstrings one line (shell, Python, YAML, polkit rules, config and list files), no Python `except` that does nothing and no `contextlib.suppress`. A program's help text, printed from its docstring, may be longer. Shell `2>/dev/null` isn't checked: it's often a fair yes/no test |
 | `boot_test/run-boot-test.sh`, `boot_test/boot-check`, `boot_test/boot-check-root`, `boot_test/check-lib.sh`, `boot_test/Containerfile` | The [boot test](#boot-test): starts each new build in a virtual machine before it's published |
 | `boot_test/run-rollback-tests.sh`, `boot_test/rollback-step` | The [rollback tests](#rollback-tests), when asked for |
 | `build_files/evenkeel_os_health.py`, `greenboot/evenkeel-os-health`, `greenboot/40-evenkeel-os-still-works.sh`, `greenboot/93-evenkeel-os-health-record.sh`, `greenboot/evenkeel-os-health-record.service` | The trial check: after each good start (4 minutes in) a list of what works is saved to `/var/lib/evenkeel-os/health-record.json`; while a new version is on trial, after a login, anything on that list that's broken now fails the start (it waits 2 minutes for slow devices first). Hardware counts only if it's still there (unplugged, switched off in the BIOS or by a privacy switch doesn't count); only USB devices in fixed ports are listed; things switched off by their owner aren't asked for; a start that only changed boot options checks programs only; a mistake in the check itself never fails a start. What broke goes to `/var/lib/evenkeel-os/health-lost`, and to `rolled-back-why` with the next rollback's note. `sudo /usr/libexec/evenkeel-os-health compare --no-wait` runs the comparison by hand |
@@ -55,11 +55,12 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `build_files/branding/` | Logos, the user picture, and the wallpapers (`wallpapers/`, a day and a night picture each, listed for Settings in `evenkeel-os.xml`) |
 | `build_files/evenkeel-os-shell-theme.sh` | Adds one rule to GNOME Shell's own style file at build time so the lock screen's password box uses the accent color; fails the build if GNOME renames that part |
 | `build_files/evenkeel-os-no-bootc.tuned.conf` | Keeps tuned from running bootc, and waiting on updates, at every power-mode switch |
-| `build_files/check-*.py` | Build tests: packages are read correctly, printer drivers are recognized in any folder (`check-printer-drivers.py`), power modes skip bootc, docs keep up, and (`check-root-helpers.py`) every root helper refuses hostile input, bad device rules are refused and no-password rules stay at the computer. The build workflow also runs shellcheck and bandit on the root helpers |
+| `build_files/check-*.py` | Build tests: packages are read correctly, printer drivers are recognized in any folder (`check-printer-drivers.py`), power modes skip bootc, docs keep up, and (`check-root-helpers.py`) every root helper refuses hostile input, bad device rules are refused and no-password rules stay at the computer. |
 | `build_files/locked-versions.txt`, `locked.sh`, `check-locked-versions.py`, `update-locked-versions.sh`, `.github/workflows/check-versions.yml` | The exact versions of the outside packages and the ISO build tool, the build check that they match, and the daily check for newer ones (see [Locked versions](#locked-versions)) |
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
+| `build_files/run-code-checks.sh`, `check-rules.py`, `.github/code-checks/`, `pyproject.toml`, `.shellcheckrc`, `.github/workflows/rules.yml` | The code checks on every pull request (see [Code checks](#code-checks)) |
 
 **The build fails, and nothing is published,** if:
 
@@ -167,6 +168,33 @@ open an issue.
 
 Fedora's service presets are kept through the rebrand. Universal Blue's package
 repository is used only during the build.
+
+## Code checks
+
+Every pull request runs **Code checks**, and a pull request can't be merged
+until it passes. A person reviews every change as well.
+
+- **Python:** Ruff (errors, unclear code, unexplained numbers, unchecked
+  programs), Pylint (copied code) and Vulture (unused code).
+- **Shell scripts:** ShellCheck. **Workflows:** actionlint. **Security:**
+  Bandit, on the parts that run as root.
+- **House rules** (`check-rules.py`): comments are one line, say why, and don't
+  repeat the code; no divider lines; no hidden errors (`except: pass`,
+  `|| true`); no function that only passes its arguments on; no copied
+  functions; no screen text used as a key; no bare window sizes; no unused
+  Justfile recipes or workflow step ids; no unclear names. The name and
+  comment lists are in `pyproject.toml`.
+
+The tool versions are listed in `.github/code-checks/requirements.in` and
+locked with checksums in `requirements.txt` next to it; Dependabot proposes
+updates. To change a version by hand, edit the `.in` file, then run
+`pip install uv` and the command at the top of `requirements.txt`.
+
+When a check fails, the run keeps a `code-checks-report` file with one line per
+problem. If the newest run on the current branch failed, `just failed-log` saves its
+report and log to `~/Downloads`. To run the checks locally, install the tools
+from `.github/code-checks/requirements.txt` and run
+`build_files/run-code-checks.sh`.
 
 ## Locked versions
 

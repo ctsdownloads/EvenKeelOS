@@ -18,7 +18,7 @@ uuid=$(blkid -s PARTUUID -o value "$esp" | tr 'A-F' 'a-f')
 
 list=$(efibootmgr -v)
 # entries on this EFI partition that point at the shim
-loader_slashes=$(printf '%s' "$LOADER" | tr '\\' '/' | tr 'A-Z' 'a-z')   # awk -v would mangle backslashes
+loader_slashes=$(printf '%s' "${LOADER//\\//}" | LC_ALL=C tr '[:upper:]' '[:lower:]')   # awk -v would mangle backslashes
 mapfile -t old < <(printf '%s\n' "$list" | awk -v u="$uuid" -v l="$loader_slashes" '
   /^Boot[0-9A-Fa-f]{4}/ {
     low = tolower($0); gsub(/\\/, "/", low)

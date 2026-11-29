@@ -2,6 +2,8 @@
 
 import gettext
 import html
+import importlib.machinery
+import importlib.util
 import json
 import locale
 import math
@@ -11,7 +13,6 @@ import shutil
 import subprocess
 import sys
 import time
-import types
 from pathlib import Path
 
 GUI = bool(shutil.which("zenity")) and bool(os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY"))
@@ -21,6 +22,12 @@ DIALOGS = "/usr/libexec/evenkeel-os-dialog" if IN_PANEL else "zenity"
 # For apps and file windows a tool opens: what they start later opens its own windows, not Wheelhouse's.
 LAUNCH_ENV = {k: v for k, v in os.environ.items() if k != "EVENKEEL_OS_PANEL"}
 PACKAGE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+_-]{0,127}")      # what the root helpers take as a package name
+MB_PER_GB = 1000
+SECONDS_PER_DAY = 86400
+FIRST_PRINTABLE = 32
+DELETE = 127
+DIALOG_WIDTH = 520
+LIST_HEIGHT = 420
 
 _translation = gettext.translation("evenkeel-os", fallback=True)
 _ = _translation.gettext
@@ -40,7 +47,7 @@ HAS_AM_PM = bool(time.strftime("%p", time.struct_time((2000, 1, 1, 13, 0, 0, 5, 
 def answer(cmd, timeout=20, **kw):
     """A program's result (subprocess.CompletedProcess), or None when it is missing or hangs."""
     try:
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, **kw)
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False, **kw)
     except (OSError, subprocess.TimeoutExpired):
         return None
 
@@ -70,17 +77,28 @@ def time_format():
     return "%H:%M" if clock_24h() or not HAS_AM_PM else "%-I:%M %p"
 
 
+def has_control_characters(text):
+    return any(ord(c) < FIRST_PRINTABLE or ord(c) == DELETE for c in text)
+
+
 def day_text(seconds):
     """A day (seconds since 1970) with its weekday, in the person's language and order."""
     # Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
     return time.strftime(_dates("%A, %B %-d"), time.localtime(seconds))
 
 
+class ProgramLoader(importlib.machinery.SourceFileLoader):
+    """Loads a program file with no .py ending as a module, and never writes a cache next to it."""
+
+    def set_data(self, path, data, *, _mode=0o666):
+        return None
+
+
 def load_program(path, name):
-    """A program file with no .py ending (like /usr/bin/evenkeel-os-tools), loaded as a module, leaving no cache."""
-    module = types.ModuleType(name)
-    module.__file__ = str(path)
-    exec(compile(Path(path).read_text(), str(path), "exec"), module.__dict__)
+    """A program file (like /usr/bin/evenkeel-os-tools), loaded as a module."""
+    loader = ProgramLoader(name, str(path))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader))
+    loader.exec_module(module)
     return module
 
 
@@ -93,22 +111,23 @@ TITLE = ""      # set by each program
 ICON = ""
 
 
-def zenity(*args, stdin=None, title=None, width=520):
+def zenity(*args, stdin=None, title=None, width=DIALOG_WIDTH):
     return subprocess.run([DIALOGS, f"--title={title or TITLE}", f"--width={width}", *args], input=stdin,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, check=False)
 
 
 def progress(text, pulsate=True, cancel=False, title=None):
     """A progress window to feed() and finish(); pulsate when there is no percentage to show."""
-    return subprocess.Popen([DIALOGS, f"--title={title or TITLE}", "--width=520", "--progress", "--auto-close",
-                             *(["--pulsate"] if pulsate else []), *([] if cancel else ["--no-cancel"]),
+    return subprocess.Popen([DIALOGS, f"--title={title or TITLE}", f"--width={DIALOG_WIDTH}", "--progress",
+                             "--auto-close", *(["--pulsate"] if pulsate else []), *([] if cancel else ["--no-cancel"]),
                              f"--text={html.escape(text)}"], stdin=subprocess.PIPE, text=True,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def notify(text):
     if shutil.which("notify-send"):
-        subprocess.run(["notify-send", f"--app-name={TITLE}", f"--icon={ICON}", TITLE, text], capture_output=True)
+        subprocess.run(["notify-send", f"--app-name={TITLE}", f"--icon={ICON}", TITLE, text], capture_output=True,
+                       check=False)
 
 
 def say(text, kind="info", title=None):
@@ -156,7 +175,7 @@ def finish(bar):
     bar.wait()
 
 
-def choose(text, columns, rows, width=520, height=420):
+def pick_from_list(text, columns, rows, width=DIALOG_WIDTH, height=LIST_HEIGHT):
     """Pick one row; its index or None."""
     if not rows:
         return None
@@ -185,15 +204,16 @@ def offer_restart(text, rest=""):
     text += "\n\n" + _("Recommended: Restart now. Or Later, if you're in the middle of something.")
     if rest:
         text += "\n\n" + rest
-    if ask(text, ok=_("Restart now"), cancel=_("Later")) == "ok":
-        subprocess.run(["systemctl", "reboot"])
+    if ask(text, ok=_("Restart now"), cancel=_("Later")) == "ok" and \
+            subprocess.run(["systemctl", "reboot"], check=False).returncode != 0:
+        say(_("The computer didn't restart. Save your work and restart it yourself."), "warning")
 
 
 def human(mb):
     """'450 MB' or '1.2 GB', in the person's language and region ('1,2 Go' in French)."""
-    if mb >= 1000:
+    if mb >= MB_PER_GB:
         # Translators: a size in gigabytes ("1.2 GB"); {n} is the number.
-        return _("{n} GB").format(n=locale.format_string("%.1f", mb / 1000))
+        return _("{n} GB").format(n=locale.format_string("%.1f", mb / MB_PER_GB))
     # Translators: a size in megabytes ("450 MB"); {n} is the number.
     return _("{n} MB").format(n=math.ceil(mb))
 
@@ -206,7 +226,7 @@ def user_folder(kind):
 
 def icon_button(icon, tooltip, label, clicked, sensitive=True):
     """A small flat button showing only an icon; label says what it does to a screen reader."""
-    from gi.repository import Gtk      # only Wheelhouse's window, which loaded GTK 4 already, uses it
+    from gi.repository import Gtk      # noqa: PLC0415  # only Wheelhouse's window, which loaded GTK 4 already, uses it
     b = Gtk.Button(icon_name=icon, tooltip_text=tooltip, valign=Gtk.Align.CENTER, css_classes=["flat"],
                    sensitive=sensitive)
     b.update_property([Gtk.AccessibleProperty.LABEL], [label])
@@ -233,14 +253,20 @@ def fail(msg, code=1):
     sys.exit(code)
 
 
+def usage(doc):
+    """For a helper: print the usage lines of its help text; the exit code for arguments it doesn't take."""
+    print(doc.split("\n\n")[1])
+    return 2
+
+
 def write_file(path, text):
     """Replace a file in one step, so a crash or power cut never leaves half of it."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.tmp")
-    tmp.write_text(text)
-    tmp.chmod(0o644)
-    os.replace(tmp, path)
+    part_file = path.with_name(f".{path.name}.tmp")
+    part_file.write_text(text)
+    part_file.chmod(0o644)
+    os.replace(part_file, path)
 
 
 def launch(cmd):

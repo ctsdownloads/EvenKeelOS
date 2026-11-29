@@ -14,9 +14,9 @@ window_open() { [ ! -e "$DONE" ] && [ -n "$(find "$OPEN" -maxdepth 0 -mmin -"$WI
 # Everything: RPM Fusion free, copied into /etc only when chosen; key from distribution-gpg-keys.
 REPO_DIR=/usr/share/evenkeel-os
 REPOS="rpmfusion-free.repo rpmfusion-free-updates.repo"
-FREE="ffmpeg-free libavcodec-free libavdevice-free libavfilter-free libavformat-free libavutil-free libswresample-free libswscale-free"
-FULL="ffmpeg ffmpeg-libs libavdevice x264-libs x265-libs"
-WEB="openh264 mozilla-openh264 gstreamer1-plugin-openh264"
+FREE=(ffmpeg-free libavcodec-free libavdevice-free libavfilter-free libavformat-free libavutil-free libswresample-free libswscale-free)
+FULL=(ffmpeg ffmpeg-libs libavdevice x264-libs x265-libs)
+WEB=(openh264 mozilla-openh264 gstreamer1-plugin-openh264)
 # Fedora's OpenH264 stand-in: web removes it in the same step, remove puts it back.
 STAND_IN="noopenh264"
 
@@ -48,11 +48,11 @@ run_logged() {
 }
 
 do_web() {
-  if [ -n "$(requested requested-base-removals $STAND_IN)" ]; then   # already chosen, booted or pending
+  if [ -n "$(requested requested-base-removals "$STAND_IN")" ]; then   # already chosen, booted or pending
     gettext "Web video is already installed. Restart if you have not yet."; echo; return 0
   fi
   local cmd=(override remove "$STAND_IN") p
-  for p in $WEB; do cmd+=(--install "$p"); done
+  for p in "${WEB[@]}"; do cmd+=(--install "$p"); done
   run_logged rpm-ostree "${cmd[@]}"
 }
 
@@ -62,8 +62,10 @@ do_full() {
   fi
   repos_on || return 1
   local cmd=(override remove) p
-  for p in $(present $FREE); do cmd+=("$p"); done
-  for p in $FULL; do cmd+=(--install "$p"); done
+  local -a have
+  read -ra have <<<"$(present "${FREE[@]}")"
+  cmd+=("${have[@]}")
+  for p in "${FULL[@]}"; do cmd+=(--install "$p"); done
   if ! run_logged rpm-ostree "${cmd[@]}"; then
     repos_off
     gettext "The change was not made, and nothing was left behind."; echo
@@ -73,16 +75,18 @@ do_full() {
 
 do_remove() {
   local uninstall resets p cmd
-  uninstall=$(requested requested-packages $FULL $WEB)
-  resets=$(requested requested-base-removals $FREE $STAND_IN)
+  local -a uninstall_list
+  uninstall=$(requested requested-packages "${FULL[@]}" "${WEB[@]}")
+  resets=$(requested requested-base-removals "${FREE[@]}" "$STAND_IN")
+  read -ra uninstall_list <<<"$uninstall"
   if [ -n "$resets" ]; then
     local -a reset_list
     read -ra reset_list <<<"$resets"
     cmd=(override reset "${reset_list[@]}")
-    for p in $uninstall; do cmd+=(--uninstall "$p"); done
+    for p in "${uninstall_list[@]}"; do cmd+=(--uninstall "$p"); done
     run_logged rpm-ostree "${cmd[@]}" || return 1
   elif [ -n "$uninstall" ]; then
-    run_logged rpm-ostree uninstall $uninstall || return 1
+    run_logged rpm-ostree uninstall "${uninstall_list[@]}" || return 1
   fi
   repos_off
   gettext "Removed. Restart to finish."; echo

@@ -245,8 +245,8 @@ def report(results):
     """The results as text, for a file."""
     lines = ["EvenKeelOS fit check", ""]
     marks = {GOOD: "OK", LIMITED: "LIMITED", BAD: "PROBLEM"}
-    for level, part, found, todo in results:
-        part, found, todo = (getattr(x, "english", x) for x in (part, found, todo))
+    for level, part_raw, found_raw, todo_raw in results:
+        part, found, todo = (getattr(x, "english", x) for x in (part_raw, found_raw, todo_raw))
         lines.append(f"[{marks[level]}] {part}: {found}" + (f" {todo}" if todo else ""))
     lines += ["", "PCI devices (slot, class, vendor, driver):"]
     lines += [f"  {d['slot']} {d['class']} {d['vendor']} {d['driver'] or '(none)'}" for d in pci_devices()]

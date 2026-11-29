@@ -14,10 +14,10 @@ for c in "${!hex[@]}"; do
     || fail "Adwaita-$c doesn't fall back to GNOME's own icons"
 done
 # Every color Settings offers has its set (blue is GNOME's own).
-for c in $(sed -n '/id="org.gnome.desktop.GDesktopAccentColor"/,/<\/enum>/s/.*nick="\([a-z]*\)".*/\1/p' \
-             /usr/share/glib-2.0/schemas/org.gnome.desktop.enums.xml); do
+while IFS= read -r c; do
   [ "$c" = blue ] || [ -n "${hex[$c]:-}" ] || fail "Settings offers the accent color $c, which has no folder icons"
-done
+done < <(sed -n '/id="org.gnome.desktop.GDesktopAccentColor"/,/<\/enum>/s/.*nick="\([a-z]*\)".*/\1/p' \
+           /usr/share/glib-2.0/schemas/org.gnome.desktop.enums.xml)
 # The helper, against a throwaway settings file.
 export XDG_CONFIG_HOME GSETTINGS_BACKEND=keyfile
 XDG_CONFIG_HOME=$(mktemp -d)

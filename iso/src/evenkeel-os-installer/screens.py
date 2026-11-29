@@ -112,10 +112,10 @@ class ListScreen(Screen):
         if self.first_stage is None or self.stage == self.first_stage:
             return False
         self.stage = self.first_stage
-        self.choose(to_chosen=True)
+        self.redraw_list(to_chosen=True)
         return True
 
-    def choose(self, to_chosen=False):
+    def redraw_list(self, to_chosen=False):
         """After a pick the list stays where it is; to_chosen when it shows a different list (a sub-list)."""
         self.refresh(to_chosen)
         self.changed()
@@ -149,8 +149,8 @@ class PasswordChoiceScreen(ListScreen):
         super().refresh(to_chosen)
         self.pair.set_visible(self.wants_password())
 
-    def choose(self, to_chosen=False):
-        super().choose(to_chosen)
+    def redraw_list(self, to_chosen=False):
+        super().redraw_list(to_chosen)
         if self.wants_password():
             self.pair.focus()
 

@@ -10,7 +10,8 @@ import evenkeel_os_appearance as appearance  # noqa: E402
 from evenkeel_os_ui import _, N_, ngettext, short_home, time_format  # noqa: E402
 
 TIMES = [f"{h:02d}:{m:02d}" for h in range(24) for m in (0, 30)]
-FONTS = tuple(zip(appearance.FONT_NAMES, (N_("Menus and windows"), N_("Documents"), N_("Code and terminal"))))
+FONTS = tuple(zip(appearance.FONT_NAMES, (N_("Menus and windows"), N_("Documents"), N_("Code and terminal")),
+                  strict=True))
 
 
 def combo(title, names, selected):

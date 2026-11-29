@@ -33,7 +33,7 @@ class InstallingScreen(screens.Screen):
     def progress(self, fraction, what):
         self.stop_pulse()
         self.bar.set_fraction(fraction)
-        # xgettext:no-python-format
+        # xgettext:no-python-format  # noqa: ERA001  # a translation tool note, not code
         self.done = _("{percent}% done. {step}...").format(percent=f"{fraction * 100:.0f}", step=what)
         if getattr(self.win, "current", None) is self:      # so the screen shows the latest step
             self.changed()
@@ -133,7 +133,7 @@ class LogScreen(screens.ListScreen):
     def find_sticks(self):
         self.stage, self.found = "sticks", data.sticks()
         self.saved = "" if self.found else _("No USB stick found. Plug one in, then try again.")
-        self.choose(to_chosen=True)
+        self.redraw_list(to_chosen=True)
 
     def pick(self, i):
         stick = self.found[i]
@@ -142,7 +142,7 @@ class LogScreen(screens.ListScreen):
         self.saved = (_("Saved on {stick} as {name}. You can take the stick out now.").format(
             stick=stick["name"], name=name) if not problem else _("Not saved: {problem}").format(problem=problem))
         self.stage = "main" if not problem else "sticks"
-        self.choose(to_chosen=True)
+        self.redraw_list(to_chosen=True)
 
     def status(self):
         return self.saved
@@ -168,13 +168,15 @@ class ErrorScreen(LogScreen):
     title = N_("The install stopped")
     ISSUES = "https://github.com/ctsdownloads/EvenKeelOS/issues/new"
     BODY_MAX = 7000              # the body length Anaconda's GitHub report links were limited to
+    LONG_LINE = 80
+    QR_SIZE = 360
     QR_URL_MAX = 1800            # a denser code is harder for a phone to read off a screen
 
     def build(self):
         self.what = Gtk.Label(xalign=0, wrap=True, selectable=True, css_classes=["heading"])
         self.body.append(self.what)
         self.code = Gtk.Picture(can_shrink=True, halign=Gtk.Align.CENTER, visible=False)
-        self.code.set_size_request(360, 360)
+        self.code.set_size_request(self.QR_SIZE, self.QR_SIZE)
         self.body.append(self.code)
         super().build()
         self.problem, self.problem_en, self.log = "", "", ""
@@ -211,13 +213,13 @@ class ErrorScreen(LogScreen):
 
     def show_code(self):
         made = subprocess.run(["qrencode", "-t", "PNG", "-l", "L", "-s", "8", "-m", "4", "-o", "-",
-                               self.issue_url(self.QR_URL_MAX)], capture_output=True)
+                               self.issue_url(self.QR_URL_MAX)], capture_output=True, check=False)
         if made.returncode != 0:
             self.saved = _("The QR code could not be made. Save the log to a stick instead.")
         else:
             self.code.set_paintable(Gdk.Texture.new_from_bytes(GLib.Bytes.new(made.stdout)))
             self.stage, self.saved = "code", ""
-        self.choose(to_chosen=True)
+        self.redraw_list(to_chosen=True)
 
     def issue_url(self, url_max=None):
         """New-issue link with the error and as much of the log's end as fits."""
@@ -243,7 +245,7 @@ class ErrorScreen(LogScreen):
             if len(lines) > 1:
                 lines.pop(0)
             else:                           # the last line alone is too long: keep its end
-                lines[0] = lines[0][len(lines[0]) // 4:] if len(lines[0]) > 80 else ""
+                lines[0] = lines[0][len(lines[0]) // 4:] if len(lines[0]) > self.LONG_LINE else ""
                 lines = [x for x in lines if x]
 
     def report(self):

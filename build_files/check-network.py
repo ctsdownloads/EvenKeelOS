@@ -12,7 +12,7 @@ problems = []
 
 
 def offline(*args):
-    r = subprocess.run(["firewall-offline-cmd", *args], capture_output=True, text=True)
+    r = subprocess.run(["firewall-offline-cmd", *args], capture_output=True, text=True, check=False)
     return r.stdout.strip() if r.returncode == 0 else f"ERROR {r.stderr.strip()}"
 
 
@@ -37,15 +37,15 @@ def network(kind, device, zone="", secured=False):
     return n
 
 
-cases = [("password Wi-Fi, joined, never asked", network("Wi-Fi", "wlp1s0", secured=True), True),
-         ("wired: one profile matches every cable", network("Wired", "enp2s0"), False),
-         ("open Wi-Fi", network("Wi-Fi", "wlp1s0"), False),
-         ("password Wi-Fi already set", network("Wi-Fi", "wlp1s0", net.HOME, True), False),
-         ("password Wi-Fi not joined", network("Wi-Fi", "", secured=True), False)]
+cases = [("password Wi-Fi, joined, never asked", network(net.WIFI, "wlp1s0", secured=True), True),
+         ("wired: one profile matches every cable", network(net.WIRED, "enp2s0"), False),
+         ("open Wi-Fi", network(net.WIFI, "wlp1s0"), False),
+         ("password Wi-Fi already set", network(net.WIFI, "wlp1s0", net.HOME, True), False),
+         ("password Wi-Fi not joined", network(net.WIFI, "", secured=True), False)]
 for label, n, want_ask in cases:
     if n.needs_asking != want_ask:
         problems.append(f"{label}: {'asked' if n.needs_asking else 'not asked'}")
-if net.set_place(network("Wi-Fi", ""), net.HOME) or not network("Wi-Fi", "").fixed_public:
+if net.set_place(network(net.WIFI, ""), net.HOME) or not network(net.WIFI, "").fixed_public:
     problems.append("open Wi-Fi could be made Home")
 if "owe" not in net.OPEN:
     problems.append("Enhanced Open (OWE) Wi-Fi, which has no password, would count as a password network")
@@ -67,9 +67,11 @@ for text, want_label in (("  My   game ", "My game"), ("", ""), ("a\x07b", ""), 
 if letin.zone_base(net.HOME) != ({"mdns", "samba-client", "dhcpv6-client"}, {"1025-65535/tcp", "1025-65535/udp"}):
     problems.append(f"Home's own settings read as {letin.zone_base(net.HOME)}: removing an app could close them")
 everything = letin.apps()
-for want_app in ("Minecraft", "Jellyfin", "SSH", "ssh"):
-    if not any(a["name"] == want_app for a in letin.find(want_app, everything)):
-        problems.append(f"searching {want_app} doesn't find it in the app list")
+problems.extend(
+    f"searching {want_app} doesn't find it in the app list"
+    for want_app in ("Minecraft", "Jellyfin", "SSH", "ssh")
+    if not any(a["name"] == want_app for a in letin.find(want_app, everything))
+)
 if not Path("/usr/lib/systemd/system/multi-user.target.wants/evenkeel-os-work-update.service").exists():
     problems.append("the one-time Work update isn't switched on")
 

@@ -12,6 +12,7 @@ sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health  # noqa: E402
 
 PCI = "sys/devices/pci0000:00"
+LOGOUT_GIVE_UP_SECONDS = 30
 
 
 def die(msg):
@@ -126,7 +127,7 @@ class Computer:
             self.file(f"{tp}/id/{k}", v)
         self.answers["udevadm /sys/class/input/input3"] = "ID_INPUT=1\nID_INPUT_KEYBOARD=1\n"
         self.answers["udevadm /sys/class/input/input5"] = "ID_INPUT=1\nID_INPUT_TOUCHPAD=1\n"
-        # Battery (ACPI), backlight, Thunderbolt
+        # The battery (ACPI), then the backlight and Thunderbolt
         acpi = "sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0A:00"
         self.device(acpi, "acpi", status="31")
         self.link("sys/class/power_supply/BAT1", f"{acpi}/power_supply/BAT1")
@@ -167,7 +168,7 @@ class Computer:
                            "ModemManager.service loaded active running Modem Manager\n"),
             "failed": (0, ""), "disabled": set()})
 
-    def run(self, cmd, timeout=30):
+    def command_output(self, cmd, timeout=30):
         a = self.answers
         joined = " ".join(cmd)
         if cmd[0] == "udevadm":
@@ -199,7 +200,7 @@ def setup():
     d = tempfile.mkdtemp()
     c = Computer(d)
     health.ROOT = Path(d)
-    health.run = c.run
+    health.command_output = c.command_output
     (Path(d) / "proc").mkdir(exist_ok=True)
     return c
 
@@ -227,12 +228,12 @@ def case(title, change, broken, must=None):
 
 def ask_first(c):
     """A failed trial asks the person on the screen first (with lost sound from main): who, what and the answers."""
-    plain, real_question = c.run, health.question
+    plain, real_question = c.command_output, health.question
     seen, stopped = [], []
     status = {"deployments": [{"booted": True, "checksum": "new"}, {"booted": False, "checksum": "old"}]}
     session = "Name=root\nUser=0\nType=wayland\nClass=user\nState=active\n"
 
-    def run(cmd, timeout=30):
+    def command_output(cmd, timeout=30):
         if cmd[:2] == ["loginctl", "show-seat"]:
             return (0, "3\n") if session else (0, "\n")
         if cmd[:2] == ["loginctl", "show-session"]:
@@ -262,7 +263,7 @@ def ask_first(c):
             die(f"asking first: {what} leaves the question or the answer behind")
         return seen[before:]
 
-    health.run = run
+    health.command_output = command_output
     c.file("proc/sys/kernel/random/boot_id", "b00t\n")
     c.file("run/user/0/wayland-0.lock", "")
     c.file("run/user/0/wayland-0", "")
@@ -323,15 +324,16 @@ def ask_first(c):
     health.question = real_question
     session = ""
     started = time.monotonic()
-    if health.question(["sleep", "60"], "root", None) != 1 or time.monotonic() - started > 30:
+    if health.question(["sleep", "60"], "root", None) != 1 or time.monotonic() - started > LOGOUT_GIVE_UP_SECONDS:
         die("asking first: a window left open at logout keeps the start waiting")
     if stopped[-1:] != [["systemctl", "--machine=root@.host", "--user", "stop",
                          "evenkeel-os-restart-question.service"]]:
         die(f"asking first: a window given up on isn't closed: {stopped}")
     session = good
-    if health.question(["sleep", "60"], "root", 6) != 1 or health.question(["sh", "-c", "exit 3"], "root", 6) != 3:
+    if (health.question(["sleep", "60"], "root", 6) != 1
+            or health.question(["sh", "-c", f"exit {health.KEEP_ANSWER}"], "root", 6) != health.KEEP_ANSWER):
         die("asking first: the time limit or the window's answer is lost")
-    health.run = plain
+    health.command_output = plain
 
 
 def main():
@@ -568,7 +570,7 @@ def own_mistake():
 
     def broken(cmd, timeout=30):
         raise RuntimeError("made-up mistake")
-    health.run = broken
+    health.command_output = broken
     if health.compare(0) != 0:
         die("a mistake in the check fails the start")
     shutil.rmtree(c.root)
@@ -586,7 +588,7 @@ def crash_seen_before():
 
 def test_args():
     c = setup()
-    if health.test_args("sound") != 7:
+    if health.test_args("sound") != health.NO_SAVED_LIST:
         die("a test runs with no saved list of what works")
     if health.test_args("quick") != []:
         die("the first six rollback tests need a saved list of what works")
@@ -621,14 +623,14 @@ def test_args():
     if health.test_args("graphics") != ["module_blacklist=nouveau,i915"]:
         die(f"a driver without a module link isn't found: {health.test_args('graphics')}")
     c.remove("sys/module/i915/initstate")         # now every graphics driver is built in: can't be blocked
-    if health.test_args("graphics") != 9:
+    if health.test_args("graphics") != health.BUILT_IN_DRIVERS:
         die("built-in graphics drivers aren't refused")
     c.answers["running"] = (0, "")
     c.answers["lpstat -r"] = (1, "scheduler is not running\n")
     c.remove("sys/class/net/wlp1s0")
     health.record(0)
     for kind in ("wifi", "printing", "service"):
-        if health.test_args(kind) != 8:
+        if health.test_args(kind) != health.NOTHING_TO_BREAK:
             die(f"the {kind} test runs on a computer without it working")
     shutil.rmtree(c.root)
 

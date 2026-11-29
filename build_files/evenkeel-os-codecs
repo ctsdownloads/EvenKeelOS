@@ -4,6 +4,7 @@ set -uo pipefail
 export TEXTDOMAIN=evenkeel-os
 title=$(gettext "Install Media Codecs")
 
+# shellcheck source=build_files/evenkeel-os-codecs-lib.sh
 . /usr/libexec/evenkeel-os-codecs-lib.sh
 SETUP=/usr/libexec/evenkeel-os-codecs-setup
 ADMIN=/usr/libexec/evenkeel-os-codecs-admin

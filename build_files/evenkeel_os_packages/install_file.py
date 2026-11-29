@@ -3,7 +3,7 @@ import os
 import platform
 import tarfile
 
-from evenkeel_os_ui import GUI, _, ask, choose, notify, say, short_home, user_folder, zenity
+from evenkeel_os_ui import GUI, _, ask, notify, pick_from_list, say, short_home, user_folder, zenity
 from evenkeel_os_packages import (
     app_list, boxes, common, flathub, installed, printers, reading, sources, targets, update_notes, vpn,
 )
@@ -22,7 +22,7 @@ def pick_file():
             return r.stdout.strip() if r.returncode == 0 else None
         say(_("No .rpm or .deb files in Downloads. Give the file's path:  evenkeel-os-packages install FILE"))
         return None
-    i = choose(_("Which file do you want to install?"), [_("File"), _("Folder")], rows)
+    i = pick_from_list(_("Which file do you want to install?"), [_("File"), _("Folder")], rows)
     return str(found[i]) if i is not None else None
 
 

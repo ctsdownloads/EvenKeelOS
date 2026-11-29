@@ -1,6 +1,7 @@
 #!/usr/bin/bash
 # Codecs helper that always asks for the admin password: web, full or remove only.
 set -uo pipefail
+# shellcheck source=build_files/evenkeel-os-codecs-lib.sh
 . /usr/libexec/evenkeel-os-codecs-lib.sh
 need_root
 [ "$#" -eq 1 ] && [[ $1 =~ ^(web|full|remove)$ ]] || { echo "usage: evenkeel-os-codecs-admin web|full|remove"; exit 2; }

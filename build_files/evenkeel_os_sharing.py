@@ -5,7 +5,7 @@ import pwd
 import stat
 from pathlib import Path
 
-from evenkeel_os_ui import _, N_, answer
+from evenkeel_os_ui import _, N_, answer, has_control_characters
 
 STATE = Path("/etc/evenkeel-os/shared-folders.json")
 SHARES = Path("/etc/samba/evenkeel-shares.conf")
@@ -16,6 +16,8 @@ FIREWALL_SERVICE = "evenkeel-sharing"
 NOT_IN_NAMES = set('[]"/\\:;|<>+=,*?%')
 TAKEN = {"global", "homes", "printers", "print$", "ipc$"}
 MIN_PASSWORD = 8
+MAX_PASSWORD = 127
+MAX_PATH_LENGTH = 1024
 
 
 def load():
@@ -36,7 +38,7 @@ def clean(text):
         text.encode("utf-8")
     except UnicodeEncodeError:
         return False
-    return not any(ord(c) < 32 or ord(c) == 127 for c in text)
+    return not has_control_characters(text)
 
 
 def folder_problem(path, user):
@@ -48,7 +50,7 @@ def folder_problem(path, user):
     except (KeyError, OSError):
         return _("That folder wasn't found.")
     if not path.startswith("/") or os.path.realpath(path) != path or not clean(path) or "%" in path \
-            or "\\" in path or path != path.strip() or len(path) > 1024:
+            or "\\" in path or path != path.strip() or len(path) > MAX_PATH_LENGTH:
         return _("That folder's name can't be shared. Rename it or pick another.")
     if not stat.S_ISDIR(st.st_mode):
         return _("Pick a folder, not a file.")

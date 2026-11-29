@@ -8,6 +8,7 @@ logo_sum=$(sha256sum build_files/fastfetch-logo.txt | cut -d' ' -f1)
 apps="$(grep -v '^#' build_files/default-apps.txt | tr '\n' ' ')firefox nautilus ghostty gnome-control-center orca bazaar"
 
 # Runs checks inside an image; prints PASS or FAIL per check.
+# shellcheck disable=SC2016
 ok='ok() { if eval "$2" >/dev/null 2>&1; then echo "PASS: $1"; else echo "FAIL: $1"; fi; }'
 run_in() { sudo podman run --rm --pull=never --network=none --entrypoint /usr/bin/bash -e LOGO_SUM="$logo_sum" -e APPS="$apps" "$1" -c "$ok
 $2"; }

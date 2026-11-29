@@ -20,6 +20,7 @@ import evenkeel_os_network as net  # noqa: E402
 EVDEV = "/usr/share/X11/xkb/rules/evdev.xml"
 LOG = "/tmp/evenkeel-os-install.log"                     # the install engine's log
 LIVE_LABEL = "EvenKeelOS-Live"                           # the USB stick's label (iso/src/iso.yaml)
+WHOLE_NUMBER_FROM = 10
 TZ_REGIONS = ["Africa", "America", "Antarctica", "Arctic", "Asia", "Atlantic", "Australia", "Europe", "Indian",
               "Pacific"]
 
@@ -85,7 +86,7 @@ def timezones():
     """{region: [(time zone, city as shown)]}, e.g. "America/Argentina/Buenos_Aires" -> "Argentina, Buenos Aires"."""
     out = {r: [] for r in TZ_REGIONS}
     for tz in zoneinfo.available_timezones():
-        region, _, rest = tz.partition("/")
+        region, _slash, rest = tz.partition("/")
         if region in out and rest:
             out[region].append((tz, rest.replace("_", " ").replace("/", ", ")))
     return {r: sorted(cities, key=lambda c: c[1]) for r, cities in out.items() if cities}
@@ -105,7 +106,7 @@ def size_text(size):
     # Translators: sizes of a disk; {n} is the number.
     for unit, step in ((N_("{n} TB"), 10 ** 12), (N_("{n} GB"), 10 ** 9)):
         if size >= step:
-            return _(unit).format(n=i18n.number(size / step, 0 if size / step >= 10 else 1))
+            return _(unit).format(n=i18n.number(size / step, 0 if size / step >= WHOLE_NUMBER_FROM else 1))
     return _("{n} MB").format(n=size // 10 ** 6)
 
 
@@ -122,9 +123,10 @@ def lsblk(*devices):
 def live_disk():
     """The USB stick this runs from, so it is never offered or erased."""
     for cmd in (["findmnt", "-no", "SOURCE", "/run/initramfs/live"], ["blkid", "-L", LIVE_LABEL]):
-        source = subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+        source = subprocess.run(cmd, capture_output=True, text=True, check=False).stdout.strip()
         if source:
-            parent = subprocess.run(["lsblk", "-no", "PKNAME", source], capture_output=True, text=True).stdout.strip()
+            parent = subprocess.run(["lsblk", "-no", "PKNAME", source], capture_output=True, text=True,
+                                    check=False).stdout.strip()
             return f"/dev/{parent}" if parent else source
     return ""
 
@@ -166,10 +168,11 @@ def sticks():
 def save_to_stick(path, source, name):
     """Copy source to the stick as name, then unmount it; returns "" or what went wrong."""
     mounted = subprocess.run(["udisksctl", "mount", "--no-user-interaction", "-b", path], capture_output=True,
-                             text=True)
+                             text=True, check=False)
     where = re.search(r" at (/\S.*?)\.?$", mounted.stdout.strip())
     if not where:
-        already = subprocess.run(["findmnt", "-no", "TARGET", path], capture_output=True, text=True).stdout.strip()
+        already = subprocess.run(["findmnt", "-no", "TARGET", path], capture_output=True, text=True,
+                                 check=False).stdout.strip()
         if not already:
             return (mounted.stderr or mounted.stdout).strip() or _("The USB stick could not be opened.")
         target = already.splitlines()[0]
@@ -183,7 +186,7 @@ def save_to_stick(path, source, name):
     except OSError as e:
         return _("The file could not be written: {error}.").format(error=e.strerror)
     finally:
-        subprocess.run(["udisksctl", "unmount", "--no-user-interaction", "-b", path], capture_output=True)
+        subprocess.run(["udisksctl", "unmount", "--no-user-interaction", "-b", path], capture_output=True, check=False)
     return ""
 
 

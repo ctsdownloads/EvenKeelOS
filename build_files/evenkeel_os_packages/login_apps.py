@@ -6,7 +6,7 @@ import shlex
 import subprocess
 from pathlib import Path
 
-from evenkeel_os_ui import _, choose, launch, say
+from evenkeel_os_ui import _, launch, pick_from_list, say
 from evenkeel_os_packages import app_list, boxes, common, launchers, windows
 
 
@@ -52,8 +52,8 @@ def login():
         return 0
     rows = [[r["title"], _(common.WHERE.get(r["where"], r["where"])), _("Yes") if starts_at_login(r) else _("No")]
             for r in apps]
-    i = choose(_("Which app should start, or stop starting, when you log in?"),
-               [_("App"), _("Installed in"), _("Starts at login")], rows)
+    i = pick_from_list(_("Which app should start, or stop starting, when you log in?"),
+                       [_("App"), _("Installed in"), _("Starts at login")], rows)
     if i is None:
         return 1
     entry = apps[i]
@@ -125,7 +125,7 @@ def fix_app_login_files():
         if not first.startswith("/") or os.path.exists(first):
             continue
         box = next((b for b in by_box if boxes.box_exists(b) and subprocess.run(
-            boxes.in_box(b, "test", "-x", first), capture_output=True).returncode == 0), None)
+            boxes.in_box(b, "test", "-x", first), capture_output=True, check=False).returncode == 0), None)
         if not box:
             checked[str(f)] = f.stat().st_mtime         # not from a box: do not look again until it changes
             save_login_checked(checked)

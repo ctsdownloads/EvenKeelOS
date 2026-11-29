@@ -7,7 +7,9 @@ PUBLIC, HOME, WORK = "evenkeel-public", "evenkeel-home", "evenkeel-work"
 PLACES = {HOME: N_("Home"), WORK: N_("Work"), PUBLIC: N_("Public place")}
 ABOUT = {HOME: N_("Your own home network"), WORK: N_("An office. Nothing gets in, and your folders aren't shared."),
          PUBLIC: N_("A café, hotel, airport, or anywhere else. Nothing gets in.")}
-KINDS = {"802-11-wireless": N_("Wi-Fi"), "802-3-ethernet": N_("Wired")}
+WIFI, WIRED = "wifi", "wired"
+KINDS = {"802-11-wireless": WIFI, "802-3-ethernet": WIRED}
+KIND_NAMES = {WIFI: N_("Wi-Fi"), WIRED: N_("Wired")}
 LETS_IN = {
     PUBLIC: N_("Nothing can reach this computer from the network. Finding printers still works."),
     HOME: N_("Phones, file sharing and apps you run can reach this computer. System services stay closed unless "
@@ -40,6 +42,7 @@ def fields(line):
 
 
 OPEN = ("", "owe")       # Wi-Fi key management with no password: open, and Enhanced Open (OWE)
+NMCLI_FIELDS = 3
 
 
 class Network:
@@ -50,12 +53,12 @@ class Network:
     @property
     def fixed_public(self):
         """Open Wi-Fi is always a Public place: anyone can make a network with its name."""
-        return self.kind == "Wi-Fi" and not self.secured
+        return self.kind == WIFI and not self.secured
 
     @property
     def needs_asking(self):
         """Joined, a password Wi-Fi, and never asked; a wired profile stays a Public place unless set in Wheelhouse."""
-        return bool(self.device) and not self.zone and self.kind == "Wi-Fi" and self.secured
+        return bool(self.device) and not self.zone and self.kind == WIFI and self.secured
 
 
 def networks():
@@ -63,22 +66,22 @@ def networks():
     joined = {}
     for line in nmcli("-f", "UUID,DEVICE,STATE", "connection", "show", "--active") or []:
         f = fields(line)
-        if len(f) == 3 and f[2] == "activated":
+        if len(f) == NMCLI_FIELDS and f[2] == "activated":
             joined[f[0]] = f[1]
     out = []
     for line in nmcli("-f", "UUID,TYPE,NAME", "connection", "show") or []:
         f = fields(line)
-        if len(f) != 3 or f[1] not in KINDS:
+        if len(f) != NMCLI_FIELDS or f[1] not in KINDS:
             continue
         n = Network(f[0], f[2], KINDS[f[1]], joined.get(f[0], ""))
         keys = ["connection.zone", "ipv4.method"]
-        if n.kind == "Wi-Fi":
+        if n.kind == WIFI:
             keys += ["802-11-wireless.mode", "802-11-wireless-security.key-mgmt"]
         # A line per key, except key-mgmt (last): no line at all when the Wi-Fi has no security, so it's open.
         values = nmcli("-g", ",".join(keys), "connection", "show", "uuid", n.uuid)
-        if not values or len(values) < len(keys) - (n.kind == "Wi-Fi"):
+        if not values or len(values) < len(keys) - (n.kind == WIFI):
             continue
-        got = dict(zip(keys, (v.strip() for v in values)))
+        got = dict(zip(keys, (v.strip() for v in values), strict=False))
         if got["ipv4.method"] == "shared" or got.get("802-11-wireless.mode") == "ap":
             continue
         n.zone = got["connection.zone"]
