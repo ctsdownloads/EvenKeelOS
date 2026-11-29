@@ -1,9 +1,9 @@
 """The EvenKeelOS Wheelhouse window: every EvenKeelOS tool, on pages in one window."""
 import os
 import shutil
-import socket
 import subprocess
 import threading
+from dataclasses import dataclass
 from pathlib import Path
 
 import gi
@@ -16,6 +16,7 @@ import evenkeel_os_health as health  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_letin_page as letin_page  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
+import evenkeel_os_panel_words as panel_words  # noqa: E402
 import evenkeel_os_sharing as sharing  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs  # noqa: E402
@@ -49,7 +50,6 @@ CSS = b"""
 .ek-layout:checked { border-color: @accent_bg_color; background: alpha(@accent_bg_color, 0.15); }
 """
 
-PLACE_WORDS = {net.WORK: N_("a Work network"), net.PUBLIC: N_("a Public place")}
 PAGES = [("overview", N_("Overview"), "go-home-symbolic"),
          ("updates", N_("Updates"), "software-update-available-symbolic"),
          ("apps", N_("Apps"), "view-app-grid-symbolic"),
@@ -67,11 +67,6 @@ def tr(text):
 
 def page_names():
     return {k: _(n) for k, n, _icon in PAGES}
-
-
-def place_words(zone):
-    """The place a network is in, as a phrase for a sentence."""
-    return _(PLACE_WORDS.get(zone, N_("not a Home network")))
 
 
 def spawn(argv, done=None, panel=None):
@@ -110,12 +105,18 @@ def restart_now():
     spawn(["gnome-session-quit", "--reboot"])
 
 
+@dataclass(eq=False)
 class Tool:
     """One row: where it lives, what it says, and what it runs (a command line, or a function of the window)."""
 
-    def __init__(self, page, group, title, about, icon, action, command="", keywords=""):
-        self.page, self.group, self.title, self.about, self.icon = page, group, title, about, icon
-        self.action, self.command, self.keywords = action, command, keywords
+    page: str
+    group: str
+    title: str
+    about: str
+    icon: str
+    action: str | list
+    command: str = ""
+    keywords: str = ""
 
     def matches(self, words):
         text = " ".join([tr(self.title), self.title, tr(self.about), self.about, self.command,
@@ -273,7 +274,14 @@ class Window(Adw.ApplicationWindow):
         self.stack.add_named(self.dialogs.widget, "tool")
         self.trail = []              # pages the back arrow returns to, newest last
         self.guide_pages()
+        content = self.build_content()
+        side_view = self.build_sidebar()
+        self.build_split(side_view, content)
+        self.connect("close-request", self.on_close)
+        self.refresh()
 
+    def build_content(self):
+        """The right side: the pages under a header with the back arrow, and the bar for a tool left open."""
         self.content_title = Adw.WindowTitle(title=_("Overview"))
         content_bar = Adw.HeaderBar(title_widget=self.content_title)
         self.back = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text=_("Back"), visible=False)
@@ -284,7 +292,10 @@ class Window(Adw.ApplicationWindow):
         self.waiting = Adw.Banner(button_label=_("Show"))     # a tool is open while another page is shown
         self.waiting.connect("button-clicked", lambda *_args: self.show_tool())
         content.add_top_bar(self.waiting)
+        return content
 
+    def build_sidebar(self):
+        """The left side: the search box and the list of pages."""
         self.search = Gtk.SearchEntry(placeholder_text=_("Search tools"), margin_start=10, margin_end=10,
                                       margin_bottom=6)
         self.search.connect("search-changed", self.on_search)
@@ -304,7 +315,10 @@ class Window(Adw.ApplicationWindow):
         side.append(Gtk.ScrolledWindow(child=self.sidebar, vexpand=True))
         side_view = Adw.ToolbarView(content=side)
         side_view.add_top_bar(Adw.HeaderBar(title_widget=Adw.WindowTitle(title=_("EvenKeelOS Wheelhouse"))))
+        return side_view
 
+    def build_split(self, side_view, content):
+        """Put the two sides together, folding into one at a narrow width."""
         split = Adw.NavigationSplitView(sidebar=Adw.NavigationPage(child=side_view, title=_("Wheelhouse")),
                                         content=Adw.NavigationPage(child=content, title=_("Overview")),
                                         min_sidebar_width=230, max_sidebar_width=260)
@@ -314,31 +328,37 @@ class Window(Adw.ApplicationWindow):
         bp = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 640sp"))
         bp.add_setter(split, "collapsed", True)
         self.add_breakpoint(bp)
-        self.connect("close-request", self.on_close)
-        self.refresh()
 
     def page(self, key):
         page = Adw.PreferencesPage()
-        if key == "overview":
-            page.add(self.overview_banner())
-        if key == "apps":
-            page.add(self.drop_zone())
+        self.page_start(key, page)
+        self.tool_groups(key, page)
+        self.page_end(key, page)
+        return page
+
+    def page_start(self, key, page):
+        """The sections a page has above its tool rows."""
+        banners = {"overview": self.overview_banner, "apps": self.drop_zone, "disk": self.disk_space,
+                   "yours": self.layout_picker}
+        sections = {"network": self.network_page, "sharing": self.sharing_page}
+        if key in banners:
+            page.add(banners[key]())
+        if key in sections:
+            sections[key](page)
+
+    def tool_groups(self, key, page):
+        """The page's tool rows, in a group for each heading."""
         groups = {}
-        if key == "disk":
-            page.add(self.disk_space())
-        if key == "yours":
-            page.add(self.layout_picker())
-        if key == "network":
-            self.network_page(page)
-        if key == "sharing":
-            self.sharing_page(page)
         for tool in self.tools:
-            if tool.page != key or tool.action in ("layout", "yours", "network", "sharing", "bootopts"):  # a section
+            if tool.page != key or panel_words.section_page(tool.action):      # a section
                 continue
             if tool.group not in groups:
                 groups[tool.group] = Adw.PreferencesGroup(title=_(tool.group))
                 page.add(groups[tool.group])
             groups[tool.group].add(self.row(tool))
+
+    def page_end(self, key, page):
+        """The sections a page has below its tool rows."""
         if key == "updates":
             g = Adw.PreferencesGroup(title=_("Apps from their own download sources"))
             g.add(Adw.ActionRow(title=_("Checked every day too"),
@@ -353,7 +373,6 @@ class Window(Adw.ApplicationWindow):
                 page.add(g)
         if key == "help":
             page.add(self.terminal_list())
-        return page
 
     def row(self, tool, where=""):
         r = Adw.ActionRow(title=tr(tool.title), subtitle=where or tr(tool.about), activatable=True)
@@ -563,74 +582,56 @@ class Window(Adw.ApplicationWindow):
 
     def show_network(self, nets, default, services, let_in):
         self.net_updating = True
-        on = next((n for n in nets if n.device), None)
-        here = (on.zone or default or net.PUBLIC) if on else None
-        public = default == net.PUBLIC
-        if default is None:
-            self.net_title.set_label(_("The firewall isn't answering"))
-            self.net_sub.set_label(_("Network safety can't check or change it right now. Restart the computer. If "
-                                     "this stays, use Save problem details in Get help."))
-        elif on:
-            zone = on.zone or default or net.PUBLIC
-            what = {net.HOME: N_("{name} is your home network"), net.WORK: N_("{name} is your work network"),
-                    net.PUBLIC: N_("{name} is a public place")}
-            self.net_title.set_label(_(what[zone]).format(name=on.name) if zone in what else
-                                     _("{name} uses another firewall setting: {zone}").format(name=on.name,
-                                                                                              zone=zone))
-            self.net_sub.set_label(_(net.LETS_IN.get(zone, N_("Pick Home, Work or Public place for it below."))))
-        else:
-            self.net_title.set_label(_("Not connected"))
-            self.net_sub.set_label(_("The next network you join starts as a Public place."))
+        shown = panel_words.network_banner(nets, default)
+        self.net_title.set_label(shown.title)
+        self.net_sub.set_label(shown.line)
         for css in ("ek-warn", "ek-home", "ek-public"):
             self.net_banner.remove_css_class(css)
-        if here in (net.HOME, net.PUBLIC):         # Work keeps the navy every banner has
-            self.net_banner.add_css_class("ek-home" if here == net.HOME else "ek-public")
-        self.net_fix.set_visible(not public and default is not None)
-        if not public:
-            self.net_banner.add_css_class("ek-warn")
-        if default is not None and not public:
-            self.net_sub.set_label(_("New networks on this computer aren't a Public place yet. Fix sets that."))
-        for row in self.net_rows:
-            self.net_list.remove(row)
-        self.net_rows = []
-        names = [_(v) for v in net.PLACES.values()]
-        for n in nets:
-            zone = n.zone or default or net.PUBLIC
-            kind_name = _(net.KIND_NAMES[n.kind])
-            about = _("{kind}, connected now").format(kind=kind_name) if n.device else kind_name
-            if n.fixed_public:
-                if zone == net.PUBLIC:
-                    row = Adw.ActionRow(title=n.name, use_markup=False, subtitle=_(
-                        "{about}. Open Wi-Fi is always a Public place.").format(about=about))
-                    row.add_suffix(Gtk.Label(label=_(net.PLACES[net.PUBLIC]), css_classes=["dim-label"]))
-                else:       # set another way (a terminal); open Wi-Fi shouldn't let anything in
-                    row = Adw.ActionRow(title=n.name, use_markup=False, subtitle=_(
-                        # Translators: {place} is Home, Work or Public place.
-                        "{about}. Open Wi-Fi, but set to {place}. Anyone can make a network with its name.").format(
-                            about=about, place=_(net.PLACES.get(zone, zone))))
-                    fix = Gtk.Button(label=_("Make it a Public place"), valign=Gtk.Align.CENTER)
-                    fix.connect("clicked", lambda *_, n=n: self.save_place(n, net.PUBLIC))
-                    row.add_suffix(fix)
-                self.net_list.add(row)
-                self.net_rows.append(row)
-                continue
-            if n.kind == net.WIRED:
-                about = _("{about}. Applies to every cable you plug in, not only this one").format(about=about)
-            choices = names + ([] if zone in net.PLACES else [_("Other ({zone})").format(zone=zone)])
-            row = Adw.ComboRow(title=n.name, model=Gtk.StringList.new(choices), subtitle=about, use_markup=False)
-            row.set_selected(list(net.PLACES).index(zone) if zone in net.PLACES else len(names))
-            row.connect("notify::selected", self.on_place, n)
-            self.net_list.add(row)
-            self.net_rows.append(row)
-        if not nets:
-            row = Adw.ActionRow(title=_("No saved networks yet"))
-            self.net_list.add(row)
-            self.net_rows.append(row)
+        for css in shown.colours:
+            self.net_banner.add_css_class(css)
+        self.net_fix.set_visible(shown.can_fix)
+        self.fill_network_list(nets, default)
         for service, row in self.net_switches.items():
             row.set_sensitive(services is not None)
             row.set_active(bool(services) and service in services)
-        self.let_in.show(let_in, here)
+        self.let_in.show(let_in, shown.here)
         self.net_updating = False
+
+    def fill_network_list(self, nets, default):
+        """A row for each saved network, or one saying there are none."""
+        for row in self.net_rows:
+            self.net_list.remove(row)
+        self.net_rows = []
+        for n in nets:
+            self.add_network_row(self.network_row(n, default))
+        if not nets:
+            self.add_network_row(Adw.ActionRow(title=_("No saved networks yet")))
+
+    def add_network_row(self, row):
+        self.net_list.add(row)
+        self.net_rows.append(row)
+
+    def network_row(self, network, default):
+        """One saved network's row: a fixed Public place for open Wi-Fi, a drop-down for the rest."""
+        zone = network.zone or default or net.PUBLIC
+        if network.fixed_public:
+            return self.open_wifi_row(network, zone)
+        choices, picked = panel_words.place_choices(zone)
+        row = Adw.ComboRow(title=network.name, model=Gtk.StringList.new(choices),
+                           subtitle=panel_words.place_line(network), use_markup=False)
+        row.set_selected(picked)
+        row.connect("notify::selected", self.on_place, network)
+        return row
+
+    def open_wifi_row(self, network, zone):
+        row = Adw.ActionRow(title=network.name, use_markup=False, subtitle=panel_words.open_wifi_line(network, zone))
+        if zone == net.PUBLIC:
+            row.add_suffix(Gtk.Label(label=_(net.PLACES[net.PUBLIC]), css_classes=["dim-label"]))
+        else:       # set another way (a terminal); open Wi-Fi shouldn't let anything in
+            fix = Gtk.Button(label=_("Make it a Public place"), valign=Gtk.Align.CENTER)
+            fix.connect("clicked", lambda *_, n=network: self.save_place(n, net.PUBLIC))
+            row.add_suffix(fix)
+        return row
 
     def on_place(self, row, _param, network):
         zones = list(net.PLACES)
@@ -702,8 +703,7 @@ class Window(Adw.ApplicationWindow):
         user = GLib.get_user_name()
         has_pw = user in state["passwords"]
         home = [n for n in nets if n.device and n.zone == net.HOME]
-        shared = any(f["owner"] in state["passwords"] for f in state["folders"])
-        title, sub, warn = self.sharing_banner(state, nets, ready, running, home, shared)
+        title, sub, warn = panel_words.sharing_banner(state, nets, ready, running, home)
         self.share_title.set_label(title)
         self.share_sub.set_label(sub)
         self.share_banner.remove_css_class("ek-warn")
@@ -715,7 +715,8 @@ class Window(Adw.ApplicationWindow):
         self.share_switch.set_active(state["on"] and not away)
         self.share_switch.set_subtitle(
             # Translators: {place} is a phrase such as "a Work network" or "a Public place".
-            _("Off here: {name} is {place}.").format(name=on.name, place=place_words(on.zone or net.PUBLIC)) + " " +
+            _("Off here: {name} is {place}.").format(
+                name=on.name, place=panel_words.place_words(on.zone or net.PUBLIC)) + " " +
             (_("It comes back on by itself on a Home network.") if state["on"] else
              _("Turn it on from a Home network.")) if away else "")
         self.share_pw.set_subtitle(
@@ -746,36 +747,6 @@ class Window(Adw.ApplicationWindow):
             self.share_list.add(row)
             self.share_rows.append(row)
         self.share_updating = False
-
-    @staticmethod
-    def sharing_banner(state, nets, ready, running, home, shared):
-        """The banner's title, its line, and whether it needs attention."""
-        if not ready:
-            return (_("Shared folders can't start"),
-                    _("{path} was changed on this computer. Put back the EvenKeelOS version to use Shared "
-                      "folders.").format(path=sharing.SMB_CONF), True)
-        if not state["on"]:
-            return (_("Sharing is off"), _("Turn it on below, and computers on your Home network can open the "
-                                           "folders you pick."), False)
-        if not home:
-            on = next((n for n in nets if n.device), None)
-            place = place_words(on.zone or net.PUBLIC) if on else ""
-            return (_("Sharing waits for a Home network"),
-                    # Translators: {place} is a phrase such as "a Work network" or "a Public place".
-                    (_("{name} is {place}, so nothing is shared here.").format(name=on.name, place=place) if on
-                     else _("Not connected.")) + " " + _("Sharing starts by itself on a Home network."), False)
-        if not shared:
-            return (_("Nothing is shared yet"), _("Add a folder and set the sharing password below."), False)
-        if not running:
-            return (_("Sharing didn't start"), _("Turn sharing off and on again. If this stays, use Save problem "
-                                                 "details in Get help."), True)
-        wired = any(n.kind == net.WIRED for n in home)
-        return (_("Sharing on {networks}").format(networks=", ".join(n.name for n in home)),
-                _("Other computers find this one as {host}: in Files under Network on Linux, in Finder "
-                  "under Network on a Mac, and under Network in File Explorer on Windows.").format(
-                      host=socket.gethostname()) +
-                (" " + _("A wired network is set to Home, so this happens on any cable you plug in.")
-                 if wired else ""), wired)
 
     def on_share_switch(self, row, _param):
         if self.share_updating:
@@ -843,13 +814,17 @@ class Window(Adw.ApplicationWindow):
         d.connect("response", answered)
         d.present(self)
 
-    def admin_reply(self, args, done_text, text=None, after=None, program=ADMIN, after_any=None):
-        """A change as administrator (Shared folders, Boot options); the helper's own words when it refuses."""
+    def admin_reply(self, args, done_text, text=None, after=None):
+        """A change as administrator (Shared folders, Let an app in); the helper's own words when it refuses."""
+        self.helper_reply(ADMIN + args, done_text, text, after)
+
+    def helper_reply(self, argv, done_text, text=None, after=None, after_any=None):
+        """A program started for a change (it asks for the password); after_any runs however it ended."""
         flags = Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE
         if text is not None:
             flags |= Gio.SubprocessFlags.STDIN_PIPE
         try:
-            proc = Gio.Subprocess.new(program + args, flags)
+            proc = Gio.Subprocess.new(argv, flags)
         except GLib.Error:
             self.toast(_("Nothing changed."))
             if after_any:
@@ -999,7 +974,7 @@ class Window(Adw.ApplicationWindow):
         self.boot_entry.set_sensitive(False)
         for row in self.boot_rows:
             row.set_sensitive(False)
-        self.admin_reply(["set", *settings], done_text, program=BOOT_OPTIONS, after_any=self.boot_done)
+        self.helper_reply(BOOT_OPTIONS + ["set", *settings], done_text, after_any=self.boot_done)
 
     def boot_done(self):
         self.boot_busy = False
@@ -1109,12 +1084,8 @@ class Window(Adw.ApplicationWindow):
             self.pick_windows_file()
         elif tool.action == "zoom":
             self.zoom_choice()
-        elif tool.action in ("layout", "yours"):
-            self.show("yours")
-        elif tool.action in ("network", "sharing"):
-            self.show(tool.action)
-        elif tool.action == "bootopts":
-            self.show("disk")
+        elif where := panel_words.section_page(tool.action):
+            self.show(where)
         elif tool.action == "guide":
             self.open_guide()
         elif isinstance(tool.action, str) and tool.action.startswith("guide-"):
