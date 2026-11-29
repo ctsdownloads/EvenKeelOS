@@ -112,20 +112,42 @@ def install(name, v):
 def turn_on(name, v):
     if not installed(v["packages"][0]):
         fail(_("{title} isn't installed yet. Restart first.").format(title=v["title"]))
-    # IVPN's installer writes its service file at install time; if this system dropped it, it comes from here.
-    for unit, src in v.get("copy_units", {}).items():
-        if any(Path(d, unit).exists() for d in UNIT_DIRS):
+    copy_missing_units(name, v.get("copy_units", {}))
+    systemctl("daemon-reload")
+    units = present_units(v["enable"])
+    if units != v["enable"]:
+        fail(_("{title} is missing parts of its background service: {parts}").format(
+            title=v["title"], parts=", ".join(sorted(set(v["enable"]) - set(units)))))
+    make_folders(v.get("folders", []))
+    ok = systemctl("enable", *units) and all(systemctl("start", u) for u in v.get("start", []))
+    if v.get("group"):
+        ok = add_to_group(v["group"]) and ok
+    if not ok:
+        fail(_("{title}'s background service didn't turn on.").format(title=v["title"]))
+
+
+def unit_exists(unit):
+    return any(Path(d, unit).exists() for d in UNIT_DIRS)
+
+
+def present_units(units):
+    return [u for u in units if unit_exists(u)]
+
+
+def copy_missing_units(name, copy_units):
+    """IVPN's installer writes its service file at install time; if this system dropped it, it comes from here."""
+    for unit, src in copy_units.items():
+        if unit_exists(unit):
             continue
         if subprocess.run(["rpm", "-qf", src], capture_output=True, check=False).returncode != 0:
             fail(_("{path} doesn't belong to an installed package.").format(path=src))
         (UNITS / unit).write_text(marker(name) + Path(src).read_text())
         os.chmod(UNITS / unit, 0o644)
-    systemctl("daemon-reload")
-    units = [u for u in v["enable"] if any(Path(d, u).exists() for d in UNIT_DIRS)]
-    if units != v["enable"]:
-        fail(_("{title} is missing parts of its background service: {parts}").format(
-            title=v["title"], parts=", ".join(sorted(set(v["enable"]) - set(units)))))
-    for d in v.get("folders", []):     # made by its installer in /var, which this system leaves out
+
+
+def make_folders(folders):
+    """The folders the app's installer makes in /var, which this system leaves out."""
+    for d in folders:
         try:
             gid = grp.getgrnam(d["group"]).gr_gid
         except KeyError:
@@ -135,11 +157,6 @@ def turn_on(name, v):
         os.makedirs(d["path"], exist_ok=True)
         os.chown(d["path"], 0, gid)
         os.chmod(d["path"], int(d["mode"], 8))
-    ok = systemctl("enable", *units) and all(systemctl("start", u) for u in v.get("start", []))
-    if v.get("group"):
-        ok = add_to_group(v["group"]) and ok
-    if not ok:
-        fail(_("{title}'s background service didn't turn on.").format(title=v["title"]))
 
 
 def add_to_group(group):
@@ -167,7 +184,7 @@ def append_line(path, line):
 
 
 def remove(name, v):
-    units = [u for u in v["enable"] if any(Path(d, u).exists() for d in UNIT_DIRS)]
+    units = present_units(v["enable"])
     if units:
         systemctl("disable", "--now", *units)
     for unit in v.get("copy_units", {}):
@@ -184,12 +201,17 @@ def remove(name, v):
         print(f"Removed {repo_file(name)}")
     if v.get("group"):
         remove_group(v["group"])
-    for d in v.get("folders", []):
+    remove_added_folders(v.get("folders", []))
+
+
+def remove_added_folders(folders):
+    """Delete the folders this helper made; one that can't be deleted stays on the list for the next removal."""
+    for d in folders:
         if d["path"] in added().get("folders", []):
             try:
                 if os.path.exists(d["path"]):
                     shutil.rmtree(d["path"])
-            except OSError as e:        # kept on the list, so the next removal tries again
+            except OSError as e:
                 print(f"{d['path']} was not removed: {e}")
                 continue
             note_added("folders", d["path"], keep=False)

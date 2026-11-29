@@ -1,0 +1,79 @@
+import pytest
+
+import evenkeel_os_ui
+
+admin = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-tools-admin", "tools_admin")
+HANDLERS = ("updates", "disk_unlock_check", "disk_unlock", "test_rollback_clear", "test_rollback", "keep_update",
+            "firewall", "firewall_default", "sharing_command", "let_in_command")
+
+
+@pytest.fixture
+def handlers(monkeypatch):
+    """Every job the helper starts, replaced by a note of how it was called; root, as polkit runs it."""
+    called = []
+    for name in HANDLERS:
+        monkeypatch.setattr(admin, name, lambda *args, job=name: called.append((job, *args)))
+    monkeypatch.setattr(admin.os, "geteuid", lambda: 0)
+    return called
+
+
+def stopped(argv, capsys):
+    """The exit code and what was printed when main stops."""
+    with pytest.raises(SystemExit) as stop:
+        admin.main(["evenkeel-os-tools-admin", *argv])
+    return stop.value.code, capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("argv", "job"), [
+    (["updates", "on"], ("updates", "on")),
+    (["disk-unlock", "check"], ("disk_unlock_check",)),
+    (["disk-unlock", "off"], ("disk_unlock", "off")),
+    (["test-rollback", "clear"], ("test_rollback_clear",)),
+    (["test-rollback", "quick"], ("test_rollback", "quick")),
+    (["keep-update"], ("keep_update",)),
+    (["firewall", "ssh", "on"], ("firewall", "ssh", "on")),
+    (["firewall", "default"], ("firewall_default",)),
+    (["sharing", "on"], ("sharing_command", ["on"])),
+    (["sharing", "remove", "/home/a/Photos"], ("sharing_command", ["remove", "/home/a/Photos"])),
+    (["sharing", "add", "/home/a/Photos", "ro"], ("sharing_command", ["add", "/home/a/Photos", "ro"])),
+    (["let-in", "update"], ("let_in_command", ["update"])),
+    (["let-in", "home", "app", "ssh"], ("let_in_command", ["home", "app", "ssh"])),
+    (["let-in", "work", "ports", "game", "8096/tcp"], ("let_in_command", ["work", "ports", "game", "8096/tcp"])),
+])
+def test_main_hands_each_command_to_its_job(handlers, argv, job):
+    assert admin.main(["evenkeel-os-tools-admin", *argv]) is None
+    assert handlers == [job]
+
+
+@pytest.mark.parametrize("argv", [
+    [], ["updates"], ["updates", "restart"], ["disk-unlock"], ["test-rollback", "nope"], ["firewall", "ftp", "on"],
+    ["sharing", "add", "/home/a/Photos", "rx"], ["sharing", "nope"], ["let-in", "mars", "app", "ssh"],
+    ["let-in", "home", "remove"], ["let-in", "home", "ports", "game"], ["nope"],
+])
+def test_main_refuses_anything_else_with_the_usage_text(handlers, capsys, argv):
+    assert stopped(argv, capsys) == (2, admin.__doc__ + "\n")
+    assert handlers == []
+
+
+def test_main_needs_root(handlers, monkeypatch, capsys):
+    monkeypatch.setattr(admin.os, "geteuid", lambda: 1000)
+    assert stopped(["keep-update"], capsys) == (1, "This helper runs as root, through polkit.\n")
+    assert handlers == []
+
+
+@pytest.mark.parametrize(("args", "valid"), [
+    (["on"], True), (["off"], True), (["password"], True), (["sync"], True), (["remove", "/x"], True),
+    (["add", "/x", "ro"], True), (["mode", "/x", "rw"], True),
+    (["add", "/x", "rx"], False), (["add", "/x"], False), (["remove"], False), (["nope"], False), ([], False),
+])
+def test_sharing_arguments(args, valid):
+    assert admin.sharing_arguments_ok(args) is valid
+
+
+@pytest.mark.parametrize(("args", "valid"), [
+    (["update"], True), (["home", "app", "ssh"], True), (["public", "remove", "ports:80/tcp"], True),
+    (["work", "ports", "game", "8096/tcp"], True), (["work", "ports", "game", "8096/tcp", "8097/tcp"], True),
+    (["mars", "app", "ssh"], False), (["home", "ports", "game"], False), (["home", "app"], False), ([], False),
+])
+def test_let_in_arguments(args, valid):
+    assert admin.let_in_arguments_ok(args) is valid

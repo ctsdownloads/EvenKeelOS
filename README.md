@@ -154,7 +154,8 @@ other projects, under their own licenses, with their source available there:
   started by hand. See [Rollback tests](docs/building.md#rollback-tests).
 - **Code checks:** every pull request must pass standard code checkers (Ruff,
   Pylint, Vulture, Bandit, ShellCheck, actionlint) and the project's own rules
-  (comments that say why, no hidden errors, no copied or unused code), every
+  (comments that say why, no hidden errors, no copied or unused code, short
+  functions), every
   changed line of Python must be run by a test, and, unless
   it only changes writing, its image must build and pass the boot test, before it
   can be merged. A person reviews every change. See
