@@ -62,6 +62,13 @@ dnf5 -y remove gnome-software gnome-software-rpm-ostree
 dnf5 -y remove gnome-tour
 for p in gnome-software gnome-software-rpm-ostree; do rpm -q "$p" >/dev/null 2>&1 && fail "$p is still installed"; done
 rpm -q bazaar >/dev/null || fail "Bazaar is not installed"
+# Bazaar's Curated tab: EvenKeelOS's app picks under its banner. This Bazaar reads the list from this one path.
+install -Dm644 /ctx/bazaar-content.yaml /usr/share/ublue-os/bazaar/content.yaml
+install -Dm644 /ctx/branding/bazaar-banner-light.png /usr/share/evenkeel-os/bazaar/banner-light.png
+install -Dm644 /ctx/branding/bazaar-banner-dark.png /usr/share/evenkeel-os/bazaar/banner-dark.png
+for f in /usr/share/ublue-os/bazaar/content.yaml /usr/share/evenkeel-os/bazaar/banner-{light,dark}.png; do
+  [ -s "$f" ] || fail "Bazaar's Curated tab is missing $f"
+done
 [ -f /usr/share/gnome-shell/search-providers/io.github.kolunmi.Bazaar.search-provider.ini ] && [ -f /usr/share/dbus-1/services/io.github.kolunmi.Bazaar.SearchProvider.service ] || fail "Bazaar's Super-search provider is missing"
 command -v ujust >/dev/null || fail 'ujust is missing'
 # The shell tools show their words through gettext, in the person's language (domain evenkeel-os).
