@@ -8,3 +8,7 @@ updates:
     directory: "/.github/code-checks"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/.github/code-checks"
+    schedule:
+      interval: "weekly"

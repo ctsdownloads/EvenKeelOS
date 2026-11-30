@@ -187,6 +187,12 @@ well.
   `pyproject.toml`, and leave that list as they are split.
 - **Shell scripts:** ShellCheck. **Workflows:** actionlint. **Security:**
   Bandit, on the parts that run as root.
+- **JavaScript:** ESLint, with the same limits on function size, plus unused
+  and unreachable code. The password rules (`build_files/*.rules`) run in
+  polkit's own engine, which only knows older JavaScript (ES5), so ESLint holds
+  them to it. `tests/polkit-rules.test.js` runs each rule file against made-up
+  requests (at the computer or connected from elsewhere, an admin or not) and
+  checks the answer polkit gets, with Node's built-in test runner.
 - **Tests:** the tests in `tests/` run with pytest, and every line of Python a
   pull request changes must be run by a test. Code that draws windows or
   partitions disks can't be run by a test; those files are listed under
@@ -202,12 +208,17 @@ well.
 The tool versions are listed in `.github/code-checks/requirements.in` and
 locked with checksums in `requirements.txt` next to it; Dependabot proposes
 updates. To change a version by hand, edit the `.in` file, then run
-`pip install uv` and the command at the top of `requirements.txt`.
+`pip install uv` and the command at the top of `requirements.txt`. The
+JavaScript tools are in `.github/code-checks/package.json`, locked with
+checksums in `package-lock.json`; to change one, edit `package.json` and run
+`npm install --package-lock-only` in that folder.
 
 When a check fails, the run keeps a `code-checks-report` file with one line per
 problem. If the newest run on the current branch failed, `just failed-log` saves its
 report and log to `~/Downloads`. To run the checks locally, install the tools
-from `.github/code-checks/requirements.txt`, commit your changes, and run
+from `.github/code-checks/requirements.txt`, run
+`npm ci --prefix .github/code-checks` (Node 24) and add
+`.github/code-checks/node_modules/.bin` to your `PATH`, commit your changes, and run
 `build_files/run-code-checks.sh`. It refuses to run while anything isn't
 committed, because the checks find files and changed lines through git and would
 miss that work without saying so.
