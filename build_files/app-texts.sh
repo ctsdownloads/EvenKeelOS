@@ -11,8 +11,8 @@ js() { xgettext --no-location -k_ -kN_ -kngettext:1,2 -kpgettext:1c,2 --from-cod
 case $app in
   dash-to-panel)
     read -r _ version < <(locked fedora gnome-shell-extension-dash-to-panel)
-    curl -fsSL -o "$work/p.rpm" "https://kojipkgs.fedoraproject.org/packages/gnome-shell-extension-dash-to-panel/\
-${version%-*}/${version##*-}/noarch/gnome-shell-extension-dash-to-panel-$version.noarch.rpm"
+    download "https://kojipkgs.fedoraproject.org/packages/gnome-shell-extension-dash-to-panel/\
+${version%-*}/${version##*-}/noarch/gnome-shell-extension-dash-to-panel-$version.noarch.rpm" "$work/p.rpm"
     (cd "$work" && rpm2cpio p.rpm | cpio -idm --quiet)
     mapfile -t files < <(find "$work"/usr/share/gnome-shell/extensions -name '*.js' -o -name '*.ui' | sort)
     js "${files[@]}" ;;
@@ -23,10 +23,11 @@ ${version%-*}/${version##*-}/noarch/gnome-shell-extension-dash-to-panel-$version
     js -L JavaScript "${files[@]}" ;;
   bazaar)
     read -r _ version < <(locked copr bazaar)
-    srpm=$(curl -fsSL "https://copr.fedorainfracloud.org/api_3/build/list/?ownername=ublue-os&projectname=packages\
-&packagename=bazaar&limit=100" | jq -r --arg v "$version" \
-      '[.items[] | select(.source_package.version == ($v | sub("\\.fc[0-9]+$"; "")))][0].source_package.url')
-    curl -fsSL -o "$work/s.rpm" "$srpm"
+    download "https://copr.fedorainfracloud.org/api_3/build/list/?ownername=ublue-os&projectname=packages\
+&packagename=bazaar&limit=100" "$work/builds.json"
+    srpm=$(jq -r --arg v "$version" \
+      '[.items[] | select(.source_package.version == ($v | sub("\\.fc[0-9]+$"; "")))][0].source_package.url' "$work/builds.json")
+    download "$srpm" "$work/s.rpm"
     (cd "$work" && rpm2cpio s.rpm | cpio -idm --quiet && tar xzf ./*.tar.gz)
     src=$(dirname "$(find "$work" -path '*/po/POTFILES.in')")/..
     grep -v '^#' "$src/po/POTFILES.in" | grep . > "$work/files"
@@ -40,7 +41,7 @@ ${version%-*}/${version##*-}/noarch/gnome-shell-extension-dash-to-panel-$version
   ghostty)
     read -r _ version < <(locked copr ghostty)
     base=https://download.copr.fedorainfracloud.org/results/scottames/ghostty/fedora-$(build_files/fedora-version.sh)-x86_64
-    curl -fsSL -o "$work/s.rpm" "$base/Packages/g/ghostty-$version.src.rpm"
+    download "$base/Packages/g/ghostty-$version.src.rpm" "$work/s.rpm"
     (cd "$work" && rpm2cpio s.rpm | cpio -idm --quiet && tar xzf ./*.tar.gz --wildcards '*/po/*.pot')
     cp "$(find "$work" -name '*.pot')" "$out" ;;
   *) echo "ERROR: unknown app $app"; exit 1 ;;
