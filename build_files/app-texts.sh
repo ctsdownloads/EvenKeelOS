@@ -23,12 +23,9 @@ ${version%-*}/${version##*-}/noarch/gnome-shell-extension-dash-to-panel-$version
     js -L JavaScript "${files[@]}" ;;
   bazaar)
     read -r _ version < <(locked copr bazaar)
-    download "https://copr.fedorainfracloud.org/api_3/build/list/?ownername=ublue-os&projectname=packages\
-&packagename=bazaar&limit=100" "$work/builds.json"
-    srpm=$(jq -r --arg v "$version" \
-      '[.items[] | select(.source_package.version == ($v | sub("\\.fc[0-9]+$"; "")))][0].source_package.url' "$work/builds.json")
-    download "$srpm" "$work/s.rpm"
-    (cd "$work" && rpm2cpio s.rpm | cpio -idm --quiet && tar xzf ./*.tar.gz)
+    # GNOME's own release file, the one the package is built from; Copr's copy sometimes answers GitHub "not found".
+    download "https://gitlab.gnome.org/World/bazaar/-/archive/v${version%%-*}/bazaar-v${version%%-*}.tar.gz" "$work/b.tar.gz"
+    tar xzf "$work/b.tar.gz" -C "$work"
     src=$(dirname "$(find "$work" -path '*/po/POTFILES.in')")/..
     grep -v '^#' "$src/po/POTFILES.in" | grep . > "$work/files"
     # Bazaar uses "Install" both with and without a plural: xgettext reports it, still writes the list, and exits 1.
