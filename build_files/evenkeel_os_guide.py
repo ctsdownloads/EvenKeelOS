@@ -129,6 +129,7 @@ TOPICS = [
      N_("Getting apps, Windows programs, package files, removing apps, default apps, Zoom, VPNs and codecs"), [
          (N_("Get an app"), [
              (N_("Open Bazaar, the app store, from the start menu or the dock."), "page:apps"),
+             (N_("Not sure what to get? The Curated tab has apps picked for EvenKeelOS."), ""),
              (N_("Search for the app, open it, and click Install."), ""),
              (N_("Apps from Bazaar update on their own. Remove them in Bazaar too."), ""),
          ]),

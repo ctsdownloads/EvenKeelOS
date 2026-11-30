@@ -120,8 +120,9 @@ Getting apps, Windows programs, package files, removing apps, default apps, Zoom
 ### Get an app
 
 1. Open Bazaar, the app store, from the start menu or the dock.
-2. Search for the app, open it, and click Install.
-3. Apps from Bazaar update on their own. Remove them in Bazaar too.
+2. Not sure what to get? The Curated tab has apps picked for EvenKeelOS.
+3. Search for the app, open it, and click Install.
+4. Apps from Bazaar update on their own. Remove them in Bazaar too.
 
 ### A Windows program you downloaded (.exe or .msi)
 
