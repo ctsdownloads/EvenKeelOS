@@ -88,7 +88,7 @@ can't change, so it stays working.
 | Microphone | Starts at 50% volume; a volume you set is kept |
 | Power modes | tuned, as on Fedora, set so a power-mode switch never waits on a running update |
 | Default apps | Fedora packages in [`build_files/default-apps.txt`](build_files/default-apps.txt), plus five from Flathub on the first start with internet ([`build_files/flathub-apps.txt`](build_files/flathub-apps.txt)). No email app |
-| App store | [Bazaar](https://github.com/kolunmi/bazaar), replacing GNOME Software. Its Curated tab has apps picked for EvenKeelOS, under an EvenKeelOS banner, with section names in every language |
+| App store | [Bazaar](https://github.com/kolunmi/bazaar), replacing GNOME Software. Its Curated tab has apps picked for EvenKeelOS (among them Brave, Discord, Telegram, ONLYOFFICE and Bitwarden), under an EvenKeelOS banner, with section names in every language |
 | Utilities folder | Holds Wheelhouse, with every EvenKeelOS tool inside it. Show Apps has no separate icons for them |
 | File types | Text files open in Text Editor, .rpm and .deb in Install Package File, .exe and .msi in Windows Program, Flatpak files in Bazaar |
 | Login screen and boot menu | EvenKeelOS logo and name, and the teal accent on the login and lock screens. New users get the EvenKeelOS logo as their picture. The live USB and the installed system both work with Secure Boot on, with one shim on the disk, so the firmware adds no extra "Fedora" boot entry |

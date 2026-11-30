@@ -27,6 +27,8 @@ GENERIC = {"editor", "desktop", "client", "app", "application", "viewer", "playe
            "launcher", "tool", "tools"}
 # words a Windows name adds to the Linux app's name: 'VLC media player' is VLC, 'Zoom Workplace' is Zoom
 DESCRIBE = {"media", "player", "workplace", "browser", "web", "meetings", "messenger", "music"}
+# words a Linux app's name adds to the Windows program's name: 'Bitwarden Password Manager' is Bitwarden
+ADDS = {"password", "manager"}
 LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
 
@@ -116,12 +118,18 @@ def maker_keys(app):
     return {norm_maker(app["dev"])} | ({parts[1]} if len(parts) >= MIN_APP_ID_PARTS else set())
 
 
+def name_keys(name):
+    """The names a Linux app is looked up by: its own, and without words it adds to the Windows name."""
+    plain = " ".join(w for w in name.split() if w.lower() not in ADDS)
+    return {k for k in (norm(name), norm(plain)) if len(k) >= MIN_NAME_LENGTH}
+
+
 def find(pkgs, apps):
     """{winget id: app} for the Windows programs whose maker has this app."""
     by_name, by_maker = collections.defaultdict(list), collections.defaultdict(list)
     for a in apps:
-        if len(norm(a["name"])) >= MIN_NAME_LENGTH:
-            by_name[norm(a["name"])].append(a)
+        for key in name_keys(a["name"]):
+            by_name[key].append(a)
         for k in maker_keys(a):
             if len(k) >= MIN_MAKER_KEY_LENGTH:
                 by_maker[k].append(a)
