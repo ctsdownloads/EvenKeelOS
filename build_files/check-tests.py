@@ -55,8 +55,7 @@ def main(base):
     measured = coverage.Coverage()
     measured.load()
     for path, lines in sorted(changed_lines(base).items()):
-        if path not in python or path in exempt or path.startswith("tests/") \
-                or Path(path).name.startswith(("check-", "check_")):
+        if path not in python or path in exempt or path.startswith("tests/"):
             continue
         missing, starts = set(measured.analysis2(path)[3]), statement_starts(path)
         found += [(path, line, "changed line that no test runs") for line in sorted(lines)

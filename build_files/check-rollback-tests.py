@@ -9,31 +9,36 @@ from pathlib import Path
 
 GB = "/usr/lib/greenboot/check/required.d"
 HEALTH = "/usr/lib/evenkeel-os/evenkeel_os_health.py"
+TOOLS = "/usr/bin/evenkeel-os-tools"
+ADMIN = "/usr/libexec/evenkeel-os-tools-admin"
+SETTINGS = "/usr/libexec/evenkeel-os-settings"
+TEST_FAIL = "/usr/libexec/evenkeel-os-test-fail"
+SYSTEM_UNITS = "/usr/lib/systemd/system"
 # test: (the name shown in Wheelhouse, file that breaks it, text that file must contain)
 PIECES = {
     "quick": ("Quick test", f"{GB}/00-evenkeel-os-test-quick.sh", "evenkeel-os-test-fail quick"),
-    "no-login-screen": ("No login screen", "/usr/lib/systemd/system/gdm.service.d/50-evenkeel-os-test.conf",
+    "no-login-screen": ("No login screen", f"{SYSTEM_UNITS}/gdm.service.d/50-evenkeel-os-test.conf",
                         "evenkeel-os-test-fail no-login-screen"),
-    "no-networking": ("No networking", "/usr/lib/systemd/system/NetworkManager.service.d/50-evenkeel-os-test.conf",
+    "no-networking": ("No networking", f"{SYSTEM_UNITS}/NetworkManager.service.d/50-evenkeel-os-test.conf",
                       "evenkeel-os-test-fail no-networking"),
-    "stuck": ("Stuck while starting", "/usr/lib/systemd/system/evenkeel-os-test-stuck.service",
+    "stuck": ("Stuck while starting", f"{SYSTEM_UNITS}/evenkeel-os-test-stuck.service",
               "ConditionKernelCommandLine=evenkeel_os.test_rollback=stuck"),
     "login-loop": ("Login loop", "/usr/lib/systemd/user/org.gnome.Shell@user.service.d/50-evenkeel-os-test.conf",
                    "evenkeel-os-test-fail login-loop"),
-    "freeze": ("Freeze", "/usr/lib/systemd/system/evenkeel-os-test-freeze.service",
+    "freeze": ("Freeze", f"{SYSTEM_UNITS}/evenkeel-os-test-freeze.service",
                "ConditionKernelCommandLine=evenkeel_os.test_rollback=freeze"),
     # Driver tests: the admin helper blocks the driver this computer uses (evenkeel_os_health.test_args).
     "sound": ("Sound driver blocked", HEALTH, '"sound": (sound, "sound:")'),
     "wifi": ("Wi-Fi driver blocked", HEALTH, '"wifi": (networks, "wifi:")'),
     "bluetooth": ("Bluetooth driver blocked", HEALTH, '"bluetooth": (bluetooth, "bluetooth:")'),
     "graphics": ("Graphics driver blocked", HEALTH, '"graphics": (graphics, "graphics:")'),
-    "printing": ("Printing service off", "/usr/lib/systemd/system/cups.service.d/50-evenkeel-os-test.conf",
+    "printing": ("Printing service off", f"{SYSTEM_UNITS}/cups.service.d/50-evenkeel-os-test.conf",
                  "evenkeel-os-test-fail printing"),
-    "firewall": ("Firewall off", "/usr/lib/systemd/system/firewalld.service.d/50-evenkeel-os-test.conf",
+    "firewall": ("Firewall off", f"{SYSTEM_UNITS}/firewalld.service.d/50-evenkeel-os-test.conf",
                  "evenkeel-os-test-fail firewall"),
-    "update-program": ("Update program broken", "/usr/lib/systemd/system/evenkeel-os-test-update.service",
+    "update-program": ("Update program broken", f"{SYSTEM_UNITS}/evenkeel-os-test-update.service",
                        "ConditionKernelCommandLine=evenkeel_os.test_rollback=update-program"),
-    "service": ("A system service fails", "/usr/lib/systemd/system/ModemManager.service.d/50-evenkeel-os-test.conf",
+    "service": ("A system service fails", f"{SYSTEM_UNITS}/ModemManager.service.d/50-evenkeel-os-test.conf",
                 "evenkeel-os-test-fail service"),
 }
 
@@ -67,11 +72,11 @@ def later_checks():
         if rc != 0 or old.read_text() != "test 2\n":
             sys.exit("ERROR: >| doesn't replace a file under noclobber")
     # greenboot must never wait for the login screen: the Stuck test holds the login screen forever.
-    for unit in Path("/usr/lib/systemd/system").glob("evenkeel-os-*.service"):
+    for unit in Path(SYSTEM_UNITS).glob("evenkeel-os-*.service"):
         for line in unit.read_text().splitlines():
             if line.startswith("Before=") and "greenboot-healthcheck.service" in line.split("=", 1)[1].split():
                 sys.exit(f"ERROR: {unit} makes greenboot wait for it, so a stuck start never rolls back")
-    gb = Path("/usr/lib/systemd/system/greenboot-healthcheck.service").read_text()
+    gb = Path(f"{SYSTEM_UNITS}/greenboot-healthcheck.service").read_text()
     if re.search(r"^After=.*\b(display-manager|gdm)\.service", gb, re.M):
         sys.exit("ERROR: greenboot-healthcheck waits for the login screen, so a stuck start never rolls back")
     # The login-loop check counts logins from these logind records; a login that ends in under a second counts.
@@ -85,14 +90,19 @@ def later_checks():
             sys.exit(f"ERROR: 30-evenkeel-os-desktop.sh doesn't read the logind record {need.decode()}")
 
 
-def main():
-    tests = assigned("/usr/bin/evenkeel-os-tools", "ROLLBACK_TESTS")
+def check_test_lists(tests):
+    """The Wheelhouse list, the admin helper's list and the pieces checked here agree; the list of test kinds."""
     listed = [kind for kind, _, _ in tests]
-    accepted = list(assigned("/usr/libexec/evenkeel-os-tools-admin", "TEST_KINDS"))
+    accepted = list(assigned(ADMIN, "TEST_KINDS"))
     if listed != accepted:
         sys.exit(f"ERROR: the Wheelhouse list {listed} doesn't match what the admin helper accepts {accepted}")
     if sorted(listed) != sorted(PIECES):
         sys.exit(f"ERROR: tests without a breaking piece checked here: {sorted(set(listed) ^ set(PIECES))}")
+    return listed
+
+
+def check_pieces(tests):
+    """Each test is shown by its name, and its breaking piece holds the text that breaks it."""
     for kind, name, _about in tests:
         if name != PIECES[kind][0]:
             sys.exit(f"ERROR: test {kind} is shown as {name!r}, not {PIECES[kind][0]!r}")
@@ -102,19 +112,24 @@ def main():
     # Switched on from /usr, which systemctl is-enabled doesn't read: deleting /etc can't switch them off.
     for unit in ("evenkeel-os-test-stuck.service", "evenkeel-os-test-freeze.service",
                  "evenkeel-os-test-update.service"):
-        if not Path(f"/usr/lib/systemd/system/multi-user.target.wants/{unit}").is_file():
-            sys.exit(f"ERROR: {unit} isn't switched on from /usr/lib/systemd/system/multi-user.target.wants")
-    # Every test has its short line for the list.
-    short = assigned("/usr/bin/evenkeel-os-tools", "TEST_SHORT")
+        if not Path(f"{SYSTEM_UNITS}/multi-user.target.wants/{unit}").is_file():
+            sys.exit(f"ERROR: {unit} isn't switched on from {SYSTEM_UNITS}/multi-user.target.wants")
+
+
+def check_test_words(listed):
+    """Every test has its short line for the list; every setting the settings test deletes has a plain-word name."""
+    short = assigned(TOOLS, "TEST_SHORT")
     if set(short) != set(listed) | {"settings"}:
         sys.exit(f"ERROR: the test list's short lines {sorted(short)} don't match the tests {sorted(listed)}")
-    # Every setting the settings test deletes has a plain-word name in its message.
-    names = set(assigned("/usr/bin/evenkeel-os-tools", "SETTINGS_NAMES"))
-    deletes = {f"/etc/{n}" for n in assigned("/usr/libexec/evenkeel-os-settings", "TEST_DELETE")}
+    names = set(assigned(TOOLS, "SETTINGS_NAMES"))
+    deletes = {f"/etc/{n}" for n in assigned(SETTINGS, "TEST_DELETE")}
     if deletes - names:
         sys.exit(f"ERROR: the settings test deletes {sorted(deletes - names)}, which have no plain-word name")
-    # evenkeel-os-test-fail, run against a made-up kernel command line for each test
-    script = Path("/usr/libexec/evenkeel-os-test-fail").read_text()
+
+
+def check_test_fail():
+    """evenkeel-os-test-fail, run against a made-up kernel command line for each test."""
+    script = Path(TEST_FAIL).read_text()
     with tempfile.TemporaryDirectory() as d:
         for running in [None, *PIECES]:
             cmdline = Path(d, "cmdline")
@@ -125,16 +140,32 @@ def main():
                 want = 3 if kind == running else 0
                 if rc != want:
                     sys.exit(f"ERROR: evenkeel-os-test-fail {kind} exits {rc} while running {running}, not {want}")
-    # Every real service the "A system service fails" test may break fails with it.
+
+
+def check_service_drop_ins():
+    """Every real service the "A system service fails" test may break fails with it."""
     for unit in assigned(HEALTH, "TEST_SERVICES"):
-        conf = Path(f"/usr/lib/systemd/system/{unit}.d/50-evenkeel-os-test.conf")
+        conf = Path(f"{SYSTEM_UNITS}/{unit}.d/50-evenkeel-os-test.conf")
         if "evenkeel-os-test-fail service" not in (conf.read_text() if conf.exists() else ""):
             sys.exit(f"ERROR: {unit} has no test drop-in for the \"A system service fails\" test")
-    # The tests that need a login say so when picked.
-    after = set(assigned("/usr/bin/evenkeel-os-tools", "AFTER_LOGIN_TESTS"))
+
+
+def check_login_tests():
+    """The tests that need a login say so when picked."""
+    after = set(assigned(TOOLS, "AFTER_LOGIN_TESTS"))
     if after != set(PIECES) - {"quick", "no-login-screen", "no-networking", "stuck", "login-loop", "freeze"}:
         sys.exit(f"ERROR: the tests that wait for a login {sorted(after)} don't match the tests added for the trial "
                  "check")
+
+
+def main():
+    tests = assigned(TOOLS, "ROLLBACK_TESTS")
+    listed = check_test_lists(tests)
+    check_pieces(tests)
+    check_test_words(listed)
+    check_test_fail()
+    check_service_drop_ins()
+    check_login_tests()
     later_checks()
     print(f"Rollback tests: {len(listed)} listed, each reaches its breaking piece; test-fail exits 3 only for its own; "
           "note, start order and login records OK")
