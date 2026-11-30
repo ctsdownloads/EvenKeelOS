@@ -3,6 +3,7 @@
 import sys
 import tempfile
 import types
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
@@ -44,22 +45,33 @@ wrong = [f"{link}\n  gave {zoom.web_address(link)}\n  want {want}" for link, wan
          if zoom.web_address(link) != want]
 
 
-def opens(link, chrome=None, choice=None, answer=None, may_install=True, zoom_app=False):
-    """What opening a link runs, with Chrome installed or not, a remembered choice, and an answer to the question."""
+@dataclass(frozen=True)
+class Situation:
+    """What is true when a link is opened: Chrome's command, a remembered choice, the answer to the question."""
+
+    chrome: list | None = None
+    choice: str | None = None
+    answer: str | None = None
+    may_install: bool = True
+    zoom_app: bool = False
+
+
+def opens(link, situation):
+    """What opening a link runs, and whether it asked and what it remembered, in this situation."""
     ran, asked = [], []
     with tempfile.TemporaryDirectory() as work_dir:
         zoom.CHOICE = Path(work_dir) / "zoom-browser"
-        if choice:
-            zoom.CHOICE.write_text(choice)
+        if situation.choice:
+            zoom.CHOICE.write_text(situation.choice)
         app = Path(work_dir) / "us.zoom.Zoom.desktop"
-        if zoom_app:
+        if situation.zoom_app:
             app.touch()
         zoom.ZOOM_APP = [app]
-        zoom.chrome_command = lambda: chrome
-        zoom.ask = lambda *a, **k: asked.append(a) or answer
+        zoom.chrome_command = lambda: situation.chrome
+        zoom.ask = lambda *a, **k: asked.append(a) or situation.answer
         zoom.flathub = types.SimpleNamespace(install=lambda *a, **k: 1)
         zoom.launch = ran.append
-        zoom.open_link(link, may_install)
+        zoom.open_link(link, situation.may_install)
         remembered = zoom.CHOICE.read_text() if zoom.CHOICE.exists() else ""
         command = [("ZOOMAPP" if w == str(app) else w) for w in ran[0]] if ran else None
     return command, bool(asked), remembered
@@ -69,15 +81,15 @@ LINK = "zoommtg://zoom.us/join?action=join&confno=123456789&pwd=p"
 PAGE = "https://zoom.us/wc/join/123456789?pwd=p"
 CHROME = ["flatpak", "run", "com.google.Chrome"]
 FLOWS = [
-    ("Chrome installed", dict(chrome=CHROME), (CHROME + [PAGE], False, "")),
-    ("no Chrome, picks the usual browser", dict(answer="extra"), (["gio", "open", PAGE], True, "default\n")),
-    ("no Chrome, usual browser remembered", dict(choice="default\n"), (["gio", "open", PAGE], False, "default\n")),
-    ("no Chrome, install fails", dict(answer="ok"), (["gio", "open", PAGE], True, "")),
-    ("no Chrome, Cancel", dict(answer=None), (None, True, "")),
-    ("another tool busy: no install offer", dict(may_install=False), (["gio", "open", PAGE], False, "")),
-    ("Zoom app installed", dict(chrome=CHROME, zoom_app=True), (["gio", "launch", "ZOOMAPP", LINK], False, "")),
+    ("Chrome installed", Situation(chrome=CHROME), (CHROME + [PAGE], False, "")),
+    ("no Chrome, picks the usual browser", Situation(answer="extra"), (["gio", "open", PAGE], True, "default\n")),
+    ("no Chrome, usual browser remembered", Situation(choice="default\n"), (["gio", "open", PAGE], False, "default\n")),
+    ("no Chrome, install fails", Situation(answer="ok"), (["gio", "open", PAGE], True, "")),
+    ("no Chrome, Cancel", Situation(answer=None), (None, True, "")),
+    ("another tool busy: no install offer", Situation(may_install=False), (["gio", "open", PAGE], False, "")),
+    ("Zoom app installed", Situation(chrome=CHROME, zoom_app=True), (["gio", "launch", "ZOOMAPP", LINK], False, "")),
 ]
-wrong += [f"{name}: gave {got}, want {want}" for name, how, want in FLOWS if (got := opens(LINK, **how)) != want]
+wrong += [f"{name}: gave {got}, want {want}" for name, how, want in FLOWS if (got := opens(LINK, how)) != want]
 if wrong:
     sys.exit("ERROR: Zoom links don't open the right way:\n" + "\n".join(wrong))
 print(f"Zoom links open the right web address ({len(CASES)} kinds of link) the right way ({len(FLOWS)} situations)")
