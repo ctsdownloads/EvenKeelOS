@@ -7,6 +7,7 @@
   const devices = globalThis.MediaDevices && globalThis.MediaDevices.prototype;
   // how long the first camera waits for the profile, which comes from the extension's storage
   const WAIT_MS = 1500;
+  const STEP_MS = 2000;
   if (!devices || typeof devices.getUserMedia !== "function") return;
   const original = devices.getUserMedia;
   const live = new Set();
@@ -56,7 +57,7 @@
     return wanted;
   }
 
-  // One set per setting: the browser skips a set the camera can't take and still applies the rest.
+  // One set per setting, so a set the camera won't take can be tried on its own and skipped.
   function modeSets(capabilities) {
     // a chosen manual value (exposure time, say) wins over the automatic setting it would clash with
     const forced = new Set(Object.keys(profile.controls).map((name) => shared.NEEDS_MANUAL[name]));
@@ -104,27 +105,55 @@
 
   // one change at a time for each camera, each with the profile as it is when its turn comes
   const queues = new WeakMap();
+  const turns = new WeakMap();
   function apply(track) {
-    const next = (queues.get(track) || Promise.resolve()).then(() => applyNow(track));
+    // a camera that never answers holds the next change back only this long; its late step then stops
+    const step = () => {
+      const turn = (turns.get(track) || 0) + 1;
+      turns.set(track, turn);
+      return Promise.race([applyNow(track, turn), new Promise((resolve) => setTimeout(resolve, STEP_MS))]);
+    };
+    const next = (queues.get(track) || Promise.resolve()).then(step).catch((error) => {
+      console.warn("Webcam Control: a change didn't reach the camera", error);
+    });
     queues.set(track, next);
     return next;
   }
 
-  async function applyNow(track) {
+  async function applyNow(track, turn) {
     if (track.readyState !== "live") return;
+    const current = () => turns.get(track) === turn;
     const capabilities = typeof track.getCapabilities === "function" ? track.getCapabilities() : {};
     const start = starts[track.label] || {};
     const now = track.getSettings();
-    const advanced = [...restoreModes(capabilities, start, now), ...modeSets(capabilities),
-      ...restoreControls(capabilities, start, now), ...controlSets(capabilities)];
+    const putBack = [...restoreModes(capabilities, start, now), ...restoreControls(capabilities, start, now)];
     const chosenSize = Boolean(profile.resolution || profile.frameRate);
-    // two calls: Chromium skips the size and frame rate when they come with a camera setting
+    // Chromium skips the size and frame rate when they come with a camera setting, so they go on their own
+    if (chosenSize || sized.has(track)) await tryApply(track, sizeAndRate(track));
+    if (!current()) return;
+    if (chosenSize) sized.add(track); else sized.delete(track);
+    await applyChosen(track, [...modeSets(capabilities), ...controlSets(capabilities)], current);
+    await applyEach(track, putBack, current);
+  }
+
+  // what's chosen goes as one; if the camera turns that down, each setting goes alone so one can't stop the rest
+  async function applyChosen(track, chosen, current) {
+    if (!chosen.length || await tryApply(track, { advanced: chosen }) || chosen.length === 1) return;
+    await applyEach(track, chosen, current);
+  }
+
+  // one request per set, stopping if a newer change has started
+  async function applyEach(track, sets, current) {
+    for (const set of sets) if (current()) await tryApply(track, { advanced: [set] });
+  }
+
+  async function tryApply(track, constraints) {
     try {
-      if (chosenSize || sized.has(track)) await track.applyConstraints(sizeAndRate(track));
-      if (chosenSize) sized.add(track); else sized.delete(track);
-      if (advanced.length) await track.applyConstraints({ advanced });
+      await track.applyConstraints(constraints);
+      return true;
     } catch (error) {
       console.warn("Webcam Control: the camera turned down a setting", error);
+      return false;
     }
   }
 
