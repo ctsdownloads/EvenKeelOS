@@ -1,4 +1,4 @@
-// Runs on meeting pages in the extension's own space: hands the active profile to page.js and keeps its camera report.
+// Runs on meeting pages in the extension's own space: hands page.js the profile and note text, keeps its camera report.
 (() => {
   "use strict";
   // names and limit page.js uses; Chrome runs settings.js only in the page's world, not here, so they're written out
@@ -12,8 +12,10 @@
     return profiles && Object.hasOwn(profiles, settings.active) ? profiles[settings.active] : {};
   }
 
+  // the profile, and the note's text in the browser's language, which page.js can't look up itself
   function send(settings) {
-    const detail = JSON.stringify(active(settings));
+    const words = { camera: chrome.i18n.getMessage("noteCamera"), move: chrome.i18n.getMessage("noteMove") };
+    const detail = JSON.stringify({ profile: active(settings), words });
     document.dispatchEvent(new CustomEvent(EVENT, { detail }));
   }
 

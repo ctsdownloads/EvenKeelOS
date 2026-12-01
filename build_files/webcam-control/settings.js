@@ -19,6 +19,7 @@ var EvenkeelWebcamControl = (() => {
   // longest camera report kept; a real one is well under 2,000 characters
   const REPORT_LENGTH = 4000;
   const LABEL_LENGTH = 80;
+  const NOTE_LENGTH = 600;
 
   function isObject(value) {
     return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -100,6 +101,16 @@ var EvenkeelWebcamControl = (() => {
     return { active, profiles };
   }
 
+  // the note's text in the browser's language, from bridge.js; anything else means no note
+  function cleanWords(raw) {
+    const words = {};
+    for (const key of ["camera", "move"]) {
+      const text = isObject(raw) ? raw[key] : undefined;
+      words[key] = typeof text === "string" && text.length <= NOTE_LENGTH ? text : "";
+    }
+    return words;
+  }
+
   function activeProfile(raw) {
     const settings = cleanSettings(raw);
     return settings.profiles[settings.active];
@@ -107,5 +118,5 @@ var EvenkeelWebcamControl = (() => {
 
   return Object.freeze({ RESOLUTIONS, FRAME_RATES, CONTROLS, MODES, NEEDS_MANUAL, MOVES, FIRST, NAME_LENGTH,
     EVENT: "evenkeel-webcam-control", CAMERA_EVENT: "evenkeel-webcam-control-camera", clean, cleanSettings,
-    activeProfile, fromPercent, cleanCamera });
+    activeProfile, fromPercent, cleanCamera, cleanWords });
 })();

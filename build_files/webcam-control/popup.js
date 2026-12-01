@@ -2,7 +2,8 @@
 (() => {
   "use strict";
   const shared = EvenkeelWebcamControl;
-  const view = WebcamControlView;
+  const say = (key, value) => chrome.i18n.getMessage(key, value);
+  const view = WebcamControlView(say);
   const byId = (id) => document.getElementById(id);
   let settings = shared.cleanSettings(null);
   let camera = null;
@@ -31,8 +32,8 @@
   }
 
   function sliderRow(row) {
-    const reset = el("button", { type: "button", className: "link", textContent: "Reset", hidden: !row.set });
-    reset.setAttribute("aria-label", `Reset ${row.label}`);
+    const reset = el("button", { type: "button", className: "link", textContent: say("reset"), hidden: !row.set });
+    reset.setAttribute("aria-label", say("resetSetting", row.label));
     reset.addEventListener("click", () => save(view.change.reset(profile(), row.name)));
     const range = el("input", { type: "range", min: 0, max: 100, value: row.percent });
     range.setAttribute("aria-label", row.label);
@@ -48,12 +49,12 @@
     const box = el("input", { type: "checkbox", checked: row.auto, id: `auto-${row.mode}` });
     box.addEventListener("change", () => save(view.change.automatic(profile(), row.mode, row.control, box.checked)));
     return el("div", { className: "line" }, el("span", { textContent: row.label }),
-      el("label", { htmlFor: box.id, className: "muted", textContent: "Automatic" }), box);
+      el("label", { htmlFor: box.id, className: "muted", textContent: say("automatic") }), box);
   }
 
   function column(col) {
     const rows = col.rows.map((row) => (row.kind === "auto" ? autoRow(row) : sliderRow(row)));
-    const notes = [col.empty, col.moveNote ? view.MOVE_NOTE : ""].filter(Boolean)
+    const notes = [col.empty, col.moveNote ? say("moveNote") : ""].filter(Boolean)
       .map((text) => el("span", { className: "muted small", textContent: text }));
     return el("section", { className: "card" }, el("h2", { textContent: col.title }), ...rows, ...notes);
   }
@@ -66,12 +67,12 @@
 
   function draw() {
     drawProfiles();
-    byId("camera").textContent = camera ? `${camera.name || "Your camera"} · changes reach it right away` : "";
+    byId("camera").textContent = camera ? say("cameraLine", camera.name || say("yourCamera")) : "";
     byId("waiting").hidden = Boolean(camera);
-    byId("waiting").textContent = view.NO_CAMERA;
+    byId("waiting").textContent = say("noCamera");
     byId("picture").hidden = !camera;
     byId("columns").hidden = !camera;
-    byId("status").textContent = "Saved. Works in Google Meet, Zoom, Teams, Jitsi, Webex and other meeting sites.";
+    byId("status").textContent = say("saved");
     if (!camera) return;
     byId("sizes").replaceChildren(...view.sizes(camera, profile()).map((c) => chip(c, view.change.size)));
     byId("rates").replaceChildren(...view.rates(camera, profile()).map((c) => chip(c, view.change.rate)));
@@ -79,6 +80,11 @@
     byId("columns").replaceChildren(...view.columns(camera, profile()).map(column));
   }
 
+  for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = say(node.dataset.i18n);
+  for (const node of document.querySelectorAll("[data-i18n-label]")) {
+    node.setAttribute("aria-label", say(node.dataset.i18nLabel));
+  }
+  document.documentElement.lang = chrome.i18n.getUILanguage();
   byId("profile").addEventListener("change", (event) => {
     settings.active = event.target.value;
     save();

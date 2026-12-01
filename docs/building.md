@@ -273,7 +273,8 @@ When a check fails, the run keeps a `code-checks-report` file with one line per
 problem. If the newest run on the current branch failed, `just failed-log` saves its
 report and log to `~/Downloads`. To run the checks locally, install the tools
 from `.github/code-checks/requirements.txt`, run
-`npm ci --prefix .github/code-checks` (Node 24) and add
+`npm ci --prefix .github/code-checks` (Node 24), install gettext (the tests
+pack Webcam Control, whose translations `msgfmt` builds), add
 `.github/code-checks/node_modules/.bin` to your `PATH`, commit your changes, and run
 `build_files/run-code-checks.sh`. It refuses to run while anything isn't
 committed, because the checks find files and changed lines through git and would
@@ -437,6 +438,14 @@ where the region has no AM and PM words. Finnish, Slovak and Tajik use the
 month's number, since the system's month names there aren't in the form a date
 needs. After changing screen text, run `build_files/make-pot.sh`, then update
 every `po/*.po` file before merging.
+
+Webcam Control's text is in the same files. Its English is
+`build_files/webcam-control/_locales/en/messages.json`, the browser's own
+format, and `make-pot.sh` adds each line to `po/evenkeel-os.pot`. Packing it
+(`pack-webcam-control.py`) makes `_locales/<language>/messages.json` for every
+language in `po/LINGUAS` from its `.po` file, so the popup and the note on the
+meeting page follow the browser's language. A test fails if the extension shows
+a text missing from the English file, or the English file has one it never shows.
 
 Five outside apps EvenKeelOS ships are translated into every language in
 `po/LINGUAS` too: Dash to Panel, ArcMenu, Logo Menu, Bazaar and Ghostty. Each

@@ -2,12 +2,6 @@
 /* exported EvenkeelWebcamControlNote */
 var EvenkeelWebcamControlNote = (() => {
   "use strict";
-  const TEXT = {
-    camera: "Webcam Control: choose Allow so your picture settings, like brightness, smoothness and picture size, "
-      + "work in this meeting.",
-    move: "Webcam Control: choose Allow so your picture settings work in this meeting. The browser also asks to let "
-      + "this site move your camera: that's what Zoom, Left and right, and Up and down need.",
-  };
   const BOX = "max-width:520px;padding:12px 16px;border-radius:12px;background:#1c64c4;color:#fff;"
     + "font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3)";
 
@@ -33,12 +27,12 @@ var EvenkeelWebcamControlNote = (() => {
     return () => host.remove();
   }
 
-  // Shows the note only when the browser is about to ask; returns what hides it again.
-  async function whileAsking(wantsMove) {
-    if (wantsMove && await willAsk({ name: "camera", panTiltZoom: true })) return show(TEXT.move);
-    if (await willAsk({ name: "camera" })) return show(TEXT.camera);
+  // Shows the note, in the browser's language, only when the browser is about to ask; returns what hides it again.
+  async function whileAsking(wantsMove, words) {
+    if (wantsMove && words.move && await willAsk({ name: "camera", panTiltZoom: true })) return show(words.move);
+    if (words.camera && await willAsk({ name: "camera" })) return show(words.camera);
     return () => {};
   }
 
-  return Object.freeze({ TEXT, whileAsking });
+  return Object.freeze({ whileAsking });
 })();

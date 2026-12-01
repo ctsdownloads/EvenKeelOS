@@ -1,0 +1,232 @@
+{
+  "description": {
+    "message": "Choose your camera's resolution, frame rate and settings for meetings in the browser.",
+    "description": "The extension's description in the browser's extension list."
+  },
+  "profile": {
+    "message": "Profile",
+    "description": "Label of the menu that picks a saved set of camera settings."
+  },
+  "delete": {
+    "message": "Delete",
+    "description": "Button that deletes the chosen profile."
+  },
+  "saveAsNew": {
+    "message": "Save as new",
+    "description": "Button that saves the current settings as a new profile."
+  },
+  "newProfileName": {
+    "message": "New profile name",
+    "description": "Label of the box where the new profile's name is typed."
+  },
+  "save": {
+    "message": "Save",
+    "description": "Button that saves the new profile's name."
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Button that closes the new-profile box without saving."
+  },
+  "picture": {
+    "message": "Picture",
+    "description": "Heading of the picture size and smoothness section."
+  },
+  "pictureSize": {
+    "message": "Picture size",
+    "description": "Label of the buttons that pick the camera picture's width and height in pixels."
+  },
+  "smoothness": {
+    "message": "Smoothness",
+    "description": "Label of the buttons that pick how many frames a second the camera sends."
+  },
+  "framesASecond": {
+    "message": "Frames a second",
+    "description": "Name of the smoothness buttons for screen readers."
+  },
+  "resetEverything": {
+    "message": "Reset everything",
+    "description": "Button that puts every setting of the profile back to the camera's own."
+  },
+  "reset": {
+    "message": "Reset",
+    "description": "Link next to one setting that puts it back to the camera's own."
+  },
+  "resetSetting": {
+    "message": "Reset $SETTING$",
+    "description": "Name of the Reset link for screen readers; $SETTING$ is the setting's name, like Brightness.",
+    "placeholders": {
+      "setting": {
+        "content": "$1",
+        "example": "Brightness"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Automatic",
+    "description": "Switch next to Exposure, White balance and Focus: the camera sets it by itself."
+  },
+  "yourCamera": {
+    "message": "Your camera",
+    "description": "Shown when the camera has no name."
+  },
+  "cameraLine": {
+    "message": "$CAMERA$ · changes reach it right away",
+    "description": "Under the title; $CAMERA$ is the camera's name.",
+    "placeholders": {
+      "camera": {
+        "content": "$1",
+        "example": "Integrated Webcam"
+      }
+    }
+  },
+  "saved": {
+    "message": "Saved. Works in Google Meet, Zoom, Teams, Jitsi, Webex and other meeting sites.",
+    "description": "At the bottom of the popup. Keep the site names as they are."
+  },
+  "light": {
+    "message": "Light",
+    "description": "Heading of the brightness, contrast and exposure settings."
+  },
+  "color": {
+    "message": "Color",
+    "description": "Heading of the color strength, sharpness and white balance settings."
+  },
+  "framing": {
+    "message": "Framing",
+    "description": "Heading of the zoom and camera movement settings."
+  },
+  "noneOfThese": {
+    "message": "This camera has none of these settings.",
+    "description": "Shown in a section when the camera offers none of its settings."
+  },
+  "cantMove": {
+    "message": "This camera can't zoom or move. Cameras that can show Zoom, Left and right, and Up and down here.",
+    "description": "Shown under Framing for a camera that can't zoom or move."
+  },
+  "brightness": {
+    "message": "Brightness",
+    "description": "Camera setting."
+  },
+  "contrast": {
+    "message": "Contrast",
+    "description": "Camera setting."
+  },
+  "exposure": {
+    "message": "Exposure",
+    "description": "Camera setting: how much light the camera lets in."
+  },
+  "exposureTime": {
+    "message": "Exposure time",
+    "description": "Camera setting: how long the camera takes light for each picture."
+  },
+  "exposureAdjust": {
+    "message": "Exposure adjust",
+    "description": "Camera setting: makes the automatic exposure a little brighter or darker."
+  },
+  "colorStrength": {
+    "message": "Color strength",
+    "description": "Camera setting (saturation): how strong the colors are."
+  },
+  "sharpness": {
+    "message": "Sharpness",
+    "description": "Camera setting."
+  },
+  "whiteBalance": {
+    "message": "White balance",
+    "description": "Camera setting: makes white look white under different lights."
+  },
+  "warmth": {
+    "message": "Warmth",
+    "description": "Camera setting (color temperature): from warmer (more orange) to cooler (more blue)."
+  },
+  "zoom": {
+    "message": "Zoom",
+    "description": "Camera setting."
+  },
+  "leftAndRight": {
+    "message": "Left and right",
+    "description": "Camera setting: turns a camera that moves left or right."
+  },
+  "upAndDown": {
+    "message": "Up and down",
+    "description": "Camera setting: tilts a camera that moves up or down."
+  },
+  "focus": {
+    "message": "Focus",
+    "description": "Camera setting."
+  },
+  "focusDistance": {
+    "message": "Focus distance",
+    "description": "Camera setting: how far away the camera focuses."
+  },
+  "warmer": {
+    "message": "Warmer",
+    "description": "End of the Warmth slider."
+  },
+  "cooler": {
+    "message": "Cooler",
+    "description": "End of the Warmth slider."
+  },
+  "wide": {
+    "message": "Wide",
+    "description": "End of the Zoom slider: zoomed out."
+  },
+  "close": {
+    "message": "Close",
+    "description": "End of the Zoom slider: zoomed in."
+  },
+  "left": {
+    "message": "Left",
+    "description": "End of the Left and right slider."
+  },
+  "right": {
+    "message": "Right",
+    "description": "End of the Left and right slider."
+  },
+  "down": {
+    "message": "Down",
+    "description": "End of the Up and down slider."
+  },
+  "up": {
+    "message": "Up",
+    "description": "End of the Up and down slider."
+  },
+  "camerasOwn": {
+    "message": "Camera's own",
+    "description": "Shown as a setting's value when it's left to the camera."
+  },
+  "cameraDecides": {
+    "message": "Camera decides",
+    "description": "Button: let the camera pick the picture size or smoothness."
+  },
+  "rateNoteTop": {
+    "message": "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet.",
+    "description": "After the smoothness buttons; $TOP$ is a number like 30.",
+    "placeholders": {
+      "top": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "rateNote": {
+    "message": "frames a second. Fewer helps on slow internet.",
+    "description": "After the smoothness buttons, when the camera's top speed isn't known."
+  },
+  "noCamera": {
+    "message": "Join a meeting and allow your camera once. Your camera's settings then show up here.",
+    "description": "Shown in the popup before the camera has been used in a meeting."
+  },
+  "moveNote": {
+    "message": "The first time, the browser asks to let the meeting site move your camera. Choose Allow to use these.",
+    "description": "Under Framing, for a camera that can move."
+  },
+  "noteCamera": {
+    "message": "Webcam Control: choose Allow so your picture settings, like brightness, smoothness and picture size, work in this meeting.",
+    "description": "Shown on the meeting page while the browser asks for the camera. Keep the name Webcam Control."
+  },
+  "noteMove": {
+    "message": "Webcam Control: choose Allow so your picture settings work in this meeting. The browser also asks to let this site move your camera: that's what Zoom, Left and right, and Up and down need.",
+    "description": "Shown on the meeting page while the browser asks to use and move the camera. Keep the name Webcam Control."
+  }
+}

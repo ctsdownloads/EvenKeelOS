@@ -39,6 +39,7 @@ jobs:
 
       - name: Install the checking tools
         run: |
+          sudo apt-get update -q && sudo apt-get install -y --no-install-recommends gettext
           python3 -m venv "$RUNNER_TEMP/tools"
           "$RUNNER_TEMP/tools/bin/pip" install --quiet --require-hashes -r .github/code-checks/requirements.txt
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"

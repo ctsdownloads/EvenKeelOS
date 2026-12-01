@@ -11,6 +11,7 @@
   const original = devices.getUserMedia;
   const live = new Set();
   let profile = shared.clean({});
+  let words = shared.cleanWords(null);
   let arrived;
   const first = new Promise((resolve) => { arrived = resolve; });
 
@@ -93,7 +94,9 @@
 
   document.addEventListener(shared.EVENT, (event) => {
     if (typeof event.detail !== "string") return;
-    profile = shared.clean(parsed(event.detail));
+    const message = parsed(event.detail);
+    profile = shared.clean(message && message.profile);
+    words = shared.cleanWords(message && message.words);
     arrived();
     for (const track of live) apply(track);
   });
@@ -101,7 +104,8 @@
   devices.getUserMedia = async function getUserMedia(constraints) {
     await Promise.race([first, new Promise((resolve) => setTimeout(resolve, WAIT_MS))]);
     const wanted = asked(constraints);
-    const hide = wanted && wanted.video ? await note.whileAsking(shared.MOVES.some((m) => wanted.video[m])) : () => {};
+    const moves = Boolean(wanted && wanted.video) && shared.MOVES.some((m) => wanted.video[m]);
+    const hide = wanted && wanted.video ? await note.whileAsking(moves, words) : () => {};
     let stream;
     try {
       stream = await original.call(this, wanted);
