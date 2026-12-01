@@ -1,0 +1,8 @@
+body { width: 320px; margin: 12px; font: 14px system-ui, sans-serif; }
+h1 { font-size: 16px; margin: 0 0 10px; }
+section { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 8px; align-items: center; margin-bottom: 12px; }
+section.profiles { grid-template-columns: 1fr auto; }
+section.profiles label { grid-column: 1 / -1; }
+input[type="range"] { width: 100%; }
+.note { color: GrayText; font-size: 12px; }
+#modes { grid-template-columns: auto 1fr; }

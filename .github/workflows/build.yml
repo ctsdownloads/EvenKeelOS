@@ -125,6 +125,24 @@ jobs:
           { echo "IMAGE_REGISTRY=${IMAGE_REGISTRY,,}"; echo "IMAGE_NAME=${IMAGE_NAME,,}"
             echo "DEFAULT_TAG=${DEFAULT_TAG}"; } >> "$GITHUB_ENV"
 
+      # Signed with Webcam Control's own key; a pull request given no secrets (Dependabot's) packs with a throwaway one.
+      - name: Pack Webcam Control
+        env:
+          WEBCAM_CONTROL_KEY: ${{ secrets.WEBCAM_CONTROL_KEY }}
+        run: |
+          out=build_files/webcam-control-packed
+          if [ -n "$WEBCAM_CONTROL_KEY" ]; then
+            key=$(mktemp)
+            trap 'rm -f "$key"' EXIT
+            printf '%s\n' "$WEBCAM_CONTROL_KEY" > "$key"
+            python3 build_files/pack-webcam-control.py "$out" "$key"
+          elif [ "$PUBLISH" = true ]; then
+            echo "::error::The WEBCAM_CONTROL_KEY secret is missing; a published image needs the signed extension."
+            exit 1
+          else
+            python3 build_files/pack-webcam-control.py "$out"
+          fi
+
       - name: Build Image
         run: |
           just build "${IMAGE_NAME}" "${DEFAULT_TAG}"

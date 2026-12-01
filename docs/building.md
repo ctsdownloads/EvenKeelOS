@@ -61,6 +61,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
+| `build_files/webcam-control/`, `pack-webcam-control.py`, `webcam-control-public.pem`, `evenkeel-os-webcam-control.service` | [Webcam Control](#webcam-control), its packing and signing, and the copy job that puts it where the browsers read it |
 | `tests/`, `build_files/check-tests.py` | The tests, and the check that every changed line of Python is run by one (see [Code checks](#code-checks)) |
 | `build_files/run-code-checks.sh`, `check-rules.py`, `.github/code-checks/`, `pyproject.toml`, `.shellcheckrc`, `.github/workflows/rules.yml` | The code checks on every pull request (see [Code checks](#code-checks)) |
 
@@ -90,6 +91,8 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 - Boot options isn't set up right (rpm-ostree can't make the changes, a common fix is refused or warned about, a
   risky setting isn't warned about, or a setting the system sets itself, one that runs a program while starting, or
   text that isn't a setting, is accepted).
+- Webcam Control isn't packed, its copy job isn't switched on, or the image
+  itself turns it on for Brave or Chrome.
 
 A separate docs check fails when the README's contents table or a link is out of
 date.
@@ -170,6 +173,49 @@ open an issue.
 
 Fedora's service presets are kept through the rebrand. Universal Blue's package
 repository is used only during the build.
+
+## Webcam Control
+
+Webcam Control is a browser extension for Brave and Chrome (the Flatpaks) that
+sets the camera's resolution, frame rate and settings in meetings in the
+browser: exposure, white balance, focus, brightness, contrast, color strength,
+sharpness, and pan, tilt and zoom on cameras that move. It needs no kernel
+module, so Secure Boot needs nothing enrolled. Nothing turns it on yet; its
+switch comes next.
+
+**What it can reach.** Its only permission is its own storage, for the
+profiles. It runs only on these meeting sites: Google Meet, Zoom, Microsoft
+Teams, Jitsi Meet (and 8x8), Webex, Discord, Whereby, GoTo Meeting, Slack,
+RingCentral and Zoho Meeting. It runs inside the meeting page, so it can only do
+what that page can already do: it changes the camera the page turns on, and the
+site still has to ask for the camera. One exception, by choice: a profile that
+sets pan, tilt or zoom makes the browser ask whether the site may also move the
+camera, and a site allowed that keeps it. ESLint and `tests/webcam-control.test.js`
+fail the build on the usual ways code reaches the network or loads code (no check
+can catch every way, so changes to it are also reviewed by hand), and a page
+sending it a made-up profile only ever gets known settings with allowed values.
+
+**How it's built.** The source is `build_files/webcam-control/`. Before the image
+build, `build_files/pack-webcam-control.py` zips it, gives it a version from the
+commit's time (always higher for a later commit, so browsers take it as an
+update), and signs it with the key in the GitHub secret `WEBCAM_CONTROL_KEY`.
+The key never leaves GitHub's run; its public half is
+`build_files/webcam-control-public.pem`, and packing stops if the key doesn't
+match it. A local `just build` packs the current code with a throwaway key. The extension's id is `khikbgmfilohijbdfaiekgkfifhalmip`. A pull
+request GitHub gives no secrets (Dependabot's) packs with a throwaway key, and
+a published build without the secret fails.
+
+**How it reaches the browsers.** The image keeps the signed file and its update
+file in `/usr/share/evenkeel-os/webcam-control/`.
+`evenkeel-os-webcam-control.service` copies them to
+`/etc/evenkeel-os/webcam-control/` at every start, because a Flatpak browser's
+sandbox sees the main system's `/etc` (at `/run/host/etc`) but not `/usr`. The
+copy always matches the running image. Browsers only ever move to a higher
+version, so after a rollback they keep the newer extension until an update
+brings a newer one still.
+Brave and Chrome install it only when a policy file in their policy folder
+names it (`/etc/brave/policies/managed/` and
+`/etc/opt/chrome/policies/managed/`); with the policy gone, they remove it.
 
 ## Code checks
 

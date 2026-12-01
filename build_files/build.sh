@@ -106,6 +106,17 @@ install -Dm644 -t /usr/share/evenkeel-os/vpn-keys /ctx/vpn-keys/*.asc
 install -Dm644 /ctx/io.github.ctsdownloads.evenkeel-os.vpn.policy \
   /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.vpn.policy
 gpg_home python3 -I /ctx/check-vpns.py || fail 'Get a VPN is not set up right'
+# Webcam Control for Brave and Chrome, packed and signed before the build; nothing turns it on yet.
+for f in webcam-control.crx update.xml; do
+  [ -s "/ctx/webcam-control-packed/$f" ] || fail "Webcam Control isn't packed: run build_files/pack-webcam-control.py"
+  install -Dm644 "/ctx/webcam-control-packed/$f" "/usr/share/evenkeel-os/webcam-control/$f"
+done
+install -Dm644 /ctx/evenkeel-os-webcam-control.service /usr/lib/systemd/system/evenkeel-os-webcam-control.service
+ln -sfn ../evenkeel-os-webcam-control.service \
+  /usr/lib/systemd/system/multi-user.target.wants/evenkeel-os-webcam-control.service
+[ -f /usr/lib/systemd/system/multi-user.target.wants/evenkeel-os-webcam-control.service ] \
+  || fail "Webcam Control isn't copied to /etc at every start"
+! grep -rqs webcam-control /etc/brave /etc/opt/chrome || fail "Webcam Control is turned on in the image; only its switch may"
 # Apps added to the system by name (VPNs, codecs) are checked daily for newer versions in their download sources.
 install -Dm755 /ctx/evenkeel-os-app-updates /usr/libexec/evenkeel-os-app-updates
 install -Dm644 /ctx/evenkeel-os-app-updates.service /usr/lib/systemd/system/evenkeel-os-app-updates.service

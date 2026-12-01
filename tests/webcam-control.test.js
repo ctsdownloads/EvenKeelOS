@@ -1,0 +1,226 @@
+// Webcam Control's scripts, run against stand-ins for the browser, plus checks on what the extension may reach.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { test } = require("node:test");
+const vm = require("node:vm");
+
+const FOLDER = path.join(__dirname, "..", "build_files", "webcam-control");
+const MANIFEST = JSON.parse(fs.readFileSync(path.join(FOLDER, "manifest.json"), "utf8"));
+
+function load(context, ...files) {
+  vm.createContext(context);
+  for (const file of files) {
+    vm.runInContext(fs.readFileSync(path.join(FOLDER, file), "utf8"), context, { filename: file });
+  }
+  return context;
+}
+
+function shared() {
+  return load({}, "settings.js").EvenkeelWebcamControl;
+}
+
+function camera(capabilities = {}, settings = { width: 640, height: 480, frameRate: 30 }) {
+  const track = new EventTarget();
+  Object.assign(track, { readyState: "live", applied: [], getCapabilities: () => capabilities,
+    getSettings: () => settings, applyConstraints: async (c) => { track.applied.push(c); } });
+  return track;
+}
+
+// a meeting page: page.js loaded over a stand-in camera, and a way to send it a profile the way bridge.js does
+function meetingPage(track = camera()) {
+  const asked = [];
+  const warnings = [];
+  const document = new EventTarget();
+  class MediaDevices {
+    async getUserMedia(c) {
+      asked.push(c);
+      return { getVideoTracks: () => [track] };
+    }
+  }
+  const mediaDevices = new MediaDevices();
+  const page = load({ MediaDevices, navigator: { mediaDevices }, document, CustomEvent, setTimeout, Promise, JSON,
+    console: { warn: (...w) => warnings.push(w) } }, "settings.js", "page.js");
+  const send = (detail) => document.dispatchEvent(new CustomEvent(page.EvenkeelWebcamControl.EVENT, { detail }));
+  return { asked, warnings, track, send, open: (c) => mediaDevices.getUserMedia(c),
+    openLikeJitsi: (c) => MediaDevices.prototype.getUserMedia.call(mediaDevices, c) };
+}
+
+const PROFILE = { resolution: "1920x1080", frameRate: 60, modes: { exposureMode: "continuous" },
+  controls: { brightness: 75, colorTemperature: 50, zoom: 100 } };
+
+test("only known settings with allowed values survive the check", () => {
+  const { clean } = shared();
+  assert.deepEqual(JSON.parse(JSON.stringify(clean({ resolution: "1920x1080", frameRate: 30,
+    controls: { brightness: 40, contrast: 101, zoom: "50", evil: 1 }, modes: { focusMode: "manual", x: "y" },
+    extra: "dropped" }))), { controls: { brightness: 40 }, modes: { focusMode: "manual" }, resolution: "1920x1080",
+    frameRate: 30 });
+  for (const junk of [null, "text", 5, [], { resolution: "9x9", frameRate: 31, controls: [], modes: "manual" }]) {
+    assert.deepEqual(JSON.parse(JSON.stringify(clean(junk))), { controls: {}, modes: {} });
+  }
+});
+
+test("settings always have a profile to use, and the chosen one when it exists", () => {
+  const { cleanSettings, activeProfile, FIRST } = shared();
+  assert.deepEqual(Object.keys(cleanSettings(null).profiles), [FIRST]);
+  const settings = cleanSettings({ active: "Evening", profiles: { Day: {}, Evening: { frameRate: 24 }, " ": {},
+    ["x".repeat(41)]: {} } });
+  assert.deepEqual(Object.keys(settings.profiles), ["Day", "Evening"]);
+  assert.equal(activeProfile(settings).frameRate, 24);
+  assert.equal(cleanSettings({ active: "__proto__", profiles: { Day: {} } }).active, "Day");
+  const odd = cleanSettings(JSON.parse('{"active": "__proto__", "profiles": {"__proto__": {"frameRate": 15}}}'));
+  assert.equal(odd.active, "__proto__");
+  assert.equal(activeProfile(odd).frameRate, 15);
+  assert.deepEqual(JSON.parse(JSON.stringify(odd)).profiles.__proto__.frameRate, 15);
+});
+
+test("the camera the page asks for gets the profile's size, frame rate and moves, keeping the page's own", async () => {
+  const page = meetingPage();
+  page.send(JSON.stringify(PROFILE));
+  await page.open({ audio: true, video: { deviceId: "cam" } });
+  await page.open({ video: true });
+  assert.deepEqual(JSON.parse(JSON.stringify(page.asked)), [
+    { audio: true, video: { deviceId: "cam", width: { ideal: 1920 }, height: { ideal: 1080 },
+      frameRate: { ideal: 60 }, zoom: true } },
+    { video: { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 }, zoom: true } }]);
+});
+
+test("a site that calls the browser's shared camera method, as Jitsi does, still gets the profile", async () => {
+  const page = meetingPage();
+  page.send(JSON.stringify({ frameRate: 15 }));
+  await page.openLikeJitsi({ video: true });
+  assert.deepEqual(JSON.parse(JSON.stringify(page.asked[0].video.frameRate)), { ideal: 15 });
+});
+
+test("a page asking only for the microphone is left alone", async () => {
+  const page = meetingPage();
+  page.send("{}");
+  const constraints = { audio: true };
+  await page.open(constraints);
+  assert.equal(page.asked[0], constraints);
+});
+
+test("each setting the camera has is applied on its own, as a percent of the camera's range", async () => {
+  const page = meetingPage(camera({ exposureMode: ["continuous", "manual"], whiteBalanceMode: ["manual"],
+    brightness: { min: -64, max: 64, step: 1 }, colorTemperature: { min: 2800, max: 6500, step: 10 } }));
+  page.send(JSON.stringify(PROFILE));
+  await page.open({ video: true });
+  // size and rate on their own: Chromium skips them when they come with a camera setting
+  assert.deepEqual(JSON.parse(JSON.stringify(page.track.applied)), [
+    { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } },
+    { advanced: [{ exposureMode: "continuous" }, { brightness: 32 }, { colorTemperature: 4650,
+      whiteBalanceMode: "manual" }] }]);
+});
+
+test("a chosen exposure time wins over automatic exposure instead of clashing with it", async () => {
+  const range = { min: 0, max: 100, step: 1 };
+  const page = meetingPage(camera({ exposureMode: ["continuous", "manual"], exposureTime: range }));
+  page.send(JSON.stringify({ modes: { exposureMode: "continuous" }, controls: { exposureTime: 20 } }));
+  await page.open({ video: true });
+  assert.deepEqual(JSON.parse(JSON.stringify(page.track.applied)), [{ advanced: [{ exposureTime: 20,
+    exposureMode: "manual" }] }]);
+});
+
+test("with nothing chosen the camera is left exactly as the page set it", async () => {
+  const page = meetingPage(camera({ brightness: { min: 0, max: 10, step: 1 } }));
+  page.send("{}");
+  await page.open({ video: true });
+  assert.deepEqual(page.track.applied, []);
+});
+
+test("a changed profile reaches a camera that's on, and not one that has ended", async () => {
+  const page = meetingPage(camera({ brightness: { min: 0, max: 10, step: 1 } }));
+  page.send("{}");
+  await page.open({ video: true });
+  page.send(JSON.stringify({ controls: { brightness: 30 } }));
+  await new Promise(setImmediate);
+  assert.deepEqual(JSON.parse(JSON.stringify(page.track.applied.at(-1).advanced)), [{ brightness: 3 }]);
+  page.track.dispatchEvent(new Event("ended"));
+  page.send(JSON.stringify({ controls: { brightness: 90 } }));
+  await new Promise(setImmediate);
+  assert.equal(page.track.applied.length, 1);
+});
+
+test("the first camera waits for the profile, then gets it", async () => {
+  const page = meetingPage();
+  const opened = page.open({ video: true });
+  page.send(JSON.stringify({ frameRate: 15 }));
+  await opened;
+  assert.deepEqual(JSON.parse(JSON.stringify(page.asked[0].video.frameRate)), { ideal: 15 });
+  // a camera with only 30 gets to 15 by the browser dropping frames, which forcing the camera's own mode would stop
+  assert.equal(page.asked[0].video.resizeMode, undefined);
+});
+
+test("anything else a page sends on the event counts as no settings", async () => {
+  const page = meetingPage();
+  page.send(JSON.stringify(PROFILE));
+  for (const junk of [{ not: "text" }, "not json", JSON.stringify({ resolution: "1x1", controls: { pan: -5 } })]) {
+    page.send(junk);
+  }
+  await page.open({ video: true });
+  assert.deepEqual(JSON.parse(JSON.stringify(page.asked[0])), { video: {} });
+});
+
+test("a setting the camera turns down is reported, and the meeting still gets its camera", async () => {
+  const track = camera({ brightness: { min: 0, max: 10, step: 1 } });
+  track.applyConstraints = async () => { throw new Error("no"); };
+  const page = meetingPage(track);
+  page.send(JSON.stringify({ controls: { brightness: 50 } }));
+  const stream = await page.open({ video: true });
+  assert.equal(stream.getVideoTracks()[0], track);
+  assert.equal(page.warnings.length, 1);
+});
+
+test("a page without a camera interface loads without errors", () => {
+  assert.doesNotThrow(() => load({ navigator: {}, document: new EventTarget() }, "settings.js", "page.js"));
+});
+
+test("bridge.js sends the active profile when the page loads and whenever it changes", async () => {
+  const sent = [];
+  const listeners = [];
+  const document = new EventTarget();
+  document.addEventListener("evenkeel-webcam-control", (event) => sent.push(JSON.parse(event.detail)));
+  const storage = { local: { get: async () => ({ settings: { active: "A", profiles: { A: { frameRate: 30 } } } }) },
+    onChanged: { addListener: (listener) => listeners.push(listener) } };
+  load({ chrome: { storage }, document, CustomEvent, JSON }, "bridge.js");
+  await new Promise(setImmediate);
+  listeners[0]({ settings: { newValue: { active: "A", profiles: { A: { frameRate: 60 } } } } }, "local");
+  listeners[0]({ settings: { newValue: { profiles: { A: { frameRate: 15 } } } } }, "sync");
+  listeners[0]({ other: {} }, "local");
+  listeners[0]({ settings: { newValue: { active: "__proto__", profiles: {} } } }, "local");
+  listeners[0]({ settings: { newValue: null } }, "local");
+  assert.deepEqual(sent, [{ frameRate: 30 }, { frameRate: 60 }, {}, {}]);
+});
+
+test("bridge.js runs on its own, sending on the event page.js listens to", () => {
+  // Chrome runs settings.js only in the page's world, so bridge.js must not need it
+  const sent = [];
+  const document = new EventTarget();
+  document.addEventListener(shared().EVENT, () => sent.push(true));
+  const storage = { local: { get: () => ({ then: (send) => send({}) }) }, onChanged: { addListener: () => {} } };
+  load({ chrome: { storage }, document, CustomEvent, JSON }, "bridge.js");
+  assert.deepEqual(sent, [true]);
+});
+
+test("the extension asks only for its own storage, on the meeting sites, with no network for its pages", () => {
+  assert.deepEqual(MANIFEST.permissions, ["storage"]);
+  for (const key of ["host_permissions", "optional_permissions", "optional_host_permissions", "background",
+    "web_accessible_resources", "externally_connectable", "content_scripts_ignored"]) {
+    assert.equal(MANIFEST[key], undefined, key);
+  }
+  assert.match(MANIFEST.content_security_policy.extension_pages, /connect-src 'none'/);
+  const [main, own] = MANIFEST.content_scripts;
+  assert.deepEqual(main.matches, own.matches);
+  assert.ok(main.matches.every((site) => site.startsWith("https://") && site.endsWith("/*")));
+  assert.deepEqual([main.world, main.js, own.world, own.js], ["MAIN", ["settings.js", "page.js"], undefined,
+    ["bridge.js"]]);
+});
+
+test("no file in the extension can reach the network or load code", () => {
+  const banned = new RegExp(["\\bfetch\\b", "XMLHttpRequest", "WebSocket", "WebTransport", "EventSource", "sendBeacon",
+    "RTCPeerConnection", "importScripts", "\\bimport\\s*\\(", "\\beval\\b", "new Function", "<iframe", "<img",
+    "https?://"].join("|"));
+  for (const file of fs.readdirSync(FOLDER).filter((name) => name !== "manifest.json")) {
+    assert.doesNotMatch(fs.readFileSync(path.join(FOLDER, file), "utf8"), banned, file);
+  }
+});
