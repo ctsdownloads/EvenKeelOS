@@ -110,6 +110,7 @@
     save();
   });
   byId("reset").addEventListener("click", () => save(shared.clean({})));
+  byId("forget").addEventListener("click", () => chrome.storage.local.remove("starts"));
   chrome.storage.local.get(["settings", "camera"]).then((stored) => {
     settings = shared.cleanSettings(stored.settings);
     camera = shared.cleanCamera(stored.camera);
