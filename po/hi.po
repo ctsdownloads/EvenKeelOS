@@ -1851,12 +1851,8 @@ msgstr "मदद पाएँ"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Ubuntu की पैकेज लिस्ट ली जा रही है"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"ऐप पाना, Windows प्रोग्राम, पैकेज फ़ाइलें, ऐप हटाना, तयशुदा ऐप, Zoom, VPN और "
-"कोडेक"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "ऐप पाना, Windows प्रोग्राम, पैकेज फ़ाइलें, ऐप हटाना, तयशुदा ऐप, Zoom, मीटिंग में आपका कैमरा, VPN और कोडेक"
 
 msgid ""
 "Getting apps:\n"
@@ -2635,8 +2631,8 @@ msgstr "मई"
 msgid "Media codecs"
 msgstr "मीडिया कोडेक"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "मीडिया कोडेक, डिस्क अनलॉक और ऐप पाना, एक-एक करके"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "मीडिया कोडेक, डिस्क अनलॉक, ऐप पाना और Webcam Control, एक-एक करके"
 
 msgid "Media codecs, for some videos"
 msgstr "कुछ वीडियो के लिए मीडिया कोडेक"
@@ -6120,6 +6116,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6130,6 +6127,7 @@ msgstr ""
 "1. वेब वीडियो के लिए मीडिया कोडेक\n"
 "2. स्टार्टअप के समय डिस्क पासवर्ड स्किप करें\n"
 "3. ऐप कैसे पाएँ\n"
+"4. ब्राउज़र में मीटिंग के लिए Webcam Control\n"
 "\n"
 "हर एक को छोड़ा जा सकता है।\n"
 "\n"
@@ -8913,3 +8911,102 @@ msgstr "फ़्रेम प्रति सेकंड। धीमे इ�
 #. Translators: Webcam Control, in the browser. After the smoothness buttons; $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "फ़्रेम प्रति सेकंड। आपका कैमरा अधिकतम $TOP$ तक चलता है; धीमे इंटरनेट पर कम रखना बेहतर है।"
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Brave और Chrome में Webcam Control जोड़ें?\n"
+"\n"
+"ब्राउज़र में मीटिंग के दौरान, इससे आप अपने कैमरे का आकार, फ़्रेम रेट, रोशनी, रंग और फ़्रेमिंग चुन सकते हैं। यह सिर्फ़ मीटिंग वाली साइटों पर चलता है, और कैमरा इस्तेमाल करने से पहले साइट फिर भी पूछती है।\n"
+"\n"
+"\"हाँ\" से यह जुड़ जाता है। \"नहीं\" से ब्राउज़र जैसे हैं वैसे ही रहते हैं। दोनों में से कुछ भी चुनें, यह कभी भी Wheelhouse, \"ऐप्स\" में मिल जाएगा।"
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Brave और Chrome में Webcam Control जोड़ा जा रहा है।"
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Flathub वाले Brave और Chrome इंस्टॉल नहीं हैं, इसलिए इसे दिखाने के लिए अभी कुछ नहीं है। Flathub वाला Chrome Google का असली Chrome है, लेकिन उसका पैकेज स्वयंसेवक बनाते हैं, Google नहीं।"
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Brave या Chrome के सेटिंग फ़ोल्डर ने बदलाव स्वीकार नहीं किया।"
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "अगर Brave या Chrome खुला है, तो उसे बंद करें और फिर से खोलें।"
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "मीटिंग में, ब्राउज़र का एक्सटेंशन मेन्यू, यानी पज़ल का टुकड़ा, खोलें और Webcam Control चुनें। वहीं आकार, फ़्रेम रेट, रोशनी, रंग और फ़्रेमिंग सेट करें।"
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "सिर्फ़ एक ब्राउज़र में, या उसकी फ़ाइल बदल दी गई है। दोनों को सेट करने के लिए इसे चालू या बंद करें।"
+
+msgid "Install Brave"
+msgstr "Brave इंस्टॉल करें"
+
+msgid "Meetings in the browser"
+msgstr "ब्राउज़र में मीटिंग"
+
+msgid "Off."
+msgstr "बंद।"
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "बंद। Brave और Chrome में मीटिंग के लिए आपके कैमरे का आकार, फ़्रेम रेट, रोशनी, रंग और फ़्रेमिंग जोड़ता है।"
+
+msgid "On."
+msgstr "चालू।"
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "चालू। यह ब्राउज़र के एक्सटेंशन मेन्यू में, पज़ल के टुकड़े में है।"
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Wheelhouse, \"ऐप्स\" खोलें और Webcam Control चालू करें। यह Brave और Chrome में काम करता है।"
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "इसे दोनों ब्राउज़र से हटाने के लिए, स्विच बंद करें।"
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control जुड़ गया है, लेकिन Flathub वाले Brave और Chrome इंस्टॉल नहीं हैं, इसलिए इसे दिखाने के लिए अभी कुछ नहीं है।\n"
+"\n"
+"क्या अभी इनमें से एक इंस्टॉल करें? दोनों मुफ़्त हैं और अपने आप अपडेट होते हैं। Flathub वाला Chrome Google का असली Chrome है, लेकिन उसका पैकेज स्वयंसेवक बनाते हैं, Google नहीं।\n"
+"\n"
+"या \"अभी नहीं\": यह कभी भी Wheelhouse, \"ऐप्स\" में मिल जाएगा।"
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control जुड़ गया है। अगर Brave या Chrome खुला है, तो उसे बंद करें और फिर से खोलें। Webcam Control ब्राउज़र के एक्सटेंशन मेन्यू में, पज़ल के टुकड़े में है।"
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control बंद है। Brave और Chrome इसे अपने आप हटा देते हैं।"
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control चालू है। अगर Brave या Chrome खुला है, तो उसे बंद करें और फिर से खोलें।"
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control नहीं जुड़ा। कुछ नहीं बदला।"
+
+msgid "Yes, add it"
+msgstr "हाँ, जोड़ें"
+
+msgid "Your camera in browser meetings"
+msgstr "ब्राउज़र मीटिंग में आपका कैमरा"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Brave और Chrome में आपके कैमरे का आकार, फ़्रेम रेट, रोशनी, रंग और फ़्रेमिंग"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension कैमरा वेबकैम रेज़ोल्यूशन फ़्रेम रेट मीटिंग एक्सटेंशन"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Brave और Chrome में Webcam Control जोड़ें, अगर आप चाहें"

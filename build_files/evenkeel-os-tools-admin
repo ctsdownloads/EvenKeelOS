@@ -24,6 +24,7 @@
   evenkeel-os-tools-admin let-in PLACE ports LABEL PORT...  PORT: 8096/tcp or 2456-2458/udp, up to 20
   evenkeel-os-tools-admin let-in PLACE remove ID         take an app or ports back out (exit 3: refused)
   evenkeel-os-tools-admin let-in update          once, after the update: Work lets nothing in, like Public
+  evenkeel-os-tools-admin webcam-control on|off  add Webcam Control to Brave and Chrome, or take it out
 """
 import fcntl
 import json
@@ -39,6 +40,7 @@ import evenkeel_os_health as health  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
 import evenkeel_os_sharing as sharing  # noqa: E402
+import evenkeel_os_webcam as webcam  # noqa: E402
 from evenkeel_os_ui import _, fail, save_json  # noqa: E402
 
 DISK_UNLOCK_ON = Path(health.DISK_UNLOCK_ON)
@@ -530,12 +532,25 @@ def let_in_arguments_ok(args):
     return False
 
 
+def webcam_control(state):
+    try:
+        webcam.turn(state == "on")
+        took = webcam.state() == state      # read back, so the switch never shows what didn't happen
+        if not took and state == "on":
+            webcam.remove(webcam.POLICY_FOLDERS)    # never on in one browser only
+    except OSError:
+        took = False
+    if not took:
+        fail(_("Brave's or Chrome's settings folder didn't take the change."))
+    print(state)
+
+
 def main(argv):  # noqa: C901  # one flat case per command, nothing nested
     if os.geteuid() != 0:
         fail("This helper runs as root, through polkit.")
     match argv[1:]:
-        case ["updates", ("on" | "off") as state]:
-            updates(state)
+        case [("updates" | "webcam-control") as switch, ("on" | "off") as state]:
+            (updates if switch == "updates" else webcam_control)(state)
         case ["disk-unlock", "check"]:
             disk_unlock_check()
         case ["disk-unlock", ("on" | "off") as state]:

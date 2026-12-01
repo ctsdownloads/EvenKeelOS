@@ -1886,12 +1886,8 @@ msgstr "Lortu laguntza"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Ubunturen pakete-zerrenda eskuratzen"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Aplikazioak lortzea, Windows programak, pakete-fitxategiak, aplikazioak "
-"kentzea, aplikazio lehenetsiak, Zoom, VPNak eta kodekak"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Aplikazioak lortzea, Windows programak, pakete-fitxategiak, aplikazioak kentzea, aplikazio lehenetsiak, Zoom, zure kamera bileretan, VPNak eta kodekak"
 
 msgid ""
 "Getting apps:\n"
@@ -2679,9 +2675,8 @@ msgstr "Maiatza"
 msgid "Media codecs"
 msgstr "Multimedia kodekak"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr ""
-"Multimedia kodekak, diskoaren desblokeoa eta aplikazioak lortzea, banan-banan"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Multimedia kodekak, diskoaren desblokeoa, aplikazioak lortzea eta Webcam Control, banan-banan"
 
 msgid "Media codecs, for some videos"
 msgstr "Multimedia kodekak, bideo batzuetarako"
@@ -6207,6 +6202,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6217,6 +6213,7 @@ msgstr ""
 "1. Multimedia kodekak, web bideorako\n"
 "2. Saltatu diskoaren pasahitza abioan\n"
 "3. Nola lortu aplikazioak\n"
+"4. Webcam Control, nabigatzailean egiten diren bileretarako\n"
 "\n"
 "Bakoitza salta daiteke.\n"
 "\n"
@@ -9060,3 +9057,102 @@ msgstr "fotograma segundoko. Gutxiago izateak laguntzen du Interneteko konexioa 
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "fotograma segundoko. Zure kamerak $TOP$ arte egiten du; gutxiago izateak laguntzen du Interneteko konexioa motela denean."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control gehitu Brave eta Chrome nabigatzaileetan?\n"
+"\n"
+"Nabigatzailean egiten diren bileretan, kameraren tamaina, fotograma-abiadura, argia, kolorea eta kuadroa aukeratzeko aukera ematen du. Bileren guneetan soilik exekutatzen da, eta guneak oraindik ere baimena eskatzen du kamera erabili aurretik.\n"
+"\n"
+"Baiezkoak gehitu egiten du. Ezezkoak nabigatzaileak dauden bezala uzten ditu. Kasu bietan, Wheelhouse-n dago, Aplikazioak, edozein unetan."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Webcam Control gehitzen ari da Brave eta Chrome nabigatzaileetan."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Flathub-eko Brave eta Chrome ez daude instalatuta, beraz oraindik ez dago non erakutsi. Flathub-eko Chrome Google-ren Chrome benetakoa da, baina haren paketea boluntarioek egiten dute, ez Google-k."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Brave edo Chrome-ren ezarpen-karpetak ez du aldaketa onartu."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Brave edo Chrome irekita badago, itxi eta ireki berriro."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Bilera batean, ireki nabigatzailearen luzapen-menua, puzzle-pieza, eta aukeratu Webcam Control. Hor ezarri tamaina, fotograma-abiadura, argia, kolorea eta kuadroa."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Nabigatzaile batean soilik, edo bere fitxategia aldatu da. Aktibatu edo desaktibatu biak ezartzeko."
+
+msgid "Install Brave"
+msgstr "Instalatu Brave"
+
+msgid "Meetings in the browser"
+msgstr "Bilerak nabigatzailean"
+
+msgid "Off."
+msgstr "Desaktibatuta."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Desaktibatuta. Zure kameraren tamaina, fotograma-abiadura, argia, kolorea eta kuadroa gehitzen ditu Brave eta Chrome-ko bileretan."
+
+msgid "On."
+msgstr "Aktibatuta."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Aktibatuta. Nabigatzailearen luzapen-menuan dago, puzzle-piezan."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Ireki Wheelhouse, Aplikazioak, eta aktibatu Webcam Control. Brave eta Chrome-n funtzionatzen du."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Bi nabigatzaileetatik kentzeko, desaktibatu etengailua."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control gehitu da, baina Flathub-eko Brave eta Chrome ez daude instalatuta, beraz oraindik ez dago non erakutsi.\n"
+"\n"
+"Orain bat instalatu? Biak doakoak dira eta beren kabuz eguneratzen dira. Flathub-eko Chrome Google-ren Chrome benetakoa da, baina haren paketea boluntarioek egiten dute, ez Google-k.\n"
+"\n"
+"Edo Orain ez: Wheelhouse-n dago, Aplikazioak, edozein unetan."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control gehitu da. Brave edo Chrome irekita badago, itxi eta ireki berriro. Webcam Control nabigatzailearen luzapen-menuan dago, puzzle-piezan."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control desaktibatuta dago. Brave eta Chrome-k bere kabuz kentzen dute."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control aktibatuta dago. Brave edo Chrome irekita badago, itxi eta ireki berriro."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control ez da gehitu. Ez da ezer aldatu."
+
+msgid "Yes, add it"
+msgstr "Bai, gehitu"
+
+msgid "Your camera in browser meetings"
+msgstr "Zure kamera nabigatzaileko bileretan"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Zure kameraren tamaina, fotograma-abiadura, argia, kolorea eta kuadroa, Brave eta Chrome-n"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension kamera webkamera bereizmena fotograma-abiadura bilera luzapena"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Gehitu Webcam Control Brave eta Chrome-ra, nahi baduzu"

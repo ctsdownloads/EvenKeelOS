@@ -180,8 +180,9 @@ Webcam Control is a browser extension for Brave and Chrome (the Flatpaks) that
 sets the camera's resolution, frame rate and settings in meetings in the
 browser: exposure, white balance, focus, brightness, contrast, color strength,
 sharpness, and pan, tilt and zoom on cameras that move. It needs no kernel
-module, so Secure Boot needs nothing enrolled. Nothing turns it on yet; its
-switch comes next.
+module, so Secure Boot needs nothing enrolled. It's off until someone turns it
+on, in the setup checklist or with its switch in Wheelhouse, Apps (see
+[Webcam Control](wheelhouse.md#webcam-control)).
 
 **What it can reach.** Its only permission is its own storage, for the
 profiles. It runs only on these meeting sites: Google Meet, Zoom, Microsoft
@@ -226,6 +227,21 @@ brings a newer one still.
 Brave and Chrome install it only when a policy file in their policy folder
 names it (`/etc/brave/policies/managed/` and
 `/etc/opt/chrome/policies/managed/`); with the policy gone, they remove it.
+
+**The switch.** `evenkeel-os-tools-admin webcam-control on|off` (root, through
+polkit's administrator password) writes or deletes one file of its own,
+`evenkeel-os-webcam-control.json`, in both folders, from
+`build_files/evenkeel_os_webcam.py`: the extension's id and its update file,
+nothing else, readable by everyone and written whole. Other policy files there
+are left alone. It's in both browsers or neither: if writing the second file
+fails, the first is taken out again. It reads the files back (also whether
+everyone can read them, since the browsers run as you) and fails if they don't
+match, so the switch never shows a change that didn't happen; a file left in
+one browser only shows as such under the switch. The switch takes one change
+at a time. The image ships with neither file, and the build fails if one is
+there. It works with Brave and Chrome from Flathub, which see `/etc` at
+`/run/host/etc`; Brave or Chrome added to the system another way reads the
+policy but can't reach that address.
 
 ## Code checks
 

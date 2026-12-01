@@ -26,7 +26,7 @@ terminal, or at login, the same tools still open their own small windows.
 | Undo the last update | Goes back to the version before the last update |
 | Free up disk space | Removes unused app parts, old update files and container images. Your files aren't touched |
 | Save problem details | Saves recent errors to one file to email your helper |
-| Setup checklist | Codecs, disk unlock and apps. See [First login](install.md#first-login) |
+| Setup checklist | Codecs, disk unlock, apps and Webcam Control. See [First login](install.md#first-login) |
 
 ### Updates
 
@@ -54,6 +54,26 @@ While automatic updates are on, VPNs, codecs and apps added to the system are ch
 | Get a VPN | Mullvad, Proton, IVPN or NordVPN, kept up to date. See below |
 | Windows programs | Pick an .exe or .msi to get its Linux version |
 | Zoom meetings | If you chose your usual browser for Zoom, this lets you be asked about Chrome again. See [Zoom meetings](zoom.md) |
+| Webcam Control | A switch, off until you turn it on. See [Webcam Control](#webcam-control) below |
+
+### Webcam Control
+
+**Webcam Control** at the end of Wheelhouse, Apps adds a browser extension to
+Brave and Chrome (from Flathub) for meetings in the browser: your camera's size,
+frame rate, light, color and framing. It's off until you turn it on, here or in
+the setup checklist, and turning it on or off asks for an administrator
+password. If Brave or Chrome is open, close it and open it again. In a meeting,
+it's in the browser's extensions menu (the puzzle piece). Turning it off takes it
+out of both browsers.
+
+If neither browser is installed, the switch says so and shows **Install
+Brave** and **Install Chrome**; each installs that browser from Flathub only
+when clicked. Chrome from Flathub is Google's own Chrome, put in its package by
+volunteers, not by Google, and the switch says so.
+
+It runs only on meeting sites, can't reach the network, and the meeting site
+still asks before it can use the camera. How it works:
+[Webcam Control](building.md#webcam-control).
 
 ### Network safety
 

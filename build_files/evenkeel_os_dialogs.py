@@ -137,15 +137,19 @@ class Request:
         else:
             labels = [("ok", r.get("ok-label") or _("OK"))]
         row = Gtk.Box(spacing=12, halign=Gtk.Align.END, margin_top=6)
+        first = "cancel" if "default-cancel" in self.flags else "ok"       # the button Enter presses
+        self.first = None
         for button, text in labels:
             if not text:
                 continue
-            b = Gtk.Button(label=text, css_classes=["pill"] + (["suggested-action"] if button == "ok" else []))
+            b = Gtk.Button(label=text, css_classes=["pill"] + (["suggested-action"] if button == first else []))
             b.connect("clicked", self.on_button, button)
             row.append(b)
             if button == "ok":
                 self.ok = b
                 b.set_sensitive(kind != "list")
+            if button == first:
+                self.first = b
         return row
 
     def on_button(self, _button, button):
@@ -159,7 +163,8 @@ class Request:
             self.reply(button)
 
     def focus(self):
-        target = {"password": getattr(self, "entry", None), "list": getattr(self, "rows", None)}.get(self.kind, self.ok)
+        target = {"password": getattr(self, "entry", None), "list": getattr(self, "rows", None)}.get(self.kind,
+                                                                                                    self.first)
         if target:
             target.grab_focus()
 

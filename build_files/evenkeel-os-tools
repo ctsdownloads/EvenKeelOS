@@ -17,9 +17,10 @@
   evenkeel-os-tools rolled-back --at-login   say once that the computer went back or put back settings by itself
   evenkeel-os-tools restart-question KIND first|last   ask before an automatic restart (the startup check runs it)
   evenkeel-os-tools certificates    security certificates that expired, expire within 30 days or were removed
-  evenkeel-os-tools setup           the setup checklist: media codecs, disk unlock, getting apps
+  evenkeel-os-tools setup           the setup checklist: media codecs, disk unlock, getting apps, Webcam Control
   evenkeel-os-tools setup --first-login   the same, once, at a new user's first login
   evenkeel-os-tools guide --first-login   New to EvenKeelOS?, at login until "Don't show this again" is ticked
+  evenkeel-os-tools install-brave   install Brave from Flathub, for Webcam Control (install-chrome: Chrome)
 """
 import getpass
 import json
@@ -34,7 +35,9 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health
 import evenkeel_os_ui as ui
-from evenkeel_os_ui import GUI, N_, _, ask, free_mb, human, ngettext, notify, offer_restart, pick_from_list, say
+import evenkeel_os_webcam as webcam
+from evenkeel_os_ui import (GUI, N_, _, ask, ask_default_no, free_mb, human, ngettext, notify, offer_restart,
+                            pick_from_list, say)
 
 TITLE = N_("EvenKeelOS Wheelhouse")
 TEST_LIST_SIZE = {"width": 560, "height": 620}
@@ -659,13 +662,48 @@ def apps_step(w):
             return
 
 
+def webcam_step(w):
+    if webcam.is_on():
+        return
+    if ask_default_no(_("Add Webcam Control to Brave and Chrome?\n\nIn meetings in the browser, it lets you pick your "
+             "camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still "
+             "asks before it can use the camera.\n\nYes adds it. No leaves the browsers as they are. Either way, "
+             "it's in Wheelhouse, Apps, any time."),
+           ok=_("Yes, add it"), cancel=_("No"), title=w) == "ok":
+        webcam_on(w)
+
+
+def webcam_on(w):
+    rc = run_with_progress(N_("Adding Webcam Control to Brave and Chrome."), ["pkexec", ADMIN, "webcam-control", "on"],
+                           title=w)
+    if rc != 0:
+        say(_("Webcam Control wasn't added. Nothing changed."), "warning", title=w)
+        return rc
+    if webcam.browsers_installed():
+        say(_("Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is "
+              "in the browser's extensions menu, the puzzle piece."), title=w)
+        return 0
+    picked = ask(_("Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's "
+                   "nothing to show it in yet.\n\nInstall one now? Both are free and update by themselves. Chrome "
+                   "from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n\nOr Not "
+                   "now: it's in Wheelhouse, Apps, any time."),
+                 ok=_("Install Brave"), extra=_("Install Chrome"), cancel=_("Not now"), title=w)
+    return install_browser({"ok": "brave", "extra": "chrome"}[picked]) if picked else 0
+
+
+def install_browser(which):
+    from evenkeel_os_packages import flathub  # noqa: PLC0415  # the app tools load only when they're used
+    return flathub.install(*webcam.BROWSERS[which])
+
+
 def setup_checklist(first_login=False):
     w = _("Setup checklist")
     # Once per user, at first login; not for users set up before the checklist existed.
     if first_login and (not GUI or SETUP_SHOWN.exists() or CODECS_ASKED.exists()):
         return 0
     a = ask(_("Welcome. A few things to set up, one at a time.\n\n"
-              "1. Media codecs, for web video\n2. Skip the disk password at startup\n3. How to get apps\n\n"
+              "1. Media codecs, for web video\n2. Skip the disk password at startup\n3. How to get apps\n"
+              "4. Webcam Control, for meetings in the browser\n\n"
               "Each can be skipped.\n\nRecommended: Start. Or Later: this opens again at the next login. Or Don't "
               "show again: it's in Wheelhouse any time."),
             ok=_("Start"), cancel=_("Later"), extra=_("Don't show again") if first_login else None, title=w)
@@ -676,7 +714,7 @@ def setup_checklist(first_login=False):
         return 1
     disk_before = DISK_UNLOCK_ON.exists()
     waiting_before = any(d.get("staged") for d in (health.deployments() or []))
-    for step in (codecs_step, disk_step, apps_step):
+    for step in (codecs_step, disk_step, apps_step, webcam_step):
         step(w)
     # One restart at the end, for codecs and disk unlock.
     disk_now = DISK_UNLOCK_ON.exists() and not disk_before
@@ -1251,7 +1289,8 @@ TOOLS = [("firmware", N_("Update firmware"), N_("Updates for the computer's own 
           undo_update),
          ("problem-details", N_("Save problem details"), N_("A file of recent errors to email to your helper"),
           problem_details),
-         ("setup", N_("Setup checklist"), N_("Media codecs, disk unlock and getting apps, one at a time"),
+         ("setup", N_("Setup checklist"), N_("Media codecs, disk unlock, getting apps and Webcam Control, one at "
+                                             "a time"),
           setup_checklist),
          ("layout", N_("Desktop layout"), N_("Windows-style bottom bar or the standard top bar"), layout),
          ("vpn", N_("Get a VPN"), N_("Mullvad, Proton, IVPN or NordVPN, kept up to date"), get_vpn),
@@ -1260,6 +1299,11 @@ TOOLS = [("firmware", N_("Update firmware"), N_("Updates for the computer's own 
          ("test-rollback", N_("Test automatic rollback"),
           N_("Check that the computer goes back by itself when a new version won't start, and puts back deleted "
              "settings"), test_rollback)]
+
+
+# Started by a button in Wheelhouse, so not in the list of tools.
+UNLISTED_TOOLS = [(f"install-{which}", N_("Webcam Control"), "", lambda which=which: install_browser(which))
+                  for which in webcam.BROWSERS]
 
 
 def checklist_open():
@@ -1309,7 +1353,7 @@ def run_command(args):
         case ["restart-question", kind, ("first" | "last") as start]:
             return restart_question(kind, start)
         case [tool]:
-            for key, name, _about, fn in TOOLS:
+            for key, name, _about, fn in TOOLS + UNLISTED_TOOLS:
                 if tool == key:
                     ui.TITLE = _(name)     # its windows carry its own name, not Wheelhouse's
                     return fn()

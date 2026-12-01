@@ -8,7 +8,7 @@ import sys
 import threading
 
 KINDS = ("question", "info", "warning", "error", "list", "password", "progress", "file-selection")
-FLAGS = {"no-markup", "pulsate", "auto-close", "no-cancel"}
+FLAGS = {"no-markup", "pulsate", "auto-close", "no-cancel", "default-cancel"}
 VALUES = {"title", "text", "width", "height", "ok-label", "cancel-label", "extra-button", "print-column",
           "hide-column", "icon", "file-filter"}
 

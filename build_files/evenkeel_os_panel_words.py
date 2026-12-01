@@ -10,7 +10,8 @@ PLACE_WORDS = {net.WORK: N_("a Work network"), net.PUBLIC: N_("a Public place")}
 ZONE_TITLES = {net.HOME: N_("{name} is your home network"), net.WORK: N_("{name} is your work network"),
                net.PUBLIC: N_("{name} is a public place")}
 NETWORK_COLOURS = {net.HOME: "ek-home", net.PUBLIC: "ek-public"}      # Work keeps the navy every banner has
-SECTION_PAGES = {"layout": "yours", "yours": "yours", "network": "network", "sharing": "sharing", "bootopts": "disk"}
+SECTION_PAGES = {"layout": "yours", "yours": "yours", "network": "network", "sharing": "sharing", "bootopts": "disk",
+                 "webcam": "apps"}
 
 
 class NetworkBanner(NamedTuple):
@@ -26,6 +27,18 @@ class NetworkBanner(NamedTuple):
 def section_page(action):
     """The page a tool opens inside the window when its action is a section's name; None for any other action."""
     return SECTION_PAGES.get(action) if isinstance(action, str) else None
+
+
+def webcam_line(state, browsers):
+    """What the Webcam Control switch says under its name; state is "on", "off" or "mixed"."""
+    if state == "mixed":
+        return _("In one browser only, or its file was changed. Turn it on or off to set both.")
+    if not browsers:
+        return (_("On.") if state == "on" else _("Off.")) + " " + _(
+            "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from "
+            "Flathub is Google's own Chrome, put in its package by volunteers, not by Google.")
+    return (_("On. It's in the browser's extensions menu, the puzzle piece.") if state == "on" else
+            _("Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."))
 
 
 def place_words(zone):

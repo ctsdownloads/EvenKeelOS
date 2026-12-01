@@ -1869,12 +1869,8 @@ msgstr "დახმარების მიღება"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Ubuntu-ს პაკეტების სიის მიღება"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"აპების, Windows-ის პროგრამებისა და პაკეტის ფაილების მიღება, აპების წაშლა, "
-"ნაგულისხმევი აპები, Zoom, VPN-ები და კოდეკები"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "აპების, Windows-ის პროგრამებისა და პაკეტის ფაილების მიღება, აპების წაშლა, ნაგულისხმევი აპები, Zoom, თქვენი კამერა შეხვედრებში, VPN-ები და კოდეკები"
 
 msgid ""
 "Getting apps:\n"
@@ -2655,8 +2651,8 @@ msgstr "მაისი"
 msgid "Media codecs"
 msgstr "მედიაკოდეკები"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "მედიაკოდეკები, დისკის განბლოკვა და აპების მიღება, სათითაოდ"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "მედიაკოდეკები, დისკის განბლოკვა, აპების მიღება და Webcam Control, სათითაოდ"
 
 msgid "Media codecs, for some videos"
 msgstr "მედიაკოდეკები, ზოგიერთი ვიდეოსთვის"
@@ -6133,6 +6129,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6143,6 +6140,7 @@ msgstr ""
 "1. მედიაკოდეკები, ვებვიდეოსთვის\n"
 "2. ჩართვისას დისკის პაროლის გამოტოვება\n"
 "3. როგორ მივიღოთ აპები\n"
+"4. Webcam Control, ბრაუზერში შეხვედრებისთვის\n"
 "\n"
 "თითოეულის გამოტოვება შეიძლება.\n"
 "\n"
@@ -8918,3 +8916,102 @@ msgstr "კადრი წამში. ნაკლები ნელ ინ�
 #. Translators: Webcam Control, in the browser. After the smoothness buttons; $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "კადრი წამში. თქვენი კამერის მაქსიმუმია $TOP$; ნაკლები ნელ ინტერნეტში გვეხმარება."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"დავამატოთ Webcam Control Brave-სა და Chrome-ში?\n"
+"\n"
+"ბრაუზერში შეხვედრების დროს ის საშუალებას გაძლევთ აირჩიოთ კამერის ზომა, კადრების სიხშირე, განათება, ფერი და კადრირება. ის მხოლოდ შეხვედრების საიტებზე მუშაობს და კამერის გამოსაყენებლად საიტი მაინც გკითხავთ.\n"
+"\n"
+"„დიახ“ ამატებს მას. „არა“ ბრაუზერებს უცვლელს ტოვებს. ნებისმიერ შემთხვევაში, ის ნებისმიერ დროს არის Wheelhouse-ში, „აპები“."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Webcam Control ემატება Brave-სა და Chrome-ში."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Flathub-იდან Brave და Chrome დაყენებული არ არის, ამიტომ ჯერ არაფერია, სადაც მისი ჩვენება შეიძლებოდეს. Flathub-იდან Chrome Google-ის ნამდვილი Chrome-ია, მაგრამ მის პაკეტს მოხალისეები ამზადებენ და არა Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Brave-ის ან Chrome-ის პარამეტრების საქაღალდემ ცვლილება არ მიიღო."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "თუ Brave ან Chrome ღიაა, დახურეთ და ხელახლა გახსენით."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "შეხვედრაზე გახსენით ბრაუზერის გაფართოებების მენიუ (ფაზლის ნაწილი) და აირჩიეთ Webcam Control. იქ დააყენეთ ზომა, კადრების სიხშირე, განათება, ფერი და კადრირება."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "მხოლოდ ერთ ბრაუზერშია, ან მისი ფაილი შეიცვალა. ჩართეთ ან გამორთეთ, რომ ორივეში დაყენდეს."
+
+msgid "Install Brave"
+msgstr "Brave-ის დაყენება"
+
+msgid "Meetings in the browser"
+msgstr "შეხვედრები ბრაუზერში"
+
+msgid "Off."
+msgstr "გამორთულია."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "გამორთულია. Brave-სა და Chrome-ში შეხვედრებს უმატებს თქვენი კამერის ზომას, კადრების სიხშირეს, განათებას, ფერსა და კადრირებას."
+
+msgid "On."
+msgstr "ჩართულია."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "ჩართულია. ის ბრაუზერის გაფართოებების მენიუშია (ფაზლის ნაწილი)."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "გახსენით Wheelhouse, „აპები“ და ჩართეთ Webcam Control. ის მუშაობს Brave-სა და Chrome-ში."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "ორივე ბრაუზერიდან მის მოსაშორებლად გამორთეთ გადამრთველი."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control დამატებულია, მაგრამ Flathub-იდან Brave და Chrome დაყენებული არ არის, ამიტომ ჯერ არაფერია, სადაც მისი ჩვენება შეიძლებოდეს.\n"
+"\n"
+"დავაყენოთ ერთ-ერთი ახლა? ორივე უფასოა და თავისით ახლდება. Flathub-იდან Chrome Google-ის ნამდვილი Chrome-ია, მაგრამ მის პაკეტს მოხალისეები ამზადებენ და არა Google.\n"
+"\n"
+"ან „ახლა არა“: ის ნებისმიერ დროს არის Wheelhouse-ში, „აპები“."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control დამატებულია. თუ Brave ან Chrome ღიაა, დახურეთ და ხელახლა გახსენით. Webcam Control ბრაუზერის გაფართოებების მენიუშია (ფაზლის ნაწილი)."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control გამორთულია. Brave და Chrome თავისით ამოიღებენ მას."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control ჩართულია. თუ Brave ან Chrome ღიაა, დახურეთ და ხელახლა გახსენით."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control არ დაემატა. არაფერი შეცვლილა."
+
+msgid "Yes, add it"
+msgstr "დიახ, დამატება"
+
+msgid "Your camera in browser meetings"
+msgstr "თქვენი კამერა ბრაუზერის შეხვედრებში"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "თქვენი კამერის ზომა, კადრების სიხშირე, განათება, ფერი და კადრირება Brave-სა და Chrome-ში"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension კამერა ვებკამერა გარჩევადობა კადრების სიხშირე შეხვედრა გაფართოება"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Webcam Control-ის დამატება Brave-სა და Chrome-ში, თუ გსურთ"

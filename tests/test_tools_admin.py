@@ -4,7 +4,7 @@ import evenkeel_os_ui
 
 admin = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-tools-admin", "tools_admin")
 HANDLERS = ("updates", "disk_unlock_check", "disk_unlock", "test_rollback_clear", "test_rollback", "keep_update",
-            "firewall", "firewall_default", "sharing_command", "let_in_command")
+            "firewall", "firewall_default", "sharing_command", "let_in_command", "webcam_control")
 
 
 @pytest.fixture
@@ -39,6 +39,8 @@ def stopped(argv, capsys):
     (["let-in", "update"], ("let_in_command", ["update"])),
     (["let-in", "home", "app", "ssh"], ("let_in_command", ["home", "app", "ssh"])),
     (["let-in", "work", "ports", "game", "8096/tcp"], ("let_in_command", ["work", "ports", "game", "8096/tcp"])),
+    (["webcam-control", "on"], ("webcam_control", "on")),
+    (["webcam-control", "off"], ("webcam_control", "off")),
 ])
 def test_main_hands_each_command_to_its_job(handlers, argv, job):
     assert admin.main(["evenkeel-os-tools-admin", *argv]) is None
@@ -48,7 +50,8 @@ def test_main_hands_each_command_to_its_job(handlers, argv, job):
 @pytest.mark.parametrize("argv", [
     [], ["updates"], ["updates", "restart"], ["disk-unlock"], ["test-rollback", "nope"], ["firewall", "ftp", "on"],
     ["sharing", "add", "/home/a/Photos", "rx"], ["sharing", "nope"], ["let-in", "mars", "app", "ssh"],
-    ["let-in", "home", "remove"], ["let-in", "home", "ports", "game"], ["nope"],
+    ["let-in", "home", "remove"], ["let-in", "home", "ports", "game"], ["nope"], ["webcam-control"],
+    ["webcam-control", "maybe"], ["webcam-control", "on", "/etc/passwd"],
 ])
 def test_main_refuses_anything_else_with_the_usage_text(handlers, capsys, argv):
     assert stopped(argv, capsys) == (2, admin.__doc__ + "\n")
@@ -77,3 +80,38 @@ def test_sharing_arguments(args, valid):
 ])
 def test_let_in_arguments(args, valid):
     assert admin.let_in_arguments_ok(args) is valid
+
+
+@pytest.fixture
+def policies(monkeypatch, open_folder):
+    """Brave's and Chrome's policy folders, in a test folder."""
+    folders = (open_folder / "brave", open_folder / "chrome")
+    monkeypatch.setattr(admin.webcam, "POLICY_FOLDERS", folders)
+    return folders
+
+
+@pytest.mark.parametrize("state", ["on", "off"])
+def test_webcam_control_turns_both_browsers_and_says_so(policies, capsys, state):
+    admin.webcam_control(state)
+    assert admin.webcam.state() == state
+    assert capsys.readouterr().out == f"{state}\n"
+
+
+def test_webcam_control_that_did_not_take_takes_it_out_of_both_and_fails(policies, monkeypatch, refused):
+    monkeypatch.setattr(admin.webcam, "write_policy", lambda folder: folder.mkdir() or
+                        (folder / admin.webcam.POLICY_NAME).write_text("changed"))
+    assert refused(admin.webcam_control, "on") == "Brave's or Chrome's settings folder didn't take the change."
+    assert admin.webcam.state() == "off"
+
+
+def test_webcam_control_that_cant_write_fails_with_nothing_left(policies, refused):
+    policies[1].write_text("not a folder")
+    assert refused(admin.webcam_control, "on") == "Brave's or Chrome's settings folder didn't take the change."
+    assert not (policies[0] / admin.webcam.POLICY_NAME).exists()
+
+
+def test_webcam_control_off_that_cant_remove_says_so(policies, monkeypatch, refused):
+    def stuck(_folders):
+        raise PermissionError("read-only")
+    monkeypatch.setattr(admin.webcam, "remove", stuck)
+    assert refused(admin.webcam_control, "off") == "Brave's or Chrome's settings folder didn't take the change."

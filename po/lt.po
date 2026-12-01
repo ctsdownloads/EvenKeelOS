@@ -1892,12 +1892,8 @@ msgstr "Gauti pagalbos"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Gaunamas „Ubuntu“ paketų sąrašas"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Programų ir „Windows“ programų gavimas, paketų failai, programų šalinimas, "
-"numatytosios programos, „Zoom“, VPN ir kodekai"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Programų ir „Windows“ programų gavimas, paketų failai, programų šalinimas, numatytosios programos, „Zoom“, jūsų kamera susitikimuose, VPN ir kodekai"
 
 msgid ""
 "Getting apps:\n"
@@ -2685,8 +2681,8 @@ msgstr "Gegužė"
 msgid "Media codecs"
 msgstr "Medijos kodekai"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "Medijos kodekai, disko atrakinimas ir programų gavimas – po vieną"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Medijos kodekai, disko atrakinimas, programų gavimas ir Webcam Control – po vieną"
 
 msgid "Media codecs, for some videos"
 msgstr "Medijos kodekai, skirti kai kuriems vaizdo įrašams"
@@ -6229,6 +6225,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6239,6 +6236,7 @@ msgstr ""
 "1. Medijos kodekai, skirti interneto vaizdo įrašams\n"
 "2. Praleisti disko slaptažodį paleidžiant\n"
 "3. Kaip gauti programų\n"
+"4. Webcam Control, skirtas susitikimams naršyklėje\n"
 "\n"
 "Kiekvieną galima praleisti.\n"
 "\n"
@@ -9062,3 +9060,102 @@ msgstr "kadrų per sekundę. Mažiau padeda esant lėtam internetui."
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "kadrų per sekundę. Kamera veikia iki $TOP$; mažiau padeda esant lėtam internetui."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Pridėti Webcam Control prie „Brave“ ir „Chrome“?\n"
+"\n"
+"Naršyklėje vykstančių susitikimų metu čia galite pasirinkti kameros dydį, kadrų dažnį, šviesą, spalvą ir kadravimą. Veikia tik susitikimų svetainėse, o prieš naudojant kamerą svetainė vis tiek paklaus.\n"
+"\n"
+"„Taip“ jį prideda. „Ne“ palieka naršykles tokias, kokios jos yra. Bet kuriuo atveju jį galite rasti Wheelhouse, „Programos“, bet kada."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Pridedama Webcam Control prie „Brave“ ir „Chrome“."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "„Brave“ ir „Chrome“ iš „Flathub“ neįdiegtos, todėl kol kas nėra kur jo parodyti. „Chrome“ iš „Flathub“ yra pačios „Google“ „Chrome“ programa, bet jos paketą sukūrė savanoriai, o ne „Google“."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "„Brave“ arba „Chrome“ nustatymų aplankas pakeitimo nepriėmė."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Jei „Brave“ arba „Chrome“ atidaryta, uždarykite ją ir atidarykite iš naujo."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Susitikimo metu atidarykite naršyklės plėtinių meniu (dėlionės detalė) ir pasirinkite Webcam Control. Ten nustatykite dydį, kadrų dažnį, šviesą, spalvą ir kadravimą."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Tik vienoje naršyklėje arba failas buvo pakeistas. Įjunkite arba išjunkite, kad būtų nustatyta abiejose."
+
+msgid "Install Brave"
+msgstr "Įdiegti „Brave“"
+
+msgid "Meetings in the browser"
+msgstr "Susitikimai naršyklėje"
+
+msgid "Off."
+msgstr "Išjungta."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Išjungta. Prideda kameros dydį, kadrų dažnį, šviesą, spalvą ir kadravimą prie susitikimų „Brave“ ir „Chrome“."
+
+msgid "On."
+msgstr "Įjungta."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Įjungta. Jį rasite naršyklės plėtinių meniu (dėlionės detalė)."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Atidarykite Wheelhouse, „Programos“ ir įjunkite Webcam Control. Veikia „Brave“ ir „Chrome“."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Norėdami pašalinti iš abiejų naršyklių, išjunkite jungiklį."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control pridėtas, bet „Brave“ ir „Chrome“ iš „Flathub“ neįdiegtos, todėl kol kas nėra kur jo parodyti.\n"
+"\n"
+"Įdiegti vieną dabar? Abi nemokamos ir atsinaujina pačios. „Chrome“ iš „Flathub“ yra pačios „Google“ „Chrome“ programa, bet jos paketą sukūrė savanoriai, o ne „Google“.\n"
+"\n"
+"Arba „Ne dabar“: jis bet kada yra Wheelhouse, „Programos“."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control pridėtas. Jei „Brave“ arba „Chrome“ atidaryta, uždarykite ją ir atidarykite iš naujo. Webcam Control yra naršyklės plėtinių meniu (dėlionės detalė)."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control išjungtas. „Brave“ ir „Chrome“ pašalina jį patys."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control įjungtas. Jei „Brave“ arba „Chrome“ atidaryta, uždarykite ją ir atidarykite iš naujo."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control nebuvo pridėtas. Niekas nepasikeitė."
+
+msgid "Yes, add it"
+msgstr "Taip, pridėti"
+
+msgid "Your camera in browser meetings"
+msgstr "Jūsų kamera susitikimuose naršyklėje"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Kameros dydis, kadrų dažnis, šviesa, spalva ir kadravimas „Brave“ ir „Chrome“"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension kamera internetinė kamera skiriamoji geba kadrų dažnis susitikimas plėtinys"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Pridėti Webcam Control į „Brave“ ir „Chrome“, jei norite"

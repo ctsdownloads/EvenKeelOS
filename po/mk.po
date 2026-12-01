@@ -1890,12 +1890,8 @@ msgstr "Побарајте помош"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Преземање на листата на пакети на Ubuntu"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Преземање апликации, програми за Windows, датотеки со пакети, отстранување "
-"апликации, стандардни апликации, Zoom, VPN-и и кодеци"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Преземање апликации, програми за Windows, датотеки со пакети, отстранување апликации, стандардни апликации, Zoom, вашата камера на состаноци, VPN-и и кодеци"
 
 msgid ""
 "Getting apps:\n"
@@ -2683,9 +2679,8 @@ msgstr "мај"
 msgid "Media codecs"
 msgstr "Медиумски кодеци"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr ""
-"Медиумски кодеци, отклучување на дискот и преземање апликации, едно по едно"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Медиумски кодеци, отклучување на дискот, преземање апликации и Webcam Control, едно по едно"
 
 msgid "Media codecs, for some videos"
 msgstr "Медиумски кодеци, за некои видеа"
@@ -6224,6 +6219,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6234,6 +6230,7 @@ msgstr ""
 "1. Медиумски кодеци, за веб-видео\n"
 "2. Прескокни ја лозинката за дискот при стартување\n"
 "3. Како да преземате апликации\n"
+"4. Webcam Control, за состаноци во прелистувачот\n"
 "\n"
 "Секоја може да се прескокне.\n"
 "\n"
@@ -9065,3 +9062,102 @@ msgstr "слики во секунда. Помалку помага при ба�
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "слики во секунда. Камерата работи до $TOP$; помалку помага при бавен интернет."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Да се додаде Webcam Control во Brave и Chrome?\n"
+"\n"
+"На состаноци во прелистувачот ви дозволува да ги изберете големината, брзината на сликите, светлината, бојата и кадрирањето на камерата. Работи само на страници за состаноци, а страницата сепак прашува пред да ја користи камерата.\n"
+"\n"
+"„Да“ го додава. „Не“ ги остава прелистувачите како што се. Во секој случај, секогаш е во Wheelhouse, „Апликации“."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Webcam Control се додава во Brave и Chrome."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Brave и Chrome од Flathub не се инсталирани, па засега нема каде да се прикаже. Chrome од Flathub е вистинскиот Chrome на Google, но неговиот пакет го прават волонтери, а не Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Папката со поставки на Brave или Chrome не ја прифати промената."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Ако Brave или Chrome е отворен, затворете го и отворете го повторно."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "На состанок, отворете го менито со додатоци на прелистувачот (делче од сложувалка) и изберете Webcam Control. Таму поставете ги големината, брзината на сликите, светлината, бојата и кадрирањето."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Само во еден прелистувач, или неговата датотека е променета. Вклучете или исклучете за да се постави во двата."
+
+msgid "Install Brave"
+msgstr "Инсталирај го Brave"
+
+msgid "Meetings in the browser"
+msgstr "Состаноци во прелистувачот"
+
+msgid "Off."
+msgstr "Исклучено."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Исклучено. Ги додава големината, брзината на сликите, светлината, бојата и кадрирањето на камерата на состаноците во Brave и Chrome."
+
+msgid "On."
+msgstr "Вклучено."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Вклучено. Се наоѓа во менито со додатоци на прелистувачот (делче од сложувалка)."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Отворете Wheelhouse, „Апликации“ и вклучете го Webcam Control. Работи во Brave и Chrome."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "За да го отстраните од двата прелистувача, исклучете го прекинувачот."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control е додаден, но Brave и Chrome од Flathub не се инсталирани, па засега нема каде да се прикаже.\n"
+"\n"
+"Да се инсталира еден сега? Двата се бесплатни и се ажурираат сами. Chrome од Flathub е вистинскиот Chrome на Google, но неговиот пакет го прават волонтери, а не Google.\n"
+"\n"
+"Или „Не сега“: секогаш е во Wheelhouse, „Апликации“."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control е додаден. Ако Brave или Chrome е отворен, затворете го и отворете го повторно. Webcam Control се наоѓа во менито со додатоци на прелистувачот (делче од сложувалка)."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control е исклучен. Brave и Chrome го отстрануваат сами."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control е вклучен. Ако Brave или Chrome е отворен, затворете го и отворете го повторно."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control не беше додаден. Ништо не е променето."
+
+msgid "Yes, add it"
+msgstr "Да, додај го"
+
+msgid "Your camera in browser meetings"
+msgstr "Вашата камера на состаноци во прелистувачот"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Големина, брзина на сликите, светлина, боја и кадрирање на вашата камера во Brave и Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension камера веб-камера резолуција брзина на сликите состанок додаток"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Додај Webcam Control во Brave и Chrome, ако сакаш"

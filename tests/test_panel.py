@@ -194,3 +194,16 @@ def test_a_place_the_system_knows_picks_its_own_entry(zone, picked):
 
 def test_a_zone_that_is_no_place_gets_an_entry_of_its_own_picked_last():
     assert words.place_choices("trusted") == (["Home", "Work", "Public place", "Other (trusted)"], OTHER_INDEX)
+
+
+@pytest.mark.parametrize(("state", "browsers", "line"), [
+    ("on", ["com.brave.Browser"], "On. It's in the browser's extensions menu, the puzzle piece."),
+    ("off", ["com.google.Chrome"], "Off. Adds your camera's size, frame rate, light, color and framing to meetings "
+                                   "in Brave and Chrome."),
+    ("on", [], "On. Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. "
+                 "Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."),
+    ("off", [], "Off. Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. "
+                 "Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."),
+    ("mixed", [], "In one browser only, or its file was changed. Turn it on or off to set both.")])
+def test_the_webcam_switch_says_if_it_is_on_and_when_neither_browser_is_there(state, browsers, line):
+    assert words.webcam_line(state, browsers) == line

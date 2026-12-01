@@ -126,7 +126,8 @@ TOPICS = [
          ]),
      ]),
     ("apps", N_("Apps"), "system-software-install-symbolic",
-     N_("Getting apps, Windows programs, package files, removing apps, default apps, Zoom, VPNs and codecs"), [
+     N_("Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, "
+        "VPNs and codecs"), [
          (N_("Get an app"), [
              (N_("Open Bazaar, the app store, from the start menu or the dock."), "page:apps"),
              (N_("Not sure what to get? The Curated tab has apps picked for EvenKeelOS."), ""),
@@ -162,6 +163,13 @@ TOPICS = [
              (N_("The first time, choose Install Chrome or Use the usual browser. The meeting opens in Zoom's web "
                  "version."), ""),
              (N_("To be asked again: Wheelhouse, Apps, Zoom meetings."), "page:apps"),
+         ]),
+         (N_("Your camera in browser meetings"), [
+             (N_("Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."), "page:apps"),
+             (N_("If Brave or Chrome is open, close it and open it again."), ""),
+             (N_("In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set "
+                 "the size, frame rate, light, color and framing there."), ""),
+             (N_("To take it out of both browsers, turn the switch off."), ""),
          ]),
          (N_("A VPN"), [
              (N_("Open Wheelhouse, Apps, Get a VPN."), "page:apps"),

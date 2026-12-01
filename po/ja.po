@@ -1668,10 +1668,8 @@ msgstr "ヘルプを見る"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Ubuntu のパッケージ一覧を取得中"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr "アプリの入手、Windows プログラム、パッケージファイル、アプリの削除、デフォルトのアプリ、Zoom、VPN、コーデック"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "アプリの入手、Windows プログラム、パッケージファイル、アプリの削除、デフォルトのアプリ、Zoom、ミーティングでのカメラ、VPN、コーデック"
 
 msgid ""
 "Getting apps:\n"
@@ -2382,8 +2380,8 @@ msgstr "5月"
 msgid "Media codecs"
 msgstr "メディアコーデック"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "メディアコーデック、ディスクのロック解除、アプリの入手を、1つずつ"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "メディアコーデック、ディスクのロック解除、アプリの入手、Webcam Control を、1つずつ"
 
 msgid "Media codecs, for some videos"
 msgstr "一部の動画用のメディアコーデック"
@@ -5499,6 +5497,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -5509,6 +5508,7 @@ msgstr ""
 "1. ウェブ動画用のメディアコーデック\n"
 "2. 起動時のディスクパスワード入力を省略する\n"
 "3. アプリの入手方法\n"
+"4. ブラウザーでのミーティング用の Webcam Control\n"
 "\n"
 "どれもスキップできます。\n"
 "\n"
@@ -8203,3 +8203,102 @@ msgstr "フレーム／秒。数が少ないほうが、遅い回線で快適で
 #. Translators: Webcam Control, in the browser. After the smoothness buttons; $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "フレーム／秒。お使いのカメラは最大 $TOP$ で動作します。遅い回線では数が少ないほうが快適です。"
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control を Brave と Chrome に追加しますか？\n"
+"\n"
+"ブラウザーでのミーティング中に、カメラのサイズ、フレームレート、光、色、フレーミングを選べるようになります。ミーティングのサイトでのみ動作し、サイトがカメラを使う前には、これまでどおり確認が表示されます。\n"
+"\n"
+"「はい」で追加します。「いいえ」の場合、ブラウザーはそのままです。どちらを選んでも、Wheelhouse の「アプリ」でいつでも設定できます。"
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Webcam Control を Brave と Chrome に追加しています。"
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Flathub の Brave と Chrome がインストールされていないため、Webcam Control を表示する場所がまだありません。Flathub の Chrome は Google 本物の Chrome ですが、そのパッケージは Google ではなくボランティアが作っています。"
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Brave または Chrome の設定フォルダーに変更を反映できませんでした。"
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Brave または Chrome が開いている場合は、いったん閉じて、もう一度開いてください。"
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "ミーティング中に、ブラウザーの拡張機能メニュー（パズルのピースのアイコン）を開き、Webcam Control を選びます。サイズ、フレームレート、光、色、フレーミングはそこで設定します。"
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "片方のブラウザーだけに入っているか、ファイルが変更されています。オンまたはオフにすると、両方が同じ状態になります。"
+
+msgid "Install Brave"
+msgstr "Brave をインストール"
+
+msgid "Meetings in the browser"
+msgstr "ブラウザーでのミーティング"
+
+msgid "Off."
+msgstr "オフ。"
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "オフ。Brave と Chrome でのミーティングに、カメラのサイズ、フレームレート、光、色、フレーミングの設定を追加します。"
+
+msgid "On."
+msgstr "オン。"
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "オン。ブラウザーの拡張機能メニュー（パズルのピースのアイコン）にあります。"
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Wheelhouse を開き、「アプリ」で Webcam Control をオンにします。Brave と Chrome で動作します。"
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "両方のブラウザーから削除するには、スイッチをオフにします。"
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control は追加されましたが、Flathub の Brave と Chrome がインストールされていないため、表示する場所がまだありません。\n"
+"\n"
+"どちらかを今すぐインストールしますか？どちらも無料で、自動的に更新されます。Flathub の Chrome は Google 本物の Chrome ですが、そのパッケージは Google ではなくボランティアが作っています。\n"
+"\n"
+"または「今はしない」：Wheelhouse の「アプリ」でいつでもできます。"
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control を追加しました。Brave または Chrome が開いている場合は、いったん閉じて、もう一度開いてください。Webcam Control は、ブラウザーの拡張機能メニュー（パズルのピースのアイコン）にあります。"
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control はオフです。Brave と Chrome が自動的に削除します。"
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control はオンです。Brave または Chrome が開いている場合は、いったん閉じて、もう一度開いてください。"
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control は追加されませんでした。何も変更されていません。"
+
+msgid "Yes, add it"
+msgstr "はい、追加する"
+
+msgid "Your camera in browser meetings"
+msgstr "ブラウザーのミーティングでのカメラ"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Brave と Chrome での、カメラのサイズ、フレームレート、光、色、フレーミング"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension カメラ ウェブカメラ 解像度 フレームレート 拡張機能 ミーティング"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Brave と Chrome に Webcam Control を追加 (任意)"

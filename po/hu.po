@@ -1904,12 +1904,8 @@ msgstr "Segítségkérés"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Az Ubuntu csomaglistájának lekérése"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Alkalmazások beszerzése, Windows-programok, csomagfájlok, alkalmazások "
-"eltávolítása, alapértelmezett alkalmazások, Zoom, VPN-ek és kodekek"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Alkalmazások beszerzése, Windows-programok, csomagfájlok, alkalmazások eltávolítása, alapértelmezett alkalmazások, Zoom, a kamera az értekezleteken, VPN-ek és kodekek"
 
 msgid ""
 "Getting apps:\n"
@@ -2706,8 +2702,8 @@ msgstr "május"
 msgid "Media codecs"
 msgstr "Médiakodekek"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "Médiakodekek, lemezfeloldás és alkalmazások beszerzése, egyenként"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Médiakodekek, lemezfeloldás, alkalmazások beszerzése és Webcam Control, egyenként"
 
 msgid "Media codecs, for some videos"
 msgstr "Médiakodekek, bizonyos videókhoz"
@@ -6270,6 +6266,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6280,6 +6277,7 @@ msgstr ""
 "1. Médiakodekek webes videókhoz\n"
 "2. Lemezjelszó kihagyása indításkor\n"
 "3. Hogyan szerezhet be alkalmazásokat\n"
+"4. Webcam Control a böngészőben zajló értekezletekhez\n"
 "\n"
 "Mindegyik kihagyható.\n"
 "\n"
@@ -9063,3 +9061,102 @@ msgstr "képkocka másodpercenként. Kevesebb jobb lassú internetnél."
 #. Translators: Webcam Control, in the browser. After the smoothness buttons; $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "képkocka másodpercenként. A kamera legfeljebb $TOP$ értékig megy; kevesebb jobb lassú internetnél."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Hozzáadja a Webcam Control bővítményt a Brave-hez és a Chrome-hoz?\n"
+"\n"
+"A böngészőben zajló értekezleteken lehetővé teszi a kamera méretének, képkockasebességének, fényének, színének és képkivágásának kiválasztását. Csak az értekezlet-webhelyeken fut, és a webhely továbbra is rákérdez, mielőtt használhatná a kamerát.\n"
+"\n"
+"Az Igen hozzáadja. A Nem úgy hagyja a böngészőket, ahogy vannak. Mindkét esetben bármikor megtalálja: Wheelhouse, Alkalmazások."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "A Webcam Control bővítmény hozzáadása a Brave-hez és a Chrome-hoz."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "A Flathubról származó Brave és Chrome nincs telepítve, így még nincs hol megjeleníteni. A Flathubról származó Chrome a Google saját Chrome-ja, de a csomagját önkéntesek készítik, nem a Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "A Brave vagy a Chrome beállítási mappája nem fogadta el a módosítást."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Ha a Brave vagy a Chrome meg van nyitva, zárja be, majd nyissa meg újra."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Értekezleten nyissa meg a böngésző bővítménymenüjét, a kirakódarabot, és válassza a Webcam Control lehetőséget. Itt állítsa be a méretet, a képkockasebességet, a fényt, a színt és a képkivágást."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Csak az egyik böngészőben, vagy a fájlját módosították. Kapcsolja be vagy ki, hogy mindkettőt beállítsa."
+
+msgid "Install Brave"
+msgstr "Brave telepítése"
+
+msgid "Meetings in the browser"
+msgstr "Értekezletek a böngészőben"
+
+msgid "Off."
+msgstr "Ki."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Ki. Hozzáadja a kamera méretét, képkockasebességét, fényét, színét és képkivágását a Brave-ben és a Chrome-ban zajló értekezletekhez."
+
+msgid "On."
+msgstr "Be."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Be. A böngésző bővítménymenüjében van, a kirakódarabnál."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Nyissa meg a következőt: Wheelhouse, Alkalmazások, és kapcsolja be a Webcam Control bővítményt. A Brave-ben és a Chrome-ban működik."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Ha mindkét böngészőből el szeretné távolítani, kapcsolja ki a kapcsolót."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"A Webcam Control bővítmény hozzáadva, de a Flathubról származó Brave és Chrome nincs telepítve, így még nincs hol megjeleníteni.\n"
+"\n"
+"Telepíti most az egyiket? Mindkettő ingyenes, és magától frissül. A Flathubról származó Chrome a Google saját Chrome-ja, de a csomagját önkéntesek készítik, nem a Google.\n"
+"\n"
+"Vagy Most nem: bármikor megtalálja: Wheelhouse, Alkalmazások."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "A Webcam Control bővítmény hozzáadva. Ha a Brave vagy a Chrome meg van nyitva, zárja be, majd nyissa meg újra. A Webcam Control a böngésző bővítménymenüjében van, a kirakódarabnál."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "A Webcam Control bővítmény ki van kapcsolva. A Brave és a Chrome magától eltávolítja."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "A Webcam Control bővítmény be van kapcsolva. Ha a Brave vagy a Chrome meg van nyitva, zárja be, majd nyissa meg újra."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "A Webcam Control bővítmény nem lett hozzáadva. Semmi sem változott."
+
+msgid "Yes, add it"
+msgstr "Igen, hozzáadás"
+
+msgid "Your camera in browser meetings"
+msgstr "A kamera a böngészőben zajló értekezleteken"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "A kamera mérete, képkockasebessége, fénye, színe és képkivágása, a Brave-ben és a Chrome-ban"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension kamera webkamera felbontás képkockasebesség értekezlet bővítmény"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Webcam Control hozzáadása a Brave és a Chrome böngészőhöz, ha szeretné"

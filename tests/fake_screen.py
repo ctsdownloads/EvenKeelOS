@@ -6,7 +6,7 @@ class Screen:
 
     def __init__(self):
         self.said, self.asked, self.notified, self.restarts, self.jobs, self.picked = [], [], [], [], [], []
-        self.launched = []
+        self.launched, self.no_first = [], []
         self.answers, self.codes, self.passwords, self.picks = [], [], [], []
 
     def say(self, text, kind="info", title=None):
@@ -14,6 +14,12 @@ class Screen:
 
     def ask(self, text, ok=None, cancel=None, extra=None, title=None):
         self.asked.append((text, ok, cancel, extra, title))
+        self.no_first.append(False)
+        return self.answers.pop(0)
+
+    def ask_default_no(self, text, ok, cancel, title=None):
+        self.asked.append((text, ok, cancel, None, title))
+        self.no_first.append(True)
         return self.answers.pop(0)
 
     def notify(self, text):
