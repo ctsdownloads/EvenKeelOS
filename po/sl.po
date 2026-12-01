@@ -1380,8 +1380,8 @@ msgstr "Postavitev namizja"
 msgid "Details"
 msgstr "Podrobnosti"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Ni pomagalo? Popravek znova izklopite in znova zaženite računalnik."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Ni pomagalo? Izklopite, kliknite »Uveljavi« in ko piše »Končano«, znova zaženite računalnik."
 
 msgid "Disk"
 msgstr "Disk"
@@ -3892,9 +3892,6 @@ msgstr ""
 "Znova zaženi zdaj: računalnik se bo znova zagnal v tej različici, testna "
 "kopija pa bo odstranjena. Ob prijavi se prikaže opomba, da je preizkus uspel."
 
-msgid "Restart to use the changes"
-msgstr "Za uporabo sprememb znova zaženite računalnik"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Znova zaženite računalnik, nato pa se prijavite s svojim računom pri tem "
@@ -4149,14 +4146,8 @@ msgstr "Nastavitve se niso odprle."
 msgid "Settings put back"
 msgstr "Nastavitve so bile obnovljene"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Nastavitve, s katerimi se računalnik zažene. Z vsako spremembo nastane nova "
-"različica, prejšnja pa ostane kot rezervna možnost. Spremembe zahtevajo "
-"skrbniško geslo in začnejo veljati ob naslednjem ponovnem zagonu."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Nastavitve, s katerimi se računalnik zažene. Izberite jih in kliknite »Uveljavi«. Shranjevanje traja približno minuto in zahteva skrbniško geslo; sprememba začne veljati ob naslednjem ponovnem zagonu, prejšnja različica pa ostane kot rezervna."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5686,12 +5677,8 @@ msgstr ""
 "Če želite posodobiti zdaj: odprite Wheelhouse, Posodobitve, Posodobitev "
 "sistema."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Vam je pomočnik naročil, da dodate nastavitev? Vnesite jo pod »Vaše lastne "
-"nastavitve«. Tvegane so najprej pojasnjene."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Vam je pomočnik naročil, da dodate nastavitev? Vnesite jo pod »Vaše lastne nastavitve« in nato kliknite »Uveljavi«. Tvegane so najprej pojasnjene."
 
 msgid "Too weak"
 msgstr "Preslabo"
@@ -5829,10 +5816,8 @@ msgstr ""
 "Vnesite svoje polno ime. Iz njega se ustvari vaše uporabniško ime; če ga "
 "želite spremeniti, ga prepišite."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Vnesite geslo, nato znova zaženite računalnik. Popravek začne veljati ob "
-"ponovnem zagonu."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Kliknite »Uveljavi« in vnesite svoje geslo. Shranjevanje traja približno minuto: ne zaganjajte znova, dokler ne piše »Končano«."
 
 msgid "USB drives and memory cards"
 msgstr "Pogoni USB in pomnilniške kartice"
@@ -7219,16 +7204,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: izklopljeno od naslednjega ponovnega zagona."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: izklopljeno."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: vklopljeno od naslednjega ponovnega zagona."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7423,10 +7400,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} ni na seznamu aplikacij tega računalnika."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} se doda od naslednjega ponovnega zagona."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} je namenjen lastnim preizkusom orodja Wheelhouse (Preizkusi "
@@ -7439,10 +7412,6 @@ msgid ""
 msgstr ""
 "{setting} nastavi sistem sam. Če to spremenite, se računalnik ne bo več "
 "zagnal."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} se odstrani od naslednjega ponovnega zagona."
 
 #, python-brace-format
 msgid ""
@@ -9106,3 +9075,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Dodaj Webcam Control v Brave in Chrome, če želiš"
+
+msgid "Apply"
+msgstr "Uveljavi"
+
+msgid "Click Apply when you're ready."
+msgstr "Ko ste pripravljeni, kliknite »Uveljavi«."
+
+msgid "Don't restart until it says it's done."
+msgstr "Ne zaganjajte znova, dokler ne piše, da je končano."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Končano. Vaša sprememba začne veljati ob ponovnem zagonu."
+
+msgid "It didn't work"
+msgstr "Ni delovalo"
+
+msgid "Not saved yet"
+msgstr "Še ni shranjeno"
+
+msgid "Off after you restart."
+msgstr "Izklopljeno po ponovnem zagonu."
+
+msgid "On after you restart."
+msgstr "Vklopljeno po ponovnem zagonu."
+
+msgid "On now."
+msgstr "Zdaj vklopljeno."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Shranjevanje spremembe. To traja približno minuto."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Nastavitve za naslednji zagon niso take, kot ste jih izbrali. Stikala kažejo, kaj se uporablja zdaj."
+
+msgid "The switches show what the next start uses."
+msgstr "Stikala kažejo, kaj bo uporabljeno ob naslednjem zagonu."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Ko piše »Končano«, kliknite »Znova zaženi zdaj«. Popravek začne veljati ob ponovnem zagonu."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Možnosti zagona se shranijo z gumbom »Uveljavi« in prikažejo potek"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Shranjeno. Računalnik te nastavitve že uporablja, zato ponovni zagon ni potreben."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Računalnik se že zažene z {setting}."

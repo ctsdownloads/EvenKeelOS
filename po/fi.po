@@ -1380,9 +1380,8 @@ msgstr "Työpöydän asettelu"
 msgid "Details"
 msgstr "Tiedot"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr ""
-"Eikö siitä ollut apua? Kytke se taas pois päältä ja käynnistä uudelleen."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Eikö siitä ollut apua? Kytke se pois päältä, napsauta Käytä ja käynnistä uudelleen, kun näkyy Valmis."
 
 msgid "Disk"
 msgstr "Levy"
@@ -3908,9 +3907,6 @@ msgstr ""
 "testikopio poistetaan. Kirjautumisen yhteydessä ilmoitus kertoo, että testi "
 "onnistui."
 
-msgid "Restart to use the changes"
-msgstr "Käynnistä uudelleen, jotta muutokset tulevat voimaan"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Käynnistä uudelleen ja kirjaudu sitten sisään kyseisen yrityksen tililläsi."
@@ -4164,14 +4160,8 @@ msgstr "Asetukset eivät auenneet."
 msgid "Settings put back"
 msgstr "Asetukset palautettu"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Asetukset, joilla tietokone käynnistyy. Jokainen muutos tekee uuden version, "
-"ja edellinen jää varaversioksi. Muutokset kysyvät ylläpitäjän salasanaa ja "
-"tulevat voimaan seuraavalla uudelleenkäynnistyksellä."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Asetukset, joilla tietokone käynnistyy. Valitse ne ja napsauta sitten Käytä. Tallennus kestää noin minuutin ja vaatii ylläpitäjän salasanan. Muutos tulee voimaan seuraavalla uudelleenkäynnistyksellä, ja edellinen versio jää varaversioksi."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5685,12 +5675,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "Päivitä nyt: avaa Wheelhouse, Päivitykset, Järjestelmäpäivitys."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Pyysikö tukihenkilö lisäämään asetuksen? Kirjoita se kohtaan Omat asetuksesi."
-" Riskialttiit asetukset selitetään ensin."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Pyysikö tukihenkilö lisäämään asetuksen? Kirjoita se kohtaan Omat asetuksesi ja napsauta sitten Käytä. Riskialttiit asetukset selitetään ensin."
 
 msgid "Too weak"
 msgstr "Liian heikko"
@@ -5829,10 +5815,8 @@ msgstr ""
 "Kirjoita koko nimesi. Käyttäjätunnuksesi muodostetaan siitä; voit muuttaa "
 "sitä kirjoittamalla sen päälle."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Kirjoita salasanasi ja käynnistä sitten uudelleen. Korjaus tulee voimaan "
-"uudelleenkäynnistyksessä."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Napsauta Käytä ja kirjoita salasanasi. Tallennus kestää noin minuutin: älä käynnistä uudelleen, ennen kuin näkyy Valmis."
 
 msgid "USB drives and memory cards"
 msgstr "USB-asemat ja muistikortit"
@@ -7221,16 +7205,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: pois päältä seuraavasta uudelleenkäynnistyksestä alkaen."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: pois päältä."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: päällä seuraavasta uudelleenkäynnistyksestä alkaen."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7416,10 +7392,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} ei ole tämän tietokoneen luettelossa oleva sovellus."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} lisätään seuraavasta uudelleenkäynnistyksestä alkaen."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} on tarkoitettu Wheelhousen omiin testeihin (Testaa automaattinen "
@@ -7432,10 +7404,6 @@ msgid ""
 msgstr ""
 "{setting} on järjestelmän itse asettama. Sen muuttaminen estäisi tietokonetta"
 " käynnistymästä."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} poistetaan seuraavasta uudelleenkäynnistyksestä alkaen."
 
 #, python-brace-format
 msgid ""
@@ -9059,3 +9027,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Lisää Webcam Control Braveen ja Chromeen, jos haluat"
+
+msgid "Apply"
+msgstr "Käytä"
+
+msgid "Click Apply when you're ready."
+msgstr "Napsauta Käytä, kun olet valmis."
+
+msgid "Don't restart until it says it's done."
+msgstr "Älä käynnistä uudelleen, ennen kuin näkyy Valmis."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Valmis. Muutos tulee voimaan, kun käynnistät uudelleen."
+
+msgid "It didn't work"
+msgstr "Se ei onnistunut"
+
+msgid "Not saved yet"
+msgstr "Ei vielä tallennettu"
+
+msgid "Off after you restart."
+msgstr "Pois päältä uudelleenkäynnistyksen jälkeen."
+
+msgid "On after you restart."
+msgstr "Päällä uudelleenkäynnistyksen jälkeen."
+
+msgid "On now."
+msgstr "Päällä nyt."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Muutostasi tallennetaan. Tähän menee noin minuutti."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Seuraavan käynnistyksen asetukset eivät tulleet sellaisiksi kuin valitsit. Kytkimet näyttävät, mitä se käyttää nyt."
+
+msgid "The switches show what the next start uses."
+msgstr "Kytkimet näyttävät, mitä seuraava käynnistys käyttää."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Kun näkyy Valmis, napsauta Käynnistä uudelleen nyt. Korjaus tulee voimaan uudelleenkäynnistyksessä."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Käynnistysvaihtoehdot tallentuvat Käytä-painikkeella ja näyttävät etenemisensä"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Tallennettu. Tietokone käyttää jo näitä asetuksia, joten uudelleenkäynnistystä ei tarvita."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Tietokone käynnistyy jo asetuksella {setting}."

@@ -353,9 +353,10 @@ Freeing space, the disk password, boot options and BIOS settings.
 ### Fix screen flicker or a drive that freezes
 
 1. Open Wheelhouse, Disk and startup. Under Common fixes, turn on the one that matches the problem.
-2. Type your password, then restart. The fix starts at the restart.
-3. Didn't help? Turn it off again, and restart.
-4. Told to add a setting by a helper? Type it under Your own settings. Risky ones are explained first.
+2. Click Apply and type your password. Saving takes about a minute: don't restart until it says Done.
+3. When it says Done, click Restart now. The fix starts at the restart.
+4. Didn't help? Turn it off, click Apply, and restart when it says Done.
+5. Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first.
 
 ### BIOS settings
 

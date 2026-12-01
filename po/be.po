@@ -1380,8 +1380,8 @@ msgstr "Макет працоўнага стала"
 msgid "Details"
 msgstr "Падрабязнасці"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Не дапамагло? Зноў выключыце гэта і перазапусціце камп'ютар."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Не дапамагло? Выключыце гэта, націсніце «Ужыць» і перазапусціце камп'ютар, калі з'явіцца паведамленне «Гатова»."
 
 msgid "Disk"
 msgstr "Дыск"
@@ -3891,9 +3891,6 @@ msgstr ""
 "«Перазапусціць зараз»: камп'ютар перазапусціцца ў гэтую версію, а тэставая "
 "копія выдаляецца. Пры ўваходзе паведамленне скажа, што тэст спрацаваў."
 
-msgid "Restart to use the changes"
-msgstr "Перазапусціце, каб ужыць змены"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Перазапусціце камп'ютар, а потым увайдзіце з уліковым запісам гэтай кампаніі."
@@ -4147,14 +4144,8 @@ msgstr "Налады не адкрыліся."
 msgid "Settings put back"
 msgstr "Налады вернутыя"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Налады, з якімі запускаецца камп'ютар. Кожная змена стварае новую версію, а "
-"папярэдняя застаецца ў якасці запасной. Для змен патрэбны пароль "
-"адміністратара, і яны пачынаюць дзейнічаць пры наступным перазапуску."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Налады, з якімі запускаецца камп'ютар. Выберыце іх, а потым націсніце «Ужыць». Захаванне займае каля хвіліны і патрабуе пароль адміністратара; змена пачне дзейнічаць пры наступным перазапуску, а папярэдняя версія застанецца як запасная."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5669,12 +5660,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 "Каб абнавіць зараз: адкрыйце Wheelhouse, «Абнаўленні», «Абнаўленне сістэмы»."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Памочнік сказаў дадаць параметр? Увядзіце яго ў «Вашы ўласныя налады». "
-"Рызыкоўныя спачатку тлумачацца."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Памочнік сказаў дадаць параметр? Увядзіце яго ў «Вашы ўласныя налады», потым націсніце «Ужыць». Рызыкоўныя спачатку тлумачацца."
 
 msgid "Too weak"
 msgstr "Занадта слабы"
@@ -5810,10 +5797,8 @@ msgstr ""
 "Увядзіце сваё поўнае імя. З яго ствараецца імя карыстальніка; каб змяніць, "
 "перапішыце яго."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Увядзіце пароль, а потым перазапусціце камп'ютар. Выпраўленне пачне "
-"дзейнічаць пасля перазапуску."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Націсніце «Ужыць» і ўвядзіце пароль. Захаванне займае каля хвіліны: не перазапускайце камп'ютар, пакуль не з'явіцца паведамленне «Гатова»."
 
 msgid "USB drives and memory cards"
 msgstr "USB-назапашвальнікі і карты памяці"
@@ -7216,16 +7201,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: выключыцца пасля наступнага перазапуску."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: выключана."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: уключыцца пасля наступнага перазапуску."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7414,10 +7391,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} не з'яўляецца праграмай у спісе гэтага камп'ютара."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} будзе дададзена пасля наступнага перазапуску."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} прызначаны для ўласных тэстаў Wheelhouse («Праверыць аўтаматычны "
@@ -7430,10 +7403,6 @@ msgid ""
 msgstr ""
 "{setting} задаецца самой сістэмай. Калі гэта змяніць, камп'ютар не зможа "
 "запусціцца."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} будзе выдалена пасля наступнага перазапуску."
 
 #, python-brace-format
 msgid ""
@@ -9095,3 +9064,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Дадаць Webcam Control у Brave і Chrome, калі гэта патрэбна"
+
+msgid "Apply"
+msgstr "Ужыць"
+
+msgid "Click Apply when you're ready."
+msgstr "Націсніце «Ужыць», калі будзеце гатовыя."
+
+msgid "Don't restart until it says it's done."
+msgstr "Не перазапускайце камп'ютар, пакуль не з'явіцца паведамленне «Гатова»."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Гатова. Змена пачне дзейнічаць пасля перазапуску."
+
+msgid "It didn't work"
+msgstr "Не атрымалася"
+
+msgid "Not saved yet"
+msgstr "Яшчэ не захавана"
+
+msgid "Off after you restart."
+msgstr "Будзе выключана пасля перазапуску."
+
+msgid "On after you restart."
+msgstr "Будзе ўключана пасля перазапуску."
+
+msgid "On now."
+msgstr "Уключана цяпер."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Змена захоўваецца. Гэта займе каля хвіліны."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Налады наступнага запуску атрымаліся не такімі, як выбрана. Пераключальнікі паказваюць, што выкарыстоўваецца цяпер."
+
+msgid "The switches show what the next start uses."
+msgstr "Пераключальнікі паказваюць, што будзе выкарыстана пры наступным запуску."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Калі з'явіцца паведамленне «Гатова», націсніце «Перазапусціць зараз». Выпраўленне пачне дзейнічаць пасля перазапуску."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Параметры загрузкі захоўваюцца кнопкай «Ужыць» і паказваюць ход выканання"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Захавана. Камп'ютар ужо выкарыстоўвае гэтыя налады, таму перазапуск не патрэбны."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Камп'ютар ужо запускаецца з {setting}."

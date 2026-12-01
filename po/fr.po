@@ -1417,9 +1417,8 @@ msgstr "Disposition du bureau"
 msgid "Details"
 msgstr "Détails"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr ""
-"Cela n’a pas résolu le problème ? Désactivez-le à nouveau, puis redémarrez."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Cela n’a pas résolu le problème ? Désactivez-le, cliquez sur Appliquer, puis redémarrez quand Terminé s’affiche."
 
 msgid "Disk"
 msgstr "Disque"
@@ -4013,9 +4012,6 @@ msgstr ""
 " de test est supprimée. À la connexion, un message indique que le test a "
 "réussi."
 
-msgid "Restart to use the changes"
-msgstr "Redémarrez pour appliquer les modifications"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Redémarrez, puis connectez-vous avec votre compte de cette entreprise."
 
@@ -4280,15 +4276,8 @@ msgstr "Paramètres ne s’est pas ouvert."
 msgid "Settings put back"
 msgstr "Paramètres rétablis"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Paramètres avec lesquels l’ordinateur démarre. Chaque modification crée une "
-"nouvelle version, et la précédente reste comme solution de secours. Les "
-"modifications demandent un mot de passe administrateur et prennent effet au "
-"prochain redémarrage."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Paramètres avec lesquels l’ordinateur démarre. Choisissez-les, puis cliquez sur Appliquer. L’enregistrement prend environ une minute et demande un mot de passe administrateur ; la modification prend effet au prochain redémarrage, et la version précédente reste comme solution de secours."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5847,12 +5836,8 @@ msgstr ""
 "Pour mettre à jour maintenant : ouvrez Wheelhouse, Mises à jour, Mise à jour "
 "du système."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Quelqu’un qui vous aide vous a demandé d’ajouter un paramètre ? Saisissez-le "
-"sous Vos propres paramètres. Les paramètres risqués sont d’abord expliqués."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Quelqu’un qui vous aide vous a demandé d’ajouter un paramètre ? Saisissez-le sous Vos propres paramètres, puis cliquez sur Appliquer. Les paramètres risqués sont d’abord expliqués."
 
 msgid "Too weak"
 msgstr "Trop faible"
@@ -5992,10 +5977,8 @@ msgstr ""
 "Saisissez votre nom complet. Votre nom d’utilisateur est créé à partir de "
 "celui-ci ; écrivez par-dessus pour le modifier."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Saisissez votre mot de passe, puis redémarrez. La correction prend effet au "
-"redémarrage."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Cliquez sur Appliquer et saisissez votre mot de passe. L’enregistrement prend environ une minute : ne redémarrez pas avant que Terminé s’affiche."
 
 msgid "USB drives and memory cards"
 msgstr "Clés USB et cartes mémoire"
@@ -7424,16 +7407,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name} : désactivé au prochain redémarrage."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name} : désactivé."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name} : activé au prochain redémarrage."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7620,10 +7595,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} n’est pas une application dans la liste de cet ordinateur."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} est ajouté à partir du prochain redémarrage."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} est réservé aux tests de Wheelhouse (Tester la restauration "
@@ -7636,10 +7607,6 @@ msgid ""
 msgstr ""
 "{setting} est défini par le système lui-même. Le modifier empêcherait "
 "l’ordinateur de démarrer."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} est retiré à partir du prochain redémarrage."
 
 #, python-brace-format
 msgid ""
@@ -9265,3 +9232,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Ajouter Webcam Control à Brave et Chrome, si vous le souhaitez"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Click Apply when you're ready."
+msgstr "Cliquez sur Appliquer quand tout est prêt."
+
+msgid "Don't restart until it says it's done."
+msgstr "Ne redémarrez pas avant que Terminé s’affiche."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Terminé. Votre modification prend effet au redémarrage."
+
+msgid "It didn't work"
+msgstr "Cela n’a pas fonctionné"
+
+msgid "Not saved yet"
+msgstr "Pas encore enregistré"
+
+msgid "Off after you restart."
+msgstr "Désactivé après le redémarrage."
+
+msgid "On after you restart."
+msgstr "Activé après le redémarrage."
+
+msgid "On now."
+msgstr "Activé maintenant."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Enregistrement de votre modification. Cela prend environ une minute."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Les paramètres du prochain démarrage ne correspondent pas à votre choix. Les interrupteurs montrent ce qui est utilisé actuellement."
+
+msgid "The switches show what the next start uses."
+msgstr "Les interrupteurs montrent ce que le prochain démarrage utilisera."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Quand Terminé s’affiche, cliquez sur Redémarrer maintenant. La correction prend effet au redémarrage."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Les options de démarrage s’enregistrent avec Appliquer et affichent leur progression"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Enregistré. L’ordinateur utilise déjà ces paramètres, aucun redémarrage n’est donc nécessaire."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "L’ordinateur démarre déjà avec {setting}."

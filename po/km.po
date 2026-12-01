@@ -1354,8 +1354,8 @@ msgstr "ប្លង់ផ្ទៃតុ"
 msgid "Details"
 msgstr "ព័ត៌មានលម្អិត"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "មិនបានជួយទេឬ? បិទវាម្ដងទៀត ហើយចាប់ផ្ដើមឡើងវិញ។"
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "មិនបានជួយទេឬ? បិទវា ចុច «អនុវត្ត» ហើយចាប់ផ្ដើមឡើងវិញនៅពេលវាបង្ហាញ «រួចរាល់»។"
 
 msgid "Disk"
 msgstr "ថាស"
@@ -3847,9 +3847,6 @@ msgstr ""
 "ហើយច្បាប់ចម្លងសាកល្បងត្រូវបានលុបចេញ។ នៅពេលចូល "
 "កំណត់ចំណាំមួយប្រាប់ថាការសាកល្បងបានដំណើរការ។"
 
-msgid "Restart to use the changes"
-msgstr "ចាប់ផ្ដើមឡើងវិញ ដើម្បីប្រើការផ្លាស់ប្ដូរ"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "ចាប់ផ្ដើមឡើងវិញ បន្ទាប់មកចូលដោយប្រើគណនីរបស់អ្នកពីក្រុមហ៊ុននោះ។"
 
@@ -4099,14 +4096,8 @@ msgstr "ការកំណត់មិនបានបើកទេ។"
 msgid "Settings put back"
 msgstr "បានដាក់ការកំណត់ត្រឡប់មកវិញ"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"ការកំណត់ដែលកុំព្យូទ័រប្រើពេលចាប់ផ្ដើម។ ការផ្លាស់ប្ដូរនីមួយៗបង្កើតកំណែថ្មី "
-"ហើយកំណែមុននៅជាកំណែបម្រុង។ ការផ្លាស់ប្ដូរសុំពាក្យសម្ងាត់អ្នកគ្រប់គ្រង "
-"ហើយមានប្រសិទ្ធភាពនៅពេលចាប់ផ្ដើមឡើងវិញលើកក្រោយ។"
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "ការកំណត់ដែលកុំព្យូទ័រប្រើពេលចាប់ផ្ដើម។ ជ្រើសរើសពួកវា រួចចុច «អនុវត្ត»។ ការរក្សាទុកចំណាយពេលប្រហែលមួយនាទី ហើយសុំពាក្យសម្ងាត់អ្នកគ្រប់គ្រង។ ការផ្លាស់ប្ដូរមានប្រសិទ្ធភាពនៅពេលចាប់ផ្ដើមឡើងវិញលើកក្រោយ ហើយកំណែមុននៅជាកំណែបម្រុង។"
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5596,12 +5587,8 @@ msgstr ""
 "ដើម្បីធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ៖ បើក Wheelhouse ផ្នែក ការធ្វើបច្ចុប្បន្នភាព "
 "«ការធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធ»។"
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"អ្នកជំនួយប្រាប់ឱ្យបន្ថែមការកំណត់មួយមែនទេ? វាយវានៅក្រោម "
-"«ការកំណត់ផ្ទាល់ខ្លួនរបស់អ្នក»។ ការកំណត់ដែលមានហានិភ័យត្រូវបានពន្យល់ជាមុន។"
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "អ្នកជំនួយប្រាប់ឱ្យបន្ថែមការកំណត់មួយមែនទេ? វាយវានៅក្រោម «ការកំណត់ផ្ទាល់ខ្លួនរបស់អ្នក» ហើយចុច «អនុវត្ត»។ ការកំណត់ដែលមានហានិភ័យត្រូវបានពន្យល់ជាមុន។"
 
 msgid "Too weak"
 msgstr "ខ្សោយពេក"
@@ -5736,10 +5723,8 @@ msgstr ""
 "វាយឈ្មោះពេញរបស់អ្នក។ ឈ្មោះអ្នកប្រើរបស់អ្នកត្រូវបានបង្កើតពីវា "
 "វាយជាន់ពីលើដើម្បីប្ដូរវា។"
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"វាយពាក្យសម្ងាត់របស់អ្នក រួចចាប់ផ្ដើមឡើងវិញ។ "
-"ការជួសជុលចាប់ផ្ដើមនៅពេលចាប់ផ្ដើមឡើងវិញ។"
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "ចុច «អនុវត្ត» ហើយវាយពាក្យសម្ងាត់របស់អ្នក។ ការរក្សាទុកចំណាយពេលប្រហែលមួយនាទី៖ កុំចាប់ផ្ដើមឡើងវិញរហូតទាល់តែវាបង្ហាញ «រួចរាល់»។"
 
 msgid "USB drives and memory cards"
 msgstr "ដ្រាយ USB និងកាតអង្គចងចាំ"
@@ -7137,16 +7122,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}៖ បិទចាប់ពីការចាប់ផ្ដើមឡើងវិញលើកក្រោយ។"
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}៖ បិទ។"
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}៖ បើកចាប់ពីការចាប់ផ្ដើមឡើងវិញលើកក្រោយ។"
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7328,10 +7305,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} មិនមែនជាកម្មវិធីនៅក្នុងបញ្ជីរបស់កុំព្យូទ័រនេះទេ។"
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} ត្រូវបានបន្ថែមចាប់ពីការចាប់ផ្ដើមឡើងវិញលើកក្រោយ។"
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} គឺសម្រាប់ការសាកល្បងផ្ទាល់ខ្លួនរបស់ Wheelhouse "
@@ -7344,10 +7317,6 @@ msgid ""
 msgstr ""
 "{setting} ត្រូវបានកំណត់ដោយប្រព័ន្ធខ្លួនឯង។ "
 "ការប្ដូរវានឹងធ្វើឱ្យកុំព្យូទ័រមិនចាប់ផ្ដើម។"
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} ត្រូវបានដកចេញចាប់ពីការចាប់ផ្ដើមឡើងវិញលើកក្រោយ។"
 
 #, python-brace-format
 msgid ""
@@ -8969,3 +8938,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "បន្ថែម Webcam Control ទៅ Brave និង Chrome ប្រសិនបើអ្នកចង់បាន"
+
+msgid "Apply"
+msgstr "អនុវត្ត"
+
+msgid "Click Apply when you're ready."
+msgstr "ចុច «អនុវត្ត» នៅពេលអ្នកត្រៀមខ្លួនហើយ។"
+
+msgid "Don't restart until it says it's done."
+msgstr "កុំចាប់ផ្ដើមឡើងវិញរហូតទាល់តែវាបង្ហាញ «រួចរាល់»។"
+
+msgid "Done. Your change starts when you restart."
+msgstr "រួចរាល់។ ការផ្លាស់ប្ដូររបស់អ្នកនឹងចាប់ផ្ដើមនៅពេលអ្នកចាប់ផ្ដើមឡើងវិញ។"
+
+msgid "It didn't work"
+msgstr "វាមិនបានដំណើរការទេ"
+
+msgid "Not saved yet"
+msgstr "មិនទាន់បានរក្សាទុកនៅឡើយ"
+
+msgid "Off after you restart."
+msgstr "បិទ បន្ទាប់ពីចាប់ផ្ដើមឡើងវិញ។"
+
+msgid "On after you restart."
+msgstr "បើក បន្ទាប់ពីចាប់ផ្ដើមឡើងវិញ។"
+
+msgid "On now."
+msgstr "បើកឥឡូវនេះ។"
+
+msgid "Saving your change. This takes about a minute."
+msgstr "កំពុងរក្សាទុកការផ្លាស់ប្ដូររបស់អ្នក។ វាចំណាយពេលប្រហែលមួយនាទី។"
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "ការកំណត់សម្រាប់ការចាប់ផ្ដើមលើកក្រោយមិនចេញមកដូចដែលបានជ្រើសរើសទេ។ កុងតាក់បង្ហាញអ្វីដែលវាប្រើឥឡូវនេះ។"
+
+msgid "The switches show what the next start uses."
+msgstr "កុងតាក់បង្ហាញអ្វីដែលការចាប់ផ្ដើមលើកក្រោយនឹងប្រើ។"
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "នៅពេលវាបង្ហាញ «រួចរាល់» ចុច «ចាប់ផ្ដើមឡើងវិញឥឡូវនេះ»។ ការជួសជុលចាប់ផ្ដើមនៅពេលចាប់ផ្ដើមឡើងវិញ។"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "ជម្រើសចាប់ផ្ដើមរក្សាទុកដោយ «អនុវត្ត» ហើយបង្ហាញវឌ្ឍនភាពរបស់វា"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "បានរក្សាទុក។ កុំព្យូទ័រកំពុងប្រើការកំណត់ទាំងនេះរួចហើយ ដូច្នេះមិនចាំបាច់ចាប់ផ្ដើមឡើងវិញទេ។"
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "កុំព្យូទ័រចាប់ផ្ដើមដោយ {setting} រួចហើយ។"

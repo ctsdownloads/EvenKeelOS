@@ -1367,8 +1367,8 @@ msgstr "Skrivbordslayout"
 msgid "Details"
 msgstr "Detaljer"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Hjälpte det inte? Stäng av den igen och starta om."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Hjälpte det inte? Stäng av den, klicka på Verkställ och starta om när det står Klart."
 
 msgid "Disk"
 msgstr "Disk"
@@ -3846,9 +3846,6 @@ msgstr ""
 "Starta om nu: datorn startar om på den här versionen igen, och testkopian tas"
 " bort. Vid inloggning talar ett meddelande om att testet fungerade."
 
-msgid "Restart to use the changes"
-msgstr "Starta om för att använda ändringarna"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Starta om och logga sedan in med ditt konto hos det företaget."
 
@@ -4098,14 +4095,8 @@ msgstr "Inställningar öppnades inte."
 msgid "Settings put back"
 msgstr "Inställningar lades tillbaka"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Inställningar som datorn startar med. Varje ändring skapar en ny version, och"
-" den föregående finns kvar som reserv. Ändringar kräver ett "
-"administratörslösenord och börjar gälla vid nästa omstart."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Inställningar som datorn startar med. Välj dem och klicka sedan på Verkställ. Det tar ungefär en minut att spara och kräver ett administratörslösenord; ändringen börjar gälla vid nästa omstart, och den tidigare versionen finns kvar som reserv."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5597,12 +5588,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 "För att uppdatera nu: öppna Wheelhouse, Uppdateringar, Systemuppdatering."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Har en hjälpare bett dig lägga till en inställning? Skriv den under Dina egna"
-" inställningar. Riskfyllda förklaras först."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Har en hjälpare bett dig lägga till en inställning? Skriv den under Dina egna inställningar och klicka sedan på Verkställ. Riskfyllda förklaras först."
 
 msgid "Too weak"
 msgstr "För svagt"
@@ -5740,10 +5727,8 @@ msgstr ""
 "Skriv ditt fullständiga namn. Ditt användarnamn skapas av det; skriv över det"
 " för att ändra det."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Skriv ditt lösenord och starta sedan om. Lösningen börjar gälla vid "
-"omstarten."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Klicka på Verkställ och skriv ditt lösenord. Det tar ungefär en minut att spara: starta inte om förrän det står Klart."
 
 msgid "USB drives and memory cards"
 msgstr "USB-enheter och minneskort"
@@ -7134,16 +7119,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: av från nästa omstart."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: av."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: på från nästa omstart."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7329,10 +7306,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} är inte ett program i den här datorns lista."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} läggs till från nästa omstart."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} är till för Wheelhouses egna tester (Testa automatisk "
@@ -7345,10 +7318,6 @@ msgid ""
 msgstr ""
 "{setting} ställs in av systemet självt. Att ändra den skulle hindra datorn "
 "från att starta."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} tas bort från och med nästa omstart."
 
 #, python-brace-format
 msgid ""
@@ -9011,3 +8980,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Lägg till Webcam Control i Brave och Chrome, om du vill"
+
+msgid "Apply"
+msgstr "Verkställ"
+
+msgid "Click Apply when you're ready."
+msgstr "Klicka på Verkställ när du är redo."
+
+msgid "Don't restart until it says it's done."
+msgstr "Starta inte om förrän det står att det är klart."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Klart. Din ändring börjar gälla när du startar om."
+
+msgid "It didn't work"
+msgstr "Det fungerade inte"
+
+msgid "Not saved yet"
+msgstr "Inte sparat än"
+
+msgid "Off after you restart."
+msgstr "Av efter omstart."
+
+msgid "On after you restart."
+msgstr "På efter omstart."
+
+msgid "On now."
+msgstr "På nu."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Sparar din ändring. Det tar ungefär en minut."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Inställningarna för nästa start blev inte som du valde. Reglagen visar vad som används nu."
+
+msgid "The switches show what the next start uses."
+msgstr "Reglagen visar vad nästa start använder."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "När det står Klart, klicka på Starta om nu. Lösningen börjar gälla vid omstarten."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Startalternativ sparas med Verkställ och visar förloppet"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Sparat. Datorn använder redan de här inställningarna, så ingen omstart behövs."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Datorn startar redan med {setting}."

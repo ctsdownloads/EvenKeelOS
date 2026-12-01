@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-01 06:42+0000\n"
+"POT-Creation-Date: 2026-12-01 07:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -543,6 +543,9 @@ msgid ""
 "light for the time of day"
 msgstr ""
 
+msgid "Apply"
+msgstr ""
+
 msgid "Apps"
 msgstr ""
 
@@ -977,6 +980,14 @@ msgid ""
 "and write if the other computer should save there too."
 msgstr ""
 
+msgid ""
+"Click Apply and type your password. Saving takes about a minute: don't "
+"restart until it says Done."
+msgstr ""
+
+msgid "Click Apply when you're ready."
+msgstr ""
+
 msgid "Click Apply, then Keep Changes if it looks right."
 msgstr ""
 
@@ -1283,7 +1294,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-msgid "Didn't help? Turn it off again, and restart."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
 msgstr ""
 
 msgid "Disk"
@@ -1315,6 +1326,9 @@ msgid ""
 msgstr ""
 
 msgid "Don't encrypt"
+msgstr ""
+
+msgid "Don't restart until it says it's done."
 msgstr ""
 
 msgid "Don't show again"
@@ -1349,6 +1363,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Done. The version from {date} starts at your next restart."
+msgstr ""
+
+msgid "Done. Your change starts when you restart."
 msgstr ""
 
 msgid "Done. Your computer keeps the version it has now."
@@ -2135,6 +2152,9 @@ msgstr ""
 msgid "It could not reach the internet. Check the connection, then try again."
 msgstr ""
 
+msgid "It didn't work"
+msgstr ""
+
 msgid "It didn't work, and nothing was changed."
 msgstr ""
 
@@ -2710,6 +2730,9 @@ msgstr ""
 msgid "Not put back (open their files again to install them): {apps}."
 msgstr ""
 
+msgid "Not saved yet"
+msgstr ""
+
 #, python-brace-format
 msgid "Not saved: {problem}"
 msgstr ""
@@ -2792,6 +2815,9 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
+msgid "Off after you restart."
+msgstr ""
+
 #. Translators: {place} is a phrase such as "a Work network" or "a Public place".
 #, python-brace-format
 msgid "Off here: {name} is {place}."
@@ -2828,6 +2854,12 @@ msgstr ""
 msgid ""
 "On a Windows PC: File Explorer, Network. The Windows PC's own network must "
 "be set to Private."
+msgstr ""
+
+msgid "On after you restart."
+msgstr ""
+
+msgid "On now."
 msgstr ""
 
 msgid ""
@@ -3586,9 +3618,6 @@ msgid ""
 "is removed. At login, a note says the test worked."
 msgstr ""
 
-msgid "Restart to use the changes"
-msgstr ""
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 
@@ -3688,6 +3717,10 @@ msgstr ""
 msgid "Saved on {stick} as {name}. You can take the stick out now."
 msgstr ""
 
+msgid ""
+"Saved. The computer already uses these settings, so no restart is needed."
+msgstr ""
+
 #. Translators: Webcam Control, in the browser. At the bottom of the popup. Keep the site names as they are.
 msgid ""
 "Saved. Works in Google Meet, Zoom, Teams, Jitsi, Webex and other meeting "
@@ -3701,6 +3734,9 @@ msgid ""
 "Email it to your helper: attach it like any other file.\n"
 "\n"
 "Recommended: Show the file, to see where it is. Or Close."
+msgstr ""
+
+msgid "Saving your change. This takes about a minute."
 msgstr ""
 
 msgid ""
@@ -3828,9 +3864,9 @@ msgid "Settings put back"
 msgstr ""
 
 msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
+"Settings the computer starts with. Pick them, then click Apply. Saving takes "
+"about a minute and asks for an administrator password; the change starts at "
+"the next restart, and the version before stays as the fallback."
 msgstr ""
 
 msgid "Settings with quotes or spaces in their value can't be added here."
@@ -4373,6 +4409,10 @@ msgstr ""
 msgid "The codecs weren't removed."
 msgstr ""
 
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr ""
+
 msgid "The computer didn't restart. Save your work and restart it yourself."
 msgstr ""
 
@@ -4624,6 +4664,11 @@ msgstr ""
 msgid "The next start uses: {settings}"
 msgstr ""
 
+msgid ""
+"The next start's settings didn't come out as picked. The switches show what "
+"it uses now."
+msgstr ""
+
 msgid "The one-time setup window is already closed."
 msgstr ""
 
@@ -4713,6 +4758,9 @@ msgid "The sun doesn't set or rise here today, so it's dark until it rises."
 msgstr ""
 
 msgid "The sun doesn't set or rise here today, so it's light until it sets."
+msgstr ""
+
+msgid "The switches show what the next start uses."
 msgstr ""
 
 msgid "The system core crashed (a protection fault)"
@@ -5110,8 +5158,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 
 msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
+"Told to add a setting by a helper? Type it under Your own settings, then "
+"click Apply. Risky ones are explained first."
 msgstr ""
 
 #. Translators: how strong a typed password is, from worst to best
@@ -5235,9 +5283,6 @@ msgstr ""
 msgid ""
 "Type your full name. Your user name is made from it; type over it to change "
 "it."
-msgstr ""
-
-msgid "Type your password, then restart. The fix starts at the restart."
 msgstr ""
 
 msgid "USB drives and memory cards"
@@ -5623,6 +5668,9 @@ msgid "What's different"
 msgstr ""
 
 msgid "Wheelhouse"
+msgstr ""
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
 msgstr ""
 
 msgid "When neither of the two above is enough"
@@ -7196,15 +7244,7 @@ msgid "{name}, {size}"
 msgstr ""
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr ""
-
-#, python-brace-format
 msgid "{name}: off."
-msgstr ""
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
 msgstr ""
 
 #, python-brace-format
@@ -7379,10 +7419,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr ""
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr ""
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 
@@ -7390,10 +7426,6 @@ msgstr ""
 msgid ""
 "{setting} is set by the system itself. Changing it would stop the computer "
 "starting."
-msgstr ""
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
 msgstr ""
 
 #, python-brace-format
@@ -7981,4 +8013,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
 msgstr ""

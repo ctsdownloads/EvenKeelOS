@@ -1367,8 +1367,8 @@ msgstr "Rozloženie pracovnej plochy"
 msgid "Details"
 msgstr "Podrobnosti"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Nepomohlo to? Znova to vypnite a reštartujte."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Nepomohlo to? Vypnite to, kliknite na Použiť a keď sa zobrazí Hotovo, reštartujte."
 
 msgid "Disk"
 msgstr "Disk"
@@ -3869,9 +3869,6 @@ msgstr ""
 "Reštartovať teraz: počítač sa reštartuje späť na túto verziu a testovacia "
 "kópia sa odstráni. Pri prihlásení sa zobrazí poznámka, že test fungoval."
 
-msgid "Restart to use the changes"
-msgstr "Reštartujte, aby sa zmeny prejavili"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Reštartujte a potom sa prihláste svojím účtom od tejto spoločnosti."
 
@@ -4126,14 +4123,8 @@ msgstr "Nastavenia sa neotvorili."
 msgid "Settings put back"
 msgstr "Nastavenia boli obnovené"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Nastavenia, s ktorými sa počítač spúšťa. Každou zmenou vznikne nová verzia a "
-"tá predchádzajúca zostane ako záložná. Zmeny si vyžadujú heslo správcu a "
-"začnú platiť po ďalšom reštarte."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Nastavenia, s ktorými sa počítač spúšťa. Vyberte ich a potom kliknite na Použiť. Ukladanie trvá asi minútu a vyžaduje heslo správcu; zmena sa spustí pri ďalšom reštarte a predchádzajúca verzia zostane ako záložná."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5653,12 +5644,8 @@ msgstr ""
 "Ak chcete aktualizovať hneď teraz: otvorte Wheelhouse, Aktualizácie, "
 "Aktualizácia systému."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Pomocník vám povedal, aby ste pridali nastavenie? Zadajte ho v časti Vaše "
-"vlastné nastavenia. Riskantné nastavenia sa najprv vysvetlia."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Pomocník vám povedal, aby ste pridali nastavenie? Zadajte ho v časti Vaše vlastné nastavenia a potom kliknite na Použiť. Riskantné nastavenia sa najprv vysvetlia."
 
 msgid "Too weak"
 msgstr "Príliš slabé"
@@ -5796,8 +5783,8 @@ msgstr ""
 "Zadajte svoje celé meno. Z neho sa vytvorí vaše používateľské meno; prepíšte "
 "ho, ak ho chcete zmeniť."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "Zadajte svoje heslo a potom reštartujte. Oprava sa spustí po reštarte."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Kliknite na Použiť a zadajte svoje heslo. Ukladanie trvá asi minútu: nereštartujte, kým sa nezobrazí Hotovo."
 
 msgid "USB drives and memory cards"
 msgstr "USB kľúče a pamäťové karty"
@@ -7196,16 +7183,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: vypnuté od ďalšieho reštartu."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: vypnuté."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: zapnuté od ďalšieho reštartu."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7395,10 +7374,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} nie je aplikácia v zozname tohto počítača."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} sa pridá po ďalšom reštarte."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} je určené pre vlastné testy Wheelhouse (Otestovať automatický "
@@ -7411,10 +7386,6 @@ msgid ""
 msgstr ""
 "{setting} nastavuje samotný systém. Jeho zmenou by sa počítač prestal "
 "spúšťať."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} sa odstráni pri ďalšom reštarte."
 
 #, python-brace-format
 msgid ""
@@ -9081,3 +9052,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Pridať Webcam Control do Brave a Chrome, ak chcete"
+
+msgid "Apply"
+msgstr "Použiť"
+
+msgid "Click Apply when you're ready."
+msgstr "Keď budete pripravení, kliknite na Použiť."
+
+msgid "Don't restart until it says it's done."
+msgstr "Nereštartujte, kým sa nezobrazí, že je hotovo."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Hotovo. Vaša zmena sa spustí po reštarte."
+
+msgid "It didn't work"
+msgstr "Nefungovalo to"
+
+msgid "Not saved yet"
+msgstr "Zatiaľ neuložené"
+
+msgid "Off after you restart."
+msgstr "Po reštarte bude vypnuté."
+
+msgid "On after you restart."
+msgstr "Po reštarte bude zapnuté."
+
+msgid "On now."
+msgstr "Teraz zapnuté."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Ukladá sa vaša zmena. Trvá to asi minútu."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Nastavenia pre ďalšie spustenie nevyšli tak, ako ste ich vybrali. Prepínače ukazujú, čo sa používa teraz."
+
+msgid "The switches show what the next start uses."
+msgstr "Prepínače ukazujú, čo sa použije pri ďalšom spustení."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Keď sa zobrazí Hotovo, kliknite na Reštartovať teraz. Oprava sa spustí po reštarte."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Možnosti spustenia sa ukladajú tlačidlom Použiť a zobrazujú priebeh"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Uložené. Počítač už tieto nastavenia používa, takže reštart nie je potrebný."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Počítač sa už spúšťa s {setting}."

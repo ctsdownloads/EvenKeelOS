@@ -1359,8 +1359,8 @@ msgstr "डेस्कटप लेआउट"
 msgid "Details"
 msgstr "विवरणहरू"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "काम भएन? यसलाई फेरि बन्द गर्नुहोस्, र रिस्टार्ट गर्नुहोस्।"
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "काम भएन? यसलाई बन्द गर्नुहोस्, लागू गर्नुहोस् क्लिक गर्नुहोस्, र भयो भनेर देखिएपछि रिस्टार्ट गर्नुहोस्।"
 
 msgid "Disk"
 msgstr "डिस्क"
@@ -3878,9 +3878,6 @@ msgstr ""
 "अहिले रिस्टार्ट गर्नुहोस्: कम्प्युटर फेरि यही संस्करणमा रिस्टार्ट हुन्छ, र "
 "परीक्षण प्रतिलिपि हटाइन्छ। लगइन गर्दा, एउटा सन्देशले परीक्षण सफल भएको बताउँछ।"
 
-msgid "Restart to use the changes"
-msgstr "परिवर्तनहरू प्रयोग गर्न रिस्टार्ट गर्नुहोस्"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "रिस्टार्ट गर्नुहोस्, त्यसपछि त्यो कम्पनीको आफ्नो खाताबाट साइन इन गर्नुहोस्।"
@@ -4136,14 +4133,8 @@ msgstr "सेटिङ खुलेन।"
 msgid "Settings put back"
 msgstr "सेटिङहरू फेरि राखियो"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"कम्प्युटर सुरु हुँदा प्रयोग हुने सेटिङहरू। प्रत्येक परिवर्तनले नयाँ संस्करण "
-"बनाउँछ, र अघिल्लो संस्करण जगेडाको रूपमा रहन्छ। परिवर्तन गर्दा प्रशासक पासवर्ड"
-" माग्छ र ती अर्को रिस्टार्टमा सुरु हुन्छन्।"
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "कम्प्युटर सुरु हुँदा प्रयोग हुने सेटिङहरू। तिनलाई छान्नुहोस्, त्यसपछि लागू गर्नुहोस् क्लिक गर्नुहोस्। सेभ गर्न करिब एक मिनेट लाग्छ र प्रशासक पासवर्ड माग्छ; परिवर्तन अर्को रिस्टार्टमा सुरु हुन्छ, र अघिल्लो संस्करण जगेडाको रूपमा रहन्छ।"
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5645,12 +5636,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "अहिले अपडेट गर्न: Wheelhouse, अपडेटहरू, ‘सिस्टम अपडेट’ खोल्नुहोस्।"
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"सहयोगीले कुनै सेटिङ थप्न भन्नुभयो? त्यसलाई ‘तपाईंका आफ्नै सेटिङहरू’ अन्तर्गत "
-"टाइप गर्नुहोस्। जोखिमपूर्ण सेटिङहरूबारे पहिले बुझाइन्छ।"
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "सहयोगीले कुनै सेटिङ थप्न भन्नुभयो? त्यसलाई ‘तपाईंका आफ्नै सेटिङहरू’ अन्तर्गत टाइप गर्नुहोस्, त्यसपछि लागू गर्नुहोस् मा क्लिक गर्नुहोस्। जोखिमपूर्ण सेटिङहरूबारे पहिले बुझाइन्छ।"
 
 msgid "Too weak"
 msgstr "धेरै कमजोर"
@@ -5790,10 +5777,8 @@ msgstr ""
 "आफ्नो पूरा नाम टाइप गर्नुहोस्। तपाईंको प्रयोगकर्ता नाम यसबाट बनाइएको छ; यसलाई"
 " परिवर्तन गर्न यसमाथि टाइप गर्नुहोस्।"
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"आफ्नो पासवर्ड टाइप गर्नुहोस्, त्यसपछि रिस्टार्ट गर्नुहोस्। समाधान "
-"रिस्टार्टपछि लागू हुन्छ।"
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "लागू गर्नुहोस् क्लिक गर्नुहोस् र आफ्नो पासवर्ड टाइप गर्नुहोस्। सेभ गर्न करिब एक मिनेट लाग्छ: भयो भनेर नदेखिएसम्म रिस्टार्ट नगर्नुहोस्।"
 
 msgid "USB drives and memory cards"
 msgstr "USB ड्राइभहरू र मेमोरी कार्डहरू"
@@ -7188,16 +7173,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: अर्को रिस्टार्टदेखि बन्द हुनेछ।"
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: बन्द।"
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: अर्को रिस्टार्टदेखि चालू हुनेछ।"
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7383,10 +7360,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} यो कम्प्युटरको सूचीमा रहेको कुनै एप होइन।"
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} अर्को रिस्टार्टदेखि थपिन्छ।"
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} Wheelhouse को आफ्नै परीक्षणहरूका लागि हो (स्वचालित रोलब्याक परीक्षण"
@@ -7399,10 +7372,6 @@ msgid ""
 msgstr ""
 "{setting} सिस्टमले आफैँ सेट गर्छ। यसलाई परिवर्तन गर्दा कम्प्युटर सुरु हुनबाट "
 "रोकिनेछ।"
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} अर्को रिस्टार्टदेखि हटाइन्छ।"
 
 #, python-brace-format
 msgid ""
@@ -9066,3 +9035,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Brave र Chrome मा Webcam Control थप्नुहोस्, तपाईंलाई चाहिएमा"
+
+msgid "Apply"
+msgstr "लागू गर्नुहोस्"
+
+msgid "Click Apply when you're ready."
+msgstr "तयार भएपछि लागू गर्नुहोस् क्लिक गर्नुहोस्।"
+
+msgid "Don't restart until it says it's done."
+msgstr "भयो भनेर नदेखिएसम्म रिस्टार्ट नगर्नुहोस्।"
+
+msgid "Done. Your change starts when you restart."
+msgstr "भयो। तपाईंको परिवर्तन रिस्टार्ट गरेपछि सुरु हुन्छ।"
+
+msgid "It didn't work"
+msgstr "काम भएन"
+
+msgid "Not saved yet"
+msgstr "अझै सेभ गरिएको छैन"
+
+msgid "Off after you restart."
+msgstr "रिस्टार्टपछि बन्द हुन्छ।"
+
+msgid "On after you restart."
+msgstr "रिस्टार्टपछि चालु हुन्छ।"
+
+msgid "On now."
+msgstr "अहिले चालु छ।"
+
+msgid "Saving your change. This takes about a minute."
+msgstr "तपाईंको परिवर्तन सेभ हुँदै छ। यसमा करिब एक मिनेट लाग्छ।"
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "अर्को सुरुवातका सेटिङहरू छानेजस्तो भएनन्। स्विचहरूले अहिले प्रयोगमा रहेको देखाउँछन्।"
+
+msgid "The switches show what the next start uses."
+msgstr "स्विचहरूले अर्को सुरुवातमा प्रयोग हुने कुरा देखाउँछन्।"
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "भयो भनेर देखिएपछि अहिले रिस्टार्ट गर्नुहोस् क्लिक गर्नुहोस्। समाधान रिस्टार्टपछि लागू हुन्छ।"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "बुट विकल्पहरू लागू गर्नुहोस् थिचेपछि सेभ हुन्छन् र प्रगति देखाउँछन्"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "सुरक्षित गरियो। कम्प्युटरले यी सेटिङहरू पहिल्यै प्रयोग गरिरहेको छ, त्यसैले रिस्टार्ट गर्नुपर्दैन।"
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "कम्प्युटर पहिल्यै {setting} सँग सुरु हुन्छ।"

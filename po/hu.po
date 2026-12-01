@@ -1394,8 +1394,8 @@ msgstr "Asztali elrendezés"
 msgid "Details"
 msgstr "Részletek"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Nem segített? Kapcsolja ki újra, és indítsa újra a gépet."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Nem segített? Kapcsolja ki, kattintson az „Alkalmaz” gombra, és indítsa újra a gépet, ha megjelenik a „Kész” üzenet."
 
 msgid "Disk"
 msgstr "Lemez"
@@ -3971,9 +3971,6 @@ msgstr ""
 "Újraindítás most: a számítógép ezzel a verzióval indul újra, a tesztmásolat "
 "pedig törlődik. Bejelentkezéskor egy üzenet jelzi, hogy a teszt sikerült."
 
-msgid "Restart to use the changes"
-msgstr "Indítsa újra a gépet a módosítások alkalmazásához"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Indítsa újra a gépet, majd jelentkezzen be az adott céghez tartozó fiókjával."
@@ -4234,15 +4231,8 @@ msgstr "A Beállítások nem nyílt meg."
 msgid "Settings put back"
 msgstr "Beállítások visszaállítva"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Azok a beállítások, amelyekkel a számítógép elindul. Minden módosítás új "
-"verziót hoz létre, az előző pedig tartalékként megmarad. A módosításokhoz "
-"rendszergazdai jelszóra van szükség, és a következő újraindításkor lépnek "
-"érvénybe."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Azok a beállítások, amelyekkel a számítógép elindul. Válassza ki őket, majd kattintson az „Alkalmaz” gombra. A mentés körülbelül egy percig tart, és rendszergazdai jelszót kér; a módosítás a következő újraindításkor lép életbe, az előző verzió pedig tartalékként megmarad."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5775,12 +5765,8 @@ msgstr ""
 "Ha most szeretne frissíteni: nyissa meg a következőt: Wheelhouse, "
 "Frissítések, Rendszerfrissítés."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Egy segítő azt mondta, hogy adjon hozzá egy beállítást? Írja be a Saját "
-"beállítások részbe. A kockázatosakat előbb elmagyarázza."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Egy segítő azt mondta, hogy adjon hozzá egy beállítást? Írja be a Saját beállítások részbe, majd kattintson az „Alkalmaz” gombra. A kockázatosakat előbb elmagyarázza."
 
 msgid "Too weak"
 msgstr "Túl gyenge"
@@ -5918,10 +5904,8 @@ msgstr ""
 "Írja be a teljes nevét. Ebből készül a felhasználóneve; a módosításához írja "
 "felül."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Írja be a jelszavát, majd indítsa újra a gépet. A javítás az újraindításkor "
-"lép életbe."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Kattintson az „Alkalmaz” gombra, és írja be a jelszavát. A mentés körülbelül egy percig tart: ne indítsa újra a gépet, amíg a „Kész” üzenet meg nem jelenik."
 
 msgid "USB drives and memory cards"
 msgstr "USB-meghajtók és memóriakártyák"
@@ -7315,16 +7299,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: a következő újraindítástól kikapcsolva."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: ki van kapcsolva."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: a következő újraindítástól bekapcsolva."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7512,10 +7488,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "A(z) {service} nem szerepel a számítógép alkalmazáslistáján."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "A(z) {settings} a következő újraindítástól hozzáadódik."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "A(z) {setting} a Wheelhouse saját tesztjeihez való (Automatikus visszaállítás"
@@ -7528,10 +7500,6 @@ msgid ""
 msgstr ""
 "A(z) {setting} értékét maga a rendszer állítja be. Módosítása esetén a "
 "számítógép nem indulna el."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "A(z) {setting} a következő újraindítástól kikerül."
 
 #, python-brace-format
 msgid ""
@@ -9160,3 +9128,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Webcam Control hozzáadása a Brave és a Chrome böngészőhöz, ha szeretné"
+
+msgid "Apply"
+msgstr "Alkalmaz"
+
+msgid "Click Apply when you're ready."
+msgstr "Kattintson az „Alkalmaz” gombra, ha készen áll."
+
+msgid "Don't restart until it says it's done."
+msgstr "Ne indítsa újra a gépet, amíg a „Kész” üzenet meg nem jelenik."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Kész. A módosítás az újraindításkor lép életbe."
+
+msgid "It didn't work"
+msgstr "Nem sikerült"
+
+msgid "Not saved yet"
+msgstr "Még nincs mentve"
+
+msgid "Off after you restart."
+msgstr "Kikapcsolva az újraindítás után."
+
+msgid "On after you restart."
+msgstr "Bekapcsolva az újraindítás után."
+
+msgid "On now."
+msgstr "Most be van kapcsolva."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "A módosítás mentése folyamatban. Ez körülbelül egy percig tart."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "A következő indítás beállításai nem a kiválasztott módon alakultak. A kapcsolók azt mutatják, amit most használ."
+
+msgid "The switches show what the next start uses."
+msgstr "A kapcsolók azt mutatják, amit a következő indítás használni fog."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Amikor megjelenik a „Kész” üzenet, kattintson az „Újraindítás most” gombra. A javítás az újraindításkor lép életbe."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "A rendszerindítási beállítások az „Alkalmaz” gombbal menthetők, és mutatják az előrehaladásukat"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Mentve. A számítógép már ezeket a beállításokat használja, ezért nincs szükség újraindításra."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "A számítógép már a(z) {setting} beállítással indul."

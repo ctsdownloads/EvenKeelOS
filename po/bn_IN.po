@@ -1359,8 +1359,8 @@ msgstr "ডেস্কটপ লেআউট"
 msgid "Details"
 msgstr "বিশদ বিবরণ"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "কাজ হয়নি? এটি আবার বন্ধ করুন, তারপর রিস্টার্ট করুন।"
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "কাজ হয়নি? এটি বন্ধ করুন, ‘প্রয়োগ করুন’-এ ক্লিক করুন, তারপর ‘হয়ে গেছে’ দেখালে রিস্টার্ট করুন।"
 
 msgid "Disk"
 msgstr "ডিস্ক"
@@ -3847,9 +3847,6 @@ msgstr ""
 "এখনই রিস্টার্ট করুন: কম্পিউটার আবার এই ভার্সনে রিস্টার্ট হবে, এবং টেস্ট কপিটি"
 " সরিয়ে ফেলা হবে। লগ ইন করলে একটি বার্তা জানাবে যে টেস্টটি কাজ করেছে।"
 
-msgid "Restart to use the changes"
-msgstr "পরিবর্তনগুলি কার্যকর করতে রিস্টার্ট করুন"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "রিস্টার্ট করুন, তারপর সেই কোম্পানির আপনার অ্যাকাউন্ট দিয়ে সাইন ইন করুন।"
@@ -4102,14 +4099,8 @@ msgstr "সেটিংস খোলা যায়নি।"
 msgid "Settings put back"
 msgstr "সেটিংস আগের অবস্থায় ফিরিয়ে দেওয়া হয়েছে"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"কম্পিউটার যে সেটিংস নিয়ে চালু হয়। প্রতিটি পরিবর্তনে একটি নতুন ভার্সন তৈরি "
-"হয়, এবং আগেরটি বিকল্প হিসেবে থেকে যায়। পরিবর্তন করতে অ্যাডমিনিস্ট্রেটরের "
-"পাসওয়ার্ড লাগে, এবং সেগুলি পরের বার রিস্টার্ট করলে কার্যকর হয়।"
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "কম্পিউটার যে সেটিংস নিয়ে চালু হয়। সেগুলো বেছে নিন, তারপর ‘প্রয়োগ করুন’-এ ক্লিক করুন। সেভ হতে প্রায় এক মিনিট লাগে এবং অ্যাডমিনিস্ট্রেটরের পাসওয়ার্ড লাগে; পরিবর্তনটি পরের বার রিস্টার্ট করলে কার্যকর হয়, আর আগের ভার্সনটি বিকল্প হিসেবে থেকে যায়।"
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5602,12 +5593,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "এখনই আপডেট করতে: Wheelhouse খুলুন, আপডেটগুলি, সিস্টেম আপডেট।"
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"সহায়ক কোনও সেটিং যোগ করতে বলেছেন? ‘আপনার নিজস্ব সেটিংস’-এর নিচে এটি লিখুন। "
-"ঝুঁকিপূর্ণগুলো আগে ব্যাখ্যা করা হয়।"
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "সহায়ক কোনও সেটিং যোগ করতে বলেছেন? ‘আপনার নিজস্ব সেটিংস’-এর নিচে এটি লিখুন, তারপর ‘প্রয়োগ করুন’-এ ক্লিক করুন। ঝুঁকিপূর্ণগুলো আগে ব্যাখ্যা করা হয়।"
 
 msgid "Too weak"
 msgstr "খুব দুর্বল"
@@ -5745,10 +5732,8 @@ msgstr ""
 "আপনার পুরো নাম লিখুন। এটি থেকে আপনার ব্যবহারকারীর নাম তৈরি হয়; বদলাতে এর উপর"
 " লিখুন।"
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"আপনার পাসওয়ার্ড লিখুন, তারপর রিস্টার্ট করুন। রিস্টার্টের সময় সমাধানটি চালু "
-"হয়।"
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "‘প্রয়োগ করুন’-এ ক্লিক করে আপনার পাসওয়ার্ড লিখুন। সেভ হতে প্রায় এক মিনিট লাগে: ‘হয়ে গেছে’ না দেখানো পর্যন্ত রিস্টার্ট করবেন না।"
 
 msgid "USB drives and memory cards"
 msgstr "USB ড্রাইভ এবং মেমরি কার্ড"
@@ -7148,16 +7133,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: পরের রিস্টার্ট থেকে বন্ধ।"
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: বন্ধ।"
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: পরের রিস্টার্ট থেকে চালু।"
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7343,10 +7320,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} এই কম্পিউটারের তালিকায় থাকা কোনও অ্যাপ নয়।"
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "পরের রিস্টার্ট থেকে {settings} যোগ করা হবে।"
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} Wheelhouse-এর নিজস্ব টেস্টের জন্য (স্বয়ংক্রিয় রোলব্যাক পরীক্ষা "
@@ -7358,10 +7331,6 @@ msgid ""
 "starting."
 msgstr ""
 "{setting} সিস্টেম নিজেই সেট করে। এটা পরিবর্তন করলে কম্পিউটার আর চালু হবে না।"
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "পরের রিস্টার্ট থেকে {setting} বাদ দেওয়া হবে।"
 
 #, python-brace-format
 msgid ""
@@ -9022,3 +8991,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Brave ও Chrome-এ Webcam Control যোগ করুন, যদি আপনি চান"
+
+msgid "Apply"
+msgstr "প্রয়োগ করুন"
+
+msgid "Click Apply when you're ready."
+msgstr "তৈরি হলে ‘প্রয়োগ করুন’-এ ক্লিক করুন।"
+
+msgid "Don't restart until it says it's done."
+msgstr "‘হয়ে গেছে’ না দেখানো পর্যন্ত রিস্টার্ট করবেন না।"
+
+msgid "Done. Your change starts when you restart."
+msgstr "হয়ে গেছে। রিস্টার্ট করলে আপনার পরিবর্তনটি চালু হবে।"
+
+msgid "It didn't work"
+msgstr "কাজ হয়নি"
+
+msgid "Not saved yet"
+msgstr "এখনও সেভ হয়নি"
+
+msgid "Off after you restart."
+msgstr "রিস্টার্টের পর বন্ধ থাকবে।"
+
+msgid "On after you restart."
+msgstr "রিস্টার্টের পর চালু থাকবে।"
+
+msgid "On now."
+msgstr "এখন চালু আছে।"
+
+msgid "Saving your change. This takes about a minute."
+msgstr "আপনার পরিবর্তন সেভ করা হচ্ছে। এতে প্রায় এক মিনিট লাগে।"
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "পরের বার চালুর সেটিংস বেছে নেওয়া অনুযায়ী হয়নি। সুইচগুলো এখন যা ব্যবহার হচ্ছে তা দেখায়।"
+
+msgid "The switches show what the next start uses."
+msgstr "সুইচগুলো পরের বার চালুর সময় যা ব্যবহার হবে তা দেখায়।"
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "‘হয়ে গেছে’ দেখালে ‘এখনই রিস্টার্ট করুন’-এ ক্লিক করুন। রিস্টার্টের সময় সমাধানটি চালু হয়।"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "বুট বিকল্পগুলি ‘প্রয়োগ করুন’ দিয়ে সেভ হয় এবং অগ্রগতি দেখায়"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "সংরক্ষণ হয়েছে। কম্পিউটার ইতিমধ্যে এই সেটিংসগুলো ব্যবহার করছে, তাই রিস্টার্টের প্রয়োজন নেই।"
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "কম্পিউটার ইতিমধ্যে {setting} নিয়ে চালু হয়।"

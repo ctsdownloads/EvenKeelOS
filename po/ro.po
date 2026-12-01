@@ -1382,8 +1382,8 @@ msgstr "Dispunerea desktopului"
 msgid "Details"
 msgstr "Detalii"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Nu a funcționat? Dezactivează-l din nou și repornește."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Nu a funcționat? Dezactivează-l, dă clic pe Aplică și repornește când apare Gata."
 
 msgid "Disk"
 msgstr "Disc"
@@ -3921,9 +3921,6 @@ msgstr ""
 "copia de test este eliminată. La autentificare, un mesaj spune că testul a "
 "funcționat."
 
-msgid "Restart to use the changes"
-msgstr "Repornește ca să aplici schimbările"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Repornește, apoi autentifică-te cu contul tău de la acea companie."
 
@@ -4177,14 +4174,8 @@ msgstr "Preferințe nu s-a deschis."
 msgid "Settings put back"
 msgstr "Setări puse la loc"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Setările cu care pornește calculatorul. Fiecare schimbare creează o versiune "
-"nouă, iar cea de dinainte rămâne ca rezervă. Schimbările cer o parolă de "
-"administrator și se aplică la următoarea repornire."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Setările cu care pornește calculatorul. Alege-le, apoi dă clic pe Aplică. Salvarea durează aproximativ un minut și cere o parolă de administrator; schimbarea se aplică la următoarea repornire, iar versiunea de dinainte rămâne ca rezervă."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5707,12 +5698,8 @@ msgstr ""
 "Ca să actualizezi acum: deschide Wheelhouse, Actualizări, Actualizare de "
 "sistem."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Ți-a spus cineva care te ajută să adaugi o setare? Scrie-o la Setările tale "
-"proprii. Cele riscante sunt explicate mai întâi."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Ți-a spus cineva care te ajută să adaugi o setare? Scrie-o la Setările tale proprii, apoi dă clic pe Aplică. Cele riscante sunt explicate mai întâi."
 
 msgid "Too weak"
 msgstr "Prea slabă"
@@ -5851,8 +5838,8 @@ msgstr ""
 "Introdu numele tău complet. Numele de utilizator este creat din el; scrie "
 "peste el ca să-l schimbi."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "Introdu parola, apoi repornește. Remedierea se aplică la repornire."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Dă clic pe Aplică și introdu parola. Salvarea durează aproximativ un minut: nu reporni până nu apare Gata."
 
 msgid "USB drives and memory cards"
 msgstr "Unități USB și carduri de memorie"
@@ -7254,16 +7241,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: dezactivat de la următoarea repornire."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: dezactivat."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: activat de la următoarea repornire."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7453,10 +7432,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} nu este o aplicație din lista acestui calculator."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} se adaugă de la următoarea repornire."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} este pentru testele proprii ale Wheelhouse (Testează revenirea "
@@ -7469,10 +7444,6 @@ msgid ""
 msgstr ""
 "{setting} este setat chiar de sistem. Dacă l-ai schimba, calculatorul nu ar "
 "mai porni."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} se scoate de la următoarea repornire."
 
 #, python-brace-format
 msgid ""
@@ -9136,3 +9107,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Adaugă Webcam Control în Brave și Chrome, dacă vrei"
+
+msgid "Apply"
+msgstr "Aplică"
+
+msgid "Click Apply when you're ready."
+msgstr "Dă clic pe Aplică când ești gata."
+
+msgid "Don't restart until it says it's done."
+msgstr "Nu reporni până nu apare că e gata."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Gata. Schimbarea ta se aplică la repornire."
+
+msgid "It didn't work"
+msgstr "Nu a funcționat"
+
+msgid "Not saved yet"
+msgstr "Încă nesalvat"
+
+msgid "Off after you restart."
+msgstr "Dezactivat după repornire."
+
+msgid "On after you restart."
+msgstr "Activat după repornire."
+
+msgid "On now."
+msgstr "Activat acum."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Se salvează schimbarea. Durează aproximativ un minut."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Setările pentru următoarea pornire nu au ieșit așa cum au fost alese. Comutatoarele arată ce se folosește acum."
+
+msgid "The switches show what the next start uses."
+msgstr "Comutatoarele arată ce va folosi următoarea pornire."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Când apare Gata, dă clic pe Repornește acum. Remedierea se aplică la repornire."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Opțiunile de pornire se salvează cu Aplică și își arată progresul"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Salvat. Calculatorul folosește deja aceste setări, deci nu este nevoie de repornire."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Calculatorul pornește deja cu {setting}."

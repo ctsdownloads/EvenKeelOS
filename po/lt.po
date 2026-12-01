@@ -1388,8 +1388,8 @@ msgstr "Darbalaukio išdėstymas"
 msgid "Details"
 msgstr "Išsami informacija"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Nepadėjo? Vėl išjunkite ir paleiskite iš naujo."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Nepadėjo? Išjunkite, spustelėkite Taikyti ir paleiskite iš naujo, kai bus parašyta Atlikta."
 
 msgid "Disk"
 msgstr "Diskas"
@@ -3935,9 +3935,6 @@ msgstr ""
 "„Paleisti iš naujo dabar“: kompiuteris pasileidžia iš naujo su šia versija, o"
 " bandomoji kopija pašalinama. Prisijungus pranešama, kad testas pavyko."
 
-msgid "Restart to use the changes"
-msgstr "Paleiskite iš naujo, kad pakeitimai įsigaliotų"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Paleiskite iš naujo, tada prisijunkite su savo tos bendrovės paskyra."
 
@@ -4196,15 +4193,8 @@ msgstr "„Nustatymai“ neatsidarė."
 msgid "Settings put back"
 msgstr "Nustatymai grąžinti"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Nustatymai, su kuriais pasileidžia kompiuteris. Kiekvienas pakeitimas sukuria"
-" naują versiją, o ankstesnė lieka kaip atsarginė. Pakeitimams reikia "
-"administratoriaus slaptažodžio, o jie įsigalioja kitą kartą paleidus iš "
-"naujo."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Nustatymai, su kuriais pasileidžia kompiuteris. Pasirinkite juos, tada spustelėkite Taikyti. Išsaugojimas trunka maždaug minutę ir reikalauja administratoriaus slaptažodžio; pakeitimas įsigalioja kitą kartą paleidus iš naujo, o ankstesnė versija lieka kaip atsarginė."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5734,12 +5724,8 @@ msgstr ""
 "Norėdami atnaujinti dabar: atidarykite Wheelhouse, „Naujinimai“, „Sistemos "
 "naujinimas“."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Pagalbininkas liepė pridėti nustatymą? Įveskite jį skiltyje „Jūsų "
-"nustatymai“. Rizikingi pirmiausia paaiškinami."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Pagalbininkas liepė pridėti nustatymą? Įveskite jį skiltyje „Jūsų nustatymai“, tada spustelėkite Taikyti. Rizikingi pirmiausia paaiškinami."
 
 msgid "Too weak"
 msgstr "Per silpnas"
@@ -5878,10 +5864,8 @@ msgstr ""
 "Įveskite savo vardą ir pavardę. Iš jų sukuriamas jūsų naudotojo vardas; jei "
 "norite jį pakeisti, perrašykite."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Įveskite savo slaptažodį, tada paleiskite iš naujo. Pataisymas įsigalioja "
-"paleidus iš naujo."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Spustelėkite Taikyti ir įveskite savo slaptažodį. Išsaugojimas trunka maždaug minutę: nepaleiskite iš naujo, kol nebus parašyta Atlikta."
 
 msgid "USB drives and memory cards"
 msgstr "USB atmintinės ir atminties kortelės"
@@ -7279,16 +7263,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: išjungta nuo kito paleidimo iš naujo."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: išjungta."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: įjungta nuo kito paleidimo iš naujo."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7478,10 +7454,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} nėra šio kompiuterio sąraše esanti programa."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} bus pridėta nuo kito paleidimo iš naujo."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} skirtas paties Wheelhouse testams („Išbandyti automatinį "
@@ -7493,10 +7465,6 @@ msgid ""
 "starting."
 msgstr ""
 "{setting} nustato pati sistema. Jį pakeitus, kompiuteris nebepasileistų."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} bus išimtas nuo kito paleidimo iš naujo."
 
 #, python-brace-format
 msgid ""
@@ -9159,3 +9127,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Pridėti Webcam Control į „Brave“ ir „Chrome“, jei norite"
+
+msgid "Apply"
+msgstr "Taikyti"
+
+msgid "Click Apply when you're ready."
+msgstr "Kai viskas bus paruošta, spustelėkite Taikyti."
+
+msgid "Don't restart until it says it's done."
+msgstr "Nepaleiskite iš naujo, kol nebus parašyta, kad atlikta."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Atlikta. Pakeitimas įsigalios paleidus iš naujo."
+
+msgid "It didn't work"
+msgstr "Nepavyko"
+
+msgid "Not saved yet"
+msgstr "Dar neišsaugota"
+
+msgid "Off after you restart."
+msgstr "Bus išjungta paleidus iš naujo."
+
+msgid "On after you restart."
+msgstr "Bus įjungta paleidus iš naujo."
+
+msgid "On now."
+msgstr "Dabar įjungta."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Išsaugomas pakeitimas. Tai trunka maždaug minutę."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Kito paleidimo nustatymai nepasidarė tokie, kokius pasirinkote. Jungikliai rodo, ką naudoja dabar."
+
+msgid "The switches show what the next start uses."
+msgstr "Jungikliai rodo, ką naudos kitas paleidimas."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Kai bus parašyta Atlikta, spustelėkite Paleisti iš naujo dabar. Pataisymas įsigalioja paleidus iš naujo."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Įkrovos parinktys išsaugomos su Taikyti ir rodo eigą"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Išsaugota. Kompiuteris jau naudoja šiuos nustatymus, todėl paleisti iš naujo nereikia."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Kompiuteris jau pasileidžia su {setting}."

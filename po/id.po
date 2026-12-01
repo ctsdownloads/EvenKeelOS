@@ -1368,8 +1368,8 @@ msgstr "Tata letak desktop"
 msgid "Details"
 msgstr "Detail"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Tidak berhasil? Nonaktifkan lagi, lalu mulai ulang."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Tidak berhasil? Nonaktifkan, klik Terapkan, lalu mulai ulang saat muncul Selesai."
 
 msgid "Disk"
 msgstr "Disk"
@@ -3884,9 +3884,6 @@ msgstr ""
 "salinan uji dihapus. Saat masuk, sebuah catatan menyatakan bahwa tes "
 "berhasil."
 
-msgid "Restart to use the changes"
-msgstr "Mulai ulang untuk menerapkan perubahan"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Mulai ulang, lalu masuk dengan akun Anda dari perusahaan tersebut."
 
@@ -4141,15 +4138,8 @@ msgstr "Pengaturan tidak terbuka."
 msgid "Settings put back"
 msgstr "Pengaturan dikembalikan"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Pengaturan yang digunakan saat komputer menyala. Setiap perubahan membuat "
-"versi baru, dan versi sebelumnya tetap ada sebagai cadangan. Perubahan "
-"meminta kata sandi administrator dan mulai berlaku saat komputer dimulai "
-"ulang berikutnya."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Pengaturan yang digunakan saat komputer menyala. Pilih pengaturannya, lalu klik Terapkan. Penyimpanan memakan waktu sekitar satu menit dan meminta kata sandi administrator; perubahan mulai berlaku saat komputer dimulai ulang berikutnya, dan versi sebelumnya tetap ada sebagai cadangan."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5637,12 +5627,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 "Untuk memperbarui sekarang: buka Wheelhouse, Pembaruan, Pembaruan Sistem."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Disuruh menambahkan pengaturan oleh orang yang membantu Anda? Ketik di bagian"
-" Pengaturan Anda sendiri. Pengaturan yang berisiko dijelaskan lebih dulu."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Disuruh menambahkan pengaturan oleh orang yang membantu Anda? Ketik di bagian Pengaturan Anda sendiri, lalu klik Terapkan. Pengaturan yang berisiko dijelaskan lebih dulu."
 
 msgid "Too weak"
 msgstr "Terlalu lemah"
@@ -5780,10 +5766,8 @@ msgstr ""
 "Ketik nama lengkap Anda. Nama pengguna Anda dibuat darinya; ketik di atasnya "
 "untuk mengubahnya."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Ketik kata sandi Anda, lalu mulai ulang. Perbaikan mulai berlaku saat "
-"komputer dimulai ulang."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Klik Terapkan lalu ketikkan kata sandi Anda. Penyimpanan memakan waktu sekitar satu menit: jangan mulai ulang sebelum muncul Selesai."
 
 msgid "USB drives and memory cards"
 msgstr "Drive USB dan kartu memori"
@@ -7188,16 +7172,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: nonaktif mulai saat komputer dimulai ulang berikutnya."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: nonaktif."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: aktif mulai saat komputer dimulai ulang berikutnya."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7379,10 +7355,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} bukan aplikasi dalam daftar komputer ini."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} ditambahkan mulai saat komputer dimulai ulang berikutnya."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr "{setting} untuk tes Wheelhouse sendiri (Uji pemulihan otomatis)."
 
@@ -7393,10 +7365,6 @@ msgid ""
 msgstr ""
 "{setting} diatur oleh sistem itu sendiri. Jika diubah, komputer tidak akan "
 "bisa dinyalakan."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} dikeluarkan mulai saat komputer dimulai ulang berikutnya."
 
 #, python-brace-format
 msgid ""
@@ -9017,3 +8985,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Tambahkan Webcam Control ke Brave dan Chrome, jika Anda mau"
+
+msgid "Apply"
+msgstr "Terapkan"
+
+msgid "Click Apply when you're ready."
+msgstr "Klik Terapkan jika sudah siap."
+
+msgid "Don't restart until it says it's done."
+msgstr "Jangan mulai ulang sebelum muncul Selesai."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Selesai. Perubahan Anda berlaku saat komputer dimulai ulang."
+
+msgid "It didn't work"
+msgstr "Tidak berhasil"
+
+msgid "Not saved yet"
+msgstr "Belum disimpan"
+
+msgid "Off after you restart."
+msgstr "Nonaktif setelah dimulai ulang."
+
+msgid "On after you restart."
+msgstr "Aktif setelah dimulai ulang."
+
+msgid "On now."
+msgstr "Aktif sekarang."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Menyimpan perubahan Anda. Ini memakan waktu sekitar satu menit."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Pengaturan untuk penyalaan berikutnya tidak sesuai pilihan Anda. Sakelar menunjukkan apa yang digunakan sekarang."
+
+msgid "The switches show what the next start uses."
+msgstr "Sakelar menunjukkan apa yang akan digunakan pada penyalaan berikutnya."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Saat muncul Selesai, klik Mulai ulang sekarang. Perbaikan mulai berlaku saat komputer dimulai ulang."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Opsi boot disimpan dengan Terapkan dan menampilkan kemajuannya"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Tersimpan. Komputer sudah menggunakan pengaturan ini, jadi tidak perlu memulai ulang."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Komputer sudah mulai dengan {setting}."

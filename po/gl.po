@@ -1373,8 +1373,8 @@ msgstr "Disposición do escritorio"
 msgid "Details"
 msgstr "Detalles"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Non axudou? Volva desactivalo e reinicie."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Non axudou? Desactíveo, prema Aplicar e reinicie cando diga Feito."
 
 msgid "Disk"
 msgstr "Disco"
@@ -3892,9 +3892,6 @@ msgstr ""
 "Reiniciar agora: o ordenador reiníciase de volta nesta versión, e elimínase a"
 " copia de proba. Ao iniciar sesión, unha nota indica que a proba funcionou."
 
-msgid "Restart to use the changes"
-msgstr "Reiniciar para usar os cambios"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Reinicie e despois inicie sesión coa súa conta desa empresa."
 
@@ -4149,14 +4146,8 @@ msgstr "Preferencias non se abriu."
 msgid "Settings put back"
 msgstr "Opcións restauradas"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Opcións coas que arranca o ordenador. Cada cambio crea unha nova versión, e a"
-" anterior queda como reserva. Os cambios piden un contrasinal de "
-"administrador e aplícanse no próximo reinicio."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Opcións coas que arranca o ordenador. Escóllaas e prema Aplicar. Gardar leva arredor dun minuto e pide un contrasinal de administrador; o cambio aplícase no próximo reinicio e a versión anterior queda como reserva."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5667,12 +5658,8 @@ msgstr ""
 "Para actualizar agora: abra Wheelhouse, Actualizacións, Actualización do "
 "sistema."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"A persoa que lle axuda díxolle que engadise unha opción? Escríbaa en As súas "
-"propias opcións. As arriscadas explícanse primeiro."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "A persoa que lle axuda díxolle que engadise unha opción? Escríbaa en As súas propias opcións e prema Aplicar. As arriscadas explícanse primeiro."
 
 msgid "Too weak"
 msgstr "Demasiado débil"
@@ -5810,10 +5797,8 @@ msgstr ""
 "Escriba o seu nome completo. O seu nome de usuario créase a partir del; "
 "escriba enriba para cambialo."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Escriba o seu contrasinal e despois reinicie. A solución aplícase no "
-"reinicio."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Prema Aplicar e escriba o seu contrasinal. Gardar leva arredor dun minuto: non reinicie ata que diga Feito."
 
 msgid "USB drives and memory cards"
 msgstr "Unidades USB e tarxetas de memoria"
@@ -7209,16 +7194,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: desactivado a partir do próximo reinicio."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: desactivado."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: activado a partir do próximo reinicio."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7404,10 +7381,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} non é unha aplicación da lista deste ordenador."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} engádese a partir do próximo reinicio."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} é para as propias probas de Wheelhouse (Probar a reversión "
@@ -7420,10 +7393,6 @@ msgid ""
 msgstr ""
 "{setting} defíneo o propio sistema. Cambialo impediría que o ordenador "
 "arrancase."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} quítase a partir do próximo reinicio."
 
 #, python-brace-format
 msgid ""
@@ -9044,3 +9013,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Engadir Webcam Control a Brave e Chrome, se se quere"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Click Apply when you're ready."
+msgstr "Prema Aplicar cando estea listo."
+
+msgid "Don't restart until it says it's done."
+msgstr "Non reinicie ata que diga Feito."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Feito. O seu cambio aplícase cando reinicie."
+
+msgid "It didn't work"
+msgstr "Non funcionou"
+
+msgid "Not saved yet"
+msgstr "Aínda sen gardar"
+
+msgid "Off after you restart."
+msgstr "Desactivado despois do reinicio."
+
+msgid "On after you restart."
+msgstr "Activado despois do reinicio."
+
+msgid "On now."
+msgstr "Activado agora."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Gardando o seu cambio. Isto leva arredor dun minuto."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "As opcións do próximo arranque non saíron como as escolleu. Os interruptores mostran o que usa agora."
+
+msgid "The switches show what the next start uses."
+msgstr "Os interruptores mostran o que usará o próximo arranque."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Cando diga Feito, prema Reiniciar agora. A solución aplícase no reinicio."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "As opcións de arranque gárdanse con Aplicar e mostran o seu progreso"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Gardado. O ordenador xa usa estas opcións, así que non fai falta reiniciar."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "O ordenador xa arranca con {setting}."

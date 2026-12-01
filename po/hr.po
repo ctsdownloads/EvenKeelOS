@@ -1383,8 +1383,8 @@ msgstr "Raspored radne površine"
 msgid "Details"
 msgstr "Pojedinosti"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Nije pomoglo? Ponovno to isključite i ponovno pokrenite računalo."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Nije pomoglo? Isključite to, kliknite „Primijeni” i ponovno pokrenite računalo kad piše „Dovršeno”."
 
 msgid "Disk"
 msgstr "Disk"
@@ -3900,9 +3900,6 @@ msgstr ""
 "Ponovno pokreni odmah: računalo se ponovno pokreće na ovoj verziji, a probna "
 "kopija se uklanja. Pri prijavi obavijest javlja da je test uspio."
 
-msgid "Restart to use the changes"
-msgstr "Ponovno pokrenite računalo da biste primijenili promjene"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Ponovno pokrenite računalo, a zatim se prijavite svojim računom kod te "
@@ -4159,14 +4156,8 @@ msgstr "Postavke se nisu otvorile."
 msgid "Settings put back"
 msgstr "Postavke su vraćene"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Postavke s kojima se računalo pokreće. Svaka promjena stvara novu verziju, a "
-"prethodna ostaje kao rezervna. Za promjene se traži administratorska lozinka,"
-" a primjenjuju se pri sljedećem ponovnom pokretanju."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Postavke s kojima se računalo pokreće. Odaberite ih, a zatim kliknite „Primijeni”. Spremanje traje oko minutu i traži administratorsku lozinku; promjena počinje pri sljedećem ponovnom pokretanju, a prethodna verzija ostaje kao rezervna."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5693,12 +5684,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 "Za ažuriranje odmah: otvorite Wheelhouse, Ažuriranja, Ažuriranje sustava."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Je li vam pomagač rekao da dodate postavku? Unesite to u odjeljak Vlastite "
-"postavke. Rizične postavke objašnjavaju se prve."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Je li vam pomagač rekao da dodate postavku? Unesite to u odjeljak Vlastite postavke, a zatim kliknite „Primijeni”. Rizične postavke objašnjavaju se prve."
 
 msgid "Too weak"
 msgstr "Preslabo"
@@ -5835,10 +5822,8 @@ msgstr ""
 "Unesite svoje puno ime. Od njega se izrađuje vaše korisničko ime; da biste ga"
 " promijenili, prepišite ga."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Unesite svoju lozinku, a zatim ponovno pokrenite računalo. Popravak počinje "
-"nakon ponovnog pokretanja."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Kliknite „Primijeni” i unesite svoju lozinku. Spremanje traje oko minutu: ne pokrećite računalo ponovno dok ne piše „Dovršeno”."
 
 msgid "USB drives and memory cards"
 msgstr "USB pogoni i memorijske kartice"
@@ -7227,16 +7212,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: isključeno od sljedećeg ponovnog pokretanja."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: isključeno."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: uključeno od sljedećeg ponovnog pokretanja."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7425,10 +7402,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} nije aplikacija na popisu ovog računala."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings}: dodaje se od sljedećeg ponovnog pokretanja."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} namijenjeno je vlastitim testovima Wheelhousea (Testiraj automatsko"
@@ -7441,10 +7414,6 @@ msgid ""
 msgstr ""
 "{setting} postavlja sam sustav. Ako to promijenite, računalo se neće moći "
 "pokrenuti."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting}: uklanja se od sljedećeg ponovnog pokretanja."
 
 #, python-brace-format
 msgid ""
@@ -9076,3 +9045,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Dodaj Webcam Control u Brave i Chrome, ako želiš"
+
+msgid "Apply"
+msgstr "Primijeni"
+
+msgid "Click Apply when you're ready."
+msgstr "Kliknite „Primijeni” kad budete spremni."
+
+msgid "Don't restart until it says it's done."
+msgstr "Ne pokrećite računalo ponovno dok ne piše „Dovršeno”."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Dovršeno. Vaša promjena počinje kad ponovno pokrenete računalo."
+
+msgid "It didn't work"
+msgstr "Nije uspjelo"
+
+msgid "Not saved yet"
+msgstr "Još nije spremljeno"
+
+msgid "Off after you restart."
+msgstr "Isključeno nakon ponovnog pokretanja."
+
+msgid "On after you restart."
+msgstr "Uključeno nakon ponovnog pokretanja."
+
+msgid "On now."
+msgstr "Uključeno sada."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Spremanje vaše promjene. To traje oko minutu."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Postavke za sljedeće pokretanje nisu ispale kako ste odabrali. Prekidači prikazuju što se koristi sada."
+
+msgid "The switches show what the next start uses."
+msgstr "Prekidači prikazuju što će se koristiti pri sljedećem pokretanju."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Kad piše „Dovršeno”, kliknite „Ponovno pokreni odmah”. Popravak počinje nakon ponovnog pokretanja."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Opcije pokretanja spremaju se s „Primijeni” i prikazuju svoj napredak"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Spremljeno. Računalo već koristi ove postavke, pa ponovno pokretanje nije potrebno."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Računalo se već pokreće s {setting}."

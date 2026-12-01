@@ -31,3 +31,38 @@ def test_risk_says_why_a_setting_is_risky_and_nothing_for_safe_ones(setting, why
 def test_listed_risk_is_none_for_a_setting_that_is_not_listed():
     assert bootopts.listed_risk("quiet", "") is None
     assert bootopts.listed_risk("selinux", "1") == ""
+
+
+PSR = ("xe.enable_psr=0", "xe.enable_panel_replay=0")
+
+
+@pytest.mark.parametrize(("running", "upcoming", "said"), [
+    (PSR, PSR, "On now."), ((), PSR, "On after you restart."), (PSR, (), "Off after you restart."), ((), (), ""),
+    (PSR[:1], PSR, "On after you restart.")])
+def test_each_switch_says_whether_its_settings_are_in_use_and_after_the_restart(running, upcoming, said):
+    assert bootopts.switch_status(PSR, list(running), list(upcoming)) == said
+
+
+def test_the_status_says_why_it_did_not_work_first():
+    assert bootopts.status_words(["quiet"], ["quiet"], [], "rpm-ostree said no.") == (
+        "It didn't work", "rpm-ostree said no. The switches show what the next start uses.", False)
+
+
+def test_the_status_says_when_the_settings_cannot_be_read():
+    title, _line, restart = bootopts.status_words(None, ["quiet"], [], "")
+    assert (title, restart) == ("The boot options can't be read right now", False)
+
+
+@pytest.mark.parametrize(("on", "words"), [
+    ([], ("No boot options added", "The computer starts with the usual settings.", False)),
+    (["amdgpu.abmlevel=0"], ("In use", "amdgpu.abmlevel=0", False))])
+def test_with_nothing_waiting_it_says_what_is_in_use(on, words):
+    now = ["quiet", *on]
+    assert bootopts.status_words(now, now, on, "") == words
+
+
+@pytest.mark.parametrize(("on", "line"), [(["amdgpu.abmlevel=0"], "The next start uses: amdgpu.abmlevel=0"),
+                                          ([], "The next start uses: no boot options")])
+def test_with_a_change_waiting_it_says_done_and_offers_the_restart(on, line):
+    assert bootopts.status_words(["quiet", *on], ["quiet", "i915.enable_psr=0"], on, "") == (
+        "Done. Your change starts when you restart.", line, True)

@@ -1372,8 +1372,8 @@ msgstr "Жұмыс үстелінің орналасуы"
 msgid "Details"
 msgstr "Мәліметтер"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Көмектеспеді ме? Оны қайта өшіріп, компьютерді қайта іске қосыңыз."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Көмектеспеді ме? Оны өшіріп, «Қолдану» түймесін басыңыз да, «Дайын» деп жазылғанда қайта іске қосыңыз."
 
 msgid "Disk"
 msgstr "Диск"
@@ -3900,9 +3900,6 @@ msgstr ""
 " көшірмесі жойылады. Жүйеге кіргенде сынақтың сәтті өткені туралы ескерту "
 "шығады."
 
-msgid "Restart to use the changes"
-msgstr "Өзгерістерді қолдану үшін қайта іске қосыңыз"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Қайта іске қосып, содан кейін сол компаниядағы тіркелгіңізбен кіріңіз."
 
@@ -4160,14 +4157,8 @@ msgstr "Баптаулар ашылмады."
 msgid "Settings put back"
 msgstr "Баптаулар қайтарылды"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Компьютер іске қосылғанда қолданылатын параметрлер. Әр өзгеріс жаңа нұсқа "
-"жасайды, ал алдыңғысы қосалқы нұсқа ретінде қалады. Өзгерістер әкімші паролін"
-" сұрайды және келесі қайта іске қосқанда басталады."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Компьютер іске қосылғанда қолданылатын параметрлер. Оларды таңдап, «Қолдану» түймесін басыңыз. Сақтау шамамен бір минут алады және әкімші паролін сұрайды; өзгеріс келесі қайта іске қосқанда күшіне енеді, ал алдыңғы нұсқа қосалқы нұсқа ретінде қалады."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5684,12 +5675,8 @@ msgstr ""
 "Қазір жаңарту үшін: Wheelhouse, «Жаңартулар», «Жүйені жаңарту» бөлімін "
 "ашыңыз."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Көмекшіңіз параметр қосуды айтты ма? Оны «Өз параметрлеріңіз» астына теріңіз."
-" Қауіптілері алдымен түсіндіріледі."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Көмекшіңіз параметр қосуды айтты ма? Оны «Өз параметрлеріңіз» астына теріңіз, сосын «Қолдану» түймесін басыңыз. Қауіптілері алдымен түсіндіріледі."
 
 msgid "Too weak"
 msgstr "Тым әлсіз"
@@ -5826,9 +5813,8 @@ msgstr ""
 "Толық аты-жөніңізді енгізіңіз. Сіздің пайдаланушы атыңыз осыдан жасалады; оны"
 " өзгерту үшін үстінен жазыңыз."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Пароліңізді теріп, қайта іске қосыңыз. Түзету қайта іске қосқанда басталады."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "«Қолдану» түймесін басып, пароліңізді теріңіз. Сақтау шамамен бір минут алады: «Дайын» деп жазылғанша қайта іске қоспаңыз."
 
 msgid "USB drives and memory cards"
 msgstr "USB жетектері мен жад карталары"
@@ -7232,16 +7218,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: келесі қайта іске қосқаннан бастап өшірулі."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: өшірулі."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: келесі қайта іске қосқаннан бастап қосулы."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7423,10 +7401,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} осы компьютердің тізіміндегі қолданба емес."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} келесі қайта іске қосқаннан бастап қосылады."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} Wheelhouse-тың өз сынақтарына арналған («Автоматты кері қайтаруды "
@@ -7439,10 +7413,6 @@ msgid ""
 msgstr ""
 "{setting} параметрін жүйенің өзі орнатады. Оны өзгерту компьютердің іске "
 "қосылуын тоқтатар еді."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} келесі қайта іске қосқаннан бастап алынып тасталады."
 
 #, python-brace-format
 msgid ""
@@ -9065,3 +9035,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Webcam Control-ды Brave және Chrome-ға қосу, қаласаңыз"
+
+msgid "Apply"
+msgstr "Қолдану"
+
+msgid "Click Apply when you're ready."
+msgstr "Дайын болғанда «Қолдану» түймесін басыңыз."
+
+msgid "Don't restart until it says it's done."
+msgstr "«Дайын» деп жазылғанша қайта іске қоспаңыз."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Дайын. Өзгеріс қайта іске қосқанда күшіне енеді."
+
+msgid "It didn't work"
+msgstr "Болмады"
+
+msgid "Not saved yet"
+msgstr "Әлі сақталмаған"
+
+msgid "Off after you restart."
+msgstr "Қайта іске қосқаннан кейін өшірулі."
+
+msgid "On after you restart."
+msgstr "Қайта іске қосқаннан кейін қосулы."
+
+msgid "On now."
+msgstr "Қазір қосулы."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Өзгерісіңіз сақталуда. Бұл шамамен бір минут алады."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Келесі іске қосу параметрлері таңдағандай болмады. Қосқыштар қазір нені қолданып жатқанын көрсетеді."
+
+msgid "The switches show what the next start uses."
+msgstr "Қосқыштар келесі іске қосу нені қолданатынын көрсетеді."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "«Дайын» деп жазылғанда «Қазір қайта іске қосу» түймесін басыңыз. Түзету қайта іске қосқанда басталады."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Жүктеу параметрлері «Қолдану» арқылы сақталады және барысын көрсетеді"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Сақталды. Компьютер бұл параметрлерді бұрыннан пайдаланып жатыр, сондықтан қайта іске қосу қажет емес."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Компьютер бұрыннан {setting} параметрімен іске қосылады."

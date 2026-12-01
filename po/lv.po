@@ -1381,8 +1381,8 @@ msgstr "Darbvirsmas izkārtojums"
 msgid "Details"
 msgstr "Detalizēta informācija"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Vai tas nepalīdzēja? Vēlreiz to izslēdziet un pārstartējiet."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Nepalīdzēja? Izslēdziet to, noklikšķiniet uz Piemērot un pārstartējiet, kad redzams Gatavs."
 
 msgid "Disk"
 msgstr "Disks"
@@ -3912,9 +3912,6 @@ msgstr ""
 "Pārstartēt tūlīt: dators pārstartējas atpakaļ šajā versijā, un testa kopija "
 "tiek noņemta. Ierakstoties piezīme paziņo, ka tests izdevās."
 
-msgid "Restart to use the changes"
-msgstr "Pārstartējiet, lai izmantotu izmaiņas"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Pārstartējiet un pēc tam ierakstieties ar šī uzņēmuma kontu."
 
@@ -4166,14 +4163,8 @@ msgstr "Iestatījumi neatvērās."
 msgid "Settings put back"
 msgstr "Iestatījumi atjaunoti"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Iestatījumi, ar kuriem dators tiek startēts. Katra izmaiņa izveido jaunu "
-"versiju, un iepriekšējā paliek kā rezerves variants. Izmaiņām nepieciešama "
-"administratora parole, un tās stājas spēkā nākamajā pārstartēšanas reizē."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Iestatījumi, ar kuriem dators tiek startēts. Izvēlieties tos un noklikšķiniet uz Piemērot. Saglabāšana aizņem apmēram minūti un prasa administratora paroli; izmaiņas stājas spēkā nākamajā pārstartēšanas reizē, un iepriekšējā versija paliek kā rezerves variants."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5691,12 +5682,8 @@ msgstr ""
 "Lai atjauninātu tūlīt: atveriet Wheelhouse, “Atjauninājumi”, “Sistēmas "
 "atjaunināšana”."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Palīgs lika pievienot iestatījumu? Ierakstiet to sadaļā “Jūsu iestatījumi”. "
-"Riskantie vispirms tiek paskaidroti."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Palīgs lika pievienot iestatījumu? Ierakstiet to sadaļā “Jūsu iestatījumi”, pēc tam noklikšķiniet uz Piemērot. Riskantie vispirms tiek paskaidroti."
 
 msgid "Too weak"
 msgstr "Pārāk vāja"
@@ -5834,9 +5821,8 @@ msgstr ""
 "Ierakstiet savu pilno vārdu. No tā tiek izveidots jūsu lietotājvārds; lai to "
 "mainītu, ierakstiet citu tā vietā."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Ievadiet paroli, pēc tam pārstartējiet. Labojums stājas spēkā pārstartējot."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Noklikšķiniet uz Piemērot un ievadiet savu paroli. Saglabāšana aizņem apmēram minūti: nepārstartējiet, kamēr nav redzams Gatavs."
 
 msgid "USB drives and memory cards"
 msgstr "USB zibatmiņas un atmiņas kartes"
@@ -7233,16 +7219,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: izslēgts, sākot ar nākamo pārstartēšanu."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: izslēgts."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: ieslēgts, sākot ar nākamo pārstartēšanu."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7431,10 +7409,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} nav lietotne šī datora sarakstā."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} tiks pievienots, sākot ar nākamo pārstartēšanu."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} ir paredzēts Wheelhouse testiem (“Pārbaudīt automātisko "
@@ -7445,10 +7419,6 @@ msgid ""
 "{setting} is set by the system itself. Changing it would stop the computer "
 "starting."
 msgstr "{setting} iestata pati sistēma. To mainot, dators vairs nestartētos."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} tiks izņemts, sākot ar nākamo pārstartēšanu."
 
 #, python-brace-format
 msgid ""
@@ -9108,3 +9078,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Pievienot Webcam Control pārlūkiem Brave un Chrome, ja vēlaties"
+
+msgid "Apply"
+msgstr "Piemērot"
+
+msgid "Click Apply when you're ready."
+msgstr "Kad viss ir gatavs, noklikšķiniet uz Piemērot."
+
+msgid "Don't restart until it says it's done."
+msgstr "Nepārstartējiet, kamēr nav redzams, ka viss ir gatavs."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Gatavs. Izmaiņas stāsies spēkā pēc pārstartēšanas."
+
+msgid "It didn't work"
+msgstr "Neizdevās"
+
+msgid "Not saved yet"
+msgstr "Vēl nav saglabāts"
+
+msgid "Off after you restart."
+msgstr "Pēc pārstartēšanas būs izslēgts."
+
+msgid "On after you restart."
+msgstr "Pēc pārstartēšanas būs ieslēgts."
+
+msgid "On now."
+msgstr "Tagad ieslēgts."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Notiek izmaiņu saglabāšana. Tas aizņem apmēram minūti."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Nākamās startēšanas iestatījumi nesanāca tādi, kādi tika izvēlēti. Slēdži rāda to, ko dators izmanto tagad."
+
+msgid "The switches show what the next start uses."
+msgstr "Slēdži rāda to, ko izmantos nākamā startēšana."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Kad redzams Gatavs, noklikšķiniet uz Pārstartēt tūlīt. Labojums stājas spēkā pārstartējot."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Sāknēšanas opcijas tiek saglabātas ar Piemērot un rāda savu gaitu"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Saglabāts. Dators jau izmanto šos iestatījumus, tāpēc pārstartēšana nav nepieciešama."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Dators jau tiek startēts ar {setting}."

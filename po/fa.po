@@ -1349,8 +1349,8 @@ msgstr "چیدمان میزکار"
 msgid "Details"
 msgstr "جزئیات"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "کمکی نکرد؟ آن را دوباره خاموش کنید و دوباره راه‌اندازی کنید."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "کمکی نکرد؟ آن را خاموش کنید، روی «اعمال» کلیک کنید و وقتی «انجام شد» نمایش داده شد، دوباره راه‌اندازی کنید."
 
 msgid "Disk"
 msgstr "دیسک"
@@ -3823,9 +3823,6 @@ msgstr ""
 "«راه‌اندازی دوباره همین حالا»: رایانه دوباره روی همین نسخه راه‌اندازی می‌شود "
 "و رونوشت آزمایشی حذف می‌شود. هنگام ورود، یادداشتی می‌گوید که آزمون کار کرد."
 
-msgid "Restart to use the changes"
-msgstr "برای به کار افتادن تغییرات، دوباره راه‌اندازی کنید"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "دوباره راه‌اندازی کنید، سپس با حسابتان در آن شرکت وارد شوید."
 
@@ -4075,14 +4072,8 @@ msgstr "«تنظیمات» باز نشد."
 msgid "Settings put back"
 msgstr "تنظیمات برگردانده شد"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"تنظیماتی که رایانه با آن‌ها راه‌اندازی می‌شود. هر تغییر یک نسخهٔ تازه "
-"می‌سازد، و نسخهٔ پیشین به‌عنوان پشتوانه می‌ماند. تغییرات گذرواژهٔ مدیر را "
-"می‌خواهند و از راه‌اندازی دوبارهٔ بعدی به کار می‌افتند."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "تنظیماتی که رایانه با آن‌ها راه‌اندازی می‌شود. آن‌ها را انتخاب کنید، سپس روی «اعمال» کلیک کنید. ذخیره حدود یک دقیقه طول می‌کشد و گذرواژهٔ مدیر را می‌خواهد؛ تغییر از راه‌اندازی دوبارهٔ بعدی به کار می‌افتد و نسخهٔ پیشین به‌عنوان پشتوانه می‌ماند."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5551,12 +5542,8 @@ msgstr ""
 "برای به‌روزرسانی همین حالا: Wheelhouse، «به‌روزرسانی‌ها»، «به‌روزرسانی "
 "سامانه» را باز کنید."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"کمک‌کارتان گفته تنظیمی بیفزایید؟ آن را زیر «تنظیمات خودتان» بنویسید. موارد "
-"پرخطر اول توضیح داده می‌شوند."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "کمک‌کارتان گفته تنظیمی بیفزایید؟ آن را زیر «تنظیمات خودتان» بنویسید و سپس روی «اعمال» کلیک کنید. موارد پرخطر اول توضیح داده می‌شوند."
 
 msgid "Too weak"
 msgstr "بسیار ضعیف"
@@ -5693,10 +5680,8 @@ msgstr ""
 "نام کامل خود را بنویسید. نام کاربری از آن ساخته می‌شود؛ برای تغییرش، روی آن "
 "بنویسید."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"گذرواژه‌تان را بنویسید، سپس دوباره راه‌اندازی کنید. رفع مشکل با راه‌اندازی "
-"دوباره به کار می‌افتد."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "روی «اعمال» کلیک کنید و گذرواژه‌تان را بنویسید. ذخیره حدود یک دقیقه طول می‌کشد: تا وقتی «انجام شد» نمایش داده نشده، دوباره راه‌اندازی نکنید."
 
 msgid "USB drives and memory cards"
 msgstr "درایوهای USB و کارت‌های حافظه"
@@ -7082,16 +7067,8 @@ msgid "{name}, {size}"
 msgstr "{name}، {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: از راه‌اندازی دوبارهٔ بعدی خاموش."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: خاموش."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: از راه‌اندازی دوبارهٔ بعدی روشن."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7273,10 +7250,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} در فهرست برنامه‌های این رایانه نیست."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} از راه‌اندازی دوبارهٔ بعدی افزوده می‌شود."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr "{setting} برای آزمون‌های خود Wheelhouse است («آزمون بازگشت خودکار»)."
 
@@ -7287,10 +7260,6 @@ msgid ""
 msgstr ""
 "{setting} را خود سامانه تنظیم می‌کند. تغییر آن جلوی راه‌اندازی رایانه را "
 "می‌گیرد."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} از راه‌اندازی دوبارهٔ بعدی برداشته می‌شود."
 
 #, python-brace-format
 msgid ""
@@ -8909,3 +8878,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "افزودن Webcam Control به Brave و Chrome، در صورت تمایل"
+
+msgid "Apply"
+msgstr "اعمال"
+
+msgid "Click Apply when you're ready."
+msgstr "وقتی آماده بودید روی «اعمال» کلیک کنید."
+
+msgid "Don't restart until it says it's done."
+msgstr "تا وقتی «انجام شد» نمایش داده نشده، دوباره راه‌اندازی نکنید."
+
+msgid "Done. Your change starts when you restart."
+msgstr "انجام شد. تغییر شما وقتی دوباره راه‌اندازی کنید آغاز می‌شود."
+
+msgid "It didn't work"
+msgstr "کار نکرد"
+
+msgid "Not saved yet"
+msgstr "هنوز ذخیره نشده"
+
+msgid "Off after you restart."
+msgstr "پس از راه‌اندازی دوباره خاموش است."
+
+msgid "On after you restart."
+msgstr "پس از راه‌اندازی دوباره روشن است."
+
+msgid "On now."
+msgstr "اکنون روشن است."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "در حال ذخیرهٔ تغییر شما. حدود یک دقیقه طول می‌کشد."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "تنظیمات راه‌اندازی بعدی همان‌طور که انتخاب شده بود درنیامد. کلیدها نشان می‌دهند اکنون چه چیزی استفاده می‌شود."
+
+msgid "The switches show what the next start uses."
+msgstr "کلیدها نشان می‌دهند راه‌اندازی بعدی از چه چیزی استفاده می‌کند."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "وقتی «انجام شد» نمایش داده شد، روی «راه‌اندازی دوباره همین حالا» کلیک کنید. رفع مشکل با راه‌اندازی دوباره به کار می‌افتد."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "گزینه‌های بوت با «اعمال» ذخیره می‌شوند و پیشرفتشان را نشان می‌دهند"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "ذخیره شد. رایانه همین حالا از این تنظیمات استفاده می‌کند، بنابراین نیازی به راه‌اندازی دوباره نیست."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "رایانه از قبل با {setting} راه‌اندازی می‌شود."

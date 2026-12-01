@@ -1365,8 +1365,8 @@ msgstr "სამუშაო მაგიდის განლაგება"
 msgid "Details"
 msgstr "დეტალები"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "არ დაეხმარა? კვლავ გამორთეთ და გადატვირთეთ."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "არ დაეხმარა? გამორთეთ, დააჭირეთ ღილაკს „გამოყენება“ და გადატვირთეთ, როცა გამოჩნდება „მზადაა“."
 
 msgid "Disk"
 msgstr "დისკი"
@@ -3886,9 +3886,6 @@ msgstr ""
 "„ახლა გადატვირთვა“: კომპიუტერი ისევ ამ ვერსიით გადაიტვირთება და სატესტო ასლი "
 "წაიშლება. შესვლისას შეტყობინება გეტყვით, რომ ტესტმა იმუშავა."
 
-msgid "Restart to use the changes"
-msgstr "გადატვირთეთ, რომ ცვლილებები ამოქმედდეს"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "გადატვირთეთ, შემდეგ კი შედით იმ კომპანიის თქვენი ანგარიშით."
 
@@ -4139,14 +4136,8 @@ msgstr "„მორგება“ არ გაიხსნა."
 msgid "Settings put back"
 msgstr "პარამეტრები აღდგენილია"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"პარამეტრები, რომლებითაც კომპიუტერი ირთვება. ყოველ ცვლილებაზე იქმნება ახალი "
-"ვერსია, ხოლო წინა ვერსია რჩება სათადარიგოდ. ცვლილებებისთვის საჭიროა "
-"ადმინისტრატორის პაროლი და ისინი ძალაში შევა მომდევნო გადატვირთვის შემდეგ."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "პარამეტრები, რომლებითაც კომპიუტერი ირთვება. აირჩიეთ ისინი, შემდეგ დააჭირეთ ღილაკს „გამოყენება“. შენახვას დაახლოებით ერთი წუთი სჭირდება და ადმინისტრატორის პაროლი მოითხოვება; ცვლილება ძალაში შევა მომდევნო გადატვირთვის შემდეგ, ხოლო წინა ვერსია სათადარიგოდ დარჩება."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5647,12 +5638,8 @@ msgstr ""
 "ახლავე გასაახლებლად: გახსენით Wheelhouse, „განახლებები“, „სისტემის "
 "განახლება“."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"დამხმარემ გითხრათ, პარამეტრი დაამატოთ? ჩაწერეთ ის „თქვენი საკუთარი "
-"პარამეტრები“-ში. რისკიანები ჯერ აიხსნება."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "დამხმარემ გითხრათ, პარამეტრი დაამატოთ? ჩაწერეთ ის „თქვენი საკუთარი პარამეტრები“-ში, შემდეგ დააჭირეთ ღილაკს „გამოყენება“. რისკიანები ჯერ აიხსნება."
 
 msgid "Too weak"
 msgstr "ძალიან სუსტი"
@@ -5789,10 +5776,8 @@ msgstr ""
 "ჩაწერეთ თქვენი სრული სახელი. მისგან მომხმარებლის სახელი იქმნება; შესაცვლელად "
 "ზედ გადააწერეთ."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"აკრიფეთ თქვენი პაროლი, შემდეგ კი გადატვირთეთ. გამოსწორება გადატვირთვისას "
-"ამოქმედდება."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "დააჭირეთ ღილაკს „გამოყენება“ და აკრიფეთ თქვენი პაროლი. შენახვას დაახლოებით ერთი წუთი სჭირდება: ნუ გადატვირთავთ, სანამ არ გამოჩნდება „მზადაა“."
 
 msgid "USB drives and memory cards"
 msgstr "USB დისკები და მეხსიერების ბარათები"
@@ -7188,16 +7173,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: გამოირთვება მომდევნო გადატვირთვიდან."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: გამორთულია."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: ჩაირთვება მომდევნო გადატვირთვიდან."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7379,10 +7356,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} ამ კომპიუტერის სიაში აპი არ არის."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} დაემატება მომდევნო გადატვირთვიდან."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} განკუთვნილია Wheelhouse-ის საკუთარი ტესტებისთვის („ავტომატური "
@@ -7395,10 +7368,6 @@ msgid ""
 msgstr ""
 "{setting}-ს თავად სისტემა ადგენს. ამის შეცვლის შემთხვევაში კომპიუტერი აღარ "
 "ჩაირთვება."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} მომდევნო გადატვირთვიდან ამოღებული იქნება."
 
 #, python-brace-format
 msgid ""
@@ -9015,3 +8984,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Webcam Control-ის დამატება Brave-სა და Chrome-ში, თუ გსურთ"
+
+msgid "Apply"
+msgstr "გამოყენება"
+
+msgid "Click Apply when you're ready."
+msgstr "როცა მზად იქნებით, დააჭირეთ ღილაკს „გამოყენება“."
+
+msgid "Don't restart until it says it's done."
+msgstr "ნუ გადატვირთავთ, სანამ არ გამოჩნდება „მზადაა“."
+
+msgid "Done. Your change starts when you restart."
+msgstr "მზადაა. თქვენი ცვლილება ამოქმედდება გადატვირთვისას."
+
+msgid "It didn't work"
+msgstr "არ გამოვიდა"
+
+msgid "Not saved yet"
+msgstr "ჯერ არ არის შენახული"
+
+msgid "Off after you restart."
+msgstr "გადატვირთვის შემდეგ გამორთული იქნება."
+
+msgid "On after you restart."
+msgstr "გადატვირთვის შემდეგ ჩართული იქნება."
+
+msgid "On now."
+msgstr "ახლა ჩართულია."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "თქვენი ცვლილება ინახება. ამას დაახლოებით ერთი წუთი სჭირდება."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "მომდევნო ჩართვის პარამეტრები არჩეულის მიხედვით არ დაყენდა. გადამრთველები აჩვენებს, რა გამოიყენება ახლა."
+
+msgid "The switches show what the next start uses."
+msgstr "გადამრთველები აჩვენებს, რას გამოიყენებს მომდევნო ჩართვა."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "როცა გამოჩნდება „მზადაა“, დააჭირეთ ღილაკს „ახლა გადატვირთვა“. გამოსწორება გადატვირთვისას ამოქმედდება."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "ჩატვირთვის პარამეტრები ინახება ღილაკით „გამოყენება“ და აჩვენებს პროგრესს"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "შენახულია. კომპიუტერი ამ პარამეტრებს უკვე იყენებს, ამიტომ გადატვირთვა საჭირო არ არის."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "კომპიუტერი უკვე ირთვება პარამეტრით {setting}."

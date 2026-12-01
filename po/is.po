@@ -1356,8 +1356,8 @@ msgstr "Útlit skjáborðs"
 msgid "Details"
 msgstr "Upplýsingar"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Hjálpaði þetta ekki? Slökktu aftur á þessu og endurræstu."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Hjálpaði þetta ekki? Slökktu á þessu, smelltu á „Virkja“ og endurræstu þegar það segir „Búið“."
 
 msgid "Disk"
 msgstr "Diskur"
@@ -3851,9 +3851,6 @@ msgstr ""
 "prófunarafritið er fjarlægt. Við innskráningu kemur tilkynning um að prófið "
 "hafi virkað."
 
-msgid "Restart to use the changes"
-msgstr "Endurræstu til að nota breytingarnar"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Endurræstu og skráðu þig svo inn með aðganginum þínum hjá því fyrirtæki."
@@ -4103,14 +4100,8 @@ msgstr "Stillingar opnuðust ekki."
 msgid "Settings put back"
 msgstr "Stillingar settar aftur inn"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Stillingar sem tölvan ræsist með. Hver breyting býr til nýja útgáfu og sú "
-"fyrri er geymd til vara. Breytingar krefjast lykilorðs kerfisstjóra og taka "
-"gildi við næstu endurræsingu."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Stillingar sem tölvan ræsist með. Veldu þær og smelltu svo á „Virkja“. Vistunin tekur um eina mínútu og krefst lykilorðs kerfisstjóra; breytingin tekur gildi við næstu endurræsingu og fyrri útgáfa er geymd til vara."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5600,12 +5591,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "Til að uppfæra núna: opnaðu Wheelhouse, Uppfærslur, Kerfisuppfærsla."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Sagði aðstoðarmaður þér að bæta við stillingu? Sláðu hana inn undir „Þínar "
-"eigin stillingar“. Áhættusamar stillingar eru útskýrðar fyrst."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Sagði aðstoðarmaður þér að bæta við stillingu? Sláðu hana inn undir „Þínar eigin stillingar“ og smelltu svo á „Virkja“. Áhættusamar stillingar eru útskýrðar fyrst."
 
 msgid "Too weak"
 msgstr "Of veikt"
@@ -5743,10 +5730,8 @@ msgstr ""
 "Sláðu inn fullt nafn þitt. Notandanafnið þitt er búið til úr því; skrifaðu "
 "yfir það til að breyta því."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Sláðu inn lykilorðið þitt og endurræstu svo. Lagfæringin tekur gildi við "
-"endurræsinguna."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Smelltu á „Virkja“ og sláðu inn lykilorðið þitt. Vistunin tekur um eina mínútu: endurræstu ekki fyrr en það segir „Búið“."
 
 msgid "USB drives and memory cards"
 msgstr "USB-drif og minniskort"
@@ -7116,16 +7101,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: slökkt frá og með næstu endurræsingu."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: slökkt."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: kveikt frá og með næstu endurræsingu."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7311,10 +7288,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} er ekki forrit á lista þessarar tölvu."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} bætist við frá og með næstu endurræsingu."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} er fyrir eigin próf Wheelhouse („Prófa sjálfvirka afturköllun“)."
@@ -7326,10 +7299,6 @@ msgid ""
 msgstr ""
 "{setting} er stillt af kerfinu sjálfu. Ef því yrði breytt myndi tölvan ekki "
 "ræsast."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} verður tekið út frá og með næstu endurræsingu."
 
 #, python-brace-format
 msgid ""
@@ -8948,3 +8917,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Bæta Webcam Control við Brave og Chrome, ef þú vilt"
+
+msgid "Apply"
+msgstr "Virkja"
+
+msgid "Click Apply when you're ready."
+msgstr "Smelltu á „Virkja“ þegar allt er tilbúið."
+
+msgid "Don't restart until it says it's done."
+msgstr "Endurræstu ekki fyrr en það segir „Búið“."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Búið. Breytingin tekur gildi þegar þú endurræsir."
+
+msgid "It didn't work"
+msgstr "Þetta tókst ekki"
+
+msgid "Not saved yet"
+msgstr "Ekki vistað enn"
+
+msgid "Off after you restart."
+msgstr "Slökkt eftir endurræsingu."
+
+msgid "On after you restart."
+msgstr "Kveikt eftir endurræsingu."
+
+msgid "On now."
+msgstr "Kveikt núna."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Verið er að vista breytinguna þína. Það tekur um eina mínútu."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Stillingar næstu ræsingar urðu ekki eins og þú valdir. Rofarnir sýna það sem er í notkun núna."
+
+msgid "The switches show what the next start uses."
+msgstr "Rofarnir sýna það sem næsta ræsing notar."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Þegar það segir „Búið“, smelltu á „Endurræsa núna“. Lagfæringin tekur gildi við endurræsinguna."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Ræsivalkostir vistast með „Virkja“ og sýna framvindu sína"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Vistað. Tölvan notar þessar stillingar nú þegar, svo ekki þarf að endurræsa."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Tölvan ræsist nú þegar með {setting}."

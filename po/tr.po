@@ -1376,8 +1376,8 @@ msgstr "Masaüstü düzeni"
 msgid "Details"
 msgstr "Ayrıntılar"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "İşe yaramadı mı? Tekrar kapatın ve yeniden başlatın."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "İşe yaramadı mı? Kapatın, \"Uygula\"ya tıklayın ve \"Tamamlandı\" yazınca yeniden başlatın."
 
 msgid "Disk"
 msgstr "Disk"
@@ -3892,9 +3892,6 @@ msgstr ""
 "Şimdi yeniden başlat: Bilgisayar yeniden bu sürümle başlar ve test kopyası "
 "kaldırılır. Oturum açarken bir not, testin başarılı olduğunu bildirir."
 
-msgid "Restart to use the changes"
-msgstr "Değişikliklerin geçerli olması için yeniden başlatın"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Yeniden başlatın, ardından o şirketteki hesabınızla oturum açın."
 
@@ -4150,15 +4147,8 @@ msgstr "Ayarlar açılmadı."
 msgid "Settings put back"
 msgstr "Ayarlar geri yüklendi"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Bilgisayarın başlangıçta kullandığı ayarlar. Her değişiklik yeni bir sürüm "
-"oluşturur ve bir önceki sürüm yedek olarak kalır. Değişiklikler için yönetici"
-" parolası istenir ve değişiklikler bir sonraki yeniden başlatmada geçerli "
-"olur."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Bilgisayarın başlangıçta kullandığı ayarlar. Ayarları seçin, ardından \"Uygula\"ya tıklayın. Kaydetme yaklaşık bir dakika sürer ve yönetici parolası ister; değişiklik bir sonraki yeniden başlatmada geçerli olur ve önceki sürüm yedek olarak kalır."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr "Değerinde tırnak işareti veya boşluk bulunan ayarlar buraya eklenemez."
@@ -5660,12 +5650,8 @@ msgstr ""
 "Şimdi güncellemek için Wheelhouse'u açın: Güncellemeler > Sistem "
 "Güncellemesi."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Bir yardımcı size bir ayar eklemenizi mi söyledi? Onu Kendi ayarlarınız "
-"altına yazın. Riskli olanlar önce açıklanır."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Bir yardımcı size bir ayar eklemenizi mi söyledi? Onu Kendi ayarlarınız altına yazın, ardından \"Uygula\"ya tıklayın. Riskli olanlar önce açıklanır."
 
 msgid "Too weak"
 msgstr "Çok zayıf"
@@ -5801,10 +5787,8 @@ msgstr ""
 "Tam adınızı yazın. Kullanıcı adınız ondan oluşturulur; değiştirmek için "
 "üzerine yazın."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Parolanızı yazın, ardından yeniden başlatın. Düzeltme yeniden başlatmayla "
-"devreye girer."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "\"Uygula\"ya tıklayın ve parolanızı yazın. Kaydetme yaklaşık bir dakika sürer: \"Tamamlandı\" yazana kadar yeniden başlatmayın."
 
 msgid "USB drives and memory cards"
 msgstr "USB bellekler ve bellek kartları"
@@ -7204,16 +7188,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: bir sonraki yeniden başlatmadan itibaren kapalı."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: kapalı."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: bir sonraki yeniden başlatmadan itibaren açık."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7399,10 +7375,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service}, bu bilgisayarın listesinde yer alan bir uygulama değil."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings}, bir sonraki yeniden başlatmadan itibaren eklenir."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting}, Wheelhouse'un kendi testleri içindir (Otomatik geri almayı test "
@@ -7415,10 +7387,6 @@ msgid ""
 msgstr ""
 "{setting}, sistemin kendisi tarafından ayarlanır. Bunu değiştirirseniz "
 "bilgisayar açılamaz."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting}, bir sonraki yeniden başlatmadan itibaren kaldırılacak."
 
 #, python-brace-format
 msgid ""
@@ -9080,3 +9048,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Webcam Control'ü Brave ve Chrome'a ekleyin, isterseniz"
+
+msgid "Apply"
+msgstr "Uygula"
+
+msgid "Click Apply when you're ready."
+msgstr "Hazır olduğunuzda \"Uygula\"ya tıklayın."
+
+msgid "Don't restart until it says it's done."
+msgstr "İş tamamlandı yazana kadar yeniden başlatmayın."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Tamamlandı. Değişikliğiniz yeniden başlattığınızda devreye girer."
+
+msgid "It didn't work"
+msgstr "İşe yaramadı"
+
+msgid "Not saved yet"
+msgstr "Henüz kaydedilmedi"
+
+msgid "Off after you restart."
+msgstr "Yeniden başlattıktan sonra kapalı olacak."
+
+msgid "On after you restart."
+msgstr "Yeniden başlattıktan sonra açık olacak."
+
+msgid "On now."
+msgstr "Şu an açık."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Değişiklik kaydediliyor. Bu yaklaşık bir dakika sürer."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Bir sonraki başlatmanın ayarları seçtiğiniz gibi olmadı. Anahtarlar şu an kullanılanı gösterir."
+
+msgid "The switches show what the next start uses."
+msgstr "Anahtarlar bir sonraki başlatmada kullanılacak olanı gösterir."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "\"Tamamlandı\" yazdığında \"Şimdi yeniden başlat\"a tıklayın. Düzeltme yeniden başlatmayla devreye girer."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Önyükleme seçenekleri \"Uygula\" ile kaydedilir ve ilerlemesi gösterilir"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Kaydedildi. Bilgisayar bu ayarları zaten kullanıyor, bu yüzden yeniden başlatmak gerekmez."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Bilgisayar zaten {setting} ile başlıyor."

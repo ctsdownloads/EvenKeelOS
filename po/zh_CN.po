@@ -1188,8 +1188,8 @@ msgstr "桌面布局"
 msgid "Details"
 msgstr "详细信息"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "没有效果？请将它重新关闭，然后重启。"
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "没有效果？请将它关闭，点击“应用”，并在显示“已完成”后重启。"
 
 msgid "Disk"
 msgstr "磁盘"
@@ -3408,9 +3408,6 @@ msgid ""
 " removed. At login, a note says the test worked."
 msgstr "立即重启：电脑将重启并回到此版本，测试副本会被移除。登录时会有一条提示说明测试成功。"
 
-msgid "Restart to use the changes"
-msgstr "重启以应用更改"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "请先重启，然后使用您在该公司的账户登录。"
 
@@ -3647,11 +3644,8 @@ msgstr "“设置”没有打开。"
 msgid "Settings put back"
 msgstr "设置已恢复"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr "电脑启动时使用的设置。每次更改都会生成一个新版本，而上一个版本则保留为备用版本。更改需要输入管理员密码，并在下次重启时生效。"
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "电脑启动时使用的设置。选择设置后，点击“应用”。保存大约需要一分钟，并需要输入管理员密码；更改将在下次重启时生效，之前的版本会保留为备用版本。"
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr "值中包含引号或空格的设置无法在此处添加。"
@@ -4957,10 +4951,8 @@ msgstr "如果想录制视频，请在开始前点击同一工具中的摄像机
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "要立即更新：打开 Wheelhouse > “更新” > “系统更新”。"
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr "有帮手让您添加某个设置？请在“您的个人设置”下输入。有风险的设置会先给出说明。"
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "有帮手让您添加某个设置？请在“您的个人设置”下输入，然后点击“应用”。有风险的设置会先给出说明。"
 
 msgid "Too weak"
 msgstr "太弱了"
@@ -5084,8 +5076,8 @@ msgid ""
 "it."
 msgstr "请输入您的全名。您的用户名由此而来；直接在上面输入即可更改。"
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "请输入您的密码，然后重启。修复将在重启时开始。"
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "点击“应用”并输入您的密码。保存大约需要一分钟：在显示“已完成”之前请不要重启。"
 
 msgid "USB drives and memory cards"
 msgstr "U 盘和存储卡"
@@ -6370,16 +6362,8 @@ msgid "{name}, {size}"
 msgstr "{name}，{size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}：下次重启后将关闭。"
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}：已关闭。"
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}：下次重启后启用。"
 
 #, python-brace-format
 msgid "{name}: on."
@@ -6551,10 +6535,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} 不在这台电脑的应用列表中。"
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} 将在下次重启后添加。"
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr "{setting} 用于 Wheelhouse 自己的测试（“测试自动回滚”）。"
 
@@ -6563,10 +6543,6 @@ msgid ""
 "{setting} is set by the system itself. Changing it would stop the computer "
 "starting."
 msgstr "{setting} 由系统自行设置。更改它会导致电脑无法启动。"
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} 将在下次重启时被移除。"
 
 #, python-brace-format
 msgid ""
@@ -8209,3 +8185,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "在 Brave 和 Chrome 中添加 Webcam Control（可选）"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Click Apply when you're ready."
+msgstr "准备好后，请点击“应用”。"
+
+msgid "Don't restart until it says it's done."
+msgstr "在显示已完成之前，请不要重启。"
+
+msgid "Done. Your change starts when you restart."
+msgstr "已完成。您的更改将在重启时生效。"
+
+msgid "It didn't work"
+msgstr "没有成功"
+
+msgid "Not saved yet"
+msgstr "尚未保存"
+
+msgid "Off after you restart."
+msgstr "重启后关闭。"
+
+msgid "On after you restart."
+msgstr "重启后开启。"
+
+msgid "On now."
+msgstr "当前已开启。"
+
+msgid "Saving your change. This takes about a minute."
+msgstr "正在保存您的更改。这大约需要一分钟。"
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "下次启动的设置与所选的不一致。开关显示的是当前正在使用的设置。"
+
+msgid "The switches show what the next start uses."
+msgstr "开关显示的是下次启动将使用的设置。"
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "显示“已完成”后，点击“立即重启”。修复将在重启时开始。"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "启动选项通过“应用”保存，并显示进度"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "已保存。电脑已在使用这些设置，因此无需重启。"
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "电脑已使用 {setting} 启动。"

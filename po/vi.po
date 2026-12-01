@@ -1342,8 +1342,8 @@ msgstr "Bố cục màn hình nền"
 msgid "Details"
 msgstr "Chi tiết"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Vẫn không được? Hãy tắt nó đi rồi khởi động lại."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Vẫn không được? Hãy tắt nó đi, nhấp vào Áp dụng, rồi khởi động lại khi hiện Xong."
 
 msgid "Disk"
 msgstr "Ổ đĩa"
@@ -3835,9 +3835,6 @@ msgstr ""
 "thử nghiệm sẽ bị xóa. Khi đăng nhập, một thông báo sẽ cho biết bài kiểm tra "
 "đã thành công."
 
-msgid "Restart to use the changes"
-msgstr "Khởi động lại để áp dụng các thay đổi"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Hãy khởi động lại, sau đó đăng nhập bằng tài khoản của bạn ở công ty đó."
@@ -4087,14 +4084,8 @@ msgstr "Cài đặt không mở được."
 msgid "Settings put back"
 msgstr "Đã khôi phục cài đặt"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Các cài đặt mà máy tính dùng khi khởi động. Mỗi thay đổi sẽ tạo ra một phiên "
-"bản mới, còn phiên bản trước đó được giữ lại làm bản dự phòng. Các thay đổi "
-"cần mật khẩu quản trị viên và có hiệu lực từ lần khởi động lại tiếp theo."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Các cài đặt mà máy tính dùng khi khởi động. Hãy chọn chúng, rồi nhấp vào Áp dụng. Việc lưu mất khoảng một phút và cần mật khẩu quản trị viên; thay đổi có hiệu lực từ lần khởi động lại tiếp theo, và phiên bản trước đó được giữ lại làm bản dự phòng."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5593,12 +5584,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "Để cập nhật ngay bây giờ: mở Wheelhouse, Cập nhật, Cập nhật hệ thống."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Người hỗ trợ có yêu cầu bạn thêm một cài đặt không? Nhập vào mục Cài đặt của "
-"riêng bạn. Những cài đặt có rủi ro được giải thích trước tiên."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Người hỗ trợ có yêu cầu bạn thêm một cài đặt không? Nhập vào mục Cài đặt của riêng bạn, rồi nhấp vào Áp dụng. Những cài đặt có rủi ro được giải thích trước tiên."
 
 msgid "Too weak"
 msgstr "Quá yếu"
@@ -5736,10 +5723,8 @@ msgstr ""
 "Nhập họ và tên của bạn. Tên người dùng của bạn được tạo từ thông tin này; hãy"
 " gõ đè lên để thay đổi."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Nhập mật khẩu của bạn, sau đó khởi động lại. Bản sửa lỗi có hiệu lực từ lần "
-"khởi động lại đó."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Nhấp vào Áp dụng rồi nhập mật khẩu của bạn. Việc lưu mất khoảng một phút: đừng khởi động lại cho đến khi hiện Xong."
 
 msgid "USB drives and memory cards"
 msgstr "Ổ USB và thẻ nhớ"
@@ -7138,16 +7123,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: tắt từ lần khởi động lại tiếp theo."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: tắt."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: bật từ lần khởi động lại tiếp theo."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7330,10 +7307,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} không phải là ứng dụng trong danh sách của máy tính này."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} sẽ được thêm vào từ lần khởi động lại tiếp theo."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} dành cho các bài kiểm tra riêng của Wheelhouse (Kiểm tra tự động "
@@ -7346,10 +7319,6 @@ msgid ""
 msgstr ""
 "{setting} được hệ thống tự thiết lập. Nếu thay đổi mục này, máy tính sẽ không"
 " khởi động được."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} sẽ được gỡ ra từ lần khởi động lại tiếp theo."
 
 #, python-brace-format
 msgid ""
@@ -9009,3 +8978,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Thêm Webcam Control vào Brave và Chrome, nếu bạn muốn"
+
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgid "Click Apply when you're ready."
+msgstr "Nhấp vào Áp dụng khi bạn sẵn sàng."
+
+msgid "Don't restart until it says it's done."
+msgstr "Đừng khởi động lại cho đến khi hiện thông báo đã xong."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Xong. Thay đổi của bạn sẽ có hiệu lực khi bạn khởi động lại."
+
+msgid "It didn't work"
+msgstr "Không thành công"
+
+msgid "Not saved yet"
+msgstr "Chưa được lưu"
+
+msgid "Off after you restart."
+msgstr "Sẽ tắt sau khi khởi động lại."
+
+msgid "On after you restart."
+msgstr "Sẽ bật sau khi khởi động lại."
+
+msgid "On now."
+msgstr "Đang bật."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Đang lưu thay đổi của bạn. Việc này mất khoảng một phút."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Cài đặt cho lần khởi động tiếp theo không ra đúng như đã chọn. Các công tắc cho thấy những gì đang dùng hiện tại."
+
+msgid "The switches show what the next start uses."
+msgstr "Các công tắc cho thấy những gì lần khởi động tiếp theo sẽ dùng."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Khi hiện Xong, hãy nhấp vào Khởi động lại ngay. Bản sửa lỗi có hiệu lực từ lần khởi động lại đó."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Tùy chọn khởi động được lưu bằng Áp dụng và hiển thị tiến trình"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Đã lưu. Máy tính đã dùng các cài đặt này, nên không cần khởi động lại."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Máy tính đã khởi động với {setting}."

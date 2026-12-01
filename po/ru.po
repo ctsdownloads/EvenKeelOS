@@ -1389,8 +1389,8 @@ msgstr "Вид рабочего стола"
 msgid "Details"
 msgstr "Подробности"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Не помогло? Снова выключите это и перезагрузите компьютер."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Не помогло? Выключите это, нажмите Применить и перезагрузите компьютер, когда появится Готово."
 
 msgid "Disk"
 msgstr "Диск"
@@ -3932,9 +3932,6 @@ msgstr ""
 "«Перезагрузить сейчас»: компьютер перезагрузится в этой версии, а тестовая "
 "копия будет удалена. При входе появится уведомление, что тест прошёл успешно."
 
-msgid "Restart to use the changes"
-msgstr "Перезагрузите компьютер, чтобы применить изменения"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Перезагрузите компьютер, а затем войдите с помощью своей учётной записи этой "
@@ -4190,14 +4187,8 @@ msgstr "Не удалось открыть «Настройки»."
 msgid "Settings put back"
 msgstr "Настройки восстановлены"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Настройки, с которыми запускается компьютер. Каждое изменение создаёт новую "
-"версию, а предыдущая остаётся запасной. Изменения требуют пароля "
-"администратора и вступают в силу при следующей перезагрузке."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Настройки, с которыми запускается компьютер. Выберите их и нажмите Применить. Сохранение занимает около минуты и требует пароль администратора; изменение вступает в силу при следующей перезагрузке, а предыдущая версия остаётся запасной."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5728,12 +5719,8 @@ msgstr ""
 "Чтобы обновить сейчас: откройте Wheelhouse, «Обновления», «Обновление "
 "системы»."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Помощник посоветовал добавить настройку? Введите её в разделе «Ваши "
-"собственные настройки». Рискованные сначала объясняются."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Помощник посоветовал добавить настройку? Введите её в разделе «Ваши собственные настройки», затем нажмите Применить. Рискованные сначала объясняются."
 
 msgid "Too weak"
 msgstr "Слишком слабый"
@@ -5871,10 +5858,8 @@ msgstr ""
 "Введите своё полное имя. Имя пользователя создаётся из него; чтобы изменить "
 "его, введите своё поверх."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Введите свой пароль, затем перезагрузите компьютер. Исправление вступит в "
-"силу после перезагрузки."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Нажмите Применить и введите свой пароль. Сохранение занимает около минуты: не перезагружайте компьютер, пока не появится Готово."
 
 msgid "USB drives and memory cards"
 msgstr "USB-накопители и карты памяти"
@@ -7279,16 +7264,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: будет выключено после следующей перезагрузки."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: выключено."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: включится после следующей перезагрузки."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7478,10 +7455,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} нет в списке приложений на этом компьютере."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} добавляется со следующей перезагрузки."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} предназначено для собственных тестов Wheelhouse («Проверить "
@@ -7494,10 +7467,6 @@ msgid ""
 msgstr ""
 "{setting} задаётся самой системой. Если его изменить, компьютер не сможет "
 "запуститься."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} убирается со следующей перезагрузки."
 
 #, python-brace-format
 msgid ""
@@ -9163,3 +9132,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Добавить Webcam Control в Brave и Chrome, если нужно"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Click Apply when you're ready."
+msgstr "Нажмите Применить, когда будете готовы."
+
+msgid "Don't restart until it says it's done."
+msgstr "Не перезагружайте компьютер, пока не появится сообщение, что всё готово."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Готово. Изменение вступит в силу после перезагрузки."
+
+msgid "It didn't work"
+msgstr "Не получилось"
+
+msgid "Not saved yet"
+msgstr "Ещё не сохранено"
+
+msgid "Off after you restart."
+msgstr "Будет выключено после перезагрузки."
+
+msgid "On after you restart."
+msgstr "Будет включено после перезагрузки."
+
+msgid "On now."
+msgstr "Включено сейчас."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Изменение сохраняется. Это занимает около минуты."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Настройки следующего запуска получились не такими, как выбраны. Переключатели показывают то, что используется сейчас."
+
+msgid "The switches show what the next start uses."
+msgstr "Переключатели показывают то, что будет использоваться при следующем запуске."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Когда появится Готово, нажмите Перезагрузить сейчас. Исправление вступит в силу после перезагрузки."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Параметры загрузки сохраняются кнопкой Применить и показывают ход выполнения"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Сохранено. Компьютер уже использует эти настройки, поэтому перезагрузка не нужна."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Компьютер уже запускается с {setting}."

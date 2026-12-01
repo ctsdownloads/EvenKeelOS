@@ -1213,8 +1213,8 @@ msgstr "デスクトップのレイアウト"
 msgid "Details"
 msgstr "詳細"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "うまくいきませんでしたか？もう一度オフにしてから、再起動してください。"
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "うまくいきませんでしたか？オフにして「適用」をクリックし、「完了」と表示されたら再起動してください。"
 
 msgid "Disk"
 msgstr "ディスク"
@@ -3472,9 +3472,6 @@ msgid ""
 msgstr ""
 "「今すぐ再起動」：コンピューターはこのバージョンで再起動し、テスト用コピーは削除されます。ログイン時に、テストが成功したことを知らせるメッセージが表示されます。"
 
-msgid "Restart to use the changes"
-msgstr "変更を適用するには再起動してください"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "再起動してから、その会社のあなたのアカウントでサインインしてください。"
 
@@ -3712,12 +3709,8 @@ msgstr "「設定」が開きませんでした。"
 msgid "Settings put back"
 msgstr "設定を元に戻しました"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"コンピューターの起動時に適用される設定。変更するたびに新しいバージョンが作成され、その前のバージョンがフォールバックとして残ります。変更を行うには管理者パスワードが必要です。変更は次回再起動時に適用されます。"
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "コンピューターの起動時に適用される設定。設定を選んでから、「適用」をクリックします。保存には約1分かかり、管理者パスワードが必要です。変更は次回再起動時に有効になり、前のバージョンはフォールバックとして残ります。"
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr "値に引用符やスペースを含む設定は、ここに追加できません。"
@@ -5061,10 +5054,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "今すぐアップデートするには：Wheelhouse を開き、「アップデート」の「システムアップデート」を選びます。"
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr "サポートしてくれる人から設定の追加を頼まれましたか？「自分の設定」の下に入力します。リスクのあるものは先に説明が表示されます。"
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "サポートしてくれる人から設定の追加を頼まれましたか？「自分の設定」の下に入力して、「適用」をクリックします。リスクのあるものは先に説明が表示されます。"
 
 msgid "Too weak"
 msgstr "弱すぎ"
@@ -5188,8 +5179,8 @@ msgid ""
 "it."
 msgstr "氏名を入力してください。ここからユーザー名が作成されます。変更するには上書きしてください。"
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "パスワードを入力してから、再起動してください。修正は再起動後に有効になります。"
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "「適用」をクリックして、パスワードを入力してください。保存には約1分かかります。「完了」と表示されるまで再起動しないでください。"
 
 msgid "USB drives and memory cards"
 msgstr "USB ドライブとメモリーカード"
@@ -6498,16 +6489,8 @@ msgid "{name}, {size}"
 msgstr "{name}、{size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}：次回の再起動からオフになります。"
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}：オフ。"
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}：次回の再起動からオンになります。"
 
 #, python-brace-format
 msgid "{name}: on."
@@ -6681,10 +6664,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service}はこのコンピューターのリストに登録されているアプリではありません。"
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings}は、次回再起動時から追加されます。"
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr "{setting}は Wheelhouse 自身のテスト（「自動ロールバックをテスト」）用です。"
 
@@ -6693,10 +6672,6 @@ msgid ""
 "{setting} is set by the system itself. Changing it would stop the computer "
 "starting."
 msgstr "{setting}はシステム自身によって設定されます。これを変更すると、コンピューターが起動しなくなります。"
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting}は、次回の再起動から削除されます。"
 
 #, python-brace-format
 msgid ""
@@ -8302,3 +8277,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Brave と Chrome に Webcam Control を追加 (任意)"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Click Apply when you're ready."
+msgstr "準備ができたら「適用」をクリックしてください。"
+
+msgid "Don't restart until it says it's done."
+msgstr "「完了」と表示されるまで再起動しないでください。"
+
+msgid "Done. Your change starts when you restart."
+msgstr "完了しました。変更は再起動すると有効になります。"
+
+msgid "It didn't work"
+msgstr "うまくいきませんでした"
+
+msgid "Not saved yet"
+msgstr "まだ保存されていません"
+
+msgid "Off after you restart."
+msgstr "再起動後にオフになります。"
+
+msgid "On after you restart."
+msgstr "再起動後にオンになります。"
+
+msgid "On now."
+msgstr "現在オンです。"
+
+msgid "Saving your change. This takes about a minute."
+msgstr "変更を保存しています。約1分かかります。"
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "次回の起動の設定が選んだとおりになりませんでした。スイッチには現在使われている設定が表示されます。"
+
+msgid "The switches show what the next start uses."
+msgstr "スイッチには次回の起動で使われる設定が表示されます。"
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "「完了」と表示されたら、「今すぐ再起動」をクリックしてください。修正は再起動後に有効になります。"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "起動オプションを「適用」で保存でき、進行状況が表示されます"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "保存しました。コンピューターはすでにこれらの設定を使用しているため、再起動は不要です。"
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "コンピューターはすでに{setting}で起動します。"
