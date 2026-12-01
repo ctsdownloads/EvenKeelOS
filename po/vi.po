@@ -1842,12 +1842,8 @@ msgstr "Nhận trợ giúp"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Lấy danh sách các gói của Ubuntu"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Tải ứng dụng, chương trình Windows, tệp gói, gỡ ứng dụng, ứng dụng mặc định, "
-"Zoom, VPN và codec"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Tải ứng dụng, chương trình Windows, tệp gói, gỡ ứng dụng, ứng dụng mặc định, Zoom, camera trong cuộc họp, VPN và codec"
 
 msgid ""
 "Getting apps:\n"
@@ -2625,8 +2621,8 @@ msgstr "Tháng 5"
 msgid "Media codecs"
 msgstr "Codec đa phương tiện"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "Codec đa phương tiện, mở khóa ổ đĩa và tải ứng dụng, từng mục một"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Codec đa phương tiện, mở khóa ổ đĩa, tải ứng dụng và Webcam Control, từng mục một"
 
 msgid "Media codecs, for some videos"
 msgstr "Codec đa phương tiện, dành cho một số video"
@@ -6081,6 +6077,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6091,6 +6088,7 @@ msgstr ""
 "1. Codec đa phương tiện, cho video trên web\n"
 "2. Bỏ qua mật khẩu ổ đĩa khi khởi động\n"
 "3. Cách tải ứng dụng\n"
+"4. Webcam Control, cho cuộc họp trên trình duyệt\n"
 "\n"
 "Bạn có thể bỏ qua từng mục.\n"
 "\n"
@@ -8912,3 +8910,102 @@ msgstr "khung hình mỗi giây. Ít hơn sẽ giúp khi mạng chậm."
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "khung hình mỗi giây. Camera của bạn chạy tối đa $TOP$; ít hơn sẽ giúp khi mạng chậm."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Thêm Webcam Control vào Brave và Chrome?\n"
+"\n"
+"Trong các cuộc họp trên trình duyệt, nó cho phép bạn chọn kích thước, tốc độ khung hình, ánh sáng, màu sắc và bố cục khung hình của camera. Nó chỉ chạy trên các trang web họp, và trang web vẫn hỏi trước khi được dùng camera.\n"
+"\n"
+"Chọn Có sẽ thêm nó. Chọn Không sẽ giữ nguyên các trình duyệt. Dù chọn cách nào, bạn cũng có thể tìm nó trong Wheelhouse, Ứng dụng, bất cứ lúc nào."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Đang thêm Webcam Control vào Brave và Chrome."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Brave và Chrome từ Flathub chưa được cài đặt, nên chưa có nơi nào để hiển thị nó. Chrome từ Flathub là Chrome chính thức của Google, nhưng gói của nó do tình nguyện viên tạo ra, không phải Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Thư mục cài đặt của Brave hoặc Chrome không nhận thay đổi."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Nếu Brave hoặc Chrome đang mở, hãy đóng rồi mở lại."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Trong cuộc họp, hãy mở menu tiện ích mở rộng của trình duyệt, biểu tượng mảnh ghép, rồi chọn Webcam Control. Đặt kích thước, tốc độ khung hình, ánh sáng, màu sắc và bố cục khung hình tại đó."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Chỉ ở một trình duyệt, hoặc tệp của nó đã bị thay đổi. Hãy bật hoặc tắt để đặt cho cả hai."
+
+msgid "Install Brave"
+msgstr "Cài đặt Brave"
+
+msgid "Meetings in the browser"
+msgstr "Cuộc họp trên trình duyệt"
+
+msgid "Off."
+msgstr "Tắt."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Tắt. Thêm kích thước, tốc độ khung hình, ánh sáng, màu sắc và bố cục khung hình của camera vào các cuộc họp trong Brave và Chrome."
+
+msgid "On."
+msgstr "Bật."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Bật. Nó nằm trong menu tiện ích mở rộng của trình duyệt, biểu tượng mảnh ghép."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Mở Wheelhouse, Ứng dụng, rồi bật Webcam Control. Nó hoạt động trong Brave và Chrome."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Để gỡ nó khỏi cả hai trình duyệt, hãy tắt công tắc."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Đã thêm Webcam Control, nhưng Brave và Chrome từ Flathub chưa được cài đặt, nên chưa có nơi nào để hiển thị nó.\n"
+"\n"
+"Cài đặt một cái ngay bây giờ? Cả hai đều miễn phí và tự cập nhật. Chrome từ Flathub là Chrome chính thức của Google, nhưng gói của nó do tình nguyện viên tạo ra, không phải Google.\n"
+"\n"
+"Hoặc Lúc khác: nó luôn có trong Wheelhouse, Ứng dụng."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Đã thêm Webcam Control. Nếu Brave hoặc Chrome đang mở, hãy đóng rồi mở lại. Webcam Control nằm trong menu tiện ích mở rộng của trình duyệt, biểu tượng mảnh ghép."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control đang tắt. Brave và Chrome tự gỡ nó."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control đang bật. Nếu Brave hoặc Chrome đang mở, hãy đóng rồi mở lại."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control chưa được thêm. Không có gì thay đổi."
+
+msgid "Yes, add it"
+msgstr "Có, thêm vào"
+
+msgid "Your camera in browser meetings"
+msgstr "Camera của bạn trong cuộc họp trên trình duyệt"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Kích thước, tốc độ khung hình, ánh sáng, màu sắc và bố cục khung hình của camera, trong Brave và Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension độ phân giải tốc độ khung hình cuộc họp tiện ích mở rộng"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Thêm Webcam Control vào Brave và Chrome, nếu bạn muốn"

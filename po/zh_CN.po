@@ -1635,10 +1635,8 @@ msgstr "获取帮助"
 msgid "Getting Ubuntu's list of packages"
 msgstr "正在获取 Ubuntu 的软件包列表"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr "获取应用、Windows 程序、软件包文件，移除应用，默认应用，Zoom，VPN 和编解码器"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "获取应用、Windows 程序、软件包文件，移除应用，默认应用，Zoom，会议中的摄像头，VPN 和编解码器"
 
 msgid ""
 "Getting apps:\n"
@@ -2338,8 +2336,8 @@ msgstr "5 月"
 msgid "Media codecs"
 msgstr "媒体编解码器"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "媒体编解码器、磁盘解锁和获取应用，一次一项"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "媒体编解码器、磁盘解锁、获取应用和 Webcam Control，一次一项"
 
 msgid "Media codecs, for some videos"
 msgstr "媒体编解码器，适用于部分视频"
@@ -5390,6 +5388,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -5400,6 +5399,7 @@ msgstr ""
 "1. 用于网页视频的媒体编解码器\n"
 "2. 启动时跳过磁盘密码\n"
 "3. 如何获取应用\n"
+"4. 用于浏览器会议的 Webcam Control\n"
 "\n"
 "每一项都可以跳过。\n"
 "\n"
@@ -8110,3 +8110,102 @@ msgstr "帧/秒。网速较慢时，较低的值更有帮助。"
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "帧/秒。您的摄像头最高支持 $TOP$；网速较慢时，较低的值更有帮助。"
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"要将 Webcam Control 添加到 Brave 和 Chrome 吗？\n"
+"\n"
+"在浏览器中开会时，您可以用它选择摄像头的尺寸、帧率、光线、颜色和取景。它只在会议网站上运行，网站在使用摄像头前仍会征求您的同意。\n"
+"\n"
+"选“是”即添加。选“否”则保持浏览器不变。无论选哪个，您随时都可以在 Wheelhouse 的“应用”中找到它。"
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "正在将 Webcam Control 添加到 Brave 和 Chrome。"
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "尚未安装来自 Flathub 的 Brave 和 Chrome，所以暂时没有可显示它的地方。来自 Flathub 的 Chrome 是 Google 自己的 Chrome，但它的软件包由志愿者制作，而不是 Google。"
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Brave 或 Chrome 的设置文件夹没有接受这项更改。"
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "如果 Brave 或 Chrome 已打开，请先关闭再重新打开。"
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "在会议中，打开浏览器的扩展菜单（拼图图标），选择 Webcam Control。在那里设置尺寸、帧率、光线、颜色和取景。"
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "仅在其中一个浏览器中有效，或其文件已被更改。打开或关闭开关，即可同时设置两个浏览器。"
+
+msgid "Install Brave"
+msgstr "安装 Brave"
+
+msgid "Meetings in the browser"
+msgstr "浏览器中的会议"
+
+msgid "Off."
+msgstr "已关闭。"
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "已关闭。为 Brave 和 Chrome 中的会议添加摄像头的尺寸、帧率、光线、颜色和取景。"
+
+msgid "On."
+msgstr "已开启。"
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "已开启。它在浏览器的扩展菜单（拼图图标）中。"
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "打开 Wheelhouse > “应用”，然后开启 Webcam Control。它可在 Brave 和 Chrome 中使用。"
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "要从两个浏览器中移除它，请关闭开关。"
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"已添加 Webcam Control，但尚未安装来自 Flathub 的 Brave 和 Chrome，所以暂时没有可显示它的地方。\n"
+"\n"
+"现在安装其中一个吗？两者都免费，并且会自动更新。来自 Flathub 的 Chrome 是 Google 自己的 Chrome，但它的软件包由志愿者制作，而不是 Google。\n"
+"\n"
+"或者点击“暂不”：您随时都可以在 Wheelhouse 的“应用”中找到它。"
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "已添加 Webcam Control。如果 Brave 或 Chrome 已打开，请先关闭再重新打开。Webcam Control 在浏览器的扩展菜单（拼图图标）中。"
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control 已关闭。Brave 和 Chrome 会自行将其移除。"
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control 已开启。如果 Brave 或 Chrome 已打开，请先关闭再重新打开。"
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "未添加 Webcam Control。没有任何更改。"
+
+msgid "Yes, add it"
+msgstr "是，添加"
+
+msgid "Your camera in browser meetings"
+msgstr "浏览器会议中的摄像头"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "摄像头的尺寸、帧率、光线、颜色和取景，适用于 Brave 和 Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension 摄像头 网络摄像头 分辨率 帧率 会议 扩展"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "在 Brave 和 Chrome 中添加 Webcam Control（可选）"

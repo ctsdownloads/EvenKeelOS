@@ -1880,12 +1880,8 @@ msgstr "Гирифтани кумак"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Рӯйхати бастаҳои Ubuntu гирифта мешавад"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Гирифтани барномаҳо, барномаҳои Windows, файлҳои баста, тоза кардани "
-"барномаҳо, барномаҳои пешфарз, Zoom, VPN-ҳо ва кодекҳо"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Гирифтани барномаҳо, барномаҳои Windows, файлҳои баста, тоза кардани барномаҳо, барномаҳои пешфарз, Zoom, камераи шумо дар вохӯриҳо, VPN-ҳо ва кодекҳо"
 
 msgid ""
 "Getting apps:\n"
@@ -2674,8 +2670,8 @@ msgstr "Май"
 msgid "Media codecs"
 msgstr "Кодекҳои медиа"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr "Кодекҳои медиа, кушодани диск ва гирифтани барномаҳо, як ба як"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Кодекҳои медиа, кушодани диск, гирифтани барномаҳо ва Webcam Control, як ба як"
 
 msgid "Media codecs, for some videos"
 msgstr "Кодекҳои медиа, барои баъзе видеоҳо"
@@ -6195,6 +6191,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6205,6 +6202,7 @@ msgstr ""
 "1. Кодекҳои медиа, барои видеои веб\n"
 "2. Бе пароли диск ҳангоми оғоз\n"
 "3. Чӣ тавр барнома гирифтан\n"
+"4. Webcam Control, барои вохӯриҳо дар браузер\n"
 "\n"
 "Ҳар кадомашро гузаронидан мумкин аст.\n"
 "\n"
@@ -9038,3 +9036,102 @@ msgstr "кадр дар як сония. Камтар дар интернети 
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "кадр дар як сония. Камераи шумо то $TOP$ кор мекунад; камтар дар интернети суст кӯмак мекунад."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control ба Brave ва Chrome илова карда шавад?\n"
+"\n"
+"Дар вохӯриҳо дар браузер он имкон медиҳад, ки андоза, басомади кадрҳо, равшанӣ, ранг ва кадрбандии камераи худро интихоб кунед. Он танҳо дар сайтҳои вохӯрӣ кор мекунад ва сайт то истифодаи камера боз ҳам иҷозат мепурсад.\n"
+"\n"
+"«Ҳа» онро илова мекунад. «Не» браузерҳоро чунон ки ҳастанд, мегузорад. Дар ҳарду ҳолат он ҳар вақт дар Wheelhouse, Барномаҳо ҳаст."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Webcam Control ба Brave ва Chrome илова карда мешавад."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Brave ва Chrome аз Flathub насб нашудаанд, бинобар ин ҳоло чизе барои нишон додани он нест. Chrome аз Flathub худи Chrome-и Google аст, аммо бастаи он аз ҷониби ихтиёриён сохта мешавад, на аз ҷониби Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Ҷузвадони танзимоти Brave ё Chrome тағйиротро қабул накард."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Агар Brave ё Chrome кушода бошад, онро пӯшед ва дубора кушоед."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Дар вохӯрӣ менюи васеъкуниҳои браузерро (порчаи пазл) кушоед ва Webcam Control-ро интихоб кунед. Дар он ҷо андоза, басомади кадрҳо, равшанӣ, ранг ва кадрбандиро танзим кунед."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Танҳо дар як браузер, ё файли он тағйир дода шудааст. Барои танзими ҳарду онро фаъол ё хомӯш кунед."
+
+msgid "Install Brave"
+msgstr "Насб кардани Brave"
+
+msgid "Meetings in the browser"
+msgstr "Вохӯриҳо дар браузер"
+
+msgid "Off."
+msgstr "Хомӯш."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Хомӯш. Андоза, басомади кадрҳо, равшанӣ, ранг ва кадрбандии камераи шуморо ба вохӯриҳо дар Brave ва Chrome илова мекунад."
+
+msgid "On."
+msgstr "Фаъол."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Фаъол. Он дар менюи васеъкуниҳои браузер, порчаи пазл, ҷойгир аст."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Wheelhouse, Барномаҳоро кушоед ва Webcam Control-ро фаъол кунед. Он дар Brave ва Chrome кор мекунад."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Барои аз ҳарду браузер хориҷ кардани он, калидро хомӯш кунед."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control илова шуд, аммо Brave ва Chrome аз Flathub насб нашудаанд, бинобар ин ҳоло чизе барои нишон додани он нест.\n"
+"\n"
+"Акнун яктои онҳо насб карда шавад? Ҳарду ройгонанд ва худашон навсозӣ мешаванд. Chrome аз Flathub худи Chrome-и Google аст, аммо бастаи он аз ҷониби ихтиёриён сохта мешавад, на аз ҷониби Google.\n"
+"\n"
+"Ё «Ҳоло не»: он ҳар вақт дар Wheelhouse, Барномаҳо ҳаст."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control илова шуд. Агар Brave ё Chrome кушода бошад, онро пӯшед ва дубора кушоед. Webcam Control дар менюи васеъкуниҳои браузер, порчаи пазл, ҷойгир аст."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control хомӯш аст. Brave ва Chrome онро худашон хориҷ мекунанд."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control фаъол аст. Агар Brave ё Chrome кушода бошад, онро пӯшед ва дубора кушоед."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control илова нашуд. Чизе тағйир наёфт."
+
+msgid "Yes, add it"
+msgstr "Ҳа, илова кардан"
+
+msgid "Your camera in browser meetings"
+msgstr "Камераи шумо дар вохӯриҳои браузер"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Андоза, басомади кадрҳо, равшанӣ, ранг ва кадрбандии камераи шумо дар Brave ва Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension камера вебкамера андозаи тасвир басомади кадрҳо вохӯрӣ васеъкунӣ"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Webcam Control-ро ба Brave ва Chrome илова кардан, агар хоҳед"

@@ -18,6 +18,7 @@ import evenkeel_os_letin_page as letin_page  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
 import evenkeel_os_panel_words as panel_words  # noqa: E402
 import evenkeel_os_sharing as sharing  # noqa: E402
+import evenkeel_os_webcam as webcam  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs  # noqa: E402
 from evenkeel_os_ui import N_, _, day_text, human, icon_button, ngettext, short_home, user_folder  # noqa: E402
@@ -138,7 +139,7 @@ def tool_list():
              "document-save-symbolic", t + ["problem-details"], "evenkeel-os-tools problem-details",
              N_("logs report error")),
         Tool("overview", N_("Getting started"), N_("Setup checklist"),
-             N_("Media codecs, disk unlock and getting apps, one at a time"),
+             N_("Media codecs, disk unlock, getting apps and Webcam Control, one at a time"),
              "checkbox-checked-symbolic", t + ["setup"], "evenkeel-os-tools setup", N_("first start")),
         Tool("updates", N_("Updating"), N_("System Update"), N_("Update the system, apps, app boxes and Homebrew now"),
              "software-update-available-symbolic", ["/usr/bin/evenkeel-os-update"], "evenkeel-os-update",
@@ -179,6 +180,11 @@ def tool_list():
              "application-x-executable-symbolic", "windows", "evenkeel-os-packages windows FILE", N_("exe msi")),
         Tool("apps", N_("More ways to get apps"), N_("Zoom meetings"), "", "camera-video-symbolic", "zoom", "",
              N_("chrome")),
+        Tool("apps", N_("Meetings in the browser"), N_("Webcam Control"),
+             N_("Your camera's size, frame rate, light, color and framing, in Brave and Chrome"),
+             "camera-video-symbolic", "webcam",
+             "pkexec /usr/libexec/evenkeel-os-tools-admin webcam-control on (or off)",
+             N_("camera webcam brave chrome resolution frame rate fps meet teams extension")),
         Tool("network", N_("This network"), N_("Network safety"),
              N_("Home, Work or Public place, and what each lets in"),
              "security-high-symbolic", "network",
@@ -366,6 +372,8 @@ class Window(Adw.ApplicationWindow):
                                            "on. New versions start at the next restart."),
                                 icon_name="view-refresh-symbolic"))
             page.add(g)
+        if key == "apps":
+            self.webcam_section(page)
         if key == "disk":
             self.boot_section(page)
         if key == "yours":
@@ -850,6 +858,49 @@ class Window(Adw.ApplicationWindow):
             GLib.timeout_add_seconds(4, self.refresh)        # Samba starts in the background: look again
         proc.communicate_utf8_async(text, None, finished)
 
+    def webcam_section(self, page):
+        """Webcam Control's switch, off until turned on, with Install Brave and Install Chrome when neither is there."""
+        g = Adw.PreferencesGroup(title=_("Meetings in the browser"))
+        self.webcam_switch = Adw.SwitchRow(title=_("Webcam Control"), sensitive=False, use_markup=False)
+        self.webcam_switch.add_prefix(Gtk.Image.new_from_icon_name("camera-video-symbolic"))
+        self.webcam_switch.connect("notify::active", self.on_webcam_switch)
+        self.webcam_installs = []
+        for which, label in (("brave", _("Install Brave")), ("chrome", _("Install Chrome"))):
+            b = Gtk.Button(label=label, valign=Gtk.Align.CENTER, visible=False)
+            b.connect("clicked", lambda *_args, w=which: self.run_tool(N_("Webcam Control"), [TOOLS, f"install-{w}"]))
+            self.webcam_switch.add_suffix(b)
+            self.webcam_installs.append(b)
+        g.add(self.webcam_switch)
+        page.add(g)
+        self.webcam_updating = self.webcam_busy = False
+
+    def show_webcam(self, state, browsers):
+        """What was read; nothing while a change is waiting for its password, so the switch doesn't jump back."""
+        if self.webcam_busy:
+            return False
+        self.webcam_updating = True         # set_active below calls on_webcam_switch at once
+        self.webcam_switch.set_sensitive(True)
+        self.webcam_switch.set_active(state == "on")
+        self.webcam_switch.set_subtitle(panel_words.webcam_line(state, browsers))
+        for b in self.webcam_installs:
+            b.set_visible(not browsers)
+        self.webcam_updating = False
+        return False
+
+    def on_webcam_switch(self, row, _param):
+        if self.webcam_updating:
+            return
+        on = row.get_active()
+        self.webcam_busy = True         # one change at a time
+        row.set_sensitive(False)
+
+        def done():
+            self.webcam_busy = False
+        self.helper_reply(ADMIN + ["webcam-control", "on" if on else "off"],
+                          _("Webcam Control is on. If Brave or Chrome is open, close it and open it again.") if on
+                          else _("Webcam Control is off. Brave and Chrome take it out by themselves."),
+                          after_any=done)
+
     def boot_section(self, page):
         """Common fixes as switches, your own settings, and whether a restart is needed."""
         g = Adw.PreferencesGroup(title=_("Boot options"), description=_(
@@ -1000,6 +1051,7 @@ class Window(Adw.ApplicationWindow):
 
     def refresh(self, *_args):
         threading.Thread(target=self.read_state, daemon=True).start()
+        threading.Thread(target=self.read_webcam, daemon=True).start()
         threading.Thread(target=self.read_network, daemon=True).start()
         threading.Thread(target=self.read_boot, daemon=True).start()
         return False
@@ -1011,6 +1063,9 @@ class Window(Adw.ApplicationWindow):
         nets = net.networks()
         GLib.idle_add(self.show_network, nets, net.default_zone(), services, letin.load())
         GLib.idle_add(self.show_sharing, sharing.load(), nets, sharing.set_up(), sharing.running())
+
+    def read_webcam(self):
+        GLib.idle_add(self.show_webcam, webcam.state(), webcam.browsers_installed())
 
     def read_boot(self):
         GLib.idle_add(self.show_boot, bootopts.next_start(), bootopts.running())

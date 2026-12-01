@@ -213,13 +213,18 @@ cosign verify --key cosign.pub ghcr.io/ctsdownloads/evenkeel-os:latest
 
 ### First login
 
-**The setup checklist** opens at a new user's first login. Three steps, each
+**The setup checklist** opens at a new user's first login. Four steps, each
 can be skipped:
 
 1. **Media codecs:** see [Media codecs](building.md#media-codecs).
 2. **Disk password at startup:** **Unlock disk automatically**, if the disk is
    encrypted and has a security chip.
 3. **How to get apps:** opens Bazaar and Install a package file to show them.
+4. **Webcam Control:** asks whether to add it to Brave and Chrome, with **No**
+   as the default; nothing is added unless you pick **Yes**. If neither browser
+   is installed, it then offers **Install Brave** or **Install Chrome** (both
+   from Flathub) and installs only the one you pick. See
+   [Webcam Control](wheelhouse.md#webcam-control).
 
 The computer also asks once about each password Wi-Fi network: Home, Work or Public place (see
 [Network safety](wheelhouse.md#network-safety)).

@@ -19,7 +19,8 @@ ASKED_AGAIN_WINDOWS = 3
 @pytest.fixture
 def screen(monkeypatch):
     shown = Screen()
-    for name in ("say", "ask", "notify", "offer_restart", "run_with_progress", "password", "pick_from_list"):
+    for name in ("say", "ask", "ask_default_no", "notify", "offer_restart", "run_with_progress", "password",
+                 "pick_from_list"):
         monkeypatch.setattr(tools, name, getattr(shown, name))
     return shown
 
@@ -956,6 +957,13 @@ def test_run_command_starts_the_setup_checklist_at_first_login(commands_line):
     assert commands_line == [("setup_checklist", (), {"first_login": True})]
 
 
+def test_run_command_installs_brave_for_webcam_control_though_it_is_not_in_the_tool_list(commands_line, monkeypatch):
+    monkeypatch.setattr(tools, "UNLISTED_TOOLS", [("install-brave", "Webcam Control", "", lambda: "brave")])
+    assert tools.run_command(["install-brave"]) == "brave"
+    assert tools.ui.TITLE == "Webcam Control"
+    assert "install-brave" not in [key for key, *_rest in tools.TOOLS]
+
+
 def test_run_command_starts_the_guide_at_login(commands_line):
     assert tools.run_command(["guide", "--first-login"]) == "guide_at_login"
 
@@ -1001,3 +1009,90 @@ def test_main_without_arguments_picks_a_tool(commands_line, screen):
     assert tools.main(["evenkeel-os-tools"]) == "beta ran"
     assert screen.picked[0][2] == [["Alpha tool", "Does alpha"], ["Beta tool", "Does beta"]]
     assert tools.main(["evenkeel-os-tools"]) == 1
+
+
+# Webcam Control in the setup checklist
+
+ADD_WEBCAM = ["pkexec", tools.ADMIN, "webcam-control", "on"]
+NOT_ALLOWED = 126      # pkexec: the password window was closed
+
+
+@pytest.fixture
+def webcam(monkeypatch):
+    """Webcam Control off, Brave installed, and every Webcam Control step noted."""
+    state = types.SimpleNamespace(on=False, browsers=["com.brave.Browser"], installs=[])
+    monkeypatch.setattr(tools.webcam, "is_on", lambda: state.on)
+    monkeypatch.setattr(tools.webcam, "browsers_installed", lambda: state.browsers)
+    monkeypatch.setattr(tools, "install_browser", lambda which: state.installs.append(which) or 0)
+    return state
+
+
+def test_the_webcam_step_asks_nothing_when_it_is_already_on(webcam, screen):
+    webcam.on = True
+    tools.webcam_step("w")
+    assert (screen.asked, screen.jobs) == ([], [])
+
+
+def test_the_webcam_step_asks_with_no_as_the_default_and_no_changes_nothing(webcam, screen):
+    screen.answers = [None]
+    tools.webcam_step("w")
+    assert screen.asked[0][0].startswith("Add Webcam Control to Brave and Chrome?")
+    assert screen.asked[0][1:] == ("Yes, add it", "No", None, "w")
+    assert screen.no_first == [True]
+    assert screen.jobs == []
+
+
+def test_yes_adds_it_with_the_password_and_says_where_to_find_it(webcam, screen):
+    screen.answers = ["ok"]
+    tools.webcam_step("w")
+    assert screen.jobs == [("Adding Webcam Control to Brave and Chrome.", ADD_WEBCAM, None, "w")]
+    assert screen.texts()[0].startswith("Webcam Control is added. If Brave or Chrome is open")
+    assert webcam.installs == []
+
+
+def test_adding_it_that_fails_says_nothing_changed(webcam, screen):
+    screen.codes = [NOT_ALLOWED]
+    assert tools.webcam_on("w") == NOT_ALLOWED
+    assert screen.said == [("warning", "Webcam Control wasn't added. Nothing changed.", "w")]
+    assert screen.asked == []
+
+
+@pytest.mark.parametrize(("answer", "installs"), [("ok", ["brave"]), ("extra", ["chrome"]), (None, [])])
+def test_with_neither_browser_it_offers_brave_or_chrome_and_installs_only_the_one_picked(webcam, screen, answer,
+                                                                                         installs):
+    webcam.browsers = []
+    screen.answers = [answer]
+    assert tools.webcam_on("w") == 0
+    assert screen.asked[0][1:4] == ("Install Brave", "Not now", "Install Chrome")
+    assert "aren't installed" in screen.asked[0][0]
+    assert "not by Google" in screen.asked[0][0]
+    assert webcam.installs == installs
+    assert screen.said == []
+
+
+@pytest.mark.parametrize(("which", "installed"), [("brave", ("com.brave.Browser", "Brave")),
+                                                  ("chrome", ("com.google.Chrome", "Google Chrome"))])
+def test_each_browser_installs_through_the_flathub_install_every_app_uses(monkeypatch, which, installed):
+    from evenkeel_os_packages import flathub  # noqa: PLC0415  # the module the tool loads when it's used
+    monkeypatch.setattr(flathub, "install", lambda app, name: (app, name))
+    assert tools.install_browser(which) == installed
+
+
+@pytest.mark.parametrize("which", ["brave", "chrome"])
+def test_the_command_line_installs_each_browser_though_neither_is_in_the_tool_list(monkeypatch, which):
+    monkeypatch.setattr(tools, "install_browser", lambda picked: f"installed {picked}")
+    assert tools.run_command([f"install-{which}"]) == f"installed {which}"
+    assert tools.ui.TITLE == "Webcam Control"
+
+
+def test_the_checklist_lists_webcam_control_and_runs_it_last(monkeypatch, screen, tmp_path):
+    ran = []
+    for name in ("codecs_step", "disk_step", "apps_step", "webcam_step"):
+        monkeypatch.setattr(tools, name, lambda w, step=name: ran.append((step, w)))
+    monkeypatch.setattr(tools.health, "deployments", list)
+    monkeypatch.setattr(tools, "DISK_UNLOCK_ON", tmp_path / "unlock-on")
+    screen.answers = ["ok"]
+    assert tools.setup_checklist() == 0
+    assert "3. How to get apps\n4. Webcam Control, for meetings in the browser\n\n" in screen.asked[0][0]
+    assert ran == [(step, "Setup checklist") for step in ("codecs_step", "disk_step", "apps_step", "webcam_step")]
+    assert screen.said == [("info", "Setup is done. It's in Wheelhouse if you want it again.", "Setup checklist")]

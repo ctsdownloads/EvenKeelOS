@@ -156,6 +156,15 @@ def ask(text, ok=None, cancel=None, extra=None, title=None):
         return None
 
 
+def ask_default_no(text, ok, cancel, title=None):
+    """'ok' or None, with Enter on the cancel button: for a choice that stays off unless it's picked."""
+    if GUI:
+        r = zenity("--question", "--no-markup", "--default-cancel", f"--text={text}", f"--ok-label={ok}",
+                   f"--cancel-label={cancel}", title=title)
+        return "ok" if r.returncode == 0 else None
+    return ask(text, ok, cancel, title=title)
+
+
 def feed(bar, *lines):
     """Send lines to a zenity progress window; False once the person has closed it."""
     try:

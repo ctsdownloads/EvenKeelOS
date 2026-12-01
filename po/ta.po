@@ -1927,12 +1927,8 @@ msgstr "உதவி பெறு"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Ubuntu-வின் தொகுப்புப் பட்டியலைப் பெறுகிறது"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"ஆப்களைப் பெறுதல், Windows நிரல்கள், தொகுப்புக் கோப்புகள், ஆப்களை அகற்றுதல், "
-"முன்னிருப்பு ஆப்கள், Zoom, VPN-கள் மற்றும் கோடெக்குகள்"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "ஆப்களைப் பெறுதல், Windows நிரல்கள், தொகுப்புக் கோப்புகள், ஆப்களை அகற்றுதல், முன்னிருப்பு ஆப்கள், Zoom, மீட்டிங்குகளில் உங்கள் கேமரா, VPN-கள் மற்றும் கோடெக்குகள்"
 
 msgid ""
 "Getting apps:\n"
@@ -2736,9 +2732,8 @@ msgstr "மே"
 msgid "Media codecs"
 msgstr "மீடியா கோடெக்குகள்"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr ""
-"மீடியா கோடெக்குகள், வட்டுப் பூட்டுத் திறப்பு, ஆப்களைப் பெறுதல், ஒவ்வொன்றாக"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "மீடியா கோடெக்குகள், வட்டுப் பூட்டுத் திறப்பு, ஆப்களைப் பெறுதல் மற்றும் Webcam Control, ஒவ்வொன்றாக"
 
 msgid "Media codecs, for some videos"
 msgstr "சில வீடியோக்களுக்கான மீடியா கோடெக்குகள்"
@@ -6360,6 +6355,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6370,6 +6366,7 @@ msgstr ""
 "1. இணைய வீடியோவுக்கான மீடியா கோடெக்குகள்\n"
 "2. தொடக்கத்தில் வட்டு கடவுச்சொல்லைத் தவிர்த்தல்\n"
 "3. ஆப்களைப் பெறுவது எப்படி\n"
+"4. உலாவியில் மீட்டிங்குகளுக்கான Webcam Control\n"
 "\n"
 "ஒவ்வொன்றையும் தவிர்க்கலாம்.\n"
 "\n"
@@ -9234,3 +9231,102 @@ msgstr "பிரேம்கள் விநாடிக்கு. குறை
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "பிரேம்கள் விநாடிக்கு. உங்கள் கேமரா $TOP$ வரை இயங்கும்; குறைவாக இருந்தால் மெதுவான இணையத்தில் உதவும்."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Brave மற்றும் Chrome-இல் Webcam Control-ஐச் சேர்க்கவா?\n"
+"\n"
+"உலாவியில் நடக்கும் மீட்டிங்குகளில், உங்கள் கேமராவின் அளவு, பிரேம் வீதம், ஒளி, நிறம் மற்றும் ஃபிரேமிங்கைத் தேர்ந்தெடுக்க இது உதவும். இது மீட்டிங் தளங்களில் மட்டுமே இயங்கும், கேமராவைப் பயன்படுத்தும் முன் தளம் இன்னும் அனுமதி கேட்கும்.\n"
+"\n"
+"\"ஆம்\" என்றால் சேர்க்கப்படும். \"இல்லை\" என்றால் உலாவிகள் இருப்பதுபோலவே இருக்கும். எப்படியிருந்தாலும், இது எப்போது வேண்டுமானாலும் Wheelhouse, ஆப்கள் பகுதியில் இருக்கும்."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Brave மற்றும் Chrome-இல் Webcam Control-ஐச் சேர்க்கிறது."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Flathub-இலிருந்து Brave மற்றும் Chrome நிறுவப்படவில்லை, எனவே இதைக் காட்ட இன்னும் எதுவும் இல்லை. Flathub-இலிருந்து வரும் Chrome என்பது Google-இன் சொந்த Chrome தான், ஆனால் அதன் தொகுப்பை உருவாக்குவது தன்னார்வலர்கள், Google அல்ல."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Brave அல்லது Chrome-இன் அமைப்புகள் கோப்புறை மாற்றத்தை ஏற்கவில்லை."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Brave அல்லது Chrome திறந்திருந்தால், அதை மூடி மீண்டும் திறக்கவும்."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "மீட்டிங்கில், உலாவியின் நீட்சிகள் மெனுவைத் (புதிர்த் துண்டு) திறந்து, Webcam Control-ஐத் தேர்ந்தெடுக்கவும். அங்கே அளவு, பிரேம் வீதம், ஒளி, நிறம் மற்றும் ஃபிரேமிங்கை அமைக்கவும்."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "ஒரு உலாவியில் மட்டும், அல்லது அதன் கோப்பு மாற்றப்பட்டுள்ளது. இரண்டையும் அமைக்க இதை இயக்கவும் அல்லது முடக்கவும்."
+
+msgid "Install Brave"
+msgstr "Brave-ஐ நிறுவு"
+
+msgid "Meetings in the browser"
+msgstr "உலாவியில் மீட்டிங்குகள்"
+
+msgid "Off."
+msgstr "முடக்கம்."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "முடக்கம். Brave மற்றும் Chrome-இல் நடக்கும் மீட்டிங்குகளில் உங்கள் கேமராவின் அளவு, பிரேம் வீதம், ஒளி, நிறம் மற்றும் ஃபிரேமிங்கைச் சேர்க்கிறது."
+
+msgid "On."
+msgstr "இயக்கத்தில் உள்ளது."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "இயக்கத்தில் உள்ளது. இது உலாவியின் நீட்சிகள் மெனுவில் (புதிர்த் துண்டு) உள்ளது."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Wheelhouse, ஆப்கள் பகுதியைத் திறந்து Webcam Control-ஐ இயக்குங்கள். இது Brave மற்றும் Chrome-இல் வேலை செய்கிறது."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "இரண்டு உலாவிகளிலிருந்தும் இதை அகற்ற, சுவிட்சை முடக்குங்கள்."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control சேர்க்கப்பட்டது, ஆனால் Flathub-இலிருந்து Brave மற்றும் Chrome நிறுவப்படவில்லை, எனவே இதைக் காட்ட இன்னும் எதுவும் இல்லை.\n"
+"\n"
+"இப்போது ஒன்றை நிறுவவா? இரண்டும் இலவசம், தானாகவே புதுப்பித்துக்கொள்ளும். Flathub-இலிருந்து வரும் Chrome என்பது Google-இன் சொந்த Chrome தான், ஆனால் அதன் தொகுப்பை உருவாக்குவது தன்னார்வலர்கள், Google அல்ல.\n"
+"\n"
+"அல்லது \"இப்போது வேண்டாம்\": இது எப்போது வேண்டுமானாலும் Wheelhouse, ஆப்கள் பகுதியில் இருக்கும்."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control சேர்க்கப்பட்டது. Brave அல்லது Chrome திறந்திருந்தால், அதை மூடி மீண்டும் திறக்கவும். Webcam Control உலாவியின் நீட்சிகள் மெனுவில் (புதிர்த் துண்டு) உள்ளது."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control முடக்கப்பட்டுள்ளது. Brave மற்றும் Chrome தாமாகவே இதை அகற்றிவிடும்."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control இயக்கப்பட்டுள்ளது. Brave அல்லது Chrome திறந்திருந்தால், அதை மூடி மீண்டும் திறக்கவும்."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control சேர்க்கப்படவில்லை. எதுவும் மாறவில்லை."
+
+msgid "Yes, add it"
+msgstr "ஆம், சேர்"
+
+msgid "Your camera in browser meetings"
+msgstr "உலாவி மீட்டிங்குகளில் உங்கள் கேமரா"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Brave மற்றும் Chrome-இல் உங்கள் கேமராவின் அளவு, பிரேம் வீதம், ஒளி, நிறம் மற்றும் ஃபிரேமிங்"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension கேமரா வெப்கேம் தெளிவுத்திறன் பிரேம் வீதம் மீட்டிங் நீட்சி"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Brave மற்றும் Chrome-இல் Webcam Control-ஐச் சேர், விரும்பினால்"

@@ -106,7 +106,8 @@ install -Dm644 -t /usr/share/evenkeel-os/vpn-keys /ctx/vpn-keys/*.asc
 install -Dm644 /ctx/io.github.ctsdownloads.evenkeel-os.vpn.policy \
   /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.vpn.policy
 gpg_home python3 -I /ctx/check-vpns.py || fail 'Get a VPN is not set up right'
-# Webcam Control for Brave and Chrome, packed and signed before the build; nothing turns it on yet.
+# Webcam Control for Brave and Chrome, packed and signed before the build; off until its switch turns it on.
+install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_webcam.py
 for f in webcam-control.crx update.xml; do
   [ -s "/ctx/webcam-control-packed/$f" ] || fail "Webcam Control isn't packed: run build_files/pack-webcam-control.py"
   install -Dm644 "/ctx/webcam-control-packed/$f" "/usr/share/evenkeel-os/webcam-control/$f"

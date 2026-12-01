@@ -1,6 +1,8 @@
 """Tests load the repository's own files: programs the code expects in /usr come from build_files instead."""
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -54,6 +56,14 @@ def commands(monkeypatch):
     monkeypatch.setattr(subprocess, "run", fake)
     monkeypatch.setattr(subprocess, "Popen", fake)
     return fake
+
+
+@pytest.fixture
+def open_folder():
+    """A folder everyone can look into, like /etc (pytest's own are private to the user running the tests)."""
+    with tempfile.TemporaryDirectory(dir="/tmp") as made:
+        os.chmod(made, 0o755)
+        yield Path(made)
 
 
 @pytest.fixture

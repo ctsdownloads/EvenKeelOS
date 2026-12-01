@@ -115,7 +115,7 @@ Your folders, USB drives, the trash, searching, zip files and sharing with other
 
 ## Apps
 
-Getting apps, Windows programs, package files, removing apps, default apps, Zoom, VPNs and codecs.
+Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs.
 
 ### Get an app
 
@@ -156,6 +156,13 @@ Getting apps, Windows programs, package files, removing apps, default apps, Zoom
 1. Click the meeting link you were sent.
 2. The first time, choose Install Chrome or Use the usual browser. The meeting opens in Zoom's web version.
 3. To be asked again: Wheelhouse, Apps, Zoom meetings.
+
+### Your camera in browser meetings
+
+1. Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome.
+2. If Brave or Chrome is open, close it and open it again.
+3. In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there.
+4. To take it out of both browsers, turn the switch off.
 
 ### A VPN
 

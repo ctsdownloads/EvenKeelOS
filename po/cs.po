@@ -1852,12 +1852,8 @@ msgstr "Získat pomoc"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Získávání seznamu balíčků Ubuntu"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Získávání aplikací, programy pro Windows, soubory balíčků, odebírání "
-"aplikací, výchozí aplikace, Zoom, VPN a kodeky"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Získávání aplikací, programy pro Windows, soubory balíčků, odebírání aplikací, výchozí aplikace, Zoom, vaše kamera na schůzkách, VPN a kodeky"
 
 msgid ""
 "Getting apps:\n"
@@ -2624,9 +2620,8 @@ msgstr "květen"
 msgid "Media codecs"
 msgstr "Kodeky pro média"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr ""
-"Kodeky pro média, odemknutí disku a získávání aplikací, jedno po druhém"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Kodeky pro média, odemknutí disku, získávání aplikací a Webcam Control, jedno po druhém"
 
 msgid "Media codecs, for some videos"
 msgstr "Kodeky pro média, pro některá videa"
@@ -6097,6 +6092,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6107,6 +6103,7 @@ msgstr ""
 "1. Kodeky pro média, pro webové video\n"
 "2. Přeskočit heslo disku při spuštění\n"
 "3. Jak získávat aplikace\n"
+"4. Webcam Control, pro schůzky v prohlížeči\n"
 "\n"
 "Každou můžete přeskočit.\n"
 "\n"
@@ -8923,3 +8920,102 @@ msgstr "snímků za sekundu. Méně pomáhá při pomalém internetu."
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "snímků za sekundu. Vaše kamera zvládne až $TOP$; méně pomáhá při pomalém internetu."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Přidat Webcam Control do Brave a Chrome?\n"
+"\n"
+"Na schůzkách v prohlížeči vám umožní vybrat velikost obrazu kamery, snímkovou frekvenci, světlo, barvy a záběr. Funguje jen na webech se schůzkami a web se stále ptá, než může kameru použít.\n"
+"\n"
+"Ano ho přidá. Ne nechá prohlížeče, jak jsou. V obou případech ho kdykoli najdete ve Wheelhouse, Aplikace."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Přidává se Webcam Control do Brave a Chrome."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Brave a Chrome z Flathubu nejsou nainstalované, takže zatím není kde ho zobrazit. Chrome z Flathubu je skutečný Chrome od Googlu, ale balíček kolem něj vytvářejí dobrovolníci, ne Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Složka s nastavením Brave nebo Chrome změnu nepřijala."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Pokud je Brave nebo Chrome otevřený, zavřete ho a znovu otevřete."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Na schůzce otevřete nabídku rozšíření v prohlížeči, ikonu skládačky, a vyberte Webcam Control. Tam nastavte velikost, snímkovou frekvenci, světlo, barvy a záběr."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Jen v jednom prohlížeči, nebo byl změněn jeho soubor. Zapněte nebo vypněte, aby se nastavily oba."
+
+msgid "Install Brave"
+msgstr "Nainstalovat Brave"
+
+msgid "Meetings in the browser"
+msgstr "Schůzky v prohlížeči"
+
+msgid "Off."
+msgstr "Vypnuto."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Vypnuto. Přidá na schůzky v Brave a Chrome velikost obrazu kamery, snímkovou frekvenci, světlo, barvy a záběr."
+
+msgid "On."
+msgstr "Zapnuto."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Zapnuto. Najdete ho v nabídce rozšíření v prohlížeči, ikona skládačky."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Otevřete Wheelhouse, Aplikace, a zapněte Webcam Control. Funguje v Brave a Chrome."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Chcete-li ho odebrat z obou prohlížečů, vypněte přepínač."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control je přidán, ale Brave a Chrome z Flathubu nejsou nainstalované, takže zatím není kde ho zobrazit.\n"
+"\n"
+"Nainstalovat jeden z nich teď? Oba jsou zdarma a aktualizují se sami. Chrome z Flathubu je skutečný Chrome od Googlu, ale balíček kolem něj vytvářejí dobrovolníci, ne Google.\n"
+"\n"
+"Nebo Teď ne: kdykoli ho najdete ve Wheelhouse, Aplikace."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control je přidán. Pokud je Brave nebo Chrome otevřený, zavřete ho a znovu otevřete. Webcam Control je v nabídce rozšíření v prohlížeči, ikona skládačky."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control je vypnutý. Brave a Chrome ho odeberou samy."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control je zapnutý. Pokud je Brave nebo Chrome otevřený, zavřete ho a znovu otevřete."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control nebyl přidán. Nic se nezměnilo."
+
+msgid "Yes, add it"
+msgstr "Ano, přidat"
+
+msgid "Your camera in browser meetings"
+msgstr "Vaše kamera na schůzkách v prohlížeči"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Velikost obrazu kamery, snímková frekvence, světlo, barvy a záběr, v Brave a Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension kamera webkamera rozlišení snímková frekvence schůzka rozšíření"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Přidat Webcam Control do Brave a Chrome, pokud chcete"

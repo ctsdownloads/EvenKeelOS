@@ -1925,12 +1925,8 @@ msgstr "Λήψη βοήθειας"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Λήψη της λίστας πακέτων του Ubuntu"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Λήψη εφαρμογών, προγράμματα Windows, αρχεία πακέτων, αφαίρεση εφαρμογών, "
-"προεπιλεγμένες εφαρμογές, Zoom, VPN και κωδικοποιητές"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Λήψη εφαρμογών, προγράμματα Windows, αρχεία πακέτων, αφαίρεση εφαρμογών, προεπιλεγμένες εφαρμογές, Zoom, η κάμερά σας στις συσκέψεις, VPN και κωδικοποιητές"
 
 msgid ""
 "Getting apps:\n"
@@ -2735,9 +2731,8 @@ msgstr "Μάιος"
 msgid "Media codecs"
 msgstr "Κωδικοποιητές πολυμέσων"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr ""
-"Κωδικοποιητές πολυμέσων, ξεκλείδωμα δίσκου και λήψη εφαρμογών, μία κάθε φορά"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Κωδικοποιητές πολυμέσων, ξεκλείδωμα δίσκου, λήψη εφαρμογών και Webcam Control, ένα κάθε φορά"
 
 msgid "Media codecs, for some videos"
 msgstr "Κωδικοποιητές πολυμέσων, για ορισμένα βίντεο"
@@ -6357,6 +6352,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6367,6 +6363,7 @@ msgstr ""
 "1. Κωδικοποιητές πολυμέσων, για βίντεο στο διαδίκτυο\n"
 "2. Παράλειψη του κωδικού πρόσβασης του δίσκου κατά την εκκίνηση\n"
 "3. Πώς να αποκτήσετε εφαρμογές\n"
+"4. Webcam Control, για συσκέψεις στο πρόγραμμα περιήγησης\n"
 "\n"
 "Καθένα μπορεί να παραλειφθεί.\n"
 "\n"
@@ -9235,3 +9232,102 @@ msgstr "καρέ ανά δευτερόλεπτο. Λιγότερα βοηθού�
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "καρέ ανά δευτερόλεπτο. Η κάμερά σας φτάνει έως $TOP$, ενώ λιγότερα βοηθούν σε αργό διαδίκτυο."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Προσθήκη του Webcam Control στο Brave και το Chrome;\n"
+"\n"
+"Στις συσκέψεις στο πρόγραμμα περιήγησης, σας επιτρέπει να διαλέξετε το μέγεθος, τον ρυθμό καρέ, τον φωτισμό, το χρώμα και το κάδρο της κάμεράς σας. Λειτουργεί μόνο σε ιστότοπους συσκέψεων και ο ιστότοπος εξακολουθεί να ζητά άδεια πριν χρησιμοποιήσει την κάμερα.\n"
+"\n"
+"Το «Ναι» το προσθέτει. Το «Όχι» αφήνει τα προγράμματα περιήγησης όπως είναι. Και στις δύο περιπτώσεις, βρίσκεται στο Wheelhouse, Εφαρμογές, όποτε θέλετε."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Προσθήκη του Webcam Control στο Brave και το Chrome."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Το Brave και το Chrome από το Flathub δεν είναι εγκατεστημένα, οπότε δεν υπάρχει ακόμη πού να εμφανιστεί. Το Chrome από το Flathub είναι το πραγματικό Chrome της Google, αλλά το πακέτο γύρω από αυτό το φτιάχνουν εθελοντές, όχι η Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Ο φάκελος ρυθμίσεων του Brave ή του Chrome δεν δέχτηκε την αλλαγή."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Αν το Brave ή το Chrome είναι ανοιχτό, κλείστε το και ανοίξτε το ξανά."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Σε μια σύσκεψη, ανοίξτε το μενού επεκτάσεων του προγράμματος περιήγησης, το κομμάτι παζλ, και επιλέξτε Webcam Control. Ρυθμίστε εκεί το μέγεθος, τον ρυθμό καρέ, τον φωτισμό, το χρώμα και το κάδρο."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Μόνο σε ένα πρόγραμμα περιήγησης ή το αρχείο του άλλαξε. Ενεργοποιήστε ή απενεργοποιήστε το για να ρυθμιστούν και τα δύο."
+
+msgid "Install Brave"
+msgstr "Εγκατάσταση του Brave"
+
+msgid "Meetings in the browser"
+msgstr "Συσκέψεις στο πρόγραμμα περιήγησης"
+
+msgid "Off."
+msgstr "Απενεργοποιημένο."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Απενεργοποιημένο. Προσθέτει στις συσκέψεις σε Brave και Chrome το μέγεθος, τον ρυθμό καρέ, τον φωτισμό, το χρώμα και το κάδρο της κάμεράς σας."
+
+msgid "On."
+msgstr "Ενεργοποιημένο."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Ενεργοποιημένο. Βρίσκεται στο μενού επεκτάσεων του προγράμματος περιήγησης, το κομμάτι παζλ."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Ανοίξτε το Wheelhouse, Εφαρμογές, και ενεργοποιήστε το Webcam Control. Λειτουργεί στο Brave και το Chrome."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Για να το αφαιρέσετε και από τα δύο προγράμματα περιήγησης, απενεργοποιήστε τον διακόπτη."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Το Webcam Control προστέθηκε, αλλά το Brave και το Chrome από το Flathub δεν είναι εγκατεστημένα, οπότε δεν υπάρχει ακόμη πού να εμφανιστεί.\n"
+"\n"
+"Να εγκατασταθεί ένα από αυτά τώρα; Και τα δύο είναι δωρεάν και ενημερώνονται μόνα τους. Το Chrome από το Flathub είναι το πραγματικό Chrome της Google, αλλά το πακέτο γύρω από αυτό το φτιάχνουν εθελοντές, όχι η Google.\n"
+"\n"
+"Ή Όχι τώρα: βρίσκεται στο Wheelhouse, Εφαρμογές, όποτε θέλετε."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Το Webcam Control προστέθηκε. Αν το Brave ή το Chrome είναι ανοιχτό, κλείστε το και ανοίξτε το ξανά. Το Webcam Control βρίσκεται στο μενού επεκτάσεων του προγράμματος περιήγησης, το κομμάτι παζλ."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Το Webcam Control είναι απενεργοποιημένο. Το Brave και το Chrome το αφαιρούν μόνα τους."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Το Webcam Control είναι ενεργοποιημένο. Αν το Brave ή το Chrome είναι ανοιχτό, κλείστε το και ανοίξτε το ξανά."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Το Webcam Control δεν προστέθηκε. Τίποτα δεν άλλαξε."
+
+msgid "Yes, add it"
+msgstr "Ναι, προσθήκη"
+
+msgid "Your camera in browser meetings"
+msgstr "Η κάμερά σας στις συσκέψεις του προγράμματος περιήγησης"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Μέγεθος, ρυθμός καρέ, φωτισμός, χρώμα και κάδρο της κάμεράς σας, σε Brave και Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension κάμερα webcam ανάλυση ρυθμός καρέ σύσκεψη επέκταση"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Προσθήκη του Webcam Control στα Brave και Chrome, αν το θέλετε"

@@ -1888,12 +1888,8 @@ msgstr "Obtén ajuda"
 msgid "Getting Ubuntu's list of packages"
 msgstr "S'està obtenint la llista de paquets d'Ubuntu"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Obtenir aplicacions, programes de Windows, fitxers de paquet, eliminar "
-"aplicacions, aplicacions per defecte, Zoom, VPN i còdecs"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Obtenir aplicacions, programes de Windows, fitxers de paquet, eliminar aplicacions, aplicacions per defecte, Zoom, la càmera a les reunions, VPN i còdecs"
 
 msgid ""
 "Getting apps:\n"
@@ -2683,9 +2679,8 @@ msgstr "Maig"
 msgid "Media codecs"
 msgstr "Còdecs multimèdia"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr ""
-"Còdecs multimèdia, desbloqueig del disc i obtenir aplicacions, d'un en un"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Còdecs multimèdia, desbloqueig del disc, obtenir aplicacions i Webcam Control, d'un en un"
 
 msgid "Media codecs, for some videos"
 msgstr "Còdecs multimèdia, per a alguns vídeos"
@@ -6223,6 +6218,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6233,6 +6229,7 @@ msgstr ""
 "1. Còdecs multimèdia, per al vídeo web\n"
 "2. Omet la contrasenya del disc a l'inici\n"
 "3. Com obtenir aplicacions\n"
+"4. Webcam Control, per a les reunions al navegador\n"
 "\n"
 "Es poden ometre totes.\n"
 "\n"
@@ -9062,3 +9059,102 @@ msgstr "fotogrames per segon. Menys ajuda amb Internet lent."
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "fotogrames per segon. La càmera arriba fins a $TOP$; menys ajuda amb Internet lent."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Voleu afegir Webcam Control a Brave i Chrome?\n"
+"\n"
+"A les reunions al navegador, us permet triar la mida de la imatge de la càmera, la freqüència de fotogrames, la llum, el color i l'enquadrament. Només funciona als llocs de reunions, i el lloc continua demanant permís abans de poder fer servir la càmera.\n"
+"\n"
+"Sí l'afegeix. No deixa els navegadors tal com són. En qualsevol cas, sempre el trobareu a Wheelhouse, Aplicacions."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "S'està afegint Webcam Control a Brave i Chrome."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Brave i Chrome de Flathub no estan instal·lats, de manera que encara no hi ha res on mostrar-lo. El Chrome de Flathub és el Chrome real de Google, però el paquet que l'envolta el fan voluntaris, no Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "La carpeta de paràmetres de Brave o Chrome no ha acceptat el canvi."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Si Brave o Chrome està obert, tanqueu-lo i torneu-lo a obrir."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "En una reunió, obriu el menú d'extensions del navegador, la peça de trencaclosques, i trieu Webcam Control. Allà configureu la mida, la freqüència de fotogrames, la llum, el color i l'enquadrament."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Només en un navegador, o s'ha canviat el seu fitxer. Activeu-lo o desactiveu-lo per configurar tots dos."
+
+msgid "Install Brave"
+msgstr "Instal·la el Brave"
+
+msgid "Meetings in the browser"
+msgstr "Reunions al navegador"
+
+msgid "Off."
+msgstr "Desactivat."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Desactivat. Afegeix la mida de la imatge de la càmera, la freqüència de fotogrames, la llum, el color i l'enquadrament a les reunions a Brave i Chrome."
+
+msgid "On."
+msgstr "Activat."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Activat. És al menú d'extensions del navegador, la peça de trencaclosques."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Obriu Wheelhouse, Aplicacions, i activeu Webcam Control. Funciona a Brave i Chrome."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Per treure'l dels dos navegadors, desactiveu l'interruptor."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"S'ha afegit Webcam Control, però Brave i Chrome de Flathub no estan instal·lats, de manera que encara no hi ha res on mostrar-lo.\n"
+"\n"
+"Voleu instal·lar-ne un ara? Tots dos són gratuïts i s'actualitzen sols. El Chrome de Flathub és el Chrome real de Google, però el paquet que l'envolta el fan voluntaris, no Google.\n"
+"\n"
+"O bé «Ara no»: sempre el trobareu a Wheelhouse, Aplicacions."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "S'ha afegit Webcam Control. Si Brave o Chrome està obert, tanqueu-lo i torneu-lo a obrir. Webcam Control és al menú d'extensions del navegador, la peça de trencaclosques."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control està desactivat. Brave i Chrome el treuen sols."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control està activat. Si Brave o Chrome està obert, tanqueu-lo i torneu-lo a obrir."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "No s'ha afegit Webcam Control. No ha canviat res."
+
+msgid "Yes, add it"
+msgstr "Sí, afegeix-ho"
+
+msgid "Your camera in browser meetings"
+msgstr "La càmera a les reunions al navegador"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "La mida de la imatge de la càmera, la freqüència de fotogrames, la llum, el color i l'enquadrament, a Brave i Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension càmera càmera web resolució freqüència de fotogrames reunió extensió"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Afegeix Webcam Control a Brave i Chrome, si vols"

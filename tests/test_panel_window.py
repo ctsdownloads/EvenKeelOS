@@ -109,7 +109,7 @@ def page_of(panel, monkeypatch, key):
             return marker
         return build
     for name in ("overview_banner", "drop_zone", "disk_space", "layout_picker", "network_page", "sharing_page",
-                 "boot_section", "terminal_list"):
+                 "boot_section", "terminal_list", "webcam_section"):
         setattr(shown, name, leaf(name))
     shown.row = lambda row_tool: Widget(row=row_tool.title)
     monkeypatch.setattr(panel, "yours", types.SimpleNamespace(
@@ -133,11 +133,14 @@ def test_the_overview_page_starts_with_its_banner_then_the_tool_groups(panel, mo
     assert made == ["overview_banner"]
 
 
-def test_the_apps_page_starts_with_the_drop_zone(panel, monkeypatch):
-    held, _made = page_of(panel, monkeypatch, "apps")
+def test_the_apps_page_starts_with_the_drop_zone_and_ends_with_webcam_control(panel, monkeypatch):
+    held, made = page_of(panel, monkeypatch, "apps")
     assert held[0] == "drop_zone"
     assert held[1] == ("Get apps", ["Get apps"])
-    assert held[-1][0] == "More ways to get apps"
+    assert held[-2][0] == "More ways to get apps"
+    assert "Webcam Control" not in held[-2][1]      # a section, not a row
+    assert held[-1] == "webcam_section"
+    assert made == ["drop_zone", "webcam_section"]
 
 
 def test_the_disk_page_has_its_bar_first_and_the_boot_section_last(panel, monkeypatch):
@@ -440,7 +443,7 @@ def test_the_window_builds_its_pages_sidebar_and_handlers_in_order(panel, monkey
     assert ("close-request", opened.on_close, ()) in opened.handlers
     assert opened.search.handlers[0][:2] == ("search-changed", opened.on_search)
     assert [step for step in JOURNAL if step in INIT_STEPS] == INIT_STEPS[:-1] + [INIT_STEPS[-1]] * len(threads)
-    assert threads == [opened.read_state, opened.read_network, opened.read_boot]
+    assert threads == [opened.read_state, opened.read_webcam, opened.read_network, opened.read_boot]
     assert opened.before == "overview"
     assert opened.trail == []
 
@@ -457,3 +460,120 @@ def test_the_two_sides_are_joined_in_a_split_that_folds_at_a_narrow_width(panel,
     assert opened.told("set_content") == [(opened.toasts,)]
     ((breakpoint_,),) = opened.told("add_breakpoint")
     assert breakpoint_.told("add_setter") == [(opened.split, "collapsed", True)]
+
+
+# Webcam Control's switch, on the Apps page
+
+def webcam_window(panel):
+    """The Apps page's Webcam Control section, made on the noting toolkit."""
+    shown = window(panel)
+    page = Widget()
+    shown.webcam_section(page)
+    return shown, page
+
+
+def test_the_webcam_section_is_a_switch_that_starts_greyed_out_with_both_installs_hidden(panel):
+    shown, page = webcam_window(panel)
+    (group,) = [g for (g,) in page.told("add")]
+    assert group.kwargs == {"title": "Meetings in the browser"}
+    assert group.told("add") == [(shown.webcam_switch,)]
+    assert shown.webcam_switch.kwargs == {"title": "Webcam Control", "sensitive": False, "use_markup": False}
+    assert shown.webcam_switch.told("add_suffix") == [(b,) for b in shown.webcam_installs]
+    assert [(b.kwargs["label"], b.kwargs["visible"]) for b in shown.webcam_installs] == [
+        ("Install Brave", False), ("Install Chrome", False)]
+    assert shown.webcam_switch.handlers[0][:2] == ("notify::active", shown.on_webcam_switch)
+    assert (shown.webcam_updating, shown.webcam_busy) == (False, False)
+
+
+def test_each_install_button_runs_its_own_install_inside_the_window(panel):
+    shown, _page = webcam_window(panel)
+    ran = []
+    shown.run_tool = lambda title, argv: ran.append((title, argv))
+    for b in shown.webcam_installs:
+        _signal, handler, _extra = b.handlers[0]
+        handler(b)
+    assert ran == [("Webcam Control", [TOOLS, "install-brave"]), ("Webcam Control", [TOOLS, "install-chrome"])]
+
+
+@pytest.mark.parametrize(("state", "browsers", "brave_shown"), [
+    ("on", ["com.brave.Browser"], False), ("off", [], True), ("mixed", ["com.google.Chrome"], False)])
+def test_the_switch_shows_what_is_read(panel, state, browsers, brave_shown):
+    shown, _page = webcam_window(panel)
+    shown.helper_reply = lambda *args, **kwargs: pytest.fail("the helper was asked")
+    assert shown.show_webcam(state, browsers) is False
+    assert shown.webcam_switch.told("set_sensitive") == [(True,)]
+    assert shown.webcam_switch.told("set_active") == [(state == "on",)]
+    assert shown.webcam_switch.told("set_subtitle") == [(panel.panel_words.webcam_line(state, browsers),)]
+    assert [b.told("set_visible") for b in shown.webcam_installs] == [[(brave_shown,)]] * 2
+    assert shown.webcam_updating is False
+
+
+def flips_when_set(switch):
+    """A switch that, like GTK's, tells its handler at once when it's set to the other position."""
+    _signal, handler, _extra = switch.handlers[0]
+    position = [False]
+
+    def set_active(on):
+        if on != position[0]:
+            position[0] = on
+            handler(types.SimpleNamespace(get_active=lambda: on, set_sensitive=lambda _s: None), None)
+    switch.set_active = set_active
+
+
+def test_setting_the_switch_from_what_was_read_never_asks_the_helper(panel):
+    shown, _page = webcam_window(panel)
+    asked = []
+    shown.helper_reply = lambda *args, **kwargs: asked.append(args)
+    flips_when_set(shown.webcam_switch)
+    shown.show_webcam("on", ["com.brave.Browser"])
+    shown.show_webcam("off", ["com.brave.Browser"])
+    assert asked == []
+    shown.webcam_switch.set_active(True)        # the person flipping it: the helper is asked
+    assert [argv for argv, _done in asked] == [panel.ADMIN + ["webcam-control", "on"]]
+
+
+def test_while_a_change_waits_for_its_password_what_is_read_is_not_shown(panel):
+    shown, _page = webcam_window(panel)
+    shown.webcam_busy = True
+    assert shown.show_webcam("off", []) is False
+    assert shown.webcam_switch.told("set_active") == []
+
+
+@pytest.mark.parametrize(("active", "argv", "done"), [
+    (True, ["webcam-control", "on"], "Webcam Control is on. If Brave or Chrome is open, close it and open it again."),
+    (False, ["webcam-control", "off"], "Webcam Control is off. Brave and Chrome take it out by themselves.")])
+def test_flipping_the_switch_greys_it_out_and_asks_the_admin_helper_once(panel, active, argv, done):
+    shown = window(panel, webcam_updating=False, webcam_busy=False)
+    asked = []
+    shown.helper_reply = lambda args, text, after_any: asked.append((args, text, after_any))
+    row = Widget()
+    row.get_active = lambda: active
+    shown.on_webcam_switch(row, None)
+    ((args, text, finished),) = asked
+    assert (args, text) == (panel.ADMIN + argv, done)
+    assert row.told("set_sensitive") == [(False,)]
+    assert shown.webcam_busy is True
+    finished()
+    assert shown.webcam_busy is False
+
+
+def test_the_switch_set_from_what_was_read_asks_nothing(panel):
+    shown = window(panel, webcam_updating=True)
+    shown.helper_reply = lambda *args, **kwargs: pytest.fail("the helper was asked")
+    shown.on_webcam_switch(types.SimpleNamespace(get_active=lambda: True), None)
+
+
+def test_reading_the_state_happens_off_screen_and_is_shown_after(panel, monkeypatch):
+    shown = window(panel)
+    later = []
+    monkeypatch.setattr(panel.GLib, "idle_add", lambda *args: later.append(args))
+    monkeypatch.setattr(panel.webcam, "state", lambda: "mixed")
+    monkeypatch.setattr(panel.webcam, "browsers_installed", lambda: ["com.google.Chrome"])
+    shown.read_webcam()
+    assert later == [(shown.show_webcam, "mixed", ["com.google.Chrome"])]
+
+
+def test_the_webcam_tool_found_by_search_opens_the_apps_page(panel, monkeypatch):
+    (found,) = [t for t in panel.tool_list() if t.action == "webcam"]
+    assert found.matches(["webcam", "brave"])
+    assert activations(panel, monkeypatch, "webcam") == [("show", ("apps",), {})]

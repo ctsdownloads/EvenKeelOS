@@ -1898,12 +1898,8 @@ msgstr "Получить помощь"
 msgid "Getting Ubuntu's list of packages"
 msgstr "Получение списка пакетов Ubuntu"
 
-msgid ""
-"Getting apps, Windows programs, package files, removing apps, default apps, "
-"Zoom, VPNs and codecs"
-msgstr ""
-"Получение приложений, программ Windows, файлов пакетов, удаление приложений, "
-"приложения по умолчанию, Zoom, VPN и кодеки"
+msgid "Getting apps, Windows programs, package files, removing apps, default apps, Zoom, your camera in meetings, VPNs and codecs"
+msgstr "Получение приложений, программ Windows, файлов пакетов, удаление приложений, приложения по умолчанию, Zoom, ваша камера во встречах, VPN и кодеки"
 
 msgid ""
 "Getting apps:\n"
@@ -2694,9 +2690,8 @@ msgstr "Май"
 msgid "Media codecs"
 msgstr "Медиакодеки"
 
-msgid "Media codecs, disk unlock and getting apps, one at a time"
-msgstr ""
-"Медиакодеки, разблокировка диска и установка приложений — по одному за раз"
+msgid "Media codecs, disk unlock, getting apps and Webcam Control, one at a time"
+msgstr "Медиакодеки, разблокировка диска, установка приложений и Webcam Control — по одному за раз"
 
 msgid "Media codecs, for some videos"
 msgstr "Медиакодеки, для некоторых видео"
@@ -6220,6 +6215,7 @@ msgid ""
 "1. Media codecs, for web video\n"
 "2. Skip the disk password at startup\n"
 "3. How to get apps\n"
+"4. Webcam Control, for meetings in the browser\n"
 "\n"
 "Each can be skipped.\n"
 "\n"
@@ -6230,6 +6226,7 @@ msgstr ""
 "1. Медиакодеки для видео из интернета\n"
 "2. Пропускать пароль диска при запуске\n"
 "3. Как получать приложения\n"
+"4. Webcam Control для встреч в браузере\n"
 "\n"
 "Любой шаг можно пропустить.\n"
 "\n"
@@ -9067,3 +9064,102 @@ msgstr "кадров в секунду. Меньше — лучше при ме�
 #. $TOP$ is a number like 30.
 msgid "frames a second. Your camera runs at up to $TOP$; fewer helps on slow internet."
 msgstr "кадров в секунду. Ваша камера работает до $TOP$; меньше — лучше при медленном интернете."
+
+msgid ""
+"Add Webcam Control to Brave and Chrome?\n"
+"\n"
+"In meetings in the browser, it lets you pick your camera's size, frame rate, light, color and framing. It runs only on meeting sites, and the site still asks before it can use the camera.\n"
+"\n"
+"Yes adds it. No leaves the browsers as they are. Either way, it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Добавить Webcam Control в Brave и Chrome?\n"
+"\n"
+"Во время встреч в браузере можно выбирать размер изображения с камеры, частоту кадров, свет, цвет и кадрирование. Расширение работает только на сайтах встреч, и сайт по-прежнему спрашивает разрешение, прежде чем использовать камеру.\n"
+"\n"
+"«Да» добавляет его. «Нет» оставляет браузеры как есть. В любом случае он всегда есть в Wheelhouse, «Приложения»."
+
+msgid "Adding Webcam Control to Brave and Chrome."
+msgstr "Webcam Control добавляется в Brave и Chrome."
+
+msgid "Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google."
+msgstr "Brave и Chrome из Flathub не установлены, поэтому пока негде его показывать. Chrome из Flathub является настоящим Chrome от Google, но его пакет создан волонтёрами, а не Google."
+
+msgid "Brave's or Chrome's settings folder didn't take the change."
+msgstr "Папка настроек Brave или Chrome не приняла изменение."
+
+msgid "If Brave or Chrome is open, close it and open it again."
+msgstr "Если Brave или Chrome открыт, закройте его и откройте снова."
+
+msgid "In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there."
+msgstr "Во время встречи откройте меню расширений браузера (значок в виде кусочка пазла) и выберите Webcam Control. Там задайте размер, частоту кадров, свет, цвет и кадрирование."
+
+msgid "In one browser only, or its file was changed. Turn it on or off to set both."
+msgstr "Только в одном браузере, либо его файл был изменён. Включите или выключите его, чтобы настроить оба."
+
+msgid "Install Brave"
+msgstr "Установить Brave"
+
+msgid "Meetings in the browser"
+msgstr "Встречи в браузере"
+
+msgid "Off."
+msgstr "Выкл."
+
+msgid "Off. Adds your camera's size, frame rate, light, color and framing to meetings in Brave and Chrome."
+msgstr "Выкл. Добавляет во встречи в Brave и Chrome размер, частоту кадров, свет, цвет и кадрирование вашей камеры."
+
+msgid "On."
+msgstr "Вкл."
+
+msgid "On. It's in the browser's extensions menu, the puzzle piece."
+msgstr "Вкл. Он находится в меню расширений браузера (значок в виде кусочка пазла)."
+
+msgid "Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."
+msgstr "Откройте Wheelhouse, «Приложения» и включите Webcam Control. Он работает в Brave и Chrome."
+
+msgid "To take it out of both browsers, turn the switch off."
+msgstr "Чтобы убрать его из обоих браузеров, выключите переключатель."
+
+msgid "Webcam Control"
+msgstr "Webcam Control"
+
+msgid ""
+"Webcam Control is added, but Brave and Chrome from Flathub aren't installed, so there's nothing to show it in yet.\n"
+"\n"
+"Install one now? Both are free and update by themselves. Chrome from Flathub is Google's own Chrome, put in its package by volunteers, not by Google.\n"
+"\n"
+"Or Not now: it's in Wheelhouse, Apps, any time."
+msgstr ""
+"Webcam Control добавлен, но Brave и Chrome из Flathub не установлены, поэтому пока негде его показывать.\n"
+"\n"
+"Установить один из них сейчас? Оба бесплатные и обновляются сами. Chrome из Flathub является настоящим Chrome от Google, но его пакет создан волонтёрами, а не Google.\n"
+"\n"
+"Или «Не сейчас»: он всегда есть в Wheelhouse, «Приложения»."
+
+msgid "Webcam Control is added. If Brave or Chrome is open, close it and open it again. Webcam Control is in the browser's extensions menu, the puzzle piece."
+msgstr "Webcam Control добавлен. Если Brave или Chrome открыт, закройте его и откройте снова. Webcam Control находится в меню расширений браузера (значок в виде кусочка пазла)."
+
+msgid "Webcam Control is off. Brave and Chrome take it out by themselves."
+msgstr "Webcam Control выключен. Brave и Chrome убирают его сами."
+
+msgid "Webcam Control is on. If Brave or Chrome is open, close it and open it again."
+msgstr "Webcam Control включён. Если Brave или Chrome открыт, закройте его и откройте снова."
+
+msgid "Webcam Control wasn't added. Nothing changed."
+msgstr "Webcam Control не добавлен. Ничего не изменилось."
+
+msgid "Yes, add it"
+msgstr "Да, добавить"
+
+msgid "Your camera in browser meetings"
+msgstr "Ваша камера во встречах в браузере"
+
+msgid "Your camera's size, frame rate, light, color and framing, in Brave and Chrome"
+msgstr "Размер, частота кадров, свет, цвет и кадрирование вашей камеры в Brave и Chrome"
+
+msgid "camera webcam brave chrome resolution frame rate fps meet teams extension"
+msgstr "camera webcam brave chrome resolution frame rate fps meet teams extension камера веб-камера разрешение частота кадров встреча расширение"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Add Webcam Control to Brave and Chrome, if you want it"
+msgstr "Добавить Webcam Control в Brave и Chrome, если нужно"
