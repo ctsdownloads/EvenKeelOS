@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webcam Control</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>Webcam Control</h1>
+<section class="profiles">
+  <label for="profile">Profile</label>
+  <select id="profile"></select>
+  <button id="remove" type="button">Delete</button>
+</section>
+<section class="profiles">
+  <input id="name" type="text" maxlength="40" placeholder="New profile name">
+  <button id="add" type="button">Add</button>
+</section>
+<section>
+  <label for="resolution">Resolution</label>
+  <select id="resolution"></select>
+  <label for="frameRate">Frame rate</label>
+  <select id="frameRate"></select>
+</section>
+<section id="modes"></section>
+<section id="controls"></section>
+<p class="note">Changes reach a camera that's on right away, except pan, tilt and zoom: those take effect the next time
+the camera starts, when the browser asks to let the site move your camera. Settings your camera doesn't have are
+skipped.</p>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

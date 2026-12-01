@@ -64,6 +64,8 @@ build $target_image=image_name $tag=default_tag:
     LABELS+=("--label" "org.opencontainers.image.title={{ image_name }}")
     LABELS+=("--label" "org.opencontainers.image.vendor={{ repo_organization }}")
 
+    # GitHub packs it first with the real key; a local build packs the current code with a throwaway key every time
+    [ "${GITHUB_ACTIONS:-}" = true ] || python3 build_files/pack-webcam-control.py build_files/webcam-control-packed
     podman build "${LABELS[@]}" --pull=newer --tag "${target_image}:${tag}" --file Containerfile .
 
 # Split the image into layers for smaller updates

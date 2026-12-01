@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Webcam Control",
+  "description": "Choose your camera's resolution, frame rate and settings for meetings in the browser.",
+  "version": "0",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage"],
+  "action": { "default_title": "Webcam Control", "default_popup": "popup.html" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "update_url": "file:///run/host/etc/evenkeel-os/webcam-control/update.xml",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://*.zoomgov.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://teams.live.com/*",
+        "https://meet.jit.si/*",
+        "https://8x8.vc/*",
+        "https://*.webex.com/*",
+        "https://discord.com/*",
+        "https://whereby.com/*",
+        "https://*.whereby.com/*",
+        "https://app.goto.com/*",
+        "https://meet.goto.com/*",
+        "https://app.gotomeeting.com/*",
+        "https://app.slack.com/*",
+        "https://*.ringcentral.com/*",
+        "https://meet.zoho.com/*",
+        "https://meeting.zoho.com/*"
+      ],
+      "js": ["settings.js", "page.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://*.zoomgov.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://teams.live.com/*",
+        "https://meet.jit.si/*",
+        "https://8x8.vc/*",
+        "https://*.webex.com/*",
+        "https://discord.com/*",
+        "https://whereby.com/*",
+        "https://*.whereby.com/*",
+        "https://app.goto.com/*",
+        "https://meet.goto.com/*",
+        "https://app.gotomeeting.com/*",
+        "https://app.slack.com/*",
+        "https://*.ringcentral.com/*",
+        "https://meet.zoho.com/*",
+        "https://meeting.zoho.com/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

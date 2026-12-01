@@ -1,0 +1,12 @@
+[Unit]
+Description=Copy Webcam Control from the image to /etc, where Brave's and Chrome's sandboxes can read it
+# A copy made at every start always matches the running image, also after an update or a rollback.
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -D -m 644 -t /etc/evenkeel-os/webcam-control \
+  /usr/share/evenkeel-os/webcam-control/webcam-control.crx /usr/share/evenkeel-os/webcam-control/update.xml
+
+[Install]
+WantedBy=multi-user.target

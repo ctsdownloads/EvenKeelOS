@@ -161,6 +161,10 @@ other projects, under their own licenses, with their source available there:
   it only changes writing, its image must build and pass the boot test, before it
   can be merged. A person reviews every change. See
   [Code checks](docs/building.md#code-checks).
+- **Webcam Control** (for Brave and Chrome, not switched on yet) is in this
+  repository and signed in GitHub with its own key, kept as a GitHub secret. It
+  only runs on meeting sites, and its code checks refuse network calls. See
+  [Webcam Control](docs/building.md#webcam-control).
 - **Boot files:** before making them, the build matches the zstd tool to its
   library version, since a Fedora update can bring one without the other. See
   [How it's built](docs/building.md#how-its-built).
