@@ -10,7 +10,14 @@
   if (!devices || typeof devices.getUserMedia !== "function") return;
   const original = devices.getUserMedia;
   const live = new Set();
+  // the size and frame rate each page asked for itself, and the cameras the profile's size was given to
+  const own = new WeakMap();
+  const sized = new WeakSet();
+  const SIZE_KEYS = ["width", "height", "frameRate", "aspectRatio", "resizeMode"];
+  const BROWSER_SIZE = { width: { ideal: 640 }, height: { ideal: 480 } };
   let profile = shared.clean({});
+  // each camera's own values, read before this extension changed anything: what Reset puts back
+  let starts = shared.cleanStarts("");
   let words = shared.cleanWords(null);
   let arrived;
   const first = new Promise((resolve) => { arrived = resolve; });
@@ -30,10 +37,23 @@
     return { ...constraints, video };
   }
 
-  function sizeAndRate(now) {
-    const [width, height] = profile.resolution ? profile.resolution.split("x").map(Number) : [now.width, now.height];
-    const frameRate = profile.frameRate || now.frameRate;
-    return { width: { ideal: width }, height: { ideal: height }, frameRate: { ideal: frameRate } };
+  // the size the page asked for; none asked: the browser's own 640 by 480, which it won't go back to by itself
+  function pageSize(constraints) {
+    const video = constraints && typeof constraints.video === "object" ? constraints.video : {};
+    const asked = Object.fromEntries(SIZE_KEYS.filter((key) => key in video).map((key) => [key, video[key]]));
+    return "width" in asked || "height" in asked ? asked : { ...BROWSER_SIZE, ...asked };
+  }
+
+  // what the page asked for, with the profile's size and frame rate over it; left out, the page's or the camera's own
+  function sizeAndRate(track) {
+    const wanted = { ...(own.get(track) || {}) };
+    if (profile.resolution) {
+      const [width, height] = profile.resolution.split("x").map(Number);
+      wanted.width = { ideal: width };
+      wanted.height = { ideal: height };
+    }
+    if (profile.frameRate) wanted.frameRate = { ideal: profile.frameRate };
+    return wanted;
   }
 
   // One set per setting: the browser skips a set the camera can't take and still applies the rest.
@@ -58,13 +78,50 @@
     return sets;
   }
 
-  async function apply(track) {
+  // the camera's own automatic setting that a manual value needs, as it will be after this change
+  function modeAfter(mode, start, now) {
+    if (profile.modes[mode]) return profile.modes[mode];
+    if (Object.keys(profile.controls).some((name) => shared.NEEDS_MANUAL[name] === mode)) return "manual";
+    return start[mode] || now[mode];
+  }
+
+  // Reset: automatic settings no longer chosen go back to the camera's own, where they differ now.
+  function restoreModes(capabilities, start, now) {
+    return Object.keys(shared.MODES)
+      .filter((mode) => !(mode in profile.modes) && start[mode] && start[mode] !== now[mode])
+      .filter((mode) => modeAfter(mode, start, now) === start[mode] && (capabilities[mode] || []).includes(start[mode]))
+      .map((mode) => ({ [mode]: start[mode] }));
+  }
+
+  // Reset: values no longer chosen go back to the camera's own, inside its range; ones it sets itself are left to it.
+  function restoreControls(capabilities, start, now) {
+    return shared.CONTROLS
+      .filter((name) => !(name in profile.controls) && name in start && start[name] !== now[name])
+      .filter((name) => capabilities[name] && typeof capabilities[name].min === "number")
+      .filter((name) => !shared.NEEDS_MANUAL[name] || modeAfter(shared.NEEDS_MANUAL[name], start, now) === "manual")
+      .map((name) => ({ [name]: Math.min(capabilities[name].max, Math.max(capabilities[name].min, start[name])) }));
+  }
+
+  // one change at a time for each camera, each with the profile as it is when its turn comes
+  const queues = new WeakMap();
+  function apply(track) {
+    const next = (queues.get(track) || Promise.resolve()).then(() => applyNow(track));
+    queues.set(track, next);
+    return next;
+  }
+
+  async function applyNow(track) {
     if (track.readyState !== "live") return;
     const capabilities = typeof track.getCapabilities === "function" ? track.getCapabilities() : {};
-    const advanced = [...modeSets(capabilities), ...controlSets(capabilities)];
+    const start = starts[track.label] || {};
+    const now = track.getSettings();
+    const advanced = [...restoreModes(capabilities, start, now), ...modeSets(capabilities),
+      ...restoreControls(capabilities, start, now), ...controlSets(capabilities)];
+    const chosenSize = Boolean(profile.resolution || profile.frameRate);
     // two calls: Chromium skips the size and frame rate when they come with a camera setting
     try {
-      if (profile.resolution || profile.frameRate) await track.applyConstraints(sizeAndRate(track.getSettings()));
+      if (chosenSize || sized.has(track)) await track.applyConstraints(sizeAndRate(track));
+      if (chosenSize) sized.add(track); else sized.delete(track);
       if (advanced.length) await track.applyConstraints({ advanced });
     } catch (error) {
       console.warn("Webcam Control: the camera turned down a setting", error);
@@ -76,6 +133,17 @@
     const capabilities = typeof track.getCapabilities === "function" ? track.getCapabilities() : {};
     const detail = JSON.stringify({ name: track.label, capabilities });
     document.dispatchEvent(new CustomEvent(shared.CAMERA_EVENT, { detail }));
+  }
+
+  // The camera's values when it's turned on, before this extension changes anything: kept the first time from then on.
+  function remember(track) {
+    const kept = { ...(starts[track.label] || {}) };
+    for (const [name, value] of Object.entries(shared.cleanStart(track.getSettings()))) {
+      if (!(name in kept)) kept[name] = value;
+    }
+    starts[track.label] = kept;
+    const detail = JSON.stringify({ name: track.label, start: kept });
+    document.dispatchEvent(new CustomEvent(shared.START_EVENT, { detail }));
   }
 
   function watch(track) {
@@ -97,6 +165,10 @@
     const message = parsed(event.detail);
     profile = shared.clean(message && message.profile);
     words = shared.cleanWords(message && message.words);
+    // kept values from storage join the ones this page read itself; after Forget, only storage's count
+    const stored = shared.cleanStarts(message && message.starts);
+    if (message && message.forget === true) starts = stored;
+    for (const [name, start] of Object.entries(stored)) starts[name] = { ...start, ...(starts[name] || {}) };
     arrived();
     for (const track of live) apply(track);
   });
@@ -114,6 +186,9 @@
     }
     for (const track of stream.getVideoTracks()) {
       watch(track);
+      own.set(track, pageSize(constraints));
+      if (profile.resolution || profile.frameRate) sized.add(track);
+      remember(track);
       await apply(track);
       report(track);
     }

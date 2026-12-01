@@ -206,6 +206,30 @@ The extension never asks for the camera itself. While the browser asks a meeting
 site for the camera, a short note on the page says why to allow it, and for a
 camera that moves, what moving it is for; the note goes once it's answered.
 
+**Reset.** A camera keeps a value it was given until it's given another, and the
+browser can tell the extension a setting's range but not the camera's own value.
+So the first time the extension sees a camera, before it changes anything, the
+meeting page reads the camera's values (light, color, focus, pan, tilt, zoom and
+their automatic settings) and the extension keeps them in its storage, by camera
+name, for up to 8 cameras. A value once kept is never replaced; each write adds
+to what storage holds then, so two tabs don't erase each other's. Reset, Reset
+everything, Camera's own and Camera decides then put the camera back right away:
+each setting no longer chosen goes back to its kept value (inside the camera's
+range), an automatic setting goes back to the mode the camera started in, and
+the size and frame rate go back to what the meeting page asked for (the
+browser's own 640 by 480 when it asked for no size). Changes reach each camera
+one at a time, in order. The kept values are checked like a profile: known
+settings and plain values only.
+
+The kept values are only as good as the camera was the first time: one still
+holding values from an earlier program, or from a meeting site, keeps those, and
+a meeting site could send made-up ones (inside the camera's range, as it could
+set on the camera itself). **Forget** at the bottom of the popup clears them:
+restart the computer so the camera starts fresh, click Forget, and the next
+meeting reads them again. Two identical cameras share one name, so they share
+kept values. Tested in Chrome with its test camera; a real camera only by its
+owner.
+
 **How it's built.** The source is `build_files/webcam-control/`. Before the image
 build, `build_files/pack-webcam-control.py` zips it, gives it a version from the
 commit's time (always higher for a later commit, so browsers take it as an

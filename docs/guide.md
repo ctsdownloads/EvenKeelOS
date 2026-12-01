@@ -162,7 +162,8 @@ Getting apps, Windows programs, package files, removing apps, default apps, Zoom
 1. Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome.
 2. If Brave or Chrome is open, close it and open it again.
 3. In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set the size, frame rate, light, color and framing there.
-4. To take it out of both browsers, turn the switch off.
+4. Reset next to a setting, or Reset everything, puts the camera back the way it was.
+5. To take it out of both browsers, turn the switch off.
 
 ### A VPN
 

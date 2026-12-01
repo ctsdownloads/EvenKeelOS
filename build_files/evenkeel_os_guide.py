@@ -169,6 +169,7 @@ TOPICS = [
              (N_("If Brave or Chrome is open, close it and open it again."), ""),
              (N_("In a meeting, open the browser's extensions menu, the puzzle piece, and pick Webcam Control. Set "
                  "the size, frame rate, light, color and framing there."), ""),
+             (N_("Reset next to a setting, or Reset everything, puts the camera back the way it was."), ""),
              (N_("To take it out of both browsers, turn the switch off."), ""),
          ]),
          (N_("A VPN"), [

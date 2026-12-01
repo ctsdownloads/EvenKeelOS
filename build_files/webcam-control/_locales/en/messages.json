@@ -47,6 +47,14 @@
     "message": "Reset everything",
     "description": "Button that puts every setting of the profile back to the camera's own."
   },
+  "forgetNote": {
+    "message": "Reset puts back what your camera had the first time Webcam Control saw it. Wrong values? Restart the computer, click Forget, then join a meeting.",
+    "description": "Small text at the bottom of the popup, before the Forget button."
+  },
+  "forget": {
+    "message": "Forget",
+    "description": "Link-style button: forgets the camera's own values kept for Reset, so they're read again at the next meeting."
+  },
   "reset": {
     "message": "Reset",
     "description": "Link next to one setting that puts it back to the camera's own."

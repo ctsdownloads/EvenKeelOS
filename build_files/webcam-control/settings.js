@@ -20,6 +20,9 @@ var EvenkeelWebcamControl = (() => {
   const REPORT_LENGTH = 4000;
   const LABEL_LENGTH = 80;
   const NOTE_LENGTH = 600;
+  // the cameras' own values, kept so Reset can put them back: a few cameras, a short text
+  const STARTS_LENGTH = 8000;
+  const STARTS_CAMERAS = 8;
 
   function isObject(value) {
     return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -111,12 +114,41 @@ var EvenkeelWebcamControl = (() => {
     return words;
   }
 
+  // One camera's own values as page.js read them before changing anything: known settings, plain values only.
+  function cleanStart(raw) {
+    const start = {};
+    const given = isObject(raw) ? raw : {};
+    for (const name of CONTROLS) {
+      if (Object.hasOwn(given, name) && Number.isFinite(given[name])) start[name] = given[name];
+    }
+    for (const [mode, allowed] of Object.entries(MODES)) {
+      if (Object.hasOwn(given, mode) && allowed.includes(given[mode])) start[mode] = given[mode];
+    }
+    return start;
+  }
+
+  // Every camera's own values, by camera name, as bridge.js keeps them; anything else counts as none kept.
+  function cleanStarts(text) {
+    const starts = Object.create(null);
+    let raw;
+    try {
+      raw = typeof text === "string" && text.length <= STARTS_LENGTH ? JSON.parse(text) : null;
+    } catch {
+      raw = null;
+    }
+    for (const [camera, values] of Object.entries(isObject(raw) ? raw : {}).slice(0, STARTS_CAMERAS)) {
+      if (camera.length <= LABEL_LENGTH) starts[camera] = cleanStart(values);
+    }
+    return starts;
+  }
+
   function activeProfile(raw) {
     const settings = cleanSettings(raw);
     return settings.profiles[settings.active];
   }
 
   return Object.freeze({ RESOLUTIONS, FRAME_RATES, CONTROLS, MODES, NEEDS_MANUAL, MOVES, FIRST, NAME_LENGTH,
-    EVENT: "evenkeel-webcam-control", CAMERA_EVENT: "evenkeel-webcam-control-camera", clean, cleanSettings,
-    activeProfile, fromPercent, cleanCamera, cleanWords });
+    EVENT: "evenkeel-webcam-control", CAMERA_EVENT: "evenkeel-webcam-control-camera",
+    START_EVENT: "evenkeel-webcam-control-start", clean, cleanSettings, activeProfile, fromPercent, cleanCamera,
+    cleanWords, cleanStart, cleanStarts });
 })();

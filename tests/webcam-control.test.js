@@ -274,6 +274,189 @@ test("bridge.js keeps the page's camera report as text, and only one of a sensib
   assert.deepEqual(kept, ['{"name":"Cam","capabilities":{}}']);
 });
 
+// a camera that takes what it's given, the way a real one does, so the page reads back its new values
+function settable(capabilities, settings) {
+  const track = camera(capabilities, settings);
+  track.applyConstraints = async (c) => {
+    track.applied.push(c);
+    for (const set of c.advanced || []) Object.assign(settings, set);
+  };
+  return track;
+}
+
+const LIGHT = { brightness: { min: -64, max: 64, step: 1 }, colorTemperature: { min: 2800, max: 6500, step: 10 },
+  whiteBalanceMode: ["continuous", "manual"] };
+
+test("only known settings and plain values are kept as a camera's own, for a few cameras", () => {
+  const { cleanStarts } = shared();
+  const kept = cleanStarts(JSON.stringify({ Cam: { brightness: 3, whiteBalanceMode: "continuous", zoom: "9",
+    focusMode: "sideways", evil: 1 }, ["x".repeat(81)]: { brightness: 1 } }));
+  assert.deepEqual(JSON.parse(JSON.stringify(kept)), { Cam: { brightness: 3, whiteBalanceMode: "continuous" } });
+  const many = Object.fromEntries([...Array(10).keys()].map((n) => [`Cam ${n}`, { brightness: n }]));
+  assert.equal(Object.keys(cleanStarts(JSON.stringify(many))).length, 8);
+  for (const junk of [undefined, "", "not json", "[1]", "x".repeat(8001)]) {
+    assert.deepEqual(Object.keys(cleanStarts(junk)), []);
+  }
+});
+
+test("the first time, the page tells the extension the camera's values from before it changed any", async () => {
+  const page = meetingPage(settable(LIGHT, { width: 640, height: 480, frameRate: 30, brightness: 0,
+    colorTemperature: 4000, whiteBalanceMode: "continuous" }));
+  const kept = [];
+  page.document.addEventListener("evenkeel-webcam-control-start", (event) => kept.push(JSON.parse(event.detail)));
+  page.send({ controls: { brightness: 75 } });
+  await page.open({ video: true });
+  assert.deepEqual(kept, [{ name: "Test Cam", start: { brightness: 0, colorTemperature: 4000,
+    whiteBalanceMode: "continuous" } }]);
+});
+
+test("Reset puts a setting back to the camera's own value, right away", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0 };
+  const page = meetingPage(settable(LIGHT, settings));
+  page.send({ controls: { brightness: 100 } });
+  await page.open({ video: true });
+  assert.equal(settings.brightness, 64);
+  page.send({});
+  await new Promise(setImmediate);
+  assert.equal(settings.brightness, 0);
+  page.send({});      // already back: nothing more is sent
+  await new Promise(setImmediate);
+  assert.equal(page.track.applied.length, 2);
+});
+
+test("Reset uses the values kept from before, not the ones a camera still has from last time", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 64 };
+  const page = meetingPage(settable(LIGHT, settings));
+  const starts = JSON.stringify({ "Test Cam": { brightness: -10 } });
+  page.sendRaw(JSON.stringify({ profile: { controls: { brightness: 100 } }, words: WORDS, starts }));
+  await page.open({ video: true });
+  page.sendRaw(JSON.stringify({ profile: {}, words: WORDS, starts }));
+  await new Promise(setImmediate);
+  assert.equal(settings.brightness, -10);
+});
+
+test("a kept value outside what the camera can do is brought inside its range", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 10 };
+  const page = meetingPage(settable(LIGHT, settings));
+  const starts = JSON.stringify({ "Test Cam": { brightness: 999 } });
+  page.sendRaw(JSON.stringify({ profile: {}, words: WORDS, starts }));
+  await page.open({ video: true });
+  assert.equal(settings.brightness, 64);
+});
+
+test("Reset of a color temperature hands white balance back to the camera instead of a fixed value", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, colorTemperature: 4000, whiteBalanceMode: "continuous" };
+  const page = meetingPage(settable(LIGHT, settings));
+  page.send({ controls: { colorTemperature: 100 } });
+  await page.open({ video: true });
+  assert.deepEqual([settings.colorTemperature, settings.whiteBalanceMode], [6500, "manual"]);
+  page.send({});
+  await new Promise(setImmediate);
+  assert.equal(settings.whiteBalanceMode, "continuous");
+  assert.deepEqual(JSON.parse(JSON.stringify(page.track.applied.at(-1))), { advanced: [{ whiteBalanceMode:
+    "continuous" }] });
+});
+
+test("Camera's own size and Camera decides give the camera back to what the page asked for", async () => {
+  const page = meetingPage();
+  page.send({ resolution: "1920x1080", frameRate: 15 });
+  await page.open({ video: { deviceId: "cam", width: { ideal: 1280 } } });
+  page.send({ resolution: "1920x1080" });
+  await new Promise(setImmediate);
+  page.send({});
+  await new Promise(setImmediate);
+  page.send({});
+  await new Promise(setImmediate);
+  assert.deepEqual(JSON.parse(JSON.stringify(page.track.applied)), [
+    { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 15 } },
+    { width: { ideal: 1920 }, height: { ideal: 1080 } },
+    { width: { ideal: 1280 } }]);
+});
+
+test("a page that asked for no size gets the browser's own 640 by 480 back, not the last size", async () => {
+  const page = meetingPage();
+  page.send({ resolution: "1920x1080" });
+  await page.open({ video: true });
+  page.send({});
+  await new Promise(setImmediate);
+  assert.deepEqual(JSON.parse(JSON.stringify(page.track.applied.at(-1))), { width: { ideal: 640 },
+    height: { ideal: 480 } });
+});
+
+// storage that keeps what it's given, as chrome.storage does, and the bridge.js loaded over it
+function bridgeOver(stored) {
+  const sent = [];
+  const listeners = [];
+  const document = new EventTarget();
+  document.addEventListener("evenkeel-webcam-control", (event) => sent.push(JSON.parse(event.detail)));
+  const local = { get: async (keys) => Object.fromEntries([keys].flat().filter((k) => k in stored)
+    .map((k) => [k, stored[k]])), set: async (item) => Object.assign(stored, item) };
+  const storage = { local, onChanged: { addListener: (listener) => listeners.push(listener) } };
+  load({ chrome: { storage, i18n: { getMessage: () => "" } }, document, CustomEvent, JSON }, "bridge.js");
+  const tell = (detail) => document.dispatchEvent(new CustomEvent("evenkeel-webcam-control-start", { detail }));
+  return { sent, listeners, tell, stored };
+}
+
+const settled = () => new Promise((resolve) => setTimeout(resolve, 10));
+
+test("bridge.js keeps each camera's own values the first time, never changes them, for a few cameras", async () => {
+  const { tell, stored } = bridgeOver({});
+  tell(JSON.stringify({ name: "Cam", start: { brightness: 1, odd: { x: 1 } } }));
+  tell(JSON.stringify({ name: "Cam", start: { brightness: 9, contrast: 2 } }));
+  for (const junk of [{ not: "text" }, "not json", JSON.stringify({ name: 5 }), "x".repeat(8001)]) tell(junk);
+  await settled();
+  assert.deepEqual(JSON.parse(stored.starts), { Cam: { brightness: 1, contrast: 2 } });
+  for (let n = 0; n < 9; n++) tell(JSON.stringify({ name: `Other ${n}`, start: { brightness: n } }));
+  await settled();
+  assert.equal(Object.keys(JSON.parse(stored.starts)).length, 8);
+});
+
+test("bridge.js adds to what storage holds, so a camera another tab kept isn't lost", async () => {
+  const { tell, stored } = bridgeOver({ starts: '{"Old":{"brightness":3}}' });
+  tell(JSON.stringify({ name: "New", start: { contrast: 4 } }));      // before the first read has come back
+  await settled();
+  assert.deepEqual(JSON.parse(stored.starts), { Old: { brightness: 3 }, New: { contrast: 4 } });
+});
+
+test("bridge.js sends the kept values with the profile, and tells page.js when they were forgotten", async () => {
+  const { sent, listeners } = bridgeOver({ starts: '{"Cam":{}}' });
+  await settled();
+  listeners[0]({ starts: { newValue: '{"Cam":{"brightness":4}}' } }, "local");
+  listeners[0]({ settings: { newValue: {} } }, "local");
+  listeners[0]({ starts: {} }, "local");      // Forget
+  assert.deepEqual(sent.map((m) => [m.starts, m.forget]), [['{"Cam":{}}', false],
+    ['{"Cam":{"brightness":4}}', false], ["", true]]);
+});
+
+test("after Forget, the page drops the values it kept and reads the camera again next time", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 20 };
+  const page = meetingPage(settable(LIGHT, settings));
+  const starts = JSON.stringify({ "Test Cam": { brightness: 5 } });
+  page.sendRaw(JSON.stringify({ profile: {}, words: WORDS, starts }));
+  page.sendRaw(JSON.stringify({ profile: { controls: { brightness: 100 } }, words: WORDS, starts: "", forget: true }));
+  await page.open({ video: true });
+  page.send({});
+  await new Promise(setImmediate);
+  assert.equal(settings.brightness, 20);
+});
+
+test("changes one after another reach the camera in order, and the last profile wins", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0 };
+  const track = settable(LIGHT, settings);
+  const take = track.applyConstraints;
+  track.applyConstraints = async (c) => {
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await take(c);
+  };
+  const page = meetingPage(track);
+  page.send({});
+  await page.open({ video: true });
+  page.send({ controls: { brightness: 100 } });
+  page.send({});      // Reset while the first change is still on its way
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal(settings.brightness, 0);
+});
+
 test("bridge.js runs on its own, sending on the event page.js listens to", () => {
   // Chrome runs settings.js only in the page's world, so bridge.js must not need it
   const sent = [];
