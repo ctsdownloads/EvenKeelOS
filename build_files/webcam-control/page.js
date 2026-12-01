@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const shared = EvenkeelWebcamControl;
+  const note = EvenkeelWebcamControlNote;
   // the shared method, not navigator's copy: meeting sites wrap or call it in their own ways, and every way ends here
   const devices = globalThis.MediaDevices && globalThis.MediaDevices.prototype;
   // how long the first camera waits for the profile, which comes from the extension's storage
@@ -12,12 +13,6 @@
   let profile = shared.clean({});
   let arrived;
   const first = new Promise((resolve) => { arrived = resolve; });
-
-  function fromPercent(range, percent) {
-    const step = range.step > 0 ? range.step : 1;
-    const value = range.min + Math.round((range.max - range.min) * percent / 100 / step) * step;
-    return Math.min(range.max, Math.max(range.min, value));
-  }
 
   function asked(constraints) {
     if (!constraints || !constraints.video) return constraints;
@@ -54,7 +49,7 @@
     for (const [name, percent] of Object.entries(profile.controls)) {
       const range = capabilities[name];
       if (!range || typeof range.min !== "number") continue;
-      const set = { [name]: fromPercent(range, percent) };
+      const set = { [name]: shared.fromPercent(range, percent) };
       const mode = shared.NEEDS_MANUAL[name];
       if (mode && (capabilities[mode] || []).includes("manual")) set[mode] = "manual";
       sets.push(set);
@@ -73,6 +68,13 @@
     } catch (error) {
       console.warn("Webcam Control: the camera turned down a setting", error);
     }
+  }
+
+  // tells the popup what this camera can do, so it shows only those settings; the page sees the same numbers
+  function report(track) {
+    const capabilities = typeof track.getCapabilities === "function" ? track.getCapabilities() : {};
+    const detail = JSON.stringify({ name: track.label, capabilities });
+    document.dispatchEvent(new CustomEvent(shared.CAMERA_EVENT, { detail }));
   }
 
   function watch(track) {
@@ -98,10 +100,18 @@
 
   devices.getUserMedia = async function getUserMedia(constraints) {
     await Promise.race([first, new Promise((resolve) => setTimeout(resolve, WAIT_MS))]);
-    const stream = await original.call(this, asked(constraints));
+    const wanted = asked(constraints);
+    const hide = wanted && wanted.video ? await note.whileAsking(shared.MOVES.some((m) => wanted.video[m])) : () => {};
+    let stream;
+    try {
+      stream = await original.call(this, wanted);
+    } finally {
+      hide();
+    }
     for (const track of stream.getVideoTracks()) {
       watch(track);
       await apply(track);
+      report(track);
     }
     return stream;
   };

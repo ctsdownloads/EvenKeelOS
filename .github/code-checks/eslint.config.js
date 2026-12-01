@@ -35,7 +35,8 @@ module.exports = [
     files: ["build_files/webcam-control/*.js"],
     languageOptions: {
       sourceType: "script",
-      globals: { ...globals.browser, chrome: "readonly", EvenkeelWebcamControl: "readonly" },
+      globals: { ...globals.browser, chrome: "readonly", EvenkeelWebcamControl: "readonly",
+        EvenkeelWebcamControlNote: "readonly", WebcamControlView: "readonly" },
     },
     rules: {
       "no-restricted-globals": ["error", ...NO_NETWORK],
@@ -54,10 +55,11 @@ module.exports = [
           message: "Name what the code reaches, so the checks above can see it." }],
     },
   },
-  {
-    files: ["build_files/webcam-control/settings.js"],
-    languageOptions: { globals: { EvenkeelWebcamControl: "off" } },
-  },
+  // each shared file defines its own name instead of reading it
+  ...[["settings.js", "EvenkeelWebcamControl"], ["note.js", "EvenkeelWebcamControlNote"],
+    ["view.js", "WebcamControlView"]].map(([file, name]) => ({
+    files: [`build_files/webcam-control/${file}`], languageOptions: { globals: { [name]: "off" } },
+  })),
   {
     files: ["tests/**/*.js", ".github/code-checks/*.js"],
     languageOptions: { sourceType: "commonjs", globals: globals.node },

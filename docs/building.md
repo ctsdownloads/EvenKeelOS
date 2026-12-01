@@ -195,6 +195,16 @@ fail the build on the usual ways code reaches the network or loads code (no chec
 can catch every way, so changes to it are also reviewed by hand), and a page
 sending it a made-up profile only ever gets known settings with allowed values.
 
+**What the popup shows.** Once a meeting has turned the camera on, the meeting page
+tells the extension what that camera can do (its name, sizes, frame rates and
+settings), and the popup shows only those, in plain words: Picture (size and
+smoothness), Light, Color and Framing. The report stays in the browser's storage
+for the extension, length-capped, and is checked before anything from it is
+shown; a page making one up can only change which settings the popup offers.
+The extension never asks for the camera itself. While the browser asks a meeting
+site for the camera, a short note on the page says why to allow it, and for a
+camera that moves, what moving it is for; the note goes once it's answered.
+
 **How it's built.** The source is `build_files/webcam-control/`. Before the image
 build, `build_files/pack-webcam-control.py` zips it, gives it a version from the
 commit's time (always higher for a later commit, so browsers take it as an
