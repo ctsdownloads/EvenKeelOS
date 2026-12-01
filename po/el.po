@@ -1417,8 +1417,8 @@ msgstr "Διάταξη επιφάνειας εργασίας"
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Δεν βοήθησε; Απενεργοποιήστε το ξανά και κάντε επανεκκίνηση."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Δεν βοήθησε; Απενεργοποιήστε το, κάντε κλικ στην «Εφαρμογή» και κάντε επανεκκίνηση όταν εμφανιστεί η ένδειξη «Έτοιμο»."
 
 msgid "Disk"
 msgstr "Δίσκος"
@@ -4011,9 +4011,6 @@ msgstr ""
 "το αντίγραφο δοκιμής αφαιρείται. Κατά τη σύνδεση, ένα μήνυμα λέει ότι η "
 "δοκιμή πέτυχε."
 
-msgid "Restart to use the changes"
-msgstr "Κάντε επανεκκίνηση για να εφαρμοστούν οι αλλαγές"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Κάντε επανεκκίνηση και, στη συνέχεια, συνδεθείτε με τον λογαριασμό σας από "
@@ -4279,14 +4276,8 @@ msgstr "Οι Ρυθμίσεις δεν άνοιξαν."
 msgid "Settings put back"
 msgstr "Οι ρυθμίσεις επαναφέρθηκαν"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Ρυθμίσεις με τις οποίες ξεκινά ο υπολογιστής. Κάθε αλλαγή δημιουργεί μια νέα "
-"έκδοση, και η προηγούμενη παραμένει ως εφεδρική. Οι αλλαγές ζητούν κωδικό "
-"διαχειριστή και ενεργοποιούνται στην επόμενη επανεκκίνηση."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Ρυθμίσεις με τις οποίες ξεκινά ο υπολογιστής. Επιλέξτε τις και κάντε κλικ στην «Εφαρμογή». Η αποθήκευση διαρκεί περίπου ένα λεπτό και ζητά κωδικό διαχειριστή· η αλλαγή ενεργοποιείται στην επόμενη επανεκκίνηση και η προηγούμενη έκδοση παραμένει ως εφεδρική."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5847,12 +5838,8 @@ msgstr ""
 "Για να κάνετε ενημέρωση τώρα: ανοίξτε το Wheelhouse, Ενημερώσεις, Ενημέρωση "
 "συστήματος."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Σας είπε το άτομο που σας βοηθά να προσθέσετε μια ρύθμιση; Πληκτρολογήστε τη "
-"στην ενότητα «Οι δικές σας ρυθμίσεις». Οι επικίνδυνες εξηγούνται πρώτα."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Σας είπε το άτομο που σας βοηθά να προσθέσετε μια ρύθμιση; Πληκτρολογήστε τη στην ενότητα «Οι δικές σας ρυθμίσεις» και μετά κάντε κλικ στην «Εφαρμογή». Οι επικίνδυνες εξηγούνται πρώτα."
 
 msgid "Too weak"
 msgstr "Πολύ αδύναμος"
@@ -5993,10 +5980,8 @@ msgstr ""
 "Πληκτρολογήστε το ονοματεπώνυμό σας. Το όνομα χρήστη σας δημιουργείται από "
 "αυτό. Πληκτρολογήστε από πάνω του για να το αλλάξετε."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Πληκτρολογήστε τον κωδικό πρόσβασής σας και, στη συνέχεια, κάντε "
-"επανεκκίνηση. Η διόρθωση ξεκινά με την επανεκκίνηση."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Κάντε κλικ στην «Εφαρμογή» και πληκτρολογήστε τον κωδικό πρόσβασής σας. Η αποθήκευση διαρκεί περίπου ένα λεπτό: μην κάνετε επανεκκίνηση μέχρι να εμφανιστεί η ένδειξη «Έτοιμο»."
 
 msgid "USB drives and memory cards"
 msgstr "Μονάδες USB και κάρτες μνήμης"
@@ -7434,16 +7419,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: απενεργοποιημένο από την επόμενη επανεκκίνηση."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: απενεργοποιημένο."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: ενεργό από την επόμενη επανεκκίνηση."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7633,10 +7610,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "Το {service} δεν είναι εφαρμογή της λίστας αυτού του υπολογιστή."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "Το {settings} θα προστεθεί από την επόμενη επανεκκίνηση."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "Το {setting} προορίζεται για τις δικές δοκιμές του Wheelhouse (Δοκιμή "
@@ -7649,10 +7622,6 @@ msgid ""
 msgstr ""
 "Το {setting} ρυθμίζεται από το ίδιο το σύστημα. Αν το αλλάξετε, ο υπολογιστής"
 " δεν θα μπορεί να ξεκινήσει."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "Το {setting} θα αφαιρεθεί από την επόμενη επανεκκίνηση."
 
 #, python-brace-format
 msgid ""
@@ -9331,3 +9300,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Προσθήκη του Webcam Control στα Brave και Chrome, αν το θέλετε"
+
+msgid "Apply"
+msgstr "Εφαρμογή"
+
+msgid "Click Apply when you're ready."
+msgstr "Κάντε κλικ στην «Εφαρμογή» όταν είστε έτοιμοι."
+
+msgid "Don't restart until it says it's done."
+msgstr "Μην κάνετε επανεκκίνηση μέχρι να εμφανιστεί η ένδειξη «Έτοιμο»."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Έτοιμο. Η αλλαγή σας ενεργοποιείται όταν κάνετε επανεκκίνηση."
+
+msgid "It didn't work"
+msgstr "Δεν λειτούργησε"
+
+msgid "Not saved yet"
+msgstr "Δεν έχει αποθηκευτεί ακόμη"
+
+msgid "Off after you restart."
+msgstr "Απενεργοποιημένο μετά την επανεκκίνηση."
+
+msgid "On after you restart."
+msgstr "Ενεργοποιημένο μετά την επανεκκίνηση."
+
+msgid "On now."
+msgstr "Ενεργοποιημένο τώρα."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Η αλλαγή σας αποθηκεύεται. Αυτό διαρκεί περίπου ένα λεπτό."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Οι ρυθμίσεις της επόμενης εκκίνησης δεν προέκυψαν όπως επιλέχθηκαν. Οι διακόπτες δείχνουν τι χρησιμοποιείται τώρα."
+
+msgid "The switches show what the next start uses."
+msgstr "Οι διακόπτες δείχνουν τι θα χρησιμοποιηθεί στην επόμενη εκκίνηση."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Όταν εμφανιστεί η ένδειξη «Έτοιμο», κάντε κλικ στην «Επανεκκίνηση τώρα». Η διόρθωση ξεκινά με την επανεκκίνηση."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Οι επιλογές εκκίνησης αποθηκεύονται με την «Εφαρμογή» και δείχνουν την πρόοδό τους"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Αποθηκεύτηκε. Ο υπολογιστής χρησιμοποιεί ήδη αυτές τις ρυθμίσεις, επομένως δεν χρειάζεται επανεκκίνηση."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Ο υπολογιστής ξεκινά ήδη με {setting}."

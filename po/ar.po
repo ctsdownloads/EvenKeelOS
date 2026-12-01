@@ -1337,8 +1337,8 @@ msgstr "تخطيط سطح المكتب"
 msgid "Details"
 msgstr "التفاصيل"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "ألم يفلح ذلك؟ قم بإيقافه مرة أخرى، ثم أعد التشغيل."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "ألم يفلح ذلك؟ أوقفه، ثم انقر على \"طبّق\"، وأعد التشغيل عندما تظهر الرسالة \"تم\"."
 
 msgid "Disk"
 msgstr "القرص"
@@ -3796,9 +3796,6 @@ msgstr ""
 "\"إعادة التشغيل الآن\": يعيد الكمبيوتر التشغيل على هذا الإصدار، وتُزال نسخة "
 "الاختبار. عند تسجيل الدخول، تظهر ملاحظة تفيد بأن الاختبار نجح."
 
-msgid "Restart to use the changes"
-msgstr "أعد التشغيل لتطبيق التغييرات"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "أعد التشغيل، ثم سجّل الدخول باستخدام حسابك من تلك الشركة."
 
@@ -4045,14 +4042,8 @@ msgstr "لم تُفتح الإعدادات."
 msgid "Settings put back"
 msgstr "أُعيدت الإعدادات"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"الإعدادات التي يبدأ بها الكمبيوتر. كل تغيير ينشئ إصدارًا جديدًا، ويبقى "
-"الإصدار السابق احتياطيًا. تطلب التغييرات كلمة سر مدير وتبدأ عند إعادة التشغيل"
-" التالية."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "الإعدادات التي يبدأ بها الكمبيوتر. اخترها، ثم انقر على \"طبّق\". يستغرق الحفظ نحو دقيقة ويطلب كلمة سر مدير؛ يبدأ التغيير عند إعادة التشغيل التالية، ويبقى الإصدار السابق احتياطيًا."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5551,12 +5542,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "للتحديث الآن: افتح Wheelhouse، ثم \"التحديثات\"، ثم \"تحديث النظام\"."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"هل طلب منك مساعدك إضافة إعداد؟ اكتبه تحت \"إعداداتك الخاصة\". تُشرح الإعدادات"
-" الخطرة أولاً."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "هل طلب منك مساعدك إضافة إعداد؟ اكتبه تحت \"إعداداتك الخاصة\"، ثم انقر على \"طبّق\". تُشرح الإعدادات الخطرة أولاً."
 
 msgid "Too weak"
 msgstr "ضعيف جدًا"
@@ -5689,8 +5676,8 @@ msgid ""
 "it."
 msgstr "اكتب اسمك الكامل. يُستمد اسم المستخدم الخاص بك منه؛ اكتب فوقه لتغييره."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "اكتب كلمة سرك، ثم أعد التشغيل. يبدأ الإصلاح عند إعادة التشغيل."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "انقر على \"طبّق\" واكتب كلمة سرك. يستغرق الحفظ نحو دقيقة: لا تُعد التشغيل قبل أن تظهر الرسالة \"تم\"."
 
 msgid "USB drives and memory cards"
 msgstr "محركات أقراص USB وبطاقات الذاكرة"
@@ -7058,16 +7045,8 @@ msgid "{name}, {size}"
 msgstr "{name}، {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: يتوقف بدءًا من إعادة التشغيل التالية."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: متوقف."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: يُفعَّل بدءًا من إعادة التشغيل التالية."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7268,10 +7247,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} ليس تطبيقًا في قائمة هذا الكمبيوتر."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "سيتم إضافة {settings} بدءًا من إعادة التشغيل التالية."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr "{setting} مخصص لاختبارات Wheelhouse نفسه (\"اختبار التراجع التلقائي\")."
 
@@ -7282,10 +7257,6 @@ msgid ""
 msgstr ""
 "{setting} يتم تعيينه بواسطة النظام نفسه. سيؤدي تغييره إلى منع بدء تشغيل "
 "الكمبيوتر."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "سيتم إزالة {setting} بدءًا من إعادة التشغيل التالية."
 
 #, python-brace-format
 msgid ""
@@ -8942,3 +8913,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "إضافة Webcam Control إلى Brave وChrome، إن رغبت في ذلك"
+
+msgid "Apply"
+msgstr "طبّق"
+
+msgid "Click Apply when you're ready."
+msgstr "انقر على \"طبّق\" عندما تكون مستعدًا."
+
+msgid "Don't restart until it says it's done."
+msgstr "لا تُعد التشغيل قبل أن تظهر الرسالة \"تم\"."
+
+msgid "Done. Your change starts when you restart."
+msgstr "تم. يبدأ التغيير عند إعادة التشغيل."
+
+msgid "It didn't work"
+msgstr "لم ينجح ذلك"
+
+msgid "Not saved yet"
+msgstr "لم يُحفظ بعد"
+
+msgid "Off after you restart."
+msgstr "متوقف بعد إعادة التشغيل."
+
+msgid "On after you restart."
+msgstr "يعمل بعد إعادة التشغيل."
+
+msgid "On now."
+msgstr "يعمل الآن."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "يجري حفظ تغييرك. يستغرق ذلك نحو دقيقة."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "لم تأتِ إعدادات البدء التالي كما اخترتها. تعرض المفاتيح ما يستخدمه الآن."
+
+msgid "The switches show what the next start uses."
+msgstr "تعرض المفاتيح ما سيستخدمه البدء التالي."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "عندما تظهر الرسالة \"تم\"، انقر على \"إعادة التشغيل الآن\". يبدأ الإصلاح عند إعادة التشغيل."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "تُحفظ خيارات بدء التشغيل بالنقر على \"طبّق\" وتعرض تقدّمها"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "تم الحفظ. يستخدم الكمبيوتر هذه الإعدادات بالفعل، لذا لا حاجة إلى إعادة التشغيل."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "يبدأ الكمبيوتر بالفعل بالإعداد {setting}."

@@ -1388,8 +1388,8 @@ msgstr "Mahaigaineko diseinua"
 msgid "Details"
 msgstr "Xehetasunak"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Ez du lagundu? Desaktibatu berriro, eta berrabiarazi."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Ez du lagundu? Desaktibatu, egin klik Aplikatu aukeran, eta berrabiarazi Eginda agertzen denean."
 
 msgid "Disk"
 msgstr "Diskoa"
@@ -3923,9 +3923,6 @@ msgstr ""
 "proba-kopia kentzen da. Saioa hastean, ohar batek esaten du probak "
 "funtzionatu duela."
 
-msgid "Restart to use the changes"
-msgstr "Berrabiarazi aldaketak erabiltzeko"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Berrabiarazi, eta gero hasi saioa enpresa horretako zure kontuarekin."
 
@@ -4182,15 +4179,8 @@ msgstr "Ezarpenak ez dira ireki."
 msgid "Settings put back"
 msgstr "Ezarpenak berrezarri dira"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Ordenagailua abiatzean erabiltzen dituen ezarpenak. Aldaketa bakoitzak "
-"bertsio berri bat sortzen du, eta aurrekoa ordezko gisa geratzen da. "
-"Aldaketek administratzaile-pasahitza eskatzen dute eta hurrengo "
-"berrabiaraztean hasten dira."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Ordenagailua abiatzean erabiltzen dituen ezarpenak. Aukeratu itzazu, eta egin klik Aplikatu aukeran. Gordetzeak minutu bat inguru behar du eta administratzaile-pasahitza eskatzen du; aldaketa hurrengo berrabiaraztean hasten da, eta aurreko bertsioa ordezko gisa geratzen da."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5715,12 +5705,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 "Orain eguneratzeko: ireki Wheelhouse, Eguneratzeak, Sistemaren eguneratzea."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Laguntzaile batek ezarpen bat gehitzeko esan dizu? Idatzi Zure ezarpenak "
-"atalean. Arriskutsuak lehenik azaltzen dira."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Laguntzaile batek ezarpen bat gehitzeko esan dizu? Idatzi Zure ezarpenak atalean eta egin klik Aplikatu aukeran. Arriskutsuak lehenik azaltzen dira."
 
 msgid "Too weak"
 msgstr "Ahulegia"
@@ -5858,10 +5844,8 @@ msgstr ""
 "Idatzi zure izen osoa. Hortik sortzen da zure erabiltzaile-izena; idatzi "
 "gainetik aldatzeko."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Idatzi zure pasahitza, eta gero berrabiarazi. Konponketa berrabiaraztean "
-"hasten da."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Egin klik Aplikatu aukeran eta idatzi zure pasahitza. Gordetzeak minutu bat inguru behar du: ez berrabiarazi Eginda agertu arte."
 
 msgid "USB drives and memory cards"
 msgstr "USB unitateak eta memoria-txartelak"
@@ -7275,16 +7259,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: desaktibatuta hurrengo berrabiaraztetik aurrera."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: desaktibatuta."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: aktibatuta hurrengo berrabiaraztetik aurrera."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7470,10 +7446,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} ez dago ordenagailu honetako aplikazioen zerrendan."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} hurrengo berrabiaraztetik aurrera gehitzen da."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} Wheelhouse-ren proba propioetarako da (Probatu atzera-egite "
@@ -7486,10 +7458,6 @@ msgid ""
 msgstr ""
 "{setting} sistemak berak ezartzen du. Hori aldatzeak ordenagailua abiatzea "
 "eragotziko luke."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} hurrengo berrabiaraztetik aurrera kentzen da."
 
 #, python-brace-format
 msgid ""
@@ -9156,3 +9124,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Gehitu Webcam Control Brave eta Chrome-ra, nahi baduzu"
+
+msgid "Apply"
+msgstr "Aplikatu"
+
+msgid "Click Apply when you're ready."
+msgstr "Egin klik Aplikatu aukeran prest zaudenean."
+
+msgid "Don't restart until it says it's done."
+msgstr "Ez berrabiarazi Eginda agertu arte."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Eginda. Zure aldaketa berrabiaraztean hasten da."
+
+msgid "It didn't work"
+msgstr "Ez du funtzionatu"
+
+msgid "Not saved yet"
+msgstr "Oraindik gorde gabe"
+
+msgid "Off after you restart."
+msgstr "Berrabiarazi ondoren desaktibatuta."
+
+msgid "On after you restart."
+msgstr "Berrabiarazi ondoren aktibatuta."
+
+msgid "On now."
+msgstr "Orain aktibatuta."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Zure aldaketa gordetzen ari da. Minutu bat inguru behar du."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Hurrengo abioaren ezarpenak ez dira aukeratu bezala geratu. Etengailuek orain erabiltzen dena erakusten dute."
+
+msgid "The switches show what the next start uses."
+msgstr "Etengailuek hurrengo abioan erabiliko dena erakusten dute."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Eginda agertzen denean, egin klik Berrabiarazi orain aukeran. Konponketa berrabiaraztean hasten da."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Abio-aukerak Aplikatu botoiarekin gordetzen dira, eta aurrerapena erakusten dute"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Gordeta. Ordenagailuak ezarpen hauek dagoeneko erabiltzen ditu, beraz, ez da berrabiarazi beharrik."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Ordenagailua dagoeneko honekin abiatzen da: {setting}."

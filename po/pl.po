@@ -1384,8 +1384,8 @@ msgstr "Układ pulpitu"
 msgid "Details"
 msgstr "Szczegóły"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Nie pomogło? Wyłącz to z powrotem i uruchom ponownie komputer."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Nie pomogło? Wyłącz to, kliknij Zastosuj i uruchom ponownie komputer, gdy pojawi się Gotowe."
 
 msgid "Disk"
 msgstr "Dysk"
@@ -3926,9 +3926,6 @@ msgstr ""
 "testowa zostanie usunięta. Podczas logowania pojawia się informacja, że test "
 "się udał."
 
-msgid "Restart to use the changes"
-msgstr "Uruchom ponownie, aby zastosować zmiany"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Uruchom ponownie, a następnie zaloguj się na swoje konto w tej firmie."
 
@@ -4184,14 +4181,8 @@ msgstr "Ustawienia się nie otworzyły."
 msgid "Settings put back"
 msgstr "Ustawienia przywrócone"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Ustawienia, z którymi komputer się uruchamia. Każda zmiana tworzy nową "
-"wersję, a poprzednia pozostaje jako wersja zapasowa. Zmiany wymagają podania "
-"hasła administratora i zaczną obowiązywać po następnym ponownym uruchomieniu."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Ustawienia, z którymi komputer się uruchamia. Wybierz je, a potem kliknij Zastosuj. Zapisywanie trwa około minuty i wymaga hasła administratora; zmiana zacznie działać po następnym ponownym uruchomieniu, a poprzednia wersja pozostaje jako zapasowa."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5737,12 +5728,8 @@ msgstr ""
 "Aby zaktualizować teraz: otwórz Wheelhouse, Aktualizacje, Aktualizacja "
 "systemu."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Osoba, która Ci pomaga, poleciła dodać ustawienie? Wpisz je w sekcji „Twoje "
-"własne ustawienia”. Ryzykowne ustawienia są najpierw objaśniane."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Osoba, która Ci pomaga, poleciła dodać ustawienie? Wpisz je w sekcji „Twoje własne ustawienia”, a następnie kliknij Zastosuj. Ryzykowne ustawienia są najpierw objaśniane."
 
 msgid "Too weak"
 msgstr "Zbyt słabe"
@@ -5881,10 +5868,8 @@ msgstr ""
 "Wpisz swoje imię i nazwisko. Na jego podstawie tworzona jest nazwa "
 "użytkownika; aby ją zmienić, wpisz inną."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Wpisz swoje hasło, a następnie uruchom ponownie. Naprawa rozpocznie się po "
-"ponownym uruchomieniu."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Kliknij Zastosuj i wpisz swoje hasło. Zapisywanie trwa około minuty: nie uruchamiaj ponownie, dopóki nie pojawi się Gotowe."
 
 msgid "USB drives and memory cards"
 msgstr "Dyski USB i karty pamięci"
@@ -7297,16 +7282,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: wyłączone od następnego ponownego uruchomienia."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: wyłączone."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: włączone od następnego ponownego uruchomienia."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7496,10 +7473,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} nie jest aplikacją na liście tego komputera."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} zostanie dodane po następnym ponownym uruchomieniu."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} służy do własnych testów Wheelhouse („Przetestuj automatyczne "
@@ -7512,10 +7485,6 @@ msgid ""
 msgstr ""
 "{setting} jest ustawiane przez sam system. Zmiana tego ustawienia "
 "spowodowałaby, że komputer nie będzie się uruchamiał."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} zostanie usunięte przy następnym uruchomieniu."
 
 #, python-brace-format
 msgid ""
@@ -9187,3 +9156,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Dodaj Webcam Control do Brave i Chrome, jeśli chcesz"
+
+msgid "Apply"
+msgstr "Zastosuj"
+
+msgid "Click Apply when you're ready."
+msgstr "Kliknij Zastosuj, gdy wszystko będzie gotowe."
+
+msgid "Don't restart until it says it's done."
+msgstr "Nie uruchamiaj ponownie, dopóki nie pojawi się informacja, że wszystko jest gotowe."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Gotowe. Twoja zmiana zacznie działać po ponownym uruchomieniu."
+
+msgid "It didn't work"
+msgstr "Nie udało się"
+
+msgid "Not saved yet"
+msgstr "Jeszcze niezapisane"
+
+msgid "Off after you restart."
+msgstr "Wyłączone po ponownym uruchomieniu."
+
+msgid "On after you restart."
+msgstr "Włączone po ponownym uruchomieniu."
+
+msgid "On now."
+msgstr "Włączone teraz."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Zapisywanie zmiany. To trwa około minuty."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Ustawienia następnego uruchomienia nie wyszły tak, jak wybrano. Przełączniki pokazują to, czego komputer używa teraz."
+
+msgid "The switches show what the next start uses."
+msgstr "Przełączniki pokazują to, czego komputer użyje przy następnym uruchomieniu."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Gdy pojawi się Gotowe, kliknij Uruchom ponownie teraz. Naprawa rozpocznie się po ponownym uruchomieniu."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Opcje uruchamiania zapisują się przez Zastosuj i pokazują postęp"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Zapisano. Komputer już używa tych ustawień, więc ponowne uruchomienie nie jest potrzebne."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Komputer już uruchamia się z {setting}."

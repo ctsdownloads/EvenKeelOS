@@ -1386,8 +1386,8 @@ msgstr "Disposició de l'escriptori"
 msgid "Details"
 msgstr "Detalls"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "No ha servit? Torneu-lo a desactivar i reinicieu."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "No ha servit? Desactiveu-lo, feu clic a «Aplica» i reinicieu quan digui «Fet»."
 
 msgid "Disk"
 msgstr "Disc"
@@ -3921,9 +3921,6 @@ msgstr ""
 "«Reinicia ara»: l'ordinador es reinicia amb aquesta versió, i s'elimina la "
 "còpia de prova. En iniciar la sessió, un avís diu que la prova ha funcionat."
 
-msgid "Restart to use the changes"
-msgstr "Reinicia per aplicar els canvis"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Reinicieu i després inicieu la sessió amb el vostre compte d'aquesta empresa."
@@ -4181,14 +4178,8 @@ msgstr "No s'ha obert Paràmetres."
 msgid "Settings put back"
 msgstr "Paràmetres restaurats"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Paràmetres amb què s'inicia l'ordinador. Cada canvi crea una versió nova, i "
-"l'anterior es manté com a reserva. Els canvis demanen una contrasenya "
-"d'administrador i s'apliquen en el proper reinici."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Paràmetres amb què s'inicia l'ordinador. Trieu-los i feu clic a «Aplica». Desar-los triga aproximadament un minut i demana una contrasenya d'administrador; el canvi s'aplica en el proper reinici, i la versió anterior es manté com a reserva."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5726,12 +5717,8 @@ msgstr ""
 "Per actualitzar ara: obriu Wheelhouse, Actualitzacions, «Actualització del "
 "sistema»."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"La persona que us ajuda us ha dit que afegiu un paràmetre? Escriviu-lo a «Els"
-" vostres paràmetres». Els arriscats s'expliquen primer."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "La persona que us ajuda us ha dit que afegiu un paràmetre? Escriviu-lo a «Els vostres paràmetres» i feu clic a «Aplica». Els arriscats s'expliquen primer."
 
 msgid "Too weak"
 msgstr "Massa feble"
@@ -5870,8 +5857,8 @@ msgstr ""
 "Escriviu el vostre nom complet. El nom d'usuari es crea a partir d'aquest; "
 "escriviu-hi a sobre per canviar-lo."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "Escriviu la contrasenya i reinicieu. La solució s'aplica en reiniciar."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Feu clic a «Aplica» i escriviu la contrasenya. Desar els canvis triga aproximadament un minut: no reinicieu fins que digui «Fet»."
 
 msgid "USB drives and memory cards"
 msgstr "Unitats USB i targetes de memòria"
@@ -7277,16 +7264,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: desactivat a partir del proper reinici."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: desactivat."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: activat a partir del proper reinici."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7474,10 +7453,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} no és una aplicació a la llista d'aquest ordinador."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} s'afegeix a partir del proper reinici."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} és per a les proves pròpies de Wheelhouse («Prova la reversió "
@@ -7490,10 +7465,6 @@ msgid ""
 msgstr ""
 "{setting} el defineix el mateix sistema. Canviar-lo impediria que l'ordinador"
 " s'iniciés."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} es treu a partir del proper reinici."
 
 #, python-brace-format
 msgid ""
@@ -9158,3 +9129,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Afegeix Webcam Control a Brave i Chrome, si vols"
+
+msgid "Apply"
+msgstr "Aplica"
+
+msgid "Click Apply when you're ready."
+msgstr "Feu clic a «Aplica» quan estigueu a punt."
+
+msgid "Don't restart until it says it's done."
+msgstr "No reinicieu fins que digui «Fet»."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Fet. El canvi s'aplica en reiniciar."
+
+msgid "It didn't work"
+msgstr "No ha funcionat"
+
+msgid "Not saved yet"
+msgstr "Encara no desat"
+
+msgid "Off after you restart."
+msgstr "Desactivat després de reiniciar."
+
+msgid "On after you restart."
+msgstr "Activat després de reiniciar."
+
+msgid "On now."
+msgstr "Activat ara."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "S'està desant el canvi. Això triga aproximadament un minut."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Els paràmetres de la propera arrencada no han quedat com els havíeu triat. Els interruptors mostren què fa servir ara."
+
+msgid "The switches show what the next start uses."
+msgstr "Els interruptors mostren què farà servir la propera arrencada."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Quan digui «Fet», feu clic a «Reinicia ara». La solució s'aplica en reiniciar."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Les opcions d'arrencada es desen amb «Aplica» i mostren el progrés"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "S'ha desat. L'ordinador ja utilitza aquests paràmetres, així que no cal reiniciar."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "L'ordinador ja s'inicia amb {setting}."

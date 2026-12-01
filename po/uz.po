@@ -1390,8 +1390,8 @@ msgstr "Ish stoli tartibi"
 msgid "Details"
 msgstr "Tafsilotlar"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Yordam bermadimi? Uni yana oʻchiring va qayta ishga tushiring."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Yordam bermadimi? Uni oʻchiring, “Qoʻllash”ni bosing va “Bajarildi” deb chiqqanda qayta ishga tushiring."
 
 msgid "Disk"
 msgstr "Disk"
@@ -3934,9 +3934,6 @@ msgstr ""
 "tushadi va sinov nusxasi olib tashlanadi. Kirishda sinov ishlagani haqida "
 "eslatma chiqadi."
 
-msgid "Restart to use the changes"
-msgstr "Oʻzgarishlarni qoʻllash uchun qayta ishga tushirish"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Qayta ishga tushiring, soʻng oʻsha kompaniyadagi hisobingiz bilan kiring."
@@ -4198,14 +4195,8 @@ msgstr "Sozlamalar ochilmadi."
 msgid "Settings put back"
 msgstr "Sozlamalar qaytarildi"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Kompyuter ishga tushadigan sozlamalar. Har bir oʻzgartirish yangi versiya "
-"yaratadi, oldingisi esa zaxira sifatida qoladi. Oʻzgartirishlar administrator"
-" parolini soʻraydi va keyingi qayta ishga tushirishda kuchga kiradi."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Kompyuter ishga tushadigan sozlamalar. Ularni tanlang, soʻng “Qoʻllash”ni bosing. Saqlash taxminan bir daqiqa oladi va administrator parolini soʻraydi; oʻzgarish keyingi qayta ishga tushirishda kuchga kiradi, oldingi versiya esa zaxira sifatida qoladi."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5737,12 +5728,8 @@ msgstr ""
 "Hozir yangilash uchun: Wheelhouse > Yangilanishlar > Tizim yangilanishi "
 "boʻlimini oching."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Yordamchingiz sozlama qoʻshishni aytdimi? Uni “Oʻz sozlamalaringiz” ostiga "
-"yozing. Xavflilari avval tushuntiriladi."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Yordamchingiz sozlama qoʻshishni aytdimi? Uni “Oʻz sozlamalaringiz” ostiga yozing, soʻng “Qoʻllash”ni bosing. Xavflilari avval tushuntiriladi."
 
 msgid "Too weak"
 msgstr "Juda zaif"
@@ -5880,10 +5867,8 @@ msgstr ""
 "Toʻliq ismingizni kiriting. Foydalanuvchi nomingiz undan yasaladi; "
 "oʻzgartirish uchun ustidan yozing."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Parolingizni kiriting, soʻng qayta ishga tushiring. Tuzatish qayta ishga "
-"tushirishda kuchga kiradi."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "“Qoʻllash”ni bosing va parolingizni kiriting. Saqlash taxminan bir daqiqa oladi: “Bajarildi” deb chiqquncha qayta ishga tushirmang."
 
 msgid "USB drives and memory cards"
 msgstr "USB disklar va xotira kartalari"
@@ -7296,16 +7281,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: keyingi qayta ishga tushirishdan boshlab oʻchiq."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: oʻchiq."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: keyingi qayta ishga tushirishdan boshlab yoqiq."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7493,10 +7470,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} bu kompyuter roʻyxatidagi ilova emas."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} keyingi qayta ishga tushirishdan boshlab qoʻshiladi."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} Wheelhouse-ning oʻz sinovlari uchun (“Avtomatik qaytarishni sinab "
@@ -7509,10 +7482,6 @@ msgid ""
 msgstr ""
 "{setting} tizimning oʻzi tomonidan belgilanadi. Uni oʻzgartirish "
 "kompyuterning ishga tushishini toʻxtatadi."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} keyingi qayta ishga tushirishdan boshlab olib tashlanadi."
 
 #, python-brace-format
 msgid ""
@@ -9177,3 +9146,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Webcam Control-ni Brave va Chrome-ga qoʻshish, xohlasangiz"
+
+msgid "Apply"
+msgstr "Qoʻllash"
+
+msgid "Click Apply when you're ready."
+msgstr "Tayyor boʻlganingizda “Qoʻllash”ni bosing."
+
+msgid "Don't restart until it says it's done."
+msgstr "Bajarilgani aytilmaguncha qayta ishga tushirmang."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Bajarildi. Oʻzgarishingiz qayta ishga tushirganingizda kuchga kiradi."
+
+msgid "It didn't work"
+msgstr "Ishlamadi"
+
+msgid "Not saved yet"
+msgstr "Hali saqlanmagan"
+
+msgid "Off after you restart."
+msgstr "Qayta ishga tushirilgandan keyin oʻchiq boʻladi."
+
+msgid "On after you restart."
+msgstr "Qayta ishga tushirilgandan keyin yoniq boʻladi."
+
+msgid "On now."
+msgstr "Hozir yoniq."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Oʻzgarishingiz saqlanmoqda. Bu taxminan bir daqiqa oladi."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Keyingi ishga tushirish sozlamalari siz tanlagandek chiqmadi. Kalitlar hozir nima ishlatilayotganini koʻrsatadi."
+
+msgid "The switches show what the next start uses."
+msgstr "Kalitlar keyingi ishga tushirishda nima ishlatilishini koʻrsatadi."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "“Bajarildi” deb chiqqanda “Hozir qayta ishga tushirish”ni bosing. Tuzatish qayta ishga tushirishda kuchga kiradi."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Yuklash opsiyalari “Qoʻllash” bilan saqlanadi va jarayonini koʻrsatadi"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Saqlandi. Kompyuter bu sozlamalardan allaqachon foydalanmoqda, shuning uchun qayta ishga tushirish shart emas."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Kompyuter allaqachon {setting} bilan ishga tushadi."

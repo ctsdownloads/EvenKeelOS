@@ -1350,8 +1350,8 @@ msgstr "Töölaua paigutus"
 msgid "Details"
 msgstr "Üksikasjad"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Kas see ei aidanud? Lülita see uuesti välja ja taaskäivita."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Ei aidanud? Lülita see välja, klõpsa „Rakenda“ ja taaskäivita, kui ilmub „Valmis“."
 
 msgid "Disk"
 msgstr "Ketas"
@@ -3841,9 +3841,6 @@ msgstr ""
 "„Taaskäivita kohe“: arvuti taaskäivitub tagasi sellele versioonile ja "
 "testkoopia eemaldatakse. Sisselogimisel ütleb teade, et test õnnestus."
 
-msgid "Restart to use the changes"
-msgstr "Muudatuste rakendamiseks taaskäivita"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Taaskäivita ja logi siis sisse oma selle ettevõtte kontoga."
 
@@ -4093,14 +4090,8 @@ msgstr "Sätted ei avanenud."
 msgid "Settings put back"
 msgstr "Sätted on taastatud"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Sätted, millega arvuti käivitub. Iga muudatus loob uue versiooni ja eelmine "
-"jääb varuversiooniks. Muudatuste tegemiseks küsitakse administraatori parooli"
-" ja need hakkavad kehtima pärast järgmist taaskäivitamist."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Sätted, millega arvuti käivitub. Vali need ja klõpsa siis „Rakenda“. Salvestamine võtab umbes minuti ja küsib administraatori parooli; muudatus hakkab kehtima pärast järgmist taaskäivitamist ja eelmine versioon jääb varuversiooniks."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr "Siia ei saa lisada sätteid, mille väärtuses on jutumärke või tühikuid."
@@ -5582,12 +5573,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "Uuendamiseks kohe: ava Wheelhouse, Uuendused, Süsteemiuuendus."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Kas abistaja palus sul mõne sätte lisada? Sisesta see jaotises „Sinu enda "
-"sätted“. Riskantsed selgitatakse enne."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Kas abistaja palus sul mõne sätte lisada? Sisesta see jaotises „Sinu enda sätted“ ja klõpsa seejärel „Rakenda“. Riskantsed selgitatakse enne."
 
 msgid "Too weak"
 msgstr "Liiga nõrk"
@@ -5723,8 +5710,8 @@ msgstr ""
 "Sisesta oma täisnimi. Sinu kasutajanimi luuakse selle põhjal; selle "
 "muutmiseks kirjuta see üle."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "Sisesta oma parool ja taaskäivita. Parandus rakendub taaskäivitamisel."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Klõpsa „Rakenda“ ja sisesta oma parool. Salvestamine võtab umbes minuti: ära taaskäivita enne, kui ilmub „Valmis“."
 
 msgid "USB drives and memory cards"
 msgstr "USB-mäluseadmed ja mälukaardid"
@@ -7109,16 +7096,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: alates järgmisest taaskäivitusest väljas."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: väljas."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: alates järgmisest taaskäivitusest sees."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7303,10 +7282,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} ei ole selle arvuti loendis olev rakendus."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} lisatakse alates järgmisest taaskäivitusest."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} on mõeldud Wheelhouse'i enda testide jaoks („Testi automaatset "
@@ -7318,10 +7293,6 @@ msgid ""
 "starting."
 msgstr ""
 "{setting} määrab süsteem ise. Selle muutmine takistaks arvuti käivitumist."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} eemaldatakse alates järgmisest taaskäivitusest."
 
 #, python-brace-format
 msgid ""
@@ -8988,3 +8959,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Lisa Webcam Control Brave'i ja Chrome'i, kui soovid"
+
+msgid "Apply"
+msgstr "Rakenda"
+
+msgid "Click Apply when you're ready."
+msgstr "Klõpsa „Rakenda“, kui oled valmis."
+
+msgid "Don't restart until it says it's done."
+msgstr "Ära taaskäivita enne, kui ilmub „Valmis“."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Valmis. Sinu muudatus rakendub taaskäivitamisel."
+
+msgid "It didn't work"
+msgstr "See ei õnnestunud"
+
+msgid "Not saved yet"
+msgstr "Veel salvestamata"
+
+msgid "Off after you restart."
+msgstr "Pärast taaskäivitamist väljas."
+
+msgid "On after you restart."
+msgstr "Pärast taaskäivitamist sees."
+
+msgid "On now."
+msgstr "Praegu sees."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Sinu muudatust salvestatakse. See võtab umbes minuti."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Järgmise käivituse sätted ei tulnud sellised, nagu valisid. Lülitid näitavad, mida praegu kasutatakse."
+
+msgid "The switches show what the next start uses."
+msgstr "Lülitid näitavad, mida järgmine käivitus kasutab."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Kui ilmub „Valmis“, klõpsa „Taaskäivita kohe“. Parandus rakendub taaskäivitamisel."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Käivitusvalikud salvestatakse nupuga „Rakenda“ ja näitavad oma edenemist"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Salvestatud. Arvuti kasutab neid sätteid juba, seega taaskäivitamine pole vajalik."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Arvuti käivitub juba sättega {setting}."

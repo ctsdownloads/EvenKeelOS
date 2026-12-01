@@ -225,6 +225,16 @@ Below that are three more groups: **Boot options**, **Common fixes** and **Your 
 Boot options are settings the computer starts with (kernel settings). Some fix screen flicker or a drive that freezes.
 You can turn on a common fix, or type your own setting.
 
+Switches and typed settings are only picked at first: a **Not saved yet** row appears with **Apply** and **Cancel**.
+**Apply** saves everything picked as one change; **Cancel** puts the switches back. Saving takes about a minute. While
+it saves, the status row says **Saving your change. This takes about a minute.** and **Don't restart until it says
+it's done.**, nothing in the section can be clicked, and the system holds restarts and shutdowns until it's finished
+(a restart in the middle would lose the change; an administrator can still force one). Then it reads back the next
+start's settings and says **Done. Your change starts when you restart.** with **Restart now**, **Saved. The computer
+already uses these settings, so no restart is needed.**, or **It didn't work** with the reason. Closing the password
+window keeps your picks, to apply again. Each switch also says **On now**, **On after you restart** or **Off after
+you restart**. A setting the computer already starts with on its own (like `quiet`) can't be typed here.
+
 Each change asks for the administrator password, every time, and makes a new system version. The old version stays
 as the fallback, and **Undo the last update** or automatic rollback can go back to it. A change starts at the next
 restart. If an update is already waiting, it keeps the change, and updates after it carry the settings forward.
@@ -242,11 +252,11 @@ the system's own.
 
 | Item | What it does |
 |------|--------------|
-| Boot options | A status row. It says **In use**, **No boot options added**, or **Restart to use the changes** with a **Restart now** button. It shows what the next start really uses, so after a rollback a setting that caused it isn't shown |
-| Common fixes | One switch for each fix in the list below. A switch is on when the next start uses that fix |
+| Boot options | A status row: **In use**, **No boot options added**, **Saving your change**, **Done. Your change starts when you restart.** with a **Restart now** button, or **It didn't work** with the reason. Under it, **Not saved yet** with **Apply** and **Cancel** while something is picked. It shows what the next start really uses, so after a rollback a setting that caused it isn't shown |
+| Common fixes | One switch for each fix in the list below. A switch shows what's picked; its line says **On now**, **On after you restart** or **Off after you restart** |
 | Your own settings | An entry, **Add a setting, like amdgpu.abmlevel=0**, and a row with a trash button for each setting you added. Risky ones say why under their name |
 
-While a change is being made, the section waits until it's done.
+While a change is being saved, the section shows its progress and nothing in it can be clicked.
 
 **Common fixes.** These are fixes people commonly report. Each one can cost a little battery, so turn one on only for a
 problem you have.

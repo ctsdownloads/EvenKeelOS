@@ -1386,8 +1386,8 @@ msgstr "Disposicion del burèu"
 msgid "Details"
 msgstr "Detalhs"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Aquò a pas ajudat? Desactivatz-lo tornamai, e reaviatz."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Aquò a pas ajudat? Desactivatz-lo, clicatz sus Aplicar, e reaviatz quand dirà Acabat."
 
 msgid "Disk"
 msgstr "Disc"
@@ -3923,9 +3923,6 @@ msgstr ""
 "Reaviar ara: l’ordenador se reavia sus aquesta version, e la còpia de tèst es"
 " suprimida. A la connexion, una nòta indica que lo tèst a foncionat."
 
-msgid "Restart to use the changes"
-msgstr "Reaviar per utilizar las modificacions"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Reaviatz, puèi connectatz-vos amb vòstre compte d’aquela entrepresa."
 
@@ -4183,14 +4180,8 @@ msgstr "Paramètres s’es pas dobèrt."
 msgid "Settings put back"
 msgstr "Paramètres restablits"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Paramètres amb los quals l’ordenador s’avia. Cada modificacion crea una "
-"version novèla, e la precedenta demòra en recors. Las modificacions demandan "
-"un senhal d’administrator e s’aplican a la reaviada que ven."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Paramètres amb los quals l’ordenador s’avia. Causissètz-los, puèi clicatz sus Aplicar. L’enregistrament dura environ una minuta e demanda un senhal d’administrator; la modificacion s’aplica a la reaviada que ven, e la version precedenta demòra en recors."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5722,12 +5713,8 @@ msgstr ""
 "Per metre a jorn ara: dobrissètz Wheelhouse, Mesas a jorn, Mesa a jorn del "
 "sistèma."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Una persona que vos ajuda vos a dich d’apondre un paramètre? Picatz-lo jos "
-"Vòstres pròpris paramètres. Los riscats son explicats d’en primièr."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Una persona que vos ajuda vos a dich d’apondre un paramètre? Picatz-lo jos Vòstres pròpris paramètres, puèi clicatz sus Aplicar. Los riscats son explicats d’en primièr."
 
 msgid "Too weak"
 msgstr "Tròp feble"
@@ -5865,9 +5852,8 @@ msgstr ""
 "Picatz vòstre nom complet. Vòstre nom d’utilizaire ne ven; escrivètz per "
 "dessús per lo cambiar."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Picatz vòstre senhal, puèi reaviatz. La correccion s’aplica a la reaviada."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Clicatz sus Aplicar e picatz vòstre senhal. L’enregistrament dura environ una minuta: reaviatz pas abans que digue Acabat."
 
 msgid "USB drives and memory cards"
 msgstr "Claus USB e cartas de memòria"
@@ -7265,16 +7251,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: desactivat a partir de la reaviada que ven."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: desactivat."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: activat a partir de la reaviada que ven."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7460,10 +7438,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} es pas una aplicacion de la lista d’aqueste ordenador."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} es apondut a partir de la reaviada que ven."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} es pels tèsts pròpris de Wheelhouse (Testar lo retorn en arrièr "
@@ -7476,10 +7450,6 @@ msgid ""
 msgstr ""
 "{setting} es definit pel sistèma el meteis. Lo modificar empachariá "
 "l’ordenador de s’aviar."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} es levat a partir de la reaviada que ven."
 
 #, python-brace-format
 msgid ""
@@ -9142,3 +9112,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Apondre Webcam Control a Brave e Chrome, se o volètz"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Click Apply when you're ready."
+msgstr "Clicatz sus Aplicar quand tot serà prèst."
+
+msgid "Don't restart until it says it's done."
+msgstr "Reaviatz pas abans que digue qu’es acabat."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Acabat. Vòstra modificacion s’aplica quand reaviatz."
+
+msgid "It didn't work"
+msgstr "A pas foncionat"
+
+msgid "Not saved yet"
+msgstr "Pas encara enregistrat"
+
+msgid "Off after you restart."
+msgstr "Desactivat aprèp la reaviada."
+
+msgid "On after you restart."
+msgstr "Activat aprèp la reaviada."
+
+msgid "On now."
+msgstr "Activat ara."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Enregistrament de vòstra modificacion. Aquò dura environ una minuta."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Los paramètres de l’aviada que ven son pas coma los avètz causits. Los comutadors mòstran çò que s’utiliza ara."
+
+msgid "The switches show what the next start uses."
+msgstr "Los comutadors mòstran çò que l’aviada que ven utilizarà."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Quand dirà Acabat, clicatz sus Reaviar ara. La correccion s’aplica a la reaviada."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Las opcions d’aviada s’enregistran amb Aplicar e mòstran lor progression"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Gardat. L’ordenador utiliza ja aqueles paramètres, doncas es pas necessari de reaviar."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "L’ordenador s’avia ja amb {setting}."

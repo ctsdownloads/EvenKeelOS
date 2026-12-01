@@ -1380,8 +1380,8 @@ msgstr "Тарҳи мизи корӣ"
 msgid "Details"
 msgstr "Тафсилот"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Кумак накард? Онро боз хомӯш кунед ва бозоғозӣ кунед."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Кумак накард? Онро хомӯш кунед, «Татбиқ кардан»-ро пахш кунед ва вақте «Тайёр» навишта шуд, бозоғозӣ кунед."
 
 msgid "Disk"
 msgstr "Диск"
@@ -3917,9 +3917,6 @@ msgstr ""
 "нусхаи санҷишӣ тоза карда мешавад. Ҳангоми воридшавӣ ёддошт мегӯяд, ки санҷиш"
 " кор кард."
 
-msgid "Restart to use the changes"
-msgstr "Барои истифодаи тағйирот бозоғозӣ кунед"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Бозоғозӣ кунед, баъд бо ҳисоби худ дар он ширкат ворид шавед."
 
@@ -4182,14 +4179,8 @@ msgstr "Танзимот кушода нашуд."
 msgid "Settings put back"
 msgstr "Танзимот барқарор шуданд"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Танзимоте, ки компютер бо онҳо оғоз мешавад. Ҳар тағйир версияи нав месозад "
-"ва версияи пештара ҳамчун эҳтиётӣ боқӣ мемонад. Тағйирот пароли маъмурро "
-"мепурсанд ва аз бозоғозии навбатӣ амал мекунанд."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Танзимоте, ки компютер бо онҳо оғоз мешавад. Онҳоро интихоб кунед, баъд «Татбиқ кардан»-ро пахш кунед. Захира кардан тақрибан як дақиқа тӯл мекашад ва пароли маъмурро мепурсад; тағйир аз бозоғозии навбатӣ амал мекунад ва версияи пештара ҳамчун эҳтиётӣ боқӣ мемонад."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5706,12 +5697,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 "Барои ҳозир навсозӣ кардан: Wheelhouse, Навсозиҳо, Навсозии системаро кушоед."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Ёвар гуфт, ки танзиме илова кунед? Онро дар зери «Танзимоти худи шумо» "
-"нависед. Танзимоти хатарнок аввал шарҳ дода мешаванд."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Ёвар гуфт, ки танзиме илова кунед? Онро дар зери «Танзимоти худи шумо» нависед ва сипас «Татбиқ кардан»-ро пахш кунед. Танзимоти хатарнок аввал шарҳ дода мешаванд."
 
 msgid "Too weak"
 msgstr "Хеле заиф"
@@ -5851,10 +5838,8 @@ msgstr ""
 "Номи пурраи худро нависед. Номи корбари шумо аз он сохта мешавад; барои "
 "тағйир додани он болояш нависед."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Пароли худро ворид кунед, баъд бозоғозӣ кунед. Ислоҳ аз бозоғозӣ амал "
-"мекунад."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "«Татбиқ кардан»-ро пахш кунед ва пароли худро ворид кунед. Захира кардан тақрибан як дақиқа тӯл мекашад: то навишта шудани «Тайёр» бозоғозӣ накунед."
 
 msgid "USB drives and memory cards"
 msgstr "Дискҳои USB ва кортҳои хотира"
@@ -7260,16 +7245,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: аз бозоғозии навбатӣ хомӯш."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: хомӯш."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: аз бозоғозии навбатӣ фаъол."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7455,10 +7432,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} дар рӯйхати барномаҳои ин компютер нест."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} аз бозоғозии навбатӣ илова мешавад."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} барои санҷишҳои худи Wheelhouse аст («Санҷиши бозгашти худкор»)."
@@ -7470,10 +7443,6 @@ msgid ""
 msgstr ""
 "{setting}-ро худи система танзим мекунад. Тағйир додани он компютерро аз оғоз"
 " бозмедошт."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} аз бозоғозии навбатӣ тоза мешавад."
 
 #, python-brace-format
 msgid ""
@@ -9135,3 +9104,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Webcam Control-ро ба Brave ва Chrome илова кардан, агар хоҳед"
+
+msgid "Apply"
+msgstr "Татбиқ кардан"
+
+msgid "Click Apply when you're ready."
+msgstr "Вақте омода шудед, «Татбиқ кардан»-ро пахш кунед."
+
+msgid "Don't restart until it says it's done."
+msgstr "То навишта шудани он, ки кор тайёр аст, бозоғозӣ накунед."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Тайёр. Тағйири шумо ҳангоми бозоғозӣ оғоз мешавад."
+
+msgid "It didn't work"
+msgstr "Кор накард"
+
+msgid "Not saved yet"
+msgstr "Ҳанӯз захира нашудааст"
+
+msgid "Off after you restart."
+msgstr "Баъд аз бозоғозӣ хомӯш мешавад."
+
+msgid "On after you restart."
+msgstr "Баъд аз бозоғозӣ фаъол мешавад."
+
+msgid "On now."
+msgstr "Ҳоло фаъол аст."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Тағйири шумо захира мешавад. Ин тақрибан як дақиқа тӯл мекашад."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Танзимоти оғози навбатӣ чунон ки интихоб кардед, набаромад. Калидҳо нишон медиҳанд, ки ҳоло чӣ истифода мешавад."
+
+msgid "The switches show what the next start uses."
+msgstr "Калидҳо нишон медиҳанд, ки оғози навбатӣ чӣ истифода мебарад."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Вақте «Тайёр» навишта шуд, «Ҳозир бозоғозӣ кардан»-ро пахш кунед. Ислоҳ аз бозоғозӣ амал мекунад."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Имконоти оғози кор бо «Татбиқ кардан» захира мешаванд ва пешрафтро нишон медиҳанд"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Захира шуд. Компютер аллакай ин танзимотро истифода мебарад, бинобар ин бозоғозӣ лозим нест."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Компютер аллакай бо {setting} оғоз мешавад."

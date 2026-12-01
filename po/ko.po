@@ -1214,8 +1214,8 @@ msgstr "데스크톱 레이아웃"
 msgid "Details"
 msgstr "세부 정보"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "도움이 되지 않았습니까? 다시 끄고 다시 시작하십시오."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "도움이 되지 않았습니까? 끄고 '적용'을 클릭한 다음, '완료되었습니다'라고 표시되면 다시 시작하십시오."
 
 msgid "Disk"
 msgstr "디스크"
@@ -3480,9 +3480,6 @@ msgid ""
 msgstr ""
 "'지금 다시 시작': 컴퓨터가 이 버전으로 다시 시작하고, 테스트 복사본은 제거됩니다. 로그인하면 테스트가 성공했다는 알림이 표시됩니다."
 
-msgid "Restart to use the changes"
-msgstr "변경 사항을 적용하려면 다시 시작하십시오"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "다시 시작한 다음 해당 회사의 계정으로 로그인하십시오."
 
@@ -3721,13 +3718,8 @@ msgstr "설정이 열리지 않았습니다."
 msgid "Settings put back"
 msgstr "설정을 되돌려 놓았습니다"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"컴퓨터가 시작할 때 사용하는 설정입니다. 변경할 때마다 새 버전이 만들어지고, 이전 버전은 예비용으로 남습니다. 변경하려면 관리자 "
-"비밀번호가 필요하며, 변경 사항은 다음에 다시 시작할 때 적용됩니다."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "컴퓨터가 시작할 때 사용하는 설정입니다. 설정을 고른 다음 '적용'을 클릭하십시오. 저장에는 1분 정도 걸리고 관리자 비밀번호를 묻습니다. 변경 사항은 다음에 다시 시작할 때 적용되며, 이전 버전은 예비용으로 남습니다."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr "값에 따옴표나 공백이 있는 설정은 여기에 추가할 수 없습니다."
@@ -5082,10 +5074,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "지금 업데이트하려면: Wheelhouse > 업데이트 > 시스템 업데이트를 여십시오."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr "도우미가 설정을 추가하라고 했습니까? '내 설정' 아래에 입력하십시오. 위험한 설정은 먼저 설명이 표시됩니다."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "도우미가 설정을 추가하라고 했습니까? '내 설정' 아래에 입력한 다음 '적용'을(를) 클릭하십시오. 위험한 설정은 먼저 설명이 표시됩니다."
 
 msgid "Too weak"
 msgstr "너무 약함"
@@ -5209,8 +5199,8 @@ msgid ""
 "it."
 msgstr "전체 이름을 입력하십시오. 사용자 이름은 여기에서 만들어지며, 바꾸려면 그 위에 덮어 입력하십시오."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr "비밀번호를 입력한 다음 다시 시작하십시오. 해결 방법은 다시 시작할 때 적용됩니다."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "'적용'을 클릭하고 비밀번호를 입력하십시오. 저장에는 1분 정도 걸립니다. '완료되었습니다'라고 표시될 때까지 다시 시작하지 마십시오."
 
 msgid "USB drives and memory cards"
 msgstr "USB 드라이브 및 메모리 카드"
@@ -6523,16 +6513,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: 다음에 다시 시작할 때부터 꺼짐."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: 꺼짐."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: 다음에 다시 시작할 때부터 켜짐."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -6705,10 +6687,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service}은(는) 이 컴퓨터의 목록에 있는 앱이 아닙니다."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings}은(는) 다음에 다시 시작할 때부터 추가됩니다."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr "{setting}은(는) Wheelhouse의 자체 테스트용입니다(자동 롤백 테스트)."
 
@@ -6717,10 +6695,6 @@ msgid ""
 "{setting} is set by the system itself. Changing it would stop the computer "
 "starting."
 msgstr "{setting}은(는) 시스템이 직접 설정합니다. 바꾸면 컴퓨터가 시작되지 않게 됩니다."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting}은(는) 다음에 다시 시작할 때부터 빠집니다."
 
 #, python-brace-format
 msgid ""
@@ -8365,3 +8339,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Brave와 Chrome에 Webcam Control 추가 (선택 사항)"
+
+msgid "Apply"
+msgstr "적용"
+
+msgid "Click Apply when you're ready."
+msgstr "준비되면 '적용'을 클릭하십시오."
+
+msgid "Don't restart until it says it's done."
+msgstr "완료되었다고 표시될 때까지 다시 시작하지 마십시오."
+
+msgid "Done. Your change starts when you restart."
+msgstr "완료되었습니다. 변경 사항은 다시 시작할 때 적용됩니다."
+
+msgid "It didn't work"
+msgstr "작동하지 않았습니다"
+
+msgid "Not saved yet"
+msgstr "아직 저장되지 않음"
+
+msgid "Off after you restart."
+msgstr "다시 시작한 후에 꺼집니다."
+
+msgid "On after you restart."
+msgstr "다시 시작한 후에 켜집니다."
+
+msgid "On now."
+msgstr "지금 켜져 있습니다."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "변경 사항을 저장하는 중입니다. 약 1분 정도 걸립니다."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "다음 시작 설정이 선택한 대로 되지 않았습니다. 스위치에는 지금 사용 중인 설정이 표시됩니다."
+
+msgid "The switches show what the next start uses."
+msgstr "스위치에는 다음 시작에 사용될 설정이 표시됩니다."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "'완료되었습니다'라고 표시되면 '지금 다시 시작'을 클릭하십시오. 해결 방법은 다시 시작할 때 적용됩니다."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "부팅 옵션이 '적용'으로 저장되고 진행 상황이 표시됩니다"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "저장되었습니다. 컴퓨터가 이미 이 설정을 사용하고 있으므로 다시 시작할 필요가 없습니다."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "컴퓨터는 이미 {setting}(으)로 시작합니다."

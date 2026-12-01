@@ -1360,8 +1360,8 @@ msgstr "Werkskermuitleg"
 msgid "Details"
 msgstr "Besonderhede"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Het dit nie gehelp nie? Skakel dit weer af en herbegin."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Het dit nie gehelp nie? Skakel dit af, klik op \"Pas toe\", en herbegin wanneer dit \"Klaar\" sê."
 
 msgid "Disk"
 msgstr "Skyf"
@@ -3867,9 +3867,6 @@ msgstr ""
 "Herbegin nou: die rekenaar herbegin terug na hierdie weergawe, en die "
 "toetskopie word verwyder. By aanmelding sê 'n nota dat die toets gewerk het."
 
-msgid "Restart to use the changes"
-msgstr "Herbegin om die veranderings te gebruik"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr "Herbegin, en meld dan aan met u rekening van daardie maatskappy."
 
@@ -4114,14 +4111,8 @@ msgstr "Instellings het nie oopgemaak nie."
 msgid "Settings put back"
 msgstr "Instellings teruggesit"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Instellings waarmee die rekenaar begin. Elke verandering skep 'n nuwe "
-"weergawe, en die vorige een bly as die terugval. Veranderings vra vir 'n "
-"administrateurwagwoord en begin by die volgende herbegin."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Instellings waarmee die rekenaar begin. Kies hulle, en klik dan op \"Pas toe\". Die stoor neem ongeveer 'n minuut en vra vir 'n administrateurwagwoord; die verandering begin by die volgende herbegin, en die vorige weergawe bly as die terugval."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5640,12 +5631,8 @@ msgstr ""
 msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr "Om nou by te werk: maak Wheelhouse, Bywerkings, Stelselbywerking oop."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Het 'n helper u gesê om 'n instelling by te voeg? Tik dit in onder U eie "
-"instellings. Die riskante word eers verduidelik."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Het 'n helper u gesê om 'n instelling by te voeg? Tik dit in onder U eie instellings en klik dan op Pas toe. Die riskante word eers verduidelik."
 
 msgid "Too weak"
 msgstr "Te swak"
@@ -5783,9 +5770,8 @@ msgstr ""
 "Tik u volle naam in. U gebruikersnaam word daaruit gemaak; tik daaroor om dit"
 " te verander."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Tik u wagwoord in, en herbegin dan. Die regstelling begin by die herbegin."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Klik op \"Pas toe\" en tik u wagwoord in. Die stoor neem ongeveer 'n minuut: moenie herbegin voordat dit \"Klaar\" sê nie."
 
 msgid "USB drives and memory cards"
 msgstr "USB-skywe en geheuekaarte"
@@ -7185,16 +7171,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: af vanaf die volgende herbegin."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: af."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: aan vanaf die volgende herbegin."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7381,10 +7359,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} is nie 'n toepassing op hierdie rekenaar se lys nie."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} word vanaf die volgende herbegin bygevoeg."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} is vir Wheelhouse se eie toetse (Toets outomatiese terugrol)."
@@ -7396,10 +7370,6 @@ msgid ""
 msgstr ""
 "{setting} word deur die stelsel self ingestel. As u dit verander, sal die "
 "rekenaar nie meer kan begin nie."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} word vanaf die volgende herbegin verwyder."
 
 #, python-brace-format
 msgid ""
@@ -9064,3 +9034,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Voeg Webcam Control by Brave en Chrome by, as jy wil"
+
+msgid "Apply"
+msgstr "Pas toe"
+
+msgid "Click Apply when you're ready."
+msgstr "Klik op \"Pas toe\" wanneer u gereed is."
+
+msgid "Don't restart until it says it's done."
+msgstr "Moenie herbegin voordat dit \"Klaar\" sê nie."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Klaar. U verandering begin wanneer u herbegin."
+
+msgid "It didn't work"
+msgstr "Dit het nie gewerk nie"
+
+msgid "Not saved yet"
+msgstr "Nog nie gestoor nie"
+
+msgid "Off after you restart."
+msgstr "Af na u herbegin."
+
+msgid "On after you restart."
+msgstr "Aan na u herbegin."
+
+msgid "On now."
+msgstr "Nou aan."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "U verandering word gestoor. Dit neem ongeveer 'n minuut."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Die instellings vir die volgende opstart het nie uitgekom soos gekies nie. Die skakelaars wys wat dit nou gebruik."
+
+msgid "The switches show what the next start uses."
+msgstr "Die skakelaars wys wat die volgende opstart gebruik."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Wanneer dit \"Klaar\" sê, klik op \"Herbegin nou\". Die regstelling begin by die herbegin."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Opstartopsies word met \"Pas toe\" gestoor en wys hul vordering"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Gestoor. Die rekenaar gebruik reeds hierdie instellings, so geen herbegin is nodig nie."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Die rekenaar begin reeds met {setting}."

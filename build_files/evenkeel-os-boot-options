@@ -4,6 +4,7 @@
   evenkeel-os-boot-options set [SETTING...]   the full list of settings Wheelhouse adds (none: take them all out);
                                               common fixes left out are taken out too
                                               (exit 3: refused; 4: a rollback test copy is running)
+While it saves, restarting and shutting down are blocked, and it checks the next start's settings afterwards.
 """
 import fcntl
 import os
@@ -17,6 +18,9 @@ import evenkeel_os_health as health  # noqa: E402
 from evenkeel_os_ui import _, fail, save_json  # noqa: E402
 
 LOCK = Path("/run/evenkeel-os/boot-options.lock")
+# A restart while rpm-ostree writes the new version loses the change, so the system holds restarts until it's done.
+HOLD = ["/usr/bin/systemd-inhibit", "--what=shutdown:sleep", "--mode=block", "--who=EvenKeelOS Wheelhouse",
+        "--why=Saving boot options. It takes about a minute."]
 
 
 def change(settings):
@@ -33,12 +37,18 @@ def change(settings):
     # A setting the computer already had (like quiet) isn't recorded as added, so it's never taken out.
     out = [s for s in dict.fromkeys(bootopts.added() + sorted(bootopts.COMMON_SETTINGS)) if s not in settings]
     mine = [s for s in settings if s not in before or s in bootopts.added()]
-    cmd = ["/usr/bin/rpm-ostree", "kargs", "--unchanged-exit-77"]
+    cmd = HOLD + ["/usr/bin/rpm-ostree", "kargs", "--unchanged-exit-77"]
     cmd += [f"--delete-if-present={s}" for s in out] + [f"--append-if-missing={s}" for s in settings]
     r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if r.returncode not in (0, 77):
         fail(_("The boot options didn't change: {reason}").format(reason=" ".join((r.stderr or r.stdout).split())))
     save_json(bootopts.STATE, {"options": mine})
+    after = bootopts.next_start()
+    if after is None or any(s not in after for s in settings) or any(s in after for s in out):
+        fail(_("The next start's settings didn't come out as picked. The switches show what it uses now."))
+    same = bootopts.same(after, bootopts.running())
+    print(_("Saved. The computer already uses these settings, so no restart is needed.") if same
+          else _("Done. Your change starts when you restart."))
 
 
 def main(argv):

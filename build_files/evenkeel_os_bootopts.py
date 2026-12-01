@@ -157,3 +157,25 @@ def running():
 def same(next_settings, running_settings):
     """Whether the next start uses the settings this one did (the boot menu's own entries aside)."""
     return health.own_args(next_settings) == health.own_args(running_settings)
+
+
+def switch_status(settings, running, upcoming):
+    """What a switch says about its settings now and after the restart (English, for _()); "" when off in both."""
+    now, after = all(s in running for s in settings), all(s in upcoming for s in settings)
+    if now:
+        return N_("On now.") if after else N_("Off after you restart.")
+    return N_("On after you restart.") if after else ""
+
+
+def status_words(upcoming, running, on, failed):
+    """(title, line, whether Restart now shows) for the section's status row, when nothing is being saved."""
+    if failed:
+        return _("It didn't work"), failed + " " + _("The switches show what the next start uses."), False
+    if upcoming is None:
+        return (_("The boot options can't be read right now"),
+                _("Try again in a minute. If this stays, use Save problem details in Get help."), False)
+    if same(upcoming, running):
+        return (_("In use") if on else _("No boot options added"),
+                " ".join(on) or _("The computer starts with the usual settings."), False)
+    return (_("Done. Your change starts when you restart."),
+            _("The next start uses: {settings}").format(settings=" ".join(on) or _("no boot options")), True)

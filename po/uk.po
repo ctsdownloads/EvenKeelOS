@@ -1387,8 +1387,8 @@ msgstr "Макет стільниці"
 msgid "Details"
 msgstr "Подробиці"
 
-msgid "Didn't help? Turn it off again, and restart."
-msgstr "Не допомогло? Вимкніть це знову й перезавантажте комп’ютер."
+msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
+msgstr "Не допомогло? Вимкніть це, натисніть «Застосувати» і перезавантажте комп’ютер, коли з’явиться «Готово»."
 
 msgid "Disk"
 msgstr "Диск"
@@ -3919,9 +3919,6 @@ msgstr ""
 "«Перезавантажити зараз»: комп’ютер перезавантажиться в цю версію, а тестову "
 "копію буде видалено. Під час входу повідомлення скаже, що тест спрацював."
 
-msgid "Restart to use the changes"
-msgstr "Перезавантажте комп’ютер, щоб застосувати зміни"
-
 msgid "Restart, then sign in with your account from that company."
 msgstr ""
 "Перезавантажте комп’ютер, а потім увійдіть зі своїм обліковим записом цієї "
@@ -4178,15 +4175,8 @@ msgstr "«Параметри» не відкрилися."
 msgid "Settings put back"
 msgstr "Налаштування повернуто"
 
-msgid ""
-"Settings the computer starts with. Each change makes a new version, and the "
-"one before stays as the fallback. Changes ask for an administrator password "
-"and start at the next restart."
-msgstr ""
-"Налаштування, з якими запускається комп’ютер. Кожна зміна створює нову "
-"версію, а попередня залишається як резервна. Для внесення змін потрібно "
-"ввести пароль адміністратора, і вони набудуть чинності після наступного "
-"перезавантаження."
+msgid "Settings the computer starts with. Pick them, then click Apply. Saving takes about a minute and asks for an administrator password; the change starts at the next restart, and the version before stays as the fallback."
+msgstr "Налаштування, з якими запускається комп’ютер. Виберіть їх, а потім натисніть «Застосувати». Збереження триває близько хвилини й потребує пароля адміністратора; зміна почне діяти після наступного перезавантаження, а попередня версія залишиться як резервна."
 
 msgid "Settings with quotes or spaces in their value can't be added here."
 msgstr ""
@@ -5711,12 +5701,8 @@ msgid "To update now: open Wheelhouse, Updates, System Update."
 msgstr ""
 "Щоб оновити зараз: відкрийте Wheelhouse, «Оновлення», «Оновлення системи»."
 
-msgid ""
-"Told to add a setting by a helper? Type it under Your own settings. Risky "
-"ones are explained first."
-msgstr ""
-"Помічник порадив додати параметр? Введіть його в розділі «Ваші власні "
-"налаштування». Ризиковані спочатку пояснюються."
+msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
+msgstr "Помічник порадив додати параметр? Введіть його в розділі «Ваші власні налаштування», потім натисніть «Застосувати». Ризиковані спочатку пояснюються."
 
 msgid "Too weak"
 msgstr "Занадто слабкий"
@@ -5856,10 +5842,8 @@ msgstr ""
 "Введіть своє повне ім’я. З нього буде створено ваше ім’я користувача; щоб "
 "змінити його, введіть інше поверх нього."
 
-msgid "Type your password, then restart. The fix starts at the restart."
-msgstr ""
-"Введіть свій пароль, а потім перезавантажте комп’ютер. Виправлення почне "
-"діяти після перезавантаження."
+msgid "Click Apply and type your password. Saving takes about a minute: don't restart until it says Done."
+msgstr "Натисніть «Застосувати» і введіть свій пароль. Збереження триває близько хвилини: не перезавантажуйте комп’ютер, доки не з’явиться «Готово»."
 
 msgid "USB drives and memory cards"
 msgstr "USB-накопичувачі та карти пам’яті"
@@ -7250,16 +7234,8 @@ msgid "{name}, {size}"
 msgstr "{name}, {size}"
 
 #, python-brace-format
-msgid "{name}: off from the next restart."
-msgstr "{name}: вимкнеться після наступного перезавантаження."
-
-#, python-brace-format
 msgid "{name}: off."
 msgstr "{name}: вимкнено."
-
-#, python-brace-format
-msgid "{name}: on from the next restart."
-msgstr "{name}: увімкнеться після наступного перезавантаження."
 
 #, python-brace-format
 msgid "{name}: on."
@@ -7449,10 +7425,6 @@ msgid "{service} isn't an app on this computer's list."
 msgstr "{service} немає в списку програм на цьому комп’ютері."
 
 #, python-brace-format
-msgid "{settings} is added from the next restart."
-msgstr "{settings} буде додано після наступного перезавантаження."
-
-#, python-brace-format
 msgid "{setting} is for Wheelhouse's own tests (Test automatic rollback)."
 msgstr ""
 "{setting} призначено для власних тестів Wheelhouse («Перевірити автоматичне "
@@ -7465,10 +7437,6 @@ msgid ""
 msgstr ""
 "{setting} встановлюється самою системою. Якщо це змінити, комп’ютер не зможе "
 "запуститися."
-
-#, python-brace-format
-msgid "{setting} is taken out from the next restart."
-msgstr "{setting} буде вилучено після наступного перезавантаження."
 
 #, python-brace-format
 msgid ""
@@ -9132,3 +9100,53 @@ msgstr "camera webcam brave chrome resolution frame rate fps meet teams extensio
 #. Translators: a change in an update, listed under What is new
 msgid "Add Webcam Control to Brave and Chrome, if you want it"
 msgstr "Додати Webcam Control до Brave і Chrome, якщо потрібно"
+
+msgid "Apply"
+msgstr "Застосувати"
+
+msgid "Click Apply when you're ready."
+msgstr "Коли будете готові, натисніть «Застосувати»."
+
+msgid "Don't restart until it says it's done."
+msgstr "Не перезавантажуйте комп’ютер, доки не з’явиться повідомлення, що все готово."
+
+msgid "Done. Your change starts when you restart."
+msgstr "Готово. Ваша зміна почне діяти після перезавантаження."
+
+msgid "It didn't work"
+msgstr "Не спрацювало"
+
+msgid "Not saved yet"
+msgstr "Ще не збережено"
+
+msgid "Off after you restart."
+msgstr "Буде вимкнено після перезавантаження."
+
+msgid "On after you restart."
+msgstr "Буде ввімкнено після перезавантаження."
+
+msgid "On now."
+msgstr "Зараз ввімкнено."
+
+msgid "Saving your change. This takes about a minute."
+msgstr "Збереження вашої зміни. Це триває близько хвилини."
+
+msgid "The next start's settings didn't come out as picked. The switches show what it uses now."
+msgstr "Налаштування для наступного запуску вийшли не такими, як ви вибрали. Перемикачі показують, що використовується зараз."
+
+msgid "The switches show what the next start uses."
+msgstr "Перемикачі показують, що використає наступний запуск."
+
+msgid "When it says Done, click Restart now. The fix starts at the restart."
+msgstr "Коли з’явиться «Готово», натисніть «Перезавантажити зараз». Виправлення почне діяти після перезавантаження."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Boot options save with Apply and show their progress"
+msgstr "Параметри завантаження зберігаються кнопкою «Застосувати» і показують перебіг"
+
+msgid "Saved. The computer already uses these settings, so no restart is needed."
+msgstr "Збережено. Комп’ютер уже використовує ці налаштування, тому перезавантаження не потрібне."
+
+#, python-brace-format
+msgid "The computer already starts with {setting}."
+msgstr "Комп’ютер уже запускається з {setting}."

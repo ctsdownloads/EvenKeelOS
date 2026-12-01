@@ -354,10 +354,12 @@ TOPICS = [
          (N_("Fix screen flicker or a drive that freezes"), [
              (N_("Open Wheelhouse, Disk and startup. Under Common fixes, turn on the one that matches the problem."),
               "page:disk"),
-             (N_("Type your password, then restart. The fix starts at the restart."), ""),
-             (N_("Didn't help? Turn it off again, and restart."), ""),
-             (N_("Told to add a setting by a helper? Type it under Your own settings. Risky ones are explained first."),
-              ""),
+             (N_("Click Apply and type your password. Saving takes about a minute: don't restart until it says "
+                 "Done."), ""),
+             (N_("When it says Done, click Restart now. The fix starts at the restart."), ""),
+             (N_("Didn't help? Turn it off, click Apply, and restart when it says Done."), ""),
+             (N_("Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are "
+                 "explained first."), ""),
          ]),
          (N_("BIOS settings"), [
              (N_("Open Wheelhouse, Disk and startup, Restart into BIOS settings."), "page:disk"),
