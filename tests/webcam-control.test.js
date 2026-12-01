@@ -22,16 +22,30 @@ function shared() {
 
 function camera(capabilities = {}, settings = { width: 640, height: 480, frameRate: 30 }) {
   const track = new EventTarget();
-  Object.assign(track, { readyState: "live", applied: [], getCapabilities: () => capabilities,
+  Object.assign(track, { readyState: "live", applied: [], label: "Test Cam", getCapabilities: () => capabilities,
     getSettings: () => settings, applyConstraints: async (c) => { track.applied.push(c); } });
   return track;
 }
 
+// enough of a page's document for note.js: what it adds, with the text it shows and whether it was taken away
+function pageDocument() {
+  const document = new EventTarget();
+  document.notes = [];
+  document.createElement = () => {
+    const node = { style: {}, removed: false, setAttribute: () => {}, remove: () => { node.removed = true; } };
+    node.attachShadow = () => ({ append: (box) => { node.text = box.textContent; } });
+    return node;
+  };
+  document.body = { append: (node) => document.notes.push(node) };
+  return document;
+}
+
 // a meeting page: page.js loaded over a stand-in camera, and a way to send it a profile the way bridge.js does
-function meetingPage(track = camera()) {
+function meetingPage(track = camera(), permission = () => "granted") {
   const asked = [];
   const warnings = [];
-  const document = new EventTarget();
+  const document = pageDocument();
+  const permissions = { query: async (descriptor) => ({ state: permission(descriptor) }) };
   class MediaDevices {
     async getUserMedia(c) {
       asked.push(c);
@@ -39,10 +53,10 @@ function meetingPage(track = camera()) {
     }
   }
   const mediaDevices = new MediaDevices();
-  const page = load({ MediaDevices, navigator: { mediaDevices }, document, CustomEvent, setTimeout, Promise, JSON,
-    console: { warn: (...w) => warnings.push(w) } }, "settings.js", "page.js");
+  const page = load({ MediaDevices, navigator: { mediaDevices, permissions }, document, CustomEvent, setTimeout,
+    Promise, JSON, console: { warn: (...w) => warnings.push(w) } }, "settings.js", "note.js", "page.js");
   const send = (detail) => document.dispatchEvent(new CustomEvent(page.EvenkeelWebcamControl.EVENT, { detail }));
-  return { asked, warnings, track, send, open: (c) => mediaDevices.getUserMedia(c),
+  return { asked, warnings, track, send, document, page, open: (c) => mediaDevices.getUserMedia(c),
     openLikeJitsi: (c) => MediaDevices.prototype.getUserMedia.call(mediaDevices, c) };
 }
 
@@ -172,7 +186,56 @@ test("a setting the camera turns down is reported, and the meeting still gets it
 });
 
 test("a page without a camera interface loads without errors", () => {
-  assert.doesNotThrow(() => load({ navigator: {}, document: new EventTarget() }, "settings.js", "page.js"));
+  assert.doesNotThrow(() => load({ navigator: {}, document: new EventTarget() }, "settings.js", "note.js", "page.js"));
+});
+
+test("while the browser asks for the camera, a note says why to allow it, and goes once it's answered", async () => {
+  const page = meetingPage(camera(), (d) => (d.panTiltZoom ? "granted" : "prompt"));
+  page.send("{}");
+  await page.open({ video: true });
+  const [note] = page.document.notes;
+  assert.equal(note.text, page.page.EvenkeelWebcamControlNote.TEXT.camera);
+  assert.equal(note.removed, true);
+});
+
+test("a profile that moves the camera gets the note about moving it when the browser will ask that", async () => {
+  const page = meetingPage(camera(), () => "prompt");
+  page.send(JSON.stringify({ controls: { zoom: 40 } }));
+  await page.open({ video: true });
+  assert.equal(page.document.notes[0].text, page.page.EvenkeelWebcamControlNote.TEXT.move);
+});
+
+test("no note when the browser won't ask, or can't say whether it will", async () => {
+  const granted = meetingPage();
+  granted.send("{}");
+  await granted.open({ video: true });
+  const unknown = meetingPage(camera(), () => { throw new Error("unsupported"); });
+  unknown.send("{}");
+  await unknown.open({ video: true });
+  assert.deepEqual([granted.document.notes.length, unknown.document.notes.length], [0, 0]);
+});
+
+test("the note still goes when the camera is refused, and the refusal reaches the page", async () => {
+  const document = pageDocument();
+  class MediaDevices {
+    async getUserMedia() { throw new Error("NotAllowedError"); }
+  }
+  const permissions = { query: async () => ({ state: "prompt" }) };
+  load({ MediaDevices, navigator: { permissions }, document, CustomEvent, setTimeout, Promise, JSON },
+    "settings.js", "note.js", "page.js");
+  document.dispatchEvent(new CustomEvent("evenkeel-webcam-control", { detail: "{}" }));
+  await assert.rejects(new MediaDevices().getUserMedia({ video: true }), /NotAllowedError/);
+  assert.equal(document.notes[0].removed, true);
+});
+
+test("once the camera is on, the page tells the extension what it can do", async () => {
+  const caps = { brightness: { min: -64, max: 64, step: 1 } };
+  const page = meetingPage(camera(caps));
+  const reports = [];
+  page.document.addEventListener("evenkeel-webcam-control-camera", (event) => reports.push(JSON.parse(event.detail)));
+  page.send("{}");
+  await page.open({ video: true });
+  assert.deepEqual(reports, [{ name: "Test Cam", capabilities: caps }]);
 });
 
 test("bridge.js sends the active profile when the page loads and whenever it changes", async () => {
@@ -190,6 +253,19 @@ test("bridge.js sends the active profile when the page loads and whenever it cha
   listeners[0]({ settings: { newValue: { active: "__proto__", profiles: {} } } }, "local");
   listeners[0]({ settings: { newValue: null } }, "local");
   assert.deepEqual(sent, [{ frameRate: 30 }, { frameRate: 60 }, {}, {}]);
+});
+
+test("bridge.js keeps the page's camera report as text, and only one of a sensible size", () => {
+  const kept = [];
+  const document = new EventTarget();
+  const storage = { local: { get: async () => ({}), set: (item) => kept.push(item.camera) },
+    onChanged: { addListener: () => {} } };
+  load({ chrome: { storage }, document, CustomEvent, JSON }, "bridge.js");
+  const report = (detail) => document.dispatchEvent(new CustomEvent("evenkeel-webcam-control-camera", { detail }));
+  report('{"name":"Cam","capabilities":{}}');
+  report({ capabilities: {} });
+  report("x".repeat(4001));
+  assert.deepEqual(kept, ['{"name":"Cam","capabilities":{}}']);
 });
 
 test("bridge.js runs on its own, sending on the event page.js listens to", () => {
@@ -212,8 +288,8 @@ test("the extension asks only for its own storage, on the meeting sites, with no
   const [main, own] = MANIFEST.content_scripts;
   assert.deepEqual(main.matches, own.matches);
   assert.ok(main.matches.every((site) => site.startsWith("https://") && site.endsWith("/*")));
-  assert.deepEqual([main.world, main.js, own.world, own.js], ["MAIN", ["settings.js", "page.js"], undefined,
-    ["bridge.js"]]);
+  assert.deepEqual([main.world, main.js, own.world, own.js], ["MAIN", ["settings.js", "note.js", "page.js"],
+    undefined, ["bridge.js"]]);
 });
 
 test("no file in the extension can reach the network or load code", () => {

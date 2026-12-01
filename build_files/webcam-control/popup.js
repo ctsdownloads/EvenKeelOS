@@ -1,112 +1,117 @@
-// The toolbar popup: pick a profile and change its settings; each change is saved and sent at once.
+// The toolbar popup: draws what view.js says, and saves each change straight away.
 (() => {
   "use strict";
   const shared = EvenkeelWebcamControl;
-  const NAMES = { brightness: "Brightness", contrast: "Contrast", saturation: "Color strength", sharpness: "Sharpness",
-    exposureCompensation: "Exposure adjust", exposureTime: "Exposure time", colorTemperature: "Color temperature",
-    focusDistance: "Focus distance", zoom: "Zoom", pan: "Pan (left and right)", tilt: "Tilt (up and down)" };
-  const MODE_NAMES = { exposureMode: "Exposure", whiteBalanceMode: "White balance", focusMode: "Focus" };
-  const MODE_CHOICES = { "": "Camera's own", continuous: "Automatic", manual: "Manual" };
-  const MIDDLE = 50;
+  const view = WebcamControlView;
   const byId = (id) => document.getElementById(id);
   let settings = shared.cleanSettings(null);
+  let camera = null;
+
+  function el(tag, props = {}, ...children) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  }
 
   function profile() {
     return settings.profiles[settings.active];
   }
 
-  function save() {
+  function save(next) {
+    if (next) settings.profiles[settings.active] = next;
     chrome.storage.local.set({ settings });
-    show();
+    draw();
   }
 
-  function fill(select, choices, chosen) {
-    select.replaceChildren(...choices.map(([value, text]) => new Option(text, value, false, value === chosen)));
+  function chip(choice, pick) {
+    const button = el("button", { type: "button", textContent: choice.label });
+    button.setAttribute("aria-pressed", String(choice.on));
+    button.addEventListener("click", () => save(pick(profile(), choice.value)));
+    return button;
   }
 
-  function controlRow(name) {
-    const box = Object.assign(document.createElement("input"), { type: "checkbox", id: `set-${name}` });
-    const label = Object.assign(document.createElement("label"), { htmlFor: box.id, textContent: NAMES[name] });
-    const slider = Object.assign(document.createElement("input"), { type: "range", id: `value-${name}` });
-    Object.assign(slider, { min: 0, max: 100 });
-    slider.setAttribute("aria-label", NAMES[name]);
-    box.addEventListener("change", () => {
-      if (box.checked) profile().controls[name] = MIDDLE;
-      else delete profile().controls[name];
-      save();
-    });
-    slider.addEventListener("change", () => {
-      profile().controls[name] = Number(slider.value);
-      save();
-    });
-    return [box, label, slider];
+  function sliderRow(row) {
+    const reset = el("button", { type: "button", className: "link", textContent: "Reset", hidden: !row.set });
+    reset.setAttribute("aria-label", `Reset ${row.label}`);
+    reset.addEventListener("click", () => save(view.change.reset(profile(), row.name)));
+    const range = el("input", { type: "range", min: 0, max: 100, value: row.percent });
+    range.setAttribute("aria-label", row.label);
+    range.addEventListener("change", () => save(view.change.slide(profile(), row.name, range.value)));
+    const ends = row.ends ? [el("div", { className: "ends" }, el("span", { textContent: row.ends[0] }),
+      el("span", { textContent: row.ends[1] }))] : [];
+    const line = el("div", { className: "line" }, el("span", { textContent: row.label }),
+      el("span", { className: "muted", textContent: row.value }), reset);
+    return el("div", { className: row.set ? "row" : "row unset" }, line, range, ...ends);
   }
 
-  function modeRow(name) {
-    const select = Object.assign(document.createElement("select"), { id: `mode-${name}` });
-    const label = Object.assign(document.createElement("label"), { htmlFor: select.id, textContent: MODE_NAMES[name] });
-    fill(select, Object.entries(MODE_CHOICES));
-    select.addEventListener("change", () => {
-      if (select.value) profile().modes[name] = select.value;
-      else delete profile().modes[name];
-      save();
-    });
-    return [label, select];
+  function autoRow(row) {
+    const box = el("input", { type: "checkbox", checked: row.auto, id: `auto-${row.mode}` });
+    box.addEventListener("change", () => save(view.change.automatic(profile(), row.mode, row.control, box.checked)));
+    return el("div", { className: "line" }, el("span", { textContent: row.label }),
+      el("label", { htmlFor: box.id, className: "muted", textContent: "Automatic" }), box);
   }
 
-  function build() {
-    fill(byId("resolution"), [["", "Camera's own"], ...shared.RESOLUTIONS.map((r) => [r, r.replace("x", " × ")])]);
-    fill(byId("frameRate"), [["", "Camera's own"], ...shared.FRAME_RATES.map((f) => [String(f), `${f} per second`])]);
-    byId("modes").replaceChildren(...Object.keys(shared.MODES).flatMap(modeRow));
-    byId("controls").replaceChildren(...shared.CONTROLS.flatMap(controlRow));
-    byId("resolution").addEventListener("change", (event) => {
-      profile().resolution = event.target.value || undefined;
-      save();
-    });
-    byId("frameRate").addEventListener("change", (event) => {
-      profile().frameRate = event.target.value ? Number(event.target.value) : undefined;
-      save();
-    });
-    byId("profile").addEventListener("change", (event) => {
-      settings.active = event.target.value;
-      save();
-    });
-    byId("add").addEventListener("click", addProfile);
-    byId("remove").addEventListener("click", removeProfile);
+  function column(col) {
+    const rows = col.rows.map((row) => (row.kind === "auto" ? autoRow(row) : sliderRow(row)));
+    const notes = [col.empty, col.moveNote ? view.MOVE_NOTE : ""].filter(Boolean)
+      .map((text) => el("span", { className: "muted small", textContent: text }));
+    return el("section", { className: "card" }, el("h2", { textContent: col.title }), ...rows, ...notes);
   }
 
-  function addProfile() {
-    const name = byId("name").value.trim();
-    if (!name || Object.hasOwn(settings.profiles, name)) return;
-    settings.profiles[name] = shared.clean({});
-    settings.active = name;
-    byId("name").value = "";
+  function drawProfiles() {
+    const names = Object.keys(settings.profiles);
+    byId("profile").replaceChildren(...names.map((name) => new Option(name, name, false, name === settings.active)));
+    byId("remove").hidden = names.length < 2;
+  }
+
+  function draw() {
+    drawProfiles();
+    byId("camera").textContent = camera ? `${camera.name || "Your camera"} · changes reach it right away` : "";
+    byId("waiting").hidden = Boolean(camera);
+    byId("waiting").textContent = view.NO_CAMERA;
+    byId("picture").hidden = !camera;
+    byId("columns").hidden = !camera;
+    byId("status").textContent = "Saved. Works in Google Meet, Zoom, Teams, Jitsi, Webex and other meeting sites.";
+    if (!camera) return;
+    byId("sizes").replaceChildren(...view.sizes(camera, profile()).map((c) => chip(c, view.change.size)));
+    byId("rates").replaceChildren(...view.rates(camera, profile()).map((c) => chip(c, view.change.rate)));
+    byId("rate-note").textContent = view.rateNote(camera);
+    byId("columns").replaceChildren(...view.columns(camera, profile()).map(column));
+  }
+
+  byId("profile").addEventListener("change", (event) => {
+    settings.active = event.target.value;
     save();
-  }
-
-  function removeProfile() {
+  });
+  byId("remove").addEventListener("click", () => {
     delete settings.profiles[settings.active];
     settings = shared.cleanSettings(settings);
     save();
-  }
-
-  function show() {
-    const now = profile();
-    fill(byId("profile"), Object.keys(settings.profiles).map((name) => [name, name]), settings.active);
-    byId("remove").disabled = Object.keys(settings.profiles).length < 2;
-    byId("resolution").value = now.resolution || "";
-    byId("frameRate").value = now.frameRate ? String(now.frameRate) : "";
-    for (const name of Object.keys(shared.MODES)) byId(`mode-${name}`).value = now.modes[name] || "";
-    for (const name of shared.CONTROLS) {
-      byId(`set-${name}`).checked = name in now.controls;
-      byId(`value-${name}`).disabled = !(name in now.controls);
-      byId(`value-${name}`).value = String(now.controls[name] ?? MIDDLE);
-    }
-  }
-
-  build();
-  chrome.storage.local.get("settings").then((stored) => {
+  });
+  byId("new").addEventListener("click", () => {
+    byId("naming").hidden = false;
+    byId("name").focus();
+  });
+  byId("cancel").addEventListener("click", () => { byId("naming").hidden = true; });
+  byId("naming").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = byId("name").value.trim();
+    if (!name || Object.hasOwn(settings.profiles, name)) return;
+    settings.profiles[name] = shared.clean(profile());
+    settings.active = name;
+    byId("name").value = "";
+    byId("naming").hidden = true;
+    save();
+  });
+  byId("reset").addEventListener("click", () => save(shared.clean({})));
+  chrome.storage.local.get(["settings", "camera"]).then((stored) => {
     settings = shared.cleanSettings(stored.settings);
-    show();
+    camera = shared.cleanCamera(stored.camera);
+    draw();
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !changes.camera) return;
+    camera = shared.cleanCamera(changes.camera.newValue);
+    draw();
   });
 })();

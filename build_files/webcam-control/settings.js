@@ -1,8 +1,9 @@
-// What can be set, and the check every value passes; shared by the popup and page.js.
+// What can be set, and the check every value and camera report passes; shared by the popup and page.js.
 /* exported EvenkeelWebcamControl */
 var EvenkeelWebcamControl = (() => {
   "use strict";
-  const RESOLUTIONS = ["640x480", "1280x720", "1920x1080", "2560x1440", "3840x2160"];
+  const RESOLUTIONS = ["640x360", "640x480", "848x480", "960x540", "1280x720", "1920x1080", "2560x1440",
+    "3840x2160"];
   const FRAME_RATES = [15, 24, 30, 60];
   const CONTROLS = ["brightness", "contrast", "saturation", "sharpness", "exposureCompensation", "exposureTime",
     "colorTemperature", "focusDistance", "zoom", "pan", "tilt"];
@@ -15,8 +16,49 @@ var EvenkeelWebcamControl = (() => {
   const FIRST = "Default";
   const NAME_LENGTH = 40;
 
+  // longest camera report kept; a real one is well under 2,000 characters
+  const REPORT_LENGTH = 4000;
+  const LABEL_LENGTH = 80;
+
   function isObject(value) {
     return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  // the camera's value at a percent of its range, on its own steps
+  function fromPercent(range, percent) {
+    const step = range.step > 0 ? range.step : 1;
+    const value = range.min + Math.round((range.max - range.min) * percent / 100 / step) * step;
+    return Math.min(range.max, Math.max(range.min, value));
+  }
+
+  function cleanRange(raw) {
+    if (!isObject(raw) || !Number.isFinite(raw.min) || !Number.isFinite(raw.max) || raw.max <= raw.min) return null;
+    return { min: raw.min, max: raw.max, step: Number.isFinite(raw.step) && raw.step > 0 ? raw.step : 1 };
+  }
+
+  // What a meeting page said the camera can do; the page could make it up, so it only decides what the popup shows.
+  function parseReport(text) {
+    if (typeof text !== "string" || text.length > REPORT_LENGTH) return null;
+    try {
+      return JSON.parse(text);
+    } catch {
+      return null;
+    }
+  }
+
+  function cleanCamera(text) {
+    const raw = parseReport(text);
+    const caps = isObject(raw) && isObject(raw.capabilities) ? raw.capabilities : null;
+    if (!caps) return null;
+    const camera = { name: typeof raw.name === "string" ? raw.name.slice(0, LABEL_LENGTH) : "", ranges: {}, modes: {} };
+    for (const name of ["width", "height", "frameRate", ...CONTROLS]) {
+      const range = cleanRange(caps[name]);
+      if (range) camera.ranges[name] = range;
+    }
+    for (const [mode, allowed] of Object.entries(MODES)) {
+      if (Array.isArray(caps[mode])) camera.modes[mode] = allowed.filter((value) => caps[mode].includes(value));
+    }
+    return camera;
   }
 
   function cleanControls(raw) {
@@ -64,5 +106,6 @@ var EvenkeelWebcamControl = (() => {
   }
 
   return Object.freeze({ RESOLUTIONS, FRAME_RATES, CONTROLS, MODES, NEEDS_MANUAL, MOVES, FIRST, NAME_LENGTH,
-    EVENT: "evenkeel-webcam-control", clean, cleanSettings, activeProfile });
+    EVENT: "evenkeel-webcam-control", CAMERA_EVENT: "evenkeel-webcam-control-camera", clean, cleanSettings,
+    activeProfile, fromPercent, cleanCamera });
 })();
