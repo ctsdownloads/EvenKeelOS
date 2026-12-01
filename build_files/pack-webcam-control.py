@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Packs Webcam Control into a signed .crx file and its update file, which Brave and Chrome install from /etc."""
 import datetime
+import gettext
 import hashlib
 import io
 import json
@@ -13,6 +14,10 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent / "webcam-control"
 PUBLIC_KEY = Path(__file__).resolve().parent / "webcam-control-public.pem"
+PO = Path(__file__).resolve().parent.parent / "po"
+ENGLISH = "_locales/en/messages.json"
+# Chrome writes a language's script as a second part, where gettext uses @
+CHROME_NAMES = {"sr@latin": "sr_Latn"}
 # where the browsers' sandboxes see the main system's /etc; the copy job puts the files there at every start
 SITE = "file:///run/host/etc/evenkeel-os/webcam-control"
 CRX = "webcam-control.crx"
@@ -51,16 +56,31 @@ def field(number, payload):
     return varint(number << 3 | 2) + varint(len(payload)) + payload
 
 
+def as_json(data):
+    return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def languages():
+    """{_locales/<language>/messages.json: its file}, made from each language's po/ file and the English one."""
+    english = json.loads((SOURCE / ENGLISH).read_text(encoding="utf-8"))
+    files = {}
+    for lang in (PO / "LINGUAS").read_text(encoding="utf-8").split():
+        compiled = subprocess.run(["msgfmt", "-o", "-", str(PO / f"{lang}.po")], capture_output=True, check=True).stdout
+        words = gettext.GNUTranslations(io.BytesIO(compiled))
+        messages = {key: {**entry, "message": words.gettext(entry["message"])} for key, entry in english.items()}
+        files[f"_locales/{CHROME_NAMES.get(lang, lang)}/messages.json"] = as_json(messages)
+    return files
+
+
 def archive(ext_version):
-    """The extension as a zip with fixed dates and order, and the manifest given this version."""
+    """The extension as a zip with fixed dates and order, the manifest given this version, and every language."""
+    files = {path.relative_to(SOURCE).as_posix(): path.read_bytes() for path in SOURCE.rglob("*") if path.is_file()}
+    files["manifest.json"] = as_json({**json.loads(files["manifest.json"]), "version": ext_version})
+    files.update(languages())
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zipped:
-        for path in sorted(p for p in SOURCE.rglob("*") if p.is_file()):
-            data = path.read_bytes()
-            if path.name == "manifest.json":
-                data = (json.dumps({**json.loads(data), "version": ext_version}, indent=2) + "\n").encode()
-            zipped.writestr(zipfile.ZipInfo(path.relative_to(SOURCE).as_posix(), ZIP_TIME), data,
-                            zipfile.ZIP_DEFLATED)
+        for name in sorted(files):
+            zipped.writestr(zipfile.ZipInfo(name, ZIP_TIME), files[name], zipfile.ZIP_DEFLATED)
     return out.getvalue()
 
 

@@ -11,32 +11,32 @@
     <strong>Webcam Control</strong>
     <span id="camera" class="muted"></span>
   </div>
-  <label for="profile" class="muted">Profile</label>
+  <label for="profile" class="muted" data-i18n="profile"></label>
   <select id="profile"></select>
-  <button id="remove" type="button">Delete</button>
-  <button id="new" type="button">Save as new</button>
+  <button id="remove" type="button" data-i18n="delete"></button>
+  <button id="new" type="button" data-i18n="saveAsNew"></button>
 </header>
 <form id="naming" hidden>
-  <label for="name">New profile name</label>
+  <label for="name" data-i18n="newProfileName"></label>
   <input id="name" type="text" maxlength="40" required>
-  <button type="submit">Save</button>
-  <button id="cancel" type="button">Cancel</button>
+  <button type="submit" data-i18n="save"></button>
+  <button id="cancel" type="button" data-i18n="cancel"></button>
 </form>
 <p id="waiting" class="card" hidden></p>
 <section id="picture" class="card" hidden>
-  <h2>Picture</h2>
-  <span>Picture size</span>
-  <div id="sizes" class="chips" role="group" aria-label="Picture size"></div>
-  <span>Smoothness</span>
+  <h2 data-i18n="picture"></h2>
+  <span data-i18n="pictureSize"></span>
+  <div id="sizes" class="chips" role="group" data-i18n-label="pictureSize"></div>
+  <span data-i18n="smoothness"></span>
   <div class="chips">
-    <div id="rates" class="chips" role="group" aria-label="Frames a second"></div>
+    <div id="rates" class="chips" role="group" data-i18n-label="framesASecond"></div>
     <span id="rate-note" class="muted small"></span>
   </div>
 </section>
 <div id="columns"></div>
 <footer>
   <span id="status" class="muted small"></span>
-  <button id="reset" type="button">Reset everything</button>
+  <button id="reset" type="button" data-i18n="resetEverything"></button>
 </footer>
 <script src="settings.js"></script>
 <script src="view.js"></script>

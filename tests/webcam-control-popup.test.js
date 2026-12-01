@@ -6,12 +6,23 @@ const { test } = require("node:test");
 const vm = require("node:vm");
 
 const FOLDER = path.join(__dirname, "..", "build_files", "webcam-control");
+const MESSAGES = JSON.parse(fs.readFileSync(path.join(FOLDER, "_locales", "en", "messages.json"), "utf8"));
 const context = vm.createContext({});
 for (const file of ["settings.js", "view.js"]) {
   vm.runInContext(fs.readFileSync(path.join(FOLDER, file), "utf8"), context, { filename: file });
 }
 const shared = context.EvenkeelWebcamControl;
-const view = context.WebcamControlView;
+
+// chrome.i18n.getMessage, for English: an unknown key fails the test instead of showing nothing
+function say(key, value) {
+  assert.ok(MESSAGES[key], `no English text for ${key}`);
+  let text = MESSAGES[key].message;
+  for (const [name, holder] of Object.entries(MESSAGES[key].placeholders || {})) {
+    text = text.replace(`$${name.toUpperCase()}$`, holder.content.replace("$1", value));
+  }
+  return text;
+}
+const view = context.WebcamControlView(say);
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
 // the laptop camera this was tested on: 1280x720 at most, 30 frames a second, no focus, zoom or moving
@@ -91,4 +102,25 @@ test("each change keeps the profile to allowed values", () => {
   assert.deepEqual(plain(profile), { controls: { brightness: 80 }, modes: {}, resolution: "960x540", frameRate: 24 });
   profile = view.change.reset(view.change.rate(view.change.size(profile, ""), ""), "brightness");
   assert.deepEqual(plain(profile), { controls: {}, modes: {} });
+});
+
+test("every text the extension shows is in the English file, and every English text is used", () => {
+  const read = (file) => fs.readFileSync(path.join(FOLDER, file), "utf8");
+  const asked = /(?:say|getMessage)\("([A-Za-z]+)"|data-i18n(?:-label)?="([A-Za-z]+)"|__MSG_([A-Za-z]+)__/g;
+  const named = ["popup.html", "popup.js", "bridge.js", "view.js", "manifest.json"]
+    .flatMap((file) => [...read(file).matchAll(asked)].map((m) => m[1] || m[2] || m[3]));
+  // view.js names its texts in its lists of rows and columns, which it hands to say()
+  const listed = [...read("view.js").matchAll(/"([a-z][A-Za-z]+)"/g)].map((m) => m[1]);
+  for (const key of named) assert.ok(MESSAGES[key], `${key} has no English text`);
+  for (const key of Object.keys(MESSAGES)) {
+    assert.ok(named.includes(key) || listed.includes(key), `${key} is never shown`);
+  }
+});
+
+test("each text with a blank to fill has the blank in its words, named the same", () => {
+  for (const [key, entry] of Object.entries(MESSAGES)) {
+    for (const name of Object.keys(entry.placeholders || {})) {
+      assert.ok(entry.message.includes(`$${name.toUpperCase()}$`), `${key} lacks $${name.toUpperCase()}$`);
+    }
+  }
 });

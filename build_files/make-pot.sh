@@ -30,6 +30,9 @@ xgettext "${common[@]}" -j "${other[@]}"
 # What each Windows program does ("job"), shown in the Windows Program window.
 jq -r '[(.programs, .kinds)[].job | select(.)] | unique[] | "_(\(@json))"' build_files/windows-replacements.json \
   | xgettext "${common[@]}" -j -L Python -
+# Webcam Control's text, from its English file; packing it makes each language's file from po/.
+jq -r 'to_entries[] | "# Translators: Webcam Control, in the browser. \(.value.description)\n_(\(.value.message | @json))"' \
+  build_files/webcam-control/_locales/en/messages.json | xgettext "${common[@]}" -j -L Python -
 # Each change's title, shown under "What is new" in System Update (one per line; every PR adds its own).
 jq -R -r '"# Translators: a change in an update, listed under What is new\n_(\(tojson))"' po/whats-new.txt \
   | xgettext "${common[@]}" -j -L Python -

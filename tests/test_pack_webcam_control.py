@@ -85,10 +85,27 @@ def test_the_archive_holds_every_extension_file_with_the_commit_time_as_version(
     data = (tmp_path / "out" / "webcam-control.crx").read_bytes()
     archive = data[12 + struct.unpack("<I", data[8:12])[0]:]
     with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
-        names = sorted(zipped.namelist())
+        names = set(zipped.namelist())
         manifest = json.loads(zipped.read("manifest.json"))
-    assert names == sorted(p.name for p in module.SOURCE.iterdir())
+    shipped = {p.relative_to(module.SOURCE).as_posix() for p in module.SOURCE.rglob("*") if p.is_file()}
+    languages = (module.PO / "LINGUAS").read_text(encoding="utf-8").split()
+    made = {f"_locales/{module.CHROME_NAMES.get(lang, lang)}/messages.json" for lang in languages}
+    assert names == shipped | made
     assert manifest["version"] == "2025.1201.1200.0"
+
+
+def test_each_language_gets_its_translation_from_po_with_the_english_files_blanks(packer, tmp_path):
+    module, key, _ = packer
+    module.main([str(tmp_path / "out"), str(key)])
+    data = (tmp_path / "out" / "webcam-control.crx").read_bytes()
+    with zipfile.ZipFile(io.BytesIO(data[12 + struct.unpack("<I", data[8:12])[0]:])) as zipped:
+        german = json.loads(zipped.read("_locales/de/messages.json"))
+        serbian_latin = json.loads(zipped.read("_locales/sr_Latn/messages.json"))
+    english = json.loads((module.SOURCE / module.ENGLISH).read_text(encoding="utf-8"))
+    assert german.keys() == english.keys() == serbian_latin.keys()
+    assert german["brightness"]["message"] != english["brightness"]["message"]
+    assert german["resetSetting"]["placeholders"] == english["resetSetting"]["placeholders"]
+    assert "$SETTING$" in german["resetSetting"]["message"]
 
 
 def test_the_update_file_points_at_the_crx_where_the_browsers_see_etc(packer, tmp_path):
