@@ -153,10 +153,11 @@ other projects, under their own licenses, with their source available there:
   rollback test can also run for real in that virtual machine when a build is
   started by hand. See [Rollback tests](docs/building.md#rollback-tests).
 - **Code checks:** every pull request must pass standard code checkers (Ruff,
-  Pylint, Vulture, Bandit, ShellCheck, actionlint) and the project's own rules
+  Pylint, Vulture, Bandit, ShellCheck, ESLint, actionlint) and the project's own rules
   (comments that say why, no hidden errors, no copied or unused code, short
   functions), every
-  changed line of Python must be run by a test, and, unless
+  changed line of Python must be run by a test, the JavaScript tests (including
+  the password rules, run against made-up requests) must pass, and, unless
   it only changes writing, its image must build and pass the boot test, before it
   can be merged. A person reviews every change. See
   [Code checks](docs/building.md#code-checks).

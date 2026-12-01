@@ -16,6 +16,8 @@ listed=$(python3 build_files/check-rules.py --list python) || exit 1
 mapfile -t python <<<"$listed"
 listed=$(python3 build_files/check-rules.py --list shell) || exit 1
 mapfile -t shell <<<"$listed"
+listed=$(python3 build_files/check-rules.py --list js) || exit 1
+mapfile -t js <<<"$listed"
 root_helpers=(evenkeel-os-tools-admin evenkeel-os-tools-safe evenkeel-os-hwrules evenkeel-os-vpn evenkeel-os-app-updates
   evenkeel-os-cert-remove evenkeel-os-certs evenkeel-os-boot-options evenkeel_os_health.py greenboot/evenkeel-os-settings
   greenboot/evenkeel-os-settings-test greenboot/evenkeel-os-health check-root-helpers.py check-vpns.py
@@ -40,8 +42,10 @@ check "Copied code (Pylint)" pylint --score=n "${python[@]}"
 check "Unused code (Vulture)" vulture "${python[@]}"
 check "Security (Bandit)" bandit -q -ll "${root_helpers[@]/#/build_files/}" iso/src/evenkeel-os-install-engine
 check "Shell scripts (ShellCheck)" shellcheck -x -s bash "${shell[@]}"
+check "JavaScript (ESLint)" eslint --config .github/code-checks/eslint.config.js "${js[@]}"
 check "Workflows (actionlint)" go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 check "Tests (pytest)" coverage run --source=build_files,iso/src -m pytest -q tests
+check "JavaScript tests (Node)" node --test "tests/**/*.test.js"
 if [ -n "${BASE:-}" ]; then
   check "Changed lines have tests" python3 build_files/check-tests.py "$BASE"
 else
