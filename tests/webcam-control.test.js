@@ -457,6 +457,111 @@ test("changes one after another reach the camera in order, and the last profile 
   assert.equal(settings.brightness, 0);
 });
 
+// a camera like a real one: one value it won't take and the browser turns down the whole request
+function strict(capabilities, settings, refused) {
+  const track = settable(capabilities, settings);
+  const take = track.applyConstraints;
+  track.applyConstraints = async (c) => {
+    if ((c.advanced || []).some((set) => Object.keys(set).some((name) => refused(name, set[name])))) {
+      throw new Error("OverconstrainedError");
+    }
+    await take(c);
+  };
+  return track;
+}
+
+test("a Reset value the camera turns down doesn't stop a slider from working", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0, colorTemperature: 4000,
+    whiteBalanceMode: "manual" };
+  const page = meetingPage(strict(LIGHT, settings, (name) => name === "whiteBalanceMode"));
+  page.send({ controls: { brightness: 50 } });
+  await page.open({ video: true });
+  settings.whiteBalanceMode = "continuous";
+  settings.brightness = 30;
+  page.send({ controls: { brightness: 100 } });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(settings.brightness, 64);
+  assert.equal(page.warnings.length, 1);
+});
+
+test("Reset values go back one each, so one turned down doesn't hold back the rest", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0, colorTemperature: 4000,
+    whiteBalanceMode: "continuous" };
+  const refused = (name, value) => name === "whiteBalanceMode" && value === "continuous";
+  const page = meetingPage(strict(LIGHT, settings, refused));
+  page.send({ controls: { brightness: 100, colorTemperature: 0 } });
+  await page.open({ video: true });
+  page.send({});
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(settings.brightness, 0);
+});
+
+test("a camera that never answers holds the next change back only a moment", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0 };
+  const track = settable(LIGHT, settings);
+  const take = track.applyConstraints;
+  let first = true;
+  track.applyConstraints = (c) => {
+    if (first) { first = false; return new Promise(() => {}); }
+    return take(c);
+  };
+  const page = meetingPage(track);
+  page.send({ controls: { brightness: 50 } });
+  await page.open({ video: true });      // the meeting still gets its camera
+  page.send({ controls: { brightness: 100 } });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(settings.brightness, 64);
+});
+
+test("a chosen setting the camera turns down doesn't stop the other sliders", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0, colorTemperature: 4000,
+    whiteBalanceMode: "manual" };
+  const page = meetingPage(strict(LIGHT, settings, (name) => name === "colorTemperature"));
+  page.send({ controls: { brightness: 100, colorTemperature: 50 } });
+  await page.open({ video: true });
+  assert.equal(settings.brightness, 64);
+});
+
+test("a change that was too slow stops once a newer one starts, so it can't undo it", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0 };
+  const track = settable(LIGHT, settings);
+  const take = track.applyConstraints;
+  let slow = false;
+  track.applyConstraints = async (c) => {
+    if (slow && !c.advanced) {
+      slow = false;
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+    }
+    await take(c);
+  };
+  const page = meetingPage(track);
+  page.send({});
+  await page.open({ video: true });
+  slow = true;
+  page.send({ resolution: "1280x720", controls: { brightness: 50 } });
+  await new Promise((resolve) => setTimeout(resolve, 2100));
+  page.send({ resolution: "1280x720", controls: { brightness: 100 } });
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  assert.equal(settings.brightness, 64);
+});
+
+test("after a change goes wrong, the next one still reaches the camera", async () => {
+  const settings = { width: 640, height: 480, frameRate: 30, brightness: 0 };
+  const track = settable(LIGHT, settings);
+  const getCapabilities = track.getCapabilities;
+  let broken = true;
+  track.getCapabilities = () => {
+    if (broken) { broken = false; throw new Error("camera gone for a moment"); }
+    return getCapabilities();
+  };
+  const page = meetingPage(track);
+  page.send({ controls: { brightness: 50 } });
+  await page.open({ video: true });
+  page.send({ controls: { brightness: 100 } });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(settings.brightness, 64);
+});
+
 test("bridge.js runs on its own, sending on the event page.js listens to", () => {
   // Chrome runs settings.js only in the page's world, so bridge.js must not need it
   const sent = [];

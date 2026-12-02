@@ -218,7 +218,12 @@ each setting no longer chosen goes back to its kept value (inside the camera's
 range), an automatic setting goes back to the mode the camera started in, and
 the size and frame rate go back to what the meeting page asked for (the
 browser's own 640 by 480 when it asked for no size). Changes reach each camera
-one at a time, in order. The kept values are checked like a profile: known
+one at a time, in order. The chosen settings go in one request, as they always
+have; if the camera turns that request down, each chosen setting is sent on its
+own, so one it won't take is skipped and can't stop the rest. Each value Reset
+puts back goes in its own request after them, for the same reason. A camera that
+doesn't answer holds the next change back for at most 2 seconds; the late change
+then stops, so it can't undo the newer one. The kept values are checked like a profile: known
 settings and plain values only.
 
 The kept values are only as good as the camera was the first time: one still

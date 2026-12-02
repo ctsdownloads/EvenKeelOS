@@ -72,7 +72,8 @@ when clicked. Chrome from Flathub is Google's own Chrome, put in its package by
 volunteers, not by Google, and the switch says so.
 
 It runs only on meeting sites, can't reach the network, and the meeting site
-still asks before it can use the camera. **Reset** puts a setting back to the
+still asks before it can use the camera. A setting changes when you let go of
+its slider or click it; there's no Apply button. **Reset** puts a setting back to the
 camera's own value right away; the first time a camera is used with Webcam
 Control, its own values are kept for that. If Reset puts back wrong values,
 restart the computer, click **Forget** at the bottom of the popup, then join a
