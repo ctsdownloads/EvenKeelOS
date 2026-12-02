@@ -426,10 +426,8 @@ msgstr "管理者：いいえ。"
 msgid "Administrator: yes."
 msgstr "管理者：はい。"
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr "BIOS のアップデート後、ディスクのパスワードを再度求められることがあります。ここで再度オンにしてください。"
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS やファームウェアのアップデート後、ディスクのパスワードを再度求められることがあります。ログインしたら、「もう一度設定する」をクリックしてください。"
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5235,13 +5233,8 @@ msgid ""
 " the disk password again."
 msgstr "「ディスクを自動的にロック解除」はオフです。次回の起動から、ディスクのパスワードを再び求められます。"
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"「ディスクを自動的にロック解除」はオンです。一部のファームウェアアップデートの後に、ディスクのパスワードを1回求められます。その後、Wheelhouse "
-"で「ディスクを自動的にロック解除」をもう一度オンにしてください。"
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "「ディスクを自動的にロック解除」はオンです。一部のファームウェアアップデートの後、次の起動時にコンピューターがディスクのパスワードを求めます。その後、Wheelhouse が自動ロック解除の再設定を案内します。"
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8349,3 +8342,174 @@ msgstr "設定は、スライダーから手を離したときやクリックし
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control のスライダーとボタンが再び動作するようになりました"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"今回の起動ではディスクの自動ロック解除が働かなかったため、ディスクのパスワードが求められました。これは、ファームウェアのセキュリティ更新の後や、BIOS の Secure Boot の設定を変更した後に起こります。\n"
+"\n"
+"もう一度設定しますか？ ディスクのパスワードが1回必要です。"
+
+msgid "Automatic disk unlock stopped working"
+msgstr "ディスクの自動ロック解除が働かなくなりました"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "インストールの前に、再起動して BIOS を開いてください（電源を入れてすぐに F2、F10、F12、Del、Esc のいずれかを押すことが多いです）。Secure Boot の設定で、工場出荷時のキーに戻す項目を選んでください。メーカーによって Restore Factory Keys、Restore Secure Boot to Factory Settings、Reset All Keys のいずれかです。Microsoft のサードパーティ証明書を許可する項目（Allow Microsoft 3rd Party UEFI CA または Enable Microsoft UEFI CA）がある場合は、オンにしてください。保存してから、もう一度 USB メモリから起動してください。"
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "削除しました。コンピューターを再起動してから、「ファームウェアを更新」をもう一度実行してください。空き容量は、ファームウェアが起動するときに確保されます。"
+
+msgid "Deleting old crash reports."
+msgstr "古いクラッシュレポートを削除しています。"
+
+msgid "Firmware storage"
+msgstr "ファームウェアの保存領域"
+
+msgid "Firmware storage full"
+msgstr "ファームウェアの保存領域がいっぱいです"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "ファームウェアの保存領域がいっぱいと表示されたら、案内の手順に従ってください。その間もコンピューターは安全に使えます。"
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "もう一度設定しました。次の再起動から、ディスクは自動的にロック解除されます。"
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "ファームウェアの保存領域がいっぱい、起動パーティションがいっぱい、ディスクのロック解除の警告を表示します"
+
+msgid "Set it up again"
+msgstr "もう一度設定する"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "ディスクの自動ロック解除をもう一度設定しています。"
+
+msgid "Startup partition"
+msgstr "起動パーティション"
+
+msgid "Startup partition nearly full"
+msgstr "起動パーティションの空きがわずかです"
+
+msgid "Test warning messages"
+msgstr "警告メッセージをテスト"
+
+msgid "The startup partition has room for the next update."
+msgstr "起動パーティションには次のアップデートに必要な空きがあります。"
+
+msgid "The startup partition is nearly full"
+msgstr "起動パーティションの空きが少なくなっています"
+
+msgid "Those updates won't fit later."
+msgstr "このままだと、今後のアップデートが入らなくなります。"
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "「ディスクを自動的にロック解除」がオンです。先にディスクのパスワードを確認しておいてください。キーが変わると、次の起動時にコンピューターがパスワードを求めます。その後、Wheelhouse が自動ロック解除の再設定を案内します。"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "コンピューターのファームウェアの保存領域に、Linux システムが残したクラッシュレポートがあります。削除しても安全で、十分な空きができる可能性があります。パスワードが必要です。"
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "ファームウェア firmware efivarfs nvram secure boot セキュアブート 起動パーティション ブート tpm 保存領域"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "起動ファイルと Secure Boot の更新のための空きを確保"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"起動パーティションには、システムのカーネルが入っています。空きは {free} で、新しいバージョン1つに必要な量（{needed}）より少なくなっています。その場合、アップデートは空きを作るために「最後のアップデートを元に戻す」用に残してある前のバージョンを削除する必要があり、以降のアップデートはインストールされなくなる可能性があります。\n"
+"\n"
+"このコンピューターでは {size} です。新しい EvenKeelOS の USB メモリからインストールすると 2 GB になり、この問題は根本的に解決します。再インストールの前にファイルをバックアップしてください。それまでの間、ファイルとアプリは安全です。\n"
+"\n"
+"お手伝いしてくれる人に知らせてください。"
+
+msgid "It has less room than one new version needs."
+msgstr "空きが、新しいバージョン1つに必要な量より少なくなっています。"
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"コンピューターのファームウェアの保存領域がいっぱいで、Secure Boot のセキュリティ更新ができません。空きは {free} ですが、更新には {needed} 必要です。これは EvenKeelOS ではなく、コンピューター本体のチップの制限で、コンピューターは安全に使えます。\n"
+"\n"
+"空きを作るには:\n"
+"1. 「再起動して BIOS 設定を開く」を実行します（Wheelhouse の「ディスクと起動」）。\n"
+"2. Secure Boot の設定で、工場出荷時のキーに戻す項目を選びます。メーカーによって Restore Factory Keys、Restore Secure Boot to Factory Settings、Reset All Keys のいずれかです。\n"
+"3. Microsoft のサードパーティ証明書を許可する項目（Allow Microsoft 3rd Party UEFI CA または Enable Microsoft UEFI CA）がある場合は、オンにします。オンにしないと、Secure Boot がオンの間は EvenKeelOS を起動できません。\n"
+"4. 保存して終了し、「ファームウェアを更新」をもう一度実行します。\n"
+"\n"
+"それでもいっぱいの場合は、次にコンピューターのメーカーが出している BIOS アップデートを適用してください。"
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "空きは {free} です。Secure Boot のセキュリティ更新には {needed} 必要です。"
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "現在の測定結果: ディスクの自動ロック解除はオフです。"
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "現在の測定結果: ディスクの自動ロック解除はオンです。"
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "現在の測定結果: 起動パーティションは{size}で、空きは{free}です。新しいバージョン1つ(このカーネルと起動用ファイル)に{needed}必要です。"
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "現在の測定結果: ファームウェアの保存領域の空きは{free} kBです。"
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "警告を選ぶと、このコンピューターの実際の測定結果と、それに応じた警告を確認できます。コンピューターは何も変わりません。"
+
+msgid "So the question doesn't show at login."
+msgstr "質問がログイン時に表示されないようにするためです。"
+
+msgid "So this question shows at your next login:"
+msgstr "この質問が次回のログイン時に表示されるようにするためです:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "テスト: このコンピューターの実際の測定結果です。何も変更していません。"
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "十分な空きがあるため、概要には警告は表示されません。"
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "空きが足りないため、概要に次の警告が表示されます:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "ファームウェアの更新ツールは、空き容量が理由で保留しているアップデートがないため、「ファームウェアを更新」には警告は表示されません。USB メモリでの空き容量チェックは、{needed}未満で警告します。"
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "ファームウェアの更新ツールによると、セキュアブートのアップデートが入りきりません。必要な容量は{needed}で、空きは{free}です。そのため「ファームウェアを更新」に次の警告が表示されます:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "起動パーティションがここではマウントされていないため、測定できません。"
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "このコンピューターのファームウェアは保存領域の容量を示さないため、測定するものがありません。空き容量チェックと「ファームウェアを更新」にも、その数値は表示されません。"
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "今回の起動のログには、自動ロック解除の失敗が記録されていません(または、ログを読み取れません)。"
+
+msgid "This start's log shows the disk password was needed."
+msgstr "今回の起動のログによると、ディスクのパスワードが必要でした。"

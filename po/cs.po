@@ -475,12 +475,8 @@ msgstr "Správce: ne."
 msgid "Administrator: yes."
 msgstr "Správce: ano."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Po aktualizaci systému BIOS se může znovu zobrazit výzva k zadání hesla "
-"disku. Zapněte to tady znovu."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Po aktualizaci systému BIOS nebo firmwaru se může znovu zobrazit výzva k zadání hesla disku. Po přihlášení klikněte na Nastavit znovu."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5800,14 +5796,8 @@ msgstr ""
 "Automaticky odemknout disk je vypnuto. Od příštího spuštění vás počítač znovu"
 " požádá o heslo disku."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Automaticky odemknout disk je zapnuto. Po některých aktualizacích firmwaru "
-"počítač jednou požádá o heslo disku. Pak ve Wheelhouse znovu zapněte "
-"Automaticky odemknout disk."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Automaticky odemknout disk je zapnuto. Po některých aktualizacích firmwaru se počítač při dalším spuštění zeptá na heslo disku. Wheelhouse pak nabídne, že automatické odemknutí nastaví znovu."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9062,3 +9052,174 @@ msgstr "Nastavení se změní, když pustíte jeho posuvník nebo na něj klikne
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Posuvníky a tlačítka ve Webcam Control zase fungují"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Automatické odemknutí disku se při tomto spuštění nepodařilo, a proto se počítač zeptal na heslo disku. To se stává po bezpečnostní aktualizaci firmwaru nebo po změně nastavení Secure Boot v systému BIOS.\n"
+"\n"
+"Chcete to nastavit znovu? Je k tomu potřeba jednou zadat heslo disku."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Automatické odemknutí disku přestalo fungovat"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Před instalací restartujte do systému BIOS (často klávesou F2, F10, F12, Del nebo Esc hned po zapnutí). V nastavení Secure Boot vyberte volbu, která obnoví tovární klíče: Restore Factory Keys, Restore Secure Boot to Factory Settings nebo Reset All Keys, podle výrobce. Pokud je k dispozici volba povolující certifikát Microsoftu pro třetí strany (Allow Microsoft 3rd Party UEFI CA nebo Enable Microsoft UEFI CA), zapněte ji. Uložte nastavení a poté USB disk spusťte znovu."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Smazáno. Restartujte počítač a poté znovu spusťte Aktualizovat firmware: firmware uvolní místo při spouštění."
+
+msgid "Deleting old crash reports."
+msgstr "Mažou se staré zprávy o pádech."
+
+msgid "Firmware storage"
+msgstr "Úložiště firmwaru"
+
+msgid "Firmware storage full"
+msgstr "Úložiště firmwaru je plné"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Pokud se zobrazí, že je úložiště firmwaru příliš plné, postupujte podle uvedených kroků. Počítač je zatím bezpečné používat."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Je to znovu nastaveno. Od příštího restartu se disk odemkne sám."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Zobrazit upozornění na plné úložiště firmwaru, plný spouštěcí oddíl a odemknutí disku"
+
+msgid "Set it up again"
+msgstr "Nastavit znovu"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Automatické odemknutí disku se nastavuje znovu."
+
+msgid "Startup partition"
+msgstr "Spouštěcí oddíl"
+
+msgid "Startup partition nearly full"
+msgstr "Spouštěcí oddíl je téměř plný"
+
+msgid "Test warning messages"
+msgstr "Otestovat varovné zprávy"
+
+msgid "The startup partition has room for the next update."
+msgstr "Ve spouštěcím oddílu je místo pro další aktualizaci."
+
+msgid "The startup partition is nearly full"
+msgstr "Spouštěcí oddíl je téměř plný"
+
+msgid "Those updates won't fit later."
+msgstr "Tyto aktualizace se později nevejdou."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Automaticky odemknout disk je zapnuto, proto si nejdřív ověřte, že znáte heslo disku: po změně klíčů se na ně počítač zeptá při dalším spuštění. Wheelhouse pak nabídne, že automatické odemknutí nastaví znovu."
+
+msgid "Warning"
+msgstr "Upozornění"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Úložiště firmwaru ve vašem počítači obsahuje zprávy o pádech, které tam zanechal systém Linux. Jejich smazání je bezpečné a může uvolnit dostatek místa. Je potřeba vaše heslo."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware úložiště efivarfs nvram secure boot spouštěcí oddíl tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Uvolnit místo pro spouštěcí soubory a aktualizace Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Spouštěcí oddíl obsahuje jádra systému. Je v něm volných {free}, což je méně, než potřebuje jedna nová verze ({needed}). Aktualizace pak musí odstranit předchozí verzi uchovanou pro Vrátit poslední aktualizaci, aby uvolnila místo, a pozdější aktualizace se nemusí dál instalovat.\n"
+"\n"
+"Na tomto počítači má {size}. Instalace z novějšího USB disku EvenKeelOS ho zvětší na 2 GB, čímž se to vyřeší natrvalo; před novou instalací si zálohujte soubory. Do té doby jsou vaše soubory a aplikace v bezpečí.\n"
+"\n"
+"Řekněte to svému pomocníkovi."
+
+msgid "It has less room than one new version needs."
+msgstr "Je v něm méně místa, než potřebuje jedna nová verze."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Úložiště firmwaru ve vašem počítači je příliš plné pro bezpečnostní aktualizaci Secure Boot: je v něm volných {free} a aktualizace potřebuje {needed}. Je to omezení čipu samotného počítače, ne systému EvenKeelOS, a počítač je bezpečné používat.\n"
+"\n"
+"Jak uvolnit místo:\n"
+"1. Restartujte do nastavení systému BIOS (Disk a spouštění ve Wheelhouse).\n"
+"2. V nastavení Secure Boot vyberte volbu, která obnoví tovární klíče: Restore Factory Keys, Restore Secure Boot to Factory Settings nebo Reset All Keys, podle výrobce.\n"
+"3. Pokud je k dispozici volba povolující certifikát Microsoftu pro třetí strany (Allow Microsoft 3rd Party UEFI CA nebo Enable Microsoft UEFI CA), zapněte ji. Bez ní se EvenKeelOS při zapnutém Secure Boot nespustí.\n"
+"4. Uložte nastavení a ukončete, poté znovu spusťte Aktualizovat firmware.\n"
+"\n"
+"Pokud je úložiště i potom příliš plné, dalším krokem je aktualizace systému BIOS od výrobce počítače."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "Volných {free}. Bezpečnostní aktualizace Secure Boot potřebují {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Právě změřeno: automatické odemknutí disku je vypnuto."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Právě změřeno: automatické odemknutí disku je zapnuto."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Právě změřeno: spouštěcí oddíl má {size}, z toho {free} volných. Jedna nová verze (toto jádro a jeho spouštěcí soubory) zabere {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Právě změřeno: {free} kB volných v úložišti firmwaru."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Vyberte upozornění a uvidíte skutečné naměřené hodnoty tohoto počítače spolu s upozorněním. Na počítači se nic nezmění."
+
+msgid "So the question doesn't show at login."
+msgstr "Aby se otázka nezobrazila při přihlášení."
+
+msgid "So this question shows at your next login:"
+msgstr "Aby se tato otázka zobrazila při příštím přihlášení:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Test: skutečné naměřené hodnoty z tohoto počítače. Nic se nezměnilo."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "To stačí, proto Přehled své upozornění nezobrazuje."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "To je méně, proto Přehled toto upozornění zobrazuje:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Aktualizátor firmwaru nezadržuje žádnou aktualizaci kvůli místu, proto Aktualizovat firmware své upozornění nezobrazuje. Kontrola místa na USB flash disku upozorňuje pod {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Aktualizátor firmwaru hlásí, že se aktualizace Secure Boot nevejde: potřebuje {needed}, ale k dispozici je {free}. Proto Aktualizovat firmware toto upozornění zobrazuje:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Spouštěcí oddíl tu není připojen, takže ho nelze změřit."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Firmware tohoto počítače neuvádí, kolik místa jeho úložiště má, takže není co měřit. Kontrola místa ani Aktualizovat firmware pro něj také nezobrazují žádné číslo."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Protokol tohoto spuštění neukazuje žádné neúspěšné automatické odemknutí (nebo ho nelze přečíst)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Protokol tohoto spuštění ukazuje, že bylo potřeba heslo disku."

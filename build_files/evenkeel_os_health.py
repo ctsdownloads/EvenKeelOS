@@ -14,6 +14,7 @@ ROOT = Path("/")                       # the build checks point this at a made-u
 RECORD = "/var/lib/evenkeel-os/health-record.json"
 LOST = "/var/lib/evenkeel-os/health-lost"
 DISK_UNLOCK_ON = "/var/lib/evenkeel-os/disk-unlock-on"
+UNLOCK_SET_UP_NOW = "/run/evenkeel-os/disk-unlock-set-up"     # set up since this start, so this start's failure is old
 PAUSE = "/var/lib/evenkeel-os/updates-paused-until"   # after an undo; read by evenkeel-os-updates-pause-check
 BOOT_OPTIONS = "/var/lib/evenkeel-os/boot-options.json"
 SHARED_FOLDERS = "/etc/evenkeel-os/shared-folders.json"
@@ -343,10 +344,7 @@ def software():
           [enabled(["systemd-resolved.service"])])
     cmdline = read("/proc/cmdline").split()
     if host_path(DISK_UNLOCK_ON).exists() and luks_uuids():
-        rc, log = command_output(["journalctl", "-b", "-o", "cat", "--no-pager", "-t", "systemd-cryptsetup"])
-        # An unreadable journal says nothing either way, so it counts as working.
-        works("disk-unlock", N_("Automatic disk unlock"),
-              rc != 0 or not re.search(r"falling back to traditional unlocking|Failed to activate with TPM2", log),
+        works("disk-unlock", N_("Automatic disk unlock"), not disk_unlock_failed(),
               [{"file": DISK_UNLOCK_ON}, {"pcrs": pcrs()}])
     opts = boot_options()
     works("boot-options", N_("Your Boot options settings"), opts and all(o in cmdline for o in opts),
@@ -358,6 +356,12 @@ def software():
         works("shared-folders", N_("Shared folders"), rc == 0 and all(f"[{s}]" in conf for s in shares),
               [{"config": "shared-folders"}])
     return items
+
+
+def disk_unlock_failed():
+    """Whether this start asked for the disk password instead of unlocking; an unreadable journal says no."""
+    rc, log = command_output(["journalctl", "-b", "-o", "cat", "--no-pager", "-t", "systemd-cryptsetup"])
+    return rc == 0 and bool(re.search(r"falling back to traditional unlocking|Failed to activate with TPM2", log))
 
 
 def pcrs():

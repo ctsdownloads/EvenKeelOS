@@ -481,12 +481,8 @@ msgstr "Administratorius: ne."
 msgid "Administrator: yes."
 msgstr "Administratorius: taip."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Po BIOS naujinimo gali būti vėl prašoma disko slaptažodžio. Tada vėl įjunkite"
-" tai čia."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Po BIOS arba programinės aparatinės įrangos naujinimo gali būti vėl prašoma disko slaptažodžio. Prisijungę spustelėkite Nustatyti dar kartą."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5926,14 +5922,8 @@ msgstr ""
 "„Automatiškai atrakinti diską“ išjungta. Nuo kito paleidimo kompiuteris vėl "
 "prašys disko slaptažodžio."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"„Automatiškai atrakinti diską“ įjungta. Po kai kurių programinės aparatinės "
-"įrangos naujinimų kompiuteris vieną kartą paprašo disko slaptažodžio. Tada "
-"vėl įjunkite „Automatiškai atrakinti diską“ per Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„Automatiškai atrakinti diską“ įjungta. Po kai kurių programinės aparatinės įrangos naujinimų kompiuteris kitą kartą paleidžiant paprašo disko slaptažodžio. Tada Wheelhouse pasiūlo vėl nustatyti automatinį atrakinimą."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9199,3 +9189,174 @@ msgstr "Nustatymas pasikeičia, kai atleidžiate jo slankiklį arba spustelėjat
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control šliaužikliai ir mygtukai vėl veikia"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Šį kartą paleidžiant automatinis disko atrakinimas neveikė, todėl buvo paprašyta disko slaptažodžio. Taip nutinka po programinės aparatinės įrangos saugos naujinimo arba pakeitus Secure Boot nustatymus BIOS.\n"
+"\n"
+"Nustatyti dar kartą? Reikės disko slaptažodžio vieną kartą."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Automatinis disko atrakinimas nustojo veikti"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Prieš diegdami paleiskite kompiuterį iš naujo į BIOS (dažnai iškart po įjungimo spaudžiami F2, F10, F12, Del arba Esc). Secure Boot nustatymuose pasirinkite parinktį, kuri atkuria gamyklinius raktus: Restore Factory Keys, Restore Secure Boot to Factory Settings arba Reset All Keys, priklausomai nuo gamintojo. Jei yra parinktis leisti Microsoft trečiosios šalies sertifikatą (Allow Microsoft 3rd Party UEFI CA arba Enable Microsoft UEFI CA), įjunkite ją. Išsaugokite, tada paleiskite USB atmintuką dar kartą."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Ištrinta. Paleiskite kompiuterį iš naujo, tada dar kartą paleiskite „Atnaujinti programinę aparatinę įrangą“: vietą programinė aparatinė įranga atlaisvina paleidimo metu."
+
+msgid "Deleting old crash reports."
+msgstr "Trinamos senos strigčių ataskaitos."
+
+msgid "Firmware storage"
+msgstr "Programinės aparatinės įrangos atmintis"
+
+msgid "Firmware storage full"
+msgstr "Programinės aparatinės įrangos atmintis pilna"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Jei rašoma, kad programinės aparatinės įrangos atmintis per pilna, atlikite nurodytus veiksmus. Kol kas kompiuteriu galima saugiai naudotis."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Nustatyta dar kartą. Nuo kito paleidimo iš naujo diskas atsirakins pats."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Žiūrėkite įspėjimus apie pilną programinės aparatinės įrangos atmintį, pilną paleidimo skaidinį ir disko atrakinimą"
+
+msgid "Set it up again"
+msgstr "Nustatyti dar kartą"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Automatinis disko atrakinimas nustatomas dar kartą."
+
+msgid "Startup partition"
+msgstr "Paleidimo skaidinys"
+
+msgid "Startup partition nearly full"
+msgstr "Paleidimo skaidinys beveik pilnas"
+
+msgid "Test warning messages"
+msgstr "Išbandyti įspėjimo pranešimus"
+
+msgid "The startup partition has room for the next update."
+msgstr "Paleidimo skaidinyje yra vietos kitam naujinimui."
+
+msgid "The startup partition is nearly full"
+msgstr "Paleidimo skaidinys yra beveik pilnas"
+
+msgid "Those updates won't fit later."
+msgstr "Tie naujinimai vėliau nebesutilps."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„Automatiškai atrakinti diską“ įjungta, todėl pirmiausia įsitikinkite, kad žinote disko slaptažodį: pasikeitus raktams kompiuteris jo paprašys kitą kartą paleidžiant. Tada Wheelhouse pasiūlys vėl nustatyti automatinį atrakinimą."
+
+msgid "Warning"
+msgstr "Įspėjimas"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Jūsų kompiuterio programinės aparatinės įrangos atmintyje yra strigčių ataskaitų, kurias paliko Linux sistema. Jas ištrinti saugu, ir to gali pakakti vietai atlaisvinti. Reikia jūsų slaptažodžio."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "programinė aparatinė įranga firmware efivarfs nvram secure boot saugioji įkrova paleidimo skaidinys tpm atmintis"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Atlaisvinti vietos paleidimo failams ir Secure Boot naujinimams"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Paleidimo skaidinyje laikomi sistemos branduoliai. Jame laisva {free}, o tai mažiau, nei reikia vienai naujai versijai ({needed}). Tada naujinimas, norėdamas atlaisvinti vietos, turi atsisakyti ankstesnės versijos, saugomos „Atšaukti paskutinį naujinimą“ veiksmui, o vėlesni naujinimai gali nebesidiegti.\n"
+"\n"
+"Šiame kompiuteryje jis yra {size}. Įdiegus iš naujesnio EvenKeelOS USB atmintuko, jis tampa 2 GB, ir tai problemą išsprendžia visam laikui; prieš diegdami iš naujo, sukurkite failų atsarginę kopiją. Iki tol jūsų failai ir programos saugūs.\n"
+"\n"
+"Pasakykite savo pagalbininkui."
+
+msgid "It has less room than one new version needs."
+msgstr "Jame yra mažiau vietos, nei reikia vienai naujai versijai."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Jūsų kompiuterio programinės aparatinės įrangos atmintis per pilna Secure Boot saugos naujinimui: joje laisva {free}, o naujinimui reikia {needed}. Tai paties kompiuterio lusto riba, o ne EvenKeelOS, ir kompiuteriu galima saugiai naudotis.\n"
+"\n"
+"Norėdami atlaisvinti vietos:\n"
+"1. Paleiskite iš naujo į BIOS nustatymus (Diskas ir paleidimas programoje Wheelhouse).\n"
+"2. Secure Boot nustatymuose pasirinkite parinktį, kuri atkuria gamyklinius raktus: Restore Factory Keys, Restore Secure Boot to Factory Settings arba Reset All Keys, priklausomai nuo gamintojo.\n"
+"3. Jei yra parinktis leisti Microsoft trečiosios šalies sertifikatą (Allow Microsoft 3rd Party UEFI CA arba Enable Microsoft UEFI CA), įjunkite ją. Be jos EvenKeelOS negali pasileisti, kol įjungta Secure Boot.\n"
+"4. Išsaugokite ir išeikite, tada dar kartą paleiskite „Atnaujinti programinę aparatinę įrangą“.\n"
+"\n"
+"Jei po to vis dar per pilna, kitas žingsnis yra kompiuterio gamintojo BIOS naujinimas."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "Laisva {free}. Secure Boot saugos naujinimams reikia {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Išmatuota dabar: automatinis disko atrakinimas išjungtas."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Išmatuota dabar: automatinis disko atrakinimas įjungtas."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Išmatuota dabar: paleidimo skaidinio dydis {size}, laisva {free}. Viena nauja versija (šis branduolys ir jo paleidimo failai) užima {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Išmatuota dabar: programinės aparatinės įrangos atmintyje laisva {free} kB."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Pasirinkite įspėjimą, kad pamatytumėte tikrus šio kompiuterio matavimus ir įspėjimą su jais. Kompiuteryje niekas nesikeičia."
+
+msgid "So the question doesn't show at login."
+msgstr "Kad klausimas nebūtų rodomas prisijungiant."
+
+msgid "So this question shows at your next login:"
+msgstr "Kad šis klausimas būtų rodomas kitą kartą prisijungus:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Bandymas: tikri šio kompiuterio matavimai. Nieko nepakeista."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "To pakanka, todėl „Apžvalga“ nerodo savo įspėjimo."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Tai mažiau, todėl „Apžvalga“ rodo šį įspėjimą:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Programinės aparatinės įrangos naujinimo priemonė nesulaiko jokio naujinimo dėl vietos, todėl „Atnaujinti programinę aparatinę įrangą“ nerodo savo įspėjimo. USB atmintinės vietos patikra įspėja, kai yra mažiau nei {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Programinės aparatinės įrangos naujinimo priemonė sako, kad saugiosios įkrovos naujinimas netelpa: jam reikia {needed}, o turima {free}. Todėl „Atnaujinti programinę aparatinę įrangą“ rodo šį įspėjimą:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Paleidimo skaidinys čia neprijungtas, todėl jo išmatuoti negalima."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Šio kompiuterio programinė aparatinė įranga nenurodo, kiek vietos turi jos atmintis, todėl nėra ko matuoti. Vietos patikra ir „Atnaujinti programinę aparatinę įrangą“ taip pat nerodo jos skaičiaus."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Šios paleisties žurnale nematyti nepavykusio automatinio atrakinimo (arba jo nepavyksta perskaityti)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Šios paleisties žurnale matyti, kad prireikė disko slaptažodžio."

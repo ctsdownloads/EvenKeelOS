@@ -23,6 +23,13 @@ Nothing touches the disk until you install.
 3. **Welcome window:** it checks the computer first, under **Will this computer work?**. Each part gets a green
    tick (fine), an amber warning (works with limits) or a red mark (won't work), with what to do:
    - **Start mode:** the stick must start in UEFI mode, not old BIOS (legacy) mode. Secure Boot on or off is fine.
+   - **Firmware storage:** the free room in the computer's own firmware storage chip, read the same way the firmware
+     updater reads it later (`df -B1000 /sys/firmware/efi/efivars` shows the same, in kB). Secure Boot security updates
+     have needed up to 30.7 kB, so less than 32.8 kB is a warning: before
+     installing, restore the factory Secure Boot keys in the BIOS (and, where offered, allow Microsoft's third-party
+     certificate), then start the stick again. To see the warning on any computer, pick **EvenKeelOS Live (test:
+     full firmware storage)** in the stick's start menu: it pretends only 8.2 kB are free. Firmware that can't tell
+     its free room gets no line.
    - **Disk:** a disk inside the computer, 20 GB or more. If the BIOS's RAID setting (Intel RST) hides it, it says
      to set the storage mode to AHCI in the BIOS. The installer's Disk step says the same.
    - **Wi-Fi:** a wireless chip with no driver, or a Broadcom chip whose driver or firmware can't be included, is
@@ -40,7 +47,9 @@ Nothing touches the disk until you install.
    and time, disk, encryption, accounts, the computer's name, **Coming from
    Windows** or **I already use Linux**, and the desktop layout (Standard, or
    Windows-style with a bottom bar and start menu), then shows a **Review**.
-   Click **Install**, then **Restart** when it's done.
+   Click **Install**, then **Restart** when it's done. The disk gets a 600 MB partition for the firmware's start
+   files (EFI), a 2 GB boot partition for the kernels (`/boot`, as Fedora makes it since Fedora 43), and the rest
+   for the system and your files.
    - **Coming from Windows** picks the Windows-style layout and opens **New to EvenKeelOS?** at login. **I already
      use Linux** picks the Standard layout and doesn't open it (it's still in Wheelhouse, Get help). The layout
      step after it can still pick the other layout. Both get the setup checklist.

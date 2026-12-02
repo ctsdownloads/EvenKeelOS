@@ -7,13 +7,6 @@ import evenkeel_os_health as health
 MAKER_AND_ID = "8086:1234"
 
 
-@pytest.fixture
-def computer(monkeypatch, tmp_path):
-    """A made-up computer: the health code looks for its files under tmp_path."""
-    monkeypatch.setattr(health, "ROOT", tmp_path)
-    return tmp_path
-
-
 def put(computer, path, text=""):
     target = computer / path.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -179,3 +172,16 @@ def test_a_driver_test_blocks_the_modules_and_keeps_the_owners_own_blocks(saved,
     monkeypatch.setattr(health, "loadable", lambda module: module != "built_in")
     put(computer, "/proc/cmdline", "quiet module_blacklist=nouveau,snd_usb root=/x\n")
     assert health.test_args("sound") == ["module_blacklist=nouveau,snd_usb,snd_hda_codec,snd_hda_intel"]
+
+
+@pytest.mark.parametrize(("answer", "failed"), [
+    ((0, "Failed to activate with TPM2: Operation not permitted\n"), True),
+    ((0, "Falling back to traditional unlocking.\n".lower()), True),
+    ((0, "Unlocked with the TPM2.\n"), False),
+    ((1, "Failed to activate with TPM2\n"), False),
+])
+def test_disk_unlock_failed_only_when_the_journal_says_so(monkeypatch, answer, failed):
+    asked = []
+    monkeypatch.setattr(health, "command_output", lambda cmd: asked.append(cmd) or answer)
+    assert health.disk_unlock_failed() is failed
+    assert asked == [["journalctl", "-b", "-o", "cat", "--no-pager", "-t", "systemd-cryptsetup"]]

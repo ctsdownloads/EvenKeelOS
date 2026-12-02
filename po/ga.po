@@ -500,12 +500,8 @@ msgstr "Riarthóir: níl."
 msgid "Administrator: yes."
 msgstr "Riarthóir: tá."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Tar éis nuashonrú BIOS, d’fhéadfadh sé focal faire an diosca a iarraidh arís."
-" Cas air arís anseo."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Tar éis nuashonrú BIOS nó dochtearraí, d’fhéadfadh sé focal faire an diosca a iarraidh arís. Tar éis duit logáil isteach, cliceáil Socraigh arís é."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5980,15 +5976,8 @@ msgstr ""
 "Tá Díghlasáil an diosca go huathoibríoch casta as. Ón gcéad tosú eile, "
 "iarrann an ríomhaire focal faire an diosca arís."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Tá Díghlasáil an diosca go huathoibríoch casta air. Tar éis roinnt "
-"nuashonruithe dochtearraí, iarrann an ríomhaire focal faire an diosca uair "
-"amháin. Ansin cas air Díghlasáil an diosca go huathoibríoch arís in "
-"Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Tá Díghlasáil an diosca go huathoibríoch casta air. Tar éis roinnt nuashonruithe dochtearraí, iarrann an ríomhaire focal faire an diosca ag an gcéad tosú eile. Ansin tairgeann Wheelhouse díghlasáil uathoibríoch a shocrú arís."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9254,3 +9243,174 @@ msgstr "Athraíonn socrú nuair a ligeann tú uait a shleamhnán nó nuair a chl
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Oibríonn sleamhnáin agus cnaipí Webcam Control arís"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Níor oibrigh díghlasáil uathoibríoch an diosca ag an tosú seo, agus mar sin iarradh focal faire an diosca. Tarlaíonn sé sin tar éis nuashonrú slándála dochtearraí, nó tar éis athrú ar shocruithe Secure Boot sa BIOS.\n"
+"\n"
+"An socrófar arís é? Teastaíonn focal faire do dhiosca uair amháin uaidh."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Stop díghlasáil uathoibríoch an diosca ag obair"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Sula suiteálann tú, atosaigh isteach sa BIOS (go minic F2, F10, F12, Del nó Esc díreach tar éis é a chur ar siúl). Sna socruithe Secure Boot, roghnaigh an rogha a athchuireann na heochracha monarchan: Restore Factory Keys, Restore Secure Boot to Factory Settings nó Reset All Keys, ag brath ar an déantóir. Má tá rogha ann chun deimhniú tríú páirtí Microsoft a cheadú (Allow Microsoft 3rd Party UEFI CA, nó Enable Microsoft UEFI CA), cas air. Sábháil, agus ansin tosaigh an bata USB arís."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Scriosta. Atosaigh an ríomhaire, agus ansin rith Nuashonraigh dochtearraí arís: saorann an dochtearraí an spás agus é ag tosú."
+
+msgid "Deleting old crash reports."
+msgstr "Seantuarascálacha tuairteála á scriosadh."
+
+msgid "Firmware storage"
+msgstr "Stóras dochtearraí"
+
+msgid "Firmware storage full"
+msgstr "Stóras dochtearraí lán"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Má deir sé go bhfuil an stóras dochtearraí rólán, lean a chéimeanna. Tá an ríomhaire sábháilte le húsáid idir an dá linn."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Tá sé socraithe arís. Ón gcéad atosú eile, díghlasálann an diosca leis féin."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Féach ar na rabhaidh maidir le stóras dochtearraí lán, deighilt tosaithe lán agus díghlasáil diosca"
+
+msgid "Set it up again"
+msgstr "Socraigh arís é"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Díghlasáil uathoibríoch an diosca á socrú arís."
+
+msgid "Startup partition"
+msgstr "Deighilt tosaithe"
+
+msgid "Startup partition nearly full"
+msgstr "Deighilt tosaithe beagnach lán"
+
+msgid "Test warning messages"
+msgstr "Tástáil teachtaireachtaí rabhaidh"
+
+msgid "The startup partition has room for the next update."
+msgstr "Tá spás sa deighilt tosaithe don chéad nuashonrú eile."
+
+msgid "The startup partition is nearly full"
+msgstr "Tá an deighilt tosaithe beagnach lán"
+
+msgid "Those updates won't fit later."
+msgstr "Ní bheidh spás ag na nuashonruithe sin ar ball."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Tá Díghlasáil an diosca go huathoibríoch casta air, mar sin bí cinnte go bhfuil focal faire an diosca ar eolas agat ar dtús: tar éis na heochracha a athrú, iarrann an ríomhaire é ag an gcéad tosú eile. Ansin tairgeann Wheelhouse díghlasáil uathoibríoch a shocrú arís."
+
+msgid "Warning"
+msgstr "Rabhadh"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Tá tuarascálacha tuairteála a d’fhág córas Linux i stóras dochtearraí do ríomhaire. Tá sé sábháilte iad a scriosadh agus b’fhéidir go ndéanfadh sé go leor spáis. Teastaíonn d’fhocal faire."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "dochtearraí stóras firmware efivarfs nvram secure boot deighilt tosaithe tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Déan spás do chomhaid tosaithe agus do nuashonruithe Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Coinníonn an deighilt tosaithe eithní an chórais. Tá {free} saor inti, níos lú ná mar a theastaíonn ó leagan nua amháin ({needed}). Ansin caithfidh nuashonrú an leagan roimhe seo atá coinnithe do “Cealaigh an nuashonrú deireanach” a scriosadh chun spás a dhéanamh, agus d’fhéadfadh nuashonruithe níos déanaí stopadh de bheith suiteáilte.\n"
+"\n"
+"Tá sé {size} ar an ríomhaire seo. Má shuiteálann tú ó bhata USB EvenKeelOS is nuaí, déantar 2 GB de, rud a réitíonn é seo go buan; cúltacaigh do chuid comhad sula n-athshuiteálann tú. Tá do chuid comhad agus aipeanna sábháilte go dtí sin.\n"
+"\n"
+"Inis do do chúntóir."
+
+msgid "It has less room than one new version needs."
+msgstr "Tá níos lú spáis ann ná mar a theastaíonn ó leagan nua amháin."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Tá stóras dochtearraí do ríomhaire rólán do nuashonrú slándála Secure Boot: tá {free} saor ann, agus teastaíonn {needed} ón nuashonrú. Is teorainn de chuid sliseanna an ríomhaire féin é sin, ní de chuid EvenKeelOS, agus tá an ríomhaire sábháilte le húsáid.\n"
+"\n"
+"Chun spás a dhéanamh:\n"
+"1. Atosaigh isteach i socruithe an BIOS (Diosca agus tosú in Wheelhouse).\n"
+"2. Sna socruithe Secure Boot, roghnaigh an rogha a athchuireann na heochracha monarchan: Restore Factory Keys, Restore Secure Boot to Factory Settings nó Reset All Keys, ag brath ar an déantóir.\n"
+"3. Má tá rogha ann chun deimhniú tríú páirtí Microsoft a cheadú (Allow Microsoft 3rd Party UEFI CA, nó Enable Microsoft UEFI CA), cas air. Gan é, ní féidir le EvenKeelOS tosú agus Secure Boot casta air.\n"
+"4. Sábháil agus scoir, agus ansin rith Nuashonraigh dochtearraí arís.\n"
+"\n"
+"Má tá sé rólán fós ina dhiaidh sin, is é an chéad chéim eile ná nuashonrú BIOS ó dhéantóir an ríomhaire."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} saor. Teastaíonn {needed} ó nuashonruithe slándála Secure Boot."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Tomhaiste anois: tá díghlasáil uathoibríoch diosca múchta."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Tomhaiste anois: tá díghlasáil uathoibríoch diosca casta air."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Tomhaiste anois: is {size} í an deighilt tosaithe, agus tá {free} saor. Tógann leagan nua amháin (an eithne seo agus a comhaid tosaithe) {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Tomhaiste anois: tá {free} kB saor sa stóras dochtearraí."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Roghnaigh rabhadh chun fíortomhais an ríomhaire seo agus an rabhadh leo a fheiceáil. Ní athraíonn aon rud ar an ríomhaire."
+
+msgid "So the question doesn't show at login."
+msgstr "Ionas nach dtaispeánfar an cheist nuair a logálann tú isteach."
+
+msgid "So this question shows at your next login:"
+msgstr "Ionas go dtaispeánfar an cheist seo an chéad uair eile a logálann tú isteach:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Tástáil: fíortomhais ón ríomhaire seo. Níor athraíodh aon rud."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Is leor sin, mar sin ní thaispeánann Forléargas a rabhadh."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Is lú é sin, mar sin taispeánann Forléargas an rabhadh seo:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Níl an nuashonraitheoir dochtearraí ag coinneáil aon nuashonraithe siar de bharr easpa spáis, mar sin ní thaispeánann Nuashonraigh dochtearraí a rabhadh. Tugann an seiceáil spáis ar an gcuimhneán USB rabhadh faoi bhun {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Deir an nuashonraitheoir dochtearraí nach n-oireann nuashonrú Tosú Slán: tá {needed} de dhíth air agus tá {free} ann. Mar sin taispeánann Nuashonraigh dochtearraí an rabhadh seo:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Níl an deighilt tosaithe feistithe anseo, mar sin ní féidir í a thomhas."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Ní insíonn dochtearraí an ríomhaire seo cé mhéad spáis atá ina stóras, mar sin níl aon rud le tomhas. Ní thaispeánann an seiceáil spáis ná Nuashonraigh dochtearraí uimhir dó ach an oiread."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Ní léiríonn log an tosaithe seo aon díghlasáil uathoibríoch a theip (nó ní féidir é a léamh)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Léiríonn log an tosaithe seo go raibh focal faire an diosca ag teastáil."

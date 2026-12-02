@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-01 20:00+0000\n"
+"POT-Creation-Date: 2026-12-02 18:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -469,8 +469,8 @@ msgid "Administrator: yes."
 msgstr ""
 
 msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on "
-"again here."
+"After a BIOS or firmware update, it may ask for the disk password again. "
+"After you log in, click Set it up again."
 msgstr ""
 
 msgid ""
@@ -640,6 +640,17 @@ msgstr ""
 msgid "Automatic disk unlock"
 msgstr ""
 
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was "
+"asked. That happens after a firmware security update, or a change to the "
+"Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+
+msgid "Automatic disk unlock stopped working"
+msgstr ""
+
 msgid "Automatic rollback"
 msgstr ""
 
@@ -759,6 +770,17 @@ msgid "Bazaar is open. Close it when you're done looking."
 msgstr ""
 
 msgid "Bazaar, the app store (Flathub)"
+msgstr ""
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid ""
+"Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc "
+"right after turning on). In its Secure Boot settings, pick the option that "
+"restores the factory keys: Restore Factory Keys, Restore Secure Boot to "
+"Factory Settings or Reset All Keys, depending on the maker. If there's an "
+"option to allow Microsoft's third-party certificate (Allow Microsoft 3rd "
+"Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start "
+"the USB stick again."
 msgstr ""
 
 msgid ""
@@ -1278,8 +1300,16 @@ msgstr ""
 msgid "Delete the box"
 msgstr ""
 
+msgid ""
+"Deleted. Restart the computer, then run Update firmware again: the firmware "
+"frees the room while it starts."
+msgstr ""
+
 #, python-brace-format
 msgid "Deleting it frees about {size}."
+msgstr ""
+
+msgid "Deleting old crash reports."
 msgstr ""
 
 msgid "Deleting the settings."
@@ -1622,6 +1652,12 @@ msgid ""
 "Firmware is the software built into the computer's own parts, like the BIOS."
 msgstr ""
 
+msgid "Firmware storage"
+msgstr ""
+
+msgid "Firmware storage full"
+msgstr ""
+
 msgid "Firmware updated."
 msgstr ""
 
@@ -1925,6 +1961,11 @@ msgid ""
 "makes a file to send them."
 msgstr ""
 
+msgid ""
+"If it says the firmware storage is too full, follow its steps. The computer "
+"is safe to use meanwhile."
+msgstr ""
+
 msgid "If it started after an update, go back to the version from before it"
 msgstr ""
 
@@ -2196,6 +2237,9 @@ msgstr ""
 msgid "It goes in the {label} and updates with System Update."
 msgstr ""
 
+msgid "It has less room than one new version needs."
+msgstr ""
+
 msgid "It has no app of its own; other apps in the box use it."
 msgstr ""
 
@@ -2285,6 +2329,9 @@ msgid "It's in Wheelhouse if you want it again."
 msgstr ""
 
 msgid "It's on. From your next restart, the disk unlocks by itself."
+msgstr ""
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
 msgstr ""
 
 msgid ""
@@ -2494,6 +2541,22 @@ msgid "Matching tools"
 msgstr ""
 
 msgid "May"
+msgstr ""
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr ""
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Measured now: the startup partition is {size}, with {free} free. One new "
+"version (this kernel and its startup files) takes {needed}."
+msgstr ""
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
 msgstr ""
 
 msgid "Media codecs"
@@ -3200,6 +3263,11 @@ msgstr ""
 msgid "Pick a test, click Start the test, and type your password."
 msgstr ""
 
+msgid ""
+"Pick a warning to see this computer's real readings and the warning with "
+"them. Nothing on the computer changes."
+msgstr ""
+
 msgid "Pick an .exe or .msi to get its Linux version"
 msgstr ""
 
@@ -3800,6 +3868,11 @@ msgid ""
 "Security certificates that expired, expire within 30 days or were removed"
 msgstr ""
 
+msgid ""
+"See the warnings for full firmware storage, a full startup partition and "
+"disk unlock"
+msgstr ""
+
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr ""
 
@@ -3831,6 +3904,9 @@ msgstr ""
 msgid "Set it up"
 msgstr ""
 
+msgid "Set it up again"
+msgstr ""
+
 msgid "Set the time zone automatically, or pick a region, then a city."
 msgstr ""
 
@@ -3850,6 +3926,9 @@ msgid "Setting the earlier version to start next time."
 msgstr ""
 
 msgid "Setting the newer version to start next time."
+msgstr ""
+
+msgid "Setting up automatic disk unlock again."
 msgstr ""
 
 msgid "Setting up the new system"
@@ -3993,6 +4072,12 @@ msgstr ""
 
 #. Translators: Webcam Control, in the browser. Label of the buttons that pick how many frames a second the camera sends.
 msgid "Smoothness"
+msgstr ""
+
+msgid "So the question doesn't show at login."
+msgstr ""
+
+msgid "So this question shows at your next login:"
 msgstr ""
 
 msgid ""
@@ -4149,6 +4234,12 @@ msgstr ""
 msgid "Starts at login"
 msgstr ""
 
+msgid "Startup partition"
+msgstr ""
+
+msgid "Startup partition nearly full"
+msgstr ""
+
 msgid "Status"
 msgstr ""
 
@@ -4261,6 +4352,12 @@ msgstr ""
 msgid "Test automatic rollback"
 msgstr ""
 
+msgid "Test warning messages"
+msgstr ""
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr ""
+
 msgid "Text size"
 msgstr ""
 
@@ -4298,6 +4395,12 @@ msgstr ""
 msgid ""
 "That was the wrong disk password too many times, so it's locked for an hour. "
 "Nothing was changed. Try again after that."
+msgstr ""
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr ""
+
+msgid "That's less, so Overview shows this warning:"
 msgstr ""
 
 msgid ""
@@ -4554,6 +4657,19 @@ msgstr ""
 msgid "The firmware updater"
 msgstr ""
 
+#, python-brace-format
+msgid ""
+"The firmware updater isn't holding back any update for room, so Update "
+"firmware doesn't show its warning. The fit check on the USB stick warns "
+"below {needed}."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The firmware updater says a Secure Boot update doesn't fit: it needs "
+"{needed} and has {free}. So Update firmware shows this warning:"
+msgstr ""
+
 msgid ""
 "The first meeting asks whether to install Chrome or use your usual browser."
 msgstr ""
@@ -4772,6 +4888,29 @@ msgstr ""
 msgid ""
 "The start menu, windows, the menu at the end of the bar, notifications, "
 "screenshots and shortcuts"
+msgstr ""
+
+msgid "The startup partition has room for the next update."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less "
+"than one new version needs ({needed}). An update then has to drop the "
+"earlier version kept for Undo the last update to make room, and later "
+"updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick "
+"makes it 2 GB, which fixes this for good; back up your files before "
+"reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+
+msgid "The startup partition is nearly full"
+msgstr ""
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
 msgstr ""
 
 msgid "The sun doesn't set or rise here today, so it's dark until it rises."
@@ -5004,6 +5143,12 @@ msgstr ""
 msgid "This computer started the USB stick in old BIOS (legacy) mode."
 msgstr ""
 
+msgid ""
+"This computer's firmware doesn't say how much room its storage has, so "
+"there's nothing to measure. The fit check and Update firmware show no number "
+"for it either."
+msgstr ""
+
 #. Translators: {now} and {new} are phrases such as "the standard layout: a top bar and the logo menu".
 #, python-brace-format
 msgid ""
@@ -5087,6 +5232,13 @@ msgstr ""
 msgid "This start found these still broken, as the test expects:"
 msgstr ""
 
+msgid ""
+"This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr ""
+
+msgid "This start's log shows the disk password was needed."
+msgstr ""
+
 msgid "This system's EFI partition: %s (disk %s, partition %s)"
 msgstr ""
 
@@ -5106,6 +5258,9 @@ msgstr ""
 msgid ""
 "Those are file sharing ports: folders are shared only on Home networks, in "
 "Shared folders."
+msgstr ""
+
+msgid "Those updates won't fit later."
 msgstr ""
 
 msgid "Thunderbolt or USB4 ports"
@@ -5359,9 +5514,15 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Unlock disk automatically is on, so make sure you know your disk password "
+"first: after the keys change, the computer asks for it at the next start. "
+"Wheelhouse then offers to set up automatic unlock again."
+msgstr ""
+
+msgid ""
 "Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on "
-"again in Wheelhouse."
+"asks for the disk password at the next start. Wheelhouse then offers to set "
+"up automatic unlock again."
 msgstr ""
 
 msgid ""
@@ -5600,6 +5761,9 @@ msgstr ""
 
 #. Translators: Webcam Control, in the browser. Camera setting (color temperature): from warmer (more orange) to cooler (more blue).
 msgid "Warmth"
+msgstr ""
+
+msgid "Warning"
 msgstr ""
 
 msgid "Weak"
@@ -5966,6 +6130,32 @@ msgid ""
 msgstr ""
 
 msgid "Your computer's firmware is up to date."
+msgstr ""
+
+msgid ""
+"Your computer's firmware storage holds crash reports left by a Linux system. "
+"Deleting them is safe and may make enough room. Needs your password."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security "
+"update: it has {free} free, and the update needs {needed}. That's a limit of "
+"the computer's own chip, not of EvenKeelOS, and the computer is safe to "
+"use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory "
+"keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset "
+"All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow "
+"Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. "
+"Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker "
+"is the next step."
 msgstr ""
 
 msgid ""
@@ -6342,6 +6532,9 @@ msgid "finding files fast"
 msgstr ""
 
 msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
+msgstr ""
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
 msgstr ""
 
 msgid ""
@@ -7065,6 +7258,10 @@ msgstr ""
 msgid ""
 "{filename} is {title}. It's installed from {maker}'s own download source "
 "instead of the file, so it keeps updating."
+msgstr ""
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
 msgstr ""
 
 #, python-brace-format
@@ -8045,4 +8242,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
 msgstr ""

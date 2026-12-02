@@ -74,9 +74,11 @@ command -v ujust >/dev/null || fail 'ujust is missing'
 # The shell tools show their words through gettext, in the person's language (domain evenkeel-os).
 dnf5 -y install /usr/bin/gettext /usr/bin/msgfmt
 command -v gettext >/dev/null || fail "gettext is missing: the shell tools can't show their words"
-# Shared modules: windows and notices, network places, and what works on this computer (system versions too).
-install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py
-python3 -I -c 'import sys; sys.path.insert(0, "/usr/lib/evenkeel-os"); import evenkeel_os_ui, evenkeel_os_health' \
+# Shared modules: windows and notices, network places, what works on this computer, and room for starting it.
+install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py \
+  /ctx/evenkeel_os_bootspace.py
+python3 -I -c 'import sys; sys.path.insert(0, "/usr/lib/evenkeel-os")
+import evenkeel_os_ui, evenkeel_os_health, evenkeel_os_bootspace' \
   || fail "the shared modules do not load"
 # Started from Wheelhouse, a tool's windows show inside it through evenkeel-os-dialog.
 install -Dm755 /ctx/evenkeel-os-dialog /usr/libexec/evenkeel-os-dialog
@@ -185,7 +187,7 @@ install -Dm644 /dev/null /usr/share/evenkeel-os/changes.txt
 # Microphones start at 50%; fail if WirePlumber drops the setting.
 install -Dm644 /ctx/60-evenkeel-os-mic.conf /usr/share/wireplumber/wireplumber.conf.d/60-evenkeel-os-mic.conf
 grep -q 'device.routes.default-source-volume' /usr/share/wireplumber/wireplumber.conf || fail "WirePlumber no longer has device.routes.default-source-volume"
-for c in fwupdmgr systemd-cryptenroll cryptsetup flatpak podman gnome-control-center; do command -v "$c" >/dev/null || fail "Wheelhouse needs $c"; done
+for c in fwupdmgr systemd-cryptenroll cryptsetup chattr flatpak podman gnome-control-center; do command -v "$c" >/dev/null || fail "Wheelhouse needs $c"; done
 install -Dm644 /ctx/evenkeel-os-install-package.desktop /usr/share/applications/evenkeel-os-install-package.desktop
 install -Dm644 /ctx/evenkeel-os-windows-program.desktop /usr/share/applications/evenkeel-os-windows-program.desktop
 install -Dm644 /ctx/evenkeel-os-zoom-link.desktop /usr/share/applications/evenkeel-os-zoom-link.desktop

@@ -45,6 +45,7 @@ def dated_by_name(monkeypatch):
 
 REFRESH = ["fwupdmgr", "refresh", "--force", "--no-remote-check", "--no-metadata-check", "--no-unreported-check"]
 UPDATES = ["fwupdmgr", "get-updates", "--json", "--no-unreported-check", "--no-metadata-check"]
+DEVICES = ["fwupdmgr", "get-devices", "--json"]
 DOCK = {"Devices": [{"Name": "Dock", "Version": "1.0", "Releases": [{"Version": "2.0"}]}, {}]}
 
 
@@ -79,6 +80,7 @@ def test_firmware_lines_are_empty_when_nothing_is_to_do(commands, screen):
 
 def test_firmware_says_it_is_up_to_date(commands, screen):
     screen.codes = [0]
+    commands.answer(*DEVICES, stdout="{}")
     commands.answer(*UPDATES, stdout="{}")
     assert tools.firmware() == 0
     assert screen.said == [("info", "Your computer's firmware is up to date.", "Update firmware")]
@@ -99,7 +101,7 @@ def test_firmware_asks_with_the_devices_and_a_note_about_disk_unlock(screen, mon
     unlock_on.write_text("")
     monkeypatch.setattr(tools, "DISK_UNLOCK_ON", unlock_on)
     assert tools.firmware_update_accepted([], "w")
-    assert screen.asked[1][0].endswith("Then turn Unlock disk automatically on again in Wheelhouse.")
+    assert screen.asked[1][0].endswith("Wheelhouse then offers to set up automatic unlock again.")
     assert not tools.firmware_update_accepted([], "w")
     assert screen.asked[2][1:] == ("Update", None, None, "w")
 
@@ -107,6 +109,7 @@ def test_firmware_asks_with_the_devices_and_a_note_about_disk_unlock(screen, mon
 def test_firmware_stops_when_the_update_is_not_wanted(commands, screen):
     screen.codes = [0]
     screen.answers = [None]
+    commands.answer(*DEVICES, stdout="{}")
     commands.answer(*UPDATES, stdout=json.dumps(DOCK))
     assert tools.firmware() == 1
     assert [job[0] for job in screen.jobs] == ["Checking for firmware updates."]
@@ -115,6 +118,7 @@ def test_firmware_stops_when_the_update_is_not_wanted(commands, screen):
 def test_firmware_updates_and_offers_a_restart(commands, screen):
     screen.codes = [0, 0]
     screen.answers = ["ok"]
+    commands.answer(*DEVICES, stdout="{}")
     commands.answer(*UPDATES, stdout=json.dumps(DOCK))
     assert tools.firmware() == 0
     assert screen.jobs[1][1][:3] == ["fwupdmgr", "update", "--assume-yes"]
@@ -945,7 +949,8 @@ def commands_line(monkeypatch):
     called = []
     monkeypatch.setattr(tools, "GUI", False)
     monkeypatch.setattr(tools.ui, "TITLE", "Wheelhouse")
-    for name in ("setup_checklist", "guide_at_login", "rolled_back_note", "settings_note", "restart_question"):
+    for name in ("setup_checklist", "guide_at_login", "rolled_back_note", "settings_note", "unlock_note",
+                 "restart_question"):
         monkeypatch.setattr(tools, name, lambda *args, job=name, **kw: called.append((job, args, kw)) or job)
     monkeypatch.setattr(tools, "TOOLS", [("alpha", "Alpha tool", "Does alpha", lambda: "alpha ran"),
                                          ("beta", "Beta tool", "Does beta", lambda: "beta ran")])
@@ -971,12 +976,10 @@ def test_run_command_starts_the_guide_at_login(commands_line):
 LARGER_NOTE = 2
 
 
-def test_run_command_gives_the_larger_of_the_two_notes(commands_line, monkeypatch):
-    monkeypatch.setattr(tools, "rolled_back_note", lambda: 1)
-    monkeypatch.setattr(tools, "settings_note", lambda: LARGER_NOTE)
-    assert tools.run_command(["rolled-back", "--at-login"]) == LARGER_NOTE
-    monkeypatch.setattr(tools, "rolled_back_note", lambda: LARGER_NOTE)
-    monkeypatch.setattr(tools, "settings_note", lambda: 1)
+@pytest.mark.parametrize("larger", ["rolled_back_note", "settings_note", "unlock_note"])
+def test_run_command_gives_the_largest_of_the_notes(commands_line, monkeypatch, larger):
+    for name in ("rolled_back_note", "settings_note", "unlock_note"):
+        monkeypatch.setattr(tools, name, lambda name=name: LARGER_NOTE if name == larger else 0)
     assert tools.run_command(["rolled-back", "--at-login"]) == LARGER_NOTE
 
 
@@ -1096,3 +1099,249 @@ def test_the_checklist_lists_webcam_control_and_runs_it_last(monkeypatch, screen
     assert "3. How to get apps\n4. Webcam Control, for meetings in the browser\n\n" in screen.asked[0][0]
     assert ran == [(step, "Setup checklist") for step in ("codecs_step", "disk_step", "apps_step", "webcam_step")]
     assert screen.said == [("info", "Setup is done. It's in Wheelhouse if you want it again.", "Setup checklist")]
+
+
+# full firmware storage, the startup partition and disk unlock after a Secure Boot change
+
+FULL = ('{"Devices": [{"Name": "UEFI dbx", '
+        '"UpdateError": "Not enough efivarfs space, requested 30.7 kB and got 8.6 kB"}]}')
+REPORT = "dump-type0-1-1-1700000000-C-cfc8fc79-be2e-4ddc-97f0-9f98bfe298a0"
+DELETE = ["pkexec", tools.ADMIN, "crash-reports", "delete"]
+
+
+@pytest.mark.parametrize(("answer", "blocked"), [
+    ({"stdout": FULL}, ("30.7 kB", "8.6 kB")), ({"stdout": "{}"}, None), ({"returncode": 1, "stdout": FULL}, None),
+    ({"error": OSError("no fwupdmgr")}, None)])
+def test_firmware_storage_is_blocked_only_when_fwupd_says_so(commands, answer, blocked):
+    commands.answer(*DEVICES, **answer)
+    assert tools.firmware_storage_blocked() == blocked
+
+
+def test_the_full_firmware_storage_steps_name_fwupds_numbers_and_the_factory_keys():
+    text = tools.firmware_full_text("30.7 kB", "8.6 kB", False)
+    assert text.startswith("Your computer's firmware storage is too full for a Secure Boot security update: it "
+                           "has 8.6 kB free, and the update needs 30.7 kB.")
+    assert "Restore Factory Keys" in text and "Allow Microsoft 3rd Party UEFI CA" in text
+    assert "disk password" not in text
+    assert tools.firmware_full_text("1 kB", "0 bytes", True).endswith(
+        "Wheelhouse then offers to set up automatic unlock again.")
+
+
+@pytest.fixture
+def full_storage(monkeypatch, tmp_path):
+    """Firmware storage with 8 KB free and disk unlock off; crash reports are added by the test."""
+    reports = []
+    monkeypatch.setattr(tools.bootspace, "crash_reports", lambda: reports)
+    monkeypatch.setattr(tools, "DISK_UNLOCK_ON", tmp_path / "disk-unlock-on")
+    return reports
+
+
+def test_full_firmware_storage_without_crash_reports_gives_the_steps(full_storage, screen):
+    tools.firmware_storage_full("30.7 kB", "8.6 kB", "w")
+    assert screen.asked == []
+    assert screen.said == [("warning", tools.firmware_full_text("30.7 kB", "8.6 kB", False), "w")]
+
+
+def test_full_firmware_storage_offers_to_delete_crash_reports_first(full_storage, screen):
+    full_storage += [REPORT, REPORT]
+    screen.answers = ["ok"]
+    tools.firmware_storage_full("30.7 kB", "8.6 kB", "w")
+    assert screen.asked[0][0].startswith("Your computer's firmware storage holds crash reports left by a Linux")
+    assert screen.jobs == [("Deleting old crash reports.", DELETE, None, "w")]
+    assert screen.said == [("info", "Deleted. Restart the computer, then run Update firmware again: the firmware "
+                                    "frees the room while it starts.", "w")]
+
+
+def test_crash_reports_that_are_kept_or_not_deleted_leave_the_steps(full_storage, screen):
+    full_storage.append(REPORT)
+    screen.answers = [None, "ok"]
+    tools.firmware_storage_full("30.7 kB", "8.6 kB", "w")
+    assert screen.asked[0][1] == "Delete"
+    assert screen.jobs == []
+    screen.codes = [126]
+    tools.firmware_storage_full("30.7 kB", "8.6 kB", "w")
+    assert [kind for kind, _text, _title in screen.said] == ["warning", "warning", "warning"]
+    assert screen.said[1][1] == "The administrator password wasn't given, so nothing was changed."
+
+
+def test_firmware_says_how_to_make_room_instead_of_up_to_date(commands, screen, monkeypatch):
+    screen.codes = [0]
+    commands.answer(*UPDATES, returncode=tools.FWUPD_NOTHING_TO_DO)
+    monkeypatch.setattr(tools, "firmware_storage_blocked", lambda: ("30.7 kB", "8.6 kB"))
+    shown = []
+    monkeypatch.setattr(tools, "firmware_storage_full", lambda *args: shown.append(args))
+    assert tools.firmware() == 0
+    assert shown == [("30.7 kB", "8.6 kB", "Update firmware")]
+    assert screen.said == []
+
+
+def test_firmware_still_offers_the_other_updates_when_storage_is_full(commands, screen, monkeypatch):
+    screen.codes = [0]
+    screen.answers = [None]
+    commands.answer(*UPDATES, stdout=json.dumps(DOCK))
+    monkeypatch.setattr(tools, "firmware_storage_blocked", lambda: ("30.7 kB", "8.6 kB"))
+    shown = []
+    monkeypatch.setattr(tools, "firmware_storage_full", lambda *args: shown.append(args))
+    assert tools.firmware() == 1
+    assert shown == [("30.7 kB", "8.6 kB", "Update firmware")]
+    assert screen.asked[0][0].startswith("Firmware updates are available for:")
+
+
+@pytest.fixture
+def unlock_failed(disk, monkeypatch, tmp_path):
+    disk.write_text("")
+    monkeypatch.setattr(health, "disk_unlock_failed", lambda: True)
+    monkeypatch.setattr(health, "UNLOCK_SET_UP_NOW", str(tmp_path / "set-up-now"))
+    return disk
+
+
+def test_no_unlock_question_once_it_was_set_up_again_since_this_start(unlock_failed, screen):
+    (unlock_failed.parent / "set-up-now").write_text("")
+    assert tools.unlock_note() == 0
+    assert screen.asked == []
+
+
+def test_no_unlock_question_when_unlock_is_off_or_worked(disk, screen, monkeypatch):
+    monkeypatch.setattr(health, "disk_unlock_failed", lambda: True)
+    assert tools.unlock_note() == 0
+    disk.write_text("")
+    monkeypatch.setattr(health, "disk_unlock_failed", lambda: False)
+    assert tools.unlock_note() == 0
+    assert screen.asked == []
+
+
+def test_unlock_question_sets_it_up_again_with_the_disk_password(unlock_failed, screen):
+    assert unlock_failed.exists()
+    screen.answers = ["ok"]
+    assert tools.unlock_note() == 0
+    assert screen.asked[0] == (tools._(tools.UNLOCK_FAILED), "Set it up again", "Not now", None,
+                               "Unlock disk automatically")
+    assert screen.jobs == [("Setting up automatic disk unlock again.", ["pkexec", tools.SAFE, "disk-unlock", "on"],
+                            "secret", "Unlock disk automatically")]
+    assert screen.said == [("info", "It's set up again. From your next restart, the disk unlocks by itself.",
+                            "Unlock disk automatically")]
+
+
+def test_unlock_question_needs_the_answer_and_the_password(unlock_failed, screen):
+    assert unlock_failed.exists()
+    screen.answers = [None, "ok"]
+    screen.passwords = [""]
+    assert tools.unlock_note() == 1
+    assert tools.unlock_note() == 1
+    assert screen.jobs == []
+
+
+def test_boot_space_says_when_there_is_room(screen, monkeypatch):
+    monkeypatch.setattr(tools.bootspace, "boot_low", lambda: None)
+    assert tools.boot_space() == 0
+    assert screen.said == [("info", "The startup partition has room for the next update.", "Startup partition")]
+
+
+ROOM = (150 * tools.BYTES_PER_MB, 268 * tools.BYTES_PER_MB, 1000 * tools.BYTES_PER_MB)
+
+
+def test_boot_space_warns_with_the_sizes(screen, monkeypatch):
+    monkeypatch.setattr(tools.bootspace, "boot_low", lambda: ROOM)
+    assert tools.boot_space() == 0
+    ((kind, text, title),) = screen.said
+    assert (kind, title) == ("warning", "Startup partition")
+    assert "It has 150.0 MB free, less than one new version needs (268.0 MB)" in text
+    assert "It's 1000.0 MB on this computer." in text
+
+
+@pytest.mark.parametrize(("pick", "test"), [(0, "firmware_test"), (1, "boot_test"), (2, "unlock_test")])
+def test_each_test_message_shows_the_real_readings_and_changes_nothing(screen, monkeypatch, pick, test):
+    monkeypatch.setattr(tools, test, lambda *_w: "readings")
+    screen.picks = [pick]
+    assert tools.test_messages() == 0
+    assert screen.said == [("warning", "Test: real readings from this computer. Nothing was changed.\n\nreadings",
+                            "Test warning messages")]
+    assert screen.jobs == []
+    assert len(screen.picked[0][2]) == len(tools.TEST_MESSAGES)
+
+
+def firmware_now(monkeypatch, tmp_path, blocked=None):
+    """12,345 bytes free in the firmware storage, disk unlock off, and what fwupd holds back."""
+    monkeypatch.setattr(tools, "DISK_UNLOCK_ON", tmp_path / "disk-unlock-on")
+    monkeypatch.setattr(tools.bootspace, "firmware_free", lambda: 12_345)
+    monkeypatch.setattr(tools, "firmware_storage_blocked", lambda: blocked)
+
+
+def test_the_firmware_test_checks_for_updates_then_says_nothing_is_held_back(monkeypatch, tmp_path, screen):
+    firmware_now(monkeypatch, tmp_path)
+    assert tools.firmware_test("w") == ("Measured now: 12.3 kB free in the firmware storage.\n\nThe firmware updater "
+                                        "isn't holding back any update for room, so Update firmware doesn't show its "
+                                        "warning. The fit check on the USB stick warns below 32.8 kB.")
+    assert screen.jobs == [("Checking for firmware updates.", tools.FWUPD_REFRESH, None, "w")]
+
+
+def test_the_firmware_test_shows_the_warning_with_fwupds_numbers(monkeypatch, tmp_path, screen):
+    firmware_now(monkeypatch, tmp_path, ("30.7 kB", "8.6 kB"))
+    found, said, warning = tools.firmware_test("w").split("\n\n", 2)
+    assert said == ("The firmware updater says a Secure Boot update doesn't fit: it needs 30.7 kB and has 8.6 kB. So "
+                    "Update firmware shows this warning:")
+    assert warning == tools.firmware_full_text("30.7 kB", "8.6 kB", False)
+
+
+def test_the_firmware_test_stops_when_updates_cannot_be_checked(monkeypatch, tmp_path, screen):
+    firmware_now(monkeypatch, tmp_path)
+    screen.codes = [1]
+    assert tools.firmware_test("w") == ("Couldn't check for firmware updates. Check your internet connection and try "
+                                        "again.")
+
+
+def test_the_firmware_test_says_when_the_firmware_gives_no_number(monkeypatch):
+    monkeypatch.setattr(tools.bootspace, "firmware_free", lambda: None)
+    assert tools.firmware_test("w").startswith("This computer's firmware doesn't say how much room")
+
+
+def test_the_boot_test_shows_the_measured_partition_and_the_warning_when_it_shows(monkeypatch):
+    monkeypatch.setattr(tools.bootspace, "boot_room", lambda: (267_300_000, 267_800_000, ROOM[2]))
+    found, said, warning = tools.boot_test().split("\n\n", 2)
+    assert found == ("Measured now: the startup partition is 1000.0 MB, with 267.3 MB free. One new version (this "
+                     "kernel and its startup files) takes 267.8 MB.")
+    assert said == "That's less, so Overview shows this warning:"
+    assert warning.startswith("The startup partition holds the system's kernels. It has 267.3 MB free")
+
+
+def test_the_boot_test_with_enough_room_shows_no_warning(monkeypatch):
+    monkeypatch.setattr(tools.bootspace, "boot_room", lambda: (900 * tools.BYTES_PER_MB, *ROOM[1:]))
+    assert tools.boot_test().endswith("\n\nThat's enough, so Overview doesn't show its warning.")
+
+
+def test_the_boot_test_says_when_it_cannot_measure(monkeypatch):
+    monkeypatch.setattr(tools.bootspace, "boot_room", lambda: None)
+    assert tools.boot_test() == "The startup partition isn't mounted here, so it can't be measured."
+
+
+@pytest.mark.parametrize(("case", "shows"), [
+    ((True, True, False), True), ((True, True, True), False), ((True, False, False), False),
+    ((False, True, False), False)])
+def test_the_unlock_test_reads_the_switch_and_this_starts_log(monkeypatch, tmp_path, case, shows):
+    on, failed, set_up = case
+    unlock_on, set_up_now = tmp_path / "disk-unlock-on", tmp_path / "set-up-now"
+    if on:
+        unlock_on.write_text("")
+    if set_up:
+        set_up_now.write_text("")
+    monkeypatch.setattr(tools, "DISK_UNLOCK_ON", unlock_on)
+    monkeypatch.setattr(health, "UNLOCK_SET_UP_NOW", str(set_up_now))
+    monkeypatch.setattr(health, "disk_unlock_failed", lambda: failed)
+    found, verdict, *question = tools.unlock_test().split("\n\n", 2)
+    assert found.startswith("Measured now: automatic disk unlock is " + ("on." if on else "off."))
+    assert ("needed." if failed else "(or it can't be read).") in found
+    assert verdict == ("So this question shows at your next login:" if shows else
+                       "So the question doesn't show at login.")
+    assert [q.startswith("Automatic disk unlock didn't work at this start") for q in question] == [True] * shows
+
+
+def test_test_messages_can_be_closed(screen):
+    screen.picks = [None]
+    assert tools.test_messages() == 1
+    assert screen.said == []
+
+
+def test_the_startup_partition_command_is_known(monkeypatch):
+    monkeypatch.setattr(tools, "boot_space", lambda: "boot space ran")
+    monkeypatch.setattr(tools, "UNLISTED_TOOLS", [("boot-space", "Startup partition", "", tools.boot_space)])
+    assert tools.run_command(["boot-space"]) == "boot space ran"

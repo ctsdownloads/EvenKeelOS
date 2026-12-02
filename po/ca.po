@@ -485,12 +485,8 @@ msgstr "Administrador: no."
 msgid "Administrator: yes."
 msgstr "Administrador: sí."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Després d'una actualització del BIOS, és possible que torni a demanar la "
-"contrasenya del disc. Torneu-lo a activar aquí."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Després d'una actualització del BIOS o del microprogramari, és possible que torni a demanar la contrasenya del disc. Quan hàgiu iniciat la sessió, feu clic a «Torna-ho a configurar»."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5917,15 +5913,8 @@ msgstr ""
 "«Desbloqueja el disc automàticament» està desactivat. A partir del proper "
 "inici, l'ordinador torna a demanar la contrasenya del disc."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"«Desbloqueja el disc automàticament» està activat. Després d'algunes "
-"actualitzacions del microprogramari, l'ordinador demana la contrasenya del "
-"disc una vegada. Llavors torneu a activar «Desbloqueja el disc "
-"automàticament» a Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«Desbloqueja el disc automàticament» està activat. Després d'algunes actualitzacions del microprogramari, l'ordinador demana la contrasenya del disc en el proper inici. Llavors Wheelhouse oferirà tornar a configurar el desbloqueig automàtic."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9201,3 +9190,174 @@ msgstr "Un paràmetre canvia quan deixes anar el seu control lliscant o hi cliqu
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Els lliscadors i els botons de Webcam Control tornen a funcionar"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"El desbloqueig automàtic del disc no ha funcionat en aquest inici, per això s'ha demanat la contrasenya del disc. Passa després d'una actualització de seguretat del microprogramari o d'un canvi de la configuració de Secure Boot al BIOS.\n"
+"\n"
+"Voleu tornar-ho a configurar? Necessita la contrasenya del disc una vegada."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "El desbloqueig automàtic del disc ha deixat de funcionar"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Abans d'instal·lar, reinicieu al BIOS (sovint amb F2, F10, F12, Del o Esc just després d'encendre l'ordinador). A la configuració de Secure Boot, trieu l'opció que restaura les claus de fàbrica: Restore Factory Keys, Restore Secure Boot to Factory Settings o Reset All Keys, segons el fabricant. Si hi ha una opció per permetre el certificat de tercers de Microsoft (Allow Microsoft 3rd Party UEFI CA o Enable Microsoft UEFI CA), activeu-la. Deseu els canvis i torneu a arrencar la memòria USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Suprimit. Reinicieu l'ordinador i després executeu Actualitza el microprogramari una altra vegada: el microprogramari allibera l'espai mentre arrenca."
+
+msgid "Deleting old crash reports."
+msgstr "S'estan suprimint els informes d'error antics."
+
+msgid "Firmware storage"
+msgstr "Emmagatzematge del microprogramari"
+
+msgid "Firmware storage full"
+msgstr "Emmagatzematge del microprogramari ple"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Si diu que l'emmagatzematge del microprogramari està massa ple, seguiu-ne els passos. Mentrestant, l'ordinador es pot utilitzar amb seguretat."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "S'ha tornat a configurar. A partir del proper reinici, el disc es desbloquejarà sol."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Consulteu els avisos d'emmagatzematge del microprogramari ple, de partició d'arrencada plena i de desbloqueig del disc"
+
+msgid "Set it up again"
+msgstr "Torna-ho a configurar"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "S'està tornant a configurar el desbloqueig automàtic del disc."
+
+msgid "Startup partition"
+msgstr "Partició d'arrencada"
+
+msgid "Startup partition nearly full"
+msgstr "Partició d'arrencada gairebé plena"
+
+msgid "Test warning messages"
+msgstr "Prova els missatges d'avís"
+
+msgid "The startup partition has room for the next update."
+msgstr "La partició d'arrencada té espai per a la propera actualització."
+
+msgid "The startup partition is nearly full"
+msgstr "La partició d'arrencada està gairebé plena"
+
+msgid "Those updates won't fit later."
+msgstr "Aquestes actualitzacions no hi cabran més endavant."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«Desbloqueja el disc automàticament» està activat, així que assegureu-vos primer de saber la contrasenya del disc: quan canviïn les claus, l'ordinador la demanarà en el proper inici. Llavors Wheelhouse oferirà tornar a configurar el desbloqueig automàtic."
+
+msgid "Warning"
+msgstr "Avís"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "L'emmagatzematge del microprogramari de l'ordinador conté informes d'error deixats per un sistema Linux. Suprimir-los és segur i pot alliberar prou espai. Necessita la contrasenya."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "microprogramari firmware emmagatzematge efivarfs nvram secure boot partició arrencada tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Fer espai per als fitxers d'arrencada i les actualitzacions de Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"La partició d'arrencada conté els nuclis del sistema. Té {free} lliures, menys del que necessita una versió nova ({needed}). Llavors una actualització ha d'eliminar la versió anterior conservada per a Desfés l'última actualització per fer lloc, i les actualitzacions posteriors podrien deixar d'instal·lar-se.\n"
+"\n"
+"A aquest ordinador fa {size}. Si instal·leu des d'una memòria USB d'EvenKeelOS més recent, passa a fer 2 GB, cosa que ho soluciona definitivament; feu una còpia de seguretat dels fitxers abans de reinstal·lar. Fins llavors, els fitxers i les aplicacions estan segurs.\n"
+"\n"
+"Aviseu el vostre ajudant."
+
+msgid "It has less room than one new version needs."
+msgstr "Té menys espai del que necessita una versió nova."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"L'emmagatzematge del microprogramari de l'ordinador està massa ple per a una actualització de seguretat de Secure Boot: té {free} lliures, i l'actualització en necessita {needed}. És un límit del xip de l'ordinador, no d'EvenKeelOS, i l'ordinador es pot utilitzar amb seguretat.\n"
+"\n"
+"Per fer espai:\n"
+"1. Reinicieu per accedir a la configuració del BIOS (Disc i arrencada a Wheelhouse).\n"
+"2. A la configuració de Secure Boot, trieu l'opció que restaura les claus de fàbrica: Restore Factory Keys, Restore Secure Boot to Factory Settings o Reset All Keys, segons el fabricant.\n"
+"3. Si hi ha una opció per permetre el certificat de tercers de Microsoft (Allow Microsoft 3rd Party UEFI CA o Enable Microsoft UEFI CA), activeu-la. Sense aquesta opció, EvenKeelOS no pot arrencar amb Secure Boot activat.\n"
+"4. Deseu els canvis i sortiu, i després executeu Actualitza el microprogramari una altra vegada.\n"
+"\n"
+"Si després encara està massa ple, el pas següent és una actualització del BIOS del fabricant de l'ordinador."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} lliures. Les actualitzacions de seguretat de Secure Boot en necessiten {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Mesurat ara: el desbloqueig automàtic del disc està desactivat."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Mesurat ara: el desbloqueig automàtic del disc està activat."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Mesurat ara: la partició d'arrencada fa {size}, amb {free} lliures. Una versió nova (aquest nucli i els seus fitxers d'arrencada) n'ocupa {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Mesurat ara: {free} kB lliures a l'emmagatzematge del microprogramari."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Trieu un avís per veure les mesures reals d'aquest ordinador i l'avís amb elles. No canvia res a l'ordinador."
+
+msgid "So the question doesn't show at login."
+msgstr "Perquè la pregunta no es mostri en iniciar la sessió."
+
+msgid "So this question shows at your next login:"
+msgstr "Perquè aquesta pregunta es mostri la pròxima vegada que inicieu la sessió:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Prova: mesures reals d'aquest ordinador. No s'ha canviat res."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Això és suficient, així que Vista general no mostra el seu avís."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Això és menys, així que Vista general mostra aquest avís:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "L'actualitzador del microprogramari no reté cap actualització per manca d'espai, així que Actualitza el microprogramari no mostra el seu avís. La comprovació d'espai a la memòria USB avisa per sota de {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "L'actualitzador del microprogramari diu que una actualització de l'arrencada segura no hi cap: necessita {needed} i en té {free}. Per això Actualitza el microprogramari mostra aquest avís:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "La partició d'arrencada no està muntada aquí, així que no es pot mesurar."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "El microprogramari d'aquest ordinador no diu quant d'espai té el seu emmagatzematge, així que no hi ha res a mesurar. La comprovació d'espai i Actualitza el microprogramari tampoc en mostren cap xifra."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "El registre d'aquesta arrencada no mostra cap desbloqueig automàtic fallit (o no es pot llegir)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "El registre d'aquesta arrencada mostra que es va necessitar la contrasenya del disc."

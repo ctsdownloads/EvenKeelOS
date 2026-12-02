@@ -477,12 +477,8 @@ msgstr "అడ్మినిస్ట్రేటర్: లేదు."
 msgid "Administrator: yes."
 msgstr "అడ్మినిస్ట్రేటర్: అవును."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS అప్‌డేట్ తర్వాత, అది మళ్లీ డిస్క్ పాస్‌వర్డ్‌ను అడగవచ్చు. దీన్ని ఇక్కడ "
-"మళ్లీ ఆన్ చేయండి."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS లేదా ఫర్మ్‌వేర్ అప్‌డేట్ తర్వాత, అది మళ్లీ డిస్క్ పాస్‌వర్డ్‌ను అడగవచ్చు. లాగిన్ అయిన తర్వాత \"మళ్లీ సెటప్ చేయండి\" క్లిక్ చేయండి."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5920,15 +5916,8 @@ msgstr ""
 "\"డిస్క్‌ను ఆటోమేటిక్‌గా అన్‌లాక్ చేయడం\" ఆఫ్‌లో ఉంది. మీ తదుపరి ప్రారంభం "
 "నుండి, కంప్యూటర్ మళ్లీ డిస్క్ పాస్‌వర్డ్‌ను అడుగుతుంది."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"\"డిస్క్‌ను ఆటోమేటిక్‌గా అన్‌లాక్ చేయడం\" ఆన్‌లో ఉంది. కొన్ని ఫర్మ్‌వేర్ "
-"అప్‌డేట్‌ల తర్వాత, కంప్యూటర్ ఒకసారి డిస్క్ పాస్‌వర్డ్‌ను అడుగుతుంది. ఆ "
-"తర్వాత, Wheelhouseలో \"డిస్క్‌ను ఆటోమేటిక్‌గా అన్‌లాక్ చేయడం\"ని మళ్లీ ఆన్ "
-"చేయండి."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"డిస్క్‌ను ఆటోమేటిక్‌గా అన్‌లాక్ చేయడం\" ఆన్‌లో ఉంది. కొన్ని ఫర్మ్‌వేర్ అప్‌డేట్‌ల తర్వాత, కంప్యూటర్ తర్వాతి స్టార్టప్‌లో డిస్క్ పాస్‌వర్డ్‌ను అడుగుతుంది. ఆ తర్వాత Wheelhouse ఆటోమేటిక్ అన్‌లాక్‌ను మళ్లీ సెటప్ చేయమని సూచిస్తుంది."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9206,3 +9195,174 @@ msgstr "సెట్టింగ్ స్లైడర్‌ను వదిల�
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control స్లైడర్‌లు, బటన్‌లు మళ్లీ పని చేస్తున్నాయి"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"ఈసారి స్టార్టప్ సమయంలో డిస్క్ ఆటోమేటిక్ అన్‌లాక్ పని చేయలేదు, అందుకే డిస్క్ పాస్‌వర్డ్ అడిగింది. ఫర్మ్‌వేర్ సెక్యూరిటీ అప్‌డేట్ తర్వాత, లేదా BIOSలో Secure Boot సెట్టింగ్‌లు మారిన తర్వాత ఇలా జరుగుతుంది.\n"
+"\n"
+"మళ్లీ సెటప్ చేయాలా? దీనికి డిస్క్ పాస్‌వర్డ్ ఒక్కసారి కావాలి."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "డిస్క్ ఆటోమేటిక్ అన్‌లాక్ పని చేయడం ఆగిపోయింది"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "ఇన్‌స్టాల్ చేసే ముందు, BIOSలోకి రీస్టార్ట్ చేయండి (తరచుగా ఆన్ చేసిన వెంటనే F2, F10, F12, Del లేదా Esc నొక్కాలి). దాని Secure Boot సెట్టింగ్‌లలో, ఫ్యాక్టరీ కీలను పునరుద్ధరించే ఎంపికను ఎంచుకోండి: తయారీదారును బట్టి Restore Factory Keys, Restore Secure Boot to Factory Settings లేదా Reset All Keys. Microsoft థర్డ్-పార్టీ సర్టిఫికెట్‌ను అనుమతించే ఎంపిక ఉంటే (Allow Microsoft 3rd Party UEFI CA లేదా Enable Microsoft UEFI CA), దాన్ని ఆన్ చేయండి. సేవ్ చేసి, ఆ తర్వాత USB స్టిక్ నుంచి మళ్లీ స్టార్ట్ చేయండి."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "తొలగించబడింది. కంప్యూటర్‌ను రీస్టార్ట్ చేసి, ఆ తర్వాత \"ఫర్మ్‌వేర్‌ను అప్‌డేట్ చేయండి\"ను మళ్లీ రన్ చేయండి: ఫర్మ్‌వేర్ స్టార్ట్ అవుతున్నప్పుడు స్థలాన్ని ఖాళీ చేస్తుంది."
+
+msgid "Deleting old crash reports."
+msgstr "పాత క్రాష్ రిపోర్ట్‌లను తొలగిస్తోంది."
+
+msgid "Firmware storage"
+msgstr "ఫర్మ్‌వేర్ స్టోరేజ్"
+
+msgid "Firmware storage full"
+msgstr "ఫర్మ్‌వేర్ స్టోరేజ్ నిండిపోయింది"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "ఫర్మ్‌వేర్ స్టోరేజ్ చాలా నిండిపోయిందని అది చెబితే, దాని దశలను అనుసరించండి. ఈలోగా కంప్యూటర్‌ను సురక్షితంగా ఉపయోగించవచ్చు."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "మళ్లీ సెటప్ అయింది. తర్వాతి రీస్టార్ట్ నుంచి డిస్క్ దానంతట అదే అన్‌లాక్ అవుతుంది."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "నిండిన ఫర్మ్‌వేర్ స్టోరేజ్, నిండిన స్టార్టప్ పార్టిషన్, డిస్క్ అన్‌లాక్ గురించిన హెచ్చరికలను చూడండి"
+
+msgid "Set it up again"
+msgstr "మళ్లీ సెటప్ చేయండి"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "డిస్క్ ఆటోమేటిక్ అన్‌లాక్‌ను మళ్లీ సెటప్ చేస్తోంది."
+
+msgid "Startup partition"
+msgstr "స్టార్టప్ పార్టిషన్"
+
+msgid "Startup partition nearly full"
+msgstr "స్టార్టప్ పార్టిషన్ దాదాపు నిండిపోయింది"
+
+msgid "Test warning messages"
+msgstr "హెచ్చరిక సందేశాలను పరీక్షించండి"
+
+msgid "The startup partition has room for the next update."
+msgstr "తర్వాతి అప్‌డేట్ కోసం స్టార్టప్ పార్టిషన్‌లో స్థలం ఉంది."
+
+msgid "The startup partition is nearly full"
+msgstr "స్టార్టప్ పార్టిషన్ దాదాపు నిండిపోయింది"
+
+msgid "Those updates won't fit later."
+msgstr "ఆ అప్‌డేట్‌లకు తర్వాత స్థలం సరిపోదు."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"డిస్క్‌ను ఆటోమేటిక్‌గా అన్‌లాక్ చేయడం\" ఆన్‌లో ఉంది, కాబట్టి ముందుగా మీ డిస్క్ పాస్‌వర్డ్ మీకు తెలుసో లేదో చూసుకోండి: కీలు మారిన తర్వాత, కంప్యూటర్ తర్వాతి స్టార్టప్‌లో దాన్ని అడుగుతుంది. ఆ తర్వాత Wheelhouse ఆటోమేటిక్ అన్‌లాక్‌ను మళ్లీ సెటప్ చేయమని సూచిస్తుంది."
+
+msgid "Warning"
+msgstr "హెచ్చరిక"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "మీ కంప్యూటర్ ఫర్మ్‌వేర్ స్టోరేజ్‌లో Linux సిస్టమ్ వదిలిన క్రాష్ రిపోర్ట్‌లు ఉన్నాయి. వాటిని తొలగించడం సురక్షితం, తగినంత స్థలం ఖాళీ కావచ్చు కూడా. మీ పాస్‌వర్డ్ కావాలి."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "ఫర్మ్‌వేర్ స్టోరేజ్ firmware efivarfs nvram secure boot స్టార్టప్ పార్టిషన్ tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "స్టార్టప్ ఫైళ్లు, Secure Boot అప్‌డేట్‌ల కోసం స్థలం ఖాళీ చేయండి"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"స్టార్టప్ పార్టిషన్‌లో సిస్టమ్ కెర్నెల్‌లు ఉంటాయి. దానిలో {free} ఖాళీగా ఉంది, ఇది ఒక కొత్త వెర్షన్‌కు కావాల్సిన దాని ({needed}) కంటే తక్కువ. అప్పుడు చోటు చేయడానికి అప్‌డేట్ “చివరి అప్‌డేట్‌ను అన్‌డు చేయండి” కోసం ఉంచిన మునుపటి వెర్షన్‌ను తొలగించాలి, తర్వాతి అప్‌డేట్‌లు ఇన్‌స్టాల్ కావడం ఆగిపోవచ్చు.\n"
+"\n"
+"ఈ కంప్యూటర్‌లో దాని పరిమాణం {size}. కొత్త EvenKeelOS USB స్టిక్ నుంచి ఇన్‌స్టాల్ చేస్తే అది 2 GB అవుతుంది, దీంతో ఇది శాశ్వతంగా పరిష్కారమవుతుంది; మళ్లీ ఇన్‌స్టాల్ చేసే ముందు మీ ఫైళ్లను బ్యాకప్ చేసుకోండి. అప్పటి వరకు మీ ఫైళ్లు, యాప్‌లు సురక్షితంగా ఉంటాయి.\n"
+"\n"
+"మీ సహాయకుడికి చెప్పండి."
+
+msgid "It has less room than one new version needs."
+msgstr "ఒక కొత్త వెర్షన్‌కు కావాల్సిన దానికంటే తక్కువ ఖాళీ దానిలో ఉంది."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"మీ కంప్యూటర్ ఫర్మ్‌వేర్ స్టోరేజ్ Secure Boot సెక్యూరిటీ అప్‌డేట్ కోసం చాలా నిండిపోయింది: {free} ఖాళీగా ఉంది, అప్‌డేట్‌కు {needed} కావాలి. ఇది కంప్యూటర్ సొంత చిప్ పరిమితి, EvenKeelOS పరిమితి కాదు, కంప్యూటర్‌ను సురక్షితంగా ఉపయోగించవచ్చు.\n"
+"\n"
+"స్థలం చేయడానికి:\n"
+"1. BIOS సెట్టింగ్‌లకు రీస్టార్ట్ చేయండి (Wheelhouseలో \"డిస్క్ మరియు స్టార్టప్\").\n"
+"2. Secure Boot సెట్టింగ్‌లలో, ఫ్యాక్టరీ కీలను పునరుద్ధరించే ఎంపికను ఎంచుకోండి: తయారీదారును బట్టి Restore Factory Keys, Restore Secure Boot to Factory Settings లేదా Reset All Keys.\n"
+"3. Microsoft థర్డ్-పార్టీ సర్టిఫికెట్‌ను అనుమతించే ఎంపిక ఉంటే (Allow Microsoft 3rd Party UEFI CA లేదా Enable Microsoft UEFI CA), దాన్ని ఆన్ చేయండి. అది లేకపోతే, Secure Boot ఆన్‌లో ఉన్నప్పుడు EvenKeelOS స్టార్ట్ కాదు.\n"
+"4. సేవ్ చేసి ఎగ్జిట్ చేయండి, ఆ తర్వాత \"ఫర్మ్‌వేర్‌ను అప్‌డేట్ చేయండి\"ను మళ్లీ రన్ చేయండి.\n"
+"\n"
+"ఆ తర్వాత కూడా ఇంకా చాలా నిండి ఉంటే, తర్వాతి దశ కంప్యూటర్ తయారీదారు నుంచి BIOS అప్‌డేట్."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} ఖాళీగా ఉంది. Secure Boot సెక్యూరిటీ అప్‌డేట్‌లకు {needed} కావాలి."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "ఇప్పుడు కొలిచినది: డిస్క్ ఆటోమేటిక్ అన్‌లాక్ ఆఫ్‌లో ఉంది."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "ఇప్పుడు కొలిచినది: డిస్క్ ఆటోమేటిక్ అన్‌లాక్ ఆన్‌లో ఉంది."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "ఇప్పుడు కొలిచినది: స్టార్టప్ పార్టిషన్ {size} ఉంది, అందులో {free} ఖాళీగా ఉంది. ఒక కొత్త వెర్షన్‌కు (ఈ కెర్నల్ మరియు దాని స్టార్టప్ ఫైళ్లు) {needed} అవసరం."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "ఇప్పుడు కొలిచినది: ఫర్మ్‌వేర్ స్టోరేజ్‌లో {free} kB ఖాళీగా ఉంది."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "ఒక హెచ్చరికను ఎంచుకుని ఈ కంప్యూటర్ యొక్క నిజమైన కొలతలను, వాటితో పాటు హెచ్చరికను చూడండి. కంప్యూటర్‌లో ఏదీ మారదు."
+
+msgid "So the question doesn't show at login."
+msgstr "ప్రశ్న లాగిన్ సమయంలో కనిపించకుండా ఉండటానికి."
+
+msgid "So this question shows at your next login:"
+msgstr "ఈ ప్రశ్న మీ తదుపరి లాగిన్‌లో కనిపించడానికి:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "పరీక్ష: ఈ కంప్యూటర్ యొక్క నిజమైన కొలతలు. ఏదీ మార్చబడలేదు."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "ఇది సరిపోతుంది, కాబట్టి పర్యావలోకనం తన హెచ్చరికను చూపదు."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "ఇది తక్కువ, కాబట్టి పర్యావలోకనం ఈ హెచ్చరికను చూపుతుంది:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "ఫర్మ్‌వేర్ అప్‌డేటర్ స్థలం కారణంగా ఏ అప్‌డేట్‌ను ఆపి ఉంచడం లేదు, కాబట్టి ఫర్మ్‌వేర్‌ను అప్‌డేట్ చేయండి తన హెచ్చరికను చూపదు. USB స్టిక్ పై స్థలం తనిఖీ {needed} కంటే తక్కువ ఉంటే హెచ్చరిస్తుంది."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "ఒక సెక్యూర్ బూట్ అప్‌డేట్ పట్టదని ఫర్మ్‌వేర్ అప్‌డేటర్ చెబుతోంది: దానికి {needed} అవసరం, ఉన్నది {free}. కాబట్టి ఫర్మ్‌వేర్‌ను అప్‌డేట్ చేయండి ఈ హెచ్చరికను చూపుతుంది:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "స్టార్టప్ పార్టిషన్ ఇక్కడ మౌంట్ కాలేదు, కాబట్టి దాన్ని కొలవలేము."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "ఈ కంప్యూటర్ యొక్క ఫర్మ్‌వేర్ దాని స్టోరేజ్‌లో ఎంత స్థలం ఉందో చెప్పదు, కాబట్టి కొలవడానికి ఏమీ లేదు. స్థలం తనిఖీ మరియు ఫర్మ్‌వేర్‌ను అప్‌డేట్ చేయండి కూడా దాని కోసం ఏ సంఖ్యనూ చూపవు."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "ఈ స్టార్ట్ యొక్క లాగ్ విఫలమైన ఆటోమేటిక్ అన్‌లాక్‌ను చూపదు (లేదా దాన్ని చదవలేము)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "ఈ స్టార్ట్ యొక్క లాగ్ డిస్క్ పాస్‌వర్డ్ అవసరమైందని చూపుతోంది."

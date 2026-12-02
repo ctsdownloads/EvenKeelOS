@@ -488,12 +488,8 @@ msgstr "Администратор: нет."
 msgid "Administrator: yes."
 msgstr "Администратор: да."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"После обновления BIOS компьютер может снова запросить пароль диска. Тогда "
-"снова включите автоматическую разблокировку здесь."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "После обновления BIOS или прошивки компьютер может снова запросить пароль диска. После входа нажмите «Настроить снова»."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5920,14 +5916,8 @@ msgstr ""
 "«Автоматически разблокировать диск» выключено. Со следующего запуска "
 "компьютер снова будет запрашивать пароль диска."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"«Автоматически разблокировать диск» включено. После некоторых обновлений "
-"прошивки компьютер один раз запросит пароль диска. Затем снова включите "
-"«Автоматически разблокировать диск» в Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«Автоматически разблокировать диск» включено. После некоторых обновлений прошивки компьютер при следующем запуске запросит пароль диска. Затем Wheelhouse предложит снова настроить автоматическую разблокировку."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9204,3 +9194,174 @@ msgstr "Настройка меняется, когда вы отпускает�
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Ползунки и кнопки Webcam Control снова работают"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Автоматическая разблокировка диска при этом запуске не сработала, поэтому был запрошен пароль диска. Так бывает после обновления безопасности прошивки или изменения настроек Secure Boot в BIOS.\n"
+"\n"
+"Настроить снова? Один раз понадобится пароль диска."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Автоматическая разблокировка диска перестала работать"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Перед установкой перезагрузите компьютер в BIOS (часто сразу после включения нужно нажать F2, F10, F12, Del или Esc). В настройках Secure Boot выберите пункт, который восстанавливает заводские ключи: Restore Factory Keys, Restore Secure Boot to Factory Settings или Reset All Keys, в зависимости от производителя. Если есть пункт, разрешающий сторонний сертификат Microsoft (Allow Microsoft 3rd Party UEFI CA или Enable Microsoft UEFI CA), включите его. Сохраните настройки и снова загрузитесь с USB-накопителя."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Удалено. Перезагрузите компьютер и снова запустите «Обновить прошивку»: прошивка освободит место при запуске."
+
+msgid "Deleting old crash reports."
+msgstr "Удаляются старые отчёты о сбоях."
+
+msgid "Firmware storage"
+msgstr "Память прошивки"
+
+msgid "Firmware storage full"
+msgstr "Память прошивки заполнена"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Если сказано, что память прошивки слишком заполнена, выполните указанные шаги. Пока вы это не сделали, компьютером можно спокойно пользоваться."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Всё настроено снова. Со следующего запуска диск будет разблокироваться сам."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Посмотрите предупреждения о заполненной памяти прошивки, заполненном разделе запуска и разблокировке диска"
+
+msgid "Set it up again"
+msgstr "Настроить снова"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Автоматическая разблокировка диска настраивается снова."
+
+msgid "Startup partition"
+msgstr "Раздел запуска"
+
+msgid "Startup partition nearly full"
+msgstr "Раздел запуска почти заполнен"
+
+msgid "Test warning messages"
+msgstr "Проверка предупреждений"
+
+msgid "The startup partition has room for the next update."
+msgstr "В разделе запуска есть место для следующего обновления."
+
+msgid "The startup partition is nearly full"
+msgstr "Раздел запуска почти заполнен"
+
+msgid "Those updates won't fit later."
+msgstr "Эти обновления потом не поместятся."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Включено «Автоматически разблокировать диск», поэтому заранее убедитесь, что знаете пароль диска: после смены ключей компьютер запросит его при следующем запуске. Затем Wheelhouse предложит снова настроить автоматическую разблокировку."
+
+msgid "Warning"
+msgstr "Предупреждение"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "В памяти прошивки вашего компьютера остались отчёты о сбоях, оставленные системой Linux. Их безопасно удалить, и этого может хватить, чтобы освободить место. Потребуется ваш пароль."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "прошивка память firmware efivarfs nvram secure boot безопасная загрузка раздел запуска загрузка tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Освободить место для файлов запуска и обновлений Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"В разделе запуска хранятся ядра системы. Свободно {free}, это меньше, чем нужно для одной новой версии ({needed}). Тогда обновлению придётся удалить предыдущую версию, сохранённую для «Отменить последнее обновление», чтобы освободить место, а последующие обновления могут перестать устанавливаться.\n"
+"\n"
+"На этом компьютере его размер: {size}. При установке с более новой USB-флешки EvenKeelOS он станет равен 2 ГБ, и проблема исчезнет насовсем; перед переустановкой сделайте резервную копию своих файлов. До тех пор ваши файлы и приложения в безопасности.\n"
+"\n"
+"Сообщите своему помощнику."
+
+msgid "It has less room than one new version needs."
+msgstr "Свободного места меньше, чем нужно для одной новой версии."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Память прошивки вашего компьютера слишком заполнена для обновления безопасности Secure Boot: свободно {free}, а обновлению нужно {needed}. Это ограничение микросхемы самого компьютера, а не EvenKeelOS, и компьютером можно спокойно пользоваться.\n"
+"\n"
+"Чтобы освободить место:\n"
+"1. Перезагрузите компьютер в настройки BIOS («Диск и запуск» в Wheelhouse).\n"
+"2. В настройках Secure Boot выберите пункт, который восстанавливает заводские ключи: Restore Factory Keys, Restore Secure Boot to Factory Settings или Reset All Keys, в зависимости от производителя.\n"
+"3. Если есть пункт, разрешающий сторонний сертификат Microsoft (Allow Microsoft 3rd Party UEFI CA или Enable Microsoft UEFI CA), включите его. Без него EvenKeelOS не запустится при включённом Secure Boot.\n"
+"4. Сохраните настройки и выйдите, затем снова запустите «Обновить прошивку».\n"
+"\n"
+"Если после этого места всё равно не хватит, следующий шаг: обновление BIOS от производителя компьютера."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "Свободно {free}. Для обновлений безопасности Secure Boot нужно {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Измерено сейчас: автоматическая разблокировка диска выключена."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Измерено сейчас: автоматическая разблокировка диска включена."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Измерено сейчас: раздел запуска занимает {size}, свободно {free}. Одна новая версия (это ядро и его файлы запуска) занимает {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Измерено сейчас: в памяти прошивки свободно {free} kB."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Выберите предупреждение, чтобы увидеть реальные измерения этого компьютера и предупреждение вместе с ними. На компьютере ничего не изменится."
+
+msgid "So the question doesn't show at login."
+msgstr "Чтобы вопрос не показывался при входе."
+
+msgid "So this question shows at your next login:"
+msgstr "Чтобы этот вопрос показался при следующем входе:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Тест: реальные измерения этого компьютера. Ничего не изменено."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Этого достаточно, поэтому «Обзор» не показывает своё предупреждение."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Этого меньше, поэтому «Обзор» показывает это предупреждение:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Программа обновления прошивки не задерживает ни одно обновление из-за нехватки места, поэтому «Обновить прошивку» не показывает своё предупреждение. Проверка места на USB-накопителе предупреждает, если свободно меньше {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Программа обновления прошивки сообщает, что обновление безопасной загрузки не помещается: ему нужно {needed}, а есть {free}. Поэтому «Обновить прошивку» показывает это предупреждение:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Раздел запуска здесь не подключён, поэтому его нельзя измерить."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Прошивка этого компьютера не сообщает, сколько места в её памяти, поэтому измерять нечего. Проверка места и «Обновить прошивку» тоже не показывают для неё число."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "В журнале этого запуска нет неудачной автоматической разблокировки (или его не удаётся прочитать)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "В журнале этого запуска видно, что понадобился пароль диска."

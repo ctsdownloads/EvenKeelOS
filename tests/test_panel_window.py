@@ -815,3 +815,50 @@ def test_the_webcam_tool_found_by_search_opens_the_apps_page(panel, monkeypatch)
     (found,) = [t for t in panel.tool_list() if t.action == "webcam"]
     assert found.matches(["webcam", "brave"])
     assert activations(panel, monkeypatch, "webcam") == [("show", ("apps",), {})]
+
+
+def overview(panel):
+    """A window with only what the Overview banner and its rows need."""
+    return window(panel, subtitles={}, **{name: Widget() for name in (
+        "banner_title", "banner_sub", "banner_button", "banner", "banner_icon", "disk_row", "disk_bar")})
+
+
+def overview_state(**changes):
+    disk = types.SimpleNamespace(free=10 ** 9, used=10 ** 9, total=2 * 10 ** 9)
+    return {"staged": None, "paused": None, "on": True, "certs": 0, "boot_low": False, "since": "", "disk": disk,
+            "unlock": False, "usual": False, "chrome": False, **changes}
+
+
+def test_overview_warns_when_the_startup_partition_is_nearly_full(panel):
+    shown = overview(panel)
+    shown.show_state(overview_state(boot_low=True))
+    assert shown.banner_title.told("set_label") == [("The startup partition is nearly full",)]
+    assert shown.banner_sub.told("set_label") == [("It has less room than one new version needs.",)]
+    assert shown.banner_action == "boot-space"
+    assert shown.banner.told("add_css_class") == [("ek-warn",)]
+
+
+def test_a_certificate_warning_comes_before_the_startup_partition(panel):
+    shown = overview(panel)
+    shown.show_state(overview_state(boot_low=True, certs=1))
+    assert shown.banner_action == "certificates"
+
+
+def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, tmp_path):
+    sent = []
+    monkeypatch.setattr(panel.GLib, "idle_add", lambda fn, state: sent.append(state))
+    monkeypatch.setattr(panel.bootspace, "boot_low", lambda: (1, 2, 3))
+    monkeypatch.setattr(panel.zoom, "chrome_command", lambda: "")
+    monkeypatch.setattr(panel.zoom, "uses_usual_browser", lambda: False)
+    tools_module = types.SimpleNamespace(updates_on=lambda: True, paused_until=lambda: None, when=lambda d: "",
+                                         DISK_UNLOCK_ON=tmp_path / "unlock", cert_alerts=list)
+    monkeypatch.setattr(panel.health, "deployments", lambda: [{"booted": True}])
+    window(panel, t=tools_module).read_state()
+    assert sent[-1]["boot_low"] is True
+
+
+def test_the_banner_details_open_the_startup_partition_warning(panel):
+    calls = []
+    shown = window(panel, banner_action="boot-space", run_tool=lambda *args: calls.append(args))
+    shown.on_banner_button(None)
+    assert calls == [("Startup partition", [TOOLS, "boot-space"])]

@@ -283,6 +283,8 @@ TOPICS = [
              (N_("If updates are listed, click Update and type your password. Some finish while the computer "
                  "restarts."),
               ""),
+             (N_("If it says the firmware storage is too full, follow its steps. The computer is safe to use "
+                 "meanwhile."), ""),
          ]),
          (N_("Certificate alerts"), [
              (N_("Certificates are how the computer knows a secure website is real. An alert shows when one has "
@@ -351,7 +353,8 @@ TOPICS = [
                  "computer's security chip."), ""),
              (N_("Open Wheelhouse, Disk and startup, Unlock disk automatically."), "page:disk"),
              (N_("Click Turn on, type the disk password once, and restart."), ""),
-             (N_("After a BIOS update, it may ask for the disk password again. Turn it on again here."), ""),
+             (N_("After a BIOS or firmware update, it may ask for the disk password again. After you log in, click "
+                 "Set it up again."), ""),
          ]),
          (N_("Fix screen flicker or a drive that freezes"), [
              (N_("Open Wheelhouse, Disk and startup. Under Common fixes, turn on the one that matches the problem."),

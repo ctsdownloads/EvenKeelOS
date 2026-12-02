@@ -417,10 +417,8 @@ msgstr "管理员：否。"
 msgid "Administrator: yes."
 msgstr "管理员：是。"
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr "BIOS 更新后，系统可能会再次要求输入磁盘密码。请在这里重新开启。"
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS 或固件更新后，系统可能会再次要求输入磁盘密码。登录后，请点击“重新设置”。"
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5132,11 +5130,8 @@ msgid ""
 " the disk password again."
 msgstr "“自动解锁磁盘”已关闭。从下次启动开始，电脑会再次要求输入磁盘密码。"
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr "“自动解锁磁盘”已开启。在进行一些固件更新后，电脑会要求您输入一次磁盘密码。然后，在 Wheelhouse 中再次启用“自动解锁磁盘”。"
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "“自动解锁磁盘”已开启。某些固件更新后，电脑会在下次启动时询问磁盘密码。之后 Wheelhouse 会提示您重新设置自动解锁。"
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8257,3 +8252,174 @@ msgstr "设置会在松开滑块或点击后改变。没有“应用”按钮。
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control 的滑块和按钮恢复正常了"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"这次启动时自动解锁磁盘没有生效，所以系统询问了磁盘密码。固件安全更新后，或在 BIOS 中更改 Secure Boot 设置后，会出现这种情况。\n"
+"\n"
+"要重新设置吗？需要输入一次磁盘密码。"
+
+msgid "Automatic disk unlock stopped working"
+msgstr "自动解锁磁盘已停止工作"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "安装前，请重启进入 BIOS（通常在开机后立即按 F2、F10、F12、Del 或 Esc）。在其 Secure Boot 设置中，选择恢复出厂密钥的选项：Restore Factory Keys、Restore Secure Boot to Factory Settings 或 Reset All Keys，具体取决于厂商。如果有允许 Microsoft 第三方证书的选项（Allow Microsoft 3rd Party UEFI CA 或 Enable Microsoft UEFI CA），请将其开启。保存后，再次从 U 盘启动。"
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "已删除。请重启电脑，然后再次运行“更新固件”：固件会在启动时腾出空间。"
+
+msgid "Deleting old crash reports."
+msgstr "正在删除旧的崩溃报告。"
+
+msgid "Firmware storage"
+msgstr "固件存储空间"
+
+msgid "Firmware storage full"
+msgstr "固件存储空间已满"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "如果提示固件存储空间太满，请按其中的步骤操作。在此期间可以放心使用电脑。"
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "已重新设置。从下次重启起，磁盘会自动解锁。"
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "查看固件存储空间已满、启动分区已满和磁盘解锁的警告"
+
+msgid "Set it up again"
+msgstr "重新设置"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "正在重新设置自动解锁磁盘。"
+
+msgid "Startup partition"
+msgstr "启动分区"
+
+msgid "Startup partition nearly full"
+msgstr "启动分区快满了"
+
+msgid "Test warning messages"
+msgstr "测试警告消息"
+
+msgid "The startup partition has room for the next update."
+msgstr "启动分区有足够空间用于下次更新。"
+
+msgid "The startup partition is nearly full"
+msgstr "启动分区快满了"
+
+msgid "Those updates won't fit later."
+msgstr "之后这些更新将放不下。"
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "“自动解锁磁盘”已开启，所以请先确认您知道磁盘密码：密钥更改后，电脑会在下次启动时询问密码。之后 Wheelhouse 会提示您重新设置自动解锁。"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "您电脑的固件存储空间中有 Linux 系统留下的崩溃报告。删除它们是安全的，也许能腾出足够的空间。需要您的密码。"
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "固件 存储空间 firmware efivarfs nvram secure boot 启动分区 tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "为启动文件和 Secure Boot 更新腾出空间"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"启动分区存放着系统的内核。它还剩 {free} 可用空间，少于一个新版本所需的空间（{needed}）。这时更新必须丢弃为“撤消上一次更新”保留的上一个版本来腾出空间，之后的更新可能会无法安装。\n"
+"\n"
+"在这台电脑上它的大小是 {size}。从较新的 EvenKeelOS U 盘重新安装后，它会变为 2 GB，可彻底解决这个问题；重新安装前请备份您的文件。在此之前，您的文件和应用都是安全的。\n"
+"\n"
+"请告诉您的帮手。"
+
+msgid "It has less room than one new version needs."
+msgstr "剩余空间少于一个新版本所需的空间。"
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"您电脑的固件存储空间太满，无法安装 Secure Boot 安全更新：剩余 {free}，而更新需要{needed}。这是电脑自身芯片的限制，不是 EvenKeelOS 的问题，您可以放心使用电脑。\n"
+"\n"
+"腾出空间的方法：\n"
+"1. 重启进入 BIOS 设置（Wheelhouse 中的“磁盘和启动”）。\n"
+"2. 在 Secure Boot 设置中，选择恢复出厂密钥的选项：Restore Factory Keys、Restore Secure Boot to Factory Settings 或 Reset All Keys，具体取决于厂商。\n"
+"3. 如果有允许 Microsoft 第三方证书的选项（Allow Microsoft 3rd Party UEFI CA 或 Enable Microsoft UEFI CA），请将其开启。否则，Secure Boot 开启时 EvenKeelOS 无法启动。\n"
+"4. 保存并退出，然后再次运行“更新固件”。\n"
+"\n"
+"如果之后仍然太满，下一步是安装电脑厂商提供的 BIOS 更新。"
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "剩余 {free}。Secure Boot 安全更新需要{needed}。"
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "当前测得：磁盘自动解锁已关闭。"
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "当前测得：磁盘自动解锁已开启。"
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "当前测得：启动分区大小为 {size}，其中 {free} 可用。一个新版本（此内核及其启动文件）需要 {needed}。"
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "当前测得：固件存储空间中有 {free} kB 可用。"
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "选择一个警告，查看这台电脑的实际测量值以及对应的警告。电脑上的任何内容都不会改变。"
+
+msgid "So the question doesn't show at login."
+msgstr "这样，问题就不会在登录时显示。"
+
+msgid "So this question shows at your next login:"
+msgstr "这样，这个问题就会在下次登录时显示："
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "测试：来自这台电脑的实际测量值。未做任何更改。"
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "空间足够，因此“概览”不会显示它的警告。"
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "空间不足，因此“概览”会显示这条警告："
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "固件更新程序没有因为空间不足而搁置任何更新，因此“更新固件”不会显示它的警告。U 盘上的空间检查会在低于 {needed} 时发出警告。"
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "固件更新程序表示，有一个安全启动更新放不下：它需要 {needed}，而现有 {free}。因此“更新固件”会显示这条警告："
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "启动分区在这里没有挂载，因此无法测量。"
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "这台电脑的固件没有说明其存储空间有多大，因此没有可测量的内容。空间检查和“更新固件”也不会为它显示数字。"
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "本次启动的日志中没有自动解锁失败的记录（或无法读取日志）。"
+
+msgid "This start's log shows the disk password was needed."
+msgstr "本次启动的日志显示曾需要输入磁盘密码。"

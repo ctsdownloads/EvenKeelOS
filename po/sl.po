@@ -484,12 +484,8 @@ msgstr "Skrbnik: ne."
 msgid "Administrator: yes."
 msgstr "Skrbnik: da."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Po posodobitvi BIOS-a bo morda znova zahteval geslo za disk. Tukaj ga znova "
-"vklopite."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Po posodobitvi BIOS-a ali vdelane programske opreme bo računalnik morda znova zahteval geslo za disk. Ko se prijavite, kliknite Znova nastavi."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5876,14 +5872,8 @@ msgstr ""
 "Samodejno odklepanje diska je izklopljeno. Od naslednjega zagona naprej "
 "računalnik znova zahteva geslo za disk."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Samodejno odklepanje diska je vklopljeno. Po nekaterih posodobitvah vdelane "
-"programske opreme računalnik enkrat zahteva geslo za disk. Nato v Wheelhouse "
-"znova vklopite »Samodejno odklepanje diska«."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Samodejno odklepanje diska je vklopljeno. Po nekaterih posodobitvah vdelane programske opreme računalnik ob naslednjem zagonu zahteva geslo za disk. Wheelhouse nato ponudi, da samodejno odklepanje znova nastavi."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9147,3 +9137,174 @@ msgstr "Nastavitev se spremeni, ko spustite njen drsnik ali kliknete nanjo. Gumb
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Drsniki in gumbi v Webcam Control spet delujejo"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Samodejno odklepanje diska ob tem zagonu ni delovalo, zato je računalnik zahteval geslo za disk. To se zgodi po varnostni posodobitvi vdelane programske opreme ali po spremembi nastavitev Secure Boot v BIOS-u.\n"
+"\n"
+"Želite znova nastaviti? Geslo za disk potrebuje samo enkrat."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Samodejno odklepanje diska je prenehalo delovati"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Pred namestitvijo računalnik znova zaženite v BIOS (pogosto s tipko F2, F10, F12, Del ali Esc takoj po vklopu). V njegovih nastavitvah Secure Boot izberite možnost, ki obnovi tovarniške ključe: Restore Factory Keys, Restore Secure Boot to Factory Settings ali Reset All Keys, odvisno od proizvajalca. Če obstaja možnost za dovolitev Microsoftovega potrdila tretje osebe (Allow Microsoft 3rd Party UEFI CA ali Enable Microsoft UEFI CA), jo vklopite. Shranite in nato znova zaženite z USB ključka."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Izbrisano. Znova zaženite računalnik in nato znova zaženite »Posodobi vdelano programsko opremo«: vdelana programska oprema sprosti prostor med zagonom."
+
+msgid "Deleting old crash reports."
+msgstr "Brisanje starih poročil o zrušitvah."
+
+msgid "Firmware storage"
+msgstr "Pomnilnik vdelane programske opreme"
+
+msgid "Firmware storage full"
+msgstr "Pomnilnik vdelane programske opreme je poln"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Če piše, da je pomnilnik vdelane programske opreme prepoln, sledite njegovim korakom. Računalnik je medtem varen za uporabo."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Znova je nastavljeno. Od naslednjega ponovnega zagona se disk odklene sam."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Oglejte si opozorila za poln pomnilnik vdelane programske opreme, polno zagonsko particijo in odklepanje diska"
+
+msgid "Set it up again"
+msgstr "Znova nastavi"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Samodejno odklepanje diska se znova nastavlja."
+
+msgid "Startup partition"
+msgstr "Zagonska particija"
+
+msgid "Startup partition nearly full"
+msgstr "Zagonska particija je skoraj polna"
+
+msgid "Test warning messages"
+msgstr "Preizkus opozoril"
+
+msgid "The startup partition has room for the next update."
+msgstr "Zagonska particija ima prostor za naslednjo posodobitev."
+
+msgid "The startup partition is nearly full"
+msgstr "Zagonska particija je skoraj polna"
+
+msgid "Those updates won't fit later."
+msgstr "Za te posodobitve pozneje ne bo dovolj prostora."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Samodejno odklepanje diska je vklopljeno, zato najprej poskrbite, da poznate geslo za disk: ko se ključi spremenijo, ga računalnik zahteva ob naslednjem zagonu. Wheelhouse nato ponudi, da samodejno odklepanje znova nastavi."
+
+msgid "Warning"
+msgstr "Opozorilo"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Pomnilnik vdelane programske opreme vašega računalnika vsebuje poročila o zrušitvah, ki jih je pustil sistem Linux. Brisanje je varno in morda sprosti dovolj prostora. Potrebuje vaše geslo."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "vdelana programska oprema pomnilnik firmware efivarfs nvram secure boot varni zagon zagonska particija tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Sprosti prostor za zagonske datoteke in posodobitve Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Zagonska particija vsebuje jedra sistema. Prostih je {free}, kar je manj, kot ga potrebuje ena nova različica ({needed}). Posodobitev mora nato zavreči prejšnjo različico, ki se hrani za „Razveljavi zadnjo posodobitev“, da naredi prostor, poznejše posodobitve pa se morda ne bodo več nameščale.\n"
+"\n"
+"Na tem računalniku je velika {size}. Z namestitvijo z novejšega USB ključka EvenKeelOS postane velika 2 GB, kar težavo odpravi za vedno; pred ponovno namestitvijo varnostno kopirajte datoteke. Do takrat so vaše datoteke in aplikacije na varnem.\n"
+"\n"
+"Povejte svojemu pomočniku."
+
+msgid "It has less room than one new version needs."
+msgstr "Prostora je manj, kot ga potrebuje ena nova različica."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Pomnilnik vdelane programske opreme vašega računalnika je prepoln za varnostno posodobitev Secure Boot: prostih je {free}, posodobitev pa potrebuje {needed}. To je omejitev čipa v računalniku, ne sistema EvenKeelOS, računalnik pa je varen za uporabo.\n"
+"\n"
+"Za sprostitev prostora:\n"
+"1. Znova zaženite v nastavitve BIOS-a (Disk in zagon v Wheelhouse).\n"
+"2. V nastavitvah Secure Boot izberite možnost, ki obnovi tovarniške ključe: Restore Factory Keys, Restore Secure Boot to Factory Settings ali Reset All Keys, odvisno od proizvajalca.\n"
+"3. Če obstaja možnost za dovolitev Microsoftovega potrdila tretje osebe (Allow Microsoft 3rd Party UEFI CA ali Enable Microsoft UEFI CA), jo vklopite. Brez nje se EvenKeelOS ne more zagnati, dokler je Secure Boot vklopljen.\n"
+"4. Shranite in zapustite, nato znova zaženite »Posodobi vdelano programsko opremo«.\n"
+"\n"
+"Če je po tem še vedno prepolno, je naslednji korak posodobitev BIOS-a pri proizvajalcu računalnika."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "Prostih {free}. Varnostne posodobitve Secure Boot potrebujejo {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Pravkar izmerjeno: samodejno odklepanje diska je izklopljeno."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Pravkar izmerjeno: samodejno odklepanje diska je vklopljeno."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Pravkar izmerjeno: zagonska particija meri {size}, od tega je {free} prostega. Ena nova različica (to jedro in njegove zagonske datoteke) zasede {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Pravkar izmerjeno: {free} kB prostega v pomnilniku vdelane programske opreme."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Izberite opozorilo in si oglejte dejanske meritve tega računalnika in opozorilo z njimi. Na računalniku se nič ne spremeni."
+
+msgid "So the question doesn't show at login."
+msgstr "Da se vprašanje ne prikaže ob prijavi."
+
+msgid "So this question shows at your next login:"
+msgstr "Da se to vprašanje prikaže ob vaši naslednji prijavi:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Preizkus: dejanske meritve s tega računalnika. Nič ni bilo spremenjeno."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "To zadošča, zato Pregled ne prikaže svojega opozorila."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "To je manj, zato Pregled prikaže to opozorilo:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Posodabljalnik vdelane programske opreme zaradi pomanjkanja prostora ne zadržuje nobene posodobitve, zato Posodobi vdelano programsko opremo ne prikaže svojega opozorila. Preverjanje prostora na USB ključu opozarja pod {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Posodabljalnik vdelane programske opreme pravi, da se posodobitev varnega zagona ne prilega: potrebuje {needed}, na voljo pa je {free}. Zato Posodobi vdelano programsko opremo prikaže to opozorilo:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Zagonska particija tukaj ni priklopljena, zato je ni mogoče izmeriti."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Vdelana programska oprema tega računalnika ne pove, koliko prostora ima njen pomnilnik, zato ni česa meriti. Preverjanje prostora in Posodobi vdelano programsko opremo zanj tudi ne prikažeta števila."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Dnevnik tega zagona ne kaže neuspešnega samodejnega odklepanja (ali ga ni mogoče prebrati)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Dnevnik tega zagona kaže, da je bilo potrebno geslo za disk."

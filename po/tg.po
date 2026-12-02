@@ -478,12 +478,8 @@ msgstr "Маъмур: не."
 msgid "Administrator: yes."
 msgstr "Маъмур: ҳа."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Пас аз навсозии BIOS он метавонад пароли дискро боз пурсад. Онро дар ин ҷо аз"
-" нав фаъол кунед."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Пас аз навсозии BIOS ё прошивка компютер метавонад боз пароли дискро пурсад. Пас аз ворид шудан «Аз нав танзим кардан»-ро пахш кунед."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5898,14 +5894,8 @@ msgstr ""
 "«Худкор кушодани диск» хомӯш аст. Аз оғози навбатӣ компютер боз пароли дискро"
 " мепурсад."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"«Худкор кушодани диск» фаъол аст. Пас аз баъзе навсозиҳои прошивка компютер "
-"як бор пароли дискро мепурсад. Баъд «Худкор кушодани диск»-ро дар Wheelhouse "
-"боз фаъол кунед."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«Худкор кушодани диск» фаъол аст. Пас аз баъзе навсозиҳои прошивка компютер ҳангоми оғози навбатӣ пароли дискро мепурсад. Баъд Wheelhouse пешниҳод мекунад, ки кушодани худкорро аз нав танзим кунед."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9176,3 +9166,174 @@ msgstr "Танзим ҳангоми раҳо кардани лағжандаи �
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Лағжандаҳо ва тугмаҳои Webcam Control боз кор мекунанд"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Кушодани худкори диск ҳангоми ин оғоз кор накард, барои ҳамин пароли диск пурсида шуд. Ин пас аз навсозии амниятии прошивка ё тағйири танзимоти Secure Boot дар BIOS рӯй медиҳад.\n"
+"\n"
+"Аз нав танзим карда шавад? Як бор пароли диск лозим мешавад."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Кушодани худкори диск кор карданро қатъ кард"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Пеш аз насб компютерро дар BIOS бозоғозӣ кунед (аксар вақт тугмаҳои F2, F10, F12, Del ё Esc-ро фавран пас аз фаъол кардан пахш кунед). Дар танзимоти Secure Boot-и он гузинаеро интихоб кунед, ки калидҳои корхонаро барқарор мекунад: Restore Factory Keys, Restore Secure Boot to Factory Settings ё Reset All Keys, вобаста ба истеҳсолкунанда. Агар гузинае барои иҷозати шаҳодатномаи тарафи сеюми Microsoft бошад (Allow Microsoft 3rd Party UEFI CA ё Enable Microsoft UEFI CA), онро фаъол кунед. Захира кунед, сипас боз аз флешкаи USB оғоз кунед."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Нест карда шуд. Компютерро бозоғозӣ кунед, сипас «Навсозии прошивка»-ро аз нав иҷро кунед: прошивка ҳангоми оғоз ҷойро озод мекунад."
+
+msgid "Deleting old crash reports."
+msgstr "Ҳисоботҳои кӯҳнаи вайроншавӣ нест карда мешаванд."
+
+msgid "Firmware storage"
+msgstr "Хотираи прошивка"
+
+msgid "Firmware storage full"
+msgstr "Хотираи прошивка пур аст"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Агар навишта шавад, ки хотираи прошивка аз ҳад пур аст, қадамҳои онро иҷро кунед. Дар ин миён истифодаи компютер бехатар аст."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Аз нав танзим карда шуд. Аз бозоғозии навбатӣ диск худаш кушода мешавад."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Огоҳиҳоро дар бораи хотираи пури прошивка, бахши пури оғози кор ва кушодани диск бинед"
+
+msgid "Set it up again"
+msgstr "Аз нав танзим кардан"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Кушодани худкори диск аз нав танзим карда мешавад."
+
+msgid "Startup partition"
+msgstr "Бахши оғози кор"
+
+msgid "Startup partition nearly full"
+msgstr "Бахши оғози кор қариб пур аст"
+
+msgid "Test warning messages"
+msgstr "Санҷиши паёмҳои огоҳӣ"
+
+msgid "The startup partition has room for the next update."
+msgstr "Дар бахши оғози кор барои навсозии навбатӣ ҷой ҳаст."
+
+msgid "The startup partition is nearly full"
+msgstr "Бахши оғози кор қариб пур аст"
+
+msgid "Those updates won't fit later."
+msgstr "Ин навсозиҳо баъдтар ҷо намешаванд."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«Худкор кушодани диск» фаъол аст, аз ин рӯ аввал боварӣ ҳосил кунед, ки пароли дискро медонед: пас аз тағйири калидҳо компютер онро ҳангоми оғози навбатӣ мепурсад. Баъд Wheelhouse пешниҳод мекунад, ки кушодани худкорро аз нав танзим кунед."
+
+msgid "Warning"
+msgstr "Огоҳӣ"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Дар хотираи прошивкаи компютери шумо ҳисоботҳои вайроншавӣ ҳастанд, ки системаи Linux боқӣ гузоштааст. Нест кардани онҳо бехатар аст ва метавонад ҷойи кофӣ озод кунад. Пароли шумо лозим аст."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "прошивка хотира firmware efivarfs nvram secure boot бахши оғози кор tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Озод кардани ҷой барои файлҳои оғози кор ва навсозиҳои Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Бахши оғози кор ядроҳои системаро нигоҳ медорад. Дар он {free} ҷои холӣ ҳаст, ки аз ҳаҷми барои як версияи нав лозим ({needed}) камтар аст. Он гоҳ навсозӣ бояд барои холӣ кардани ҷой нусхаи пештараро, ки барои «Ботил сохтани навсозии охирин» нигоҳ дошта мешавад, хориҷ кунад, ва навсозиҳои баъдӣ метавонанд насб нашаванд.\n"
+"\n"
+"Дар ин компютер ҳаҷми он {size} аст. Насб аз флешкаи нави USB-и EvenKeelOS онро ба 2 GB мерасонад ва ин мушкилотро якбора ҳал мекунад; пеш аз насби дубора файлҳои худро нусхабардорӣ кунед. То он вақт файлҳо ва барномаҳои шумо дар амнанд.\n"
+"\n"
+"Ба ёрдамчии худ бигӯед."
+
+msgid "It has less room than one new version needs."
+msgstr "Ҷои холии он аз ҳаҷми барои як версияи нав лозим камтар аст."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Хотираи прошивкаи компютери шумо барои навсозии амниятии Secure Boot аз ҳад пур аст: {free} ҷои холӣ ҳаст, ва навсозӣ {needed} лозим дорад. Ин маҳдудияти чипи худи компютер аст, на EvenKeelOS, ва истифодаи компютер бехатар аст.\n"
+"\n"
+"Барои озод кардани ҷой:\n"
+"1. Ба танзимоти BIOS бозоғозӣ кунед («Диск ва оғози кор» дар Wheelhouse).\n"
+"2. Дар танзимоти Secure Boot гузинаеро интихоб кунед, ки калидҳои корхонаро барқарор мекунад: Restore Factory Keys, Restore Secure Boot to Factory Settings ё Reset All Keys, вобаста ба истеҳсолкунанда.\n"
+"3. Агар гузинае барои иҷозати шаҳодатномаи тарафи сеюми Microsoft бошад (Allow Microsoft 3rd Party UEFI CA ё Enable Microsoft UEFI CA), онро фаъол кунед. Бе он EvenKeelOS ҳангоми фаъол будани Secure Boot оғоз намешавад.\n"
+"4. Захира кунед ва хориҷ шавед, сипас «Навсозии прошивка»-ро аз нав иҷро кунед.\n"
+"\n"
+"Агар пас аз ин ҳам аз ҳад пур бошад, қадами навбатӣ навсозии BIOS аз истеҳсолкунандаи компютер аст."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} ҷои холӣ. Навсозиҳои амниятии Secure Boot {needed} лозим доранд."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Ҳоло андоза гирифта шуд: кушодани худкори диск хомӯш аст."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Ҳоло андоза гирифта шуд: кушодани худкори диск фаъол аст."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Ҳоло андоза гирифта шуд: бахши оғози кор {size} аст, аз он {free} озод аст. Як нусхаи нав (ин ҳаста ва файлҳои оғози кори он) {needed} мегирад."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Ҳоло андоза гирифта шуд: дар хотираи прошивка {free} kB озод аст."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Огоҳиро интихоб кунед, то андозагириҳои воқеии ин компютер ва огоҳиро бо онҳо бинед. Дар компютер ҳеҷ чиз тағйир намеёбад."
+
+msgid "So the question doesn't show at login."
+msgstr "То ки савол ҳангоми воридшавӣ нишон дода нашавад."
+
+msgid "So this question shows at your next login:"
+msgstr "То ки ин савол ҳангоми воридшавии навбатии шумо нишон дода шавад:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Санҷиш: андозагириҳои воқеӣ аз ин компютер. Ҳеҷ чиз тағйир дода нашуд."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Ин кифоя аст, бинобар ин «Шарҳи умумӣ» огоҳии худро нишон намедиҳад."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Ин камтар аст, бинобар ин «Шарҳи умумӣ» ин огоҳиро нишон медиҳад:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Навсозандаи прошивка ба сабаби норасоии ҷой ягон навсозиро нигоҳ намедорад, бинобар ин «Навсозии прошивка» огоҳии худро нишон намедиҳад. Санҷиши ҷой дар флешкаи USB аз {needed} камтар огоҳӣ медиҳад."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Навсозандаи прошивка мегӯяд, ки як навсозии Secure Boot намегунҷад: ба он {needed} лозим аст ва {free} ҳаст. Бинобар ин «Навсозии прошивка» ин огоҳиро нишон медиҳад:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Бахши оғози кор дар ин ҷо васл нашудааст, бинобар ин онро андоза кардан мумкин нест."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Прошивкаи ин компютер намегӯяд, ки хотираи он чӣ қадар ҷой дорад, бинобар ин чизе барои андозагирӣ нест. Санҷиши ҷой ва «Навсозии прошивка» низ барои он ягон рақам нишон намедиҳанд."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Дар журнали ин оғози кор ягон кушодани худкори ноком дида намешавад (ё онро хондан мумкин нест)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Журнали ин оғози кор нишон медиҳад, ки пароли диск лозим шуда буд."

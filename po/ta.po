@@ -489,12 +489,8 @@ msgstr "நிர்வாகி: இல்லை."
 msgid "Administrator: yes."
 msgstr "நிர்வாகி: ஆம்."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS புதுப்பித்தலுக்குப் பிறகு, அது மீண்டும் வட்டு கடவுச்சொல்லைக் கேட்கலாம். "
-"இங்கே அதை மீண்டும் இயக்கவும்."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS அல்லது ஃபர்ம்வேர் புதுப்பித்தலுக்குப் பிறகு, கணினி மீண்டும் வட்டு கடவுச்சொல்லைக் கேட்கலாம். உள்நுழைந்த பிறகு \"மீண்டும் அமை\" என்பதைக் கிளிக் செய்யுங்கள்."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -6046,15 +6042,8 @@ msgstr ""
 "\"வட்டுப் பூட்டைத் தானாகத் திற\" முடக்கப்பட்டுள்ளது. உங்கள் அடுத்த "
 "தொடக்கத்திலிருந்து, கணினி மீண்டும் வட்டு கடவுச்சொல்லைக் கேட்கும்."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"\"வட்டுப் பூட்டைத் தானாகத் திற\" இயக்கத்தில் உள்ளது. சில ஃபர்ம்வேர் "
-"புதுப்பிப்புகளுக்குப் பிறகு, கணினி ஒரு முறை வட்டு கடவுச்சொல்லைக் கேட்கும். "
-"பின்னர் Wheelhouse-இல் \"வட்டுப் பூட்டைத் தானாகத் திற\"-ஐ மீண்டும் "
-"இயக்குங்கள்."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"வட்டுப் பூட்டைத் தானாகத் திற\" இயக்கத்தில் உள்ளது. சில ஃபர்ம்வேர் புதுப்பிப்புகளுக்குப் பிறகு, அடுத்த தொடக்கத்தில் கணினி வட்டு கடவுச்சொல்லைக் கேட்கும். பிறகு Wheelhouse தானியங்குத் திறப்பை மீண்டும் அமைக்க முன்வரும்."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9367,3 +9356,174 @@ msgstr "அமைப்பின் ஸ்லைடரை விடும்ப�
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control-இன் ஸ்லைடர்களும் பொத்தான்களும் மீண்டும் வேலை செய்கின்றன"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"இந்தத் தொடக்கத்தில் வட்டு தானாகத் திறக்கப்படவில்லை, அதனால் வட்டு கடவுச்சொல் கேட்கப்பட்டது. ஃபர்ம்வேர் பாதுகாப்புப் புதுப்பித்தலுக்குப் பிறகு அல்லது BIOS-இல் Secure Boot அமைப்புகள் மாறிய பிறகு இது நடக்கும்.\n"
+"\n"
+"மீண்டும் அமைக்கவா? இதற்கு வட்டு கடவுச்சொல் ஒரு முறை தேவை."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "தானியங்கு வட்டுப் பூட்டுத் திறப்பு வேலை செய்வதை நிறுத்தியது"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "நிறுவுவதற்கு முன், BIOS-க்குள் மறுதொடக்கம் செய்யுங்கள் (பெரும்பாலும் கணினியை இயக்கியவுடன் F2, F10, F12, Del அல்லது Esc அழுத்தவும்). அதன் Secure Boot அமைப்புகளில், தொழிற்சாலை விசைகளை மீட்டமைக்கும் விருப்பத்தைத் தேர்ந்தெடுங்கள்: தயாரிப்பாளரைப் பொறுத்து Restore Factory Keys, Restore Secure Boot to Factory Settings அல்லது Reset All Keys. Microsoft-இன் மூன்றாம் தரப்புச் சான்றிதழை அனுமதிக்கும் விருப்பம் இருந்தால் (Allow Microsoft 3rd Party UEFI CA அல்லது Enable Microsoft UEFI CA), அதை இயக்குங்கள். சேமித்து, பிறகு USB குச்சியிலிருந்து மீண்டும் தொடங்குங்கள்."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "நீக்கப்பட்டது. கணினியை மறுதொடக்கம் செய்து, பிறகு \"ஃபர்ம்வேரைப் புதுப்பி\"யை மீண்டும் இயக்குங்கள்: தொடங்கும்போது ஃபர்ம்வேர் இடத்தை விடுவிக்கும்."
+
+msgid "Deleting old crash reports."
+msgstr "பழைய செயலிழப்பு அறிக்கைகள் நீக்கப்படுகின்றன."
+
+msgid "Firmware storage"
+msgstr "ஃபர்ம்வேர் சேமிப்பிடம்"
+
+msgid "Firmware storage full"
+msgstr "ஃபர்ம்வேர் சேமிப்பிடம் நிரம்பியுள்ளது"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "ஃபர்ம்வேர் சேமிப்பிடம் மிகவும் நிரம்பியுள்ளது என்று அது சொன்னால், அதன் படிகளைப் பின்பற்றுங்கள். அதுவரை கணினியைப் பாதுகாப்பாகப் பயன்படுத்தலாம்."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "மீண்டும் அமைக்கப்பட்டது. அடுத்த மறுதொடக்கத்திலிருந்து வட்டு தானாகவே திறக்கும்."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "நிரம்பிய ஃபர்ம்வேர் சேமிப்பிடம், நிரம்பிய தொடக்கப் பகிர்வு, வட்டுப் பூட்டுத் திறப்பு பற்றிய எச்சரிக்கைகளைப் பாருங்கள்"
+
+msgid "Set it up again"
+msgstr "மீண்டும் அமை"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "தானியங்கு வட்டுப் பூட்டுத் திறப்பு மீண்டும் அமைக்கப்படுகிறது."
+
+msgid "Startup partition"
+msgstr "தொடக்கப் பகிர்வு"
+
+msgid "Startup partition nearly full"
+msgstr "தொடக்கப் பகிர்வு கிட்டத்தட்ட நிரம்பிவிட்டது"
+
+msgid "Test warning messages"
+msgstr "எச்சரிக்கைச் செய்திகளைச் சோதி"
+
+msgid "The startup partition has room for the next update."
+msgstr "அடுத்த புதுப்பிப்புக்குத் தொடக்கப் பகிர்வில் இடம் உள்ளது."
+
+msgid "The startup partition is nearly full"
+msgstr "தொடக்கப் பகிர்வு கிட்டத்தட்ட நிரம்பிவிட்டது"
+
+msgid "Those updates won't fit later."
+msgstr "பின்னர் அந்தப் புதுப்பிப்புகளுக்கு இடம் போதாது."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"வட்டுப் பூட்டைத் தானாகத் திற\" இயக்கத்தில் உள்ளது, எனவே முதலில் உங்கள் வட்டு கடவுச்சொல் தெரிந்திருக்கிறதா என்று உறுதிசெய்யுங்கள்: விசைகள் மாறிய பிறகு, அடுத்த தொடக்கத்தில் கணினி அதைக் கேட்கும். பிறகு Wheelhouse தானியங்குத் திறப்பை மீண்டும் அமைக்க முன்வரும்."
+
+msgid "Warning"
+msgstr "எச்சரிக்கை"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "உங்கள் கணினியின் ஃபர்ம்வேர் சேமிப்பிடத்தில் Linux அமைப்பு விட்டுச் சென்ற செயலிழப்பு அறிக்கைகள் உள்ளன. அவற்றை நீக்குவது பாதுகாப்பானது, போதுமான இடத்தை விடுவிக்கவும் கூடும். உங்கள் கடவுச்சொல் தேவை."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "ஃபர்ம்வேர் சேமிப்பிடம் firmware efivarfs nvram secure boot தொடக்கப் பகிர்வு tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "தொடக்கக் கோப்புகளுக்கும் Secure Boot புதுப்பிப்புகளுக்கும் இடத்தை உருவாக்குங்கள்"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"தொடக்கப் பகிர்வு கணினியின் கெர்னல்களைக் கொண்டுள்ளது. அதில் {free} காலியாக உள்ளது, இது ஒரு புதிய பதிப்புக்குத் தேவையானதை ({needed}) விடக் குறைவு. அப்போது இடம் உருவாக்க, புதுப்பிப்பு “கடைசி புதுப்பிப்பைச் செயல்தவிர்” என்பதற்காக வைத்திருக்கும் முந்தைய பதிப்பை நீக்க வேண்டும், பின்னர் வரும் புதுப்பிப்புகள் நிறுவப்படுவது நின்றுவிடலாம்.\n"
+"\n"
+"இந்தக் கணினியில் அதன் அளவு {size}. புதிய EvenKeelOS USB குச்சியிலிருந்து நிறுவினால் அது 2 GB ஆகும், இது இதை நிரந்தரமாகத் தீர்க்கும்; மீண்டும் நிறுவும் முன் உங்கள் கோப்புகளைக் காப்புப் பிரதி எடுங்கள். அதுவரை உங்கள் கோப்புகளும் செயலிகளும் பாதுகாப்பாக இருக்கும்.\n"
+"\n"
+"உங்கள் உதவியாளரிடம் சொல்லுங்கள்."
+
+msgid "It has less room than one new version needs."
+msgstr "ஒரு புதிய பதிப்புக்குத் தேவையானதை விடக் குறைவான இடமே அதில் உள்ளது."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"உங்கள் கணினியின் ஃபர்ம்வேர் சேமிப்பிடம் Secure Boot பாதுகாப்புப் புதுப்பிப்புக்கு மிகவும் நிரம்பியுள்ளது: {free} காலியாக உள்ளது, புதுப்பிப்புக்கு {needed} தேவை. இது கணினியின் சொந்த சிப்பின் வரம்பு, EvenKeelOS-இன் வரம்பு அல்ல, கணினியைப் பாதுகாப்பாகப் பயன்படுத்தலாம்.\n"
+"\n"
+"இடத்தை உருவாக்க:\n"
+"1. BIOS அமைப்புகளுக்குள் மறுதொடக்கம் செய்யுங்கள் (Wheelhouse-இல் \"வட்டு மற்றும் தொடக்கம்\").\n"
+"2. Secure Boot அமைப்புகளில், தொழிற்சாலை விசைகளை மீட்டமைக்கும் விருப்பத்தைத் தேர்ந்தெடுங்கள்: தயாரிப்பாளரைப் பொறுத்து Restore Factory Keys, Restore Secure Boot to Factory Settings அல்லது Reset All Keys.\n"
+"3. Microsoft-இன் மூன்றாம் தரப்புச் சான்றிதழை அனுமதிக்கும் விருப்பம் இருந்தால் (Allow Microsoft 3rd Party UEFI CA அல்லது Enable Microsoft UEFI CA), அதை இயக்குங்கள். அது இல்லாமல், Secure Boot இயக்கத்தில் இருக்கும்போது EvenKeelOS தொடங்காது.\n"
+"4. சேமித்து வெளியேறுங்கள், பிறகு \"ஃபர்ம்வேரைப் புதுப்பி\"யை மீண்டும் இயக்குங்கள்.\n"
+"\n"
+"அதன் பிறகும் மிகவும் நிரம்பியிருந்தால், அடுத்த படி கணினியின் தயாரிப்பாளரிடமிருந்து வரும் BIOS புதுப்பிப்பு."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} காலியாக உள்ளது. Secure Boot பாதுகாப்புப் புதுப்பிப்புகளுக்கு {needed} தேவை."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "இப்போது அளந்தது: தானியங்கு வட்டுப் பூட்டுத் திறப்பு நிறுத்தப்பட்டுள்ளது."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "இப்போது அளந்தது: தானியங்கு வட்டுப் பூட்டுத் திறப்பு இயக்கப்பட்டுள்ளது."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "இப்போது அளந்தது: தொடக்கப் பகிர்வு {size} ஆகும், அதில் {free} காலியாக உள்ளது. ஒரு புதிய பதிப்புக்கு (இந்த கர்னலும் அதன் தொடக்கக் கோப்புகளும்) {needed} தேவை."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "இப்போது அளந்தது: ஃபர்ம்வேர் சேமிப்பிடத்தில் {free} kB காலியாக உள்ளது."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "ஓர் எச்சரிக்கையைத் தேர்ந்தெடுங்கள், இந்தக் கணினியின் உண்மையான அளவீடுகளையும் அவற்றுடன் எச்சரிக்கையையும் பார்க்கலாம். கணினியில் எதுவும் மாறாது."
+
+msgid "So the question doesn't show at login."
+msgstr "கேள்வி உள்நுழையும்போது காட்டப்படாமல் இருக்க."
+
+msgid "So this question shows at your next login:"
+msgstr "இந்தக் கேள்வி உங்கள் அடுத்த உள்நுழைவில் காட்டப்பட:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "சோதனை: இந்தக் கணினியின் உண்மையான அளவீடுகள். எதுவும் மாற்றப்படவில்லை."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "இது போதுமானது, எனவே மேலோட்டம் தன் எச்சரிக்கையைக் காட்டாது."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "இது குறைவு, எனவே மேலோட்டம் இந்த எச்சரிக்கையைக் காட்டுகிறது:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "இடப் பற்றாக்குறையால் எந்தப் புதுப்பிப்பையும் ஃபர்ம்வேர் புதுப்பிப்பான் நிறுத்தி வைக்கவில்லை, எனவே ஃபர்ம்வேரைப் புதுப்பி தன் எச்சரிக்கையைக் காட்டாது. USB ஸ்டிக்கில் இட சோதனை {needed} அளவுக்குக் குறைவாக இருந்தால் எச்சரிக்கிறது."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "ஒரு Secure Boot புதுப்பிப்பு பொருந்தவில்லை என்று ஃபர்ம்வேர் புதுப்பிப்பான் கூறுகிறது: அதற்கு {needed} தேவை, உள்ளது {free}. எனவே ஃபர்ம்வேரைப் புதுப்பி இந்த எச்சரிக்கையைக் காட்டுகிறது:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "தொடக்கப் பகிர்வு இங்கே இணைக்கப்படவில்லை, எனவே அதை அளக்க முடியாது."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "இந்தக் கணினியின் ஃபர்ம்வேர் அதன் சேமிப்பிடத்தில் எவ்வளவு இடம் உள்ளது என்று கூறவில்லை, எனவே அளக்க எதுவும் இல்லை. இட சோதனையும் ஃபர்ம்வேரைப் புதுப்பி என்பதும் அதற்கு எந்த எண்ணையும் காட்டாது."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "இந்தத் தொடக்கத்தின் பதிவில் தோல்வியடைந்த தானியங்கு பூட்டுத் திறப்பு எதுவும் இல்லை (அல்லது அதைப் படிக்க முடியவில்லை)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "இந்தத் தொடக்கத்தின் பதிவு, வட்டு கடவுச்சொல் தேவைப்பட்டதைக் காட்டுகிறது."

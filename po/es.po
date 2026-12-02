@@ -483,12 +483,8 @@ msgstr "Administrador: no."
 msgid "Administrator: yes."
 msgstr "Administrador: sí."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Tras una actualización de la BIOS, puede que vuelva a pedir la contraseña del"
-" disco. Vuelva a activarlo aquí."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Tras una actualización de la BIOS o del firmware, puede que vuelva a pedir la contraseña del disco. Después de iniciar sesión, haga clic en Volver a configurarlo."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5887,14 +5883,8 @@ msgstr ""
 "Desbloquear el disco automáticamente está desactivado. A partir del próximo "
 "arranque, el equipo vuelve a pedir la contraseña del disco."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Desbloquear el disco automáticamente está activado. Tras algunas "
-"actualizaciones de firmware, el equipo pide la contraseña del disco una vez. "
-"Después, vuelva a activar Desbloquear el disco automáticamente en Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Desbloquear el disco automáticamente está activado. Tras algunas actualizaciones de firmware, el equipo pide la contraseña del disco en el siguiente inicio. Después Wheelhouse ofrece volver a configurar el desbloqueo automático."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9155,3 +9145,174 @@ msgstr "Un ajuste cambia cuando suelta su control deslizante o hace clic en él.
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Los controles deslizantes y los botones de Webcam Control vuelven a funcionar"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"El desbloqueo automático del disco no funcionó en este inicio, por eso se pidió la contraseña del disco. Esto ocurre tras una actualización de seguridad del firmware o un cambio en los ajustes de Secure Boot en la BIOS.\n"
+"\n"
+"¿Quiere volver a configurarlo? Necesita su contraseña del disco una vez."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "El desbloqueo automático del disco dejó de funcionar"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Antes de instalar, reinicie en la BIOS (a menudo con F2, F10, F12, Del o Esc justo después de encender). En los ajustes de Secure Boot, elija la opción que restaura las claves de fábrica: Restore Factory Keys, Restore Secure Boot to Factory Settings o Reset All Keys, según el fabricante. Si hay una opción para permitir el certificado de terceros de Microsoft (Allow Microsoft 3rd Party UEFI CA o Enable Microsoft UEFI CA), actívela. Guarde y vuelva a iniciar la memoria USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Eliminado. Reinicie el equipo y vuelva a ejecutar Actualizar el firmware: el firmware libera el espacio mientras arranca."
+
+msgid "Deleting old crash reports."
+msgstr "Eliminando informes de fallos antiguos."
+
+msgid "Firmware storage"
+msgstr "Almacenamiento del firmware"
+
+msgid "Firmware storage full"
+msgstr "Almacenamiento del firmware lleno"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Si indica que el almacenamiento del firmware está demasiado lleno, siga sus pasos. Mientras tanto, el equipo se puede usar con seguridad."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Se ha vuelto a configurar. A partir del próximo reinicio, el disco se desbloquea solo."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Vea las advertencias de almacenamiento del firmware lleno, partición de arranque llena y desbloqueo del disco"
+
+msgid "Set it up again"
+msgstr "Volver a configurarlo"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Volviendo a configurar el desbloqueo automático del disco."
+
+msgid "Startup partition"
+msgstr "Partición de arranque"
+
+msgid "Startup partition nearly full"
+msgstr "Partición de arranque casi llena"
+
+msgid "Test warning messages"
+msgstr "Probar mensajes de advertencia"
+
+msgid "The startup partition has room for the next update."
+msgstr "La partición de arranque tiene espacio para la próxima actualización."
+
+msgid "The startup partition is nearly full"
+msgstr "La partición de arranque está casi llena"
+
+msgid "Those updates won't fit later."
+msgstr "Esas actualizaciones no cabrán más adelante."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Desbloquear el disco automáticamente está activado, así que asegúrese primero de conocer la contraseña del disco: cuando cambien las claves, el equipo la pedirá en el siguiente inicio. Después Wheelhouse ofrece volver a configurar el desbloqueo automático."
+
+msgid "Warning"
+msgstr "Advertencia"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "El almacenamiento del firmware de su equipo contiene informes de fallos dejados por un sistema Linux. Eliminarlos es seguro y puede liberar espacio suficiente. Necesita su contraseña."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware almacenamiento efivarfs nvram secure boot partición arranque tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Liberar espacio para los archivos de arranque y las actualizaciones de Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"La partición de arranque contiene los kernels del sistema. Tiene {free} libres, menos de lo que necesita una versión nueva ({needed}). Entonces una actualización tiene que eliminar la versión anterior que se conserva para «Deshacer la última actualización» para hacer sitio, y las actualizaciones posteriores podrían dejar de instalarse.\n"
+"\n"
+"En este equipo ocupa {size}. Instalar desde una memoria USB más reciente de EvenKeelOS la deja en 2 GB, lo que lo soluciona para siempre; haga una copia de seguridad de sus archivos antes de reinstalar. Sus archivos y aplicaciones están a salvo hasta entonces.\n"
+"\n"
+"Avise a su ayudante."
+
+msgid "It has less room than one new version needs."
+msgstr "Tiene menos espacio del que necesita una versión nueva."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"El almacenamiento del firmware de su equipo está demasiado lleno para una actualización de seguridad de Secure Boot: tiene {free} libres y la actualización necesita {needed}. Es un límite del chip del propio equipo, no de EvenKeelOS, y el equipo se puede usar con seguridad.\n"
+"\n"
+"Para liberar espacio:\n"
+"1. Reinicie en la configuración de la BIOS (Disco y arranque en Wheelhouse).\n"
+"2. En los ajustes de Secure Boot, elija la opción que restaura las claves de fábrica: Restore Factory Keys, Restore Secure Boot to Factory Settings o Reset All Keys, según el fabricante.\n"
+"3. Si hay una opción para permitir el certificado de terceros de Microsoft (Allow Microsoft 3rd Party UEFI CA o Enable Microsoft UEFI CA), actívela. Sin ella, EvenKeelOS no puede iniciarse mientras Secure Boot está activado.\n"
+"4. Guarde y salga, y luego vuelva a ejecutar Actualizar el firmware.\n"
+"\n"
+"Si después sigue demasiado lleno, el siguiente paso es una actualización de la BIOS del fabricante del equipo."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} libres. Las actualizaciones de seguridad de Secure Boot necesitan {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Medido ahora: el desbloqueo automático del disco está desactivado."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Medido ahora: el desbloqueo automático del disco está activado."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Medido ahora: la partición de arranque es de {size}, con {free} libres. Una versión nueva (este kernel y sus archivos de arranque) ocupa {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Medido ahora: {free} kB libres en el almacenamiento del firmware."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Elija una advertencia para ver las mediciones reales de este equipo y la advertencia con ellas. No cambia nada en el equipo."
+
+msgid "So the question doesn't show at login."
+msgstr "Para que la pregunta no se muestre al iniciar sesión."
+
+msgid "So this question shows at your next login:"
+msgstr "Para que esta pregunta se muestre en su próximo inicio de sesión:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Prueba: mediciones reales de este equipo. No se ha cambiado nada."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Es suficiente, así que Resumen no muestra su advertencia."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Es menos, así que Resumen muestra esta advertencia:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "El actualizador de firmware no retiene ninguna actualización por falta de espacio, así que Actualizar el firmware no muestra su advertencia. La comprobación de espacio en la memoria USB avisa por debajo de {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "El actualizador de firmware dice que una actualización de Arranque seguro no cabe: necesita {needed} y hay {free}. Por eso Actualizar el firmware muestra esta advertencia:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "La partición de arranque no está montada aquí, así que no se puede medir."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "El firmware de este equipo no indica cuánto espacio tiene su almacenamiento, así que no hay nada que medir. La comprobación de espacio y Actualizar el firmware tampoco muestran ninguna cifra para él."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "El registro de este arranque no muestra ningún desbloqueo automático fallido (o no se puede leer)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "El registro de este arranque muestra que hizo falta la contraseña del disco."

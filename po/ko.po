@@ -428,10 +428,8 @@ msgstr "관리자: 아니요."
 msgid "Administrator: yes."
 msgstr "관리자: 예."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr "BIOS 업데이트 후 디스크 비밀번호를 다시 입력하라는 메시지가 표시될 수 있습니다. 여기에서 다시 켜십시오."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS 또는 펌웨어 업데이트 후 디스크 비밀번호를 다시 입력하라는 메시지가 표시될 수 있습니다. 로그인한 후 '다시 설정'을 클릭하십시오."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5255,13 +5253,8 @@ msgid ""
 " the disk password again."
 msgstr "'디스크 자동 잠금 해제'가 꺼졌습니다. 다음 시작부터 컴퓨터가 다시 디스크 비밀번호를 묻습니다."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"'디스크 자동 잠금 해제'가 켜져 있습니다. 일부 펌웨어 업데이트 후, 컴퓨터가 디스크 비밀번호를 한 번 요청합니다. 그런 다음 "
-"Wheelhouse에서 '디스크 자동 잠금 해제'를 다시 켜십시오."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "'디스크 자동 잠금 해제'가 켜져 있습니다. 일부 펌웨어 업데이트 후 다음 시작 때 컴퓨터가 디스크 비밀번호를 요청합니다. 그러면 Wheelhouse가 자동 잠금 해제를 다시 설정하도록 안내합니다."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8411,3 +8404,174 @@ msgstr "설정은 슬라이더에서 손을 떼거나 클릭하면 바뀝니다.
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control의 슬라이더와 버튼이 다시 작동합니다"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"이번 시작에서는 디스크 자동 잠금 해제가 작동하지 않아 디스크 비밀번호를 물었습니다. 펌웨어 보안 업데이트 후 또는 BIOS에서 Secure Boot 설정을 변경한 후에 이런 일이 생깁니다.\n"
+"\n"
+"다시 설정하시겠습니까? 디스크 비밀번호가 한 번 필요합니다."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "디스크 자동 잠금 해제가 작동하지 않게 되었습니다"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "설치하기 전에 BIOS로 다시 시작하십시오(전원을 켠 직후에 F2, F10, F12, Del 또는 Esc를 누르는 경우가 많습니다). Secure Boot 설정에서 공장 출하 키로 복원하는 옵션을 선택하십시오. 제조사에 따라 Restore Factory Keys, Restore Secure Boot to Factory Settings 또는 Reset All Keys입니다. Microsoft 서드파티 인증서를 허용하는 옵션(Allow Microsoft 3rd Party UEFI CA 또는 Enable Microsoft UEFI CA)이 있으면 켜십시오. 저장한 다음 USB 메모리로 다시 시작하십시오."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "삭제했습니다. 컴퓨터를 다시 시작한 다음 '펌웨어 업데이트'를 다시 실행하십시오. 공간은 펌웨어가 시작될 때 확보됩니다."
+
+msgid "Deleting old crash reports."
+msgstr "오래된 충돌 보고서를 삭제하는 중입니다."
+
+msgid "Firmware storage"
+msgstr "펌웨어 저장 공간"
+
+msgid "Firmware storage full"
+msgstr "펌웨어 저장 공간이 가득 참"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "펌웨어 저장 공간이 너무 가득 찼다고 나오면 안내된 단계를 따르십시오. 그동안 컴퓨터는 안전하게 사용할 수 있습니다."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "다시 설정했습니다. 다음 다시 시작부터 디스크가 자동으로 잠금 해제됩니다."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "펌웨어 저장 공간 가득 참, 시작 파티션 가득 참, 디스크 잠금 해제에 관한 경고를 봅니다"
+
+msgid "Set it up again"
+msgstr "다시 설정"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "디스크 자동 잠금 해제를 다시 설정하는 중입니다."
+
+msgid "Startup partition"
+msgstr "시작 파티션"
+
+msgid "Startup partition nearly full"
+msgstr "시작 파티션이 거의 가득 참"
+
+msgid "Test warning messages"
+msgstr "경고 메시지 테스트"
+
+msgid "The startup partition has room for the next update."
+msgstr "시작 파티션에 다음 업데이트를 위한 공간이 있습니다."
+
+msgid "The startup partition is nearly full"
+msgstr "시작 파티션이 거의 가득 찼습니다"
+
+msgid "Those updates won't fit later."
+msgstr "그 업데이트는 나중에 들어가지 않습니다."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "'디스크 자동 잠금 해제'가 켜져 있으므로 먼저 디스크 비밀번호를 알고 있는지 확인하십시오. 키가 바뀐 후 다음 시작 때 컴퓨터가 비밀번호를 묻습니다. 그러면 Wheelhouse가 자동 잠금 해제를 다시 설정하도록 안내합니다."
+
+msgid "Warning"
+msgstr "경고"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "컴퓨터의 펌웨어 저장 공간에 Linux 시스템이 남긴 충돌 보고서가 있습니다. 삭제해도 안전하며 공간이 충분히 확보될 수 있습니다. 비밀번호가 필요합니다."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "펌웨어 firmware efivarfs nvram secure boot 보안 부팅 시작 파티션 부트 tpm 저장 공간"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "시작 파일과 Secure Boot 업데이트를 위한 공간 확보"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"시작 파티션에는 시스템의 커널이 들어 있습니다. 여유 공간은 {free}로, 새 버전 하나에 필요한 공간({needed})보다 적습니다. 이 경우 업데이트는 공간을 확보하기 위해 “마지막 업데이트 실행 취소”용으로 보관해 둔 이전 버전을 삭제해야 하고, 이후 업데이트는 설치되지 않을 수 있습니다.\n"
+"\n"
+"이 컴퓨터에서는 {size}입니다. 더 새로운 EvenKeelOS USB 메모리로 설치하면 2 GB가 되어 이 문제가 완전히 해결됩니다. 다시 설치하기 전에 파일을 백업하십시오. 그때까지 파일과 앱은 안전합니다.\n"
+"\n"
+"도와주는 분께 알려 주십시오."
+
+msgid "It has less room than one new version needs."
+msgstr "여유 공간이 새 버전 하나에 필요한 공간보다 적습니다."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"컴퓨터의 펌웨어 저장 공간이 Secure Boot 보안 업데이트를 하기에는 너무 가득 찼습니다. 여유 공간은 {free}인데 업데이트에는 {needed}가 필요합니다. 이는 EvenKeelOS가 아니라 컴퓨터 자체 칩의 한계이며, 컴퓨터는 안전하게 사용할 수 있습니다.\n"
+"\n"
+"공간을 확보하려면:\n"
+"1. 'BIOS 설정으로 다시 시작'을 실행합니다(Wheelhouse의 '디스크 및 시작').\n"
+"2. Secure Boot 설정에서 공장 출하 키로 복원하는 옵션을 선택합니다. 제조사에 따라 Restore Factory Keys, Restore Secure Boot to Factory Settings 또는 Reset All Keys입니다.\n"
+"3. Microsoft 서드파티 인증서를 허용하는 옵션(Allow Microsoft 3rd Party UEFI CA 또는 Enable Microsoft UEFI CA)이 있으면 켭니다. 켜지 않으면 Secure Boot가 켜져 있는 동안 EvenKeelOS를 시작할 수 없습니다.\n"
+"4. 저장하고 나간 다음 '펌웨어 업데이트'를 다시 실행합니다.\n"
+"\n"
+"그래도 가득 차 있다면 다음 단계는 컴퓨터 제조사의 BIOS 업데이트입니다."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} 남음. Secure Boot 보안 업데이트에는 {needed}가 필요합니다."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "지금 측정: 디스크 자동 잠금 해제가 꺼져 있습니다."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "지금 측정: 디스크 자동 잠금 해제가 켜져 있습니다."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "지금 측정: 시작 파티션 크기 {size}, 빈 공간 {free}. 새 버전 하나(이 커널과 시작 파일)에 필요한 공간: {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "지금 측정: 펌웨어 저장 공간의 빈 공간 {free} kB."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "경고를 선택하면 이 컴퓨터의 실제 측정값과 그에 따른 경고를 볼 수 있습니다. 컴퓨터에서는 아무것도 바뀌지 않습니다."
+
+msgid "So the question doesn't show at login."
+msgstr "질문이 로그인할 때 표시되지 않도록 하기 위해서입니다."
+
+msgid "So this question shows at your next login:"
+msgstr "이 질문이 다음 로그인 때 표시되도록 하기 위해서입니다:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "테스트: 이 컴퓨터의 실제 측정값입니다. 아무것도 변경하지 않았습니다."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "충분하므로 개요에 경고가 표시되지 않습니다."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "부족하므로 개요에 다음 경고가 표시됩니다:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "펌웨어 업데이터가 공간 때문에 보류 중인 업데이트가 없으므로 펌웨어 업데이트에 경고가 표시되지 않습니다. USB 메모리의 공간 확인은 {needed} 미만일 때 경고합니다."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "펌웨어 업데이터에 따르면 보안 부팅 업데이트가 들어가지 않습니다(필요한 공간: {needed}, 빈 공간: {free}). 그래서 펌웨어 업데이트에 다음 경고가 표시됩니다:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "시작 파티션이 여기에 마운트되어 있지 않아 측정할 수 없습니다."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "이 컴퓨터의 펌웨어는 저장 공간의 용량을 알려 주지 않으므로 측정할 것이 없습니다. 공간 확인과 펌웨어 업데이트에도 이에 대한 숫자가 표시되지 않습니다."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "이번 시작의 로그에는 실패한 자동 잠금 해제가 없습니다(또는 읽을 수 없습니다)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "이번 시작의 로그에 디스크 비밀번호가 필요했다고 나와 있습니다."

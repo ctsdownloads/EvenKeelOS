@@ -469,12 +469,8 @@ msgstr "Kerfisstjóri: nei."
 msgid "Administrator: yes."
 msgstr "Kerfisstjóri: já."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Eftir BIOS-uppfærslu gæti tölvan beðið aftur um disklykilorðið. Kveiktu þá "
-"aftur á þessu hér."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Eftir BIOS- eða fastbúnaðaruppfærslu gæti tölvan beðið aftur um disklykilorðið. Eftir að þú skráir þig inn skaltu smella á Setja upp aftur."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5790,14 +5786,8 @@ msgstr ""
 "Slökkt er á „Aflæsa disk sjálfkrafa“. Frá og með næstu ræsingu biður tölvan "
 "aftur um disklykilorðið."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Kveikt er á „Aflæsa disk sjálfkrafa“. Eftir sumar fastbúnaðaruppfærslur biður"
-" tölvan einu sinni um disklykilorðið. Kveiktu þá aftur á „Aflæsa disk "
-"sjálfkrafa“ í Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Kveikt er á „Aflæsa disk sjálfkrafa“. Eftir sumar fastbúnaðaruppfærslur biður tölvan um disklykilorðið í næstu ræsingu. Wheelhouse býðst þá til að setja upp sjálfvirka aflæsingu aftur."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8989,3 +8979,174 @@ msgstr "Stilling breytist þegar þú sleppir sleðanum hennar eða smellir á h
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Sleðar og hnappar í Webcam Control virka aftur"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Sjálfvirk aflæsing disks virkaði ekki í þessari ræsingu og því var beðið um disklykilorðið. Það gerist eftir öryggisuppfærslu á fastbúnaði eða breytingu á Secure Boot-stillingum í BIOS.\n"
+"\n"
+"Setja þetta upp aftur? Það þarf disklykilorðið þitt einu sinni."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Sjálfvirk aflæsing disks hætti að virka"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Áður en þú setur upp skaltu endurræsa í BIOS (oft með F2, F10, F12, Del eða Esc um leið og kveikt er á tölvunni). Veldu í Secure Boot-stillingunum valkostinn sem endurheimtir verksmiðjulyklana: Restore Factory Keys, Restore Secure Boot to Factory Settings eða Reset All Keys, eftir framleiðanda. Ef til er valkostur til að leyfa vottorð þriðja aðila frá Microsoft (Allow Microsoft 3rd Party UEFI CA eða Enable Microsoft UEFI CA) skaltu kveikja á honum. Vistaðu og ræstu svo USB-lykilinn aftur."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Eytt. Endurræstu tölvuna og keyrðu síðan Uppfæra fastbúnað aftur: fastbúnaðurinn losar pláss á meðan hann ræsist."
+
+msgid "Deleting old crash reports."
+msgstr "Eyði gömlum hrunskýrslum."
+
+msgid "Firmware storage"
+msgstr "Geymslurými fastbúnaðar"
+
+msgid "Firmware storage full"
+msgstr "Geymslurými fastbúnaðar er fullt"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Ef þar stendur að geymslurými fastbúnaðar sé of fullt skaltu fylgja skrefunum. Það er óhætt að nota tölvuna á meðan."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Þetta er sett upp aftur. Frá næstu endurræsingu aflæsist diskurinn af sjálfu sér."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Sjáðu viðvaranir um fullt geymslurými fastbúnaðar, fulla ræsisneið og aflæsingu disks"
+
+msgid "Set it up again"
+msgstr "Setja upp aftur"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Set upp sjálfvirka aflæsingu disks aftur."
+
+msgid "Startup partition"
+msgstr "Ræsisneið"
+
+msgid "Startup partition nearly full"
+msgstr "Ræsisneið næstum full"
+
+msgid "Test warning messages"
+msgstr "Prófa viðvörunarskilaboð"
+
+msgid "The startup partition has room for the next update."
+msgstr "Ræsisneiðin hefur pláss fyrir næstu uppfærslu."
+
+msgid "The startup partition is nearly full"
+msgstr "Ræsisneiðin er næstum full"
+
+msgid "Those updates won't fit later."
+msgstr "Þessar uppfærslur komast ekki fyrir síðar."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Kveikt er á „Aflæsa disk sjálfkrafa“, svo vertu viss um að þú vitir disklykilorðið fyrst: þegar lyklarnir breytast biður tölvan um það í næstu ræsingu. Wheelhouse býðst þá til að setja upp sjálfvirka aflæsingu aftur."
+
+msgid "Warning"
+msgstr "Viðvörun"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Geymslurými fastbúnaðar tölvunnar þinnar geymir hrunskýrslur sem Linux-kerfi skildi eftir. Það er óhætt að eyða þeim og það gæti nægt til að búa til pláss. Þarf lykilorðið þitt."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "fastbúnaður firmware efivarfs nvram secure boot ræsisneið tpm geymslurými"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Búa til pláss fyrir ræsiskrár og Secure Boot-uppfærslur"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Ræsisneiðin geymir kjarna kerfisins. Á henni eru {free} laus, minna en ný útgáfa þarf ({needed}). Uppfærsla þarf þá að henda fyrri útgáfunni sem er geymd fyrir „Afturkalla síðustu uppfærslu“ til að rýma til, og síðari uppfærslur gætu hætt að setjast upp.\n"
+"\n"
+"Hún er {size} á þessari tölvu. Uppsetning af nýrri EvenKeelOS USB-lykli gerir hana 2 GB, sem lagar þetta fyrir fullt og allt; taktu afrit af skránum þínum áður en þú setur upp aftur. Skrárnar þínar og forrit eru óhult þangað til.\n"
+"\n"
+"Segðu aðstoðarmanni þínum frá."
+
+msgid "It has less room than one new version needs."
+msgstr "Þar er minna pláss en ný útgáfa þarf."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Geymslurými fastbúnaðar tölvunnar þinnar er of fullt fyrir öryggisuppfærslu Secure Boot: þar eru {free} laus en uppfærslan þarf {needed}. Það eru takmörk á flögu tölvunnar sjálfrar, ekki EvenKeelOS, og það er óhætt að nota tölvuna.\n"
+"\n"
+"Til að búa til pláss:\n"
+"1. Endurræstu í BIOS-stillingar (Diskur og ræsing í Wheelhouse).\n"
+"2. Veldu í Secure Boot-stillingunum valkostinn sem endurheimtir verksmiðjulyklana: Restore Factory Keys, Restore Secure Boot to Factory Settings eða Reset All Keys, eftir framleiðanda.\n"
+"3. Ef til er valkostur til að leyfa vottorð þriðja aðila frá Microsoft (Allow Microsoft 3rd Party UEFI CA eða Enable Microsoft UEFI CA) skaltu kveikja á honum. Án hans getur EvenKeelOS ekki ræst á meðan kveikt er á Secure Boot.\n"
+"4. Vistaðu og lokaðu, og keyrðu svo Uppfæra fastbúnað aftur.\n"
+"\n"
+"Ef geymslurýmið er enn of fullt eftir það er BIOS-uppfærsla frá framleiðanda tölvunnar næsta skref."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} laus. Öryggisuppfærslur Secure Boot þurfa {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Mælt núna: sjálfvirk aflæsing disks er slökkt."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Mælt núna: sjálfvirk aflæsing disks er kveikt."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Mælt núna: ræsisneiðin er {size}, þar af eru {free} laus. Ein ný útgáfa (þessi kjarni og ræsiskrár hans) tekur {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Mælt núna: {free} kB laus í geymslurými fastbúnaðar."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Veldu viðvörun til að sjá raunverulegar mælingar þessarar tölvu og viðvörunina með þeim. Ekkert breytist í tölvunni."
+
+msgid "So the question doesn't show at login."
+msgstr "Svo spurningin birtist ekki við innskráningu."
+
+msgid "So this question shows at your next login:"
+msgstr "Svo þessi spurning birtist við næstu innskráningu þína:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Prófun: raunverulegar mælingar úr þessari tölvu. Engu var breytt."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Það er nóg, svo Yfirlit sýnir ekki viðvörun sína."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Það er minna, svo Yfirlit sýnir þessa viðvörun:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Fastbúnaðaruppfærslutólið heldur engri uppfærslu eftir vegna plássleysis, svo Uppfæra fastbúnað sýnir ekki viðvörun sína. Plássprófið á USB-lyklinum varar við undir {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Fastbúnaðaruppfærslutólið segir að Secure Boot-uppfærsla komist ekki fyrir: hún þarf {needed} og það eru {free}. Því sýnir Uppfæra fastbúnað þessa viðvörun:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Ræsisneiðin er ekki tengd hér, svo ekki er hægt að mæla hana."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Fastbúnaður þessarar tölvu segir ekki hversu mikið pláss geymslan hefur, svo það er ekkert að mæla. Plássprófið og Uppfæra fastbúnað sýna heldur enga tölu fyrir hana."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Annáll þessarar ræsingar sýnir enga misheppnaða sjálfvirka aflæsingu (eða ekki er hægt að lesa hann)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Annáll þessarar ræsingar sýnir að þurfti disklykilorðið."

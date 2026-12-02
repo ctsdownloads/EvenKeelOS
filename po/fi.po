@@ -480,12 +480,8 @@ msgstr "Ylläpitäjä: ei."
 msgid "Administrator: yes."
 msgstr "Ylläpitäjä: kyllä."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS-päivityksen jälkeen tietokone saattaa taas kysyä levyn salasanaa. Kytke "
-"tämä silloin uudelleen päälle täällä."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS- tai laiteohjelmistopäivityksen jälkeen tietokone saattaa taas kysyä levyn salasanaa. Kun olet kirjautunut sisään, napsauta Ota käyttöön uudelleen."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5874,14 +5870,8 @@ msgstr ""
 "Avaa levyn lukitus automaattisesti on pois päältä. Seuraavasta "
 "käynnistyksestä alkaen tietokone kysyy taas levyn salasanaa."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Avaa levyn lukitus automaattisesti on päällä. Joidenkin "
-"laiteohjelmistopäivitysten jälkeen tietokone kysyy levyn salasanaa kerran. "
-"Kytke sitten Avaa levyn lukitus automaattisesti taas päälle Wheelhousessa."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Avaa levyn lukitus automaattisesti on päällä. Joidenkin laiteohjelmistopäivitysten jälkeen tietokone kysyy levyn salasanaa seuraavalla käynnistyskerralla. Wheelhouse tarjoaa sen jälkeen automaattisen avauksen ottamista uudelleen käyttöön."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9099,3 +9089,174 @@ msgstr "Asetus muuttuu, kun päästät irti sen liukusäätimestä tai napsautat
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Controlin liukusäätimet ja painikkeet toimivat taas"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Levyn lukituksen automaattinen avaus ei toiminut tällä käynnistyskerralla, joten levyn salasanaa kysyttiin. Näin käy laiteohjelmiston tietoturvapäivityksen tai BIOSin Secure Boot -asetusten muutoksen jälkeen.\n"
+"\n"
+"Otetaanko se käyttöön uudelleen? Se tarvitsee levyn salasanasi kerran."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Levyn lukituksen automaattinen avaus lakkasi toimimasta"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Käynnistä ennen asennusta uudelleen BIOSiin (usein F2, F10, F12, Del tai Esc heti virran kytkemisen jälkeen). Valitse Secure Boot -asetuksista vaihtoehto, joka palauttaa tehdasavaimet: Restore Factory Keys, Restore Secure Boot to Factory Settings tai Reset All Keys, valmistajasta riippuen. Jos on vaihtoehto, joka sallii Microsoftin kolmannen osapuolen varmenteen (Allow Microsoft 3rd Party UEFI CA tai Enable Microsoft UEFI CA), kytke se päälle. Tallenna ja käynnistä sitten USB-tikku uudelleen."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Poistettu. Käynnistä tietokone uudelleen ja suorita sitten Päivitä laiteohjelmisto uudelleen: laiteohjelmisto vapauttaa tilan käynnistyksen aikana."
+
+msgid "Deleting old crash reports."
+msgstr "Vanhoja kaatumisraportteja poistetaan."
+
+msgid "Firmware storage"
+msgstr "Laiteohjelmiston tallennustila"
+
+msgid "Firmware storage full"
+msgstr "Laiteohjelmiston tallennustila täynnä"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Jos siinä sanotaan, että laiteohjelmiston tallennustila on liian täynnä, noudata sen ohjeita. Tietokonetta voi käyttää turvallisesti sillä välin."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Se on otettu käyttöön uudelleen. Seuraavasta uudelleenkäynnistyksestä alkaen levyn lukitus avautuu itsestään."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Katso varoitukset täydestä laiteohjelmiston tallennustilasta, täydestä käynnistysosiosta ja levyn lukituksen avauksesta"
+
+msgid "Set it up again"
+msgstr "Ota käyttöön uudelleen"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Levyn lukituksen automaattista avausta otetaan uudelleen käyttöön."
+
+msgid "Startup partition"
+msgstr "Käynnistysosio"
+
+msgid "Startup partition nearly full"
+msgstr "Käynnistysosio melkein täynnä"
+
+msgid "Test warning messages"
+msgstr "Testaa varoitusviestit"
+
+msgid "The startup partition has room for the next update."
+msgstr "Käynnistysosiossa on tilaa seuraavalle päivitykselle."
+
+msgid "The startup partition is nearly full"
+msgstr "Käynnistysosio on melkein täynnä"
+
+msgid "Those updates won't fit later."
+msgstr "Nuo päivitykset eivät mahdu myöhemmin."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Avaa levyn lukitus automaattisesti on päällä, joten varmista ensin, että tiedät levyn salasanan: avainten muututtua tietokone kysyy sitä seuraavalla käynnistyskerralla. Wheelhouse tarjoaa sen jälkeen automaattisen avauksen ottamista uudelleen käyttöön."
+
+msgid "Warning"
+msgstr "Varoitus"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Tietokoneesi laiteohjelmiston tallennustilassa on Linux-järjestelmän jättämiä kaatumisraportteja. Niiden poistaminen on turvallista ja voi vapauttaa tarpeeksi tilaa. Tarvitsee salasanasi."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "laiteohjelmisto tallennustila firmware efivarfs nvram secure boot käynnistysosio tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Vapauta tilaa käynnistystiedostoille ja Secure Boot -päivityksille"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Käynnistysosio sisältää järjestelmän ytimet. Siinä on {free} vapaana, vähemmän kuin yksi uusi versio tarvitsee ({needed}). Päivityksen täytyy silloin poistaa aiempi versio, joka säilytetään kohtaa ”Kumoa viimeisin päivitys” varten, jotta tilaa vapautuu, ja myöhemmät päivitykset voivat lakata asentumasta.\n"
+"\n"
+"Sen koko on tällä tietokoneella {size}. Asennus uudemmalta EvenKeelOS-USB-tikulta tekee siitä 2 Gt:n kokoisen, mikä korjaa asian pysyvästi; varmuuskopioi tiedostosi ennen uudelleenasennusta. Tiedostosi ja sovelluksesi ovat turvassa siihen asti.\n"
+"\n"
+"Kerro asiasta auttajallesi."
+
+msgid "It has less room than one new version needs."
+msgstr "Siinä on vähemmän tilaa kuin yksi uusi versio tarvitsee."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Tietokoneesi laiteohjelmiston tallennustila on liian täynnä Secure Boot -tietoturvapäivitykselle: siinä on {free} vapaana, ja päivitys tarvitsee {needed}. Se on tietokoneen oman sirun raja, ei EvenKeelOS:n, ja tietokonetta voi käyttää turvallisesti.\n"
+"\n"
+"Tilan vapauttaminen:\n"
+"1. Käynnistä uudelleen BIOS-asetuksiin (Levy ja käynnistys Wheelhousessa).\n"
+"2. Valitse Secure Boot -asetuksista vaihtoehto, joka palauttaa tehdasavaimet: Restore Factory Keys, Restore Secure Boot to Factory Settings tai Reset All Keys, valmistajasta riippuen.\n"
+"3. Jos on vaihtoehto, joka sallii Microsoftin kolmannen osapuolen varmenteen (Allow Microsoft 3rd Party UEFI CA tai Enable Microsoft UEFI CA), kytke se päälle. Ilman sitä EvenKeelOS ei voi käynnistyä, kun Secure Boot on päällä.\n"
+"4. Tallenna ja poistu, suorita sitten Päivitä laiteohjelmisto uudelleen.\n"
+"\n"
+"Jos tila on sen jälkeenkin liian täynnä, seuraava askel on tietokoneen valmistajan BIOS-päivitys."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} vapaana. Secure Boot -tietoturvapäivitykset tarvitsevat {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Mitattu nyt: levyn automaattinen avaaminen on pois päältä."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Mitattu nyt: levyn automaattinen avaaminen on päällä."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Mitattu nyt: käynnistysosio on {size}, ja siitä {free} on vapaana. Yksi uusi versio (tämä ydin ja sen käynnistystiedostot) vie {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Mitattu nyt: laiteohjelmiston tallennustilassa on {free} kB vapaana."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Valitse varoitus nähdäksesi tämän tietokoneen todelliset mittaukset ja varoituksen niiden kanssa. Tietokoneella ei muutu mikään."
+
+msgid "So the question doesn't show at login."
+msgstr "Jotta kysymys ei näy sisäänkirjautuessa."
+
+msgid "So this question shows at your next login:"
+msgstr "Jotta tämä kysymys näkyy seuraavalla sisäänkirjautumiskerralla:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Testi: todelliset mittaukset tästä tietokoneesta. Mitään ei muutettu."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Se riittää, joten Yleiskatsaus ei näytä omaa varoitustaan."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Se on vähemmän, joten Yleiskatsaus näyttää tämän varoituksen:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Laiteohjelmistopäivitin ei pidätä yhtäkään päivitystä tilanpuutteen vuoksi, joten Päivitä laiteohjelmisto ei näytä omaa varoitustaan. USB-tikun tilatarkistus varoittaa alle {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Laiteohjelmistopäivitin kertoo, että suojatun käynnistyksen päivitys ei mahdu: se tarvitsee {needed}, ja tilaa on {free}. Siksi Päivitä laiteohjelmisto näyttää tämän varoituksen:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Käynnistysosiota ei ole liitetty tänne, joten sitä ei voi mitata."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Tämän tietokoneen laiteohjelmisto ei kerro, kuinka paljon tilaa sen tallennustilassa on, joten mitattavaa ei ole. Myöskään tilatarkistus tai Päivitä laiteohjelmisto eivät näytä siitä lukua."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Tämän käynnistyksen loki ei näytä epäonnistunutta automaattista avaamista (tai sitä ei voi lukea)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Tämän käynnistyksen loki näyttää, että levyn salasanaa tarvittiin."

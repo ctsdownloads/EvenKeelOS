@@ -464,12 +464,8 @@ msgstr "អ្នកគ្រប់គ្រង៖ ទេ។"
 msgid "Administrator: yes."
 msgstr "អ្នកគ្រប់គ្រង៖ បាទ/ចាស។"
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"បន្ទាប់ពីធ្វើបច្ចុប្បន្នភាព BIOS វាអាចនឹងសុំពាក្យសម្ងាត់ថាសម្ដងទៀត។ "
-"បើកវាឡើងវិញនៅទីនេះ។"
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "បន្ទាប់ពីធ្វើបច្ចុប្បន្នភាព BIOS ឬហ្វឺមវែរ វាអាចនឹងសុំពាក្យសម្ងាត់ថាសម្ដងទៀត។ បន្ទាប់ពីអ្នកចូលគណនី សូមចុច «រៀបចំម្ដងទៀត»។"
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5783,15 +5779,8 @@ msgstr ""
 "«ដោះសោថាសដោយស្វ័យប្រវត្តិ» ត្រូវបានបិទ។ ចាប់ពីការចាប់ផ្ដើមលើកក្រោយ "
 "កុំព្យូទ័រនឹងសុំពាក្យសម្ងាត់ថាសម្ដងទៀត។"
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"«ដោះសោថាសដោយស្វ័យប្រវត្តិ» ត្រូវបានបើក។ "
-"បន្ទាប់ពីការធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរខ្លះ "
-"កុំព្យូទ័រនឹងសុំពាក្យសម្ងាត់ថាសម្ដង។ បន្ទាប់មក សូមបើក "
-"«ដោះសោថាសដោយស្វ័យប្រវត្តិ» ម្ដងទៀតនៅក្នុង Wheelhouse។"
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«ដោះសោថាសដោយស្វ័យប្រវត្តិ» ត្រូវបានបើក។ បន្ទាប់ពីការធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរខ្លះ កុំព្យូទ័រនឹងសុំពាក្យសម្ងាត់ថាសនៅពេលចាប់ផ្ដើមលើកក្រោយ។ បន្ទាប់មក Wheelhouse នឹងផ្ដល់ជម្រើសឱ្យរៀបចំការដោះសោដោយស្វ័យប្រវត្តិម្ដងទៀត។"
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9010,3 +8999,174 @@ msgstr "ការកំណត់ផ្លាស់ប្ដូរនៅពេល
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "របារអូស និងប៊ូតុងរបស់ Webcam Control ដំណើរការវិញហើយ"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"ការដោះសោថាសដោយស្វ័យប្រវត្តិមិនដំណើរការនៅពេលចាប់ផ្ដើមលើកនេះទេ ដូច្នេះវាបានសុំពាក្យសម្ងាត់ថាស។ រឿងនេះកើតឡើងបន្ទាប់ពីការធ្វើបច្ចុប្បន្នភាពសុវត្ថិភាពហ្វឺមវែរ ឬការផ្លាស់ប្ដូរការកំណត់ Secure Boot ក្នុង BIOS។\n"
+"\n"
+"រៀបចំម្ដងទៀតទេ? វាត្រូវការពាក្យសម្ងាត់ថាសរបស់អ្នកម្ដង។"
+
+msgid "Automatic disk unlock stopped working"
+msgstr "ការដោះសោថាសដោយស្វ័យប្រវត្តិឈប់ដំណើរការ"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "មុនពេលដំឡើង សូមចាប់ផ្ដើមឡើងវិញទៅ BIOS (ជារឿយៗចុច F2, F10, F12, Del ឬ Esc ភ្លាមៗបន្ទាប់ពីបើកកុំព្យូទ័រ)។ នៅក្នុងការកំណត់ Secure Boot សូមជ្រើសរើសជម្រើសដែលស្ដារសោពីរោងចក្រ៖ Restore Factory Keys, Restore Secure Boot to Factory Settings ឬ Reset All Keys អាស្រ័យលើក្រុមហ៊ុនផលិត។ ប្រសិនបើមានជម្រើសដើម្បីអនុញ្ញាតវិញ្ញាបនបត្រភាគីទីបីរបស់ Microsoft (Allow Microsoft 3rd Party UEFI CA ឬ Enable Microsoft UEFI CA) សូមបើកវា។ រក្សាទុក បន្ទាប់មកចាប់ផ្ដើមពី USB ម្ដងទៀត។"
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "បានលុប។ សូមចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញ បន្ទាប់មកដំណើរការ «ធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរ» ម្ដងទៀត៖ ហ្វឺមវែរនឹងបង្កើតទំហំទំនេរនៅពេលវាចាប់ផ្ដើម។"
+
+msgid "Deleting old crash reports."
+msgstr "កំពុងលុបរបាយការណ៍ការគាំងចាស់ៗ។"
+
+msgid "Firmware storage"
+msgstr "ទំហំផ្ទុកហ្វឺមវែរ"
+
+msgid "Firmware storage full"
+msgstr "ទំហំផ្ទុកហ្វឺមវែរពេញ"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "ប្រសិនបើវាប្រាប់ថាទំហំផ្ទុកហ្វឺមវែរពេញពេក សូមធ្វើតាមជំហានរបស់វា។ ក្នុងពេលនេះ កុំព្យូទ័រនៅតែប្រើបានដោយសុវត្ថិភាព។"
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "បានរៀបចំម្ដងទៀតហើយ។ ចាប់ពីការចាប់ផ្ដើមឡើងវិញលើកក្រោយ ថាសនឹងដោះសោដោយខ្លួនឯង។"
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "មើលការព្រមានអំពីទំហំផ្ទុកហ្វឺមវែរពេញ ភាគថាសចាប់ផ្ដើមពេញ និងការដោះសោថាស"
+
+msgid "Set it up again"
+msgstr "រៀបចំម្ដងទៀត"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "កំពុងរៀបចំការដោះសោថាសដោយស្វ័យប្រវត្តិម្ដងទៀត។"
+
+msgid "Startup partition"
+msgstr "ភាគថាសចាប់ផ្ដើម"
+
+msgid "Startup partition nearly full"
+msgstr "ភាគថាសចាប់ផ្ដើមជិតពេញ"
+
+msgid "Test warning messages"
+msgstr "សាកល្បងសារព្រមាន"
+
+msgid "The startup partition has room for the next update."
+msgstr "ភាគថាសចាប់ផ្ដើមមានទំហំទំនេរសម្រាប់ការធ្វើបច្ចុប្បន្នភាពលើកក្រោយ។"
+
+msgid "The startup partition is nearly full"
+msgstr "ភាគថាសចាប់ផ្ដើមជិតពេញ"
+
+msgid "Those updates won't fit later."
+msgstr "ការធ្វើបច្ចុប្បន្នភាពទាំងនោះនឹងមិនអាចដាក់ចូលបានទៀតនៅពេលក្រោយ។"
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«ដោះសោថាសដោយស្វ័យប្រវត្តិ» ត្រូវបានបើក ដូច្នេះសូមប្រាកដថាអ្នកដឹងពាក្យសម្ងាត់ថាសជាមុនសិន៖ បន្ទាប់ពីសោផ្លាស់ប្ដូរ កុំព្យូទ័រនឹងសុំវានៅពេលចាប់ផ្ដើមលើកក្រោយ។ បន្ទាប់មក Wheelhouse នឹងផ្ដល់ជម្រើសឱ្យរៀបចំការដោះសោដោយស្វ័យប្រវត្តិម្ដងទៀត។"
+
+msgid "Warning"
+msgstr "ការព្រមាន"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "ទំហំផ្ទុកហ្វឺមវែរនៃកុំព្យូទ័ររបស់អ្នកមានរបាយការណ៍ការគាំងដែលប្រព័ន្ធ Linux បានទុកចោល។ ការលុបវាមានសុវត្ថិភាព ហើយអាចបង្កើតទំហំគ្រប់គ្រាន់។ ត្រូវការពាក្យសម្ងាត់របស់អ្នក។"
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "ហ្វឺមវែរ firmware efivarfs nvram secure boot ភាគថាសចាប់ផ្ដើម tpm ទំហំផ្ទុក"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "បង្កើតទំហំទំនេរសម្រាប់ឯកសារចាប់ផ្ដើម និងការធ្វើបច្ចុប្បន្នភាព Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"ភាគថាសចាប់ផ្ដើមផ្ទុកខឺណែលរបស់ប្រព័ន្ធ។ វាមានទំហំទំនេរ {free} ដែលតិចជាងអ្វីដែលកំណែថ្មីមួយត្រូវការ ({needed})។ បន្ទាប់មក ការធ្វើបច្ចុប្បន្នភាពត្រូវលុបកំណែមុនដែលរក្សាទុកសម្រាប់ «ត្រឡប់ការធ្វើបច្ចុប្បន្នភាពចុងក្រោយវិញ» ដើម្បីបង្កើតទំហំ ហើយការធ្វើបច្ចុប្បន្នភាពនៅពេលក្រោយអាចឈប់ដំឡើង។\n"
+"\n"
+"វាមានទំហំ {size} លើកុំព្យូទ័រនេះ។ ការដំឡើងពី USB EvenKeelOS ថ្មីជាងនេះធ្វើឱ្យវាក្លាយជា 2 GB ដែលដោះស្រាយបញ្ហានេះជាអចិន្ត្រៃយ៍។ សូមបម្រុងទុកឯកសាររបស់អ្នកមុនពេលដំឡើងឡើងវិញ។ ឯកសារ និងកម្មវិធីរបស់អ្នកមានសុវត្ថិភាពរហូតដល់ពេលនោះ។\n"
+"\n"
+"សូមប្រាប់អ្នកជំនួយរបស់អ្នក។"
+
+msgid "It has less room than one new version needs."
+msgstr "វាមានទំហំទំនេរតិចជាងអ្វីដែលកំណែថ្មីមួយត្រូវការ។"
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"ទំហំផ្ទុកហ្វឺមវែរនៃកុំព្យូទ័ររបស់អ្នកពេញពេកសម្រាប់ការធ្វើបច្ចុប្បន្នភាពសុវត្ថិភាព Secure Boot៖ វាមានទំហំទំនេរ {free} ហើយការធ្វើបច្ចុប្បន្នភាពត្រូវការ{needed}។ នោះជាដែនកំណត់នៃឈីបរបស់កុំព្យូទ័រផ្ទាល់ មិនមែនរបស់ EvenKeelOS ទេ ហើយកុំព្យូទ័រនៅតែប្រើបានដោយសុវត្ថិភាព។\n"
+"\n"
+"ដើម្បីបង្កើតទំហំទំនេរ៖\n"
+"1. ចាប់ផ្ដើមឡើងវិញទៅការកំណត់ BIOS (ថាស និងការចាប់ផ្ដើម ក្នុង Wheelhouse)។\n"
+"2. នៅក្នុងការកំណត់ Secure Boot សូមជ្រើសរើសជម្រើសដែលស្ដារសោពីរោងចក្រ៖ Restore Factory Keys, Restore Secure Boot to Factory Settings ឬ Reset All Keys អាស្រ័យលើក្រុមហ៊ុនផលិត។\n"
+"3. ប្រសិនបើមានជម្រើសដើម្បីអនុញ្ញាតវិញ្ញាបនបត្រភាគីទីបីរបស់ Microsoft (Allow Microsoft 3rd Party UEFI CA ឬ Enable Microsoft UEFI CA) សូមបើកវា។ បើគ្មានវាទេ EvenKeelOS មិនអាចចាប់ផ្ដើមបានទេ ខណៈពេល Secure Boot បើក។\n"
+"4. រក្សាទុក ហើយចេញ បន្ទាប់មកដំណើរការ «ធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរ» ម្ដងទៀត។\n"
+"\n"
+"ប្រសិនបើនៅតែពេញពេកក្រោយពីនោះ ជំហានបន្ទាប់គឺការធ្វើបច្ចុប្បន្នភាព BIOS ពីក្រុមហ៊ុនផលិតកុំព្យូទ័រ។"
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "ទំនេរ {free}។ ការធ្វើបច្ចុប្បន្នភាពសុវត្ថិភាព Secure Boot ត្រូវការ{needed}។"
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "បានវាស់ឥឡូវនេះ៖ ការដោះសោថាសដោយស្វ័យប្រវត្តិត្រូវបានបិទ។"
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "បានវាស់ឥឡូវនេះ៖ ការដោះសោថាសដោយស្វ័យប្រវត្តិត្រូវបានបើក។"
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "បានវាស់ឥឡូវនេះ៖ ភាគថាសចាប់ផ្ដើមមានទំហំ {size} ដែលនៅទំនេរ {free}។ កំណែថ្មីមួយ (ខឺណែលនេះ និងឯកសារចាប់ផ្ដើមរបស់វា) ប្រើ {needed}។"
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "បានវាស់ឥឡូវនេះ៖ នៅទំនេរ {free} kB ក្នុងទំហំផ្ទុកហ្វឺមវែរ។"
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "សូមជ្រើសរើសការព្រមាន ដើម្បីមើលការវាស់ជាក់ស្ដែងរបស់កុំព្យូទ័រនេះ និងការព្រមានជាមួយគ្នា។ គ្មានអ្វីផ្លាស់ប្ដូរលើកុំព្យូទ័រទេ។"
+
+msgid "So the question doesn't show at login."
+msgstr "ដើម្បីកុំឲ្យសំណួរបង្ហាញពេលចូលគណនី។"
+
+msgid "So this question shows at your next login:"
+msgstr "ដើម្បីឲ្យសំណួរនេះបង្ហាញនៅពេលចូលគណនីលើកក្រោយ៖"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "សាកល្បង៖ ការវាស់ជាក់ស្ដែងពីកុំព្យូទ័រនេះ។ មិនបានផ្លាស់ប្ដូរអ្វីទេ។"
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "នេះគ្រប់គ្រាន់ ដូច្នេះទិដ្ឋភាពទូទៅមិនបង្ហាញការព្រមានរបស់វាទេ។"
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "នេះតិចជាង ដូច្នេះទិដ្ឋភាពទូទៅបង្ហាញការព្រមាននេះ៖"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "កម្មវិធីធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរមិនបានទប់ការធ្វើបច្ចុប្បន្នភាពណាមួយដោយសារខ្វះទំហំទេ ដូច្នេះធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរមិនបង្ហាញការព្រមានរបស់វាទេ។ ការពិនិត្យទំហំលើថាស USB ព្រមានពេលតិចជាង {needed}។"
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "កម្មវិធីធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរនិយាយថាការធ្វើបច្ចុប្បន្នភាព Secure Boot មួយមិនគ្រប់ទំហំ៖ វាត្រូវការ {needed} ហើយមាន {free}។ ដូច្នេះធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរបង្ហាញការព្រមាននេះ៖"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "ភាគថាសចាប់ផ្ដើមមិនត្រូវបានម៉ោនទីនេះទេ ដូច្នេះមិនអាចវាស់បានទេ។"
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "ហ្វឺមវែរនៃកុំព្យូទ័រនេះមិនប្រាប់ថាទំហំផ្ទុករបស់វាមានទំហំទំនេរប៉ុន្មានទេ ដូច្នេះគ្មានអ្វីត្រូវវាស់ទេ។ ការពិនិត្យទំហំ និងធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរក៏មិនបង្ហាញលេខសម្រាប់វាដែរ។"
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "កំណត់ហេតុនៃការចាប់ផ្ដើមនេះមិនបង្ហាញការដោះសោស្វ័យប្រវត្តិដែលបរាជ័យទេ (ឬមិនអាចអានបាន)។"
+
+msgid "This start's log shows the disk password was needed."
+msgstr "កំណត់ហេតុនៃការចាប់ផ្ដើមនេះបង្ហាញថាត្រូវការពាក្យសម្ងាត់ថាស។"

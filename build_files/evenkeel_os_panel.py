@@ -11,6 +11,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 import evenkeel_os_bootopts as bootopts  # noqa: E402
+import evenkeel_os_bootspace as bootspace  # noqa: E402
 import evenkeel_os_guide as guide  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
@@ -251,6 +252,10 @@ def tool_list():
              N_("Check that the computer goes back by itself when a new version won't start, and puts back deleted "
                 "settings"), "view-refresh-symbolic", t + ["test-rollback"], "evenkeel-os-tools test-rollback",
              N_("greenboot repair settings")),
+        Tool("help", N_("Check that it can't break"), N_("Test warning messages"),
+             N_("See the warnings for full firmware storage, a full startup partition and disk unlock"),
+             "dialog-warning-symbolic", t + ["test-messages"], "evenkeel-os-tools test-messages",
+             N_("firmware efivarfs nvram secure boot boot partition tpm")),
         Tool("help", N_("Check that it can't break"), N_("Certificate alerts"),
              N_("Security certificates that expired, expire within 30 days or were removed"), "security-high-symbolic",
              t + ["certificates"], "evenkeel-os-tools certificates", N_("certificate ssl tls https trust expire")),
@@ -1126,6 +1131,7 @@ class Window(Adw.ApplicationWindow):
         booted = next((d for d in ds if d.get("booted")), None)
         state["since"] = self.t.when(booted) if booted else ""
         state["certs"] = len(self.t.cert_alerts() or [])
+        state["boot_low"] = bool(bootspace.boot_low())
         GLib.idle_add(self.show_state, state)
 
     def show_state(self, s):
@@ -1147,6 +1153,10 @@ class Window(Adw.ApplicationWindow):
                                                  n).format(n=n),
                                         _("A security certificate expired, expires within 30 days, or was removed."),
                                         ("certificates", N_("Details")), True)
+        elif s["boot_low"]:
+            title, sub, button, warn = (_("The startup partition is nearly full"),
+                                        _("It has less room than one new version needs."),
+                                        ("boot-space", N_("Details")), True)
         else:
             title, sub, button, warn = (_("Your computer is in good shape"), _("Automatic updates are on."),
                                         ("update", N_("Update now")), False)
@@ -1293,6 +1303,8 @@ class Window(Adw.ApplicationWindow):
             self.run_tool(N_("Automatic updates"), [TOOLS, "updates"])
         elif action == "certificates":
             self.run_tool(N_("Certificate alerts"), [TOOLS, "certificates"])
+        elif action == "boot-space":
+            self.run_tool(N_("Startup partition"), [TOOLS, "boot-space"])
         else:
             self.activate_tool(next(t for t in self.tools if t.command == "evenkeel-os-update"))
 

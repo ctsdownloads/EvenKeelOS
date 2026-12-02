@@ -17,6 +17,8 @@
   evenkeel-os-tools rolled-back --at-login   say once that the computer went back or put back settings by itself
   evenkeel-os-tools restart-question KIND first|last   ask before an automatic restart (the startup check runs it)
   evenkeel-os-tools certificates    security certificates that expired, expire within 30 days or were removed
+  evenkeel-os-tools boot-space      whether the partition with the kernels has room for the next update
+  evenkeel-os-tools test-messages   see a warning (full firmware storage, startup partition, disk unlock) as it shows
   evenkeel-os-tools setup           the setup checklist: media codecs, disk unlock, getting apps, Webcam Control
   evenkeel-os-tools setup --first-login   the same, once, at a new user's first login
   evenkeel-os-tools guide --first-login   New to EvenKeelOS?, at login until "Don't show this again" is ticked
@@ -24,6 +26,7 @@
 """
 import getpass
 import json
+import locale
 import os
 import re
 import shutil
@@ -33,6 +36,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
+import evenkeel_os_bootspace as bootspace
 import evenkeel_os_health as health
 import evenkeel_os_ui as ui
 import evenkeel_os_webcam as webcam
@@ -72,6 +76,7 @@ SETTINGS_REPAIRED = Path("/var/lib/evenkeel-os/settings-repaired")
 SETTINGS_SHOWN = STATE / "settings-repaired-shown"   # the settings repair note this user has seen
 CERT_ALERTS = STATE / "cert-alerts.json"      # written by evenkeel-os-certs
 FWUPD_NOTHING_TO_DO = 2
+FWUPD_REFRESH = ["fwupdmgr", "refresh", "--force", "--no-remote-check", "--no-metadata-check", "--no-unreported-check"]
 CERT_FILE_CHANGED = 3
 CERTS_UNCHECKED = 2
 LISTED_PATHS = 10
@@ -80,6 +85,10 @@ ZENITY_CANCEL_CODE = 4
 ZENITY_ESC_CODE = 9
 ZENITY_TIMEOUT_CODE = 5
 QUICK_CLOSE_LIMIT = 3
+BYTES_PER_MB = 1_000_000
+UNLOCK_FAILED = N_("Automatic disk unlock didn't work at this start, so the disk password was asked. That happens "
+                   "after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n\nSet "
+                   "it up again? It needs your disk password once.")
 
 
 def password(text):
@@ -149,14 +158,18 @@ def pause_updates(w):
 def firmware():
     w = _("Update firmware")
     up_to_date = _("Your computer's firmware is up to date.")
-    refresh = ["fwupdmgr", "refresh", "--force", "--no-remote-check", "--no-metadata-check", "--no-unreported-check"]
-    if run_with_progress(N_("Checking for firmware updates."), refresh, title=w) not in (0, FWUPD_NOTHING_TO_DO):
+    if run_with_progress(N_("Checking for firmware updates."), FWUPD_REFRESH, title=w) not in (0, FWUPD_NOTHING_TO_DO):
         say(_("Couldn't check for firmware updates. Check your internet connection and try again."), "warning",
             title=w)
         return 1
     devices = firmware_update_lines(w)
     if devices is None:
         return 1
+    blocked = firmware_storage_blocked()
+    if blocked:
+        firmware_storage_full(*blocked, w)
+        if not devices:
+            return 0
     if not devices:
         say(up_to_date, title=w)
         return 0
@@ -181,11 +194,54 @@ def firmware_update_lines(w):
     return devices
 
 
+def firmware_storage_blocked():
+    """(needed, free) as fwupd says them ("30.7 kB") when it holds back a Secure Boot update for room; else None."""
+    r = ui.answer(["fwupdmgr", "get-devices", "--json"], 120)
+    size = r"([\d.,]+ (?:bytes|[kMG]B))"           # g_format_size, as fwupd writes sizes
+    found = re.search(rf"efivarfs space, requested {size} and got {size}", r.stdout) if r and r.returncode == 0 \
+        else None
+    return found.groups() if found else None
+
+
+def firmware_full_text(needed, free, unlock_on):
+    """What to do when the firmware's storage is too full; the sizes as fwupd gives them."""
+    text = _("Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, "
+             "and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, "
+             "and the computer is safe to use.\n\nTo make room:\n1. Restart into BIOS settings (Disk and startup in "
+             "Wheelhouse).\n2. In the Secure Boot settings, pick the option that restores the factory keys: Restore "
+             "Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n3. If "
+             "there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or "
+             "Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n4. "
+             "Save and exit, then run Update firmware again.\n\nIf it's still too full after that, a BIOS update from "
+             "the computer's maker is the next step.").format(free=free, needed=needed)
+    if unlock_on:
+        text += "\n\n" + _("Unlock disk automatically is on, so make sure you know your disk password first: after "
+                           "the keys change, the computer asks for it at the next start. Wheelhouse then offers to set "
+                           "up automatic unlock again.")
+    return text
+
+
+def firmware_storage_full(needed, free, w):
+    """Delete old crash reports if there are any, or say how to make room."""
+    reports = bootspace.crash_reports()
+    if reports and ask(_("Your computer's firmware storage holds crash reports left by a Linux system. Deleting them "
+                         "is safe and may make enough room. Needs your password."), ok=_("Delete"), title=w) == "ok":
+        rc = run_with_progress(N_("Deleting old crash reports."), ["pkexec", ADMIN, "crash-reports", "delete"],
+                               title=w)
+        if rc == 0:
+            say(_("Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while "
+                  "it starts."), title=w)
+            return
+        not_changed(w, rc)
+    say(firmware_full_text(needed, free, DISK_UNLOCK_ON.exists()), "warning", title=w)
+
+
 def firmware_update_accepted(devices, w):
     note = ""
     if DISK_UNLOCK_ON.exists():
         note = "\n\n" + _("Unlock disk automatically is on. After some firmware updates, the computer asks for the "
-                          "disk password once. Then turn Unlock disk automatically on again in Wheelhouse.")
+                          "disk password at the next start. Wheelhouse then offers to set up automatic unlock "
+                          "again.")
     return ask(_("Firmware updates are available for:") + "\n" + "\n".join(devices) + "\n\n" +
                _("Firmware is the software built into the computer's own parts, like the BIOS.") + "\n\n" +
                _("Recommended: Update. Keep the computer plugged in. Some updates finish while the computer "
@@ -234,14 +290,20 @@ def turn_off_disk_unlock(w):
                            "disk password again."), w)
 
 
+def enroll_disk_unlock(progress, w):
+    """Tie disk unlock to the security chip as it is now; the exit code, or None when no password was typed."""
+    pw = password(_("Type the disk password (the one you type when the computer starts):"))
+    if not pw:
+        return None
+    return run_with_progress(progress, ["pkexec", SAFE, "disk-unlock", "on"], stdin=pw, title=w)
+
+
 def turn_on_disk_unlock(in_checklist, w):
     if ask_to_turn_on_disk_unlock(w) != "ok":
         return 1
-    pw = password(_("Type the disk password (the one you type when the computer starts):"))
-    if not pw:
+    rc = enroll_disk_unlock(N_("Turning on automatic disk unlock."), w)
+    if rc is None:
         return 1
-    rc = run_with_progress(N_("Turning on automatic disk unlock."), ["pkexec", SAFE, "disk-unlock", "on"],
-                           stdin=pw, title=w)
     if rc != 0:
         return done_disk(rc, "", w)
     text = _("It's on. From your next restart, the disk unlocks by itself.")
@@ -249,6 +311,107 @@ def turn_on_disk_unlock(in_checklist, w):
         say(text, title=w)
     else:
         offer_restart(text)
+    return 0
+
+
+def unlock_note():
+    """At login: when automatic unlock is on but this start asked for the password, offer to set it up again."""
+    if not DISK_UNLOCK_ON.exists() or Path(health.UNLOCK_SET_UP_NOW).exists() or not health.disk_unlock_failed():
+        return 0
+    w = _("Unlock disk automatically")
+    if ask(_(UNLOCK_FAILED), ok=_("Set it up again"), cancel=_("Not now"), title=w) != "ok":
+        return 1
+    rc = enroll_disk_unlock(N_("Setting up automatic disk unlock again."), w)
+    if rc is None:
+        return 1
+    return done_disk(rc, _("It's set up again. From your next restart, the disk unlocks by itself."), w)
+
+
+def megabytes(n):
+    """Bytes as megabytes with one decimal, so close sizes don't round to the same number."""
+    return _("{n} MB").format(n=locale.format_string("%.1f", n / BYTES_PER_MB))
+
+
+def boot_space_text(free, needed, size):
+    """The startup partition warning; sizes in bytes."""
+    return _("The startup partition holds the system's kernels. It has {free} free, less than one new version needs "
+             "({needed}). An update then has to drop the earlier version kept for Undo the last update to make "
+             "room, and later updates may stop installing.\n\nIt's {size} on this computer. Installing from a newer "
+             "EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. "
+             "Your files and apps are safe until then.\n\nTell your helper.").format(
+                 free=megabytes(free), needed=megabytes(needed), size=megabytes(size))
+
+
+def boot_space():
+    w = _("Startup partition")
+    low = bootspace.boot_low()
+    if not low:
+        say(_("The startup partition has room for the next update."), title=w)
+        return 0
+    say(boot_space_text(*low), "warning", title=w)
+    return 0
+
+
+TEST_MESSAGES = [("firmware", N_("Firmware storage full")), ("boot", N_("Startup partition nearly full")),
+                 ("unlock", N_("Automatic disk unlock stopped working"))]
+
+
+def firmware_test(w):
+    """The firmware storage measured now, and what the firmware updater says after checking for updates."""
+    free = bootspace.firmware_free()
+    if free is None:
+        return _("This computer's firmware doesn't say how much room its storage has, so there's nothing to "
+                 "measure. The fit check and Update firmware show no number for it either.")
+    if run_with_progress(N_("Checking for firmware updates."), FWUPD_REFRESH, title=w) not in (0, FWUPD_NOTHING_TO_DO):
+        return _("Couldn't check for firmware updates. Check your internet connection and try again.")
+    found = _("Measured now: {free} kB free in the firmware storage.").format(free=bootspace.kb(free))
+    blocked = firmware_storage_blocked()
+    if not blocked:
+        return found + "\n\n" + _("The firmware updater isn't holding back any update for room, so Update firmware "
+                                  "doesn't show its warning. The fit check on the USB stick warns below "
+                                  "{needed}.").format(needed=f"{bootspace.kb(bootspace.FIRMWARE_NEEDED)} kB")
+    return (found + "\n\n" + _("The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and "
+                               "has {free}. So Update firmware shows this warning:").format(needed=blocked[0],
+                                                                                         free=blocked[1]) +
+            "\n\n" + firmware_full_text(*blocked, DISK_UNLOCK_ON.exists()))
+
+
+def boot_test():
+    """The startup partition measured now, and Overview's warning when it would show."""
+    room = bootspace.boot_room()
+    if room is None:
+        return _("The startup partition isn't mounted here, so it can't be measured.")
+    free, needed, size = room
+    found = _("Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its "
+              "startup files) takes {needed}.").format(size=megabytes(size), free=megabytes(free),
+                                                     needed=megabytes(needed))
+    if free < needed:
+        return found + "\n\n" + _("That's less, so Overview shows this warning:") + "\n\n" + boot_space_text(*room)
+    return found + "\n\n" + _("That's enough, so Overview doesn't show its warning.")
+
+
+def unlock_test():
+    """Disk unlock and this start's log as read now, and the login question when it would show."""
+    on, failed = DISK_UNLOCK_ON.exists(), health.disk_unlock_failed()
+    found = (_("Measured now: automatic disk unlock is on.") if on else
+             _("Measured now: automatic disk unlock is off.")) + " " + (
+        _("This start's log shows the disk password was needed.") if failed else
+        _("This start's log shows no failed automatic unlock (or it can't be read)."))
+    if on and failed and not Path(health.UNLOCK_SET_UP_NOW).exists():
+        return found + "\n\n" + _("So this question shows at your next login:") + "\n\n" + _(UNLOCK_FAILED)
+    return found + "\n\n" + _("So the question doesn't show at login.")
+
+
+def test_messages():
+    w = _("Test warning messages")
+    i = pick_from_list(_("Pick a warning to see this computer's real readings and the warning with them. Nothing on "
+                         "the computer changes."),
+                       [_("Warning")], [(_(t),) for _key, t in TEST_MESSAGES], **TEST_LIST_SIZE)
+    if i is None:
+        return 1
+    tests = {"firmware": lambda: firmware_test(w), "boot": boot_test, "unlock": unlock_test}
+    say(_("Test: real readings from this computer. Nothing was changed.") + "\n\n" + tests[TEST_MESSAGES[i][0]](),
+        "warning", title=w)
     return 0
 
 
@@ -1298,12 +1461,14 @@ TOOLS = [("firmware", N_("Update firmware"), N_("Updates for the computer's own 
           N_("Security certificates that expired, expire soon or were removed"), certificates),
          ("test-rollback", N_("Test automatic rollback"),
           N_("Check that the computer goes back by itself when a new version won't start, and puts back deleted "
-             "settings"), test_rollback)]
+             "settings"), test_rollback),
+         ("test-messages", N_("Test warning messages"),
+          N_("See the warnings for full firmware storage, a full startup partition and disk unlock"), test_messages)]
 
 
 # Started by a button in Wheelhouse, so not in the list of tools.
 UNLISTED_TOOLS = [(f"install-{which}", N_("Webcam Control"), "", lambda which=which: install_browser(which))
-                  for which in webcam.BROWSERS]
+                  for which in webcam.BROWSERS] + [("boot-space", N_("Startup partition"), "", boot_space)]
 
 
 def checklist_open():
@@ -1349,7 +1514,7 @@ def run_command(args):
         case ["guide", "--first-login"]:
             return guide_at_login()
         case ["rolled-back", "--at-login"]:
-            return max(rolled_back_note(), settings_note())
+            return max(rolled_back_note(), settings_note(), unlock_note())
         case ["restart-question", kind, ("first" | "last") as start]:
             return restart_question(kind, start)
         case [tool]:

@@ -492,12 +492,8 @@ msgstr "Διαχειριστής: όχι."
 msgid "Administrator: yes."
 msgstr "Διαχειριστής: ναι."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Μετά από μια ενημέρωση του BIOS, ενδέχεται να ζητηθεί ξανά ο κωδικός "
-"πρόσβασης του δίσκου. Ενεργοποιήστε το ξανά εδώ."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Μετά από ενημέρωση του BIOS ή του υλικολογισμικού, ενδέχεται να ζητηθεί ξανά ο κωδικός πρόσβασης του δίσκου. Αφού συνδεθείτε, κάντε κλικ στο «Νέα ρύθμιση»."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -6041,15 +6037,8 @@ msgstr ""
 "Το «Αυτόματο ξεκλείδωμα δίσκου» είναι απενεργοποιημένο. Από την επόμενη "
 "εκκίνηση, ο υπολογιστής θα ζητά ξανά τον κωδικό πρόσβασης του δίσκου."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Το «Αυτόματο ξεκλείδωμα δίσκου» είναι ενεργοποιημένο. Μετά από ορισμένες "
-"ενημερώσεις υλικολογισμικού, ο υπολογιστής ζητά μία φορά τον κωδικό πρόσβασης"
-" του δίσκου. Στη συνέχεια, ενεργοποιήστε ξανά την επιλογή «Αυτόματο "
-"ξεκλείδωμα δίσκου» στο Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Το «Αυτόματο ξεκλείδωμα δίσκου» είναι ενεργοποιημένο. Μετά από ορισμένες ενημερώσεις υλικολογισμικού, ο υπολογιστής ζητά τον κωδικό πρόσβασης του δίσκου στην επόμενη εκκίνηση. Στη συνέχεια το Wheelhouse προσφέρεται να ρυθμίσει ξανά το αυτόματο ξεκλείδωμα."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9372,3 +9361,174 @@ msgstr "Μια ρύθμιση αλλάζει όταν αφήσετε το ρυθ
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Τα ρυθμιστικά και τα κουμπιά του Webcam Control λειτουργούν ξανά"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Το αυτόματο ξεκλείδωμα του δίσκου δεν λειτούργησε σε αυτή την εκκίνηση, γι' αυτό ζητήθηκε ο κωδικός πρόσβασης του δίσκου. Αυτό συμβαίνει μετά από ενημέρωση ασφαλείας του υλικολογισμικού ή μετά από αλλαγή στις ρυθμίσεις του Secure Boot στο BIOS.\n"
+"\n"
+"Να γίνει νέα ρύθμιση; Χρειάζεται μία φορά τον κωδικό πρόσβασης του δίσκου."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Το αυτόματο ξεκλείδωμα του δίσκου σταμάτησε να λειτουργεί"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Πριν από την εγκατάσταση, κάντε επανεκκίνηση στο BIOS (συχνά με F2, F10, F12, Del ή Esc αμέσως μετά το άναμμα). Στις ρυθμίσεις του Secure Boot, επιλέξτε την επιλογή που επαναφέρει τα εργοστασιακά κλειδιά: Restore Factory Keys, Restore Secure Boot to Factory Settings ή Reset All Keys, ανάλογα με τον κατασκευαστή. Αν υπάρχει επιλογή που επιτρέπει το πιστοποιητικό τρίτων της Microsoft (Allow Microsoft 3rd Party UEFI CA ή Enable Microsoft UEFI CA), ενεργοποιήστε την. Αποθηκεύστε και ξεκινήστε ξανά το USB stick."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Διαγράφηκε. Κάντε επανεκκίνηση του υπολογιστή και μετά εκτελέστε ξανά το «Ενημέρωση υλικολογισμικού»: το υλικολογισμικό ελευθερώνει χώρο κατά την εκκίνηση."
+
+msgid "Deleting old crash reports."
+msgstr "Διαγράφονται παλιές αναφορές σφαλμάτων."
+
+msgid "Firmware storage"
+msgstr "Αποθηκευτικός χώρος υλικολογισμικού"
+
+msgid "Firmware storage full"
+msgstr "Ο αποθηκευτικός χώρος υλικολογισμικού είναι γεμάτος"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Αν αναφέρει ότι ο αποθηκευτικός χώρος υλικολογισμικού είναι υπερβολικά γεμάτος, ακολουθήστε τα βήματά του. Στο μεταξύ, ο υπολογιστής είναι ασφαλής για χρήση."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Η ρύθμιση έγινε ξανά. Από την επόμενη επανεκκίνηση, ο δίσκος ξεκλειδώνει μόνος του."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Δείτε τις προειδοποιήσεις για γεμάτο αποθηκευτικό χώρο υλικολογισμικού, γεμάτο διαμέρισμα εκκίνησης και ξεκλείδωμα δίσκου"
+
+msgid "Set it up again"
+msgstr "Νέα ρύθμιση"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Γίνεται νέα ρύθμιση του αυτόματου ξεκλειδώματος του δίσκου."
+
+msgid "Startup partition"
+msgstr "Διαμέρισμα εκκίνησης"
+
+msgid "Startup partition nearly full"
+msgstr "Το διαμέρισμα εκκίνησης είναι σχεδόν γεμάτο"
+
+msgid "Test warning messages"
+msgstr "Δοκιμή μηνυμάτων προειδοποίησης"
+
+msgid "The startup partition has room for the next update."
+msgstr "Το διαμέρισμα εκκίνησης έχει χώρο για την επόμενη ενημέρωση."
+
+msgid "The startup partition is nearly full"
+msgstr "Το διαμέρισμα εκκίνησης είναι σχεδόν γεμάτο"
+
+msgid "Those updates won't fit later."
+msgstr "Αυτές οι ενημερώσεις δεν θα χωράνε αργότερα."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Το «Αυτόματο ξεκλείδωμα δίσκου» είναι ενεργοποιημένο, γι' αυτό βεβαιωθείτε πρώτα ότι γνωρίζετε τον κωδικό πρόσβασης του δίσκου: μετά την αλλαγή των κλειδιών, ο υπολογιστής τον ζητά στην επόμενη εκκίνηση. Στη συνέχεια το Wheelhouse προσφέρεται να ρυθμίσει ξανά το αυτόματο ξεκλείδωμα."
+
+msgid "Warning"
+msgstr "Προειδοποίηση"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Ο αποθηκευτικός χώρος υλικολογισμικού του υπολογιστή σας περιέχει αναφορές σφαλμάτων που άφησε ένα σύστημα Linux. Η διαγραφή τους είναι ασφαλής και μπορεί να δημιουργήσει αρκετό χώρο. Απαιτείται ο κωδικός πρόσβασής σας."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "υλικολογισμικό αποθηκευτικός χώρος firmware efivarfs nvram secure boot διαμέρισμα εκκίνησης tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Δημιουργία χώρου για αρχεία εκκίνησης και ενημερώσεις του Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Το διαμέρισμα εκκίνησης περιέχει τους πυρήνες του συστήματος. Έχει {free} ελεύθερα, λιγότερα από όσα χρειάζεται μία νέα έκδοση ({needed}). Τότε μια ενημέρωση πρέπει να αφαιρέσει την προηγούμενη έκδοση που διατηρείται για «Αναίρεση της τελευταίας ενημέρωσης», ώστε να δημιουργηθεί χώρος, και οι επόμενες ενημερώσεις μπορεί να σταματήσουν να εγκαθίστανται.\n"
+"\n"
+"Σε αυτόν τον υπολογιστή είναι {size}. Η εγκατάσταση από νεότερο USB stick του EvenKeelOS το κάνει 2 GB, κάτι που λύνει το πρόβλημα μια για πάντα· δημιουργήστε αντίγραφο ασφαλείας των αρχείων σας πριν από την επανεγκατάσταση. Τα αρχεία και οι εφαρμογές σας είναι ασφαλή μέχρι τότε.\n"
+"\n"
+"Ενημερώστε τον βοηθό σας."
+
+msgid "It has less room than one new version needs."
+msgstr "Έχει λιγότερο χώρο από όσο χρειάζεται μία νέα έκδοση."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Ο αποθηκευτικός χώρος υλικολογισμικού του υπολογιστή σας είναι υπερβολικά γεμάτος για μια ενημέρωση ασφαλείας του Secure Boot: έχει {free} ελεύθερα και η ενημέρωση χρειάζεται {needed}. Πρόκειται για όριο του ίδιου του τσιπ του υπολογιστή, όχι του EvenKeelOS, και ο υπολογιστής είναι ασφαλής για χρήση.\n"
+"\n"
+"Για να δημιουργήσετε χώρο:\n"
+"1. Κάντε επανεκκίνηση στις ρυθμίσεις του BIOS («Δίσκος και εκκίνηση» στο Wheelhouse).\n"
+"2. Στις ρυθμίσεις του Secure Boot, επιλέξτε την επιλογή που επαναφέρει τα εργοστασιακά κλειδιά: Restore Factory Keys, Restore Secure Boot to Factory Settings ή Reset All Keys, ανάλογα με τον κατασκευαστή.\n"
+"3. Αν υπάρχει επιλογή που επιτρέπει το πιστοποιητικό τρίτων της Microsoft (Allow Microsoft 3rd Party UEFI CA ή Enable Microsoft UEFI CA), ενεργοποιήστε την. Χωρίς αυτήν, το EvenKeelOS δεν μπορεί να ξεκινήσει όσο το Secure Boot είναι ενεργό.\n"
+"4. Αποθηκεύστε και βγείτε, και μετά εκτελέστε ξανά το «Ενημέρωση υλικολογισμικού».\n"
+"\n"
+"Αν εξακολουθεί να είναι υπερβολικά γεμάτος και μετά, το επόμενο βήμα είναι μια ενημέρωση του BIOS από τον κατασκευαστή του υπολογιστή."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} ελεύθερα. Οι ενημερώσεις ασφαλείας του Secure Boot χρειάζονται {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Μετρήθηκε τώρα: το αυτόματο ξεκλείδωμα δίσκου είναι απενεργοποιημένο."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Μετρήθηκε τώρα: το αυτόματο ξεκλείδωμα δίσκου είναι ενεργοποιημένο."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Μετρήθηκε τώρα: το διαμέρισμα εκκίνησης είναι {size}, με {free} ελεύθερα. Μία νέα έκδοση (αυτός ο πυρήνας και τα αρχεία εκκίνησής του) χρειάζεται {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Μετρήθηκε τώρα: {free} kB ελεύθερα στον αποθηκευτικό χώρο υλικολογισμικού."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Επιλέξτε μια προειδοποίηση για να δείτε τις πραγματικές μετρήσεις αυτού του υπολογιστή και την προειδοποίηση μαζί τους. Δεν αλλάζει τίποτα στον υπολογιστή."
+
+msgid "So the question doesn't show at login."
+msgstr "Ώστε η ερώτηση να μην εμφανίζεται κατά τη σύνδεση."
+
+msgid "So this question shows at your next login:"
+msgstr "Ώστε αυτή η ερώτηση να εμφανιστεί στην επόμενη σύνδεσή σας:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Δοκιμή: πραγματικές μετρήσεις από αυτόν τον υπολογιστή. Δεν άλλαξε τίποτα."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Αυτό αρκεί, γι' αυτό η Επισκόπηση δεν εμφανίζει την προειδοποίησή της."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Αυτό είναι λιγότερο, γι' αυτό η Επισκόπηση εμφανίζει αυτή την προειδοποίηση:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Το πρόγραμμα ενημέρωσης υλικολογισμικού δεν καθυστερεί καμία ενημέρωση λόγω χώρου, γι' αυτό η Ενημέρωση υλικολογισμικού δεν εμφανίζει την προειδοποίησή της. Ο έλεγχος χωρητικότητας στο φλασάκι USB προειδοποιεί κάτω από {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Το πρόγραμμα ενημέρωσης υλικολογισμικού αναφέρει ότι μια ενημέρωση της Ασφαλούς εκκίνησης δεν χωράει: χρειάζεται {needed} και υπάρχουν {free}. Γι' αυτό η Ενημέρωση υλικολογισμικού εμφανίζει αυτή την προειδοποίηση:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Το διαμέρισμα εκκίνησης δεν είναι προσαρτημένο εδώ, γι' αυτό δεν μπορεί να μετρηθεί."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Το υλικολογισμικό αυτού του υπολογιστή δεν αναφέρει πόσος χώρος υπάρχει στον αποθηκευτικό του χώρο, γι' αυτό δεν υπάρχει τίποτα για μέτρηση. Ούτε ο έλεγχος χωρητικότητας ούτε η Ενημέρωση υλικολογισμικού εμφανίζουν αριθμό για αυτόν."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Το αρχείο καταγραφής αυτής της εκκίνησης δεν δείχνει αποτυχημένο αυτόματο ξεκλείδωμα (ή δεν μπορεί να διαβαστεί)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Το αρχείο καταγραφής αυτής της εκκίνησης δείχνει ότι χρειάστηκε ο κωδικός πρόσβασης του δίσκου."

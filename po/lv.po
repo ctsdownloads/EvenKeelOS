@@ -476,12 +476,8 @@ msgstr "Administrators: nē."
 msgid "Administrator: yes."
 msgstr "Administrators: jā."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Pēc BIOS atjaunināšanas diska parole var tikt prasīta vēlreiz. Tad šeit "
-"ieslēdziet to atkal."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Pēc BIOS vai aparātprogrammatūras atjaunināšanas diska parole var tikt prasīta vēlreiz. Kad esat pieteicies, noklikšķiniet uz Iestatīt vēlreiz."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5882,14 +5878,8 @@ msgstr ""
 "“Automātiski atbloķēt disku” ir izslēgts. Sākot ar nākamo startēšanu, dators "
 "atkal prasīs diska paroli."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"“Automātiski atbloķēt disku” ir ieslēgts. Pēc dažiem aparātprogrammatūras "
-"atjauninājumiem dators vienreiz prasīs diska paroli. Pēc tam programmā "
-"Wheelhouse atkal ieslēdziet “Automātiski atbloķēt disku”."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "“Automātiski atbloķēt disku” ir ieslēgts. Pēc dažiem aparātprogrammatūras atjauninājumiem dators nākamajā startēšanas reizē prasīs diska paroli. Tad Wheelhouse piedāvās vēlreiz iestatīt automātisko atbloķēšanu."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9150,3 +9140,174 @@ msgstr "Iestatījums mainās, kad atlaižat tā slīdni vai noklikšķināt uz t
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control slīdņi un pogas atkal darbojas"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Šoreiz startējot automātiskā diska atbloķēšana nedarbojās, tāpēc tika prasīta diska parole. Tā notiek pēc aparātprogrammatūras drošības atjauninājuma vai pēc Secure Boot iestatījumu maiņas BIOS.\n"
+"\n"
+"Iestatīt vēlreiz? Tam vienreiz vajadzīga diska parole."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Automātiskā diska atbloķēšana pārstāja darboties"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Pirms instalēšanas pārstartējiet datoru BIOS (bieži uzreiz pēc ieslēgšanas jānospiež F2, F10, F12, Del vai Esc). Secure Boot iestatījumos izvēlieties opciju, kas atjauno rūpnīcas atslēgas: Restore Factory Keys, Restore Secure Boot to Factory Settings vai Reset All Keys atkarībā no ražotāja. Ja ir opcija, kas atļauj Microsoft trešās puses sertifikātu (Allow Microsoft 3rd Party UEFI CA vai Enable Microsoft UEFI CA), ieslēdziet to. Saglabājiet, pēc tam startējiet no USB zibatmiņas vēlreiz."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Izdzēsts. Pārstartējiet datoru, pēc tam vēlreiz palaidiet “Atjaunināt aparātprogrammatūru”: vietu aparātprogrammatūra atbrīvo startēšanas laikā."
+
+msgid "Deleting old crash reports."
+msgstr "Tiek dzēsti veci avārijas pārskati."
+
+msgid "Firmware storage"
+msgstr "Aparātprogrammatūras krātuve"
+
+msgid "Firmware storage full"
+msgstr "Aparātprogrammatūras krātuve ir pilna"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Ja tiek rādīts, ka aparātprogrammatūras krātuve ir pārāk pilna, izpildiet norādītos soļus. Pa to laiku datoru var droši lietot."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Iestatīts vēlreiz. Sākot ar nākamo pārstartēšanu, disks atbloķēsies pats."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Skatiet brīdinājumus par pilnu aparātprogrammatūras krātuvi, pilnu startēšanas nodalījumu un diska atbloķēšanu"
+
+msgid "Set it up again"
+msgstr "Iestatīt vēlreiz"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Automātiskā diska atbloķēšana tiek iestatīta vēlreiz."
+
+msgid "Startup partition"
+msgstr "Startēšanas nodalījums"
+
+msgid "Startup partition nearly full"
+msgstr "Startēšanas nodalījums ir gandrīz pilns"
+
+msgid "Test warning messages"
+msgstr "Pārbaudīt brīdinājuma ziņojumus"
+
+msgid "The startup partition has room for the next update."
+msgstr "Startēšanas nodalījumā ir vieta nākamajam atjauninājumam."
+
+msgid "The startup partition is nearly full"
+msgstr "Startēšanas nodalījums ir gandrīz pilns"
+
+msgid "Those updates won't fit later."
+msgstr "Šie atjauninājumi vēlāk vairs neietilps."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "“Automātiski atbloķēt disku” ir ieslēgts, tāpēc vispirms pārliecinieties, ka zināt diska paroli: pēc atslēgu maiņas dators to prasīs nākamajā startēšanas reizē. Tad Wheelhouse piedāvās vēlreiz iestatīt automātisko atbloķēšanu."
+
+msgid "Warning"
+msgstr "Brīdinājums"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Jūsu datora aparātprogrammatūras krātuvē ir avārijas pārskati, ko atstājusi Linux sistēma. To dzēšana ir droša un var atbrīvot pietiekami daudz vietas. Vajadzīga jūsu parole."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "aparātprogrammatūra firmware efivarfs nvram secure boot startēšanas nodalījums tpm krātuve"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Atbrīvot vietu startēšanas failiem un Secure Boot atjauninājumiem"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Startēšanas nodalījumā tiek glabāti sistēmas kodoli. Tajā ir {free} brīvas vietas, kas ir mazāk, nekā vajadzīgs vienai jaunai versijai ({needed}). Tad atjauninājumam, lai atbrīvotu vietu, jāatmet iepriekšējā versija, kas tiek glabāta darbībai “Atsaukt pēdējo atjauninājumu”, un vēlāki atjauninājumi var vairs neinstalēties.\n"
+"\n"
+"Šajā datorā tas ir {size}. Instalējot no jaunākas EvenKeelOS USB zibatmiņas, tas kļūst par 2 GB, un tas šo problēmu atrisina uz visiem laikiem; pirms pārinstalēšanas dublējiet savus failus. Līdz tam jūsu faili un lietotnes ir drošībā.\n"
+"\n"
+"Pastāstiet savam palīgam."
+
+msgid "It has less room than one new version needs."
+msgstr "Tajā ir mazāk vietas, nekā vajadzīgs vienai jaunai versijai."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Jūsu datora aparātprogrammatūras krātuve ir pārāk pilna Secure Boot drošības atjauninājumam: tajā ir {free} brīvas vietas, bet atjauninājumam vajag {needed}. Tas ir paša datora mikroshēmas ierobežojums, nevis EvenKeelOS, un datoru var droši lietot.\n"
+"\n"
+"Lai atbrīvotu vietu:\n"
+"1. Pārstartējiet BIOS iestatījumos (Disks un startēšana programmā Wheelhouse).\n"
+"2. Secure Boot iestatījumos izvēlieties opciju, kas atjauno rūpnīcas atslēgas: Restore Factory Keys, Restore Secure Boot to Factory Settings vai Reset All Keys atkarībā no ražotāja.\n"
+"3. Ja ir opcija, kas atļauj Microsoft trešās puses sertifikātu (Allow Microsoft 3rd Party UEFI CA vai Enable Microsoft UEFI CA), ieslēdziet to. Bez tās EvenKeelOS nevar startēt, kamēr Secure Boot ir ieslēgta.\n"
+"4. Saglabājiet un izejiet, pēc tam vēlreiz palaidiet “Atjaunināt aparātprogrammatūru”.\n"
+"\n"
+"Ja pēc tam krātuve joprojām ir pārāk pilna, nākamais solis ir datora ražotāja BIOS atjauninājums."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} brīvas vietas. Secure Boot drošības atjauninājumiem vajag {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Izmērīts tagad: automātiska diska atbloķēšana ir izslēgta."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Izmērīts tagad: automātiska diska atbloķēšana ir ieslēgta."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Izmērīts tagad: startēšanas nodalījuma izmērs ir {size}, brīvs ir {free}. Viena jauna versija (šis kodols un tā startēšanas faili) aizņem {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Izmērīts tagad: aparātprogrammatūras krātuvē brīvs ir {free} kB."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Izvēlieties brīdinājumu, lai redzētu šī datora faktiskos mērījumus un brīdinājumu kopā ar tiem. Datorā nekas nemainās."
+
+msgid "So the question doesn't show at login."
+msgstr "Lai jautājums netiktu rādīts pieteikšanās brīdī."
+
+msgid "So this question shows at your next login:"
+msgstr "Lai šis jautājums tiktu rādīts nākamajā pieteikšanās reizē:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Tests: faktiskie mērījumi no šī datora. Nekas netika mainīts."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Ar to pietiek, tāpēc «Pārskats» nerāda savu brīdinājumu."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Tas ir mazāk, tāpēc «Pārskats» rāda šo brīdinājumu:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Aparātprogrammatūras atjauninātājs neaiztur nevienu atjauninājumu vietas dēļ, tāpēc «Atjaunināt aparātprogrammatūru» nerāda savu brīdinājumu. USB zibatmiņas vietas pārbaude brīdina, ja ir mazāk par {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Aparātprogrammatūras atjauninātājs ziņo, ka drošās sāknēšanas atjauninājums neietilpst: tam vajadzīgi {needed}, bet ir {free}. Tāpēc «Atjaunināt aparātprogrammatūru» rāda šo brīdinājumu:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Startēšanas nodalījums šeit nav piemontēts, tāpēc to nevar izmērīt."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Šī datora aparātprogrammatūra nenorāda, cik daudz vietas ir tās krātuvē, tāpēc nav ko mērīt. Arī vietas pārbaude un «Atjaunināt aparātprogrammatūru» tai nerāda skaitli."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Šīs startēšanas žurnālā nav redzama neveiksmīga automātiska atbloķēšana (vai to nevar nolasīt)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Šīs startēšanas žurnālā redzams, ka bija vajadzīga diska parole."

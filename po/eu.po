@@ -486,12 +486,8 @@ msgstr "Administratzailea: ez."
 msgid "Administrator: yes."
 msgstr "Administratzailea: bai."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOSa eguneratu ondoren, baliteke diskoaren pasahitza berriro eskatzea. "
-"Aktibatu berriro hemen."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOSa edo firmwarea eguneratu ondoren, baliteke diskoaren pasahitza berriro eskatzea. Saioa hasi ondoren, egin klik Konfiguratu berriro aukeran."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5904,14 +5900,8 @@ msgstr ""
 "Desblokeatu diskoa automatikoki desaktibatuta dago. Hurrengo abiotik aurrera,"
 " ordenagailuak diskoaren pasahitza eskatuko du berriro."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Desblokeatu diskoa automatikoki aktibatuta dago. Firmware-eguneratze batzuen "
-"ondoren, ordenagailuak diskoaren pasahitza eskatuko du behin. Orduan, "
-"aktibatu berriro Desblokeatu diskoa automatikoki Wheelhouse-n."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Desblokeatu diskoa automatikoki aktibatuta dago. Firmware-eguneratze batzuen ondoren, ordenagailuak diskoaren pasahitza eskatzen du hurrengo abioan. Gero, Wheelhouse-k desblokeo automatikoa berriro konfiguratzea eskainiko du."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9196,3 +9186,174 @@ msgstr "Ezarpen bat aldatzen da bere graduatzailea askatzean edo klik egitean. E
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control-eko graduatzaileek eta botoiek berriro funtzionatzen dute"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Diskoaren desblokeo automatikoak ez du funtzionatu abio honetan, eta horregatik diskoaren pasahitza eskatu da. Hori gertatzen da firmwarearen segurtasun-eguneratze baten ondoren edo BIOSeko Secure Boot ezarpenak aldatu ondoren.\n"
+"\n"
+"Berriro konfiguratu nahi duzu? Diskoaren pasahitza behin behar du."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Diskoaren desblokeo automatikoak funtzionatzeari utzi dio"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Instalatu aurretik, berrabiarazi BIOSera (askotan F2, F10, F12, Del edo Esc sakatuta, piztu eta berehala). Secure Boot ezarpenetan, aukeratu fabrikako gakoak berrezartzen dituen aukera: Restore Factory Keys, Restore Secure Boot to Factory Settings edo Reset All Keys, fabrikatzailearen arabera. Microsoften hirugarrenen ziurtagiria onartzeko aukerarik badago (Allow Microsoft 3rd Party UEFI CA edo Enable Microsoft UEFI CA), aktibatu. Gorde, eta gero abiarazi USB memoria berriro."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Ezabatuta. Berrabiarazi ordenagailua eta gero exekutatu berriro Eguneratu firmwarea: firmwareak lekua libre uzten du abiatzean."
+
+msgid "Deleting old crash reports."
+msgstr "Hutsegiteen txosten zaharrak ezabatzen."
+
+msgid "Firmware storage"
+msgstr "Firmwarearen biltegiratzea"
+
+msgid "Firmware storage full"
+msgstr "Firmwarearen biltegiratzea beteta dago"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Firmwarearen biltegiratzea gehiegi beteta dagoela esaten badu, jarraitu bere urratsak. Bitartean, ordenagailua segurtasunez erabil daiteke."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Berriro konfiguratu da. Hurrengo berrabiarazpenetik aurrera, diskoa bere kabuz desblokeatuko da."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Ikusi firmwarearen biltegiratze beteko, abio-partizio beteko eta diskoaren desblokeoko abisuak"
+
+msgid "Set it up again"
+msgstr "Konfiguratu berriro"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Diskoaren desblokeo automatikoa berriro konfiguratzen."
+
+msgid "Startup partition"
+msgstr "Abio-partizioa"
+
+msgid "Startup partition nearly full"
+msgstr "Abio-partizioa ia beteta dago"
+
+msgid "Test warning messages"
+msgstr "Probatu abisu-mezuak"
+
+msgid "The startup partition has room for the next update."
+msgstr "Abio-partizioak lekua du hurrengo eguneratzerako."
+
+msgid "The startup partition is nearly full"
+msgstr "Abio-partizioa ia beteta dago"
+
+msgid "Those updates won't fit later."
+msgstr "Eguneratze horiek ez dira gero kabituko."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Desblokeatu diskoa automatikoki aktibatuta dago, beraz ziurtatu lehenik diskoaren pasahitza ezagutzen duzula: gakoak aldatu ondoren, ordenagailuak hurrengo abioan eskatuko dizu. Gero, Wheelhouse-k desblokeo automatikoa berriro konfiguratzea eskainiko du."
+
+msgid "Warning"
+msgstr "Abisua"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Zure ordenagailuaren firmwarearen biltegiratzean Linux sistema batek utzitako hutsegiteen txostenak daude. Ezabatzea segurua da, eta toki nahikoa libre utz dezake. Zure pasahitza behar du."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmwarea biltegiratzea firmware efivarfs nvram secure boot abio-partizioa tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Egin lekua abio-fitxategientzat eta Secure Boot eguneratzeentzat"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Abio-partizioak sistemaren nukleoak gordetzen ditu. {free} libre ditu, bertsio berri batek behar duena baino gutxiago ({needed}). Orduan eguneratze batek lekua egiteko «Desegin azken eguneratzea» aukerarako gordetzen den aurreko bertsioa bazter behar du, eta geroagoko eguneratzeak instalatzeari utz diezaioke.\n"
+"\n"
+"Ordenagailu honetan {size} da. EvenKeelOSen USB memoria berriago batetik instalatuz gero 2 GB izango da, eta horrek betiko konpontzen du; egin zure fitxategien babeskopia berriro instalatu aurretik. Ordura arte zure fitxategiak eta aplikazioak seguru daude.\n"
+"\n"
+"Esan zure laguntzaileari."
+
+msgid "It has less room than one new version needs."
+msgstr "Bertsio berri batek behar duena baino leku gutxiago du."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Zure ordenagailuaren firmwarearen biltegiratzea gehiegi beteta dago Secure Boot segurtasun-eguneratze baterako: {free} libre ditu, eta eguneratzeak {needed} behar ditu. Hori ordenagailuaren txiparen muga da, ez EvenKeelOSena, eta ordenagailua segurtasunez erabil daiteke.\n"
+"\n"
+"Lekua libratzeko:\n"
+"1. Berrabiarazi BIOS ezarpenetara (Diskoa eta abioa Wheelhouse-n).\n"
+"2. Secure Boot ezarpenetan, aukeratu fabrikako gakoak berrezartzen dituen aukera: Restore Factory Keys, Restore Secure Boot to Factory Settings edo Reset All Keys, fabrikatzailearen arabera.\n"
+"3. Microsoften hirugarrenen ziurtagiria onartzeko aukerarik badago (Allow Microsoft 3rd Party UEFI CA edo Enable Microsoft UEFI CA), aktibatu. Hori gabe, EvenKeelOS ezin da abiatu Secure Boot aktibatuta dagoen bitartean.\n"
+"4. Gorde eta irten, eta gero exekutatu berriro Eguneratu firmwarea.\n"
+"\n"
+"Horren ondoren oraindik gehiegi beteta badago, hurrengo urratsa ordenagailuaren fabrikatzailearen BIOS eguneratzea da."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} libre. Secure Boot segurtasun-eguneratzeek {needed} behar dituzte."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Orain neurtuta: diskoaren desblokeatze automatikoa desaktibatuta dago."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Orain neurtuta: diskoaren desblokeatze automatikoa aktibatuta dago."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Orain neurtuta: abio-partizioak {size} ditu, {free} libre. Bertsio berri batek (nukleo hau eta bere abio-fitxategiak) {needed} hartzen du."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Orain neurtuta: {free} kB libre firmwarearen biltegiratzean."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Aukeratu abisu bat ordenagailu honen benetako neurketak eta abisua haiekin batera ikusteko. Ez da ezer aldatzen ordenagailuan."
+
+msgid "So the question doesn't show at login."
+msgstr "Galdera saioa hastean ager ez dadin."
+
+msgid "So this question shows at your next login:"
+msgstr "Galdera hau hurrengo saio-hastean ager dadin:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Proba: ordenagailu honen benetako neurketak. Ez da ezer aldatu."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Nahikoa da, beraz Ikuspegi orokorrak ez du bere abisua erakusten."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Gutxiago da, beraz Ikuspegi orokorrak abisu hau erakusten du:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Firmwarearen eguneratzaileak ez du eguneratzerik atzeratzen lekuagatik, beraz Eguneratu firmwarea ez du bere abisua erakusten. USB memoriako lekuaren egiaztapenak {needed} baino gutxiagorako ohartarazten du."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Firmwarearen eguneratzaileak dio abio seguruaren eguneratze bat ez dela sartzen: {needed} behar ditu eta {free} daude. Beraz Eguneratu firmwarea abisu hau erakusten du:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Abio-partizioa ez dago hemen muntatuta, beraz ezin da neurtu."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Ordenagailu honen firmwareak ez du esaten zenbat leku duen bere biltegiratzeak, beraz ez dago ezer neurtzeko. Lekuaren egiaztapenak eta Eguneratu firmwarea ekintzak ere ez dute zenbakirik erakusten horretarako."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Abio honen erregistroak ez du desblokeatze automatiko hutsegiterik erakusten (edo ezin da irakurri)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Abio honen erregistroak erakusten du diskoaren pasahitza behar izan dela."

@@ -470,12 +470,8 @@ msgstr "Quản trị viên: không."
 msgid "Administrator: yes."
 msgstr "Quản trị viên: có."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Sau khi cập nhật BIOS, hệ thống có thể yêu cầu nhập lại mật khẩu ổ đĩa. Bật "
-"lại ở đây."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Sau khi cập nhật BIOS hoặc firmware, máy tính có thể yêu cầu nhập lại mật khẩu ổ đĩa. Sau khi đăng nhập, hãy bấm Thiết lập lại."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5783,14 +5779,8 @@ msgstr ""
 "Tự động mở khóa ổ đĩa đang tắt. Từ lần khởi động tiếp theo, máy tính sẽ lại "
 "yêu cầu mật khẩu ổ đĩa."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Tự động mở khóa ổ đĩa đang bật. Sau một số bản cập nhật firmware, máy tính sẽ"
-" hỏi mật khẩu ổ đĩa một lần. Khi đó, hãy bật lại Tự động mở khóa ổ đĩa trong "
-"Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Tự động mở khóa ổ đĩa đang bật. Sau một số bản cập nhật firmware, máy tính sẽ hỏi mật khẩu ổ đĩa ở lần khởi động tiếp theo. Sau đó Wheelhouse sẽ đề nghị thiết lập lại tính năng tự động mở khóa."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9050,3 +9040,174 @@ msgstr "Một cài đặt thay đổi khi bạn thả thanh trượt của nó h
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Các thanh trượt và nút của Webcam Control hoạt động trở lại"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Lần khởi động này, tính năng tự động mở khóa ổ đĩa không hoạt động nên máy đã hỏi mật khẩu ổ đĩa. Điều này xảy ra sau một bản cập nhật bảo mật firmware, hoặc sau khi thay đổi cài đặt Secure Boot trong BIOS.\n"
+"\n"
+"Thiết lập lại? Cần nhập mật khẩu ổ đĩa một lần."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Tự động mở khóa ổ đĩa đã ngừng hoạt động"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Trước khi cài đặt, hãy khởi động lại vào BIOS (thường nhấn F2, F10, F12, Del hoặc Esc ngay sau khi bật máy). Trong cài đặt Secure Boot của BIOS, chọn tùy chọn khôi phục khóa mặc định của nhà sản xuất: Restore Factory Keys, Restore Secure Boot to Factory Settings hoặc Reset All Keys, tùy hãng. Nếu có tùy chọn cho phép chứng chỉ bên thứ ba của Microsoft (Allow Microsoft 3rd Party UEFI CA hoặc Enable Microsoft UEFI CA), hãy bật tùy chọn đó. Lưu lại, rồi khởi động lại từ USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Đã xóa. Hãy khởi động lại máy tính, rồi chạy lại Cập nhật firmware: firmware sẽ giải phóng dung lượng trong lúc khởi động."
+
+msgid "Deleting old crash reports."
+msgstr "Đang xóa các báo cáo sự cố cũ."
+
+msgid "Firmware storage"
+msgstr "Bộ nhớ firmware"
+
+msgid "Firmware storage full"
+msgstr "Bộ nhớ firmware đã đầy"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Nếu có thông báo bộ nhớ firmware quá đầy, hãy làm theo các bước ở đó. Trong lúc đó vẫn có thể dùng máy tính an toàn."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Đã thiết lập lại. Từ lần khởi động lại tiếp theo, ổ đĩa sẽ tự mở khóa."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Xem các cảnh báo về bộ nhớ firmware đầy, phân vùng khởi động đầy và việc mở khóa ổ đĩa"
+
+msgid "Set it up again"
+msgstr "Thiết lập lại"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Đang thiết lập lại tính năng tự động mở khóa ổ đĩa."
+
+msgid "Startup partition"
+msgstr "Phân vùng khởi động"
+
+msgid "Startup partition nearly full"
+msgstr "Phân vùng khởi động gần đầy"
+
+msgid "Test warning messages"
+msgstr "Kiểm tra thông báo cảnh báo"
+
+msgid "The startup partition has room for the next update."
+msgstr "Phân vùng khởi động còn chỗ cho bản cập nhật tiếp theo."
+
+msgid "The startup partition is nearly full"
+msgstr "Phân vùng khởi động gần đầy"
+
+msgid "Those updates won't fit later."
+msgstr "Sau này các bản cập nhật đó sẽ không vừa."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Tự động mở khóa ổ đĩa đang bật, nên trước hết hãy chắc chắn bạn biết mật khẩu ổ đĩa: sau khi các khóa thay đổi, máy tính sẽ hỏi mật khẩu đó ở lần khởi động tiếp theo. Sau đó Wheelhouse sẽ đề nghị thiết lập lại tính năng tự động mở khóa."
+
+msgid "Warning"
+msgstr "Cảnh báo"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Bộ nhớ firmware của máy tính bạn chứa các báo cáo sự cố do một hệ thống Linux để lại. Xóa chúng là an toàn và có thể giải phóng đủ chỗ. Cần mật khẩu của bạn."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware bộ nhớ efivarfs nvram secure boot khởi động an toàn phân vùng khởi động tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Giải phóng chỗ cho tệp khởi động và các bản cập nhật Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Phân vùng khởi động chứa các nhân (kernel) của hệ thống. Nó còn trống {free}, ít hơn mức một phiên bản mới cần ({needed}). Khi đó một bản cập nhật phải bỏ phiên bản trước đó được giữ cho “Hoàn tác bản cập nhật gần nhất” để lấy chỗ trống, và các bản cập nhật sau đó có thể ngừng được cài đặt.\n"
+"\n"
+"Trên máy tính này nó có dung lượng {size}. Cài đặt từ USB EvenKeelOS mới hơn sẽ nâng nó lên 2 GB, giải quyết vấn đề này lâu dài; hãy sao lưu tệp của bạn trước khi cài lại. Cho đến lúc đó, tệp và ứng dụng của bạn vẫn an toàn.\n"
+"\n"
+"Hãy báo cho người hỗ trợ của bạn."
+
+msgid "It has less room than one new version needs."
+msgstr "Chỗ trống ít hơn mức một phiên bản mới cần."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Bộ nhớ firmware của máy tính bạn quá đầy để cài bản cập nhật bảo mật Secure Boot: còn trống {free}, còn bản cập nhật cần {needed}. Đây là giới hạn của chính chip trong máy tính, không phải của EvenKeelOS, và vẫn có thể dùng máy tính an toàn.\n"
+"\n"
+"Để giải phóng chỗ:\n"
+"1. Khởi động lại vào cài đặt BIOS (Ổ đĩa và khởi động trong Wheelhouse).\n"
+"2. Trong cài đặt Secure Boot, chọn tùy chọn khôi phục khóa mặc định của nhà sản xuất: Restore Factory Keys, Restore Secure Boot to Factory Settings hoặc Reset All Keys, tùy hãng.\n"
+"3. Nếu có tùy chọn cho phép chứng chỉ bên thứ ba của Microsoft (Allow Microsoft 3rd Party UEFI CA hoặc Enable Microsoft UEFI CA), hãy bật tùy chọn đó. Nếu không, EvenKeelOS không thể khởi động khi Secure Boot đang bật.\n"
+"4. Lưu và thoát, rồi chạy lại Cập nhật firmware.\n"
+"\n"
+"Nếu sau đó vẫn quá đầy, bước tiếp theo là cập nhật BIOS từ nhà sản xuất máy tính."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "Còn trống {free}. Các bản cập nhật bảo mật Secure Boot cần {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Đo ngay bây giờ: tính năng tự động mở khóa ổ đĩa đang tắt."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Đo ngay bây giờ: tính năng tự động mở khóa ổ đĩa đang bật."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Đo ngay bây giờ: phân vùng khởi động có dung lượng {size}, còn trống {free}. Một phiên bản mới (nhân này và các tệp khởi động của nó) chiếm {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Đo ngay bây giờ: còn trống {free} kB trong bộ nhớ firmware."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Chọn một cảnh báo để xem số đo thực tế của máy tính này và cảnh báo đi kèm. Không có gì trên máy tính bị thay đổi."
+
+msgid "So the question doesn't show at login."
+msgstr "Để câu hỏi không hiện khi đăng nhập."
+
+msgid "So this question shows at your next login:"
+msgstr "Để câu hỏi này hiện ở lần đăng nhập tiếp theo của bạn:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Kiểm tra: số đo thực tế từ máy tính này. Không có gì bị thay đổi."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Vậy là đủ, nên Tổng quan không hiện cảnh báo của nó."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Vậy là ít hơn, nên Tổng quan hiện cảnh báo này:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Trình cập nhật firmware không giữ lại bản cập nhật nào vì thiếu chỗ, nên Cập nhật firmware không hiện cảnh báo của nó. Bước kiểm tra chỗ trống trên USB cảnh báo khi dưới {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Trình cập nhật firmware cho biết một bản cập nhật Khởi động an toàn không vừa: cần {needed} mà chỉ có {free}. Nên Cập nhật firmware hiện cảnh báo này:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Phân vùng khởi động không được gắn ở đây, nên không thể đo."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Firmware của máy tính này không cho biết bộ nhớ của nó có bao nhiêu chỗ, nên không có gì để đo. Bước kiểm tra chỗ trống và Cập nhật firmware cũng không hiện con số nào cho nó."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Nhật ký của lần khởi động này không cho thấy lần tự động mở khóa nào bị lỗi (hoặc không đọc được)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Nhật ký của lần khởi động này cho thấy đã cần mật khẩu ổ đĩa."

@@ -474,12 +474,8 @@ msgstr "Administratör: nej."
 msgid "Administrator: yes."
 msgstr "Administratör: ja."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Efter en BIOS-uppdatering kan den fråga efter disklösenordet igen. Slå då på "
-"det här igen."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Efter en uppdatering av BIOS eller fast programvara kan datorn fråga efter disklösenordet igen. När du har loggat in klickar du på Ställ in igen."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5787,14 +5783,8 @@ msgstr ""
 "Lås upp disken automatiskt är av. Från nästa start frågar datorn efter "
 "disklösenordet igen."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Lås upp disken automatiskt är på. Efter vissa uppdateringar av fast "
-"programvara frågar datorn efter disklösenordet en gång. Slå då på Lås upp "
-"disken automatiskt igen i Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Lås upp disken automatiskt är på. Efter vissa uppdateringar av fast programvara frågar datorn efter disklösenordet vid nästa start. Wheelhouse erbjuder sedan att ställa in automatisk upplåsning igen."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9052,3 +9042,174 @@ msgstr "En inställning ändras när du släpper dess reglage eller klickar på 
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Controls reglage och knappar fungerar igen"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Automatisk upplåsning av disken fungerade inte vid den här starten, så disklösenordet efterfrågades. Det händer efter en säkerhetsuppdatering av fast programvara eller en ändring av Secure Boot-inställningarna i BIOS.\n"
+"\n"
+"Vill du ställa in det igen? Det behöver ditt disklösenord en gång."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Automatisk upplåsning av disken slutade fungera"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Starta om till BIOS innan du installerar (ofta med F2, F10, F12, Del eller Esc direkt när du har slagit på datorn). I Secure Boot-inställningarna väljer du alternativet som återställer fabriksnycklarna: Restore Factory Keys, Restore Secure Boot to Factory Settings eller Reset All Keys, beroende på tillverkare. Om det finns ett alternativ som tillåter Microsofts certifikat från tredje part (Allow Microsoft 3rd Party UEFI CA eller Enable Microsoft UEFI CA) slår du på det. Spara och starta sedan från USB-minnet igen."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Borttaget. Starta om datorn och kör sedan Uppdatera fast programvara igen: den fasta programvaran frigör utrymmet medan datorn startar."
+
+msgid "Deleting old crash reports."
+msgstr "Tar bort gamla kraschrapporter."
+
+msgid "Firmware storage"
+msgstr "Lagring för fast programvara"
+
+msgid "Firmware storage full"
+msgstr "Lagringen för fast programvara är full"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Om det står att lagringen för fast programvara är för full, följ stegen där. Datorn är säker att använda under tiden."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Nu är det inställt igen. Från nästa omstart låses disken upp av sig själv."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Se varningarna för full lagring för fast programvara, full startpartition och diskupplåsning"
+
+msgid "Set it up again"
+msgstr "Ställ in igen"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Ställer in automatisk upplåsning av disken igen."
+
+msgid "Startup partition"
+msgstr "Startpartition"
+
+msgid "Startup partition nearly full"
+msgstr "Startpartitionen är nästan full"
+
+msgid "Test warning messages"
+msgstr "Testa varningsmeddelanden"
+
+msgid "The startup partition has room for the next update."
+msgstr "Startpartitionen har plats för nästa uppdatering."
+
+msgid "The startup partition is nearly full"
+msgstr "Startpartitionen är nästan full"
+
+msgid "Those updates won't fit later."
+msgstr "De uppdateringarna får inte plats senare."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Lås upp disken automatiskt är på, så se först till att du känner till ditt disklösenord: när nycklarna har ändrats frågar datorn efter det vid nästa start. Wheelhouse erbjuder sedan att ställa in automatisk upplåsning igen."
+
+msgid "Warning"
+msgstr "Varning"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Datorns lagring för fast programvara innehåller kraschrapporter som lämnats av ett Linux-system. Det är säkert att ta bort dem, och det kan frigöra tillräckligt med utrymme. Kräver ditt lösenord."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "fast programvara firmware efivarfs nvram secure boot startpartition lagring tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Frigör utrymme för startfiler och Secure Boot-uppdateringar"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Startpartitionen innehåller systemets kärnor. Den har {free} ledigt, mindre än vad en ny version behöver ({needed}). En uppdatering måste då släppa den tidigare versionen som sparas för ”Ångra den senaste uppdateringen” för att få plats, och senare uppdateringar kan sluta installeras.\n"
+"\n"
+"På den här datorn är den {size}. Om du installerar från ett nyare EvenKeelOS USB-minne blir den 2 GB, vilket löser det för gott. Säkerhetskopiera dina filer före ominstallationen. Dina filer och appar är säkra tills dess.\n"
+"\n"
+"Berätta för din hjälpare."
+
+msgid "It has less room than one new version needs."
+msgstr "Den har mindre utrymme än en ny version behöver."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Datorns lagring för fast programvara är för full för en säkerhetsuppdatering av Secure Boot: den har {free} ledigt och uppdateringen behöver {needed}. Det är en gräns hos datorns egen krets, inte hos EvenKeelOS, och datorn är säker att använda.\n"
+"\n"
+"Så här skapar du utrymme:\n"
+"1. Starta om till BIOS-inställningar (Disk och start i Wheelhouse).\n"
+"2. I Secure Boot-inställningarna väljer du alternativet som återställer fabriksnycklarna: Restore Factory Keys, Restore Secure Boot to Factory Settings eller Reset All Keys, beroende på tillverkare.\n"
+"3. Om det finns ett alternativ som tillåter Microsofts certifikat från tredje part (Allow Microsoft 3rd Party UEFI CA eller Enable Microsoft UEFI CA) slår du på det. Utan det kan EvenKeelOS inte starta medan Secure Boot är på.\n"
+"4. Spara och avsluta, och kör sedan Uppdatera fast programvara igen.\n"
+"\n"
+"Om det fortfarande är för fullt efter det är nästa steg en BIOS-uppdatering från datorns tillverkare."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} ledigt. Säkerhetsuppdateringar av Secure Boot behöver {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Uppmätt nu: automatisk diskupplåsning är avstängd."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Uppmätt nu: automatisk diskupplåsning är påslagen."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Uppmätt nu: startpartitionen är {size}, med {free} ledigt. En ny version (den här kärnan och dess startfiler) tar {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Uppmätt nu: {free} kB ledigt i lagringen för fast programvara."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Välj en varning för att se den här datorns faktiska mätvärden och varningen tillsammans med dem. Inget på datorn ändras."
+
+msgid "So the question doesn't show at login."
+msgstr "Så att frågan inte visas vid inloggning."
+
+msgid "So this question shows at your next login:"
+msgstr "Så att den här frågan visas vid din nästa inloggning:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Test: faktiska mätvärden från den här datorn. Inget har ändrats."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Det räcker, så Översikt visar inte sin varning."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Det är mindre, så Översikt visar den här varningen:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Uppdateraren för fast programvara håller inte tillbaka någon uppdatering på grund av utrymmesbrist, så Uppdatera fast programvara visar inte sin varning. Utrymmeskontrollen på USB-minnet varnar under {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Uppdateraren för fast programvara säger att en uppdatering av Secure Boot inte ryms: den behöver {needed} och det finns {free}. Så Uppdatera fast programvara visar den här varningen:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Startpartitionen är inte monterad här, så den kan inte mätas."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Den fasta programvaran i den här datorn anger inte hur mycket utrymme lagringen har, så det finns inget att mäta. Utrymmeskontrollen och Uppdatera fast programvara visar inte heller något tal för den."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Loggen för den här starten visar ingen misslyckad automatisk upplåsning (eller så går den inte att läsa)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Loggen för den här starten visar att disklösenordet behövdes."

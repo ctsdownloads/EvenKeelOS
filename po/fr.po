@@ -491,12 +491,8 @@ msgstr "Administrateur : non."
 msgid "Administrator: yes."
 msgstr "Administrateur : oui."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Après une mise à jour du BIOS, il peut vous demander à nouveau le mot de "
-"passe du disque. Réactivez-le ici."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Après une mise à jour du BIOS ou du micrologiciel, il peut vous demander à nouveau le mot de passe du disque. Une fois connecté, cliquez sur Le configurer à nouveau."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -6039,15 +6035,8 @@ msgstr ""
 "votre prochain démarrage, l’ordinateur demandera de nouveau le mot de passe "
 "du disque."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"L’option Déverrouiller le disque automatiquement est activée. Après certaines"
-" mises à jour du micrologiciel, l’ordinateur demande une fois le mot de passe"
-" du disque. Réactivez alors Déverrouiller le disque automatiquement dans "
-"Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "L’option Déverrouiller le disque automatiquement est activée. Après certaines mises à jour du micrologiciel, l’ordinateur demande le mot de passe du disque au prochain démarrage. Wheelhouse propose ensuite de configurer à nouveau le déverrouillage automatique."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9304,3 +9293,174 @@ msgstr "Un réglage change quand vous relâchez son curseur ou cliquez dessus. I
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Les curseurs et les boutons de Webcam Control fonctionnent de nouveau"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Le déverrouillage automatique du disque n’a pas fonctionné à ce démarrage, c’est pourquoi le mot de passe du disque a été demandé. Cela arrive après une mise à jour de sécurité du micrologiciel, ou après un changement des paramètres Secure Boot dans le BIOS.\n"
+"\n"
+"Voulez-vous le configurer à nouveau ? Il a besoin de votre mot de passe du disque une seule fois."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Le déverrouillage automatique du disque ne fonctionne plus"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Avant d’installer, redémarrez dans le BIOS (souvent avec F2, F10, F12, Del ou Esc juste après l’allumage). Dans les paramètres Secure Boot, choisissez l’option qui rétablit les clés d’usine : Restore Factory Keys, Restore Secure Boot to Factory Settings ou Reset All Keys, selon le fabricant. S’il existe une option pour autoriser le certificat tiers de Microsoft (Allow Microsoft 3rd Party UEFI CA ou Enable Microsoft UEFI CA), activez-la. Enregistrez, puis relancez la clé USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Supprimé. Redémarrez l’ordinateur, puis relancez Mettre à jour le micrologiciel : le micrologiciel libère l’espace pendant son démarrage."
+
+msgid "Deleting old crash reports."
+msgstr "Suppression des anciens rapports de plantage."
+
+msgid "Firmware storage"
+msgstr "Stockage du micrologiciel"
+
+msgid "Firmware storage full"
+msgstr "Stockage du micrologiciel plein"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "S’il indique que le stockage du micrologiciel est trop plein, suivez ses étapes. L’ordinateur peut être utilisé sans risque en attendant."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "C’est de nouveau configuré. À partir du prochain redémarrage, le disque se déverrouille tout seul."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Voir les avertissements de stockage du micrologiciel plein, de partition de démarrage pleine et de déverrouillage du disque"
+
+msgid "Set it up again"
+msgstr "Le configurer à nouveau"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Reconfiguration du déverrouillage automatique du disque."
+
+msgid "Startup partition"
+msgstr "Partition de démarrage"
+
+msgid "Startup partition nearly full"
+msgstr "Partition de démarrage presque pleine"
+
+msgid "Test warning messages"
+msgstr "Tester les messages d’avertissement"
+
+msgid "The startup partition has room for the next update."
+msgstr "La partition de démarrage a de la place pour la prochaine mise à jour."
+
+msgid "The startup partition is nearly full"
+msgstr "La partition de démarrage est presque pleine"
+
+msgid "Those updates won't fit later."
+msgstr "Ces mises à jour ne tiendront plus ensuite."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "L’option Déverrouiller le disque automatiquement est activée, alors assurez-vous d’abord de connaître votre mot de passe du disque : après le changement des clés, l’ordinateur le demande au prochain démarrage. Wheelhouse propose ensuite de configurer à nouveau le déverrouillage automatique."
+
+msgid "Warning"
+msgstr "Avertissement"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Le stockage du micrologiciel de votre ordinateur contient des rapports de plantage laissés par un système Linux. Les supprimer est sans risque et peut libérer assez de place. Votre mot de passe est nécessaire."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "micrologiciel stockage firmware efivarfs nvram secure boot partition démarrage tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Libérer de la place pour les fichiers de démarrage et les mises à jour Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"La partition de démarrage contient les noyaux du système. Il lui reste {free} de libre, moins que ce qu’une nouvelle version demande ({needed}). Une mise à jour doit alors supprimer la version précédente conservée pour « Annuler la dernière mise à jour » afin de libérer de la place, et les mises à jour suivantes pourraient ne plus s’installer.\n"
+"\n"
+"Elle fait {size} sur cet ordinateur. Installer depuis une clé USB EvenKeelOS plus récente la porte à 2 Go, ce qui règle le problème pour de bon ; sauvegardez vos fichiers avant de réinstaller. Vos fichiers et vos applications sont en sécurité d’ici là.\n"
+"\n"
+"Prévenez votre aidant."
+
+msgid "It has less room than one new version needs."
+msgstr "Il y a moins de place que ce qu’une nouvelle version demande."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Le stockage du micrologiciel de votre ordinateur est trop plein pour une mise à jour de sécurité Secure Boot : il reste {free} de libres, et la mise à jour demande {needed}. C’est une limite de la puce de l’ordinateur lui-même, pas d’EvenKeelOS, et l’ordinateur peut être utilisé sans risque.\n"
+"\n"
+"Pour libérer de la place :\n"
+"1. Redémarrez dans les paramètres du BIOS (Disque et démarrage dans Wheelhouse).\n"
+"2. Dans les paramètres Secure Boot, choisissez l’option qui rétablit les clés d’usine : Restore Factory Keys, Restore Secure Boot to Factory Settings ou Reset All Keys, selon le fabricant.\n"
+"3. S’il existe une option pour autoriser le certificat tiers de Microsoft (Allow Microsoft 3rd Party UEFI CA ou Enable Microsoft UEFI CA), activez-la. Sans elle, EvenKeelOS ne peut pas démarrer tant que Secure Boot est activé.\n"
+"4. Enregistrez et quittez, puis relancez Mettre à jour le micrologiciel.\n"
+"\n"
+"S’il est toujours trop plein après cela, l’étape suivante est une mise à jour du BIOS fournie par le fabricant de l’ordinateur."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} de libres. Les mises à jour de sécurité Secure Boot demandent {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Mesuré maintenant : le déverrouillage automatique du disque est désactivé."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Mesuré maintenant : le déverrouillage automatique du disque est activé."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Mesuré maintenant : la partition de démarrage fait {size}, dont {free} libres. Une nouvelle version (ce noyau et ses fichiers de démarrage) en prend {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Mesuré maintenant : {free} kB libres dans le stockage du micrologiciel."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Choisissez un avertissement pour voir les mesures réelles de cet ordinateur et l’avertissement avec elles. Rien ne change sur l’ordinateur."
+
+msgid "So the question doesn't show at login."
+msgstr "Pour que la question ne s’affiche pas à la connexion."
+
+msgid "So this question shows at your next login:"
+msgstr "Pour que cette question s’affiche à votre prochaine connexion :"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Test : mesures réelles de cet ordinateur. Rien n’a été modifié."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "C’est suffisant, donc Vue d’ensemble n’affiche pas son avertissement."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "C’est moins, donc Vue d’ensemble affiche cet avertissement :"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Le programme de mise à jour du micrologiciel ne retient aucune mise à jour faute de place, donc Mettre à jour le micrologiciel n’affiche pas son avertissement. Le contrôle d’espace sur la clé USB avertit en dessous de {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Le programme de mise à jour du micrologiciel indique qu’une mise à jour du démarrage sécurisé ne tient pas : elle a besoin de {needed} et il y a {free}. Donc Mettre à jour le micrologiciel affiche cet avertissement :"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "La partition de démarrage n’est pas montée ici, donc elle ne peut pas être mesurée."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Le micrologiciel de cet ordinateur n’indique pas de combien de place son stockage dispose, donc il n’y a rien à mesurer. Le contrôle d’espace et Mettre à jour le micrologiciel n’affichent pas non plus de chiffre pour cela."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Le journal de ce démarrage ne montre aucun échec du déverrouillage automatique (ou il ne peut pas être lu)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Le journal de ce démarrage montre que le mot de passe du disque a été nécessaire."

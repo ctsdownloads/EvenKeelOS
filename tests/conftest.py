@@ -11,7 +11,8 @@ BUILD_FILES = Path(__file__).resolve().parent.parent / "build_files"
 ISO_SRC = BUILD_FILES.parent / "iso" / "src"
 sys.path.insert(0, str(BUILD_FILES))
 
-import evenkeel_os_ui  # noqa: E402  # after the path above
+import evenkeel_os_health  # noqa: E402  # after the path above
+import evenkeel_os_ui  # noqa: E402
 
 installed_program = evenkeel_os_ui.load_program
 
@@ -75,3 +76,10 @@ def refused(capsys):
         assert stopped.value.code == 1
         return capsys.readouterr().out.strip()
     return call
+
+
+@pytest.fixture
+def computer(monkeypatch, tmp_path):
+    """A made-up computer: the health code looks for its files under tmp_path."""
+    monkeypatch.setattr(evenkeel_os_health, "ROOT", tmp_path)
+    return tmp_path

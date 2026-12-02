@@ -477,12 +477,8 @@ msgstr "Administrator: nej."
 msgid "Administrator: yes."
 msgstr "Administrator: ja."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Efter en BIOS-opdatering kan den bede om adgangskoden til disken igen. Slå "
-"det til igen her."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Efter en BIOS- eller firmwareopdatering kan den bede om adgangskoden til disken igen. Når du er logget ind, skal du klikke på Opsæt det igen."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5801,14 +5797,8 @@ msgstr ""
 "Lås disken op automatisk er slået fra. Fra næste opstart beder computeren "
 "igen om adgangskoden til disken."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Lås disken op automatisk er slået til. Efter nogle firmwareopdateringer beder"
-" computeren én gang om adgangskoden til disken. Slå derefter Lås disken op "
-"automatisk til igen i Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Lås disken op automatisk er slået til. Efter nogle firmwareopdateringer beder computeren om adgangskoden til disken ved næste opstart. Wheelhouse tilbyder så at opsætte automatisk oplåsning igen."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9051,3 +9041,174 @@ msgstr "En indstilling ændres, når du slipper dens skyder eller klikker på de
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Controls skydere og knapper virker igen"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Automatisk oplåsning af disken virkede ikke ved denne opstart, så der blev spurgt om adgangskoden til disken. Det sker efter en sikkerhedsopdatering af firmwaren eller en ændring af Secure Boot-indstillingerne i BIOS.\n"
+"\n"
+"Skal det opsættes igen? Det kræver din adgangskode til disken én gang."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Automatisk oplåsning af disken holdt op med at virke"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Genstart til BIOS inden installationen (ofte med F2, F10, F12, Del eller Esc lige efter, at du har tændt). Vælg i Secure Boot-indstillingerne den indstilling, der gendanner fabriksnøglerne: Restore Factory Keys, Restore Secure Boot to Factory Settings eller Reset All Keys, afhængigt af producenten. Hvis der er en indstilling, der tillader Microsofts tredjepartscertifikat (Allow Microsoft 3rd Party UEFI CA eller Enable Microsoft UEFI CA), skal du slå den til. Gem, og start derefter USB-stikket igen."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Slettet. Genstart computeren, og kør derefter Opdater firmware igen: Firmwaren frigør pladsen, mens den starter."
+
+msgid "Deleting old crash reports."
+msgstr "Gamle nedbrudsrapporter slettes."
+
+msgid "Firmware storage"
+msgstr "Firmwarelager"
+
+msgid "Firmware storage full"
+msgstr "Firmwarelageret er fuldt"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Hvis der står, at firmwarelageret er for fuldt, skal du følge trinnene. Computeren er sikker at bruge imens."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Det er sat op igen. Fra næste genstart låses disken op af sig selv."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Se advarslerne om fuldt firmwarelager, fuld opstartspartition og oplåsning af disken"
+
+msgid "Set it up again"
+msgstr "Opsæt det igen"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Automatisk oplåsning af disken opsættes igen."
+
+msgid "Startup partition"
+msgstr "Opstartspartition"
+
+msgid "Startup partition nearly full"
+msgstr "Opstartspartitionen er næsten fuld"
+
+msgid "Test warning messages"
+msgstr "Test advarselsmeddelelser"
+
+msgid "The startup partition has room for the next update."
+msgstr "Opstartspartitionen har plads til den næste opdatering."
+
+msgid "The startup partition is nearly full"
+msgstr "Opstartspartitionen er næsten fuld"
+
+msgid "Those updates won't fit later."
+msgstr "Der bliver ikke plads til de opdateringer senere."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Lås disken op automatisk er slået til, så sørg for først at kende adgangskoden til disken: Når nøglerne er ændret, beder computeren om den ved næste opstart. Wheelhouse tilbyder så at opsætte automatisk oplåsning igen."
+
+msgid "Warning"
+msgstr "Advarsel"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Din computers firmwarelager indeholder nedbrudsrapporter, som et Linux-system har efterladt. Det er sikkert at slette dem, og det kan give plads nok. Kræver din adgangskode."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware firmwarelager efivarfs nvram secure boot opstartspartition tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Gør plads til opstartsfiler og Secure Boot-opdateringer"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Opstartspartitionen indeholder systemets kerner. Der er {free} ledigt, mindre end en ny version skal bruge ({needed}). En opdatering må så droppe den tidligere version, der gemmes til Fortryd den seneste opdatering, for at gøre plads, og senere opdateringer kan holde op med at blive installeret.\n"
+"\n"
+"Den er {size} på denne computer. Hvis du installerer fra et nyere EvenKeelOS USB-stik, bliver den 2 GB, og det løser problemet for altid; tag en sikkerhedskopi af dine filer, før du geninstallerer. Dine filer og apps er i sikkerhed indtil da.\n"
+"\n"
+"Sig det til din hjælper."
+
+msgid "It has less room than one new version needs."
+msgstr "Der er mindre plads, end en ny version skal bruge."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Din computers firmwarelager er for fuldt til en Secure Boot-sikkerhedsopdatering: Der er {free} ledigt, og opdateringen skal bruge {needed}. Det er en grænse i computerens egen chip og ikke i EvenKeelOS, og computeren er sikker at bruge.\n"
+"\n"
+"Sådan får du plads:\n"
+"1. Genstart til BIOS-indstillinger (Disk og opstart i Wheelhouse).\n"
+"2. Vælg i Secure Boot-indstillingerne den indstilling, der gendanner fabriksnøglerne: Restore Factory Keys, Restore Secure Boot to Factory Settings eller Reset All Keys, afhængigt af producenten.\n"
+"3. Hvis der er en indstilling, der tillader Microsofts tredjepartscertifikat (Allow Microsoft 3rd Party UEFI CA eller Enable Microsoft UEFI CA), skal du slå den til. Uden den kan EvenKeelOS ikke starte, mens Secure Boot er slået til.\n"
+"4. Gem og afslut, og kør derefter Opdater firmware igen.\n"
+"\n"
+"Hvis der stadig er for fuldt bagefter, er næste skridt en BIOS-opdatering fra computerens producent."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} ledigt. Secure Boot-sikkerhedsopdateringer skal bruge {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Målt nu: automatisk oplåsning af disk er slået fra."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Målt nu: automatisk oplåsning af disk er slået til."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Målt nu: opstartspartitionen er {size}, med {free} ledigt. Én ny version (denne kerne og dens opstartsfiler) fylder {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Målt nu: {free} kB ledigt i firmwarelageret."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Vælg en advarsel for at se denne computers faktiske målinger og advarslen sammen med dem. Der ændres ikke noget på computeren."
+
+msgid "So the question doesn't show at login."
+msgstr "Så spørgsmålet ikke vises ved login."
+
+msgid "So this question shows at your next login:"
+msgstr "Så dette spørgsmål vises ved næste login:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Test: faktiske målinger fra denne computer. Der er ikke ændret noget."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Det er nok, så Oversigt viser ikke sin advarsel."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Det er mindre, så Oversigt viser denne advarsel:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Firmwareopdatereren holder ingen opdatering tilbage på grund af plads, så Opdater firmware viser ikke sin advarsel. Pladstjekket på USB-stikket advarer under {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Firmwareopdatereren siger, at en opdatering af sikker opstart ikke passer ind: den skal bruge {needed} og har {free}. Så Opdater firmware viser denne advarsel:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Opstartspartitionen er ikke monteret her, så den kan ikke måles."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Denne computers firmware oplyser ikke, hvor meget plads dens lager har, så der er intet at måle. Pladstjekket og Opdater firmware viser heller ikke noget tal for det."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Loggen for denne opstart viser ingen mislykket automatisk oplåsning (eller den kan ikke læses)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Loggen for denne opstart viser, at adgangskoden til disken var nødvendig."

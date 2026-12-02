@@ -466,12 +466,8 @@ msgstr "Administraator: ei."
 msgid "Administrator: yes."
 msgstr "Administraator: jah."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Pärast BIOS-i uuendamist võidakse sinult uuesti küsida kettaparooli. Lülita "
-"see siin uuesti sisse."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Pärast BIOS-i või püsivara uuendamist võidakse sinult uuesti küsida kettaparooli. Pärast sisselogimist klõpsa nupul Seadista uuesti."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5769,14 +5765,8 @@ msgstr ""
 "„Ava ketas automaatselt lukust“ on väljas. Alates järgmisest käivitusest "
 "küsib arvuti jälle kettaparooli."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"„Ava ketas automaatselt lukust“ on sees. Pärast mõnda püsivarauuendust küsib "
-"arvuti üks kord kettaparooli. Siis lülita Wheelhouse'is „Ava ketas "
-"automaatselt lukust“ uuesti sisse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„Ava ketas automaatselt lukust“ on sees. Pärast mõnda püsivarauuendust küsib arvuti järgmisel käivitamisel kettaparooli. Seejärel pakub Wheelhouse automaatse avamise uuesti seadistamist."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9031,3 +9021,174 @@ msgstr "Seadistus muutub, kui lased selle liuguri lahti või klõpsad sellel. Nu
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Controli liugurid ja nupud töötavad jälle"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Ketta automaatne avamine ei töötanud selle käivitamise ajal, seepärast küsiti kettaparooli. See juhtub pärast püsivara turvauuendust või pärast Secure Booti sätete muutmist BIOS-is.\n"
+"\n"
+"Kas seadistan selle uuesti? Selleks on vaja kettaparooli ühe korra."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Ketta automaatne avamine lakkas töötamast"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Enne paigaldamist taaskäivita BIOS-i (sageli vajutades kohe pärast sisselülitamist F2, F10, F12, Del või Esc). Vali Secure Booti sätetes valik, mis taastab tehasevõtmed: Restore Factory Keys, Restore Secure Boot to Factory Settings või Reset All Keys, olenevalt tootjast. Kui on valik, mis lubab Microsofti kolmanda osapoole sertifikaadi (Allow Microsoft 3rd Party UEFI CA või Enable Microsoft UEFI CA), lülita see sisse. Salvesta ja käivita USB-pulk uuesti."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Kustutatud. Taaskäivita arvuti ja käivita siis uuesti Uuenda püsivara: püsivara teeb ruumi vabaks käivitumise ajal."
+
+msgid "Deleting old crash reports."
+msgstr "Vanu kokkuvarisemise aruandeid kustutatakse."
+
+msgid "Firmware storage"
+msgstr "Püsivara salvestusruum"
+
+msgid "Firmware storage full"
+msgstr "Püsivara salvestusruum on täis"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Kui seal öeldakse, et püsivara salvestusruum on liiga täis, järgi selle samme. Seni võib arvutit julgelt kasutada."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "See on uuesti seadistatud. Alates järgmisest taaskäivitusest avaneb ketas ise."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Vaata hoiatusi täis püsivara salvestusruumi, täis käivituspartitsiooni ja ketta avamise kohta"
+
+msgid "Set it up again"
+msgstr "Seadista uuesti"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Ketta automaatset avamist seadistatakse uuesti."
+
+msgid "Startup partition"
+msgstr "Käivituspartitsioon"
+
+msgid "Startup partition nearly full"
+msgstr "Käivituspartitsioon on peaaegu täis"
+
+msgid "Test warning messages"
+msgstr "Testi hoiatusteateid"
+
+msgid "The startup partition has room for the next update."
+msgstr "Käivituspartitsioonis on ruumi järgmise uuenduse jaoks."
+
+msgid "The startup partition is nearly full"
+msgstr "Käivituspartitsioon on peaaegu täis"
+
+msgid "Those updates won't fit later."
+msgstr "Need uuendused ei mahu hiljem ära."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„Ava ketas automaatselt lukust“ on sees, seega veendu kõigepealt, et tead kettaparooli: pärast võtmete muutumist küsib arvuti seda järgmisel käivitamisel. Seejärel pakub Wheelhouse automaatse avamise uuesti seadistamist."
+
+msgid "Warning"
+msgstr "Hoiatus"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Sinu arvuti püsivara salvestusruumis on Linuxi süsteemi jäetud kokkuvarisemise aruanded. Nende kustutamine on ohutu ja võib teha piisavalt ruumi. Vajab sinu parooli."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "püsivara salvestusruum firmware efivarfs nvram secure boot käivituspartitsioon tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Tee ruumi käivitusfailidele ja Secure Booti uuendustele"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Käivituspartitsioon sisaldab süsteemi tuumasid. Vaba on {free}, see on vähem, kui üks uus versioon vajab ({needed}). Siis peab uuendus ruumi tegemiseks loobuma varasemast versioonist, mida hoitakse valiku „Võta viimane uuendus tagasi“ jaoks, ja hilisemad uuendused võivad lakata paigaldumast.\n"
+"\n"
+"Sellel arvutil on see {size}. Uuemalt EvenKeelOS-i USB-pulgalt paigaldamine teeb selle 2 GB suuruseks, mis lahendab asja lõplikult; tee enne uuesti paigaldamist oma failidest varukoopia. Seni on sinu failid ja rakendused kaitstud.\n"
+"\n"
+"Ütle oma abilisele."
+
+msgid "It has less room than one new version needs."
+msgstr "Seal on vähem ruumi, kui üks uus versioon vajab."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Sinu arvuti püsivara salvestusruum on Secure Booti turvauuenduse jaoks liiga täis: vaba on {free} ja uuendus vajab {needed}. See on arvuti enda kiibi piirang, mitte EvenKeelOS-i oma, ja arvutit võib julgelt kasutada.\n"
+"\n"
+"Ruumi tegemiseks:\n"
+"1. Taaskäivita BIOS-i sätetesse (Wheelhouse'is Ketas ja käivitus).\n"
+"2. Vali Secure Booti sätetes valik, mis taastab tehasevõtmed: Restore Factory Keys, Restore Secure Boot to Factory Settings või Reset All Keys, olenevalt tootjast.\n"
+"3. Kui on valik, mis lubab Microsofti kolmanda osapoole sertifikaadi (Allow Microsoft 3rd Party UEFI CA või Enable Microsoft UEFI CA), lülita see sisse. Ilma selleta ei saa EvenKeelOS käivituda, kui Secure Boot on sees.\n"
+"4. Salvesta ja välju, seejärel käivita uuesti Uuenda püsivara.\n"
+"\n"
+"Kui see on pärast seda ikka liiga täis, on järgmine samm arvuti tootja BIOS-i uuendus."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "Vaba on {free}. Secure Booti turvauuendused vajavad {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Mõõdetud praegu: ketta automaatne lukust avamine on välja lülitatud."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Mõõdetud praegu: ketta automaatne lukust avamine on sisse lülitatud."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Mõõdetud praegu: käivituspartitsiooni suurus on {size}, sellest {free} on vaba. Üks uus versioon (see tuum ja selle käivitusfailid) võtab {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Mõõdetud praegu: püsivara salvestusruumis on {free} kB vaba."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Vali hoiatus, et näha selle arvuti tegelikke mõõtmistulemusi ja hoiatust koos nendega. Arvutis ei muutu midagi."
+
+msgid "So the question doesn't show at login."
+msgstr "Et küsimus sisselogimisel ei kuvataks."
+
+msgid "So this question shows at your next login:"
+msgstr "Et see küsimus kuvataks järgmisel sisselogimisel:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Test: tegelikud mõõtmistulemused sellest arvutist. Midagi ei muudetud."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "See on piisav, seega Ülevaade oma hoiatust ei kuva."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "See on vähem, seega Ülevaade kuvab seda hoiatust:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Püsivara uuendaja ei hoia ruumipuuduse tõttu ühtegi uuendust tagasi, seega Uuenda püsivara oma hoiatust ei kuva. USB-mälupulga ruumikontroll hoiatab alla {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Püsivara uuendaja ütleb, et turvalise käivituse uuendus ei mahu ära: see vajab {needed}, kuid vaba on {free}. Seega Uuenda püsivara kuvab seda hoiatust:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Käivituspartitsiooni pole siin ühendatud, seega ei saa seda mõõta."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Selle arvuti püsivara ei ütle, kui palju ruumi selle salvestusruumis on, seega pole midagi mõõta. Ka ruumikontroll ja Uuenda püsivara ei kuva selle kohta numbrit."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Selle käivituse logis pole ebaõnnestunud automaatset lukust avamist (või seda ei saa lugeda)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Selle käivituse logi näitab, et vaja oli ketta parooli."

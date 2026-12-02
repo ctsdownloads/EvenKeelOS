@@ -475,12 +475,8 @@ msgstr "Администратор: не."
 msgid "Administrator: yes."
 msgstr "Администратор: да."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"После ажурирања BIOS-а можда ће поново тражити лозинку диска. Овде га поново "
-"укључите."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "После ажурирања BIOS-а или фирмвера рачунар ће можда поново тражити лозинку диска. Када се пријавите, кликните на „Подеси поново“."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5797,14 +5793,8 @@ msgstr ""
 "Аутоматски откључај диск је искључено. Од следећег покретања рачунар поново "
 "тражи лозинку диска."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Аутоматски откључај диск је укључено. После неких ажурирања фирмвера рачунар "
-"једном тражи лозинку диска. Тада поново укључите Аутоматски откључај диск у "
-"Wheelhouse-у."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„Аутоматски откључај диск“ је укључено. После неких ажурирања фирмвера рачунар при следећем покретању тражи лозинку диска. Wheelhouse затим нуди да поново подеси аутоматско откључавање."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9069,3 +9059,174 @@ msgstr "Подешавање се мења када отпустите њего�
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Клизачи и дугмад у Webcam Control поново раде"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Аутоматско откључавање диска није радило при овом покретању, па је затражена лозинка диска. То се дешава после безбедносног ажурирања фирмвера или промене Secure Boot подешавања у BIOS-у.\n"
+"\n"
+"Желите ли да га подесите поново? Лозинка диска је потребна само једном."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Аутоматско откључавање диска је престало да ради"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Пре инсталације поново покрените рачунар у BIOS (често притиском на F2, F10, F12, Del или Esc одмах после укључивања). У његовим Secure Boot подешавањима изаберите опцију која враћа фабричке кључеве: Restore Factory Keys, Restore Secure Boot to Factory Settings или Reset All Keys, зависно од произвођача. Ако постоји опција која дозвољава Microsoft сертификат треће стране (Allow Microsoft 3rd Party UEFI CA или Enable Microsoft UEFI CA), укључите је. Сачувајте, па поново покрените са USB стика."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Избрисано. Поново покрените рачунар, па поново покрените „Ажурирај фирмвер“: фирмвер ослобађа простор док се покреће."
+
+msgid "Deleting old crash reports."
+msgstr "Брисање старих извештаја о падовима."
+
+msgid "Firmware storage"
+msgstr "Меморија фирмвера"
+
+msgid "Firmware storage full"
+msgstr "Меморија фирмвера је пуна"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Ако пише да је меморија фирмвера препуна, пратите његове кораке. Рачунар је у међувремену безбедан за коришћење."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Поново је подешено. Од следећег поновног покретања диск се откључава сам."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Погледајте упозорења за пуну меморију фирмвера, пуну партицију за покретање и откључавање диска"
+
+msgid "Set it up again"
+msgstr "Подеси поново"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Поново се подешава аутоматско откључавање диска."
+
+msgid "Startup partition"
+msgstr "Партиција за покретање"
+
+msgid "Startup partition nearly full"
+msgstr "Партиција за покретање је скоро пуна"
+
+msgid "Test warning messages"
+msgstr "Испробај упозорења"
+
+msgid "The startup partition has room for the next update."
+msgstr "Партиција за покретање има места за следеће ажурирање."
+
+msgid "The startup partition is nearly full"
+msgstr "Партиција за покретање је скоро пуна"
+
+msgid "Those updates won't fit later."
+msgstr "За та ажурирања касније неће бити места."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„Аутоматски откључај диск“ је укључено, зато се најпре уверите да знате лозинку диска: пошто се кључеви промене, рачунар је тражи при следећем покретању. Wheelhouse затим нуди да поново подеси аутоматско откључавање."
+
+msgid "Warning"
+msgstr "Упозорење"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Меморија фирмвера вашег рачунара садржи извештаје о падовима које је оставио Linux систем. Њихово брисање је безбедно и можда ће ослободити довољно места. Потребна је ваша лозинка."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "фирмвер меморија firmware efivarfs nvram secure boot партиција покретање tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Ослободи место за датотеке за покретање и Secure Boot ажурирања"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Партиција за покретање садржи језгра система. Слободно је {free}, што је мање него што треба једној новој верзији ({needed}). Ажурирање тада мора да одбаци претходну верзију сачувану за „Поништи последње ажурирање“ да би направило места, а каснија ажурирања се можда више неће инсталирати.\n"
+"\n"
+"На овом рачунару велика је {size}. Инсталацијом са новијег EvenKeelOS USB стика постаје 2 GB, чиме се ово решава заувек; направите резервну копију датотека пре поновне инсталације. До тада су ваше датотеке и апликације безбедне.\n"
+"\n"
+"Кажите свом помагачу."
+
+msgid "It has less room than one new version needs."
+msgstr "Има мање простора него што треба једној новој верзији."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Меморија фирмвера вашег рачунара је препуна за безбедносно ажурирање Secure Boot: слободно је {free}, а ажурирању треба {needed}. То је ограничење чипа самог рачунара, а не система EvenKeelOS, и рачунар је безбедан за коришћење.\n"
+"\n"
+"Да бисте ослободили место:\n"
+"1. Поново покрените у подешавања BIOS-а („Диск и покретање“ у Wheelhouse-у).\n"
+"2. У Secure Boot подешавањима изаберите опцију која враћа фабричке кључеве: Restore Factory Keys, Restore Secure Boot to Factory Settings или Reset All Keys, зависно од произвођача.\n"
+"3. Ако постоји опција која дозвољава Microsoft сертификат треће стране (Allow Microsoft 3rd Party UEFI CA или Enable Microsoft UEFI CA), укључите је. Без ње се EvenKeelOS не може покренути док је Secure Boot укључен.\n"
+"4. Сачувајте и изађите, па поново покрените „Ажурирај фирмвер“.\n"
+"\n"
+"Ако је и после тога препуно, следећи корак је ажурирање BIOS-а од произвођача рачунара."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "Слободно је {free}. Безбедносним ажурирањима Secure Boot треба {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Управо измерено: аутоматско откључавање диска је искључено."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Управо измерено: аутоматско откључавање диска је укључено."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Управо измерено: партиција за покретање је {size}, а слободно је {free}. Једна нова верзија (ово језгро и његове датотеке за покретање) заузима {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Управо измерено: {free} kB слободно у меморији фирмвера."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Изаберите упозорење да видите стварна мерења овог рачунара и упозорење уз њих. Ништа на рачунару се не мења."
+
+msgid "So the question doesn't show at login."
+msgstr "Да се питање не приказује при пријави."
+
+msgid "So this question shows at your next login:"
+msgstr "Да се ово питање прикаже при вашој следећој пријави:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Тест: стварна мерења са овог рачунара. Ништа није промењено."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "То је довољно, па „Преглед“ не приказује своје упозорење."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "То је мање, па „Преглед“ приказује ово упозорење:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Програм за ажурирање фирмвера не задржава ниједно ажурирање због недостатка места, па „Ажурирај фирмвер“ не приказује своје упозорење. Провера простора на USB стику упозорава испод {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Програм за ажурирање фирмвера каже да једно ажурирање безбедног покретања не стаје: треба му {needed}, а има {free}. Зато „Ажурирај фирмвер“ приказује ово упозорење:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Партиција за покретање није овде монтирана, па се не може измерити."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Фирмвер овог рачунара не каже колико простора има његова меморија, па нема шта да се мери. Провера простора и „Ажурирај фирмвер“ за њу такође не приказују број."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Дневник овог покретања не показује неуспешно аутоматско откључавање (или се не може прочитати)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Дневник овог покретања показује да је била потребна лозинка диска."
