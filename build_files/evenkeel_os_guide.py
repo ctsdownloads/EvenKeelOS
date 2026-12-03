@@ -318,6 +318,8 @@ TOPICS = [
          (N_("Fonts and text size"), [
              (N_("Open Wheelhouse, Make it yours, Fonts and text."), "page:yours"),
              (N_("Click a font to pick another, or change Text size. 1.00 is the normal size."), ""),
+             (N_("The start menu's icons and EvenKeelOS's own windows, like Wheelhouse, grow with the text. A window "
+                 "already open grows the next time it opens."), ""),
              (N_("Click Back to the original to undo all of it."), ""),
          ]),
          (N_("Make everything bigger or smaller"), [

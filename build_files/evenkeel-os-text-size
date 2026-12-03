@@ -1,0 +1,41 @@
+#!/usr/bin/bash
+# The start menu's button and icons grow with the text size (set in Settings or Wheelhouse), like the rest of the desktop.
+set -u
+text=(org.gnome.desktop.interface text-scaling-factor)
+state=${XDG_STATE_HOME:-$HOME/.local/state}/evenkeel-os/text-size     # the sizes set here last: "schema key value"
+# schema, its settings folder, key, and the size at normal text (ArcMenu's own sizes for its "arcmenu" layout)
+icons=(
+  "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ menu-button-icon-size 20"
+  "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-apps 16"
+  "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-shortcuts 16"
+  "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-buttons 16"
+  "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-categories 24"
+  "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-misc 16"
+  "org.gnome.shell.extensions.logo-menu /org/gnome/shell/extensions/Logo-menu/ menu-button-icon-size 25"
+)
+follow() {
+  local scale line schema folder key normal now last set=""
+  scale=$(gsettings get "${text[@]}") || return 0
+  for line in "${icons[@]}"; do
+    read -r schema folder key normal <<< "$line"
+    gsettings list-keys "$schema" 2>/dev/null | grep -qx "$key" || continue      # that menu isn't installed
+    now=$(dconf read "$folder$key")
+    last=$(sed -n "s|^$schema $key ||p" "$state" 2>/dev/null)
+    # A size the person picked themselves stays theirs.
+    if [ -n "$now" ] && [ "$now" != "$last" ]; then continue; fi
+    if awk -v s="$scale" 'BEGIN { exit !(s > 0.995 && s < 1.005) }'; then      # normal, give or take rounding
+      gsettings reset "$schema" "$key" || { [ -z "$last" ] || set+="$schema $key $last"$'\n'; }
+    else
+      now=$(awk -v n="$normal" -v s="$scale" 'BEGIN { printf "%d", n * s + 0.5 }')
+      if gsettings set "$schema" "$key" "$now"; then
+        set+="$schema $key $now"$'\n'
+      elif [ -n "$last" ]; then
+        set+="$schema $key $last"$'\n'                                       # not set: still ours, try again next time
+      fi
+    fi
+  done
+  mkdir -p "${state%/*}" && printf '%s' "$set" > "$state"
+}
+follow
+gsettings monitor "${text[@]}" | while read -r _; do follow; done
+exit 1      # the watch stopped: systemd starts it again

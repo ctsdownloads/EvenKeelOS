@@ -11,8 +11,8 @@ import threading
 import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
-from evenkeel_os_ui import _, user_folder  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+from evenkeel_os_ui import _, grown, user_folder  # noqa: E402
 
 ICONS = {"question": "dialog-question-symbolic", "info": "dialog-information-symbolic",
          "warning": "dialog-warning-symbolic", "error": "dialog-error-symbolic", "list": "view-list-symbolic",
@@ -109,7 +109,8 @@ class Request:
         if len(columns) > 1:
             box.append(Gtk.Label(label=" · ".join(columns), xalign=0, css_classes=["dim-label", "caption"]))
         box.append(Gtk.ScrolledWindow(child=self.rows, propagate_natural_height=True,
-                                      max_content_height=LIST_MAX_HEIGHT, hscrollbar_policy=Gtk.PolicyType.NEVER))
+                                      max_content_height=grown(0, LIST_MAX_HEIGHT, Gdk)[1],
+                                      hscrollbar_policy=Gtk.PolicyType.NEVER))
         return box
 
     def on_selected(self, _rows, row):

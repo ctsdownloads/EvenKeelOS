@@ -28,6 +28,10 @@ FIRST_PRINTABLE = 32
 DELETE = 127
 DIALOG_WIDTH = 520
 LIST_HEIGHT = 420
+TEXT_SIZE = ["org.gnome.desktop.interface", "text-scaling-factor"]
+# A window grown with the text takes at most this share of the smallest screen; with none to measure, this size.
+SCREEN_SHARE = 0.9
+NO_SCREEN_ROOM = (1200, 640)
 
 _translation = gettext.translation("evenkeel-os", fallback=True)
 _ = _translation.gettext
@@ -111,14 +115,44 @@ TITLE = ""      # set by each program
 ICON = ""
 
 
+def text_scale():
+    """How many times the normal size text is set to, in Settings or Wheelhouse; 1.0 for normal or smaller."""
+    r = answer(["gsettings", "get", *TEXT_SIZE])
+    try:
+        return max(float(r.stdout), 1.0) if r and r.returncode == 0 else 1.0
+    except ValueError:
+        return 1.0
+
+
+def screen_room(gdk=None):
+    """The most a window may take, (width, height): a share of the smallest screen GTK (gdk) has."""
+    display = gdk.Display.get_default() if gdk else None
+    monitors = display.get_monitors() if display else None
+    sizes = [monitors.get_item(i).get_geometry() for i in range(monitors.get_n_items() if monitors else 0)]
+    if not sizes:
+        return NO_SCREEN_ROOM
+    return int(min(g.width for g in sizes) * SCREEN_SHARE), int(min(g.height for g in sizes) * SCREEN_SHARE)
+
+
+def grown(width, height, gdk=None):
+    """A window's normal (width, height) grown with the text size, within the screen but never below normal."""
+    scale = text_scale()
+    if scale == 1.0:
+        return width, height
+    room_width, room_height = screen_room(gdk)
+    return (max(width, min(round(width * scale), room_width)),
+            max(height, min(round(height * scale), room_height)))
+
+
 def zenity(*args, stdin=None, title=None, width=DIALOG_WIDTH):
+    width = grown(width, 0)[0]
     return subprocess.run([DIALOGS, f"--title={title or TITLE}", f"--width={width}", *args], input=stdin,
                           capture_output=True, text=True, check=False)
 
 
 def progress(text, pulsate=True, cancel=False, title=None):
     """A progress window to feed() and finish(); pulsate when there is no percentage to show."""
-    return subprocess.Popen([DIALOGS, f"--title={title or TITLE}", f"--width={DIALOG_WIDTH}", "--progress",
+    return subprocess.Popen([DIALOGS, f"--title={title or TITLE}", f"--width={grown(DIALOG_WIDTH, 0)[0]}", "--progress",
                              "--auto-close", *(["--pulsate"] if pulsate else []), *([] if cancel else ["--no-cancel"]),
                              f"--text={html.escape(text)}"], stdin=subprocess.PIPE, text=True,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -190,7 +224,7 @@ def pick_from_list(text, columns, rows, width=DIALOG_WIDTH, height=LIST_HEIGHT):
         return None
     if GUI:
         # column 1 (hidden) is the row's index, printed back when it is picked
-        args = ["--list", f"--text={text}", f"--height={height}", "--print-column=1", "--hide-column=1",
+        args = ["--list", f"--text={text}", f"--height={grown(0, height)[1]}", "--print-column=1", "--hide-column=1",
                 "--column=n", *[f"--column={c}" for c in columns]]
         cells = []
         for i, row in enumerate(rows):

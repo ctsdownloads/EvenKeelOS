@@ -54,6 +54,7 @@ class FakeCommands:
 def commands(monkeypatch):
     """No test runs a real command: each one that is run has to be given an answer first."""
     fake = FakeCommands()
+    fake.answer("gsettings", "get", *evenkeel_os_ui.TEXT_SIZE, stdout="1.0\n")     # text at its normal size
     monkeypatch.setattr(subprocess, "run", fake)
     monkeypatch.setattr(subprocess, "Popen", fake)
     return fake

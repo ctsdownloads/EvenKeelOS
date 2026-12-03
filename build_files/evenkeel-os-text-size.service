@@ -1,0 +1,12 @@
+[Unit]
+Description=The start menu's button and icons follow the text size
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/libexec/evenkeel-os-text-size
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target

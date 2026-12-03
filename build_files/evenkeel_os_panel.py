@@ -22,7 +22,7 @@ import evenkeel_os_sharing as sharing  # noqa: E402
 import evenkeel_os_webcam as webcam  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs  # noqa: E402
-from evenkeel_os_ui import N_, _, day_text, human, icon_button, ngettext, short_home, user_folder  # noqa: E402
+from evenkeel_os_ui import N_, _, day_text, grown, human, icon_button, ngettext, short_home, user_folder  # noqa: E402
 from evenkeel_os_packages import zoom  # noqa: E402
 
 APP_ID = "io.github.ctsdownloads.evenkeel-os.Tools"
@@ -264,8 +264,8 @@ def tool_list():
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, tools_module):
-        super().__init__(application=app, title=_("EvenKeelOS Wheelhouse"), default_width=WINDOW_WIDTH,
-                         default_height=WINDOW_HEIGHT)
+        width, height = grown(WINDOW_WIDTH, WINDOW_HEIGHT, Gdk)
+        super().__init__(application=app, title=_("EvenKeelOS Wheelhouse"), default_width=width, default_height=height)
         self.t = tools_module
         self.tools = tool_list()
         self.toasts = Adw.ToastOverlay()
