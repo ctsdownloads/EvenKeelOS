@@ -25,6 +25,7 @@
   evenkeel-os-tools-admin let-in PLACE remove ID         take an app or ports back out (exit 3: refused)
   evenkeel-os-tools-admin let-in update          once, after the update: Work lets nothing in, like Public
   evenkeel-os-tools-admin webcam-control on|off  add Webcam Control to Brave and Chrome, or take it out
+  evenkeel-os-tools-admin crash-reports delete   delete Linux's old crash reports from the firmware's storage
 """
 import fcntl
 import json
@@ -36,6 +37,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
+import evenkeel_os_bootspace as bootspace  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
@@ -132,6 +134,9 @@ def disk_unlock(state):
         fail("The disk's settings couldn't be read back to check.")
     if on != (state == "on"):
         fail("The disk didn't take the change.")
+    if on:
+        Path(health.UNLOCK_SET_UP_NOW).parent.mkdir(parents=True, exist_ok=True)
+        Path(health.UNLOCK_SET_UP_NOW).write_text("")
     print("done")
 
 
@@ -545,7 +550,20 @@ def webcam_control(state):
     print(state)
 
 
-def main(argv):  # noqa: C901  # one flat case per command, nothing nested
+def delete_crash_reports():
+    """Firmware variables can't be deleted until their immutable flag is off; exit 1 if any are left."""
+    for path in bootspace.crash_reports():
+        subprocess.run(["/usr/bin/chattr", "-i", str(path)], check=False)
+        try:
+            path.unlink()
+        except OSError as e:
+            print(f"{path.name}: {e}", file=sys.stderr)
+    if bootspace.crash_reports():
+        fail("Some crash reports couldn't be deleted.")
+    print("deleted")
+
+
+def main(argv):  # noqa: C901, PLR0912  # one flat case per command, nothing nested
     if os.geteuid() != 0:
         fail("This helper runs as root, through polkit.")
     match argv[1:]:
@@ -561,6 +579,8 @@ def main(argv):  # noqa: C901  # one flat case per command, nothing nested
             test_rollback(kind)
         case ["keep-update"]:
             keep_update()
+        case ["crash-reports", "delete"]:
+            delete_crash_reports()
         case ["firewall", service, ("on" | "off") as state] if service in FIREWALL_SERVICES:
             firewall(service, state)
         case ["firewall", "default"]:

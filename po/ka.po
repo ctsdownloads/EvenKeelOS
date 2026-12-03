@@ -472,12 +472,8 @@ msgstr "ადმინისტრატორი: არა."
 msgid "Administrator: yes."
 msgstr "ადმინისტრატორი: დიახ."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS-ის განახლების შემდეგ, შესაძლოა, ისევ მოგთხოვოს დისკის პაროლი. აქ ისევ "
-"ჩართეთ."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS-ის ან მიკროპროგრამის განახლების შემდეგ, შესაძლოა, ისევ მოგთხოვოთ დისკის პაროლი. სისტემაში შესვლის შემდეგ დააწკაპუნეთ ღილაკზე „ისევ გამართვა“."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5835,14 +5831,8 @@ msgstr ""
 "„დისკის ავტომატურად განბლოკვა“ გამორთულია. მომდევნო ჩართვიდან კომპიუტერი ისევ"
 " მოგთხოვთ დისკის პაროლს."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"„დისკის ავტომატურად განბლოკვა“ ჩართულია. მიკროპროგრამის ზოგიერთი განახლების "
-"შემდეგ კომპიუტერი ერთხელ მოგთხოვთ დისკის პაროლს. შემდეგ ისევ ჩართეთ „დისკის "
-"ავტომატურად განბლოკვა“ Wheelhouse-ში."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„დისკის ავტომატურად განბლოკვა“ ჩართულია. მიკროპროგრამის ზოგიერთი განახლების შემდეგ კომპიუტერი შემდეგ გაშვებაზე დისკის პაროლს მოგთხოვთ. შემდეგ Wheelhouse შემოგთავაზებთ ავტომატური განბლოკვის ისევ გამართვას."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9056,3 +9046,174 @@ msgstr "პარამეტრი იცვლება, როდესაც
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control-ის სლაიდერები და ღილაკები ისევ მუშაობს"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"დისკის ავტომატური განბლოკვა ამ გაშვებისას არ იმუშავა, ამიტომ დისკის პაროლი მოგეთხოვათ. ეს ხდება მიკროპროგრამის უსაფრთხოების განახლების ან BIOS-ში Secure Boot-ის პარამეტრების შეცვლის შემდეგ.\n"
+"\n"
+"გსურთ ისევ გამართვა? ამისთვის დისკის პაროლი ერთხელ დაგჭირდებათ."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "დისკის ავტომატურმა განბლოკვამ მუშაობა შეწყვიტა"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "ინსტალაციამდე გადატვირთეთ კომპიუტერი BIOS-ში შესასვლელად (ხშირად ჩართვისთანავე F2, F10, F12, Del ან Esc). Secure Boot-ის პარამეტრებში აირჩიეთ ვარიანტი, რომელიც ქარხნულ გასაღებებს აღადგენს: Restore Factory Keys, Restore Secure Boot to Factory Settings ან Reset All Keys, მწარმოებლის მიხედვით. თუ არის ვარიანტი Microsoft-ის მესამე მხარის სერტიფიკატის დასაშვებად (Allow Microsoft 3rd Party UEFI CA ან Enable Microsoft UEFI CA), ჩართეთ. შეინახეთ და USB ფლეშკა ხელახლა გაუშვით."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "წაიშალა. გადატვირთეთ კომპიუტერი და ისევ გაუშვით „მიკროპროგრამის განახლება“: ადგილს მიკროპროგრამა გაშვებისას ათავისუფლებს."
+
+msgid "Deleting old crash reports."
+msgstr "ძველი ავარიის ანგარიშები იშლება."
+
+msgid "Firmware storage"
+msgstr "მიკროპროგრამის მეხსიერება"
+
+msgid "Firmware storage full"
+msgstr "მიკროპროგრამის მეხსიერება გავსებულია"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "თუ წერია, რომ მიკროპროგრამის მეხსიერება ზედმეტად გავსებულია, მიჰყევით მის ნაბიჯებს. ამასობაში კომპიუტერით უსაფრთხოდ სარგებლობა შეგიძლიათ."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "ისევ გამართულია. შემდეგი გადატვირთვიდან დისკი თავისით განიბლოკება."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "იხილეთ გაფრთხილებები მიკროპროგრამის გავსებული მეხსიერების, გავსებული გაშვების დანაყოფისა და დისკის განბლოკვის შესახებ"
+
+msgid "Set it up again"
+msgstr "ისევ გამართვა"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "დისკის ავტომატური განბლოკვის ისევ გამართვა მიმდინარეობს."
+
+msgid "Startup partition"
+msgstr "გაშვების დანაყოფი"
+
+msgid "Startup partition nearly full"
+msgstr "გაშვების დანაყოფი თითქმის გავსებულია"
+
+msgid "Test warning messages"
+msgstr "გაფრთხილების შეტყობინებების შემოწმება"
+
+msgid "The startup partition has room for the next update."
+msgstr "გაშვების დანაყოფს შემდეგი განახლებისთვის საკმარისი ადგილი აქვს."
+
+msgid "The startup partition is nearly full"
+msgstr "გაშვების დანაყოფი თითქმის გავსებულია"
+
+msgid "Those updates won't fit later."
+msgstr "ეს განახლებები მოგვიანებით ვეღარ ჩაეტევა."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„დისკის ავტომატურად განბლოკვა“ ჩართულია, ამიტომ ჯერ დარწმუნდით, რომ იცით დისკის პაროლი: გასაღებების შეცვლის შემდეგ კომპიუტერი მას შემდეგ გაშვებაზე მოგთხოვთ. შემდეგ Wheelhouse შემოგთავაზებთ ავტომატური განბლოკვის ისევ გამართვას."
+
+msgid "Warning"
+msgstr "გაფრთხილება"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "თქვენი კომპიუტერის მიკროპროგრამის მეხსიერებაში Linux-ის სისტემის დარჩენილი ავარიის ანგარიშებია. მათი წაშლა უსაფრთხოა და, შესაძლოა, საკმარის ადგილს გაათავისუფლებს. საჭიროა თქვენი პაროლი."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "მიკროპროგრამა firmware efivarfs nvram secure boot გაშვების დანაყოფი tpm მეხსიერება"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "ადგილის გათავისუფლება გაშვების ფაილებისა და Secure Boot-ის განახლებებისთვის"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"გაშვების დანაყოფში სისტემის ბირთვებია. მასზე თავისუფალია {free}, რაც ერთ ახალ ვერსიას საჭირო მოცულობაზე ({needed}) ნაკლებია. მაშინ განახლებამ ადგილის გასათავისუფლებლად უნდა წაშალოს წინა ვერსია, რომელიც „ბოლო განახლების გაუქმება“-სთვისაა შენახული, და შემდგომი განახლებების ინსტალაცია შეიძლება შეწყდეს.\n"
+"\n"
+"ამ კომპიუტერზე მისი ზომაა {size}. EvenKeelOS-ის უფრო ახალი USB ფლეშკიდან ინსტალაცია მას 2 GB-ს გახდის და ეს პრობლემას სამუდამოდ გადაჭრის; გადაინსტალირებამდე შეინახეთ ფაილების სარეზერვო ასლი. თქვენი ფაილები და აპები მანამდე უსაფრთხოა.\n"
+"\n"
+"აცნობეთ თქვენს დამხმარეს."
+
+msgid "It has less room than one new version needs."
+msgstr "მასზე ნაკლები ადგილია, ვიდრე ერთ ახალ ვერსიას სჭირდება."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"თქვენი კომპიუტერის მიკროპროგრამის მეხსიერება ზედმეტად გავსებულია Secure Boot-ის უსაფრთხოების განახლებისთვის: თავისუფალია {free}, განახლებას კი {needed} სჭირდება. ეს თავად კომპიუტერის ჩიპის შეზღუდვაა და არა EvenKeelOS-ის, კომპიუტერით კი უსაფრთხოდ სარგებლობა შეგიძლიათ.\n"
+"\n"
+"ადგილის გასათავისუფლებლად:\n"
+"1. გადატვირთეთ BIOS-ის პარამეტრებში (Wheelhouse-ში „დისკი და გაშვება“).\n"
+"2. Secure Boot-ის პარამეტრებში აირჩიეთ ვარიანტი, რომელიც ქარხნულ გასაღებებს აღადგენს: Restore Factory Keys, Restore Secure Boot to Factory Settings ან Reset All Keys, მწარმოებლის მიხედვით.\n"
+"3. თუ არის ვარიანტი Microsoft-ის მესამე მხარის სერტიფიკატის დასაშვებად (Allow Microsoft 3rd Party UEFI CA ან Enable Microsoft UEFI CA), ჩართეთ. მის გარეშე EvenKeelOS ვერ ჩაირთვება, სანამ Secure Boot ჩართულია.\n"
+"4. შეინახეთ, გახვედით და ისევ გაუშვით „მიკროპროგრამის განახლება“.\n"
+"\n"
+"თუ ამის შემდეგაც ზედმეტად გავსებულია, შემდეგი ნაბიჯია კომპიუტერის მწარმოებლის BIOS-ის განახლება."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "თავისუფალია {free}. Secure Boot-ის უსაფრთხოების განახლებებს {needed} სჭირდება."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "ახლა გაზომილია: დისკის ავტომატური განბლოკვა გამორთულია."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "ახლა გაზომილია: დისკის ავტომატური განბლოკვა ჩართულია."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "ახლა გაზომილია: გაშვების დანაყოფის ზომა {size}-ია, აქედან თავისუფალია {free}. ერთი ახალი ვერსია (ეს ბირთვი და მისი გაშვების ფაილები) იკავებს {needed}-ს."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "ახლა გაზომილია: მიკროპროგრამის მეხსიერებაში თავისუფალია {free} kB."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "აირჩიეთ გაფრთხილება, რომ ნახოთ ამ კომპიუტერის რეალური გაზომვები და მათთან ერთად გაფრთხილება. კომპიუტერზე არაფერი იცვლება."
+
+msgid "So the question doesn't show at login."
+msgstr "რომ კითხვა შესვლისას არ გამოჩნდეს."
+
+msgid "So this question shows at your next login:"
+msgstr "რომ ეს კითხვა თქვენს შემდეგ შესვლაზე გამოჩნდეს:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "ტესტი: ამ კომპიუტერის რეალური გაზომვები. არაფერი შეცვლილა."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "ეს საკმარისია, ამიტომ „მიმოხილვა“ თავის გაფრთხილებას არ აჩვენებს."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "ეს ნაკლებია, ამიტომ „მიმოხილვა“ ამ გაფრთხილებას აჩვენებს:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "მიკროპროგრამის განმაახლებელი ადგილის გამო არცერთ განახლებას არ აყოვნებს, ამიტომ „მიკროპროგრამის განახლება“ თავის გაფრთხილებას არ აჩვენებს. USB-ფლეშკაზე ადგილის შემოწმება აფრთხილებს {needed}-ზე ნაკლების შემთხვევაში."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "მიკროპროგრამის განმაახლებელი ამბობს, რომ უსაფრთხო ჩატვირთვის განახლება არ ეტევა: მას სჭირდება {needed}, არის კი {free}. ამიტომ „მიკროპროგრამის განახლება“ ამ გაფრთხილებას აჩვენებს:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "გაშვების დანაყოფი აქ მიმაგრებული არ არის, ამიტომ მისი გაზომვა შეუძლებელია."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "ამ კომპიუტერის მიკროპროგრამა არ ამბობს, რამდენი ადგილი აქვს მის მეხსიერებას, ამიტომ გასაზომი არაფერია. ადგილის შემოწმება და „მიკროპროგრამის განახლება“ მისთვის რიცხვსაც არ აჩვენებს."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "ამ ჩატვირთვის ჟურნალში ავტომატური განბლოკვის წარუმატებლობა არ ჩანს (ან მისი წაკითხვა შეუძლებელია)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "ამ ჩატვირთვის ჟურნალში ჩანს, რომ დისკის პაროლი საჭირო იყო."

@@ -475,12 +475,8 @@ msgstr "පරිපාලක: නැත."
 msgid "Administrator: yes."
 msgstr "පරිපාලක: ඔව්."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS යාවත්කාලීනයකින් පසුව, එය නැවතත් තැටි මුරපදය ඉල්ලා සිටිය හැක. මෙතැනින් එය"
-" නැවත ක්‍රියාත්මක කරන්න."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS හෝ ෆර්ම්වෙයාර් යාවත්කාලීනයකින් පසුව, එය නැවතත් තැටි මුරපදය ඉල්ලා සිටිය හැක. ඔබ ඇතුළු වූ පසු \"නැවත සකසන්න\" ඔබන්න."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5810,14 +5806,8 @@ msgstr ""
 "\"තැටිය ස්වයංක්‍රීයව අගුළු හරින්න\" අක්‍රියයි. ඔබේ මීළඟ ආරම්භයේ සිට, පරිගණකය "
 "නැවතත් තැටි මුරපදය ඉල්ලයි."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"\"තැටිය ස්වයංක්‍රීයව අගුළු හරින්න\" ක්‍රියාත්මකයි. සමහර ෆර්ම්වෙයාර් "
-"යාවත්කාලීනවලින් පසු, පරිගණකය එක් වරක් තැටි මුරපදය ඉල්ලයි. ඉන්පසු Wheelhouse "
-"තුළ \"තැටිය ස්වයංක්‍රීයව අගුළු හරින්න\" නැවත ක්‍රියාත්මක කරන්න."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"තැටිය ස්වයංක්‍රීයව අගුළු හරින්න\" ක්‍රියාත්මකයි. සමහර ෆර්ම්වෙයාර් යාවත්කාලීනවලින් පසු, පරිගණකය ඊළඟ ආරම්භයේදී තැටි මුරපදය ඉල්ලයි. ඉන්පසු Wheelhouse ස්වයංක්‍රීයව අගුළු හැරීම නැවත සැකසීමට යෝජනා කරයි."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9078,3 +9068,174 @@ msgstr "සැකසුමක ස්ලයිඩරය අත්හැරි ව
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control හි ස්ලයිඩර සහ බොත්තම් නැවත ක්‍රියා කරයි"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"මෙවර ආරම්භයේදී තැටිය ස්වයංක්‍රීයව අගුළු හැරීම ක්‍රියා නොකළ නිසා තැටි මුරපදය ඉල්ලා සිටියා. ෆර්ම්වෙයාර් ආරක්ෂක යාවත්කාලීනයකින් පසුව, හෝ BIOS තුළ Secure Boot සැකසුම් වෙනස් කිරීමකින් පසුව එය සිදු වේ.\n"
+"\n"
+"නැවත සකසමුද? ඒ සඳහා තැටි මුරපදය එක් වරක් අවශ්‍යයි."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "තැටිය ස්වයංක්‍රීයව අගුළු හැරීම ක්‍රියා කිරීම නතර විය"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "ස්ථාපනය කිරීමට පෙර, BIOS වෙත නැවත ආරම්භ කරන්න (බොහෝවිට පරිගණකය ක්‍රියාත්මක කළ වහාම F2, F10, F12, Del හෝ Esc ඔබන්න). එහි Secure Boot සැකසුම් තුළ, කර්මාන්තශාලා යතුරු ප්‍රතිසාධනය කරන විකල්පය තෝරන්න: නිෂ්පාදකයා අනුව Restore Factory Keys, Restore Secure Boot to Factory Settings හෝ Reset All Keys. Microsoft හි තෙවන පාර්ශ්ව සහතිකයට ඉඩ දීමේ විකල්පයක් ඇත්නම් (Allow Microsoft 3rd Party UEFI CA හෝ Enable Microsoft UEFI CA), එය ක්‍රියාත්මක කරන්න. සුරකින්න, ඉන්පසු USB ස්ටික් එකෙන් නැවත ආරම්භ කරන්න."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "මකා දැමුවා. පරිගණකය නැවත ආරම්භ කර, ඉන්පසු \"ෆර්ම්වෙයාර් යාවත්කාලීන කරන්න\" නැවත ධාවනය කරන්න: ෆර්ම්වෙයාරය ආරම්භ වන විට ඉඩ නිදහස් කරයි."
+
+msgid "Deleting old crash reports."
+msgstr "පැරණි බිඳවැටීම් වාර්තා මකමින්."
+
+msgid "Firmware storage"
+msgstr "ෆර්ම්වෙයාර් ගබඩාව"
+
+msgid "Firmware storage full"
+msgstr "ෆර්ම්වෙයාර් ගබඩාව පිරී ඇත"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "ෆර්ම්වෙයාර් ගබඩාව ඉතා පිරී ඇතැයි එය පැවසුවහොත්, එහි පියවර අනුගමනය කරන්න. ඒ අතරතුර පරිගණකය භාවිත කිරීම ආරක්ෂිතයි."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "නැවත සකසා අවසන්. ඊළඟ නැවත ආරම්භයේ සිට තැටිය තනිවම අගුළු හැරේ."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "පිරී ඇති ෆර්ම්වෙයාර් ගබඩාව, පිරී ඇති ආරම්භක කොටස සහ තැටි අගුළු හැරීම පිළිබඳ අනතුරු ඇඟවීම් බලන්න"
+
+msgid "Set it up again"
+msgstr "නැවත සකසන්න"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "තැටිය ස්වයංක්‍රීයව අගුළු හැරීම නැවත සකසමින්."
+
+msgid "Startup partition"
+msgstr "ආරම්භක කොටස"
+
+msgid "Startup partition nearly full"
+msgstr "ආරම්භක කොටස සම්පූර්ණයෙන්ම පාහේ පිරී ඇත"
+
+msgid "Test warning messages"
+msgstr "අනතුරු ඇඟවීම් පරීක්ෂා කරන්න"
+
+msgid "The startup partition has room for the next update."
+msgstr "ඊළඟ යාවත්කාලීනය සඳහා ආරම්භක කොටසේ ඉඩ ඇත."
+
+msgid "The startup partition is nearly full"
+msgstr "ආරම්භක කොටස සම්පූර්ණයෙන්ම පාහේ පිරී ඇත"
+
+msgid "Those updates won't fit later."
+msgstr "ඒ යාවත්කාලීන සඳහා පසුව ඉඩ නොමැති වේ."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"තැටිය ස්වයංක්‍රීයව අගුළු හරින්න\" ක්‍රියාත්මකයි, එබැවින් මුලින්ම ඔබේ තැටි මුරපදය දන්නා බව තහවුරු කරගන්න: යතුරු වෙනස් වූ පසු, පරිගණකය ඊළඟ ආරම්භයේදී එය ඉල්ලයි. ඉන්පසු Wheelhouse ස්වයංක්‍රීයව අගුළු හැරීම නැවත සැකසීමට යෝජනා කරයි."
+
+msgid "Warning"
+msgstr "අනතුරු ඇඟවීම"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "ඔබේ පරිගණකයේ ෆර්ම්වෙයාර් ගබඩාවේ Linux පද්ධතියක් ඉතිරි කළ බිඳවැටීම් වාර්තා ඇත. ඒවා මකා දැමීම ආරක්ෂිතයි, ඒ නිසා ප්‍රමාණවත් ඉඩක් ලැබෙන්නටත් පුළුවන්. ඔබේ මුරපදය අවශ්‍යයි."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "ෆර්ම්වෙයාර් ගබඩාව firmware efivarfs nvram secure boot ආරම්භක කොටස tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "ආරම්භක ගොනු සහ Secure Boot යාවත්කාලීන සඳහා ඉඩ සාදන්න"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"ආරම්භක කොටසේ පද්ධතියේ කර්නල ඇත. එහි {free} ක් නිදහස්ව ඇත, එය නව අනුවාදයකට අවශ්‍ය ප්‍රමාණයට ({needed}) වඩා අඩුයි. එවිට ඉඩ සෑදීමට යාවත්කාලීනයක් “අවසාන යාවත්කාලීනය අහෝසි කරන්න” සඳහා තබා ඇති පෙර අනුවාදය ඉවත් කළ යුතු අතර, පසුව එන යාවත්කාලීන ස්ථාපනය වීම නතර විය හැක.\n"
+"\n"
+"මෙම පරිගණකයේ එය {size} කි. නව EvenKeelOS USB ස්ටික් එකකින් ස්ථාපනය කිරීමෙන් එය 2 GB වන අතර, එයින් මෙය සදහටම විසඳේ; නැවත ස්ථාපනය කිරීමට පෙර ඔබේ ගොනු උපස්ථ කරගන්න. ඒ වන තෙක් ඔබේ ගොනු සහ යෙදුම් ආරක්ෂිතයි.\n"
+"\n"
+"ඔබේ සහායකයාට කියන්න."
+
+msgid "It has less room than one new version needs."
+msgstr "නව අනුවාදයකට අවශ්‍ය ප්‍රමාණයට වඩා අඩු ඉඩක් එහි ඇත."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"ඔබේ පරිගණකයේ ෆර්ම්වෙයාර් ගබඩාව Secure Boot ආරක්ෂක යාවත්කාලීනයකට ඉතා පිරී ඇත: එහි {free} නිදහස්ව ඇති අතර, යාවත්කාලීනයට {needed} අවශ්‍යයි. එය පරිගණකයේම චිපයේ සීමාවක් මිස EvenKeelOS හි සීමාවක් නොවේ, පරිගණකය භාවිත කිරීම ආරක්ෂිතයි.\n"
+"\n"
+"ඉඩ සෑදීමට:\n"
+"1. BIOS සැකසුම් වෙත නැවත ආරම්භ කරන්න (Wheelhouse හි \"තැටිය සහ ආරම්භය\").\n"
+"2. Secure Boot සැකසුම් තුළ, කර්මාන්තශාලා යතුරු ප්‍රතිසාධනය කරන විකල්පය තෝරන්න: නිෂ්පාදකයා අනුව Restore Factory Keys, Restore Secure Boot to Factory Settings හෝ Reset All Keys.\n"
+"3. Microsoft හි තෙවන පාර්ශ්ව සහතිකයට ඉඩ දීමේ විකල්පයක් ඇත්නම් (Allow Microsoft 3rd Party UEFI CA හෝ Enable Microsoft UEFI CA), එය ක්‍රියාත්මක කරන්න. එය නොමැතිව, Secure Boot ක්‍රියාත්මක අතරතුර EvenKeelOS ආරම්භ විය නොහැක.\n"
+"4. සුරකින්න සහ ඉවත් වන්න, ඉන්පසු \"ෆර්ම්වෙයාර් යාවත්කාලීන කරන්න\" නැවත ධාවනය කරන්න.\n"
+"\n"
+"එයින් පසුවත් එය ඉතා පිරී ඇත්නම්, ඊළඟ පියවර වන්නේ පරිගණකයේ නිෂ්පාදකයාගෙන් ලැබෙන BIOS යාවත්කාලීනයකි."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} නිදහස්ව ඇත. Secure Boot ආරක්ෂක යාවත්කාලීනවලට {needed} අවශ්‍යයි."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "දැන් මැන ඇත: ස්වයංක්‍රීය තැටි අගුළු හැරීම ක්‍රියාවිරහිතයි."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "දැන් මැන ඇත: ස්වයංක්‍රීය තැටි අගුළු හැරීම ක්‍රියාත්මකයි."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "දැන් මැන ඇත: ආරම්භක කොටස {size} ක් වන අතර, {free} ක් නිදහස්ය. නව අනුවාදයක් (මෙම කර්නලය සහ එහි ආරම්භක ගොනු) සඳහා {needed} අවශ්‍යයි."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "දැන් මැන ඇත: ෆර්ම්වෙයාර් ගබඩාවේ {free} kB නිදහස්ය."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "අනතුරු ඇඟවීමක් තෝරා මෙම පරිගණකයේ සැබෑ මිනුම් සහ ඒවා සමඟ අනතුරු ඇඟවීම බලන්න. පරිගණකයේ කිසිවක් වෙනස් නොවේ."
+
+msgid "So the question doesn't show at login."
+msgstr "ප්‍රශ්නය පිවිසෙන විට නොපෙන්වීමට."
+
+msgid "So this question shows at your next login:"
+msgstr "මෙම ප්‍රශ්නය ඔබේ ඊළඟ පිවිසීමේදී පෙන්වීමට:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "පරීක්ෂණය: මෙම පරිගණකයේ සැබෑ මිනුම්. කිසිවක් වෙනස් කර නැත."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "මෙය ප්‍රමාණවත්, එබැවින් දළ විශ්ලේෂණය එහි අනතුරු ඇඟවීම නොපෙන්වයි."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "මෙය අඩුය, එබැවින් දළ විශ්ලේෂණය මෙම අනතුරු ඇඟවීම පෙන්වයි:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "ෆර්ම්වෙයාර් යාවත්කාලකය ඉඩ නැති නිසා කිසිදු යාවත්කාලීනයක් රඳවා තබාගෙන නැත, එබැවින් ෆර්ම්වෙයාර් යාවත්කාලීන කරන්න එහි අනතුරු ඇඟවීම නොපෙන්වයි. USB ස්ටික් එකේ ඉඩ පරීක්ෂාව {needed} ට අඩු විට අනතුරු අඟවයි."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "ෆර්ම්වෙයාර් යාවත්කාලකය පවසන්නේ Secure Boot යාවත්කාලීනයක් නොඅසුරන බවයි: එයට {needed} අවශ්‍යයි, ඇත්තේ {free} කි. එබැවින් ෆර්ම්වෙයාර් යාවත්කාලීන කරන්න මෙම අනතුරු ඇඟවීම පෙන්වයි:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "ආරම්භක කොටස මෙහි සවි කර නැත, එබැවින් එය මැනිය නොහැක."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "මෙම පරිගණකයේ ෆර්ම්වෙයාර් එහි ගබඩාවේ කොපමණ ඉඩක් ඇතැයි නොකියයි, එබැවින් මැනීමට කිසිවක් නැත. ඉඩ පරීක්ෂාව සහ ෆර්ම්වෙයාර් යාවත්කාලීන කරන්න ද ඒ සඳහා කිසිදු අංකයක් නොපෙන්වයි."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "මෙම ආරම්භයේ ලොගයේ අසාර්ථක ස්වයංක්‍රීය අගුළු හැරීමක් නොපෙනේ (හෝ එය කියවිය නොහැක)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "මෙම ආරම්භයේ ලොගයෙන් පෙනෙන්නේ තැටි මුරපදය අවශ්‍ය වූ බවයි."

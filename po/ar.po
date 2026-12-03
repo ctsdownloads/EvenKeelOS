@@ -482,12 +482,8 @@ msgstr "مدير: لا."
 msgid "Administrator: yes."
 msgstr "مدير: نعم."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"بعد تحديث BIOS، قد يُطلب منك إدخال كلمة سر القرص مرة أخرى. شغّله مرة أخرى "
-"هنا."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "بعد تحديث BIOS أو البرامج الثابتة، قد يُطلب منك إدخال كلمة سر القرص مرة أخرى. بعد تسجيل الدخول، انقر على \"إعداده مرة أخرى\"."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5734,14 +5730,8 @@ msgstr ""
 "\"فتح القرص تلقائيًا\" متوقف. بدءًا من التشغيل التالي، سيطلب الكمبيوتر كلمة "
 "سر القرص مرة أخرى."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"\"فتح القرص تلقائيًا\" مُفعَّل. بعد بعض تحديثات البرامج الثابتة، يطلب "
-"الكمبيوتر كلمة سر القرص مرة واحدة. بعدها شغّل \"فتح القرص تلقائيًا\" مرة أخرى"
-" في Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"فتح القرص تلقائيًا\" مُفعَّل. بعد بعض تحديثات البرامج الثابتة، يطلب الكمبيوتر كلمة سر القرص عند التشغيل التالي. بعدها يعرض Wheelhouse إعداد الفتح التلقائي مرة أخرى."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8985,3 +8975,174 @@ msgstr "يتغير الإعداد عند ترك شريط التمرير الخا
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "أشرطة التمرير والأزرار في Webcam Control تعمل من جديد"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"لم يعمل فتح القرص تلقائيًا في هذا التشغيل، لذلك طُلبت كلمة سر القرص. يحدث هذا بعد تحديث أمني للبرامج الثابتة، أو بعد تغيير في إعدادات Secure Boot في BIOS.\n"
+"\n"
+"هل تريد إعداده مرة أخرى؟ يحتاج إلى كلمة سر القرص مرة واحدة."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "توقف فتح القرص تلقائيًا عن العمل"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "قبل التثبيت، أعد التشغيل للدخول إلى BIOS (غالبًا بالضغط على F2 أو F10 أو F12 أو Del أو Esc فور التشغيل). في إعدادات Secure Boot، اختر الخيار الذي يستعيد مفاتيح المصنع: Restore Factory Keys أو Restore Secure Boot to Factory Settings أو Reset All Keys، بحسب الشركة المصنّعة. إذا وُجد خيار للسماح بشهادة Microsoft الخاصة بالأطراف الثالثة (Allow Microsoft 3rd Party UEFI CA أو Enable Microsoft UEFI CA)، فشغّله. احفظ، ثم شغّل ذاكرة USB مرة أخرى."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "تم الحذف. أعد تشغيل الكمبيوتر، ثم شغّل \"تحديث البرامج الثابتة\" مرة أخرى: تُفرغ البرامج الثابتة المساحة أثناء بدء التشغيل."
+
+msgid "Deleting old crash reports."
+msgstr "جارٍ حذف تقارير الأعطال القديمة."
+
+msgid "Firmware storage"
+msgstr "مساحة تخزين البرامج الثابتة"
+
+msgid "Firmware storage full"
+msgstr "مساحة تخزين البرامج الثابتة ممتلئة"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "إذا ظهر أن مساحة تخزين البرامج الثابتة ممتلئة جدًا، فاتبع خطواته. يمكنك استخدام الكمبيوتر بأمان في هذه الأثناء."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "تم إعداده مرة أخرى. منذ إعادة التشغيل التالية، يُفتح القرص تلقائيًا من دون طلب كلمة السر."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "اطّلع على تحذيرات امتلاء مساحة تخزين البرامج الثابتة وامتلاء قسم بدء التشغيل وفتح القرص"
+
+msgid "Set it up again"
+msgstr "إعداده مرة أخرى"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "جارٍ إعداد فتح القرص تلقائيًا مرة أخرى."
+
+msgid "Startup partition"
+msgstr "قسم بدء التشغيل"
+
+msgid "Startup partition nearly full"
+msgstr "قسم بدء التشغيل شبه ممتلئ"
+
+msgid "Test warning messages"
+msgstr "اختبار رسائل التحذير"
+
+msgid "The startup partition has room for the next update."
+msgstr "يوجد في قسم بدء التشغيل متسع للتحديث التالي."
+
+msgid "The startup partition is nearly full"
+msgstr "قسم بدء التشغيل شبه ممتلئ"
+
+msgid "Those updates won't fit later."
+msgstr "لن تتسع هذه التحديثات لاحقًا."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"فتح القرص تلقائيًا\" مُفعَّل، لذا تأكد أولًا من معرفتك بكلمة سر القرص: بعد تغيّر المفاتيح، يطلبها الكمبيوتر عند التشغيل التالي. بعدها يعرض Wheelhouse إعداد الفتح التلقائي مرة أخرى."
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "تحتوي مساحة تخزين البرامج الثابتة في الكمبيوتر على تقارير أعطال تركها نظام Linux. حذفها آمن وقد يوفر مساحة كافية. يحتاج إلى كلمة السر."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "البرامج الثابتة تخزين firmware efivarfs nvram secure boot قسم بدء التشغيل tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "توفير مساحة لملفات بدء التشغيل وتحديثات Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"يحتوي قسم بدء التشغيل على أنوية النظام (kernels). المتاح فيه {free}، وهو أقل مما تحتاجه نسخة جديدة واحدة ({needed}). عندها يتعين على التحديث التخلي عن النسخة السابقة المحفوظة من أجل «تراجع عن آخر تحديث» لإفساح المجال، وقد تتوقف التحديثات اللاحقة عن التثبيت.\n"
+"\n"
+"حجمه على هذا الكمبيوتر {size}. التثبيت من ذاكرة USB أحدث لـ EvenKeelOS يجعله 2 جيجابايت، وهذا يحل المشكلة نهائيًا؛ انسخ ملفاتك احتياطيًا قبل إعادة التثبيت. ملفاتك وتطبيقاتك بأمان إلى حين ذلك.\n"
+"\n"
+"أخبر مساعدك."
+
+msgid "It has less room than one new version needs."
+msgstr "المساحة فيه أقل مما تحتاجه نسخة جديدة واحدة."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"مساحة تخزين البرامج الثابتة في الكمبيوتر ممتلئة جدًا لتحديث أمني لـ Secure Boot: المتاح فيها {free}، ويحتاج التحديث إلى {needed}. هذا حدّ في شريحة الكمبيوتر نفسه وليس في EvenKeelOS، ويمكنك استخدام الكمبيوتر بأمان.\n"
+"\n"
+"لتوفير مساحة:\n"
+"1. أعد التشغيل للدخول إلى إعدادات BIOS (\"القرص وبدء التشغيل\" في Wheelhouse).\n"
+"2. في إعدادات Secure Boot، اختر الخيار الذي يستعيد مفاتيح المصنع: Restore Factory Keys أو Restore Secure Boot to Factory Settings أو Reset All Keys، بحسب الشركة المصنّعة.\n"
+"3. إذا وُجد خيار للسماح بشهادة Microsoft الخاصة بالأطراف الثالثة (Allow Microsoft 3rd Party UEFI CA أو Enable Microsoft UEFI CA)، فشغّله. من دونه لا يمكن تشغيل EvenKeelOS أثناء تفعيل Secure Boot.\n"
+"4. احفظ واخرج، ثم شغّل \"تحديث البرامج الثابتة\" مرة أخرى.\n"
+"\n"
+"إذا بقيت المساحة ممتلئة بعد ذلك، فالخطوة التالية هي تحديث BIOS من الشركة المصنّعة للكمبيوتر."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "المتاح {free}. تحتاج التحديثات الأمنية لـ Secure Boot إلى {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "تم القياس الآن: فتح القرص تلقائيًا متوقف."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "تم القياس الآن: فتح القرص تلقائيًا مفعّل."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "تم القياس الآن: حجم قسم بدء التشغيل {size}، والمتاح منه {free}. تحتاج نسخة جديدة واحدة (هذه النواة وملفات بدء تشغيلها) إلى {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "تم القياس الآن: المتاح {free} kB في مساحة تخزين البرامج الثابتة."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "اختر تحذيرًا لترى القياسات الفعلية لهذا الكمبيوتر والتحذير معها. لن يتغير شيء على الكمبيوتر."
+
+msgid "So the question doesn't show at login."
+msgstr "حتى لا يظهر السؤال عند تسجيل الدخول."
+
+msgid "So this question shows at your next login:"
+msgstr "حتى يظهر هذا السؤال عند تسجيل الدخول في المرة القادمة:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "اختبار: قياسات فعلية من هذا الكمبيوتر. لم يتغير شيء."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "هذا كافٍ، لذا لا تعرض نظرة عامة تحذيرها."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "هذا أقل، لذا تعرض نظرة عامة هذا التحذير:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "أداة تحديث البرامج الثابتة لا تؤجل أي تحديث بسبب المساحة، لذا لا يعرض تحديث البرامج الثابتة تحذيره. يحذّر فحص المساحة على ذاكرة USB عند أي مقدار أقل من {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "تقول أداة تحديث البرامج الثابتة إن تحديثًا للتمهيد الآمن لا يتسع: يحتاج إلى {needed} والمتاح {free}. لذا يعرض تحديث البرامج الثابتة هذا التحذير:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "قسم بدء التشغيل غير مركّب هنا، لذا لا يمكن قياسه."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "لا تذكر البرامج الثابتة في هذا الكمبيوتر مقدار المساحة في وحدة تخزينها، لذا لا يوجد ما يمكن قياسه. كما لا يعرض فحص المساحة ولا تحديث البرامج الثابتة أي رقم لها."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "لا يُظهر سجل بدء التشغيل هذا أي فشل في فتح القرص تلقائيًا (أو تعذّرت قراءته)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "يُظهر سجل بدء التشغيل هذا أن كلمة سر القرص كانت مطلوبة."

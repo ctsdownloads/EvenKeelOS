@@ -488,12 +488,8 @@ msgstr "Beheerder: nee."
 msgid "Administrator: yes."
 msgstr "Beheerder: ja."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Na een BIOS-update kan het systeem opnieuw om het schijfwachtwoord vragen. "
-"Zet het hier weer aan."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Na een BIOS- of firmware-update kan het systeem opnieuw om het schijfwachtwoord vragen. Klik na het inloggen op Opnieuw instellen."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5898,14 +5894,8 @@ msgstr ""
 "Schijf automatisch ontgrendelen staat uit. Vanaf uw volgende start vraagt de "
 "computer weer om het schijfwachtwoord."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Schijf automatisch ontgrendelen staat aan. Na sommige firmware-updates vraagt"
-" de computer één keer om het schijfwachtwoord. Zet Schijf automatisch "
-"ontgrendelen daarna weer aan in Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Schijf automatisch ontgrendelen staat aan. Na sommige firmware-updates vraagt de computer bij de volgende start om het schijfwachtwoord. Wheelhouse biedt dan aan om automatisch ontgrendelen opnieuw in te stellen."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9177,3 +9167,174 @@ msgstr "Een instelling verandert wanneer u de schuifregelaar loslaat of erop kli
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "De schuifregelaars en knoppen van Webcam Control werken weer"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Automatisch ontgrendelen van de schijf werkte niet bij deze start, dus er werd om het schijfwachtwoord gevraagd. Dat gebeurt na een beveiligingsupdate van de firmware, of na een wijziging in de Secure Boot-instellingen in de BIOS.\n"
+"\n"
+"Opnieuw instellen? Daarvoor is je schijfwachtwoord één keer nodig."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Automatisch ontgrendelen van de schijf werkt niet meer"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Start vóór het installeren opnieuw op naar de BIOS (vaak F2, F10, F12, Del of Esc direct na het aanzetten). Kies in de Secure Boot-instellingen de optie die de fabriekssleutels herstelt: Restore Factory Keys, Restore Secure Boot to Factory Settings of Reset All Keys, afhankelijk van de fabrikant. Als er een optie is om het derdepartijcertificaat van Microsoft toe te staan (Allow Microsoft 3rd Party UEFI CA of Enable Microsoft UEFI CA), zet die dan aan. Sla op en start daarna de USB-stick opnieuw."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Verwijderd. Start de computer opnieuw op en voer daarna Firmware bijwerken nog eens uit: de firmware maakt de ruimte vrij tijdens het opstarten."
+
+msgid "Deleting old crash reports."
+msgstr "Oude crashrapporten worden verwijderd."
+
+msgid "Firmware storage"
+msgstr "Firmware-opslag"
+
+msgid "Firmware storage full"
+msgstr "Firmware-opslag vol"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Als er staat dat de firmware-opslag te vol is, volg dan de stappen. De computer is intussen veilig te gebruiken."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Het is opnieuw ingesteld. Vanaf de volgende keer opstarten wordt de schijf vanzelf ontgrendeld."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Bekijk de waarschuwingen voor volle firmware-opslag, een volle opstartpartitie en schijfontgrendeling"
+
+msgid "Set it up again"
+msgstr "Opnieuw instellen"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Automatisch ontgrendelen van de schijf wordt opnieuw ingesteld."
+
+msgid "Startup partition"
+msgstr "Opstartpartitie"
+
+msgid "Startup partition nearly full"
+msgstr "Opstartpartitie bijna vol"
+
+msgid "Test warning messages"
+msgstr "Waarschuwingsmeldingen testen"
+
+msgid "The startup partition has room for the next update."
+msgstr "De opstartpartitie heeft ruimte voor de volgende update."
+
+msgid "The startup partition is nearly full"
+msgstr "De opstartpartitie is bijna vol"
+
+msgid "Those updates won't fit later."
+msgstr "Die updates passen later niet meer."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Schijf automatisch ontgrendelen staat aan, dus zorg dat je eerst je schijfwachtwoord weet: nadat de sleutels veranderen, vraagt de computer er bij de volgende start om. Wheelhouse biedt dan aan om automatisch ontgrendelen opnieuw in te stellen."
+
+msgid "Warning"
+msgstr "Waarschuwing"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "De firmware-opslag van je computer bevat crashrapporten die een Linux-systeem heeft achtergelaten. Verwijderen is veilig en kan genoeg ruimte opleveren. Je wachtwoord is nodig."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware efivarfs nvram secure boot opstartpartitie tpm opslag"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Ruimte maken voor opstartbestanden en Secure Boot-updates"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"De opstartpartitie bevat de kernels van het systeem. Er is {free} vrij, minder dan één nieuwe versie nodig heeft ({needed}). Een update moet dan de eerdere versie die voor “De laatste update ongedaan maken” wordt bewaard laten vallen om ruimte te maken, en latere updates worden mogelijk niet meer geïnstalleerd.\n"
+"\n"
+"Op deze computer is ze {size}. Installeren vanaf een nieuwere EvenKeelOS USB-stick maakt haar 2 GB, wat dit voorgoed oplost; maak een back-up van je bestanden voordat je opnieuw installeert. Je bestanden en apps zijn tot die tijd veilig.\n"
+"\n"
+"Zeg het tegen je helper."
+
+msgid "It has less room than one new version needs."
+msgstr "Er is minder ruimte dan één nieuwe versie nodig heeft."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"De firmware-opslag van je computer is te vol voor een beveiligingsupdate van Secure Boot: er is {free} vrij en de update heeft {needed} nodig. Dat is een grens van de chip van de computer zelf, niet van EvenKeelOS, en de computer is veilig te gebruiken.\n"
+"\n"
+"Zo maak je ruimte:\n"
+"1. Start opnieuw op naar BIOS-instellingen (Schijf en opstarten in Wheelhouse).\n"
+"2. Kies in de Secure Boot-instellingen de optie die de fabriekssleutels herstelt: Restore Factory Keys, Restore Secure Boot to Factory Settings of Reset All Keys, afhankelijk van de fabrikant.\n"
+"3. Als er een optie is om het derdepartijcertificaat van Microsoft toe te staan (Allow Microsoft 3rd Party UEFI CA of Enable Microsoft UEFI CA), zet die dan aan. Zonder die optie kan EvenKeelOS niet starten zolang Secure Boot aanstaat.\n"
+"4. Sla op en sluit af, en voer daarna Firmware bijwerken opnieuw uit.\n"
+"\n"
+"Als het daarna nog steeds te vol is, is een BIOS-update van de fabrikant van de computer de volgende stap."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} vrij. Beveiligingsupdates voor Secure Boot hebben {needed} nodig."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Nu gemeten: automatisch ontgrendelen van de schijf staat uit."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Nu gemeten: automatisch ontgrendelen van de schijf staat aan."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Nu gemeten: de opstartpartitie is {size}, waarvan {free} vrij is. Eén nieuwe versie (deze kernel en de bijbehorende opstartbestanden) neemt {needed} in beslag."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Nu gemeten: {free} kB vrij in de firmware-opslag."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Kies een waarschuwing om de echte metingen van deze computer en de waarschuwing erbij te zien. Er verandert niets op de computer."
+
+msgid "So the question doesn't show at login."
+msgstr "Zodat de vraag niet bij het inloggen wordt getoond."
+
+msgid "So this question shows at your next login:"
+msgstr "Zodat deze vraag bij de volgende keer inloggen wordt getoond:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Test: echte metingen van deze computer. Er is niets gewijzigd."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Dat is genoeg, dus Overzicht toont zijn waarschuwing niet."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Dat is minder, dus Overzicht toont deze waarschuwing:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "De firmware-updater houdt geen enkele update tegen wegens ruimtegebrek, dus Firmware bijwerken toont zijn waarschuwing niet. De pascontrole op de USB-stick waarschuwt onder {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "De firmware-updater meldt dat een Secure Boot-update niet past: er is {needed} nodig en er is {free}. Dus Firmware bijwerken toont deze waarschuwing:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "De opstartpartitie is hier niet gekoppeld, dus die kan niet worden gemeten."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "De firmware van deze computer geeft niet aan hoeveel ruimte de opslag heeft, dus er valt niets te meten. De pascontrole en Firmware bijwerken tonen er ook geen getal voor."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Het logboek van deze start toont geen mislukte automatische ontgrendeling (of het kan niet worden gelezen)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Het logboek van deze start toont dat het schijfwachtwoord nodig was."

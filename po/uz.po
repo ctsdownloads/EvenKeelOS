@@ -480,12 +480,8 @@ msgstr "Administrator: yoʻq."
 msgid "Administrator: yes."
 msgstr "Administrator: ha."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS yangilanganidan keyin u disk parolini yana soʻrashi mumkin. Uni bu yerda"
-" yana yoqing."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS yoki proshivka yangilanganidan keyin kompyuter disk parolini yana soʻrashi mumkin. Kirganingizdan soʻng “Qayta sozlash” tugmasini bosing."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5928,14 +5924,8 @@ msgstr ""
 "“Diskni avtomatik qulfdan chiqarish” oʻchirildi. Keyingi ishga tushishdan "
 "boshlab kompyuter yana disk parolini soʻraydi."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"“Diskni avtomatik qulfdan chiqarish” yoqilgan. Baʼzi proshivka "
-"yangilanishlaridan keyin kompyuter disk parolini bir marta soʻraydi. Shunda "
-"Wheelhouse-da “Diskni avtomatik qulfdan chiqarish”ni yana yoqing."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "“Diskni avtomatik qulfdan chiqarish” yoqilgan. Baʼzi proshivka yangilanishlaridan keyin kompyuter keyingi ishga tushganda disk parolini soʻraydi. Shundan soʻng Wheelhouse avtomatik qulfdan chiqarishni qayta sozlashni taklif qiladi."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9218,3 +9208,174 @@ msgstr "Sozlama sirpanchigini qoʻyib yuborganingizda yoki unga bosganingizda o�
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control slayderlari va tugmalari yana ishlaydi"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Bu safar ishga tushganda diskni avtomatik qulfdan chiqarish ishlamadi, shuning uchun disk paroli soʻraldi. Bu proshivka xavfsizlik yangilanishidan yoki BIOS-dagi Secure Boot sozlamalari oʻzgargandan keyin sodir boʻladi.\n"
+"\n"
+"Qayta sozlansinmi? Buning uchun disk paroli bir marta kerak boʻladi."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Diskni avtomatik qulfdan chiqarish ishlamay qoldi"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Oʻrnatishdan oldin kompyuterni BIOS-ga qayta ishga tushiring (koʻpincha yoqilgandan soʻng darhol F2, F10, F12, Del yoki Esc bosiladi). Uning Secure Boot sozlamalarida zavod kalitlarini tiklaydigan variantni tanlang: ishlab chiqaruvchiga qarab Restore Factory Keys, Restore Secure Boot to Factory Settings yoki Reset All Keys. Microsoft-ning uchinchi tomon sertifikatiga ruxsat beruvchi variant boʻlsa (Allow Microsoft 3rd Party UEFI CA yoki Enable Microsoft UEFI CA), uni yoqing. Saqlang, keyin kompyuterni USB flesh-xotiradan yana ishga tushiring."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Oʻchirildi. Kompyuterni qayta ishga tushiring, soʻng “Proshivkani yangilash”ni yana ishga tushiring: proshivka ishga tushayotganda joy ochadi."
+
+msgid "Deleting old crash reports."
+msgstr "Eski nosozlik hisobotlari oʻchirilmoqda."
+
+msgid "Firmware storage"
+msgstr "Proshivka xotirasi"
+
+msgid "Firmware storage full"
+msgstr "Proshivka xotirasi toʻla"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Agar proshivka xotirasi juda toʻlib ketgani aytilsa, uning qadamlariga amal qiling. Bu orada kompyuterdan xavfsiz foydalanish mumkin."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Yana sozlandi. Keyingi qayta ishga tushirishdan boshlab disk oʻzi qulfdan chiqadi."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Toʻlib ketgan proshivka xotirasi, toʻlib ketgan ishga tushirish boʻlimi va diskni qulfdan chiqarish haqidagi ogohlantirishlarni koʻring"
+
+msgid "Set it up again"
+msgstr "Qayta sozlash"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Diskni avtomatik qulfdan chiqarish qayta sozlanmoqda."
+
+msgid "Startup partition"
+msgstr "Ishga tushirish boʻlimi"
+
+msgid "Startup partition nearly full"
+msgstr "Ishga tushirish boʻlimi deyarli toʻla"
+
+msgid "Test warning messages"
+msgstr "Ogohlantirish xabarlarini sinab koʻrish"
+
+msgid "The startup partition has room for the next update."
+msgstr "Ishga tushirish boʻlimida keyingi yangilanish uchun joy bor."
+
+msgid "The startup partition is nearly full"
+msgstr "Ishga tushirish boʻlimi deyarli toʻla"
+
+msgid "Those updates won't fit later."
+msgstr "Bu yangilanishlar keyinroq sigʻmaydi."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "“Diskni avtomatik qulfdan chiqarish” yoqilgan, shuning uchun avval disk parolingizni bilib oling: kalitlar oʻzgargandan keyin kompyuter keyingi ishga tushganda uni soʻraydi. Shundan soʻng Wheelhouse avtomatik qulfdan chiqarishni qayta sozlashni taklif qiladi."
+
+msgid "Warning"
+msgstr "Ogohlantirish"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Kompyuteringizning proshivka xotirasida Linux tizimi qoldirgan nosozlik hisobotlari bor. Ularni oʻchirish xavfsiz va yetarli joy ochishi mumkin. Parolingiz kerak."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "proshivka xotira firmware efivarfs nvram secure boot xavfsiz yuklash ishga tushirish boʻlimi tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Ishga tushirish fayllari va Secure Boot yangilanishlari uchun joy ochish"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Ishga tushirish boʻlimida tizim yadrolari saqlanadi. Unda {free} boʻsh joy bor, bu bitta yangi versiya uchun kerakli hajmdan ({needed}) kam. Shunda yangilanish joy ochish uchun “Oxirgi yangilanishni bekor qilish” uchun saqlangan oldingi versiyani olib tashlashi kerak, keyingi yangilanishlar esa oʻrnatilmay qolishi mumkin.\n"
+"\n"
+"Shu kompyuterda uning hajmi {size}. Yangiroq EvenKeelOS USB flesh-xotirasidan oʻrnatilsa, u 2 GB boʻladi va bu muammoni butunlay hal qiladi; qayta oʻrnatishdan oldin fayllaringizni zaxiralang. Shu vaqtgacha fayllaringiz va ilovalaringiz xavfsiz.\n"
+"\n"
+"Yordamchingizga ayting."
+
+msgid "It has less room than one new version needs."
+msgstr "Unda bitta yangi versiya uchun kerakli hajmdan kamroq joy bor."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Kompyuteringizning proshivka xotirasi Secure Boot xavfsizlik yangilanishi uchun juda toʻlib ketgan: {free} boʻsh joy bor, yangilanishga esa {needed} kerak. Bu EvenKeelOS emas, kompyuterning oʻz chipi chegarasi va kompyuterdan xavfsiz foydalanish mumkin.\n"
+"\n"
+"Joy ochish uchun:\n"
+"1. BIOS sozlamalariga qayta ishga tushiring (Wheelhouse-dagi “Disk va ishga tushirish”).\n"
+"2. Secure Boot sozlamalarida zavod kalitlarini tiklaydigan variantni tanlang: ishlab chiqaruvchiga qarab Restore Factory Keys, Restore Secure Boot to Factory Settings yoki Reset All Keys.\n"
+"3. Microsoft-ning uchinchi tomon sertifikatiga ruxsat beruvchi variant boʻlsa (Allow Microsoft 3rd Party UEFI CA yoki Enable Microsoft UEFI CA), uni yoqing. Usiz Secure Boot yoqilgan paytda EvenKeelOS ishga tushmaydi.\n"
+"4. Saqlab, chiqing, soʻng “Proshivkani yangilash”ni yana ishga tushiring.\n"
+"\n"
+"Shundan keyin ham juda toʻla boʻlsa, keyingi qadam kompyuter ishlab chiqaruvchisining BIOS yangilanishidir."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} boʻsh. Secure Boot xavfsizlik yangilanishlari uchun {needed} kerak."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Hozir oʻlchandi: diskni avtomatik qulfdan chiqarish oʻchirilgan."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Hozir oʻlchandi: diskni avtomatik qulfdan chiqarish yoqilgan."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Hozir oʻlchandi: ishga tushirish boʻlimi hajmi {size}, boʻsh joy {free}. Bitta yangi versiya (ushbu yadro va uning ishga tushirish fayllari) {needed} joy oladi."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Hozir oʻlchandi: proshivka xotirasida {free} kB boʻsh joy bor."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Ushbu kompyuterning haqiqiy oʻlchovlarini va ular bilan birga ogohlantirishni koʻrish uchun ogohlantirishni tanlang. Kompyuterda hech narsa oʻzgarmaydi."
+
+msgid "So the question doesn't show at login."
+msgstr "Savol kirishda koʻrsatilmasligi uchun."
+
+msgid "So this question shows at your next login:"
+msgstr "Bu savol keyingi kirishingizda koʻrsatilishi uchun:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Sinov: ushbu kompyuterdan haqiqiy oʻlchovlar. Hech narsa oʻzgartirilmadi."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Bu yetarli, shuning uchun “Umumiy koʻrinish” oʻz ogohlantirishini koʻrsatmaydi."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Bu kamroq, shuning uchun “Umumiy koʻrinish” mana bu ogohlantirishni koʻrsatadi:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Proshivka yangilagichi joy yetmagani uchun hech bir yangilanishni ushlab turmayapti, shuning uchun “Proshivkani yangilash” oʻz ogohlantirishini koʻrsatmaydi. USB fleshkadagi joy tekshiruvi {needed} dan kam boʻlsa ogohlantiradi."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Proshivka yangilagichi Xavfsiz yuklash yangilanishi sigʻmasligini aytmoqda: unga {needed} kerak, mavjud esa {free}. Shuning uchun “Proshivkani yangilash” mana bu ogohlantirishni koʻrsatadi:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Ishga tushirish boʻlimi bu yerda ulanmagan, shuning uchun uni oʻlchab boʻlmaydi."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Ushbu kompyuter proshivkasi xotirasida qancha joy borligini aytmaydi, shuning uchun oʻlchaydigan narsa yoʻq. Joy tekshiruvi va “Proshivkani yangilash” ham u uchun raqam koʻrsatmaydi."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Ushbu ishga tushirish jurnalida muvaffaqiyatsiz avtomatik qulfdan chiqarish koʻrinmaydi (yoki uni oʻqib boʻlmaydi)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Ushbu ishga tushirish jurnalida disk paroli kerak boʻlgani koʻrinadi."

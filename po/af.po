@@ -473,12 +473,8 @@ msgstr "Administrateur: nee."
 msgid "Administrator: yes."
 msgstr "Administrateur: ja."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Ná 'n BIOS-bywerking kan dit weer vra vir die skyfwagwoord. Skakel dit hier "
-"weer aan."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Ná 'n BIOS- of firmware-bywerking kan dit weer vir die skyfwagwoord vra. Nadat jy aangemeld het, klik Stel dit weer op."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5830,14 +5826,8 @@ msgstr ""
 "\"Ontsluit skyf outomaties\" is af. Vanaf u volgende opstart sal die rekenaar"
 " weer die skyfwagwoord vra."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"\"Ontsluit skyf outomaties\" is aan. Ná sommige firmware-bywerkings vra die "
-"rekenaar een keer om die skyfwagwoord. Skakel dan \"Ontsluit skyf "
-"outomaties\" weer aan in Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Ontsluit skyf outomaties is aan. Ná sommige firmware-bywerkings vra die rekenaar by die volgende aanskakeling vir die skyfwagwoord. Wheelhouse bied dan aan om outomatiese ontsluiting weer op te stel."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9106,3 +9096,174 @@ msgstr "'n Instelling verander wanneer jy sy glyer loslaat of daarop klik. Daar 
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control se skuifbalkies en knoppies werk weer"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Outomatiese skyfontsluiting het nie met hierdie aanskakeling gewerk nie, daarom is die skyfwagwoord gevra. Dit gebeur ná 'n firmware-sekuriteitsbywerking, of 'n verandering aan die Secure Boot-instellings in die BIOS.\n"
+"\n"
+"Stel dit weer op? Dit het jou skyfwagwoord een keer nodig."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Outomatiese skyfontsluiting het opgehou werk"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Herbegin voor die installasie in die BIOS (dikwels F2, F10, F12, Del of Esc net ná aanskakeling). Kies in die Secure Boot-instellings die opsie wat die fabriekssleutels herstel: Restore Factory Keys, Restore Secure Boot to Factory Settings of Reset All Keys, afhangend van die vervaardiger. As daar 'n opsie is om Microsoft se derdeparty-sertifikaat toe te laat (Allow Microsoft 3rd Party UEFI CA, of Enable Microsoft UEFI CA), skakel dit aan. Stoor, en begin dan die USB-stokkie weer."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Verwyder. Herbegin die rekenaar, en voer dan Werk firmware by weer uit: die firmware maak die ruimte vry terwyl dit begin."
+
+msgid "Deleting old crash reports."
+msgstr "Ou ongevalverslae word verwyder."
+
+msgid "Firmware storage"
+msgstr "Firmware-bergingsruimte"
+
+msgid "Firmware storage full"
+msgstr "Firmware-bergingsruimte vol"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "As dit sê die firmware-bergingsruimte is te vol, volg die stappe daarvan. Die rekenaar is intussen veilig om te gebruik."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Dit is weer opgestel. Vanaf jou volgende herbegin ontsluit die skyf vanself."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Kyk na die waarskuwings vir vol firmware-bergingsruimte, 'n vol opstartpartisie en skyfontsluiting"
+
+msgid "Set it up again"
+msgstr "Stel dit weer op"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Outomatiese skyfontsluiting word weer opgestel."
+
+msgid "Startup partition"
+msgstr "Opstartpartisie"
+
+msgid "Startup partition nearly full"
+msgstr "Opstartpartisie amper vol"
+
+msgid "Test warning messages"
+msgstr "Toets waarskuwingsboodskappe"
+
+msgid "The startup partition has room for the next update."
+msgstr "Die opstartpartisie het ruimte vir die volgende bywerking."
+
+msgid "The startup partition is nearly full"
+msgstr "Die opstartpartisie is amper vol"
+
+msgid "Those updates won't fit later."
+msgstr "Daardie bywerkings sal later nie pas nie."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Ontsluit skyf outomaties is aan, maak dus eers seker jy ken jou skyfwagwoord: nadat die sleutels verander, vra die rekenaar by die volgende aanskakeling daarvoor. Wheelhouse bied dan aan om outomatiese ontsluiting weer op te stel."
+
+msgid "Warning"
+msgstr "Waarskuwing"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Jou rekenaar se firmware-bergingsruimte bevat ongevalverslae wat 'n Linux-stelsel agtergelaat het. Dit is veilig om dit te verwyder en dit kan genoeg ruimte maak. Het jou wagwoord nodig."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware firmware-berging efivarfs nvram secure boot opstartpartisie tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Maak ruimte vir opstartlêers en Secure Boot-bywerkings"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Die opstartpartisie hou die stelsel se kerne. Dit het {free} vry, minder as wat een nuwe weergawe nodig het ({needed}). 'n Bywerking moet dan die vorige weergawe wat vir Maak die laaste bywerking ongedaan gehou word, laat vaar om plek te maak, en latere bywerkings kan ophou installeer.\n"
+"\n"
+"Dit is {size} op hierdie rekenaar. As jy vanaf 'n nuwer EvenKeelOS-USB-stokkie installeer, word dit 2 GB, wat dit vir goed regmaak; maak 'n rugsteun van jou lêers voordat jy herinstalleer. Jou lêers en toepassings is veilig tot dan.\n"
+"\n"
+"Sê vir jou helper."
+
+msgid "It has less room than one new version needs."
+msgstr "Dit het minder ruimte as wat een nuwe weergawe nodig het."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Jou rekenaar se firmware-bergingsruimte is te vol vir 'n Secure Boot-sekuriteitsbywerking: dit het {free} vry, en die bywerking het {needed} nodig. Dit is 'n beperking van die rekenaar se eie skyfie, nie van EvenKeelOS nie, en die rekenaar is veilig om te gebruik.\n"
+"\n"
+"Om ruimte te maak:\n"
+"1. Herbegin na BIOS-instellings (Skyf en opstart in Wheelhouse).\n"
+"2. Kies in die Secure Boot-instellings die opsie wat die fabriekssleutels herstel: Restore Factory Keys, Restore Secure Boot to Factory Settings of Reset All Keys, afhangend van die vervaardiger.\n"
+"3. As daar 'n opsie is om Microsoft se derdeparty-sertifikaat toe te laat (Allow Microsoft 3rd Party UEFI CA, of Enable Microsoft UEFI CA), skakel dit aan. Daarsonder kan EvenKeelOS nie begin terwyl Secure Boot aan is nie.\n"
+"4. Stoor en sluit af, en voer dan Werk firmware by weer uit.\n"
+"\n"
+"As dit daarna steeds te vol is, is 'n BIOS-bywerking van die rekenaar se vervaardiger die volgende stap."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} vry. Secure Boot-sekuriteitsbywerkings het {needed} nodig."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Nou gemeet: outomatiese ontsluiting van die skyf is af."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Nou gemeet: outomatiese ontsluiting van die skyf is aan."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Nou gemeet: die opstartpartisie is {size}, met {free} vry. Een nuwe weergawe (hierdie kern en sy opstartlêers) neem {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Nou gemeet: {free} kB vry in die firmware-bergingsruimte."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Kies 'n waarskuwing om hierdie rekenaar se werklike metings en die waarskuwing daarmee te sien. Niks op die rekenaar verander nie."
+
+msgid "So the question doesn't show at login."
+msgstr "Sodat die vraag nie by aanmelding verskyn nie."
+
+msgid "So this question shows at your next login:"
+msgstr "Sodat hierdie vraag by die volgende aanmelding verskyn:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Toets: werklike metings van hierdie rekenaar. Niks is verander nie."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Dis genoeg, so Oorsig wys nie sy waarskuwing nie."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Dis minder, so Oorsig wys hierdie waarskuwing:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Die firmware-bywerker hou geen bywerking weens ruimte terug nie, so Werk firmware by wys nie sy waarskuwing nie. Die pastoets op die USB-stokkie waarsku onder {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Die firmware-bywerker sê 'n Secure Boot-bywerking pas nie: dit het {needed} nodig en daar is {free}. So Werk firmware by wys hierdie waarskuwing:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Die opstartpartisie is nie hier gemonteer nie, so dit kan nie gemeet word nie."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Hierdie rekenaar se firmware sê nie hoeveel ruimte sy bergingsruimte het nie, so daar is niks om te meet nie. Die pastoets en Werk firmware by wys ook nie 'n getal daarvoor nie."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Hierdie opstart se logboek wys geen mislukte outomatiese ontsluiting nie (of dit kan nie gelees word nie)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Hierdie opstart se logboek wys dat die skyfwagwoord nodig was."

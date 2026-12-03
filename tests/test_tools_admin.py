@@ -1,10 +1,12 @@
+import io
 import pytest
 
 import evenkeel_os_ui
 
 admin = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-tools-admin", "tools_admin")
 HANDLERS = ("updates", "disk_unlock_check", "disk_unlock", "test_rollback_clear", "test_rollback", "keep_update",
-            "firewall", "firewall_default", "sharing_command", "let_in_command", "webcam_control")
+            "firewall", "firewall_default", "sharing_command", "let_in_command", "webcam_control",
+            "delete_crash_reports")
 
 
 @pytest.fixture
@@ -31,6 +33,7 @@ def stopped(argv, capsys):
     (["test-rollback", "clear"], ("test_rollback_clear",)),
     (["test-rollback", "quick"], ("test_rollback", "quick")),
     (["keep-update"], ("keep_update",)),
+    (["crash-reports", "delete"], ("delete_crash_reports",)),
     (["firewall", "ssh", "on"], ("firewall", "ssh", "on")),
     (["firewall", "default"], ("firewall_default",)),
     (["sharing", "on"], ("sharing_command", ["on"])),
@@ -115,3 +118,42 @@ def test_webcam_control_off_that_cant_remove_says_so(policies, monkeypatch, refu
         raise PermissionError("read-only")
     monkeypatch.setattr(admin.webcam, "remove", stuck)
     assert refused(admin.webcam_control, "off") == "Brave's or Chrome's settings folder didn't take the change."
+
+
+def test_crash_reports_are_deleted_after_their_flag_is_taken_off(commands, monkeypatch, tmp_path, capsys):
+    reports = [tmp_path / "dump-type0-1-1-1-C-guid", tmp_path / "dump-type0-2-1-1-C-guid"]
+    for r in reports:
+        r.write_text("")
+    monkeypatch.setattr(admin.bootspace, "crash_reports", lambda: [r for r in reports if r.exists()])
+    commands.answer("/usr/bin/chattr", "-i")
+    admin.delete_crash_reports()
+    assert commands.ran == [["/usr/bin/chattr", "-i", str(r)] for r in reports]
+    assert not any(r.exists() for r in reports)
+    assert capsys.readouterr().out == "deleted\n"
+
+
+def test_crash_reports_left_behind_fail(commands, monkeypatch, tmp_path, capsys):
+    stuck = tmp_path / "missing" / "dump-type0-1-1-1-C-guid"
+    monkeypatch.setattr(admin.bootspace, "crash_reports", lambda: [stuck])
+    commands.answer("/usr/bin/chattr", "-i")
+    with pytest.raises(SystemExit) as stop:
+        admin.delete_crash_reports()
+    assert stop.value.code == 1
+    shown = capsys.readouterr()
+    assert shown.err.startswith("dump-type0-1-1-1-C-guid: ")
+    assert shown.out == "Some crash reports couldn't be deleted.\n"
+
+
+def test_setting_up_disk_unlock_notes_it_for_this_start(commands, monkeypatch, tmp_path, capsys):
+    note = tmp_path / "run" / "disk-unlock-set-up"
+    monkeypatch.setattr(admin.health, "UNLOCK_SET_UP_NOW", str(note))
+    monkeypatch.setattr(admin.health, "has_tpm", lambda: True)
+    monkeypatch.setattr(admin, "disk", lambda: "/dev/nvme0n1p3")
+    monkeypatch.setattr(admin, "tpm_enrolled", lambda dev: True)
+    monkeypatch.setattr(admin, "mark", lambda on: None)
+    monkeypatch.setattr(admin.sys, "stdin", io.StringIO("secret"))
+    commands.answer("/usr/sbin/cryptsetup")
+    commands.answer("/usr/bin/systemd-cryptenroll")
+    admin.disk_unlock("on")
+    assert note.exists()
+    assert capsys.readouterr().out == "done\n"

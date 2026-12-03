@@ -465,12 +465,8 @@ msgstr "مدیر: خیر."
 msgid "Administrator: yes."
 msgstr "مدیر: بله."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"پس از به‌روزرسانی BIOS، ممکن است دوباره گذرواژهٔ دیسک را بخواهد. آن را دوباره"
-" اینجا روشن کنید."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "پس از به‌روزرسانی BIOS یا ثابت‌افزار، ممکن است دوباره گذرواژهٔ دیسک را بخواهد. پس از ورود به سامانه، روی «دوباره راه‌اندازی کنید» کلیک کنید."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5740,14 +5736,8 @@ msgstr ""
 "«بازگشایی خودکار قفل دیسک» خاموش است. از راه‌اندازی بعدی، رایانه دوباره "
 "گذرواژهٔ دیسک را می‌خواهد."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"«بازگشایی خودکار قفل دیسک» روشن است. پس از برخی به‌روزرسانی‌های ثابت‌افزار، "
-"رایانه یک بار گذرواژهٔ دیسک را می‌خواهد. آنگاه «بازگشایی خودکار قفل دیسک» را "
-"در Wheelhouse دوباره روشن کنید."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«بازگشایی خودکار قفل دیسک» روشن است. پس از برخی به‌روزرسانی‌های ثابت‌افزار، رایانه در راه‌اندازی بعدی گذرواژهٔ دیسک را می‌خواهد. سپس Wheelhouse پیشنهاد می‌کند بازگشایی خودکار را دوباره راه‌اندازی کنید."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8950,3 +8940,174 @@ msgstr "هر تنظیم وقتی لغزنده‌اش را رها کنید یا �
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "لغزنده‌ها و دکمه‌های Webcam Control دوباره کار می‌کنند"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"بازگشایی خودکار قفل دیسک در این راه‌اندازی کار نکرد و به همین دلیل گذرواژهٔ دیسک پرسیده شد. این اتفاق پس از یک به‌روزرسانی امنیتی ثابت‌افزار یا تغییر در تنظیمات Secure Boot در BIOS می‌افتد.\n"
+"\n"
+"دوباره راه‌اندازی شود؟ فقط یک بار به گذرواژهٔ دیسک شما نیاز دارد."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "بازگشایی خودکار قفل دیسک از کار افتاد"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "پیش از نصب، رایانه را دوباره راه‌اندازی کنید و وارد BIOS شوید (اغلب با F2، F10، F12، Del یا Esc بلافاصله پس از روشن کردن). در تنظیمات Secure Boot گزینه‌ای را انتخاب کنید که کلیدهای کارخانه را بازیابی می‌کند: Restore Factory Keys، Restore Secure Boot to Factory Settings یا Reset All Keys، بسته به سازنده. اگر گزینه‌ای برای مجاز کردن گواهی شخص ثالث Microsoft وجود دارد (Allow Microsoft 3rd Party UEFI CA یا Enable Microsoft UEFI CA)، آن را روشن کنید. ذخیره کنید و سپس حافظهٔ USB را دوباره راه‌اندازی کنید."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "حذف شد. رایانه را دوباره راه‌اندازی کنید و سپس دوباره «به‌روزرسانی ثابت‌افزار» را اجرا کنید: ثابت‌افزار هنگام راه‌اندازی جا را آزاد می‌کند."
+
+msgid "Deleting old crash reports."
+msgstr "در حال حذف گزارش‌های خرابی قدیمی."
+
+msgid "Firmware storage"
+msgstr "حافظهٔ ثابت‌افزار"
+
+msgid "Firmware storage full"
+msgstr "حافظهٔ ثابت‌افزار پر است"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "اگر نوشته شد که حافظهٔ ثابت‌افزار بیش از حد پر است، مراحل آن را دنبال کنید. در این مدت می‌توانید با خیال راحت از رایانه استفاده کنید."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "دوباره راه‌اندازی شد. از راه‌اندازی بعدی، دیسک خودش باز می‌شود."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "هشدارهای پر بودن حافظهٔ ثابت‌افزار، پر بودن پارتیشن راه‌اندازی و بازگشایی قفل دیسک را ببینید"
+
+msgid "Set it up again"
+msgstr "دوباره راه‌اندازی کنید"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "در حال راه‌اندازی دوبارهٔ بازگشایی خودکار قفل دیسک."
+
+msgid "Startup partition"
+msgstr "پارتیشن راه‌اندازی"
+
+msgid "Startup partition nearly full"
+msgstr "پارتیشن راه‌اندازی تقریباً پر است"
+
+msgid "Test warning messages"
+msgstr "آزمون پیام‌های هشدار"
+
+msgid "The startup partition has room for the next update."
+msgstr "پارتیشن راه‌اندازی برای به‌روزرسانی بعدی جا دارد."
+
+msgid "The startup partition is nearly full"
+msgstr "پارتیشن راه‌اندازی تقریباً پر است"
+
+msgid "Those updates won't fit later."
+msgstr "آن به‌روزرسانی‌ها بعدها جا نمی‌شوند."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«بازگشایی خودکار قفل دیسک» روشن است، پس نخست مطمئن شوید گذرواژهٔ دیسک را می‌دانید: پس از تغییر کلیدها، رایانه در راه‌اندازی بعدی آن را می‌خواهد. سپس Wheelhouse پیشنهاد می‌کند بازگشایی خودکار را دوباره راه‌اندازی کنید."
+
+msgid "Warning"
+msgstr "هشدار"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "حافظهٔ ثابت‌افزار رایانهٔ شما گزارش‌های خرابی‌ای دارد که یک سامانهٔ Linux به جا گذاشته است. حذف آن‌ها بی‌خطر است و ممکن است جای کافی آزاد کند. به گذرواژهٔ شما نیاز دارد."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "ثابت‌افزار حافظه firmware efivarfs nvram secure boot پارتیشن راه‌اندازی tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "آزاد کردن جا برای پرونده‌های راه‌اندازی و به‌روزرسانی‌های Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"پارتیشن راه‌اندازی هسته‌های سامانه را نگه می‌دارد. {free} جای خالی دارد، که از مقدار موردنیاز یک نسخهٔ جدید ({needed}) کمتر است. در آن صورت یک به‌روزرسانی باید برای باز کردن جا، نسخهٔ قبلی را که برای «برگرداندن آخرین به‌روزرسانی» نگه داشته می‌شود کنار بگذارد، و ممکن است به‌روزرسانی‌های بعدی دیگر نصب نشوند.\n"
+"\n"
+"اندازهٔ آن در این رایانه {size} است. نصب از یک حافظهٔ USB جدیدتر EvenKeelOS آن را ۲ گیگابایت می‌کند و این مشکل را برای همیشه حل می‌کند؛ پیش از نصب دوباره از پرونده‌های خود نسخهٔ پشتیبان بگیرید. تا آن زمان پرونده‌ها و برنامه‌های شما در امان هستند.\n"
+"\n"
+"به کمک‌کنندهٔ خود بگویید."
+
+msgid "It has less room than one new version needs."
+msgstr "جای آن از مقدار موردنیاز یک نسخهٔ جدید کمتر است."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"حافظهٔ ثابت‌افزار رایانهٔ شما برای یک به‌روزرسانی امنیتی Secure Boot بیش از حد پر است: {free} جای خالی دارد و به‌روزرسانی به {needed} نیاز دارد. این محدودیت خود تراشهٔ رایانه است، نه EvenKeelOS، و می‌توانید با خیال راحت از رایانه استفاده کنید.\n"
+"\n"
+"برای آزاد کردن جا:\n"
+"1. رایانه را دوباره راه‌اندازی کنید و وارد تنظیمات BIOS شوید («دیسک و راه‌اندازی» در Wheelhouse).\n"
+"2. در تنظیمات Secure Boot گزینه‌ای را انتخاب کنید که کلیدهای کارخانه را بازیابی می‌کند: Restore Factory Keys، Restore Secure Boot to Factory Settings یا Reset All Keys، بسته به سازنده.\n"
+"3. اگر گزینه‌ای برای مجاز کردن گواهی شخص ثالث Microsoft وجود دارد (Allow Microsoft 3rd Party UEFI CA یا Enable Microsoft UEFI CA)، آن را روشن کنید. بدون آن، EvenKeelOS تا وقتی Secure Boot روشن است راه‌اندازی نمی‌شود.\n"
+"4. ذخیره کنید و خارج شوید، سپس دوباره «به‌روزرسانی ثابت‌افزار» را اجرا کنید.\n"
+"\n"
+"اگر پس از آن هنوز بیش از حد پر بود، گام بعدی به‌روزرسانی BIOS از سازندهٔ رایانه است."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} جای خالی. به‌روزرسانی‌های امنیتی Secure Boot به {needed} نیاز دارند."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "اندازه‌گیری هم‌اکنون: بازگشایی خودکار قفل دیسک خاموش است."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "اندازه‌گیری هم‌اکنون: بازگشایی خودکار قفل دیسک روشن است."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "اندازه‌گیری هم‌اکنون: پارتیشن راه‌اندازی {size} است و {free} از آن آزاد است. یک نسخهٔ جدید (این هسته و پرونده‌های راه‌اندازی‌اش) {needed} جا می‌گیرد."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "اندازه‌گیری هم‌اکنون: {free} kB در حافظهٔ ثابت‌افزار آزاد است."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "یک هشدار را انتخاب کنید تا اندازه‌گیری‌های واقعی این رایانه و هشدار را همراه آن‌ها ببینید. چیزی در رایانه تغییر نمی‌کند."
+
+msgid "So the question doesn't show at login."
+msgstr "تا پرسش هنگام ورود نمایش داده نشود."
+
+msgid "So this question shows at your next login:"
+msgstr "تا این پرسش در ورود بعدی شما نمایش داده شود:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "آزمون: اندازه‌گیری‌های واقعی از این رایانه. چیزی تغییر نکرد."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "این کافی است، بنابراین نمای کلّی هشدار خود را نمایش نمی‌دهد."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "این کمتر است، بنابراین نمای کلّی این هشدار را نمایش می‌دهد:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "به‌روزرسان ثابت‌افزار هیچ به‌روزرسانی را به‌دلیل کمبود جا نگه نداشته است، بنابراین به‌روزرسانی ثابت‌افزار هشدار خود را نمایش نمی‌دهد. بررسی جا روی فلش USB برای کمتر از {needed} هشدار می‌دهد."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "به‌روزرسان ثابت‌افزار می‌گوید یک به‌روزرسانی راه‌اندازی امن جا نمی‌شود: به {needed} نیاز دارد و {free} موجود است. بنابراین به‌روزرسانی ثابت‌افزار این هشدار را نمایش می‌دهد:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "پارتیشن راه‌اندازی اینجا سوار نشده است، بنابراین نمی‌توان آن را اندازه گرفت."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "ثابت‌افزار این رایانه نمی‌گوید حافظه‌اش چقدر جا دارد، بنابراین چیزی برای اندازه‌گیری نیست. بررسی جا و به‌روزرسانی ثابت‌افزار هم برای آن عددی نشان نمی‌دهند."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "گزارش این راه‌اندازی هیچ بازگشایی خودکار ناموفقی را نشان نمی‌دهد (یا خوانده نمی‌شود)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "گزارش این راه‌اندازی نشان می‌دهد گذرواژهٔ دیسک لازم بوده است."

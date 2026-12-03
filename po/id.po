@@ -471,12 +471,8 @@ msgstr "Administrator: tidak."
 msgid "Administrator: yes."
 msgstr "Administrator: ya."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Setelah pembaruan BIOS, sistem mungkin meminta kata sandi disk sekali lagi. "
-"Aktifkan lagi di sini."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Setelah pembaruan BIOS atau firmware, komputer mungkin meminta kata sandi disk lagi. Setelah Anda masuk, klik Siapkan lagi."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5827,14 +5823,8 @@ msgstr ""
 "Buka kunci disk secara otomatis dinonaktifkan. Mulai penyalaan berikutnya, "
 "komputer akan meminta kata sandi disk lagi."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Buka kunci disk secara otomatis aktif. Setelah beberapa pembaruan firmware, "
-"komputer akan meminta kata sandi disk sekali. Lalu aktifkan lagi Buka kunci "
-"disk secara otomatis di Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Buka kunci disk secara otomatis aktif. Setelah beberapa pembaruan firmware, komputer meminta kata sandi disk saat penyalaan berikutnya. Wheelhouse lalu menawarkan untuk menyiapkan buka kunci otomatis lagi."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9057,3 +9047,174 @@ msgstr "Pengaturan berubah saat Anda melepas penggesernya atau mengkliknya. Tida
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Penggeser dan tombol Webcam Control berfungsi lagi"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Buka kunci disk otomatis tidak berhasil saat penyalaan ini, jadi kata sandi disk diminta. Hal itu terjadi setelah pembaruan keamanan firmware, atau perubahan pengaturan Secure Boot di BIOS.\n"
+"\n"
+"Siapkan lagi? Ini memerlukan kata sandi disk Anda satu kali."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Buka kunci disk otomatis berhenti berfungsi"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Sebelum memasang, mulai ulang ke BIOS (biasanya dengan F2, F10, F12, Del, atau Esc tepat setelah komputer dinyalakan). Di pengaturan Secure Boot, pilih opsi yang memulihkan kunci pabrik: Restore Factory Keys, Restore Secure Boot to Factory Settings, atau Reset All Keys, tergantung pembuatnya. Jika ada opsi untuk mengizinkan sertifikat pihak ketiga Microsoft (Allow Microsoft 3rd Party UEFI CA, atau Enable Microsoft UEFI CA), aktifkan. Simpan, lalu mulai lagi dari stik USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Sudah dihapus. Mulai ulang komputer, lalu jalankan Perbarui firmware lagi: firmware membebaskan ruang saat komputer menyala."
+
+msgid "Deleting old crash reports."
+msgstr "Menghapus laporan kerusakan lama."
+
+msgid "Firmware storage"
+msgstr "Penyimpanan firmware"
+
+msgid "Firmware storage full"
+msgstr "Penyimpanan firmware penuh"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Jika disebutkan bahwa penyimpanan firmware terlalu penuh, ikuti langkah-langkahnya. Sementara itu komputer aman digunakan."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Sudah disiapkan lagi. Mulai dari restart berikutnya, disk terbuka kuncinya sendiri."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Lihat peringatan untuk penyimpanan firmware penuh, partisi penyalaan penuh, dan buka kunci disk"
+
+msgid "Set it up again"
+msgstr "Siapkan lagi"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Menyiapkan lagi buka kunci disk otomatis."
+
+msgid "Startup partition"
+msgstr "Partisi penyalaan"
+
+msgid "Startup partition nearly full"
+msgstr "Partisi penyalaan hampir penuh"
+
+msgid "Test warning messages"
+msgstr "Uji pesan peringatan"
+
+msgid "The startup partition has room for the next update."
+msgstr "Partisi penyalaan masih punya ruang untuk pembaruan berikutnya."
+
+msgid "The startup partition is nearly full"
+msgstr "Partisi penyalaan hampir penuh"
+
+msgid "Those updates won't fit later."
+msgstr "Pembaruan itu nanti tidak akan muat."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Buka kunci disk secara otomatis aktif, jadi pastikan Anda tahu kata sandi disk lebih dulu: setelah kunci berubah, komputer memintanya saat penyalaan berikutnya. Wheelhouse lalu menawarkan untuk menyiapkan buka kunci otomatis lagi."
+
+msgid "Warning"
+msgstr "Peringatan"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Penyimpanan firmware komputer Anda berisi laporan kerusakan yang ditinggalkan sistem Linux. Menghapusnya aman dan mungkin cukup untuk membuat ruang. Memerlukan kata sandi Anda."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware efivarfs nvram secure boot partisi penyalaan tpm penyimpanan"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Sediakan ruang untuk file penyalaan dan pembaruan Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Partisi penyalaan menyimpan kernel sistem. Ruang kosongnya {free}, kurang dari yang dibutuhkan satu versi baru ({needed}). Pembaruan kemudian harus membuang versi sebelumnya yang disimpan untuk “Urungkan pembaruan terakhir” demi mendapat ruang, dan pembaruan berikutnya mungkin berhenti terpasang.\n"
+"\n"
+"Ukurannya {size} di komputer ini. Memasang dari stik USB EvenKeelOS yang lebih baru membuatnya menjadi 2 GB, dan itu menyelesaikan masalah ini untuk selamanya; cadangkan file Anda sebelum memasang ulang. File dan aplikasi Anda aman sampai saat itu.\n"
+"\n"
+"Beri tahu orang yang membantu Anda."
+
+msgid "It has less room than one new version needs."
+msgstr "Ruangnya lebih sedikit daripada yang dibutuhkan satu versi baru."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Penyimpanan firmware komputer Anda terlalu penuh untuk pembaruan keamanan Secure Boot: sisanya {free}, sedangkan pembaruan membutuhkan {needed}. Itu batas dari chip komputer itu sendiri, bukan dari EvenKeelOS, dan komputer aman digunakan.\n"
+"\n"
+"Untuk membuat ruang:\n"
+"1. Mulai ulang ke pengaturan BIOS (Disk dan penyalaan di Wheelhouse).\n"
+"2. Di pengaturan Secure Boot, pilih opsi yang memulihkan kunci pabrik: Restore Factory Keys, Restore Secure Boot to Factory Settings, atau Reset All Keys, tergantung pembuatnya.\n"
+"3. Jika ada opsi untuk mengizinkan sertifikat pihak ketiga Microsoft (Allow Microsoft 3rd Party UEFI CA, atau Enable Microsoft UEFI CA), aktifkan. Tanpa itu, EvenKeelOS tidak bisa menyala selama Secure Boot aktif.\n"
+"4. Simpan dan keluar, lalu jalankan Perbarui firmware lagi.\n"
+"\n"
+"Jika masih terlalu penuh setelah itu, langkah berikutnya adalah pembaruan BIOS dari pembuat komputer."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} tersisa. Pembaruan keamanan Secure Boot membutuhkan {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Diukur sekarang: buka kunci disk otomatis nonaktif."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Diukur sekarang: buka kunci disk otomatis aktif."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Diukur sekarang: partisi penyalaan berukuran {size}, dengan {free} kosong. Satu versi baru (kernel ini dan berkas penyalaannya) membutuhkan {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Diukur sekarang: {free} kB kosong di penyimpanan firmware."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Pilih peringatan untuk melihat hasil pengukuran nyata komputer ini beserta peringatannya. Tidak ada yang berubah di komputer."
+
+msgid "So the question doesn't show at login."
+msgstr "Agar pertanyaan tidak muncul saat masuk."
+
+msgid "So this question shows at your next login:"
+msgstr "Agar pertanyaan ini muncul saat Anda masuk berikutnya:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Uji: hasil pengukuran nyata dari komputer ini. Tidak ada yang diubah."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Itu cukup, jadi Ikhtisar tidak menampilkan peringatannya."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Itu lebih sedikit, jadi Ikhtisar menampilkan peringatan ini:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Pemutakhir firmware tidak menahan pembaruan apa pun karena ruang, jadi Perbarui firmware tidak menampilkan peringatannya. Pemeriksaan muat pada flashdisk USB memperingatkan di bawah {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Pemutakhir firmware menyatakan pembaruan Secure Boot tidak muat: butuh {needed} dan tersedia {free}. Jadi Perbarui firmware menampilkan peringatan ini:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Partisi penyalaan tidak dipasang di sini, jadi tidak bisa diukur."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Firmware komputer ini tidak menyebutkan berapa banyak ruang penyimpanannya, jadi tidak ada yang bisa diukur. Pemeriksaan muat dan Perbarui firmware juga tidak menampilkan angka untuknya."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Log penyalaan kali ini tidak menunjukkan pembukaan kunci otomatis yang gagal (atau tidak bisa dibaca)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Log penyalaan kali ini menunjukkan kata sandi disk diperlukan."

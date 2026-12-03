@@ -273,6 +273,7 @@ Automatic updates, undoing an update, firmware and certificate alerts.
 1. Firmware is the software built into the computer's own parts, like the BIOS.
 2. Plug the computer in. Open Wheelhouse, Updates, Update firmware.
 3. If updates are listed, click Update and type your password. Some finish while the computer restarts.
+4. If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile.
 
 ### Certificate alerts
 
@@ -350,7 +351,7 @@ Freeing space, the disk password, boot options and BIOS settings.
 1. If you type a disk password every time the computer starts, it can unlock by itself with the computer's security chip.
 2. Open Wheelhouse, Disk and startup, Unlock disk automatically.
 3. Click Turn on, type the disk password once, and restart.
-4. After a BIOS update, it may ask for the disk password again. Turn it on again here.
+4. After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again.
 
 ### Fix screen flicker or a drive that freezes
 

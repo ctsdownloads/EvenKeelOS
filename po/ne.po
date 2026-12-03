@@ -468,12 +468,8 @@ msgstr "प्रशासक: होइन।"
 msgid "Administrator: yes."
 msgstr "प्रशासक: हो।"
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS अपडेटपछि, यसले फेरि डिस्क पासवर्ड माग्न सक्छ। यसलाई यहाँ फेरि चालू "
-"गर्नुहोस्।"
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS वा फर्मवेयर अपडेटपछि, यसले फेरि डिस्क पासवर्ड माग्न सक्छ। लग इन गरेपछि, ‘फेरि सेटअप गर्नुहोस्’ मा क्लिक गर्नुहोस्।"
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5837,14 +5833,8 @@ msgstr ""
 "‘डिस्क स्वतः अनलक गर्नुहोस्’ बन्द छ। तपाईंले अर्को पटक कम्प्युटर सुरु गर्दा, "
 "यसले फेरि डिस्क पासवर्ड माग्ने छ।"
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"‘डिस्क स्वतः अनलक गर्नुहोस्’ चालू छ। केही फर्मवेयर अपडेटहरूपछि, कम्प्युटरले "
-"डिस्क पासवर्ड एक पटक सोध्छ। त्यसपछि Wheelhouse मा ‘डिस्क स्वतः अनलक "
-"गर्नुहोस्’ फेरि चालू गर्नुहोस्।"
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "‘डिस्क स्वतः अनलक गर्नुहोस्’ चालू छ। केही फर्मवेयर अपडेटहरूपछि, कम्प्युटरले अर्को स्टार्टअपमा डिस्क पासवर्ड सोध्छ। त्यसपछि Wheelhouse ले स्वतः अनलक फेरि सेटअप गर्न प्रस्ताव गर्छ।"
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9107,3 +9097,174 @@ msgstr "सेटिङको स्लाइडर छाडेपछि वा
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control का स्लाइडर र बटनहरू फेरि काम गर्छन्"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"यो पटक स्टार्टअप हुँदा डिस्क स्वतः अनलक काम गरेन, त्यसैले डिस्क पासवर्ड सोधियो। फर्मवेयरको सुरक्षा अपडेटपछि वा BIOS मा Secure Boot सेटिङ परिवर्तन गरेपछि यस्तो हुन्छ।\n"
+"\n"
+"फेरि सेटअप गर्ने हो? यसका लागि तपाईंको डिस्क पासवर्ड एक पटक चाहिन्छ।"
+
+msgid "Automatic disk unlock stopped working"
+msgstr "डिस्क स्वतः अनलक काम गर्न छाड्यो"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "इन्स्टल गर्नुअघि, BIOS मा रिस्टार्ट गर्नुहोस् (प्रायः कम्प्युटर खोलेलगत्तै F2, F10, F12, Del वा Esc थिच्नुपर्छ)। यसको Secure Boot सेटिङमा, फ्याक्ट्री कुञ्जीहरू पुनःस्थापना गर्ने विकल्प छान्नुहोस्: निर्माताअनुसार Restore Factory Keys, Restore Secure Boot to Factory Settings वा Reset All Keys। Microsoft को तेस्रो-पक्षको प्रमाणपत्रलाई अनुमति दिने विकल्प भए (Allow Microsoft 3rd Party UEFI CA वा Enable Microsoft UEFI CA), त्यसलाई चालू गर्नुहोस्। सेभ गर्नुहोस्, त्यसपछि USB स्टिकबाट फेरि सुरु गर्नुहोस्।"
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "मेटियो। कम्प्युटर रिस्टार्ट गर्नुहोस्, त्यसपछि ‘फर्मवेयर अपडेट गर्नुहोस्’ फेरि चलाउनुहोस्: फर्मवेयर सुरु हुँदा ठाउँ खाली गर्छ।"
+
+msgid "Deleting old crash reports."
+msgstr "पुराना क्र्यास रिपोर्टहरू मेटाउँदै।"
+
+msgid "Firmware storage"
+msgstr "फर्मवेयर भण्डारण"
+
+msgid "Firmware storage full"
+msgstr "फर्मवेयर भण्डारण भरिएको छ"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "फर्मवेयर भण्डारण धेरै भरिएको छ भनी देखाइयो भने, यसका चरणहरू पालना गर्नुहोस्। त्यतिन्जेल कम्प्युटर प्रयोग गर्न सुरक्षित छ।"
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "फेरि सेटअप भयो। अर्को रिस्टार्टदेखि डिस्क आफैं अनलक हुन्छ।"
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "भरिएको फर्मवेयर भण्डारण, भरिएको स्टार्टअप पार्टिसन र डिस्क अनलकसम्बन्धी चेतावनीहरू हेर्नुहोस्"
+
+msgid "Set it up again"
+msgstr "फेरि सेटअप गर्नुहोस्"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "डिस्क स्वतः अनलक फेरि सेटअप गर्दै।"
+
+msgid "Startup partition"
+msgstr "स्टार्टअप पार्टिसन"
+
+msgid "Startup partition nearly full"
+msgstr "स्टार्टअप पार्टिसन लगभग भरिएको छ"
+
+msgid "Test warning messages"
+msgstr "चेतावनी सन्देशहरू परीक्षण गर्नुहोस्"
+
+msgid "The startup partition has room for the next update."
+msgstr "स्टार्टअप पार्टिसनमा अर्को अपडेटका लागि ठाउँ छ।"
+
+msgid "The startup partition is nearly full"
+msgstr "स्टार्टअप पार्टिसन लगभग भरिएको छ"
+
+msgid "Those updates won't fit later."
+msgstr "ती अपडेटहरू पछि अट्ने छैनन्।"
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "‘डिस्क स्वतः अनलक गर्नुहोस्’ चालू छ, त्यसैले पहिले आफ्नो डिस्क पासवर्ड थाहा छ भनी निश्चित गर्नुहोस्: कुञ्जीहरू परिवर्तन भएपछि कम्प्युटरले अर्को स्टार्टअपमा त्यो सोध्छ। त्यसपछि Wheelhouse ले स्वतः अनलक फेरि सेटअप गर्न प्रस्ताव गर्छ।"
+
+msgid "Warning"
+msgstr "चेतावनी"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "तपाईंको कम्प्युटरको फर्मवेयर भण्डारणमा Linux प्रणालीले छाडेका क्र्यास रिपोर्टहरू छन्। तिनलाई मेटाउनु सुरक्षित छ र पर्याप्त ठाउँ बन्न सक्छ। तपाईंको पासवर्ड चाहिन्छ।"
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "फर्मवेयर firmware efivarfs nvram secure boot स्टार्टअप पार्टिसन tpm भण्डारण"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "स्टार्टअप फाइलहरू र Secure Boot अपडेटहरूका लागि ठाउँ बनाउनुहोस्"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"स्टार्टअप पार्टिसनमा प्रणालीका कर्नेलहरू हुन्छन्। यसमा {free} खाली छ, जुन एउटा नयाँ संस्करणलाई चाहिने ({needed}) भन्दा कम हो। त्यसपछि ठाउँ बनाउन अपडेटले “पछिल्लो अपडेट पूर्ववत गर्नुहोस्” का लागि राखिएको अघिल्लो संस्करण हटाउनुपर्छ, र पछिका अपडेटहरू इन्स्टल हुन छाड्न सक्छन्।\n"
+"\n"
+"यो कम्प्युटरमा यो {size} छ। नयाँ EvenKeelOS USB स्टिकबाट इन्स्टल गर्दा यो 2 GB हुन्छ, जसले यो समस्या सधैंका लागि समाधान गर्छ; पुनः इन्स्टल गर्नुअघि आफ्ना फाइलहरूको ब्याकअप लिनुहोस्। तबसम्म तपाईंका फाइल र एपहरू सुरक्षित छन्।\n"
+"\n"
+"आफ्नो सहयोगीलाई भन्नुहोस्।"
+
+msgid "It has less room than one new version needs."
+msgstr "यसमा एउटा नयाँ संस्करणलाई चाहिने भन्दा कम ठाउँ छ।"
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"तपाईंको कम्प्युटरको फर्मवेयर भण्डारण Secure Boot को सुरक्षा अपडेटका लागि धेरै भरिएको छ: यसमा {free} खाली छ, र अपडेटलाई {needed} चाहिन्छ। त्यो कम्प्युटरकै आफ्नै चिपको सीमा हो, EvenKeelOS को होइन, र कम्प्युटर प्रयोग गर्न सुरक्षित छ।\n"
+"\n"
+"ठाउँ बनाउन:\n"
+"1. BIOS सेटिङहरूमा रिस्टार्ट गर्नुहोस् (Wheelhouse मा डिस्क र स्टार्टअप)।\n"
+"2. Secure Boot सेटिङमा, फ्याक्ट्री कुञ्जीहरू पुनःस्थापना गर्ने विकल्प छान्नुहोस्: निर्माताअनुसार Restore Factory Keys, Restore Secure Boot to Factory Settings वा Reset All Keys।\n"
+"3. Microsoft को तेस्रो-पक्षको प्रमाणपत्रलाई अनुमति दिने विकल्प भए (Allow Microsoft 3rd Party UEFI CA वा Enable Microsoft UEFI CA), त्यसलाई चालू गर्नुहोस्। त्यसबिना Secure Boot चालू हुँदा EvenKeelOS सुरु हुन सक्दैन।\n"
+"4. सेभ गरेर बाहिर निस्कनुहोस्, त्यसपछि ‘फर्मवेयर अपडेट गर्नुहोस्’ फेरि चलाउनुहोस्।\n"
+"\n"
+"त्यसपछि पनि धेरै भरिएको भए, कम्प्युटर निर्माताको BIOS अपडेट अर्को कदम हो।"
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} खाली। Secure Boot सुरक्षा अपडेटहरूलाई {needed} चाहिन्छ।"
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "अहिले मापिएको: स्वचालित डिस्क अनलक बन्द छ।"
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "अहिले मापिएको: स्वचालित डिस्क अनलक चालु छ।"
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "अहिले मापिएको: स्टार्टअप पार्टिसन {size} को छ, जसमा {free} खाली छ। एउटा नयाँ संस्करण (यो कर्नेल र यसका स्टार्टअप फाइल) ले {needed} लिन्छ।"
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "अहिले मापिएको: फर्मवेयर भण्डारणमा {free} kB खाली छ।"
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "एउटा चेतावनी छान्नुहोस् र यो कम्प्युटरको वास्तविक मापन र त्यससँगको चेतावनी हेर्नुहोस्। कम्प्युटरमा केही परिवर्तन हुँदैन।"
+
+msgid "So the question doesn't show at login."
+msgstr "ताकि प्रश्न लगइनमा नदेखियोस्।"
+
+msgid "So this question shows at your next login:"
+msgstr "ताकि यो प्रश्न तपाईंको अर्को लगइनमा देखियोस्:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "परीक्षण: यो कम्प्युटरको वास्तविक मापन। केही परिवर्तन गरिएको छैन।"
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "यो पर्याप्त छ, त्यसैले सारांशले आफ्नो चेतावनी देखाउँदैन।"
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "यो कम छ, त्यसैले सारांशले यो चेतावनी देखाउँछ:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "फर्मवेयर अपडेटरले ठाउँको कारणले कुनै अपडेट रोकेको छैन, त्यसैले फर्मवेयर अपडेट गर्नुहोस्ले आफ्नो चेतावनी देखाउँदैन। USB स्टिकमा ठाउँ जाँचले {needed} भन्दा कम भएमा चेतावनी दिन्छ।"
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "फर्मवेयर अपडेटरले एउटा Secure Boot अपडेट अट्दैन भनेको छ: यसलाई {needed} चाहिन्छ र {free} छ। त्यसैले फर्मवेयर अपडेट गर्नुहोस्ले यो चेतावनी देखाउँछ:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "स्टार्टअप पार्टिसन यहाँ माउन्ट गरिएको छैन, त्यसैले यसलाई मापन गर्न सकिँदैन।"
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "यो कम्प्युटरको फर्मवेयरले यसको भण्डारणमा कति ठाउँ छ भनेर बताउँदैन, त्यसैले मापन गर्ने केही छैन। ठाउँ जाँच र फर्मवेयर अपडेट गर्नुहोस्ले पनि यसका लागि कुनै संख्या देखाउँदैनन्।"
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "यो स्टार्टको लगमा असफल स्वचालित अनलक देखिँदैन (वा त्यो पढ्न सकिँदैन)।"
+
+msgid "This start's log shows the disk password was needed."
+msgstr "यो स्टार्टको लगले डिस्क पासवर्ड चाहिएको थियो भनेर देखाउँछ।"

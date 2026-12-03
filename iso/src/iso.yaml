@@ -8,3 +8,6 @@ grub2:
     - name: "EvenKeelOS Live (basic graphics)"
       linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=EvenKeelOS-Live enforcing=0 rd.live.image nomodeset"
       initrd: "/images/pxeboot/initrd.img"
+    - name: "EvenKeelOS Live (test: full firmware storage)"
+      linux: "/images/pxeboot/vmlinuz quiet rhgb root=live:CDLABEL=EvenKeelOS-Live enforcing=0 rd.live.image evenkeel.test=firmware-full"
+      initrd: "/images/pxeboot/initrd.img"

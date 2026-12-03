@@ -464,11 +464,8 @@ msgstr "ผู้ดูแลระบบ: ไม่ใช่"
 msgid "Administrator: yes."
 msgstr "ผู้ดูแลระบบ: ใช่"
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"หลังจากอัปเดต BIOS ระบบอาจขอรหัสผ่านของดิสก์อีกครั้ง เปิดใช้งานอีกครั้งที่นี่"
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "หลังจากอัปเดต BIOS หรือเฟิร์มแวร์ ระบบอาจขอรหัสผ่านของดิสก์อีกครั้ง หลังจากเข้าสู่ระบบแล้ว ให้คลิก \"ตั้งค่าอีกครั้ง\""
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5693,14 +5690,8 @@ msgstr ""
 "\"ปลดล็อกดิสก์โดยอัตโนมัติ\" ปิดอยู่ ตั้งแต่การเปิดเครื่องครั้งถัดไป "
 "คอมพิวเตอร์จะขอรหัสผ่านของดิสก์อีกครั้ง"
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"\"ปลดล็อกดิสก์โดยอัตโนมัติ\" เปิดอยู่ หลังการอัปเดตเฟิร์มแวร์บางรายการ "
-"คอมพิวเตอร์จะขอรหัสผ่านของดิสก์หนึ่งครั้ง จากนั้นให้เปิด "
-"\"ปลดล็อกดิสก์โดยอัตโนมัติ\" อีกครั้งใน Wheelhouse"
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"ปลดล็อกดิสก์โดยอัตโนมัติ\" เปิดอยู่ หลังการอัปเดตเฟิร์มแวร์บางรายการ คอมพิวเตอร์จะขอรหัสผ่านของดิสก์ในการเริ่มต้นครั้งถัดไป จากนั้น Wheelhouse จะเสนอให้ตั้งค่าการปลดล็อกอัตโนมัติอีกครั้ง"
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8930,3 +8921,174 @@ msgstr "การตั้งค่าจะเปลี่ยนเมื่อ
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "แถบเลื่อนและปุ่มของ Webcam Control กลับมาใช้งานได้อีกครั้ง"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"การปลดล็อกดิสก์โดยอัตโนมัติไม่ทำงานในการเริ่มต้นครั้งนี้ จึงมีการขอรหัสผ่านของดิสก์ ซึ่งเกิดขึ้นได้หลังการอัปเดตความปลอดภัยของเฟิร์มแวร์ หรือหลังมีการเปลี่ยนการตั้งค่า Secure Boot ใน BIOS\n"
+"\n"
+"ตั้งค่าอีกครั้งหรือไม่ ต้องใช้รหัสผ่านของดิสก์เพียงครั้งเดียว"
+
+msgid "Automatic disk unlock stopped working"
+msgstr "การปลดล็อกดิสก์โดยอัตโนมัติหยุดทำงาน"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "ก่อนติดตั้ง ให้รีสตาร์ทเข้า BIOS (มักกด F2, F10, F12, Del หรือ Esc ทันทีหลังเปิดเครื่อง) ในการตั้งค่า Secure Boot ให้เลือกตัวเลือกที่คืนค่ากุญแจจากโรงงาน ได้แก่ Restore Factory Keys, Restore Secure Boot to Factory Settings หรือ Reset All Keys ขึ้นอยู่กับผู้ผลิต หากมีตัวเลือกที่อนุญาตใบรับรองของบุคคลที่สามจาก Microsoft (Allow Microsoft 3rd Party UEFI CA หรือ Enable Microsoft UEFI CA) ให้เปิดใช้งาน จากนั้นบันทึก แล้วเริ่มต้นจากแฟลชไดรฟ์ USB อีกครั้ง"
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "ลบแล้ว รีสตาร์ทคอมพิวเตอร์ จากนั้นเรียกใช้ \"อัปเดตเฟิร์มแวร์\" อีกครั้ง เฟิร์มแวร์จะเพิ่มพื้นที่ว่างให้ขณะเริ่มต้นระบบ"
+
+msgid "Deleting old crash reports."
+msgstr "กำลังลบรายงานข้อขัดข้องเก่า"
+
+msgid "Firmware storage"
+msgstr "พื้นที่เก็บข้อมูลเฟิร์มแวร์"
+
+msgid "Firmware storage full"
+msgstr "พื้นที่เก็บข้อมูลเฟิร์มแวร์เต็ม"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "หากระบุว่าพื้นที่เก็บข้อมูลเฟิร์มแวร์เต็มเกินไป ให้ทำตามขั้นตอนที่แสดง ระหว่างนี้ยังใช้คอมพิวเตอร์ได้อย่างปลอดภัย"
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "ตั้งค่าอีกครั้งแล้ว ตั้งแต่การรีสตาร์ทครั้งต่อไป ดิสก์จะปลดล็อกเอง"
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "ดูคำเตือนเกี่ยวกับพื้นที่เก็บข้อมูลเฟิร์มแวร์เต็ม พาร์ติชันเริ่มต้นระบบเต็ม และการปลดล็อกดิสก์"
+
+msgid "Set it up again"
+msgstr "ตั้งค่าอีกครั้ง"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "กำลังตั้งค่าการปลดล็อกดิสก์โดยอัตโนมัติอีกครั้ง"
+
+msgid "Startup partition"
+msgstr "พาร์ติชันเริ่มต้นระบบ"
+
+msgid "Startup partition nearly full"
+msgstr "พาร์ติชันเริ่มต้นระบบเกือบเต็ม"
+
+msgid "Test warning messages"
+msgstr "ทดสอบข้อความเตือน"
+
+msgid "The startup partition has room for the next update."
+msgstr "พาร์ติชันเริ่มต้นระบบมีที่ว่างสำหรับการอัปเดตครั้งถัดไป"
+
+msgid "The startup partition is nearly full"
+msgstr "พาร์ติชันเริ่มต้นระบบเกือบเต็ม"
+
+msgid "Those updates won't fit later."
+msgstr "การอัปเดตเหล่านั้นจะใส่ไม่พอในภายหลัง"
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "\"ปลดล็อกดิสก์โดยอัตโนมัติ\" เปิดอยู่ ดังนั้นโปรดตรวจสอบก่อนว่าคุณทราบรหัสผ่านของดิสก์ เพราะหลังจากกุญแจเปลี่ยน คอมพิวเตอร์จะขอรหัสผ่านนี้ในการเริ่มต้นครั้งถัดไป จากนั้น Wheelhouse จะเสนอให้ตั้งค่าการปลดล็อกอัตโนมัติอีกครั้ง"
+
+msgid "Warning"
+msgstr "คำเตือน"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "พื้นที่เก็บข้อมูลเฟิร์มแวร์ของคอมพิวเตอร์คุณมีรายงานข้อขัดข้องที่ระบบ Linux ทิ้งไว้ การลบรายงานเหล่านี้ปลอดภัยและอาจเพิ่มพื้นที่ว่างได้เพียงพอ ต้องใช้รหัสผ่านของคุณ"
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "เฟิร์มแวร์ พื้นที่เก็บข้อมูล firmware efivarfs nvram secure boot พาร์ติชันเริ่มต้นระบบ tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "เพิ่มพื้นที่ว่างสำหรับไฟล์เริ่มต้นระบบและการอัปเดต Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"พาร์ติชันเริ่มต้นระบบเก็บเคอร์เนลของระบบ ตอนนี้ว่างอยู่ {free} ซึ่งน้อยกว่าที่เวอร์ชันใหม่หนึ่งเวอร์ชันต้องการ ({needed}) จากนั้นการอัปเดตต้องลบเวอร์ชันก่อนหน้าที่เก็บไว้สำหรับ “เลิกทำการอัปเดตล่าสุด” เพื่อเว้นที่ว่าง และการอัปเดตครั้งต่อไปอาจหยุดติดตั้ง\n"
+"\n"
+"บนคอมพิวเตอร์เครื่องนี้พาร์ติชันมีขนาด {size} การติดตั้งจากแฟลชไดรฟ์ USB ของ EvenKeelOS เวอร์ชันใหม่กว่าจะทำให้ขนาดเป็น 2 GB ซึ่งแก้ปัญหานี้ได้ถาวร ควรสำรองไฟล์ของคุณก่อนติดตั้งใหม่ ไฟล์และแอปของคุณปลอดภัยจนกว่าจะถึงตอนนั้น\n"
+"\n"
+"บอกผู้ช่วยของคุณ"
+
+msgid "It has less room than one new version needs."
+msgstr "มีพื้นที่น้อยกว่าที่เวอร์ชันใหม่หนึ่งเวอร์ชันต้องการ"
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"พื้นที่เก็บข้อมูลเฟิร์มแวร์ของคอมพิวเตอร์คุณเต็มเกินไปสำหรับการอัปเดตความปลอดภัยของ Secure Boot: ว่างอยู่ {free} แต่การอัปเดตต้องใช้ {needed} นี่เป็นข้อจำกัดของชิปในคอมพิวเตอร์เอง ไม่ใช่ของ EvenKeelOS และใช้คอมพิวเตอร์ได้อย่างปลอดภัย\n"
+"\n"
+"วิธีเพิ่มพื้นที่ว่าง:\n"
+"1. รีสตาร์ทเข้าสู่การตั้งค่า BIOS (\"ดิสก์และการเริ่มต้นระบบ\" ใน Wheelhouse)\n"
+"2. ในการตั้งค่า Secure Boot ให้เลือกตัวเลือกที่คืนค่ากุญแจจากโรงงาน ได้แก่ Restore Factory Keys, Restore Secure Boot to Factory Settings หรือ Reset All Keys ขึ้นอยู่กับผู้ผลิต\n"
+"3. หากมีตัวเลือกที่อนุญาตใบรับรองของบุคคลที่สามจาก Microsoft (Allow Microsoft 3rd Party UEFI CA หรือ Enable Microsoft UEFI CA) ให้เปิดใช้งาน หากไม่เปิด EvenKeelOS จะเริ่มทำงานไม่ได้ขณะที่ Secure Boot เปิดอยู่\n"
+"4. บันทึกและออก แล้วเรียกใช้ \"อัปเดตเฟิร์มแวร์\" อีกครั้ง\n"
+"\n"
+"หากหลังจากนั้นยังเต็มเกินไป ขั้นตอนถัดไปคือการอัปเดต BIOS จากผู้ผลิตคอมพิวเตอร์"
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "ว่าง {free} การอัปเดตความปลอดภัยของ Secure Boot ต้องใช้ {needed}"
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "วัดได้ตอนนี้: การปลดล็อกดิสก์อัตโนมัติปิดอยู่"
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "วัดได้ตอนนี้: การปลดล็อกดิสก์อัตโนมัติเปิดอยู่"
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "วัดได้ตอนนี้: พาร์ติชันเริ่มต้นระบบมีขนาด {size} และว่าง {free} เวอร์ชันใหม่หนึ่งเวอร์ชัน (เคอร์เนลนี้และไฟล์เริ่มต้นระบบของมัน) ใช้ {needed}"
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "วัดได้ตอนนี้: พื้นที่เก็บข้อมูลเฟิร์มแวร์ว่าง {free} kB"
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "เลือกคำเตือนเพื่อดูค่าที่วัดได้จริงของคอมพิวเตอร์เครื่องนี้และคำเตือนที่มาพร้อมกัน ไม่มีอะไรบนคอมพิวเตอร์เปลี่ยนแปลง"
+
+msgid "So the question doesn't show at login."
+msgstr "เพื่อไม่ให้คำถามแสดงตอนเข้าสู่ระบบ"
+
+msgid "So this question shows at your next login:"
+msgstr "เพื่อให้คำถามนี้แสดงตอนเข้าสู่ระบบครั้งถัดไป:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "ทดสอบ: ค่าที่วัดได้จริงจากคอมพิวเตอร์เครื่องนี้ ไม่มีอะไรถูกเปลี่ยนแปลง"
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "เพียงพอแล้ว ภาพรวมจึงไม่แสดงคำเตือนของตัวเอง"
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "น้อยกว่า ภาพรวมจึงแสดงคำเตือนนี้:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "ตัวอัปเดตเฟิร์มแวร์ไม่ได้ชะลออัปเดตใดไว้เพราะพื้นที่ไม่พอ อัปเดตเฟิร์มแวร์จึงไม่แสดงคำเตือนของตัวเอง การตรวจสอบพื้นที่บนแฟลชไดรฟ์ USB จะเตือนเมื่อน้อยกว่า {needed}"
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "ตัวอัปเดตเฟิร์มแวร์แจ้งว่าการอัปเดต Secure Boot ใส่ไม่พอดี: ต้องใช้ {needed} แต่มี {free} อัปเดตเฟิร์มแวร์จึงแสดงคำเตือนนี้:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "พาร์ติชันเริ่มต้นระบบไม่ได้ต่ออยู่ที่นี่ จึงวัดไม่ได้"
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "เฟิร์มแวร์ของคอมพิวเตอร์เครื่องนี้ไม่ได้บอกว่าที่เก็บข้อมูลมีพื้นที่เท่าไร จึงไม่มีอะไรให้วัด การตรวจสอบพื้นที่และอัปเดตเฟิร์มแวร์ก็ไม่แสดงตัวเลขสำหรับเรื่องนี้เช่นกัน"
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "บันทึกของการเริ่มต้นระบบครั้งนี้ไม่พบการปลดล็อกอัตโนมัติที่ล้มเหลว (หรืออ่านบันทึกไม่ได้)"
+
+msgid "This start's log shows the disk password was needed."
+msgstr "บันทึกของการเริ่มต้นระบบครั้งนี้แสดงว่าต้องใช้รหัสผ่านของดิสก์"

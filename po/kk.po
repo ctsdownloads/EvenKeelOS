@@ -468,12 +468,8 @@ msgstr "Әкімші: жоқ."
 msgid "Administrator: yes."
 msgstr "Әкімші: иә."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS жаңартылғаннан кейін ол диск паролін қайта сұрауы мүмкін. Оны осы жерден"
-" қайта қосыңыз."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS немесе микробағдарлама жаңартылғаннан кейін компьютер диск паролін қайта сұрауы мүмкін. Жүйеге кіргеннен кейін «Қайта реттеу» түймесін басыңыз."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5874,15 +5870,8 @@ msgstr ""
 "«Дискіні автоматты түрде құлыптан шығару» өшірулі. Келесі іске қосудан бастап"
 " компьютер диск паролін қайта сұрайды."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"«Дискіні автоматты түрде құлыптан шығару» қосулы. Кейбір микробағдарлама "
-"жаңартуларынан кейін компьютер диск паролін бір рет сұрайды. Содан кейін "
-"Wheelhouse ішінде «Дискіні автоматты түрде құлыптан шығару» параметрін қайта "
-"қосыңыз."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«Дискіні автоматты түрде құлыптан шығару» қосулы. Кейбір микробағдарлама жаңартуларынан кейін компьютер келесі іске қосуда диск паролін сұрайды. Содан кейін Wheelhouse автоматты құлып ашуды қайта реттеуді ұсынады."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9107,3 +9096,174 @@ msgstr "Параметр жүгірткісін жіберген немесе о
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Webcam Control ішіндегі сырғытпалар мен түймелер қайтадан жұмыс істейді"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Осы жүктеуде дискіні автоматты түрде құлыптан шығару жұмыс істемеді, сондықтан диск паролі сұралды. Бұл микробағдарламаның қауіпсіздік жаңартуынан немесе BIOS ішіндегі Secure Boot параметрлері өзгергеннен кейін болады.\n"
+"\n"
+"Қайта реттейік пе? Ол үшін диск паролі бір рет қажет."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Дискіні автоматты түрде құлыптан шығару жұмысын тоқтатты"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Орнату алдында BIOS-қа қайта іске қосыңыз (қуат қосылған бойда жиі F2, F10, F12, Del немесе Esc басылады). Secure Boot параметрлерінен зауыттық кілттерді қалпына келтіретін опцияны таңдаңыз: өндірушіге байланысты Restore Factory Keys, Restore Secure Boot to Factory Settings немесе Reset All Keys. Microsoft-тың үшінші тарап сертификатына рұқсат беретін опция болса (Allow Microsoft 3rd Party UEFI CA немесе Enable Microsoft UEFI CA), оны қосыңыз. Сақтап, USB флеш-жадын қайта жүктеңіз."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Жойылды. Компьютерді қайта іске қосыңыз, одан кейін «Микробағдарламаны жаңарту» құралын тағы бір рет орындаңыз: орынды микробағдарлама іске қосылу кезінде босатады."
+
+msgid "Deleting old crash reports."
+msgstr "Ескі ақау есептері жойылуда."
+
+msgid "Firmware storage"
+msgstr "Микробағдарлама жады"
+
+msgid "Firmware storage full"
+msgstr "Микробағдарлама жады толы"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Микробағдарлама жады тым толы деп айтылса, оның қадамдарын орындаңыз. Бұл кезде компьютерді қауіпсіз пайдалана беруге болады."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Қайта реттелді. Келесі қайта іске қосудан бастап диск өзі құлыптан шығады."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Толы микробағдарлама жадына, толы жүктеу бөліміне және диск құлпын ашуға қатысты ескертулерді қараңыз"
+
+msgid "Set it up again"
+msgstr "Қайта реттеу"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Дискіні автоматты түрде құлыптан шығару қайта реттелуде."
+
+msgid "Startup partition"
+msgstr "Жүктеу бөлімі"
+
+msgid "Startup partition nearly full"
+msgstr "Жүктеу бөлімі дерлік толы"
+
+msgid "Test warning messages"
+msgstr "Ескерту хабарларын сынау"
+
+msgid "The startup partition has room for the next update."
+msgstr "Жүктеу бөлімінде келесі жаңарту үшін орын бар."
+
+msgid "The startup partition is nearly full"
+msgstr "Жүктеу бөлімі дерлік толы"
+
+msgid "Those updates won't fit later."
+msgstr "Ол жаңартулар кейін сыймайды."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "«Дискіні автоматты түрде құлыптан шығару» қосулы, сондықтан алдымен диск паролін білетініңізге көз жеткізіңіз: кілттер өзгергеннен кейін компьютер келесі іске қосуда оны сұрайды. Содан кейін Wheelhouse автоматты құлып ашуды қайта реттеуді ұсынады."
+
+msgid "Warning"
+msgstr "Ескерту"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Компьютеріңіздің микробағдарлама жадында Linux жүйесі қалдырған ақау есептері бар. Оларды жою қауіпсіз және орын жеткілікті болуы мүмкін. Паролыңыз қажет."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "микробағдарлама firmware efivarfs nvram secure boot жүктеу бөлімі tpm жады"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Жүктеу файлдары мен Secure Boot жаңартулары үшін орын босату"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Жүктеу бөлімінде жүйенің ядролары сақталады. Онда {free} бос, бұл бір жаңа нұсқаға қажет көлемнен ({needed}) аз. Сонда жаңарту орын босату үшін «Соңғы жаңартуды болдырмау» үшін сақталған алдыңғы нұсқаны алып тастауға тиіс, ал кейінгі жаңартулар орнатылмай қалуы мүмкін.\n"
+"\n"
+"Бұл компьютерде ол {size}. EvenKeelOS-тың жаңарақ USB флеш-жадынан орнату оны 2 GB етеді, бұл мәселені біржола шешеді; қайта орнату алдында файлдарыңыздың сақтық көшірмесін жасаңыз. Ол кезге дейін файлдарыңыз бен қолданбаларыңыз қауіпсіз.\n"
+"\n"
+"Көмектесетін адамға айтыңыз."
+
+msgid "It has less room than one new version needs."
+msgstr "Онда бір жаңа нұсқаға қажетті көлемнен аз орын бар."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Компьютеріңіздің микробағдарлама жады Secure Boot қауіпсіздік жаңартуы үшін тым толы: онда {free} бос, ал жаңартуға {needed} қажет. Бұл EvenKeelOS-тың емес, компьютердің өз чипінің шектеуі, ал компьютерді қауіпсіз пайдалана беруге болады.\n"
+"\n"
+"Орын босату үшін:\n"
+"1. BIOS параметрлеріне қайта іске қосыңыз (Wheelhouse ішіндегі «Диск және жүктеу»).\n"
+"2. Secure Boot параметрлерінен зауыттық кілттерді қалпына келтіретін опцияны таңдаңыз: өндірушіге байланысты Restore Factory Keys, Restore Secure Boot to Factory Settings немесе Reset All Keys.\n"
+"3. Microsoft-тың үшінші тарап сертификатына рұқсат беретін опция болса (Allow Microsoft 3rd Party UEFI CA немесе Enable Microsoft UEFI CA), оны қосыңыз. Онсыз Secure Boot қосулы кезде EvenKeelOS іске қосылмайды.\n"
+"4. Сақтап, шығыңыз, содан кейін «Микробағдарламаны жаңарту» құралын қайтадан іске қосыңыз.\n"
+"\n"
+"Одан кейін де тым толы болса, келесі қадам компьютер өндірушісінің BIOS жаңартуы болып табылады."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} бос. Secure Boot қауіпсіздік жаңартуларына {needed} қажет."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Қазір өлшенді: дискіні автоматты түрде құлыптан шығару өшірулі."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Қазір өлшенді: дискіні автоматты түрде құлыптан шығару қосулы."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Қазір өлшенді: жүктеу бөлімі {size}, оның {free} бос. Бір жаңа нұсқа (осы ядро және оның жүктеу файлдары) {needed} алады."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Қазір өлшенді: микробағдарлама жадында {free} kB бос."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Ескертуді таңдап, осы компьютердің нақты өлшемдерін және олармен бірге ескертуді қараңыз. Компьютерде ештеңе өзгермейді."
+
+msgid "So the question doesn't show at login."
+msgstr "Сұрақ кіру кезінде көрсетілмеуі үшін."
+
+msgid "So this question shows at your next login:"
+msgstr "Бұл сұрақ келесі кіргеніңізде көрсетілуі үшін:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Сынақ: осы компьютердің нақты өлшемдері. Ештеңе өзгертілген жоқ."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Бұл жеткілікті, сондықтан «Шолу» өз ескертуін көрсетпейді."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Бұл аз, сондықтан «Шолу» мына ескертуді көрсетеді:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Микробағдарламаны жаңартқыш орын жетпегендіктен ешбір жаңартуды ұстап тұрған жоқ, сондықтан «Микробағдарламаны жаңарту» өз ескертуін көрсетпейді. USB флешкасындағы орынды тексеру {needed} мәнінен азда ескертеді."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Микробағдарламаны жаңартқыш қауіпсіз жүктеу жаңартуының сыймайтынын айтады: оған {needed} қажет, ал {free} бар. Сондықтан «Микробағдарламаны жаңарту» мына ескертуді көрсетеді:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Жүктеу бөлімі мұнда қосылмаған, сондықтан оны өлшеу мүмкін емес."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Осы компьютердің микробағдарламасы оның жадында қанша орын бар екенін айтпайды, сондықтан өлшейтін ештеңе жоқ. Орынды тексеру және «Микробағдарламаны жаңарту» да ол үшін сан көрсетпейді."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Осы жүктеудің журналында сәтсіз автоматты құлыпты ашу көрінбейді (немесе оны оқу мүмкін емес)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Осы жүктеудің журналы диск паролі қажет болғанын көрсетеді."

@@ -486,12 +486,8 @@ msgstr "Administrator: nu."
 msgid "Administrator: yes."
 msgstr "Administrator: da."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"După o actualizare a BIOS-ului, este posibil să ți se ceară din nou parola "
-"discului. Activeaz-o din nou de aici."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "După o actualizare a BIOS-ului sau a firmware-ului, este posibil să ți se ceară din nou parola discului. După ce te conectezi, fă clic pe Configurează din nou."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5898,14 +5894,8 @@ msgstr ""
 "Deblochează discul automat este dezactivat. De la următoarea pornire, "
 "calculatorul cere din nou parola discului."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Deblochează discul automat este activat. După unele actualizări de firmware, "
-"calculatorul cere o dată parola discului. Atunci activează din nou "
-"Deblochează discul automat în Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Deblochează discul automat este activat. După unele actualizări de firmware, calculatorul cere parola discului la următoarea pornire. Wheelhouse îți oferă apoi să configurezi din nou deblocarea automată."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9179,3 +9169,174 @@ msgstr "O setare se schimbă când eliberezi cursorul ei sau când dai clic pe e
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Glisoarele și butoanele din Webcam Control funcționează din nou"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Deblocarea automată a discului nu a funcționat la această pornire, așa că s-a cerut parola discului. Asta se întâmplă după o actualizare de securitate a firmware-ului sau după o modificare a setărilor Secure Boot din BIOS.\n"
+"\n"
+"Să configurezi din nou? Este nevoie o singură dată de parola discului."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Deblocarea automată a discului a încetat să funcționeze"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Înainte de instalare, repornește în BIOS (de obicei cu F2, F10, F12, Del sau Esc imediat după pornire). În setările Secure Boot, alege opțiunea care restaurează cheile din fabrică: Restore Factory Keys, Restore Secure Boot to Factory Settings sau Reset All Keys, în funcție de producător. Dacă există o opțiune care permite certificatul terță parte Microsoft (Allow Microsoft 3rd Party UEFI CA sau Enable Microsoft UEFI CA), activeaz-o. Salvează, apoi pornește din nou de pe stickul USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Șters. Repornește calculatorul, apoi rulează din nou Actualizează firmware-ul: firmware-ul eliberează spațiul în timp ce pornește."
+
+msgid "Deleting old crash reports."
+msgstr "Se șterg rapoartele vechi de blocare."
+
+msgid "Firmware storage"
+msgstr "Memoria firmware-ului"
+
+msgid "Firmware storage full"
+msgstr "Memoria firmware-ului este plină"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Dacă se spune că memoria firmware-ului este prea plină, urmează pașii indicați. Între timp, calculatorul poate fi folosit în siguranță."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Este configurat din nou. De la următoarea repornire, discul se deblochează singur."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Vezi avertismentele pentru memoria firmware-ului plină, partiția de pornire plină și deblocarea discului"
+
+msgid "Set it up again"
+msgstr "Configurează din nou"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Se configurează din nou deblocarea automată a discului."
+
+msgid "Startup partition"
+msgstr "Partiția de pornire"
+
+msgid "Startup partition nearly full"
+msgstr "Partiția de pornire este aproape plină"
+
+msgid "Test warning messages"
+msgstr "Testează mesajele de avertizare"
+
+msgid "The startup partition has room for the next update."
+msgstr "Partiția de pornire are loc pentru următoarea actualizare."
+
+msgid "The startup partition is nearly full"
+msgstr "Partiția de pornire este aproape plină"
+
+msgid "Those updates won't fit later."
+msgstr "Acele actualizări nu vor mai încăpea mai târziu."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Deblochează discul automat este activat, așa că verifică mai întâi dacă știi parola discului: după ce se schimbă cheile, calculatorul o cere la următoarea pornire. Wheelhouse îți oferă apoi să configurezi din nou deblocarea automată."
+
+msgid "Warning"
+msgstr "Avertisment"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Memoria firmware-ului calculatorului tău conține rapoarte de blocare lăsate de un sistem Linux. Ștergerea lor este sigură și poate elibera destul spațiu. Este nevoie de parola ta."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware efivarfs nvram secure boot partiție de pornire tpm memorie"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Fă loc pentru fișierele de pornire și actualizările Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Partiția de pornire conține nucleele sistemului. Are {free} liberi, mai puțin decât are nevoie o versiune nouă ({needed}). O actualizare trebuie atunci să elimine versiunea anterioară păstrată pentru „Anulează ultima actualizare”, ca să facă loc, iar actualizările ulterioare s-ar putea să nu se mai instaleze.\n"
+"\n"
+"Pe acest calculator are {size}. Instalarea de pe un stick USB EvenKeelOS mai nou o face de 2 GB, ceea ce rezolvă problema definitiv; fă o copie de siguranță a fișierelor înainte de reinstalare. Fișierele și aplicațiile tale sunt în siguranță până atunci.\n"
+"\n"
+"Spune-i persoanei care te ajută."
+
+msgid "It has less room than one new version needs."
+msgstr "Are mai puțin spațiu decât are nevoie o versiune nouă."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Memoria firmware-ului calculatorului tău este prea plină pentru o actualizare de securitate Secure Boot: are {free} liberi, iar actualizarea are nevoie de {needed}. Aceasta este o limită a cipului calculatorului însuși, nu a EvenKeelOS, iar calculatorul poate fi folosit în siguranță.\n"
+"\n"
+"Ca să faci loc:\n"
+"1. Repornește în setările BIOS (Disc și pornire în Wheelhouse).\n"
+"2. În setările Secure Boot, alege opțiunea care restaurează cheile din fabrică: Restore Factory Keys, Restore Secure Boot to Factory Settings sau Reset All Keys, în funcție de producător.\n"
+"3. Dacă există o opțiune care permite certificatul terță parte Microsoft (Allow Microsoft 3rd Party UEFI CA sau Enable Microsoft UEFI CA), activeaz-o. Fără ea, EvenKeelOS nu poate porni cât timp Secure Boot este activat.\n"
+"4. Salvează și ieși, apoi rulează din nou Actualizează firmware-ul.\n"
+"\n"
+"Dacă memoria este încă prea plină după aceea, următorul pas este o actualizare de BIOS de la producătorul calculatorului."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} liberi. Actualizările de securitate Secure Boot au nevoie de {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Măsurat acum: deblocarea automată a discului este oprită."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Măsurat acum: deblocarea automată a discului este pornită."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Măsurat acum: partiția de pornire are {size}, din care {free} sunt libere. O versiune nouă (acest nucleu și fișierele lui de pornire) ocupă {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Măsurat acum: {free} kB liberi în memoria firmware-ului."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Alege un avertisment ca să vezi măsurătorile reale ale acestui calculator și avertismentul împreună cu ele. Nimic nu se schimbă pe calculator."
+
+msgid "So the question doesn't show at login."
+msgstr "Ca întrebarea să nu apară la autentificare."
+
+msgid "So this question shows at your next login:"
+msgstr "Ca această întrebare să apară la următoarea ta autentificare:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Test: măsurători reale de la acest calculator. Nimic nu a fost schimbat."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Este suficient, deci Prezentare generală nu arată avertismentul său."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Este mai puțin, deci Prezentare generală arată acest avertisment:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Programul de actualizare a firmware-ului nu reține nicio actualizare din lipsă de spațiu, deci Actualizează firmware-ul nu arată avertismentul său. Verificarea de spațiu pe stickul USB avertizează sub {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Programul de actualizare a firmware-ului spune că o actualizare Secure Boot nu încape: are nevoie de {needed} și sunt {free}. Deci Actualizează firmware-ul arată acest avertisment:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Partiția de pornire nu este montată aici, deci nu poate fi măsurată."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Firmware-ul acestui calculator nu spune cât spațiu are memoria lui, deci nu e nimic de măsurat. Nici verificarea de spațiu, nici Actualizează firmware-ul nu arată vreun număr pentru ea."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Jurnalul acestei porniri nu arată nicio deblocare automată eșuată (sau nu poate fi citit)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Jurnalul acestei porniri arată că a fost nevoie de parola discului."

@@ -22,7 +22,7 @@ terminal, or at login, the same tools still open their own small windows.
 
 | Item | What it does |
 |------|--------------|
-| Status banner | Says **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before a certificate warning |
+| Status banner | Says **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before a certificate warning, and that one before **The startup partition is nearly full** (with **Details**) |
 | Undo the last update | Goes back to the version before the last update |
 | Free up disk space | Removes unused app parts, old update files and container images. Your files aren't touched |
 | Save problem details | Saves recent errors to one file to email your helper |
@@ -34,7 +34,7 @@ terminal, or at login, the same tools still open their own small windows.
 |------|--------------|
 | System Update | Updates now |
 | Automatic updates | Turns daily updates on or off. On is recommended. Shows On, Paused or Off. After an undo it shows the pause, with **Resume now** |
-| Update firmware | Installs BIOS and device firmware updates. Keep it plugged in |
+| Update firmware | Installs BIOS and device firmware updates. Keep it plugged in. When a Secure Boot security update doesn't fit in the computer's firmware storage, it says how to make room. See below |
 | Undo the last update | Goes back to the version before the last update |
 
 While automatic updates are on, VPNs, codecs and apps added to the system are checked every day too.
@@ -337,6 +337,7 @@ doesn't warn about risky settings. Only Wheelhouse does.
 | Save problem details | Saves recent errors to one file to email your helper |
 | Test automatic rollback | Checks that the computer goes back by itself when a new version doesn't start, and that important settings are put back when they're deleted. See below |
 | Certificate alerts | Lists trusted certificates that expired, expire within 30 days, or were removed, with **Remove it** for an expired one you added. Also `evenkeel-os-tools certificates`. See below |
+| Test warning messages | Measures this computer now and shows the readings, then whether the real warning would show; when it would, the warning's text follows, filled in with the readings (without its buttons). **Firmware storage full**: free room in the firmware storage, then a check for updates (as Update firmware does) and whether fwupd holds one back for room, with fwupd's own numbers. **Startup partition nearly full**: `/boot`'s size and free room (counting the room ext4 keeps for root, which updates use) and what this kernel and its startup files take, to one decimal. **Automatic disk unlock stopped working**: whether unlock is on and this start's log shows the disk password was needed. If the firmware gives no number or `/boot` isn't mounted, it says so instead. Nothing changes. Also `evenkeel-os-tools test-messages` |
 | Prefer the terminal? | Shows every tool's command, each with a copy button |
 
 ### Commands
@@ -359,8 +360,31 @@ Desktop layout changes only your own desktop, so it never asks.
 - Needs a disk encrypted at install and a TPM 2.0 chip. Secure Boot should be on.
 - Asks for the disk password once, then a restart. Five wrong passwords lock it
   for an hour.
-- If the disk moves or startup settings change (a BIOS update, Secure Boot off),
-  the disk password is asked again. Turn it back on in Wheelhouse.
+- If the disk moves or startup settings change (a BIOS update, a firmware
+  security update, Secure Boot keys restored or Secure Boot off), the disk
+  password is asked at every start. After you log in, Wheelhouse asks
+  **Set it up again?**, which needs the disk password once; once it's set up
+  again, it doesn't ask again until a start needs the password.
+
+**Full firmware storage.** The computer's firmware keeps Secure Boot's keys and
+lists in a small storage chip of a fixed size. When a Secure Boot security update
+won't fit, **Update firmware** says how much is free and what it needs, with the
+numbers fwupd gives. If an
+earlier Linux system left crash reports there, it offers to delete them (they're
+only crash records; needs your password), then a restart and **Update firmware**
+again. Otherwise it gives the steps: restore the factory Secure Boot keys in the
+BIOS, allow Microsoft's third-party certificate where the BIOS offers it (without
+it EvenKeelOS can't start with Secure Boot on), save, and run it again; if that's
+not enough, a BIOS update from the maker. EvenKeelOS's own kernel doesn't write
+crash reports there.
+
+**Startup partition.** The partition with the kernels (`/boot`) holds about
+268 MB per system version, and up to three during an update. When it has less
+room than one more version, Overview warns with **Details**
+(`evenkeel-os-tools boot-space`): an update then drops the earlier version kept
+for Undo the last update to make room, and later updates may stop installing. New
+installs make it 2 GB; computers installed before that have 1 GB, and
+reinstalling is the fix.
 
 **Undo the last update.** Sets the previous version to start next time (like
 `rpm-ostree rollback`). Versions from the same day show the time too. A

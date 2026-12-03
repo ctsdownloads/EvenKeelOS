@@ -8,12 +8,16 @@ import sys
 from i18n import _, N_
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
+from evenkeel_os_bootspace import FIRMWARE_NEEDED, firmware_free, kb  # noqa: E402
 from evenkeel_os_health import read, secure_boot_on  # noqa: E402
 from evenkeel_os_ui import answer  # noqa: E402
 
 SYS = "/sys"
 PROC = "/proc"
 GOOD, LIMITED, BAD = "good", "limited", "bad"
+# The USB stick's test entry, and the room it pretends the firmware storage has left.
+TEST_FULL = "evenkeel.test=firmware-full"
+PRETEND_FREE = 8 * 1024
 VENDORS = {"0x8086": "Intel", "0x1002": "AMD", "0x10de": "NVIDIA", "0x14e4": "Broadcom", "0x10ec": "Realtek",
            "0x14c3": "MediaTek", "0x168c": "Qualcomm Atheros", "0x17cb": "Qualcomm"}
 BROADCOM = "0x14e4"
@@ -220,6 +224,27 @@ def start_mode():
     return (GOOD, words(N_("Secure Boot")), words(found), words(N_("Secure Boot on or off is fine.")))
 
 
+# Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+FACTORY_KEYS = N_("Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). "
+                  "In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, "
+                  "Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an "
+                  "option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable "
+                  "Microsoft UEFI CA), turn it on. Save, then start the USB stick again.")
+
+
+def firmware_storage():
+    """Room in the firmware's own storage chip for Secure Boot security updates; None when it can't be read."""
+    free = PRETEND_FREE if TEST_FULL in read(f"{PROC}/cmdline").split() else firmware_free()
+    if free is None:
+        return None
+    part = words(N_("Firmware storage"))
+    found = words(N_("{free} kB free. Secure Boot security updates need about {needed} kB."), free=kb(free),
+                  needed=kb(FIRMWARE_NEEDED))
+    if free >= FIRMWARE_NEEDED:
+        return (GOOD, part, found, "")
+    return (LIMITED, part, joined(found, words(N_("Those updates won't fit later."))), words(FACTORY_KEYS))
+
+
 def memory():
     kb = re.search(r"^MemTotal:\s+(\d+) kB", read(f"{PROC}/meminfo"), re.M)
     if not kb:
@@ -236,8 +261,8 @@ def check():
     """Every result, most important first."""
     devices = pci_devices()
     raid = raid_hidden()
-    results = [start_mode(), disks(raid), wifi(devices), graphics(devices), sound(devices), memory(),
-               camera(devices), bluetooth(), touchpad()]
+    results = [start_mode(), firmware_storage(), disks(raid), wifi(devices), graphics(devices), sound(devices),
+               memory(), camera(devices), bluetooth(), touchpad()]
     return [r for r in results if r]
 
 

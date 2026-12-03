@@ -479,12 +479,8 @@ msgstr "Rendszergazda: nem."
 msgid "Administrator: yes."
 msgstr "Rendszergazda: igen."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"BIOS-frissítés után előfordulhat, hogy újra kéri a lemez jelszavát. Ilyenkor "
-"kapcsolja be újra itt."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "BIOS- vagy firmware-frissítés után előfordulhat, hogy újra kéri a lemez jelszavát. A bejelentkezés után kattintson az Újbóli beállítás gombra."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5966,14 +5962,8 @@ msgstr ""
 "A Lemez automatikus feloldása ki van kapcsolva. A következő indítástól kezdve"
 " a számítógép újra kérni fogja a lemez jelszavát."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"A Lemez automatikus feloldása be van kapcsolva. Egyes firmware-frissítések "
-"után a számítógép egyszer kéri a lemez jelszavát. Ezután kapcsolja be újra a "
-"Lemez automatikus feloldása beállítást a Wheelhouse-ban."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "A Lemez automatikus feloldása be van kapcsolva. Egyes firmware-frissítések után a számítógép a következő indításkor kéri a lemez jelszavát. A Wheelhouse ezután felajánlja az automatikus feloldás újbóli beállítását."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9200,3 +9190,174 @@ msgstr "A beállítás megváltozik, amikor elengedi a csúszkáját, vagy ráka
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "A Webcam Control csúszkái és gombjai újra működnek"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Az automatikus lemezfeloldás ennél az indításnál nem működött, ezért a lemez jelszavát kérte. Ez firmware-biztonsági frissítés után, vagy a Secure Boot BIOS-beli beállításainak módosítása után fordul elő.\n"
+"\n"
+"Beállítja újra? Ehhez egyszer szükség van a lemez jelszavára."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Az automatikus lemezfeloldás leállt"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Telepítés előtt indítsa újra a számítógépet a BIOS-ba (gyakran F2, F10, F12, Del vagy Esc billentyűvel, közvetlenül bekapcsolás után). A Secure Boot beállításai között válassza azt a lehetőséget, amely visszaállítja a gyári kulcsokat: Restore Factory Keys, Restore Secure Boot to Factory Settings vagy Reset All Keys, a gyártótól függően. Ha van lehetőség a Microsoft harmadik féltől származó tanúsítványának engedélyezésére (Allow Microsoft 3rd Party UEFI CA vagy Enable Microsoft UEFI CA), kapcsolja be. Mentse a beállításokat, majd indítsa újra a USB-meghajtót."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Törölve. Indítsa újra a számítógépet, majd futtassa újra a Firmware frissítése eszközt: a firmware indításkor szabadítja fel a helyet."
+
+msgid "Deleting old crash reports."
+msgstr "A régi összeomlási jelentések törlése."
+
+msgid "Firmware storage"
+msgstr "Firmware-tároló"
+
+msgid "Firmware storage full"
+msgstr "A firmware-tároló megtelt"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Ha azt írja, hogy a firmware-tároló túl tele van, kövesse a lépéseit. A számítógép közben biztonságosan használható."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Újra be van állítva. A következő újraindítástól a lemez magától feloldódik."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "A teli firmware-tárolóról, a teli indítópartícióról és a lemezfeloldásról szóló figyelmeztetések megtekintése"
+
+msgid "Set it up again"
+msgstr "Újbóli beállítás"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Az automatikus lemezfeloldás újbóli beállítása folyamatban van."
+
+msgid "Startup partition"
+msgstr "Indítópartíció"
+
+msgid "Startup partition nearly full"
+msgstr "Az indítópartíció majdnem megtelt"
+
+msgid "Test warning messages"
+msgstr "Figyelmeztető üzenetek tesztelése"
+
+msgid "The startup partition has room for the next update."
+msgstr "Az indítópartíción van hely a következő frissítésnek."
+
+msgid "The startup partition is nearly full"
+msgstr "Az indítópartíció majdnem megtelt"
+
+msgid "Those updates won't fit later."
+msgstr "Ezek a frissítések később nem férnek majd el."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "A Lemez automatikus feloldása be van kapcsolva, ezért először győződjön meg róla, hogy tudja a lemez jelszavát: a kulcsok megváltozása után a számítógép a következő indításkor kéri. A Wheelhouse ezután felajánlja az automatikus feloldás újbóli beállítását."
+
+msgid "Warning"
+msgstr "Figyelmeztetés"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "A számítógép firmware-tárolójában egy Linux-rendszer által hátrahagyott összeomlási jelentések vannak. Törlésük biztonságos, és elég helyet szabadíthat fel. Szükség van a jelszavára."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "firmware tároló efivarfs nvram secure boot indítópartíció tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Hely felszabadítása az indítófájloknak és a Secure Boot frissítéseknek"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Az indítópartíció tárolja a rendszer kerneleit. {free} szabad hely van rajta, kevesebb, mint amennyi egy új verzióhoz kell ({needed}). Ekkor egy frissítésnek el kell dobnia a „Legutóbbi frissítés visszavonása” funkcióhoz megőrzött korábbi verziót, hogy helyet csináljon, és a későbbi frissítések telepítése leállhat.\n"
+"\n"
+"Ezen a számítógépen {size} méretű. Egy újabb EvenKeelOS USB-meghajtóról telepítve 2 GB lesz, ami végleg megoldja a problémát; az újratelepítés előtt készítsen biztonsági mentést a fájljairól. Addig a fájljai és az alkalmazásai biztonságban vannak.\n"
+"\n"
+"Szóljon a segítőjének."
+
+msgid "It has less room than one new version needs."
+msgstr "Kevesebb hely van rajta, mint amennyi egy új verzióhoz kell."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"A számítógép firmware-tárolója túl tele van egy Secure Boot biztonsági frissítéshez: {free} szabad, a frissítéshez pedig {needed} kell. Ez a számítógép saját chipjének korlátja, nem az EvenKeelOS-é, és a számítógép biztonságosan használható.\n"
+"\n"
+"Hely felszabadítása:\n"
+"1. Indítsa újra a BIOS-beállításokba (Lemez és rendszerindítás a Wheelhouse-ban).\n"
+"2. A Secure Boot beállításai között válassza azt a lehetőséget, amely visszaállítja a gyári kulcsokat: Restore Factory Keys, Restore Secure Boot to Factory Settings vagy Reset All Keys, a gyártótól függően.\n"
+"3. Ha van lehetőség a Microsoft harmadik féltől származó tanúsítványának engedélyezésére (Allow Microsoft 3rd Party UEFI CA vagy Enable Microsoft UEFI CA), kapcsolja be. Enélkül az EvenKeelOS nem indul el bekapcsolt Secure Boot mellett.\n"
+"4. Mentsen és lépjen ki, majd futtassa újra a Firmware frissítése eszközt.\n"
+"\n"
+"Ha utána is túl tele van, a következő lépés a számítógép gyártójának BIOS-frissítése."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} szabad. A Secure Boot biztonsági frissítésekhez {needed} kell."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Most mérve: a lemez automatikus feloldása ki van kapcsolva."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Most mérve: a lemez automatikus feloldása be van kapcsolva."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Most mérve: az indítópartíció mérete {size}, ebből {free} szabad. Egy új verzió (ez a kernel és az indítófájljai) {needed} helyet foglal."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Most mérve: {free} kB szabad a firmware-tárolóban."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Válasszon egy figyelmeztetést, hogy lássa e számítógép tényleges mérési adatait és a hozzájuk tartozó figyelmeztetést. A számítógépen semmi sem változik."
+
+msgid "So the question doesn't show at login."
+msgstr "Hogy a kérdés ne jelenjen meg bejelentkezéskor."
+
+msgid "So this question shows at your next login:"
+msgstr "Hogy ez a kérdés megjelenjen a következő bejelentkezésekor:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Teszt: valódi mérési adatok erről a számítógépről. Semmi sem változott."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Ez elég, ezért az Áttekintés nem mutatja a saját figyelmeztetését."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Ez kevesebb, ezért az Áttekintés mutatja ezt a figyelmeztetést:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "A firmware-frissítő nem tart vissza egyetlen frissítést sem helyhiány miatt, ezért a Firmware frissítése nem mutatja a saját figyelmeztetését. Az USB-meghajtón lévő helyellenőrzés {needed} alatt figyelmeztet."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "A firmware-frissítő szerint egy Biztonságos rendszerindítás-frissítés nem fér el: {needed} kell neki, és {free} van. Ezért a Firmware frissítése mutatja ezt a figyelmeztetést:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Az indítópartíció itt nincs csatolva, ezért nem mérhető meg."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "E számítógép firmware-e nem közli, mennyi hely van a tárolójában, ezért nincs mit mérni. A helyellenőrzés és a Firmware frissítése sem mutat rá számot."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Ennek az indításnak a naplója nem mutat sikertelen automatikus feloldást (vagy nem olvasható)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Ennek az indításnak a naplója azt mutatja, hogy szükség volt a lemez jelszavára."

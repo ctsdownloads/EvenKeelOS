@@ -23,7 +23,7 @@ PRIVATE_FILE = 0o600
 ROOT_PASSWORD_STEP = 2
 PRIVATE_FOLDER = 0o700
 FULL_NAME = "Pat Example"
-SFDISK_FEED = ('label: gpt\nsize=600MiB, type=U, name="EFI System"\nsize=1GiB, type=L, name=boot\n'
+SFDISK_FEED = ('label: gpt\nsize=600MiB, type=U, name="EFI System"\nsize=2GiB, type=L, name=boot\n'
                "type=L, name=root\n")
 DCONF_PROFILE = "user-db:user\nsystem-db:local\n"
 CHOICES = {"experience": "windows", "boot_layout": "us", "time_automatic": True, "encrypt": False,

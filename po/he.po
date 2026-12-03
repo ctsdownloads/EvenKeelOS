@@ -453,11 +453,8 @@ msgstr "מנהל מערכת: לא."
 msgid "Administrator: yes."
 msgstr "מנהל מערכת: כן."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"אחרי עדכון BIOS, ייתכן שתופיע שוב בקשה לססמת הדיסק. אפשר להפעיל זאת שוב כאן."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "אחרי עדכון BIOS או קושחה, ייתכן שתופיע שוב בקשה לססמת הדיסק. אחרי ההתחברות, יש ללחוץ על „הגדרה מחדש”."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5563,14 +5560,8 @@ msgstr ""
 "„שחרור נעילת הדיסק אוטומטית” כבוי. מההפעלה הבאה, המחשב יבקש שוב את ססמת "
 "הדיסק."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"„שחרור נעילת הדיסק אוטומטית” פעיל. אחרי חלק מעדכוני הקושחה, המחשב יבקש את "
-"ססמת הדיסק פעם אחת. אז יש להפעיל שוב את „שחרור נעילת הדיסק אוטומטית” "
-"ב-Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„שחרור נעילת הדיסק אוטומטית” פעיל. אחרי חלק מעדכוני הקושחה, המחשב יבקש את ססמת הדיסק בהפעלה הבאה. אז Wheelhouse יציע להגדיר מחדש את השחרור האוטומטי."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -8742,3 +8733,174 @@ msgstr "הגדרה משתנה כשמרפים מהמחוון שלה או לוחצ
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "המחוונים והלחצנים של Webcam Control עובדים שוב"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"שחרור הנעילה האוטומטי של הדיסק לא עבד בהפעלה הזאת, ולכן התבקשה ססמת הדיסק. זה קורה אחרי עדכון אבטחה של הקושחה, או אחרי שינוי בהגדרות Secure Boot ב-BIOS.\n"
+"\n"
+"להגדיר אותו מחדש? נדרשת ססמת הדיסק פעם אחת."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "שחרור הנעילה האוטומטי של הדיסק הפסיק לעבוד"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "לפני ההתקנה, יש להפעיל מחדש אל ה-BIOS (לעיתים קרובות באמצעות F2, F10, F12, Del או Esc מיד אחרי ההדלקה). בהגדרות Secure Boot יש לבחור באפשרות שמשחזרת את מפתחות היצרן: Restore Factory Keys, Restore Secure Boot to Factory Settings או Reset All Keys, בהתאם ליצרן. אם יש אפשרות לאשר את אישור הצד השלישי של Microsoft (Allow Microsoft 3rd Party UEFI CA או Enable Microsoft UEFI CA), יש להפעיל אותה. יש לשמור ואז להפעיל שוב את התקן ה-USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "נמחק. יש להפעיל מחדש את המחשב ואז להריץ שוב „עדכון קושחה”: הקושחה מפנה את המקום בזמן ההפעלה."
+
+msgid "Deleting old crash reports."
+msgstr "מוחקים דוחות קריסה ישנים."
+
+msgid "Firmware storage"
+msgstr "אחסון הקושחה"
+
+msgid "Firmware storage full"
+msgstr "אחסון הקושחה מלא"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "אם כתוב שאחסון הקושחה מלא מדי, יש לפעול לפי השלבים שם. בינתיים אפשר להשתמש במחשב בבטחה."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "ההגדרה בוצעה מחדש. מההפעלה מחדש הבאה, הדיסק ייפתח מעצמו."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "הצגת האזהרות על אחסון קושחה מלא, מחיצת הפעלה מלאה ושחרור נעילת הדיסק"
+
+msgid "Set it up again"
+msgstr "הגדרה מחדש"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "מגדירים מחדש את שחרור הנעילה האוטומטי של הדיסק."
+
+msgid "Startup partition"
+msgstr "מחיצת הפעלה"
+
+msgid "Startup partition nearly full"
+msgstr "מחיצת ההפעלה כמעט מלאה"
+
+msgid "Test warning messages"
+msgstr "בדיקת הודעות אזהרה"
+
+msgid "The startup partition has room for the next update."
+msgstr "במחיצת ההפעלה יש מקום לעדכון הבא."
+
+msgid "The startup partition is nearly full"
+msgstr "מחיצת ההפעלה כמעט מלאה"
+
+msgid "Those updates won't fit later."
+msgstr "העדכונים האלה לא ייכנסו בהמשך."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "„שחרור נעילת הדיסק אוטומטית” פעיל, ולכן כדאי לוודא קודם שהססמה של הדיסק ידועה לך: אחרי שהמפתחות משתנים, המחשב יבקש אותה בהפעלה הבאה. אז Wheelhouse יציע להגדיר מחדש את השחרור האוטומטי."
+
+msgid "Warning"
+msgstr "אזהרה"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "באחסון הקושחה של המחשב שלך יש דוחות קריסה שהשאירה מערכת Linux. מחיקתם בטוחה ועשויה לפנות מספיק מקום. נדרשת הססמה שלך."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "קושחה אחסון firmware efivarfs nvram secure boot מחיצת הפעלה tpm"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "פינוי מקום לקובצי הפעלה ולעדכוני Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"מחיצת ההפעלה מכילה את הליבות של המערכת. נותרו בה {free} פנויים, פחות ממה שגרסה חדשה אחת צריכה ({needed}). אז עדכון יצטרך לוותר על הגרסה הקודמת ששמורה עבור “ביטול העדכון האחרון” כדי לפנות מקום, ועדכונים מאוחרים יותר עלולים להפסיק להיות מותקנים.\n"
+"\n"
+"היא בגודל {size} במחשב הזה. התקנה מהתקן USB חדש יותר של EvenKeelOS הופכת אותה ל-2 GB, וזה פותר את הבעיה לתמיד; יש לגבות את הקבצים לפני ההתקנה מחדש. עד אז הקבצים והיישומים שלך בטוחים.\n"
+"\n"
+"יש לספר על כך למי שעוזר לך."
+
+msgid "It has less room than one new version needs."
+msgstr "יש בה פחות מקום ממה שגרסה חדשה אחת צריכה."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"אחסון הקושחה של המחשב שלך מלא מדי לעדכון אבטחה של Secure Boot: נותרו בו {free} פנויים, והעדכון צריך {needed}. זו מגבלה של השבב של המחשב עצמו, לא של EvenKeelOS, ואפשר להשתמש במחשב בבטחה.\n"
+"\n"
+"כדי לפנות מקום:\n"
+"1. יש להפעיל מחדש אל הגדרות BIOS („דיסק והפעלה” ב-Wheelhouse).\n"
+"2. בהגדרות Secure Boot יש לבחור באפשרות שמשחזרת את מפתחות היצרן: Restore Factory Keys, Restore Secure Boot to Factory Settings או Reset All Keys, בהתאם ליצרן.\n"
+"3. אם יש אפשרות לאשר את אישור הצד השלישי של Microsoft (Allow Microsoft 3rd Party UEFI CA או Enable Microsoft UEFI CA), יש להפעיל אותה. בלעדיה EvenKeelOS לא יכול לעלות כש-Secure Boot פעיל.\n"
+"4. יש לשמור ולצאת, ואז להריץ שוב „עדכון קושחה”.\n"
+"\n"
+"אם אחרי זה עדיין מלא מדי, הצעד הבא הוא עדכון BIOS מיצרן המחשב."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "נותרו {free} פנויים. עדכוני אבטחה של Secure Boot צריכים {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "נמדד עכשיו: שחרור הנעילה האוטומטי של הדיסק כבוי."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "נמדד עכשיו: שחרור הנעילה האוטומטי של הדיסק פועל."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "נמדד עכשיו: מחיצת ההפעלה היא {size}, מתוכה {free} פנויים. גרסה חדשה אחת (הליבה הזו וקובצי ההפעלה שלה) תופסת {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "נמדד עכשיו: {free} kB פנויים באחסון הקושחה."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "יש לבחור אזהרה כדי לראות את המדידות האמיתיות של המחשב הזה ואת האזהרה לצידן. שום דבר במחשב לא משתנה."
+
+msgid "So the question doesn't show at login."
+msgstr "כדי שהשאלה לא תוצג בכניסה."
+
+msgid "So this question shows at your next login:"
+msgstr "כדי שהשאלה הזאת תוצג בכניסה הבאה שלך:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "בדיקה: מדידות אמיתיות מהמחשב הזה. שום דבר לא שונה."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "זה מספיק, ולכן סקירה לא מציגה את האזהרה שלה."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "זה פחות, ולכן סקירה מציגה את האזהרה הזאת:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "מעדכן הקושחה לא מעכב שום עדכון בגלל מקום, ולכן עדכון קושחה לא מציג את האזהרה שלו. בדיקת המקום בדיסק און קי מזהירה מתחת ל-{needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "מעדכן הקושחה אומר שעדכון Secure Boot לא נכנס: הוא צריך {needed} ויש {free}. לכן עדכון קושחה מציג את האזהרה הזאת:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "מחיצת ההפעלה לא מחוברת כאן, ולכן אי אפשר למדוד אותה."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "הקושחה של המחשב הזה לא מציינת כמה מקום יש באחסון שלה, ולכן אין מה למדוד. גם בדיקת המקום וגם עדכון קושחה לא מציגים בשבילה מספר."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "יומן ההפעלה הזו לא מראה שחרור נעילה אוטומטי שנכשל (או שאי אפשר לקרוא אותו)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "יומן ההפעלה הזו מראה שהיה צורך בססמת הדיסק."

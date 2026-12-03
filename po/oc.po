@@ -480,12 +480,8 @@ msgstr "Administrator: non."
 msgid "Administrator: yes."
 msgstr "Administrator: òc."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Aprèp una mesa a jorn del BIOS, se pòt que vos demande tornamai lo senhal del"
-" disc. Tornatz-lo activar aquí."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Aprèp una mesa a jorn del BIOS o del micrologicial, se pòt que vos demande tornamai lo senhal del disc. Un còp connectat, clicatz sus Tornar configurar."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5912,14 +5908,8 @@ msgstr ""
 "Desverrolhar lo disc automaticament es desactivat. A partir de l’aviada que "
 "ven, l’ordenador demanda tornamai lo senhal del disc."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Desverrolhar lo disc automaticament es activat. Aprèp d’unas mesas a jorn del"
-" micrologicial, l’ordenador demanda un còp lo senhal del disc. Alara tornatz "
-"activar Desverrolhar lo disc automaticament dins Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Desverrolhar lo disc automaticament es activat. Aprèp d’unas mesas a jorn del micrologicial, l’ordenador demanda lo senhal del disc a l’aviada seguenta. Wheelhouse prepausa alara de tornar configurar lo desverrolhatge automatic."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9184,3 +9174,174 @@ msgstr "Un reglatge cambia quand daissatz anar son cursor o quand clicatz dessú
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Los lisadors e los botons de Webcam Control tornan foncionar"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Lo desverrolhatge automatic del disc a pas foncionat a aquesta aviada, doncas lo senhal del disc es estat demandat. Aquò arriba aprèp una mesa a jorn de seguretat del micrologicial, o un cambiament dels paramètres de Secure Boot dins lo BIOS.\n"
+"\n"
+"Tornar configurar ? Cal vòstre senhal de disc un còp."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Lo desverrolhatge automatic del disc a daissat de foncionar"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Abans d’installar, reaviatz dins lo BIOS (sovent F2, F10, F12, Del o Esc tre l’alumatge). Dins los paramètres de Secure Boot, causissètz l’opcion que restaura las claus d’usina : Restore Factory Keys, Restore Secure Boot to Factory Settings o Reset All Keys, segon lo fabricant. Se i a una opcion per autorizar lo certificat tercièr de Microsoft (Allow Microsoft 3rd Party UEFI CA o Enable Microsoft UEFI CA), activatz-la. Enregistratz, puèi aviatz tornamai la clau USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Suprimit. Reaviatz l’ordenador, puèi lançatz tornamai Metre a jorn lo micrologicial : lo micrologicial liura la plaça pendent l’aviada."
+
+msgid "Deleting old crash reports."
+msgstr "Supression dels vièlhs rapòrts de plantatge."
+
+msgid "Firmware storage"
+msgstr "Memòria del micrologicial"
+
+msgid "Firmware storage full"
+msgstr "Memòria del micrologicial plena"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Se indica que la memòria del micrologicial es tròp plena, seguissètz sas etapas. Dins l’ental, l’ordenador se pòt utilizar en seguretat."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Es tornat configurar. A partir del reaviament seguent, lo disc se desverrolha tot sol."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Vejatz los avertiments per una memòria del micrologicial plena, una particion d’aviada plena e lo desverrolhatge del disc"
+
+msgid "Set it up again"
+msgstr "Tornar configurar"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Configuracion tornamai del desverrolhatge automatic del disc."
+
+msgid "Startup partition"
+msgstr "Particion d’aviada"
+
+msgid "Startup partition nearly full"
+msgstr "Particion d’aviada gaireben plena"
+
+msgid "Test warning messages"
+msgstr "Testar los messatges d’avertiment"
+
+msgid "The startup partition has room for the next update."
+msgstr "La particion d’aviada a de plaça per la mesa a jorn seguenta."
+
+msgid "The startup partition is nearly full"
+msgstr "La particion d’aviada es gaireben plena"
+
+msgid "Those updates won't fit later."
+msgstr "Aquelas mesas a jorn auràn pas pro de plaça mai tard."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Desverrolhar lo disc automaticament es activat, doncas asseguratz-vos de conéisser lo senhal del disc d’en primièr : aprèp lo cambiament de las claus, l’ordenador lo demanda a l’aviada seguenta. Wheelhouse prepausa alara de tornar configurar lo desverrolhatge automatic."
+
+msgid "Warning"
+msgstr "Avertiment"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "La memòria del micrologicial de vòstre ordenador conten de rapòrts de plantatge daissats per un sistèma Linux. Los suprimir es sens risc e poiriá liberar prou de plaça. Cal vòstre senhal."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "micrologicial firmware efivarfs nvram secure boot particion d’aviada tpm memòria"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Liberar de plaça pels fichièrs d’aviada e las mesas a jorn de Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"La particion d’aviada conten los nuclèus del sistèma. Li demòra {free} de liure, mens que çò que cal a una version novèla ({needed}). Alara una mesa a jorn deu levar la version precedenta gardada per a « Anullar la darrièra mesa a jorn » per far plaça, e las mesas a jorn seguentas poirián daissar de s’installar.\n"
+"\n"
+"Sus aqueste ordenador, fa {size}. Installar dempuèi una clau USB EvenKeelOS mai recenta la porta a 2 GB, çò que règla aquò per de bon ; fasètz una còpia de salvament de vòstres fichièrs abans de reïnstallar. Vòstres fichièrs e aplicacions son en seguretat fins alara.\n"
+"\n"
+"Sinhalatz-o a vòstre ajudaire."
+
+msgid "It has less room than one new version needs."
+msgstr "Li demòra mens de plaça que çò que cal a una version novèla."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"La memòria del micrologicial de vòstre ordenador es tròp plena per una mesa a jorn de seguretat de Secure Boot : li demòra {free} de liure, e la mesa a jorn n’a besonh de {needed}. Es una limita de la puça de l’ordenador, pas d’EvenKeelOS, e l’ordenador se pòt utilizar en seguretat.\n"
+"\n"
+"Per liberar de plaça :\n"
+"1. Reaviatz dins los paramètres del BIOS (Disc e aviada dins Wheelhouse).\n"
+"2. Dins los paramètres de Secure Boot, causissètz l’opcion que restaura las claus d’usina : Restore Factory Keys, Restore Secure Boot to Factory Settings o Reset All Keys, segon lo fabricant.\n"
+"3. Se i a una opcion per autorizar lo certificat tercièr de Microsoft (Allow Microsoft 3rd Party UEFI CA o Enable Microsoft UEFI CA), activatz-la. Sens aquò, EvenKeelOS pòt pas aviar tant que Secure Boot es activat.\n"
+"4. Enregistratz e quitatz, puèi lançatz tornamai Metre a jorn lo micrologicial.\n"
+"\n"
+"Se es encara tròp plena aprèp aquò, la etapa seguenta es una mesa a jorn del BIOS del fabricant de l’ordenador."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} de liure. Las mesas a jorn de seguretat de Secure Boot an besonh de {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Mesurat ara : lo desverrolhatge automatic del disc es desactivat."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Mesurat ara : lo desverrolhatge automatic del disc es activat."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Mesurat ara : la particion d’aviada fa {size}, amb {free} liures. Una version novèla (aqueste nuclèu e sos fichièrs d’aviada) ocupa {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Mesurat ara : {free} kB liures dins la memòria del micrologicial."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Causissètz un avertiment per veire las mesuras reialas d’aqueste ordenador e l’avertiment amb elas. Pas res càmbia sus l’ordenador."
+
+msgid "So the question doesn't show at login."
+msgstr "Per que la question s’afiche pas a la connexion."
+
+msgid "So this question shows at your next login:"
+msgstr "Per que aquesta question s’afiche a vòstra connexion venenta :"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Tèst : mesuras reialas d’aqueste ordenador. Res es pas estat modificat."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Aquò basta, doncas Vista d’ensemble mòstra pas son avertiment."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Aquò es mens, doncas Vista d’ensemble mòstra aqueste avertiment :"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "L’aisina de mesa a jorn del micrologicial retén pas cap de mesa a jorn per manca de plaça, doncas Metre a jorn lo micrologicial mòstra pas son avertiment. La verificacion de plaça sus la clau USB avertís jos {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "L’aisina de mesa a jorn del micrologicial ditz qu’una mesa a jorn de l’aviada segura i tèn pas : a besonh de {needed} e n’i a {free}. Doncas Metre a jorn lo micrologicial mòstra aqueste avertiment :"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "La particion d’aviada es pas montada aquí, doncas se pòt pas mesurar."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Lo micrologicial d’aqueste ordenador ditz pas quanta plaça a sa memòria, doncas i a pas res de mesurar. La verificacion de plaça e Metre a jorn lo micrologicial mostran pas tanpauc de nombre per aquò."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Lo jornal d’aquesta aviada mòstra pas cap de desverrolhatge automatic fracassat (o se pòt pas legir)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Lo jornal d’aquesta aviada mòstra que lo senhal del disc èra necessari."

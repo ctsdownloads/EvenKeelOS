@@ -144,7 +144,7 @@ def make_partitions(disk):
     run_logged("wipefs", "--all", "--force", disk)
     say(progress=0.08, step=_("Making the partitions"))
     run_logged("sfdisk", "--wipe", "always", "--wipe-partitions", "always", disk,
-               feed="label: gpt\nsize=600MiB, type=U, name=\"EFI System\"\nsize=1GiB, type=L, name=boot\n"
+               feed="label: gpt\nsize=600MiB, type=U, name=\"EFI System\"\nsize=2GiB, type=L, name=boot\n"
                     "type=L, name=root\n")
     run_logged("udevadm", "settle")
     parts = partitions(disk)

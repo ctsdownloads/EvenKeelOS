@@ -477,12 +477,8 @@ msgstr "Pentadbir: tidak."
 msgid "Administrator: yes."
 msgstr "Pentadbir: ya."
 
-msgid ""
-"After a BIOS update, it may ask for the disk password again. Turn it on again"
-" here."
-msgstr ""
-"Selepas kemas kini BIOS, ia mungkin meminta kata laluan cakera sekali lagi. "
-"Hidupkannya semula di sini."
+msgid "After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again."
+msgstr "Selepas kemas kini BIOS atau perisian tegar, komputer mungkin meminta kata laluan cakera sekali lagi. Selepas anda log masuk, klik Sediakan semula."
 
 msgid ""
 "After an undo, so the same update doesn't come straight back. They turn back "
@@ -5895,14 +5891,8 @@ msgstr ""
 "Buka kunci cakera secara automatik dimatikan. Mulai kali seterusnya anda "
 "menghidupkan komputer, ia akan meminta kata laluan cakera sekali lagi."
 
-msgid ""
-"Unlock disk automatically is on. After some firmware updates, the computer "
-"asks for the disk password once. Then turn Unlock disk automatically on again"
-" in Wheelhouse."
-msgstr ""
-"Buka kunci cakera secara automatik dihidupkan. Selepas beberapa kemas kini "
-"perisian tegar, komputer akan meminta kata laluan cakera sekali. Kemudian "
-"hidupkan semula Buka kunci cakera secara automatik di Wheelhouse."
+msgid "Unlock disk automatically is on. After some firmware updates, the computer asks for the disk password at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Buka kunci cakera secara automatik dihidupkan. Selepas beberapa kemas kini perisian tegar, komputer meminta kata laluan cakera pada permulaan seterusnya. Wheelhouse kemudian menawarkan untuk menyediakan semula buka kunci automatik."
 
 msgid ""
 "Unlock disk automatically is on: the disk unlocks by itself when the computer starts.\n"
@@ -9181,3 +9171,174 @@ msgstr "Tetapan berubah apabila anda melepaskan peluncurnya atau mengkliknya. Ti
 #. Translators: a change in an update, listed under What is new
 msgid "Webcam Control's sliders and buttons work again"
 msgstr "Peluncur dan butang Webcam Control berfungsi semula"
+
+msgid ""
+"Automatic disk unlock didn't work at this start, so the disk password was asked. That happens after a firmware security update, or a change to the Secure Boot settings in the BIOS.\n"
+"\n"
+"Set it up again? It needs your disk password once."
+msgstr ""
+"Buka kunci cakera secara automatik tidak berfungsi pada permulaan ini, jadi kata laluan cakera diminta. Perkara ini berlaku selepas kemas kini keselamatan perisian tegar, atau perubahan pada tetapan Secure Boot dalam BIOS.\n"
+"\n"
+"Sediakan semula? Ia memerlukan kata laluan cakera anda sekali."
+
+msgid "Automatic disk unlock stopped working"
+msgstr "Buka kunci cakera secara automatik berhenti berfungsi"
+
+#. Translators: the steps for when the firmware's storage is too full for Secure Boot security updates.
+msgid "Before installing, restart into the BIOS (often F2, F10, F12, Del or Esc right after turning on). In its Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Save, then start the USB stick again."
+msgstr "Sebelum memasang, mulakan semula ke BIOS (selalunya F2, F10, F12, Del atau Esc sejurus selepas komputer dihidupkan). Dalam tetapan Secure Boot, pilih pilihan yang memulihkan kunci kilang: Restore Factory Keys, Restore Secure Boot to Factory Settings atau Reset All Keys, bergantung pada pembuatnya. Jika ada pilihan untuk membenarkan sijil pihak ketiga Microsoft (Allow Microsoft 3rd Party UEFI CA atau Enable Microsoft UEFI CA), hidupkannya. Simpan, kemudian mulakan semula dari pemacu USB."
+
+msgid "Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while it starts."
+msgstr "Telah dipadam. Mulakan semula komputer, kemudian jalankan Kemas kini perisian tegar sekali lagi: perisian tegar mengosongkan ruang semasa ia bermula."
+
+msgid "Deleting old crash reports."
+msgstr "Memadam laporan ranap lama."
+
+msgid "Firmware storage"
+msgstr "Storan perisian tegar"
+
+msgid "Firmware storage full"
+msgstr "Storan perisian tegar penuh"
+
+msgid "If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile."
+msgstr "Jika ia menyatakan storan perisian tegar terlalu penuh, ikut langkahnya. Sementara itu komputer selamat digunakan."
+
+msgid "It's set up again. From your next restart, the disk unlocks by itself."
+msgstr "Sudah disediakan semula. Bermula dengan permulaan semula seterusnya, cakera dibuka kuncinya sendiri."
+
+msgid "See the warnings for full firmware storage, a full startup partition and disk unlock"
+msgstr "Lihat amaran untuk storan perisian tegar penuh, partition permulaan penuh dan buka kunci cakera"
+
+msgid "Set it up again"
+msgstr "Sediakan semula"
+
+msgid "Setting up automatic disk unlock again."
+msgstr "Menyediakan semula buka kunci cakera secara automatik."
+
+msgid "Startup partition"
+msgstr "Partition permulaan"
+
+msgid "Startup partition nearly full"
+msgstr "Partition permulaan hampir penuh"
+
+msgid "Test warning messages"
+msgstr "Uji mesej amaran"
+
+msgid "The startup partition has room for the next update."
+msgstr "Partition permulaan mempunyai ruang untuk kemas kini seterusnya."
+
+msgid "The startup partition is nearly full"
+msgstr "Partition permulaan hampir penuh"
+
+msgid "Those updates won't fit later."
+msgstr "Kemas kini itu tidak akan muat nanti."
+
+msgid "Unlock disk automatically is on, so make sure you know your disk password first: after the keys change, the computer asks for it at the next start. Wheelhouse then offers to set up automatic unlock again."
+msgstr "Buka kunci cakera secara automatik dihidupkan, jadi pastikan anda tahu kata laluan cakera dahulu: selepas kunci berubah, komputer memintanya pada permulaan seterusnya. Wheelhouse kemudian menawarkan untuk menyediakan semula buka kunci automatik."
+
+msgid "Warning"
+msgstr "Amaran"
+
+msgid "Your computer's firmware storage holds crash reports left by a Linux system. Deleting them is safe and may make enough room. Needs your password."
+msgstr "Storan perisian tegar komputer anda mengandungi laporan ranap yang ditinggalkan oleh sistem Linux. Memadamnya selamat dan mungkin mencukupi untuk mengosongkan ruang. Memerlukan kata laluan anda."
+
+msgid "firmware efivarfs nvram secure boot boot partition tpm"
+msgstr "perisian tegar firmware efivarfs nvram secure boot partition permulaan tpm storan"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Make room for startup files and Secure Boot updates"
+msgstr "Kosongkan ruang untuk fail permulaan dan kemas kini Secure Boot"
+
+#, python-brace-format
+msgid ""
+"The startup partition holds the system's kernels. It has {free} free, less than one new version needs ({needed}). An update then has to drop the earlier version kept for Undo the last update to make room, and later updates may stop installing.\n"
+"\n"
+"It's {size} on this computer. Installing from a newer EvenKeelOS USB stick makes it 2 GB, which fixes this for good; back up your files before reinstalling. Your files and apps are safe until then.\n"
+"\n"
+"Tell your helper."
+msgstr ""
+"Partition permulaan menyimpan kernel sistem. Ia mempunyai {free} ruang kosong, kurang daripada yang diperlukan oleh satu versi baharu ({needed}). Kemas kini kemudian perlu membuang versi terdahulu yang disimpan untuk “Batalkan kemas kini terakhir” bagi memberi ruang, dan kemas kini seterusnya mungkin berhenti dipasang.\n"
+"\n"
+"Saiznya {size} pada komputer ini. Memasang daripada pemacu USB EvenKeelOS yang lebih baharu menjadikannya 2 GB, dan ini menyelesaikan masalah ini selama-lamanya; sandarkan fail anda sebelum memasang semula. Fail dan aplikasi anda selamat sehingga itu.\n"
+"\n"
+"Beritahu pembantu anda."
+
+msgid "It has less room than one new version needs."
+msgstr "Ruangnya kurang daripada yang diperlukan oleh satu versi baharu."
+
+#, python-brace-format
+msgid ""
+"Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, and the computer is safe to use.\n"
+"\n"
+"To make room:\n"
+"1. Restart into BIOS settings (Disk and startup in Wheelhouse).\n"
+"2. In the Secure Boot settings, pick the option that restores the factory keys: Restore Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n"
+"3. If there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n"
+"4. Save and exit, then run Update firmware again.\n"
+"\n"
+"If it's still too full after that, a BIOS update from the computer's maker is the next step."
+msgstr ""
+"Storan perisian tegar komputer anda terlalu penuh untuk kemas kini keselamatan Secure Boot: ia ada {free} ruang kosong, dan kemas kini memerlukan {needed}. Itu had cip komputer itu sendiri, bukan had EvenKeelOS, dan komputer selamat digunakan.\n"
+"\n"
+"Untuk mengosongkan ruang:\n"
+"1. Mulakan semula ke tetapan BIOS (Cakera dan permulaan dalam Wheelhouse).\n"
+"2. Dalam tetapan Secure Boot, pilih pilihan yang memulihkan kunci kilang: Restore Factory Keys, Restore Secure Boot to Factory Settings atau Reset All Keys, bergantung pada pembuatnya.\n"
+"3. Jika ada pilihan untuk membenarkan sijil pihak ketiga Microsoft (Allow Microsoft 3rd Party UEFI CA atau Enable Microsoft UEFI CA), hidupkannya. Tanpanya, EvenKeelOS tidak dapat dimulakan semasa Secure Boot dihidupkan.\n"
+"4. Simpan dan keluar, kemudian jalankan Kemas kini perisian tegar sekali lagi.\n"
+"\n"
+"Jika masih terlalu penuh selepas itu, langkah seterusnya ialah kemas kini BIOS daripada pembuat komputer."
+
+#, python-brace-format
+msgid "{free} kB free. Secure Boot security updates need about {needed} kB."
+msgstr "{free} ruang kosong. Kemas kini keselamatan Secure Boot memerlukan {needed}."
+
+msgid "Measured now: automatic disk unlock is off."
+msgstr "Diukur sekarang: buka kunci cakera secara automatik dimatikan."
+
+msgid "Measured now: automatic disk unlock is on."
+msgstr "Diukur sekarang: buka kunci cakera secara automatik dihidupkan."
+
+#, python-brace-format
+msgid "Measured now: the startup partition is {size}, with {free} free. One new version (this kernel and its startup files) takes {needed}."
+msgstr "Diukur sekarang: partition permulaan bersaiz {size}, dengan {free} kosong. Satu versi baharu (kernel ini dan fail permulaannya) memerlukan {needed}."
+
+#, python-brace-format
+msgid "Measured now: {free} kB free in the firmware storage."
+msgstr "Diukur sekarang: {free} kB kosong dalam storan perisian tegar."
+
+msgid "Pick a warning to see this computer's real readings and the warning with them. Nothing on the computer changes."
+msgstr "Pilih satu amaran untuk melihat bacaan sebenar komputer ini dan amaran bersamanya. Tiada apa yang berubah pada komputer."
+
+msgid "So the question doesn't show at login."
+msgstr "Supaya soalan tidak dipaparkan semasa log masuk."
+
+msgid "So this question shows at your next login:"
+msgstr "Supaya soalan ini dipaparkan semasa log masuk anda yang seterusnya:"
+
+msgid "Test: real readings from this computer. Nothing was changed."
+msgstr "Ujian: bacaan sebenar daripada komputer ini. Tiada apa yang diubah."
+
+msgid "That's enough, so Overview doesn't show its warning."
+msgstr "Itu mencukupi, jadi Gambaran keseluruhan tidak memaparkan amarannya."
+
+msgid "That's less, so Overview shows this warning:"
+msgstr "Itu kurang, jadi Gambaran keseluruhan memaparkan amaran ini:"
+
+msgid "The firmware updater isn't holding back any update for room, so Update firmware doesn't show its warning. The fit check on the USB stick warns below {needed}."
+msgstr "Pengemas kini perisian tegar tidak menahan sebarang kemas kini kerana ruang, jadi Kemas kini perisian tegar tidak memaparkan amarannya. Semakan muat pada pemacu kilat USB memberi amaran di bawah {needed}."
+
+#, python-brace-format
+msgid "The firmware updater says a Secure Boot update doesn't fit: it needs {needed} and has {free}. So Update firmware shows this warning:"
+msgstr "Pengemas kini perisian tegar menyatakan satu kemas kini Secure Boot tidak muat: ia memerlukan {needed} dan ada {free}. Jadi Kemas kini perisian tegar memaparkan amaran ini:"
+
+msgid "The startup partition isn't mounted here, so it can't be measured."
+msgstr "Partition permulaan tidak dilekapkan di sini, jadi ia tidak boleh diukur."
+
+msgid "This computer's firmware doesn't say how much room its storage has, so there's nothing to measure. The fit check and Update firmware show no number for it either."
+msgstr "Perisian tegar komputer ini tidak menyatakan berapa banyak ruang yang ada pada storannya, jadi tiada apa yang boleh diukur. Semakan muat dan Kemas kini perisian tegar juga tidak memaparkan nombor untuknya."
+
+msgid "This start's log shows no failed automatic unlock (or it can't be read)."
+msgstr "Log permulaan ini tidak menunjukkan buka kunci automatik yang gagal (atau ia tidak boleh dibaca)."
+
+msgid "This start's log shows the disk password was needed."
+msgstr "Log permulaan ini menunjukkan kata laluan cakera diperlukan."
