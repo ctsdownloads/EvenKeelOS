@@ -260,12 +260,10 @@ opens_in evenkeel-os-windows-program.desktop application/vnd.microsoft.portable-
 opens_in evenkeel-os-zoom-link.desktop x-scheme-handler/zoommtg x-scheme-handler/zoomus
 python3 -I /ctx/check-zoom-links.py || fail 'Zoom links do not turn into the right web addresses'
 for c in distrobox podman flatpak rpm2archive pkexec zenity dnf5; do command -v "$c" >/dev/null || fail "$c is missing: Install Package File needs it"; done
-# distrobox 1.8.2.5 writes "ro:rslave", which podman rejects; the check fails when that line changes.
+# distrobox 1.8.2.5 wrote "ro:rslave", which podman rejects; 1.8.2.6 fixed it, so fail if it comes back.
 # shellcheck disable=SC2016
-sed -i 's/:ro${rslave}"/:ro${rslave:+,rslave}"/' /usr/bin/distrobox-create
-# shellcheck disable=SC2016
-if ! { grep -qF ':ro${rslave:+,rslave}"' /usr/bin/distrobox-create && ! grep -qF ':ro${rslave}"' /usr/bin/distrobox-create; }; then
-  fail "distrobox-create changed; check whether the ro,rslave fix is still needed"
+if grep -qF ':ro${rslave}' /usr/bin/distrobox-create; then
+  fail 'distrobox-create writes "ro:rslave" again, which podman rejects'
 fi
 mkdir -p /tmp/pkgtest && (cd /tmp/pkgtest && dnf5 -q download gnome-mines openvpn solaar-udev fedora-repos-archive)
 python3 -I /ctx/check-packages.py /tmp/pkgtest || fail 'Install Package File does not read packages correctly'
