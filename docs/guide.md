@@ -312,7 +312,8 @@ The layout, colors, wallpaper, dark at night, fonts, screen size, night light, s
 
 1. Open Wheelhouse, Make it yours, Fonts and text.
 2. Click a font to pick another, or change Text size. 1.00 is the normal size.
-3. Click Back to the original to undo all of it.
+3. The start menu's icons and EvenKeelOS's own windows, like Wheelhouse, grow with the text. A window already open grows the next time it opens.
+4. Click Back to the original to undo all of it.
 
 ### Make everything bigger or smaller
 

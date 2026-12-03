@@ -133,6 +133,9 @@ install -Dm644 -t /usr/lib/systemd/system \
 install -Dm755 /ctx/evenkeel-os-language-follow /usr/libexec/evenkeel-os-language-follow
 user_unit graphical-session.target evenkeel-os-language-follow.service
 user_unit graphical-session-pre.target evenkeel-os-bazaar-language.service
+# The start menu's button and icons grow with the text size, as the rest of the desktop does.
+install -Dm755 /ctx/evenkeel-os-text-size /usr/libexec/evenkeel-os-text-size
+user_unit graphical-session.target evenkeel-os-text-size.service
 # Wheelhouse, with a root helper for the jobs that change the system.
 install -Dm755 /ctx/evenkeel-os-tools /usr/bin/evenkeel-os-tools
 install -Dm755 /ctx/evenkeel-os-tools-admin /usr/libexec/evenkeel-os-tools-admin
@@ -607,6 +610,24 @@ dnf5 -y install /tmp/dash-to-panel.rpm
 rm /tmp/dash-to-panel.rpm
 [ "$(rpm -q --qf '%{VERSION}-%{RELEASE}' gnome-shell-extension-dash-to-panel)" = "$d2p" ] || locked_failed "Dash to Panel"
 extension arcmenu@arcmenu.com org.gnome.shell.extensions.arcmenu.gschema.xml
+# ArcMenu's user picture and Back arrow grow with the icons whose size setting they share. Fails if that code changes.
+python3 -I - /usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/menuWidgets.js <<'PY'
+import sys
+path = sys.argv[1]
+avatar = ("Utils.getIconSize(iconSizeSetting, USER_AVATAR_SIZE)",
+          "(iconSizeSetting > 0 ? iconSizeSetting * 2 : USER_AVATAR_SIZE)")
+back = ("get_int('icon-size-misc');\n        const iconSize = Utils.getIconSize(iconSizeSetting, Constants.IconSizes.MEDIUM);",
+        "get_int('icon-size-misc');\n        const iconSize = iconSizeSetting > 0 ? Math.round(iconSizeSetting * 1.5) "
+        ": Constants.IconSizes.MEDIUM;")
+with open(path) as f:
+    js = f.read()
+if js.count(avatar[0]) != 2 or js.count(back[0]) != 1:
+    sys.exit("ERROR: ArcMenu's icon size code changed, so its picture and Back arrow can't follow the text size")
+with open(path, "w") as f:
+    f.write(js.replace(*avatar).replace(*back))
+PY
+grep -qF 'iconSizeSetting * 2 : USER_AVATAR_SIZE' /usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/menuWidgets.js \
+  || fail "ArcMenu's user picture doesn't follow the text size"
 schemas
 for e in arcmenu@arcmenu.com dash-to-panel@jderose9.github.com; do
   grep -q "\"$gnome_shell\"" "/usr/share/gnome-shell/extensions/$e/metadata.json" || fail "$e does not support GNOME $gnome_shell"

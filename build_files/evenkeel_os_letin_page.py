@@ -3,10 +3,10 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gtk  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
-from evenkeel_os_ui import _, N_, icon_button  # noqa: E402
+from evenkeel_os_ui import _, N_, grown, icon_button  # noqa: E402
 
 KEYS = {net.HOME: "home", net.WORK: "work", net.PUBLIC: "public"}
 DIALOG_WIDTH = 480
@@ -83,7 +83,8 @@ class LetIn:
         if self.everything is None:
             self.everything = letin.apps()
         zone = self.zone()
-        d = Adw.Dialog(title=_(LET_APP_IN[zone]), content_width=DIALOG_WIDTH, content_height=DIALOG_HEIGHT)
+        width, height = grown(DIALOG_WIDTH, DIALOG_HEIGHT, Gdk)
+        d = Adw.Dialog(title=_(LET_APP_IN[zone]), content_width=width, content_height=height)
         search = Gtk.SearchEntry(placeholder_text=_("App, game or port number"), margin_start=12, margin_end=12,
                                  margin_top=6, margin_bottom=6)
         shown = Gtk.ListBox(css_classes=["boxed-list"], selection_mode=Gtk.SelectionMode.NONE, margin_start=12,

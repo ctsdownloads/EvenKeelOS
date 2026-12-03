@@ -13,7 +13,7 @@ import time
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_network as net  # noqa: E402
-from evenkeel_os_ui import _  # noqa: E402
+from evenkeel_os_ui import _, grown  # noqa: E402
 
 UUID_LENGTH = 36
 WINDOW_WIDTH = 480
@@ -50,11 +50,11 @@ def ask(uuid):
     import gi       # noqa: PLC0415  # only here: the watcher that runs all session long doesn't load GTK
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
-    from gi.repository import Adw, Gio, Gtk  # noqa: PLC0415  # after require_version, as above
+    from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: PLC0415  # after require_version, as above
 
     def build(app):
-        win = Adw.ApplicationWindow(application=app, title=_("Network safety"), default_width=WINDOW_WIDTH,
-                                    resizable=False)
+        win = Adw.ApplicationWindow(application=app, title=_("Network safety"),
+                                    default_width=grown(WINDOW_WIDTH, 0, Gdk)[0], resizable=False)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_top=24, margin_bottom=24,
                       margin_start=24, margin_end=24)
         box.append(Gtk.Image(icon_name="security-high-symbolic", pixel_size=48))
