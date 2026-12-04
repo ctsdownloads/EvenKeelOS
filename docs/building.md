@@ -63,6 +63,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
+| `build_files/verify-signed-image` | Checks an image's signature before anything is built on it (see [Signatures checked before building](#signatures-checked-before-building)) |
 | `build_files/webcam-control/`, `pack-webcam-control.py`, `webcam-control-public.pem`, `evenkeel-os-webcam-control.service` | [Webcam Control](#webcam-control), its packing and signing, and the copy job that puts it where the browsers read it |
 | `tests/`, `build_files/check-tests.py` | The tests, and the check that every changed line of Python is run by one (see [Code checks](#code-checks)) |
 | `build_files/run-code-checks.sh`, `check-rules.py`, `.github/code-checks/`, `pyproject.toml`, `.shellcheckrc`, `.github/workflows/rules.yml` | The code checks on every pull request (see [Code checks](#code-checks)) |
@@ -100,6 +101,19 @@ A separate docs check fails when the README's contents table or a link is out of
 date.
 
 A failed signing step leaves an unsigned image that a signed rebase rejects.
+
+### Signatures checked before building
+
+- **Fedora's base image.** Before building, GitHub checks Fedora's signature on
+  `quay.io/fedora-ostree-desktops/silverblue:45` against Fedora's key (from
+  Fedora's own `gitlab.com/fedora/ostree/ci-test` repository, the key Universal
+  Blue checks too), then builds on exactly that copy, by its digest. A copy
+  without Fedora's signature stops the build.
+- **The published EvenKeelOS image.** Every build also checks the signature on
+  `ghcr.io/ctsdownloads/evenkeel-os:latest` against `cosign.pub` (a warning
+  only, so a newer build can still replace an unsigned image), and the live
+  USB build checks it before building on it, again by digest. The image the USB
+  installs is checked once more inside, by the image's own signature rule.
 
 ### Boot test
 
@@ -401,7 +415,8 @@ nothing.
 ### Not locked
 
 - The Fedora base image (`quay.io/fedora-ostree-desktops/silverblue:45`) and
-  its packages, taken by the tag and rebuilt daily.
+  its packages, taken by the tag and rebuilt daily (its signature is checked
+  first: see [Signatures checked before building](#signatures-checked-before-building)).
 - Titanoboa itself builds inside Fedora's own `quay.io/fedora/fedora:latest`
   container.
 - The Flathub apps installed at the first start with internet, and Flathub apps

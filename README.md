@@ -147,6 +147,10 @@ other projects, under their own licenses, with their source available there:
   ArcMenu, Logo Menu and the ISO build tool are locked to exact versions and
   checked daily for newer ones; Dash to Panel must carry Fedora's signature. See
   [Locked versions](docs/building.md#locked-versions).
+- **Signatures checked first:** every GitHub build checks Fedora's signature on the
+  Silverblue image before building on it, and the live USB build checks
+  EvenKeelOS's own signature before building on it. See
+  [Signatures checked before building](docs/building.md#signatures-checked-before-building).
 - **Boot test:** every build starts in a virtual machine and must reach the desktop
   before it's published, with its disk made by
   [bootc-image-builder](https://github.com/osbuild/image-builder), locked to

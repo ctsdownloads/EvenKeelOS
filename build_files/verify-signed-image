@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+# Usage: verify-signed-image IMAGE:TAG KEY [NAME]. Fails unless the image carries KEY's (a file or URL) signature.
+set -euo pipefail
+image=$1 key=$2 name=${3:-}
+digest=$(skopeo inspect --retry-times 3 --format '{{.Digest}}' "docker://$image")
+cosign verify --new-bundle-format=false --key "$key" "${image%:*}@$digest" > /dev/null \
+  || { echo "::error::$image ($digest) does not carry the expected signature"; exit 1; }
+echo "Signature checked: ${image%:*}@$digest"
+# With NAME, the next build steps use exactly the copy that was checked, by its digest.
+[ -z "$name" ] || echo "$name=${image%:*}@$digest" >> "$GITHUB_ENV"

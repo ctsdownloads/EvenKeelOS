@@ -143,6 +143,24 @@ jobs:
             python3 build_files/pack-webcam-control.py "$out"
           fi
 
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v3.1.2'
+
+      # Nothing is built on Fedora's image unless it carries Fedora's signature (the key Universal Blue checks too).
+      - name: Check Fedora's signature on the base image
+        env:
+          FEDORA_KEY: https://gitlab.com/fedora/ostree/ci-test/-/raw/main/quay.io-fedora-ostree-desktops.pub?ref_type=heads
+        run: |
+          build_files/verify-signed-image "$(sed -n 's/^ARG BASE_IMAGE=//p' Containerfile)" "$FEDORA_KEY" BASE_IMAGE
+
+      # The live USB build's check, run early; only a warning, so a newer build can replace an unsigned image.
+      - name: Check the published image's signature
+        continue-on-error: true
+        run: |
+          build_files/verify-signed-image "${IMAGE_REGISTRY}/${IMAGE_NAME}:latest" cosign.pub
+
       - name: Build Image
         run: |
           just build "${IMAGE_NAME}" "${DEFAULT_TAG}"
@@ -214,12 +232,6 @@ jobs:
             podman push --digestfile=/tmp/digestfile "${IMAGE_NAME}:${tag}" "${IMAGE_REGISTRY}/${IMAGE_NAME}:${tag}"
           done
           echo "digest=$(< /tmp/digestfile)" >> "$GITHUB_OUTPUT"
-
-      - name: Install Cosign
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        if: env.PUBLISH == 'true'
-        with:
-          cosign-release: 'v3.1.2'
 
       - name: Sign container image
         if: env.PUBLISH == 'true'
