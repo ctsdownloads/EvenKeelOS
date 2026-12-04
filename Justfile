@@ -66,7 +66,10 @@ build $target_image=image_name $tag=default_tag:
 
     # GitHub packs it first with the real key; a local build packs the current code with a throwaway key every time
     [ "${GITHUB_ACTIONS:-}" = true ] || python3 build_files/pack-webcam-control.py build_files/webcam-control-packed
-    podman build "${LABELS[@]}" --pull=newer --tag "${target_image}:${tag}" --file Containerfile .
+    BUILD_ARGS=()
+    # On GitHub, the copy of Fedora whose signature was just checked, by its digest
+    [ -z "${BASE_IMAGE:-}" ] || BUILD_ARGS+=("--build-arg" "BASE_IMAGE=${BASE_IMAGE}")
+    podman build "${LABELS[@]}" "${BUILD_ARGS[@]}" --pull=newer --tag "${target_image}:${tag}" --file Containerfile .
 
 # Split the image into layers for smaller updates
 ostree-rechunk $target_image=image_name $tag=default_tag:

@@ -16,8 +16,18 @@ jobs:
       - name: Maximize build space
         uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
 
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v3.1.2'
+
+      - name: Check the EvenKeelOS image's signature
+        run: build_files/verify-signed-image ghcr.io/ctsdownloads/evenkeel-os:latest cosign.pub BASE_IMAGE
+
       - name: Build the live variant of the image
-        run: sudo podman build --cap-add sys_admin --security-opt label=disable --squash -t localhost/evenkeel-os-live -f iso/Containerfile .
+        run: |
+          sudo podman build --cap-add sys_admin --security-opt label=disable --squash \
+            --build-arg "BASE_IMAGE=$BASE_IMAGE" -t localhost/evenkeel-os-live -f iso/Containerfile .
 
       - name: Find the locked ISO build tool
         id: titanoboa
