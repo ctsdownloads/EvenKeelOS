@@ -4,6 +4,8 @@ menu-layout='arcmenu'
 default-menu-view='Categories_List'
 menu-button-appearance='Icon'
 menu-button-icon='/usr/share/evenkeel-os/logo-menu-icon.svg'
+# The start button as big as the bar's app icons: Dash to Panel's 48 bar less its 4 padding each side.
+menu-button-icon-size=40
 application-shortcuts=[{'id': 'org.gnome.Settings.desktop'}, {'id': 'evenkeel-os-update.desktop'}, {'id': 'evenkeel-os-tools.desktop'}]
 update-notifier-enabled=false
 

@@ -18,7 +18,7 @@ The sidebar's pages sit in four sections, each with a ship's name, its own icon 
 |---------|-------|
 | Wheelhouse | Overview, Apps, Make it yours, Get help |
 | Engine room | Updates, Disk and startup |
-| Crow's nest | Network safety, Shared folders, Certificate alerts |
+| Crow's nest | Network safety, Shared folders |
 | Anchor | Safety nets |
 
 The section names are headings, not pages. Wheelhouse opens on Overview.
@@ -36,6 +36,7 @@ terminal, or at login, the same tools still open their own small windows.
 | Status banner | Says **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before a certificate warning, and that one before **The startup partition is nearly full** (with **Details**) |
 | Undo the last update | Goes back to the version before the last update |
 | Free up disk space | Removes unused app parts, old update files and container images. Your files aren't touched |
+| Certificate alerts | Shows only while a certificate needs attention. Lists trusted certificates that expired, expire within 30 days, or were removed, with **Remove it** for an expired one you added. See below |
 | Save problem details | Saves recent errors to one file to email your helper |
 | Setup checklist | Codecs, disk unlock, apps and Webcam Control. See [First login](install.md#first-login) |
 
@@ -336,7 +337,7 @@ doesn't warn about risky settings. Only Wheelhouse does.
 | Accent color and wallpaper | Opens Settings, Appearance. Folder icons follow the accent color |
 | Light and dark | **Dark style**: Off, Sunset to sunrise, or Custom times (Dark from, Light from). Sunset and sunrise are worked out each day for your time zone's city, with no location service. It switches only at the change, so if you switch it yourself it stays that way until the next change. Night Light in Settings only warms the colors; this switches the whole style |
 | Wallpaper slideshow | Pick a folder of your pictures (JPEG, PNG or WebP). The wallpaper changes to the next one, in name order, every hour, every day or at each login. Turn **Slideshow** off to keep the picture you have |
-| Fonts and text | The fonts for menus and windows, documents, and code and the terminal, and **Text size** (1.00 is normal; Large text in Settings, Accessibility is 1.25). **Back to the original** puts all four back. Bigger text also makes the start menu's button and icons bigger right away (other apps' windows are up to each app), and Wheelhouse and EvenKeelOS's own windows, such as System Update's, start that much bigger the next time they open (Wheelhouse no bigger than the screen, other windows no wider than 1200). GNOME's own Settings has none of these |
+| Fonts and text | The fonts for menus and windows, documents, and code and the terminal, and **Text size** (1.00 is normal; Large text in Settings, Accessibility is 1.25). **Back to the original** puts all four back. Bigger text also makes the start menu's icons (and the standard layout's start button) bigger right away (other apps' windows are up to each app), Wheelhouse grows at once, and EvenKeelOS's other windows, such as System Update's, start that much bigger the next time they open (Wheelhouse no bigger than the screen, other windows no wider than 1200). GNOME's own Settings has none of these |
 
 ### Get help
 
@@ -346,12 +347,6 @@ doesn't warn about risky settings. Only Wheelhouse does.
 | Undo the last update | Goes back to the version before the last update |
 | Save problem details | Saves recent errors to one file to email your helper |
 | Prefer the terminal? | Shows every tool's command, each with a copy button |
-
-### Certificate alerts
-
-| Item | What it does |
-|------|--------------|
-| Certificate alerts | Lists trusted certificates that expired, expire within 30 days, or were removed, with **Remove it** for an expired one you added. Also `evenkeel-os-tools certificates`. See below |
 
 ### Safety nets
 
@@ -364,7 +359,7 @@ doesn't warn about risky settings. Only Wheelhouse does.
 ### Commands
 
 `evenkeel-os-tools` opens the window. `evenkeel-os-tools --page=updates` (or `apps`, `yours`, `help`, `disk`, `network`, `sharing`,
-`certs`, `safety`, or `guide` for the EvenKeelOS guide) opens it on that page. All the old commands still work, such as `evenkeel-os-tools firmware`,
+`safety`, or `guide` for the EvenKeelOS guide) opens it on that page. All the old commands still work, such as `evenkeel-os-tools firmware`,
 `evenkeel-os-packages install`, `evenkeel-os-update` and `evenkeel-os-codecs`.
 
 ### Details
@@ -479,8 +474,9 @@ certificates Fedora updates replace or drop are replaced or dropped here too,
 even after a certificate was added. An alert (a desktop notification, and a warning at the
 top of Wheelhouse, Overview, with a **Details** button) shows when a
 certificate has expired, expires within 30 days, or (one added to the computer)
-was removed. **Certificate alerts** (in Crow's nest) lists them (also
-`evenkeel-os-tools certificates`). For an expired certificate that was added to
+was removed. While one needs attention, Overview shows **Certificate alerts** under Quick fixes,
+which lists them (also `evenkeel-os-tools certificates`, and the banner's **Details**); it
+has no sidebar page, since it has nothing to show on most computers. For an expired certificate that was added to
 the computer, it offers **Remove it**; nothing is removed without you. It has
 its own permission ("remove a trusted certificate") and asks for the admin
 password every time. The helper is `/usr/libexec/evenkeel-os-cert-remove`. It
