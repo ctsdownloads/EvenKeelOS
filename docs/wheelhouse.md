@@ -12,6 +12,17 @@ they are inside it. Double-clicking an .rpm, .deb, .exe or .msi file still opens
 start menu's System Update entry opens Wheelhouse on its Updates page. With the standard layout, the logo menu at
 the top left has a Wheelhouse entry, under Extensions.
 
+The sidebar's pages sit in four sections, each with a ship's name, its own icon and a plain line saying what is in it:
+
+| Section | Pages |
+|---------|-------|
+| Wheelhouse | Overview, Apps, Make it yours, Get help |
+| Engine room | Updates, Disk and startup |
+| Crow's nest | Network safety, Shared folders, Certificate alerts |
+| Anchor | Safety nets |
+
+The section names are headings, not pages. Wheelhouse opens on Overview.
+
 A tool's questions, lists, password box and progress show inside the Wheelhouse window, under the tool's name,
 with a Back arrow at the top left. Back leaves the tool open: a bar at the top of every page says it is waiting for
 an answer or still working, and its **Show** button goes back to it. One tool runs at a time: picking another while
@@ -35,7 +46,6 @@ terminal, or at login, the same tools still open their own small windows.
 | System Update | Updates now |
 | Automatic updates | Turns daily updates on or off. On is recommended. Shows On, Paused or Off. After an undo it shows the pause, with **Resume now** |
 | Update firmware | Installs BIOS and device firmware updates. Keep it plugged in. When a Secure Boot security update doesn't fit in the computer's firmware storage, it says how to make room. See below |
-| Undo the last update | Goes back to the version before the last update |
 
 While automatic updates are on, VPNs, codecs and apps added to the system are checked every day too.
 
@@ -335,15 +345,26 @@ doesn't warn about risky settings. Only Wheelhouse does.
 | EvenKeelOS guide | How to do things, step by step. It opens on a list of topics: **New to EvenKeelOS?**, **The desktop**, **Files**, **Apps**, **Internet and networks**, **Printing**, **Updates and safety**, **Making it yours**, **Disk and startup** and **Getting help**, each also listed on Get help. A topic is a page of numbered steps. **Show me** next to a step opens the Wheelhouse page, Settings page or topic it names, and the back arrow at the top left goes back one page at a time, to the guide. The same text is in [EvenKeelOS guide](guide.md). At login, **New to EvenKeelOS?** opens after the setup checklist, until **Don't show this again at login** at its end is ticked, and never after **I already use Linux** in the installer |
 | Undo the last update | Goes back to the version before the last update |
 | Save problem details | Saves recent errors to one file to email your helper |
-| Test automatic rollback | Checks that the computer goes back by itself when a new version doesn't start, and that important settings are put back when they're deleted. See below |
-| Certificate alerts | Lists trusted certificates that expired, expire within 30 days, or were removed, with **Remove it** for an expired one you added. Also `evenkeel-os-tools certificates`. See below |
-| Test warning messages | Measures this computer now and shows the readings, then whether the real warning would show; when it would, the warning's text follows, filled in with the readings (without its buttons). **Firmware storage full**: free room in the firmware storage, then a check for updates (as Update firmware does) and whether fwupd holds one back for room, with fwupd's own numbers. **Startup partition nearly full**: `/boot`'s size and free room (counting the room ext4 keeps for root, which updates use) and what this kernel and its startup files take, to one decimal. **Automatic disk unlock stopped working**: whether unlock is on and this start's log shows the disk password was needed. If the firmware gives no number or `/boot` isn't mounted, it says so instead. Nothing changes. Also `evenkeel-os-tools test-messages` |
 | Prefer the terminal? | Shows every tool's command, each with a copy button |
+
+### Certificate alerts
+
+| Item | What it does |
+|------|--------------|
+| Certificate alerts | Lists trusted certificates that expired, expire within 30 days, or were removed, with **Remove it** for an expired one you added. Also `evenkeel-os-tools certificates`. See below |
+
+### Safety nets
+
+| Item | What it does |
+|------|--------------|
+| Undo the last update | Goes back to the version before the last update |
+| Test automatic rollback | Checks that the computer goes back by itself when a new version doesn't start, and that important settings are put back when they're deleted. See below |
+| Test warning messages | Measures this computer now and shows the readings, then whether the real warning would show; when it would, the warning's text follows, filled in with the readings (without its buttons). **Firmware storage full**: free room in the firmware storage, then a check for updates (as Update firmware does) and whether fwupd holds one back for room, with fwupd's own numbers. **Startup partition nearly full**: `/boot`'s size and free room (counting the room ext4 keeps for root, which updates use) and what this kernel and its startup files take, to one decimal. **Automatic disk unlock stopped working**: whether unlock is on and this start's log shows the disk password was needed. If the firmware gives no number or `/boot` isn't mounted, it says so instead. Nothing changes. Also `evenkeel-os-tools test-messages` |
 
 ### Commands
 
-`evenkeel-os-tools` opens the window. `evenkeel-os-tools --page=updates` (or `apps`, `disk`, `yours`, `help`, or
-`guide` for the EvenKeelOS guide) opens it on that page. All the old commands still work, such as `evenkeel-os-tools firmware`,
+`evenkeel-os-tools` opens the window. `evenkeel-os-tools --page=updates` (or `apps`, `yours`, `help`, `disk`, `network`, `sharing`,
+`certs`, `safety`, or `guide` for the EvenKeelOS guide) opens it on that page. All the old commands still work, such as `evenkeel-os-tools firmware`,
 `evenkeel-os-packages install`, `evenkeel-os-update` and `evenkeel-os-codecs`.
 
 ### Details
@@ -458,7 +479,7 @@ certificates Fedora updates replace or drop are replaced or dropped here too,
 even after a certificate was added. An alert (a desktop notification, and a warning at the
 top of Wheelhouse, Overview, with a **Details** button) shows when a
 certificate has expired, expires within 30 days, or (one added to the computer)
-was removed. **Certificate alerts** in Get help lists them (also
+was removed. **Certificate alerts** (in Crow's nest) lists them (also
 `evenkeel-os-tools certificates`). For an expired certificate that was added to
 the computer, it offers **Remove it**; nothing is removed without you. It has
 its own permission ("remove a trusted certificate") and asks for the admin

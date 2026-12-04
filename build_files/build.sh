@@ -176,9 +176,12 @@ install -Dm644 /ctx/evenkeel-os-disk-unlock-check.service /usr/lib/systemd/syste
 systemctl enable evenkeel-os-disk-unlock-check.service
 install -Dm644 /ctx/evenkeel-os-tools.desktop /usr/share/applications/evenkeel-os-tools.desktop
 install -Dm644 -t /usr/share/icons/hicolor/scalable/apps /ctx/branding/evenkeel-os-wheelhouse.svg
+install -Dm644 -t /usr/share/icons/hicolor/scalable/actions /ctx/branding/sections/*.svg
 gtk-update-icon-cache -f /usr/share/icons/hicolor
-grep -qa evenkeel-os-wheelhouse /usr/share/icons/hicolor/icon-theme.cache \
-  || fail "Wheelhouse's icon isn't in the icon cache"
+for icon in evenkeel-os-wheelhouse evenkeel-os-ships-wheel-symbolic evenkeel-os-engine-room-symbolic \
+  evenkeel-os-crows-nest-symbolic evenkeel-os-anchor-symbolic; do
+  grep -qa "$icon" /usr/share/icons/hicolor/icon-theme.cache || fail "Wheelhouse's icon $icon isn't in the icon cache"
+done
 if ! { grep -qx "Icon=evenkeel-os-wheelhouse" /usr/share/applications/evenkeel-os-tools.desktop && grep -qx "Name=Wheelhouse" \
   /usr/share/applications/evenkeel-os-tools.desktop; }; then fail "Wheelhouse's launcher has the wrong name or icon"; fi
 # The setup checklist opens once at a new user's first login.

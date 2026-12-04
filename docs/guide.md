@@ -256,7 +256,7 @@ Automatic updates, undoing an update, firmware and certificate alerts.
 
 ### Undo the last update
 
-1. If something stopped working after an update, open Wheelhouse, Updates, Undo the last update.
+1. If something stopped working after an update, open Wheelhouse, Safety nets, Undo the last update.
 2. Click Undo the update, type your password, and restart. Your files and apps aren't touched.
 3. Automatic updates pause for 3 days, so the same update doesn't come straight back. They turn back on by themselves.
 4. Changed your mind? Open Undo the last update again and click Use the newer version.
@@ -278,7 +278,7 @@ Automatic updates, undoing an update, firmware and certificate alerts.
 ### Certificate alerts
 
 1. Certificates are how the computer knows a secure website is real. An alert shows when one has expired, expires soon, or was removed.
-2. Open Wheelhouse, Get help, Certificate alerts to see them.
+2. Open Wheelhouse, Certificate alerts to see them.
 3. For an expired one that was added to this computer, it offers Remove it. Fedora's own ones are replaced by updates, so keep automatic updates on.
 
 ## Making it yours
@@ -384,7 +384,7 @@ Sending details to your helper, checking rollback, and terminal commands.
 
 ### Check that automatic rollback works
 
-1. Open Wheelhouse, Get help, Test automatic rollback. Save your work first.
+1. Open Wheelhouse, Safety nets, Test automatic rollback. Save your work first.
 2. Pick a test, click Start the test, and type your password.
 3. For the tests that break one thing, like Sound driver blocked, log in when the login screen shows.
 4. For those, a window asks before each restart. Click Restart now, or Not yet to save your work first.

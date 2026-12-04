@@ -167,8 +167,50 @@ def test_the_network_and_sharing_pages_are_their_own_sections_with_no_tool_rows(
 def test_the_updates_page_ends_with_the_group_about_apps_from_their_own_sources(panel, monkeypatch):
     held, _made = page_of(panel, monkeypatch, "updates")
     assert held[0] == ("Updating", ["System Update", "Automatic updates", "Update firmware"])
-    assert [title for title, _rows in held] == ["Updating", "If something went wrong",
-                                                "Apps from their own download sources"]
+    assert [title for title, _rows in held] == ["Updating", "Apps from their own download sources"]
+
+
+def test_the_safety_nets_page_holds_undo_and_the_two_tests(panel, monkeypatch):
+    held, made = page_of(panel, monkeypatch, "safety")
+    assert held == [("If something went wrong", ["Undo the last update"]),
+                    ("Check that it can't break", ["Test automatic rollback", "Test warning messages"])]
+    assert made == []
+
+
+def test_the_certificate_alerts_page_holds_its_one_tool(panel, monkeypatch):
+    held, _made = page_of(panel, monkeypatch, "certs")
+    assert held == [("Trusted certificates", ["Certificate alerts"])]
+
+
+def test_each_page_is_in_exactly_one_sidebar_section(panel):
+    in_sections = [key for _name, _about, _icon, keys in panel.SECTIONS for key in keys]
+    assert in_sections == [key for key, _name, _icon in panel.PAGES]
+
+
+def test_a_section_heading_shows_its_icon_name_and_line_and_cannot_be_picked(panel):
+    row = panel.Window.section_heading("Anchor", "Undo an update and test the safety nets",
+                                       "evenkeel-os-anchor-symbolic")
+    assert row.kwargs["selectable"] is False
+    assert row.kwargs["activatable"] is False
+    assert row.kwargs["focusable"] is False
+    box = row.kwargs["child"]
+    top, line = (args[0] for args in box.told("append"))
+    assert line.kwargs["label"] == "Undo an update and test the safety nets"
+    assert line.kwargs["wrap"] is True
+    image, name = (args[0] for args in top.told("append"))
+    assert image.args == ("evenkeel-os-anchor-symbolic",)
+    assert name.kwargs["label"] == "Anchor" and name.kwargs["wrap"] is True
+
+
+@pytest.mark.parametrize(("asked", "picked"), [("certs", "certs"), ("updates", "updates"), ("nowhere", "overview")])
+def test_opening_on_a_page_picks_its_row_by_name_whatever_headings_come_before_it(panel, asked, picked):
+    rows = {key: Widget(key=key) for key in ("overview", "updates", "certs")}
+    shown = window(panel, page_rows=rows, sidebar=Widget())
+    shown.present = lambda: None
+    shown.sidebar.get_selected_row = lambda: rows[picked]
+    shown.show(asked)
+    assert shown.sidebar.told("select_row") == [(rows[picked],)]
+    assert rows[picked].told("grab_focus") == [()]
 
 
 def test_the_help_page_ends_with_the_terminal_list_and_has_a_row_for_each_guide_topic(panel, monkeypatch):
@@ -675,7 +717,14 @@ def test_the_window_builds_its_pages_sidebar_and_handlers_in_order(panel, monkey
     page_keys = [key for key, _name, _icon in panel.PAGES]
     assert [args[1] for args in opened.stack.told("add_named")] == (
         page_keys + ["search", "tool", "guide"] + [f"guide-{topic[0]}" for topic in guide.TOPICS])
-    assert [row.key for (row,) in opened.sidebar.told("append")] == page_keys
+    rows = [row for (row,) in opened.sidebar.told("append")]
+    headings = [row for row in rows if row.kwargs.get("selectable") is False]
+    assert len(headings) == len(panel.SECTIONS)
+    expected = []
+    for _name, _about, _icon, keys in panel.SECTIONS:
+        expected += ["heading", *keys]
+    assert ["heading" if row in headings else row.key for row in rows] == expected
+    assert opened.page_rows == {row.key: row for row in rows if row not in headings}
     assert [(signal, handler) for signal, handler, _extra in opened.sidebar.handlers] == [
         ("row-selected", opened.on_page), ("row-activated", opened.on_page)]
     assert ("close-request", opened.on_close, ()) in opened.handlers
