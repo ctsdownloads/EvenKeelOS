@@ -262,8 +262,8 @@ TOPICS = [
              (N_("Click Turn off or Turn on. Turning them off asks for your password."), ""),
          ]),
          (N_("Undo the last update"), [
-             (N_("If something stopped working after an update, open Wheelhouse, Updates, Undo the last update."),
-              "page:updates"),
+             (N_("If something stopped working after an update, open Wheelhouse, Safety nets, Undo the last update."),
+              "page:safety"),
              (N_("Click Undo the update, type your password, and restart. Your files and apps aren't touched."), ""),
              (N_("Automatic updates pause for 3 days, so the same update doesn't come straight back. They turn back on "
                  "by themselves."), ""),
@@ -289,7 +289,7 @@ TOPICS = [
          (N_("Certificate alerts"), [
              (N_("Certificates are how the computer knows a secure website is real. An alert shows when one has "
                  "expired, expires soon, or was removed."), ""),
-             (N_("Open Wheelhouse, Get help, Certificate alerts to see them."), "page:help"),
+             (N_("Open Wheelhouse, Certificate alerts to see them."), "page:certs"),
              (N_("For an expired one that was added to this computer, it offers Remove it. Fedora's own ones are "
                  "replaced by updates, so keep automatic updates on."), ""),
          ]),
@@ -386,7 +386,7 @@ TOPICS = [
              (N_("Undo it. See Updates and safety."), "topic:updates"),
          ]),
          (N_("Check that automatic rollback works"), [
-             (N_("Open Wheelhouse, Get help, Test automatic rollback. Save your work first."), "page:help"),
+             (N_("Open Wheelhouse, Safety nets, Test automatic rollback. Save your work first."), "page:safety"),
              (N_("Pick a test, click Start the test, and type your password."), ""),
              (N_("For the tests that break one thing, like Sound driver blocked, log in when the login screen "
                  "shows."), ""),

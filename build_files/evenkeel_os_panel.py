@@ -54,13 +54,23 @@ CSS = b"""
 """
 
 PAGES = [("overview", N_("Overview"), "go-home-symbolic"),
-         ("updates", N_("Updates"), "software-update-available-symbolic"),
          ("apps", N_("Apps"), "view-app-grid-symbolic"),
+         ("yours", N_("Make it yours"), "applications-graphics-symbolic"),
+         ("help", N_("Get help"), "help-about-symbolic"),
+         ("updates", N_("Updates"), "software-update-available-symbolic"),
+         ("disk", N_("Disk and startup"), "drive-harddisk-symbolic"),
          ("network", N_("Network safety"), "security-high-symbolic"),
          ("sharing", N_("Shared folders"), "folder-remote-symbolic"),
-         ("disk", N_("Disk and startup"), "drive-harddisk-symbolic"),
-         ("yours", N_("Make it yours"), "applications-graphics-symbolic"),
-         ("help", N_("Get help"), "help-about-symbolic")]
+         ("certs", N_("Certificate alerts"), "emblem-important-symbolic"),
+         ("safety", N_("Safety nets"), "edit-undo-symbolic")]
+# The sidebar's sections: name, what is in them, icon, and their pages in PAGES order.
+SECTIONS = [(N_("Wheelhouse"), N_("Start here: overview, apps, your look and help"),
+             "evenkeel-os-ships-wheel-symbolic", ("overview", "apps", "yours", "help")),
+            (N_("Engine room"), N_("Updates, disk and startup"), "evenkeel-os-engine-room-symbolic",
+             ("updates", "disk")),
+            (N_("Crow's nest"), N_("Network safety, shared folders and certificate alerts"),
+             "evenkeel-os-crows-nest-symbolic", ("network", "sharing", "certs")),
+            (N_("Anchor"), N_("Undo an update and test the safety nets"), "evenkeel-os-anchor-symbolic", ("safety",))]
 
 
 def tr(text):
@@ -151,7 +161,7 @@ def tool_list():
         Tool("updates", N_("Updating"), N_("Update firmware"),
              N_("Updates for the computer's own parts, like the BIOS"),
              "preferences-system-symbolic", t + ["firmware"], "evenkeel-os-tools firmware", N_("fwupd uefi")),
-        Tool("updates", N_("If something went wrong"), N_("Undo the last update"),
+        Tool("safety", N_("If something went wrong"), N_("Undo the last update"),
              N_("Go back to the version from before the last update. Automatic updates then pause for 3 days."),
              "edit-undo-symbolic", t + ["undo-update"], "evenkeel-os-tools undo-update", N_("rollback revert")),
         Tool("apps", N_("Get apps"), N_("Get apps"), N_("Browse and install apps in Bazaar. They update on their own."),
@@ -248,15 +258,15 @@ def tool_list():
         Tool("help", N_("Something not right?"), N_("Save problem details"),
              N_("Makes one file of recent errors. Email it to your helper."), "document-save-symbolic",
              t + ["problem-details"], "evenkeel-os-tools problem-details", N_("logs report error")),
-        Tool("help", N_("Check that it can't break"), N_("Test automatic rollback"),
+        Tool("safety", N_("Check that it can't break"), N_("Test automatic rollback"),
              N_("Check that the computer goes back by itself when a new version won't start, and puts back deleted "
                 "settings"), "view-refresh-symbolic", t + ["test-rollback"], "evenkeel-os-tools test-rollback",
              N_("greenboot repair settings")),
-        Tool("help", N_("Check that it can't break"), N_("Test warning messages"),
+        Tool("safety", N_("Check that it can't break"), N_("Test warning messages"),
              N_("See the warnings for full firmware storage, a full startup partition and disk unlock"),
              "dialog-warning-symbolic", t + ["test-messages"], "evenkeel-os-tools test-messages",
              N_("firmware efivarfs nvram secure boot boot partition tpm")),
-        Tool("help", N_("Check that it can't break"), N_("Certificate alerts"),
+        Tool("certs", N_("Trusted certificates"), N_("Certificate alerts"),
              N_("Security certificates that expired, expire within 30 days or were removed"), "security-high-symbolic",
              t + ["certificates"], "evenkeel-os-tools certificates", N_("certificate ssl tls https trust expire")),
     ]
@@ -313,13 +323,18 @@ class Window(Adw.ApplicationWindow):
         self.search.connect("search-changed", self.on_search)
         self.search.connect("activate", lambda *_args: self.split.set_show_content(True))
         self.sidebar = Gtk.ListBox(css_classes=["navigation-sidebar"])
-        for key, name, icon in PAGES:
-            box = Gtk.Box(spacing=12, margin_top=8, margin_bottom=8, margin_start=6)
-            box.append(Gtk.Image.new_from_icon_name(icon))
-            box.append(Gtk.Label(label=_(name), xalign=0))
-            r = Gtk.ListBoxRow(child=box)
-            r.key = key
-            self.sidebar.append(r)
+        icons = {k: i for k, _name, i in PAGES}
+        self.page_rows = {}
+        for name, about, icon, keys in SECTIONS:
+            self.sidebar.append(self.section_heading(name, about, icon))
+            for key in keys:
+                box = Gtk.Box(spacing=12, margin_top=6, margin_bottom=6, margin_start=18)
+                box.append(Gtk.Image.new_from_icon_name(icons[key]))
+                box.append(Gtk.Label(label=page_names()[key], xalign=0, wrap=True, hexpand=True))
+                r = Gtk.ListBoxRow(child=box)
+                r.key = key
+                self.page_rows[key] = r
+                self.sidebar.append(r)
         self.sidebar.connect("row-selected", self.on_page)
         self.sidebar.connect("row-activated", self.on_page)       # the page already shown, picked again after a search
         side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -328,6 +343,18 @@ class Window(Adw.ApplicationWindow):
         side_view = Adw.ToolbarView(content=side)
         side_view.add_top_bar(Adw.HeaderBar(title_widget=Adw.WindowTitle(title=_("EvenKeelOS Wheelhouse"))))
         return side_view
+
+    @staticmethod
+    def section_heading(name, about, icon):
+        """A sidebar heading over its pages: not a page itself, so it can't be picked."""
+        top = Gtk.Box(spacing=12)
+        top.append(Gtk.Image.new_from_icon_name(icon))
+        top.append(Gtk.Label(label=_(name), xalign=0, wrap=True, hexpand=True, css_classes=["heading"]))
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, margin_top=12, margin_start=6)
+        box.append(top)
+        box.append(Gtk.Label(label=_(about), xalign=0, wrap=True, margin_start=28,
+                             css_classes=["caption", "dim-label"]))
+        return Gtk.ListBoxRow(child=box, selectable=False, activatable=False, focusable=False)
 
     def build_split(self, side_view, content):
         """Put the two sides together, folding into one at a narrow width."""
@@ -1412,8 +1439,7 @@ class Window(Adw.ApplicationWindow):
         if page == "guide":
             self.open_guide(at_login)
             return
-        keys = [k for k, _name, _icon in PAGES]
-        self.sidebar.select_row(self.sidebar.get_row_at_index(keys.index(page) if page in keys else 0))
+        self.sidebar.select_row(self.page_rows.get(page, self.page_rows["overview"]))
         self.present()
         self.sidebar.get_selected_row().grab_focus()      # not the search box, so its hint stays readable
 
