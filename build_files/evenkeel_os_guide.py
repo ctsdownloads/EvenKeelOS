@@ -114,7 +114,7 @@ TOPICS = [
               "settings:applications"),
          ]),
          (N_("Open your folders from another computer at home"), [
-             (N_("Open Wheelhouse, Shared folders."), "page:sharing"),
+             (N_("Open Wheelhouse, Crow's nest, Shared folders."), "page:sharing"),
              (N_("Set a sharing password, then turn on Share folders on Home networks."), ""),
              (N_("Click Add a folder and pick it. It starts as Read only: change it to Read and write if the other "
                  "computer should save there too."), ""),
@@ -199,8 +199,8 @@ TOPICS = [
                  "Not sure? Keep Public place."), "page:network"),
          ]),
          (N_("Home, Work or Public place"), [
-             (N_("Open Wheelhouse, Network safety. Your networks lists every network this computer has joined."),
-              "page:network"),
+             (N_("Open Wheelhouse, Crow's nest, Network safety. Your networks lists every network this computer "
+                 "has joined."), "page:network"),
              (N_("Public place: nothing on the network can reach your computer. Pick it for cafes, hotels and "
                  "airports."),
               ""),
@@ -212,7 +212,7 @@ TOPICS = [
                  "name."), ""),
          ]),
          (N_("Let other computers in"), [
-             (N_("Open Wheelhouse, Network safety. Under Also let in, on Home, there are two switches."),
+             (N_("Open Wheelhouse, Crow's nest, Network safety. Under Also let in, on Home, there are two switches."),
               "page:network"),
              (N_("Log in from another computer (SSH): for people who use a terminal. Leave it off if you don't know "
                  "it."),
@@ -221,7 +221,8 @@ TOPICS = [
              (N_("Both ask for your password, and work only on Home."), ""),
          ]),
          (N_("Let an app or game in"), [
-             (N_("Open Wheelhouse, Network safety. Under Apps and ports let in, pick the place."), "page:network"),
+             (N_("Open Wheelhouse, Crow's nest, Network safety. Under Apps and ports let in, pick the place."),
+              "page:network"),
              (N_("Click Let an app in, type its name, like Minecraft or Jellyfin, and click it."), ""),
              (N_("Not in the list? Click Open a port and type the number the app's own instructions give."), ""),
              (N_("On a Public place it asks first, because strangers could reach it too. The bin next to it closes it "
@@ -255,15 +256,15 @@ TOPICS = [
              (N_("Every day at 4 am, or at the next start, the system, your apps and app boxes update."), ""),
              (N_("A new system version is used from the next restart. Keep working, and restart when it suits you."),
               ""),
-             (N_("To update now: open Wheelhouse, Updates, System Update."), "page:updates"),
+             (N_("To update now: open Wheelhouse, Engine room, Updates, System Update."), "page:updates"),
          ]),
          (N_("Turn automatic updates off or on"), [
-             (N_("Open Wheelhouse, Updates, Automatic updates. On is recommended."), "page:updates"),
+             (N_("Open Wheelhouse, Engine room, Updates, Automatic updates. On is recommended."), "page:updates"),
              (N_("Click Turn off or Turn on. Turning them off asks for your password."), ""),
          ]),
          (N_("Undo the last update"), [
-             (N_("If something stopped working after an update, open Wheelhouse, Safety nets, Undo the last update."),
-              "page:safety"),
+             (N_("If something stopped working after an update, open Wheelhouse, Anchor, Safety nets, Undo the "
+                 "last update."), "page:safety"),
              (N_("Click Undo the update, type your password, and restart. Your files and apps aren't touched."), ""),
              (N_("Automatic updates pause for 3 days, so the same update doesn't come straight back. They turn back on "
                  "by themselves."), ""),
@@ -279,7 +280,7 @@ TOPICS = [
          ]),
          (N_("Update firmware"), [
              (N_("Firmware is the software built into the computer's own parts, like the BIOS."), ""),
-             (N_("Plug the computer in. Open Wheelhouse, Updates, Update firmware."), "page:updates"),
+             (N_("Plug the computer in. Open Wheelhouse, Engine room, Updates, Update firmware."), "page:updates"),
              (N_("If updates are listed, click Update and type your password. Some finish while the computer "
                  "restarts."),
               ""),
@@ -289,7 +290,8 @@ TOPICS = [
          (N_("Certificate alerts"), [
              (N_("Certificates are how the computer knows a secure website is real. An alert shows when one has "
                  "expired, expires soon, or was removed."), ""),
-             (N_("Open Wheelhouse, Certificate alerts to see them."), "page:certs"),
+             (N_("Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."),
+              "page:overview"),
              (N_("For an expired one that was added to this computer, it offers Remove it. Fedora's own ones are "
                  "replaced by updates, so keep automatic updates on."), ""),
          ]),
@@ -318,8 +320,8 @@ TOPICS = [
          (N_("Fonts and text size"), [
              (N_("Open Wheelhouse, Make it yours, Fonts and text."), "page:yours"),
              (N_("Click a font to pick another, or change Text size. 1.00 is the normal size."), ""),
-             (N_("The start menu's icons and EvenKeelOS's own windows, like Wheelhouse, grow with the text. A window "
-                 "already open grows the next time it opens."), ""),
+             (N_("The start menu's icons and EvenKeelOS's own windows grow with the text. Wheelhouse grows at once; "
+                 "other windows grow the next time they open."), ""),
              (N_("Click Back to the original to undo all of it."), ""),
          ]),
          (N_("Make everything bigger or smaller"), [
@@ -347,20 +349,20 @@ TOPICS = [
     ("startup", N_("Disk and startup"), "drive-harddisk-symbolic",
      N_("Freeing space, the disk password, boot options and BIOS settings"), [
          (N_("Free up disk space"), [
-             (N_("Open Wheelhouse, Disk and startup. The bar shows how much is free."), "page:disk"),
+             (N_("Open Wheelhouse, Engine room, Disk and startup. The bar shows how much is free."), "page:disk"),
              (N_("Click Free up disk space, then Free up space. Your files and apps aren't touched."), ""),
          ]),
          (N_("Skip the disk password at startup"), [
              (N_("If you type a disk password every time the computer starts, it can unlock by itself with the "
                  "computer's security chip."), ""),
-             (N_("Open Wheelhouse, Disk and startup, Unlock disk automatically."), "page:disk"),
+             (N_("Open Wheelhouse, Engine room, Disk and startup, Unlock disk automatically."), "page:disk"),
              (N_("Click Turn on, type the disk password once, and restart."), ""),
              (N_("After a BIOS or firmware update, it may ask for the disk password again. After you log in, click "
                  "Set it up again."), ""),
          ]),
          (N_("Fix screen flicker or a drive that freezes"), [
-             (N_("Open Wheelhouse, Disk and startup. Under Common fixes, turn on the one that matches the problem."),
-              "page:disk"),
+             (N_("Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches "
+                 "the problem."), "page:disk"),
              (N_("Click Apply and type your password. Saving takes about a minute: don't restart until it says "
                  "Done."), ""),
              (N_("When it says Done, click Restart now. The fix starts at the restart."), ""),
@@ -369,7 +371,7 @@ TOPICS = [
                  "explained first."), ""),
          ]),
          (N_("BIOS settings"), [
-             (N_("Open Wheelhouse, Disk and startup, Restart into BIOS settings."), "page:disk"),
+             (N_("Open Wheelhouse, Engine room, Disk and startup, Restart into BIOS settings."), "page:disk"),
              (N_("Save your work, then click Restart now."), ""),
              (N_("The BIOS screen uses the keyboard. When you're done, choose Save and Exit, or Exit."), ""),
          ]),
@@ -386,7 +388,8 @@ TOPICS = [
              (N_("Undo it. See Updates and safety."), "topic:updates"),
          ]),
          (N_("Check that automatic rollback works"), [
-             (N_("Open Wheelhouse, Safety nets, Test automatic rollback. Save your work first."), "page:safety"),
+             (N_("Open Wheelhouse, Anchor, Safety nets, Test automatic rollback. Save your work first."),
+              "page:safety"),
              (N_("Pick a test, click Start the test, and type your password."), ""),
              (N_("For the tests that break one thing, like Sound driver blocked, log in when the login screen "
                  "shows."), ""),

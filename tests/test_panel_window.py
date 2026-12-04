@@ -128,7 +128,8 @@ def page_of(panel, monkeypatch, key):
 def test_the_overview_page_starts_with_its_banner_then_the_tool_groups(panel, monkeypatch):
     held, made = page_of(panel, monkeypatch, "overview")
     assert held == ["overview_banner",
-                    ("Quick fixes", ["Undo the last update", "Free up disk space", "Save problem details"]),
+                    ("Quick fixes", ["Undo the last update", "Free up disk space", "Save problem details",
+                                     "Certificate alerts"]),
                     ("Getting started", ["Setup checklist"])]
     assert made == ["overview_banner"]
 
@@ -177,11 +178,6 @@ def test_the_safety_nets_page_holds_undo_and_the_two_tests(panel, monkeypatch):
     assert made == []
 
 
-def test_the_certificate_alerts_page_holds_its_one_tool(panel, monkeypatch):
-    held, _made = page_of(panel, monkeypatch, "certs")
-    assert held == [("Trusted certificates", ["Certificate alerts"])]
-
-
 def test_each_page_is_in_exactly_one_sidebar_section(panel):
     in_sections = [key for _name, _about, _icon, keys in panel.SECTIONS for key in keys]
     assert in_sections == [key for key, _name, _icon in panel.PAGES]
@@ -202,9 +198,9 @@ def test_a_section_heading_shows_its_icon_name_and_line_and_cannot_be_picked(pan
     assert name.kwargs["label"] == "Anchor" and name.kwargs["wrap"] is True
 
 
-@pytest.mark.parametrize(("asked", "picked"), [("certs", "certs"), ("updates", "updates"), ("nowhere", "overview")])
+@pytest.mark.parametrize(("asked", "picked"), [("safety", "safety"), ("updates", "updates"), ("nowhere", "overview")])
 def test_opening_on_a_page_picks_its_row_by_name_whatever_headings_come_before_it(panel, asked, picked):
-    rows = {key: Widget(key=key) for key in ("overview", "updates", "certs")}
+    rows = {key: Widget(key=key) for key in ("overview", "updates", "safety")}
     shown = window(panel, page_rows=rows, sidebar=Widget())
     shown.present = lambda: None
     shown.sidebar.get_selected_row = lambda: rows[picked]
@@ -714,6 +710,12 @@ def test_the_window_builds_its_pages_sidebar_and_handlers_in_order(panel, monkey
     assert opened.kwargs == {"application": "the app", "title": "EvenKeelOS Wheelhouse", "default_width": 1040,
                              "default_height": 760}
     assert opened.t is tools_module
+    (signal, handler), = opened.text_size.told("connect")
+    assert signal == "changed::text-scaling-factor"
+    fitted = []
+    opened.fit_to_text = lambda: fitted.append(True)
+    handler(opened.text_size, "text-scaling-factor")
+    assert fitted == [True]
     page_keys = [key for key, _name, _icon in panel.PAGES]
     assert [args[1] for args in opened.stack.told("add_named")] == (
         page_keys + ["search", "tool", "guide"] + [f"guide-{topic[0]}" for topic in guide.TOPICS])
@@ -893,6 +895,23 @@ def test_a_certificate_warning_comes_before_the_startup_partition(panel):
     assert shown.banner_action == "certificates"
 
 
+@pytest.mark.parametrize(("certs", "shown_row"), [(0, False), (2, True)])
+def test_certificate_alerts_shows_on_overview_only_while_one_needs_attention_whatever_the_banner_says(
+        panel, certs, shown_row):
+    shown = overview(panel)
+    row = Widget()
+    shown.subtitles = {"Certificate alerts": [row]}
+    shown.show_state(overview_state(staged={"staged": True}, certs=certs))
+    assert shown.banner_action == "restart"
+    assert row.told("set_visible") == [(shown_row,)]
+
+
+def test_certificate_alerts_is_a_quick_fix_on_overview_and_searchable(panel):
+    tool, = [t for t in panel.tool_list() if t.title == "Certificate alerts"]
+    assert (tool.page, tool.group) == ("overview", "Quick fixes")
+    assert tool.action[1:] == ["certificates"]
+
+
 def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, tmp_path):
     sent = []
     monkeypatch.setattr(panel.GLib, "idle_add", lambda fn, state: sent.append(state))
@@ -911,3 +930,15 @@ def test_the_banner_details_open_the_startup_partition_warning(panel):
     shown = window(panel, banner_action="boot-space", run_tool=lambda *args: calls.append(args))
     shown.on_banner_button(None)
     assert calls == [("Startup partition", [TOOLS, "boot-space"])]
+
+
+@pytest.mark.parametrize(("maximized", "resized"), [(False, [(1508, 1102)]), (True, [])])
+def test_the_open_window_resizes_when_the_text_size_changes_unless_maximized(panel, monkeypatch, maximized, resized):
+    monkeypatch.setattr(panel, "grown", lambda w, h, _gdk: (round(w * 1.45), round(h * 1.45)))
+    shown = window(panel)
+    shown.is_maximized = lambda: maximized
+    shown.is_fullscreen = lambda: False
+    sizes = []
+    shown.set_default_size = lambda w, h: sizes.append((w, h))
+    shown.fit_to_text()
+    assert sizes == resized

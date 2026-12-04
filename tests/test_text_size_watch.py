@@ -63,6 +63,7 @@ def desktop(tmp_path, monkeypatch):
         done = REAL(["bash", str(WATCH)], env=env, capture_output=True, text=True, timeout=30, check=False)
         settings.update(json.loads((tmp_path / "settings.json").read_text()))
         return done
+    watch_once.state = tmp_path / "state" / "evenkeel-os" / "text-size"
     return settings, watch_once
 
 
@@ -70,7 +71,7 @@ def test_bigger_text_grows_every_menu_size_by_the_same_amount(desktop):
     settings, watch_once = desktop
     settings["scale"] = "1.45"
     assert watch_once().returncode == 1        # the watch "stopped" at once here, so systemd would start it again
-    assert settings["user"] == {f"{ARC} menu-button-icon-size": "29", f"{ARC} icon-size-apps": "23",
+    assert settings["user"] == {f"{ARC} icon-size-apps": "23",
                              f"{ARC} icon-size-shortcuts": "23", f"{ARC} icon-size-buttons": "23",
                              f"{ARC} icon-size-categories": "35", f"{ARC} icon-size-misc": "23",
                              f"{LOGO} menu-button-icon-size": "36"}
@@ -116,3 +117,16 @@ def test_a_size_that_could_not_be_changed_is_still_followed_next_time(desktop):
     settings["scale"] = "1.0"
     watch_once()
     assert settings["user"] == {}
+
+
+@pytest.mark.parametrize(("now", "after"), [("29", None), ("33", "33")])
+def test_the_windows_start_button_size_it_used_to_set_goes_back_unless_the_person_changed_it(desktop, now, after):
+    settings, watch_once = desktop
+    watch_once.state.parent.mkdir(parents=True)
+    watch_once.state.write_text(f"{ARC} menu-button-icon-size 29\n{ARC} icon-size-apps 23\n")
+    settings["user"] = {f"{ARC} menu-button-icon-size": now, f"{ARC} icon-size-apps": "23"}
+    settings["scale"] = "1.45"
+    watch_once()
+    assert settings["user"].get(f"{ARC} menu-button-icon-size") == after
+    assert settings["user"][f"{ARC} icon-size-apps"] == "23"
+    assert f"{ARC} menu-button-icon-size" not in watch_once.state.read_text()

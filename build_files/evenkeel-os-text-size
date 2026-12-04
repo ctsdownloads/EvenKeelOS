@@ -5,7 +5,6 @@ text=(org.gnome.desktop.interface text-scaling-factor)
 state=${XDG_STATE_HOME:-$HOME/.local/state}/evenkeel-os/text-size     # the sizes set here last: "schema key value"
 # schema, its settings folder, key, and the size at normal text (ArcMenu's own sizes for its "arcmenu" layout)
 icons=(
-  "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ menu-button-icon-size 20"
   "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-apps 16"
   "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-shortcuts 16"
   "org.gnome.shell.extensions.arcmenu /org/gnome/shell/extensions/arcmenu/ icon-size-buttons 16"
@@ -34,6 +33,12 @@ follow() {
       fi
     fi
   done
+  # A size set here for a key no longer followed (the Windows start button) goes back to its default.
+  while read -r schema key last; do
+    printf '%s\n' "${icons[@]}" | grep -q "^$schema [^ ]* $key " && continue
+    folder=$(printf '%s\n' "${icons[@]}" | awk -v s="$schema" '$1 == s {print $2; exit}')
+    [ -n "$folder" ] && [ "$(dconf read "$folder$key")" = "$last" ] && gsettings reset "$schema" "$key"
+  done < <(cat "$state" 2>/dev/null)
   mkdir -p "${state%/*}" && printf '%s' "$set" > "$state"
 }
 follow

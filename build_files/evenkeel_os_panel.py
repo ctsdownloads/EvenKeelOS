@@ -61,15 +61,14 @@ PAGES = [("overview", N_("Overview"), "go-home-symbolic"),
          ("disk", N_("Disk and startup"), "drive-harddisk-symbolic"),
          ("network", N_("Network safety"), "security-high-symbolic"),
          ("sharing", N_("Shared folders"), "folder-remote-symbolic"),
-         ("certs", N_("Certificate alerts"), "emblem-important-symbolic"),
          ("safety", N_("Safety nets"), "edit-undo-symbolic")]
 # The sidebar's sections: name, what is in them, icon, and their pages in PAGES order.
 SECTIONS = [(N_("Wheelhouse"), N_("Start here: overview, apps, your look and help"),
              "evenkeel-os-ships-wheel-symbolic", ("overview", "apps", "yours", "help")),
             (N_("Engine room"), N_("Updates, disk and startup"), "evenkeel-os-engine-room-symbolic",
              ("updates", "disk")),
-            (N_("Crow's nest"), N_("Network safety, shared folders and certificate alerts"),
-             "evenkeel-os-crows-nest-symbolic", ("network", "sharing", "certs")),
+            (N_("Crow's nest"), N_("Network safety and shared folders"), "evenkeel-os-crows-nest-symbolic",
+             ("network", "sharing")),
             (N_("Anchor"), N_("Undo an update and test the safety nets"), "evenkeel-os-anchor-symbolic", ("safety",))]
 
 
@@ -150,6 +149,9 @@ def tool_list():
              N_("A file of recent errors to email to your helper"),
              "document-save-symbolic", t + ["problem-details"], "evenkeel-os-tools problem-details",
              N_("logs report error")),
+        Tool("overview", N_("Quick fixes"), N_("Certificate alerts"),
+             N_("Security certificates that expired, expire within 30 days or were removed"), "security-high-symbolic",
+             t + ["certificates"], "evenkeel-os-tools certificates", N_("certificate ssl tls https trust expire")),
         Tool("overview", N_("Getting started"), N_("Setup checklist"),
              N_("Media codecs, disk unlock, getting apps and Webcam Control, one at a time"),
              "checkbox-checked-symbolic", t + ["setup"], "evenkeel-os-tools setup", N_("first start")),
@@ -266,9 +268,6 @@ def tool_list():
              N_("See the warnings for full firmware storage, a full startup partition and disk unlock"),
              "dialog-warning-symbolic", t + ["test-messages"], "evenkeel-os-tools test-messages",
              N_("firmware efivarfs nvram secure boot boot partition tpm")),
-        Tool("certs", N_("Trusted certificates"), N_("Certificate alerts"),
-             N_("Security certificates that expired, expire within 30 days or were removed"), "security-high-symbolic",
-             t + ["certificates"], "evenkeel-os-tools certificates", N_("certificate ssl tls https trust expire")),
     ]
 
 
@@ -277,6 +276,8 @@ class Window(Adw.ApplicationWindow):
         width, height = grown(WINDOW_WIDTH, WINDOW_HEIGHT, Gdk)
         super().__init__(application=app, title=_("EvenKeelOS Wheelhouse"), default_width=width, default_height=height)
         self.t = tools_module
+        self.text_size = Gio.Settings.new("org.gnome.desktop.interface")      # kept, or its signal stops
+        self.text_size.connect("changed::text-scaling-factor", lambda *_args: self.fit_to_text())
         self.tools = tool_list()
         self.toasts = Adw.ToastOverlay()
         self.subtitles = {}          # Tool -> its row, for rows whose text shows the current state
@@ -289,6 +290,7 @@ class Window(Adw.ApplicationWindow):
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         for key, _name, _icon in PAGES:
             self.stack.add_named(self.page(key), key)
+        self.set_shown(N_("Certificate alerts"), False)         # on Overview only while a certificate needs attention
         self.results = Adw.PreferencesGroup()
         search_page = Adw.PreferencesPage()
         search_page.add(self.results)
@@ -343,6 +345,11 @@ class Window(Adw.ApplicationWindow):
         side_view = Adw.ToolbarView(content=side)
         side_view.add_top_bar(Adw.HeaderBar(title_widget=Adw.WindowTitle(title=_("EvenKeelOS Wheelhouse"))))
         return side_view
+
+    def fit_to_text(self):
+        """Resize at once when the text size changes, to the size the window would open at now."""
+        if not (self.is_maximized() or self.is_fullscreen()):
+            self.set_default_size(*grown(WINDOW_WIDTH, WINDOW_HEIGHT, Gdk))
 
     @staticmethod
     def section_heading(name, about, icon):
@@ -1198,6 +1205,7 @@ class Window(Adw.ApplicationWindow):
         if warn:
             self.banner.add_css_class("ek-warn")
         self.banner_button.set_visible(True)
+        self.set_shown(N_("Certificate alerts"), bool(s["certs"]))
         d, mb = s["disk"], 1_000_000
         self.disk_row.set_title(_("{size} free").format(size=human(d.free // mb)))
         self.disk_row.set_subtitle(_("{used} of {total} used").format(used=human(d.used // mb),
@@ -1212,6 +1220,10 @@ class Window(Adw.ApplicationWindow):
                           _("They open in your usual browser. Choose to be asked about Chrome again.") if s["usual"]
                           else _("The first meeting asks whether to install Chrome or use your usual browser."))
         return False
+
+    def set_shown(self, title, shown):
+        for r in self.subtitles.get(title, []):
+            r.set_visible(shown)
 
     def set_subtitle(self, title, text):
         for r in self.subtitles.get(title, []):
