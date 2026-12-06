@@ -472,7 +472,7 @@ if rpm -q fedora-flathub-remote >/dev/null 2>&1; then dnf5 -y remove fedora-flat
 install -Dm644 /ctx/flathub.flatpakrepo /usr/share/evenkeel-os/flathub.flatpakrepo
 install -Dm644 /ctx/evenkeel-os-flathub.service /usr/lib/systemd/system/evenkeel-os-flathub.service
 # Default apps from Flathub, installed on the first start with internet.
-install -Dm644 /ctx/flathub-apps.txt /usr/share/evenkeel-os/flathub-apps.txt
+install -Dm644 -t /usr/share/evenkeel-os /ctx/flathub-apps.txt /ctx/flathub-app-changes.txt
 grep -qx net.nokyan.Resources /usr/share/evenkeel-os/flathub-apps.txt || fail "Resources (net.nokyan.Resources) is not in the Flathub apps list, so the Logo Menu's system monitor would be missing"
 install -Dm755 /ctx/evenkeel-os-flathub-apps /usr/libexec/evenkeel-os-flathub-apps
 systemctl disable flatpak-add-fedora-repos.service
@@ -528,10 +528,7 @@ dnf5 -y install glib2-devel
 bash /ctx/evenkeel-os-shell-theme.sh
 dnf5 -y remove glib2-devel
 install -Dm644 /ctx/branding/zz-evenkeel-os-background.gschema.override /usr/share/glib-2.0/schemas/zz-evenkeel-os-background.gschema.override
-install -Dm644 /ctx/zz-evenkeel-os-windows.gschema.override /usr/share/glib-2.0/schemas/zz-evenkeel-os-windows.gschema.override
-install -Dm644 /ctx/zz-evenkeel-os-no-tour.gschema.override /usr/share/glib-2.0/schemas/zz-evenkeel-os-no-tour.gschema.override
-install -Dm644 /ctx/zz-evenkeel-os-desktop.gschema.override /usr/share/glib-2.0/schemas/zz-evenkeel-os-desktop.gschema.override
-install -Dm644 /ctx/zz-evenkeel-os-login.gschema.override /usr/share/glib-2.0/schemas/zz-evenkeel-os-login.gschema.override
+install -Dm644 -t /usr/share/glib-2.0/schemas /ctx/zz-evenkeel-os-{windows,no-tour,desktop,login}.gschema.override
 install -Dm644 /ctx/branding/evenkeel-os-gdm-logo.png /usr/share/pixmaps/evenkeel-os-gdm-logo.png
 schemas
 got=$(GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri)
@@ -648,6 +645,9 @@ for a in evenkeel-os-update evenkeel-os-install-package evenkeel-os-remove-apps 
   grep -qx 'NoDisplay=true' "/usr/share/applications/$a.desktop" \
     || fail "$a still shows in Show Apps; it belongs inside Wheelhouse"
 done
+# Tools for experts stay installed, opened by their command in a terminal, but out of Show Apps and its search.
+sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true' \
+  /usr/share/applications/{firewall-config,htop,nvtop,input-remapper-gtk,org.gnome.tweaks}.desktop
 install -Dm644 /ctx/evenkeel_os_dialogs.py /usr/lib/evenkeel-os/evenkeel_os_dialogs.py
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_panel.py /ctx/evenkeel_os_panel_words.py
 # The EvenKeelOS guide in Wheelhouse, Get help; New to EvenKeelOS? at login after the setup checklist until ticked.

@@ -276,7 +276,8 @@ def sharing_sync(close=None):
     if not (state["on"] and shared and home):
         sharing_stop()
         return
-    options = "OPTIONS=" + " ".join(f"-i {i}" for i in home) + "\n"
+    # --preserve-case: the name as Avahi gives it, so Files shows this computer once, not twice
+    options = "OPTIONS=--preserve-case " + " ".join(f"-i {i}" for i in home) + "\n"
     moved = not WSDD_OPTIONS.exists() or WSDD_OPTIONS.read_text() != options
     WSDD_OPTIONS.parent.mkdir(parents=True, exist_ok=True)
     WSDD_OPTIONS.write_text(options)
