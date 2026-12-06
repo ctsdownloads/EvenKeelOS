@@ -166,7 +166,8 @@ other projects, under their own licenses, with their source available there:
   changed line of Python must be run by a test, the JavaScript tests (including
   the password rules, run against made-up requests) must pass, and, unless
   it only changes writing, its image must build and pass the boot test, before it
-  can be merged. A person reviews every change. See
+  can be merged. Its title must be one System Update's "What is new" can show
+  translated (the translation check). A person reviews every change. See
   [Code checks](docs/building.md#code-checks).
 - **Webcam Control** (for Brave and Chrome, off until turned on) is in this
   repository and signed in GitHub with its own key, kept as a GitHub secret. It
