@@ -51,6 +51,18 @@ while IFS= read -r line; do
     git) ref="refs/heads/$name"; label=${source#*/}
          new=$(git ls-remote "https://github.com/$source" "$ref" | awk -v r="$ref" '$2 == r {print $1}')
          link="https://github.com/$source/compare/$version...$new" ;;
+    release)
+      # source is a GitHub repository, name its newest x.y.z tag, version that tag's commit
+      tag=$(git ls-remote --tags --refs "https://github.com/$source" \
+        | awk '{sub("refs/tags/", "", $2)} $2 ~ /^v?[0-9]+\.[0-9]+\.[0-9]+$/ {print $2}' | sort -V | tail -1)
+      [ -n "$tag" ] || { echo "ERROR: no release tag found in $source"; exit 1; }
+      if [ "$tag" != "$name" ]; then
+        new=$(git ls-remote "https://github.com/$source" "refs/tags/$tag" "refs/tags/$tag^{}" | awk 'END {print $1}')
+        [[ $new =~ ^[0-9a-f]{40}$ ]] || { echo "ERROR: $source gave $tag an unexpected commit: $new"; exit 1; }
+        echo "- **${source#*/}**: version $name to $tag, https://github.com/$source/releases/tag/$tag" >> "$notes"
+        line="$kind $source $tag $new"
+      fi
+      printf '%s\n' "$line" >> "$new_lock"; continue ;;
     *) printf '%s\n' "$line" >> "$new_lock"; continue ;;
   esac
   [ -n "$new" ] || { echo "ERROR: no version of $label found in $source"; exit 1; }

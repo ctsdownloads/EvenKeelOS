@@ -82,13 +82,13 @@ can't change, so it stays working.
 | Logo Menu | The [Logo Menu](https://github.com/Aryan20/Logomenu) extension on the top-left logo: About My System, Activities, App Grid, Bazaar, Resources, Ghostty, Extensions, and Wheelhouse, which the build adds |
 | Windows-style layout | Optional, per user: a bottom bar from [Dash to Panel](https://github.com/home-sweet-gnome/dash-to-panel) and a start menu from [ArcMenu](https://gitlab.com/arcmenu/ArcMenu) on the EvenKeelOS logo, opening to the app categories, with Settings, System Update and Wheelhouse. It opens on the desktop at login, with no overview. Pick it in the installer (**Coming from Windows** picks it for you), or switch any time in Wheelhouse, Desktop layout (or `evenkeel-os-layout windows` / `current`), then log out and in |
 | Terminal | [Ghostty](https://ghostty.org/), replacing Ptyxis everywhere |
-| System monitor | [Resources](https://apps.gnome.org/Resources/) from Flathub; gnome-system-monitor is kept |
+| System monitor | [Resources](https://apps.gnome.org/Resources/), built into the image from its own source code at a locked version ([`build_files/build-resources.sh`](build_files/build-resources.sh)), so it's on the live USB too. Fedora's System Monitor is removed. Computers that had the Flathub copy have it removed after updating |
 | Security | The few helpers that run as root take a fixed set of commands and refuse anything else; every build tests them with hostile input, and the VPN helper takes only the four VPN names, or an app already added to the system. No-password actions are for the person at the computer only, not a remote login or a program running outside the desktop session. Device rules from apps can't open the computer's own disks, or every keyboard and mouse at once (a rule must name the device's maker). See [Apps from .rpm and .deb files](docs/apps.md#apps-from-rpm-and-deb-files) |
 | Fingerprint | On where the laptop has a supported reader; enroll in Settings, Users. A password is still set at install |
 | Firefox | Mozilla's own home page, no Fedora tile |
 | Microphone | Starts at 50% volume; a volume you set is kept |
 | Power modes | tuned, as on Fedora, set so a power-mode switch never waits on a running update |
-| Default apps | Fedora packages in [`build_files/default-apps.txt`](build_files/default-apps.txt), plus six from Flathub on the first start with internet ([`build_files/flathub-apps.txt`](build_files/flathub-apps.txt)): Errands, Pika Backup, Resources, ONLYOFFICE (for Word, Excel and PowerPoint files), Camera and Document Scanner. When a version adds or drops a default app, computers installed earlier get the same change once, after the update ([`build_files/flathub-app-changes.txt`](build_files/flathub-app-changes.txt)); apps you add or remove yourself are left alone. Firewall, Htop, nvtop, Input Remapper and Tweaks are installed but not in Show Apps or its search: open them in a terminal with `firewall-config`, `htop`, `nvtop`, `input-remapper-gtk` or `gnome-tweaks`. No email app |
+| Default apps | Fedora packages in [`build_files/default-apps.txt`](build_files/default-apps.txt), plus five from Flathub on the first start with internet ([`build_files/flathub-apps.txt`](build_files/flathub-apps.txt)): Errands, Pika Backup, ONLYOFFICE (for Word, Excel and PowerPoint files), Camera and Document Scanner. When a version adds or drops a default app, computers installed earlier get the same change once, after the update ([`build_files/flathub-app-changes.txt`](build_files/flathub-app-changes.txt)); apps you add or remove yourself are left alone. Firewall, Htop, nvtop, Input Remapper and Tweaks are installed but not in Show Apps or its search: open them in a terminal with `firewall-config`, `htop`, `nvtop`, `input-remapper-gtk` or `gnome-tweaks`. No email app |
 | App store | [Bazaar](https://github.com/kolunmi/bazaar), replacing GNOME Software. Its Curated tab has apps picked for EvenKeelOS (among them Brave, Discord, Telegram, ONLYOFFICE and Bitwarden), under an EvenKeelOS banner, with section names in every language |
 | Utilities folder | Holds Wheelhouse, with every EvenKeelOS tool inside it. Show Apps has no separate icons for them |
 | File types | Text files open in Text Editor, .rpm and .deb in Install Package File, .exe and .msi in Windows Program, Flatpak files in Bazaar |
@@ -143,8 +143,10 @@ other projects, under their own licenses, with their source available there:
   <https://copr.fedorainfracloud.org/coprs/ublue-os/packages/>.
 - **Ghostty:** built in <https://copr.fedorainfracloud.org/coprs/scottames/ghostty/>,
   source at <https://github.com/ghostty-org/ghostty>.
+- **Resources:** compiled during the image build from
+  <https://github.com/nokyan/resources> at a locked release.
 - **Locked versions:** the Universal Blue and Ghostty packages, Dash to Panel,
-  ArcMenu, Logo Menu and the ISO build tool are locked to exact versions and
+  ArcMenu, Logo Menu, Resources and the ISO build tool are locked to exact versions and
   checked daily for newer ones; Dash to Panel must carry Fedora's signature. See
   [Locked versions](docs/building.md#locked-versions).
 - **Signatures checked first:** every GitHub build checks Fedora's signature on the

@@ -58,8 +58,8 @@ mapfile -t pkgs < <(locked copr ublue-os/packages | tr ' ' -)
 dnf5 -y install "${pkgs[@]}" || locked_failed "uupd, Homebrew, ujust or Bazaar"
 rm -f /etc/yum.repos.d/ublue-os-packages.repo
 dnf5 -y remove gnome-software gnome-software-rpm-ostree
-# No GNOME tour: its Welcome popup would cover the setup checklist.
-dnf5 -y remove gnome-tour
+# No GNOME tour (its Welcome popup would cover the setup checklist); no System Monitor, Resources replaces it.
+dnf5 -y remove gnome-tour gnome-system-monitor
 for p in gnome-software gnome-software-rpm-ostree; do rpm -q "$p" >/dev/null 2>&1 && fail "$p is still installed"; done
 rpm -q bazaar >/dev/null || fail "Bazaar is not installed"
 # Bazaar's Curated tab: EvenKeelOS's app picks under its banner. This Bazaar reads the list from this one path.
@@ -179,8 +179,8 @@ install -Dm644 -t /usr/share/icons/hicolor/scalable/apps /ctx/branding/evenkeel-
 install -Dm644 -t /usr/share/icons/hicolor/scalable/actions /ctx/branding/sections/*.svg
 gtk-update-icon-cache -f /usr/share/icons/hicolor
 for icon in evenkeel-os-wheelhouse evenkeel-os-ships-wheel-symbolic evenkeel-os-engine-room-symbolic \
-  evenkeel-os-crows-nest-symbolic evenkeel-os-anchor-symbolic; do
-  grep -qa "$icon" /usr/share/icons/hicolor/icon-theme.cache || fail "Wheelhouse's icon $icon isn't in the icon cache"
+  evenkeel-os-crows-nest-symbolic evenkeel-os-anchor-symbolic net.nokyan.Resources; do
+  grep -qa "$icon" /usr/share/icons/hicolor/icon-theme.cache || fail "The icon $icon isn't in the icon cache"
 done
 if ! { grep -qx "Icon=evenkeel-os-wheelhouse" /usr/share/applications/evenkeel-os-tools.desktop && grep -qx "Name=Wheelhouse" \
   /usr/share/applications/evenkeel-os-tools.desktop; }; then fail "Wheelhouse's launcher has the wrong name or icon"; fi
@@ -473,7 +473,7 @@ install -Dm644 /ctx/flathub.flatpakrepo /usr/share/evenkeel-os/flathub.flatpakre
 install -Dm644 /ctx/evenkeel-os-flathub.service /usr/lib/systemd/system/evenkeel-os-flathub.service
 # Default apps from Flathub, installed on the first start with internet.
 install -Dm644 -t /usr/share/evenkeel-os /ctx/flathub-apps.txt /ctx/flathub-app-changes.txt
-grep -qx net.nokyan.Resources /usr/share/evenkeel-os/flathub-apps.txt || fail "Resources (net.nokyan.Resources) is not in the Flathub apps list, so the Logo Menu's system monitor would be missing"
+[ -x /usr/bin/resources ] || fail "Resources (the task manager) isn't built into the image"
 install -Dm755 /ctx/evenkeel-os-flathub-apps /usr/libexec/evenkeel-os-flathub-apps
 systemctl disable flatpak-add-fedora-repos.service
 install -Dm644 /ctx/evenkeel-os-flatpak-apps.service /usr/lib/systemd/system/evenkeel-os-flatpak-apps.service
@@ -671,7 +671,7 @@ defaults() {      # $1: whose defaults; the rest: "schema key value", read throu
 defaults "Logo Menu" "org.gnome.shell enabled-extensions ['logomenu@aryan_k']" \
          "org.gnome.shell.extensions.logo-menu menu-button-software-center 'bazaar'" \
          "org.gnome.shell.extensions.logo-menu menu-button-terminal 'ghostty'" \
-         "org.gnome.shell.extensions.logo-menu menu-button-system-monitor 'flatpak run net.nokyan.Resources'" \
+         "org.gnome.shell.extensions.logo-menu menu-button-system-monitor 'resources'" \
          "org.gnome.shell.extensions.logo-menu use-custom-icon true" \
          "org.gnome.shell.extensions.logo-menu custom-icon-path '/usr/share/evenkeel-os/logo-menu-icon.svg'" \
          "org.gnome.shell.extensions.logo-menu show-activities-button false" \
