@@ -46,6 +46,15 @@ check "JavaScript (ESLint)" eslint --config .github/code-checks/eslint.config.js
 check "Workflows (actionlint)" go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 check "Tests (pytest)" coverage run --source=build_files,iso/src -m pytest -q tests
 check "JavaScript tests (Node)" node --test "tests/**/*.test.js"
+# A pull request is checked by main's copy of the design check and the file list, so it can't loosen them for itself.
+design=(build_files/check-design.py)
+if [ -n "${BASE:-}" ] && git cat-file -e "$BASE:build_files/check-design.py" 2>/dev/null; then
+  mains=$(mktemp -d)
+  git show "$BASE:build_files/check-design.py" > "$mains/check-design.py"
+  git show "$BASE:build_files/check-rules.py" > "$mains/check-rules.py"
+  design=("$mains/check-design.py" --rules "$mains/check-rules.py")
+fi
+check "Design" python3 "${design[@]}" ${BASE:+--base "$BASE"}
 if [ -n "${BASE:-}" ]; then
   check "Changed lines have tests" python3 build_files/check-tests.py "$BASE"
 else

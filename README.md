@@ -160,7 +160,9 @@ other projects, under their own licenses, with their source available there:
 - **Code checks:** every pull request must pass standard code checkers (Ruff,
   Pylint, Vulture, Bandit, ShellCheck, ESLint, actionlint) and the project's own rules
   (comments that say why, no hidden errors, no copied or unused code, short
-  functions), every
+  functions), the design checks (no new oversized files, copied code in any
+  language, screen text used as a key, untested programs and more; known
+  problems may only go down), every
   changed line of Python must be run by a test, the JavaScript tests (including
   the password rules, run against made-up requests) must pass, and, unless
   it only changes writing, its image must build and pass the boot test, before it

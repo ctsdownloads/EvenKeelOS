@@ -66,7 +66,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `build_files/verify-signed-image` | Checks an image's signature before anything is built on it (see [Signatures checked before building](#signatures-checked-before-building)) |
 | `build_files/webcam-control/`, `pack-webcam-control.py`, `webcam-control-public.pem`, `evenkeel-os-webcam-control.service` | [Webcam Control](#webcam-control), its packing and signing, and the copy job that puts it where the browsers read it |
 | `tests/`, `build_files/check-tests.py` | The tests, and the check that every changed line of Python is run by one (see [Code checks](#code-checks)) |
-| `build_files/run-code-checks.sh`, `check-rules.py`, `.github/code-checks/`, `pyproject.toml`, `.shellcheckrc`, `.github/workflows/rules.yml` | The code checks on every pull request (see [Code checks](#code-checks)) |
+| `build_files/run-code-checks.sh`, `check-rules.py`, `check-design.py`, `.github/code-checks/`, `pyproject.toml`, `.shellcheckrc`, `.github/workflows/rules.yml` | The code checks on every pull request (see [Code checks](#code-checks)) |
 
 **The build fails, and nothing is published,** if:
 
@@ -321,6 +321,27 @@ well.
   functions; no screen text used as a key; no bare window sizes; no unused
   Justfile recipes or workflow step ids; no unclear names. The name and
   comment lists are in `pyproject.toml`.
+- **Design** (`check-design.py`): fails on any design problem that isn't on the
+  known list, `.github/code-checks/known-design-problems.txt`. It looks for:
+  files, classes or shell scripts over their size; the same code copied in any
+  language (Python, shell or JavaScript, with jscpd); screen text used to look
+  something up, directly or through a function that does; a yes/no argument
+  that switches what a function does; Wheelhouse reaching into the tools
+  script; Python written inside a shell script (it goes in its own file); a
+  switched-off warning (`noqa`, `shellcheck disable` and the like; the import
+  after the line that adds the install folder to `sys.path` is allowed); a
+  system path written out in three or more programs; the same sentence people
+  read written in two programs; a program or module the image installs that no
+  test names; and a dialog option the dialog inside Wheelhouse doesn't support.
+  The known list holds the problems found when the check was added. It may only
+  shrink: a pull request that adds a problem, or adds to the list, fails, and so
+  does one that fixes a problem without taking it off the list. The limits in
+  `[tool.design-limits]` in `pyproject.toml` may only get stricter. Each run
+  writes a design report to the run's summary.
+- **Design review:** every pull request's notes end with a line starting
+  `Design review:`, saying what the review of its design found and fixed (or
+  "nothing found"). Code checks fails a pull request without it, except
+  Dependabot's version bumps.
 
 The tool versions are listed in `.github/code-checks/requirements.in` and
 locked with checksums in `requirements.txt` next to it; Dependabot proposes
