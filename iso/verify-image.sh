@@ -32,7 +32,7 @@ ok 'no Fedora logo package' '! rpm -q fedora-logos'
 ok 'automatic rollback (greenboot) on' 'systemctl -q is-enabled greenboot-healthcheck.service && grep -q boot_counter /usr/lib/bootupd/grub2-static/configs.d/08_greenboot.cfg'
 ok 'no greenboot check that fails offline' '! rpm -q greenboot-default-health-checks'
 for a in $APPS; do ok "default app installed: $a" "rpm -q $a"; done
-ok 'Flathub apps listed: Errands, Shortwave, Podcasts, Pika Backup (no Secrets)' '( for i in io.github.mrvladus.List de.haeckerfelix.Shortwave org.gnome.Podcasts org.gnome.World.PikaBackup; do grep -qx $i /usr/share/evenkeel-os/flathub-apps.txt || exit 1; done; ! grep -qi secrets /usr/share/evenkeel-os/flathub-apps.txt )'
+ok 'Flathub apps listed: Errands, Pika Backup, ONLYOFFICE, Camera, Document Scanner (no Secrets)' '( for i in io.github.mrvladus.List org.gnome.World.PikaBackup org.onlyoffice.desktopeditors org.gnome.Snapshot org.gnome.SimpleScan; do grep -qx $i /usr/share/evenkeel-os/flathub-apps.txt || exit 1; done; ! grep -qi secrets /usr/share/evenkeel-os/flathub-apps.txt )'
 ok 'Flathub apps install at first start (service on)' '[ "$(systemctl is-enabled evenkeel-os-flatpak-apps.service)" = enabled ]'
 ok 'Flathub apps come from Flathub only (Fedora Flatpak store off)' '[ "$(systemctl is-enabled flatpak-add-fedora-repos.service)" != enabled ]'
 ok 'GNOME Software removed' '! rpm -q gnome-software && ! rpm -q gnome-software-rpm-ostree'
@@ -41,6 +41,8 @@ ok 'text files open in Text Editor' '[ "$(XDG_CURRENT_DESKTOP=GNOME gio mime tex
 ok '.rpm and .deb files open in Install Package File' '[ "$(XDG_CURRENT_DESKTOP=GNOME gio mime application/x-rpm | head -1 | sed "s/.*: //")" = evenkeel-os-install-package.desktop ]'
 ok 'Flatpak files open in Bazaar' '[ "$(XDG_CURRENT_DESKTOP=GNOME gio mime application/vnd.flatpak.ref | head -1 | sed "s/.*: //")" = io.github.kolunmi.Bazaar.desktop ]'
 ok 'Wheelhouse in the Utilities folder, the other tools inside it' 'dconf read /org/gnome/desktop/app-folders/folders/Utilities/apps | grep -qF evenkeel-os-tools.desktop && ( for a in evenkeel-os-update evenkeel-os-install-package evenkeel-os-remove-apps evenkeel-os-repair-boxes evenkeel-os-login-apps evenkeel-os-codecs; do grep -qx NoDisplay=true /usr/share/applications/$a.desktop || exit 1; done )'
+ok 'app changes for older computers listed, LibreOffice gone' '[ -s /usr/share/evenkeel-os/flathub-app-changes.txt ] && ! rpm -q libreoffice-writer libreoffice-calc libreoffice-impress >/dev/null'
+ok 'Firewall, Htop, nvtop, Input Remapper and Tweaks out of Show Apps' '( for a in firewall-config htop nvtop input-remapper-gtk org.gnome.tweaks; do grep -qx NoDisplay=true /usr/share/applications/$a.desktop || exit 1; done )'
 ok 'login screen shows the EvenKeelOS logo' 'gs org.gnome.login-screen logo | grep -qF /usr/share/pixmaps/evenkeel-os-gdm-logo.png && [ -s /usr/share/pixmaps/evenkeel-os-gdm-logo.png ]'
 ok 'installed boot-menu entry will be named EvenKeelOS (system-release)' '[ "$(sed "s/ *release.*//" /etc/system-release)" = EvenKeelOS ]'
 EOF

@@ -12,7 +12,7 @@ Coming from Windows: where things are, and what's different.
 2. Control Panel: Settings, for Wi-Fi, screens, sound, printers and accounts. Wheelhouse, for updates, apps and fixes. A ship is steered from its wheelhouse; this is where you steer your computer.
 3. File Explorer: Files.
 4. Task Manager: Resources. Find it in the start menu.
-5. Word, Excel and PowerPoint: LibreOffice Writer, Calc and Impress. They open and save Office files.
+5. Word, Excel and PowerPoint: ONLYOFFICE. It opens and saves Office files.
 6. Notepad: Text Editor. Photos: Image Viewer. Videos: Celluloid. Music: Lollypop. PDFs: Papers.
 
 ### What's different

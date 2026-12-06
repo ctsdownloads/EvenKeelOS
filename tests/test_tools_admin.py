@@ -157,3 +157,20 @@ def test_setting_up_disk_unlock_notes_it_for_this_start(commands, monkeypatch, t
     admin.disk_unlock("on")
     assert note.exists()
     assert capsys.readouterr().out == "done\n"
+
+
+def test_sharing_keeps_the_computers_name_as_avahi_gives_it(commands, monkeypatch, tmp_path):
+    options = tmp_path / "run" / "wsdd"
+    monkeypatch.setattr(admin, "WSDD_OPTIONS", options)
+    monkeypatch.setattr(admin, "home_devices", lambda: ["enp1s0", "wlp2s0"])
+    monkeypatch.setattr(admin.sharing, "SHARES", tmp_path / "shares.conf")
+    monkeypatch.setattr(admin.sharing, "set_up", lambda: True)
+    monkeypatch.setattr(admin.sharing, "running", lambda: True)
+    monkeypatch.setattr(admin.sharing, "load", lambda: {
+        "on": True, "passwords": {"a": "x"}, "folders": [{"owner": "a", "path": "/home/a/Photos", "mode": "ro"}]})
+    monkeypatch.setattr(admin.sharing, "shares_conf", lambda state: "")
+    for words in (["/usr/sbin/setsebool"], ["/usr/bin/systemctl"], ["/usr/bin/smbcontrol"]):
+        commands.answer(*words)
+    admin.sharing_sync()
+    assert options.read_text() == "OPTIONS=--preserve-case -i enp1s0 -i wlp2s0\n"
+    assert commands.ran[-1] == ["/usr/bin/systemctl", "restart", "--no-block", "wsdd.service"]

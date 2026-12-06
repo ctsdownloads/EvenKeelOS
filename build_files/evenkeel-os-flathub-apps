@@ -1,5 +1,28 @@
 #!/usr/bin/bash
-# Install the default Flathub apps in flathub-apps.txt, from the flathub remote only.
+# The default Flathub apps at the first start; on computers installed earlier, each later app change once.
 set -euo pipefail
-mapfile -t apps < <(grep -v '^#' /usr/share/evenkeel-os/flathub-apps.txt | grep -v '^[[:space:]]*$')
-exec /usr/bin/flatpak install --system --noninteractive -y flathub "${apps[@]}"
+share=${1:-/usr/share/evenkeel-os}   # both folders can be given, for tests
+state=${2:-/var/lib/evenkeel-os}
+done_list=$state/flathub-app-changes-done
+listed() { grep -v '^#' "$1" | grep -v '^[[:space:]]*$'; }
+installed() { flatpak info --system "$1" >/dev/null 2>&1; }
+mapfile -t changes < <(listed "$share/flathub-app-changes.txt")
+mkdir -p "$state"
+if [ ! -e "$state/flathub-apps-installed" ]; then
+  mapfile -t apps < <(listed "$share/flathub-apps.txt")
+  flatpak install --system --noninteractive -y flathub "${apps[@]}"
+  printf '%s\n' "${changes[@]}" > "$done_list"    # a new computer starts with the apps as they are now
+  touch "$state/flathub-apps-installed"
+  exit 0
+fi
+touch "$done_list"
+for change in "${changes[@]}"; do
+  grep -qxF -- "$change" "$done_list" && continue
+  app=${change:1}
+  case $change in
+    +*) installed "$app" || flatpak install --system --noninteractive -y flathub "$app" ;;
+    -*) ! installed "$app" || flatpak uninstall --system --noninteractive -y "$app" ;;
+    *) echo "Not an app change (+app or -app): $change" >&2; exit 1 ;;
+  esac
+  echo "$change" >> "$done_list"
+done

@@ -16,8 +16,7 @@ TOPICS = [
                  "apps and fixes. A ship is steered from its wheelhouse; this is where you steer your computer."), ""),
              (N_("File Explorer: Files."), "topic:files"),
              (N_("Task Manager: Resources. Find it in the start menu."), ""),
-             (N_("Word, Excel and PowerPoint: LibreOffice Writer, Calc and Impress. They open and save Office "
-                 "files."), ""),
+             (N_("Word, Excel and PowerPoint: ONLYOFFICE. It opens and saves Office files."), ""),
              (N_("Notepad: Text Editor. Photos: Image Viewer. Videos: Celluloid. Music: Lollypop. PDFs: Papers."), ""),
          ]),
          (N_("What's different"), [
