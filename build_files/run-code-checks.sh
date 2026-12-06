@@ -37,6 +37,8 @@ check() {     # $1: what is checked; the rest: the command
 }
 
 check "House rules" python3 build_files/check-rules.py
+# The latest commit's title, which the merge block uses as the pull request's title (skipped on GitHub).
+check "Pull request title" build_files/check-pr-title.sh --commit
 check "Python code (Ruff)" ruff check --output-format concise "${python[@]}"
 check "Copied code (Pylint)" pylint --score=n "${python[@]}"
 check "Unused code (Vulture)" vulture "${python[@]}"

@@ -15,7 +15,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `build_files/default-apps.txt`, `flathub-apps.txt`, `evenkeel-os-flathub-apps`, `evenkeel-os-flatpak-apps.service`, `evenkeel-os-flathub.service`, `flathub.flatpakrepo` | Default apps, and the Flathub ones installed at the first start with internet |
 | `build_files/bazaar-content.yaml`, `build_files/branding/bazaar-banner-light.png`, `bazaar-banner-dark.png` (drawn from the `.svg` files next to them) | Bazaar's Curated tab: the EvenKeelOS banner and the picked apps, with section names in every language. `tests/test_bazaar_content.py` checks every language, the app IDs and the banner |
 | `build_files/evenkeel_os_ui.py` | Windows, notices and disk sizes shared by Wheelhouse and Install Package File, and its translation (`_`) |
-| `build_files/make-pot.sh`, `po/`, `build_files/check-translatable.py`, `build_files/check-translations.sh` | [Translations](#translations): the list of words to translate, every language's file, and the checks that no screen text skips it and every language is complete |
+| `build_files/make-pot.sh`, `po/`, `build_files/check-translatable.py`, `build_files/check-translations.sh`, `build_files/check-pr-title.sh` | [Translations](#translations): the list of words to translate, every language's file, and the checks that no screen text skips it, every language is complete and a PR's title is in "What is new" |
 | `build_files/check-rules.py`, `.github/workflows/rules.yml` | The code rules, checked on every change: comments and docstrings one line (shell, Python, YAML, polkit rules, config and list files), no Python `except` that does nothing and no `contextlib.suppress`. A program's help text, printed from its docstring, may be longer. Shell `2>/dev/null` isn't checked: it's often a fair yes/no test |
 | `boot_test/run-boot-test.sh`, `boot_test/boot-check`, `boot_test/boot-check-root`, `boot_test/check-lib.sh`, `boot_test/Containerfile` | The [boot test](#boot-test): starts each new build in a virtual machine before it's published |
 | `boot_test/run-rollback-tests.sh`, `boot_test/rollback-step` | The [rollback tests](#rollback-tests), when asked for |
@@ -551,8 +551,11 @@ into `po/apps/<app>.pot` and translate the new lines in every language.
 System Update's "What is new" list shows each change's title in the person's
 language. The titles are in `po/whats-new.txt`, translated like any other line,
 and System Update reads their translations from the new version it downloaded.
-The translation check fails a PR whose title isn't in that file, and checks
-again when a PR is renamed. Not shown, so not translated: titles starting with
+The translation check (`build_files/check-pr-title.sh`) fails a PR whose title
+isn't in that file, and checks again when a PR is renamed. `run-code-checks.sh` runs
+the same check on the latest commit's title (`--commit`), so a title that would
+fail is caught before the branch is pushed; it skips bots' commits and is
+skipped on GitHub. Not shown, so not translated: titles starting with
 README or Build, and upkeep by Dependabot and the daily version check
 ("Update locked versions").
 
