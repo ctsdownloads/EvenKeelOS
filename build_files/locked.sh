@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Reads locked-versions.txt; sourced by build.sh and app-texts.sh with its path.
+# Reads locked-versions.txt; sourced by build.sh, build-resources.sh and app-texts.sh with its path.
 LOCKED=$1
 
 locked() {        # $1: kind, $2: source or name; each matching line's fields 3 and 4

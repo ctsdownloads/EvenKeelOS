@@ -1,4 +1,4 @@
-# Logo Menu defaults for every user (schema path has a capital L); the live USB uses gnome-system-monitor.
+# Logo Menu defaults for every user (schema path has a capital L).
 [org/gnome/shell]
 enabled-extensions=['logomenu@aryan_k']
 
@@ -7,6 +7,6 @@ use-custom-icon=true
 custom-icon-path='/usr/share/evenkeel-os/logo-menu-icon.svg'
 menu-button-software-center='bazaar'
 menu-button-terminal='ghostty'
-menu-button-system-monitor='flatpak run net.nokyan.Resources'
+menu-button-system-monitor='resources'
 show-activities-button=false
 hide-forcequit=true

@@ -7,7 +7,14 @@ COPY cosign.pub /evenkeel-os.pub
 COPY system_files /system_files
 COPY po /po
 
+# Resources (the task manager), built from its locked source on the same image; only its installed files are kept.
+FROM ${BASE_IMAGE} AS resources
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build-resources.sh
+
 FROM ${BASE_IMAGE}
+COPY --from=resources /out/usr/ /usr/
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \

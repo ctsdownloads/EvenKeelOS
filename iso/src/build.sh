@@ -60,11 +60,6 @@ sleep-inactive-ac-type='nothing'
 sleep-inactive-battery-type='nothing'
 OVR
 
-# No Flatpaks on the live USB: the Logo Menu opens gnome-system-monitor.
-sed -i "s|^menu-button-system-monitor=.*|menu-button-system-monitor='gnome-system-monitor'|" \
-  /etc/dconf/db/distro.d/50-evenkeel-os-logo-menu
-grep -qx "menu-button-system-monitor='gnome-system-monitor'" /etc/dconf/db/distro.d/50-evenkeel-os-logo-menu \
-  || fail "the live USB's Logo Menu system monitor was not set to gnome-system-monitor"
 dconf update
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
@@ -175,8 +170,8 @@ org.gnome.settings-daemon.plugins.power power-saver-profile-on-low-battery false
 org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'
 org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type 'nothing'
 EOF
-[ "$(HOME=/tmp gsettings get org.gnome.shell.extensions.logo-menu menu-button-system-monitor)" = "'gnome-system-monitor'" ] \
-  || fail "the live USB's Logo Menu system monitor is not gnome-system-monitor"
+[ "$(HOME=/tmp gsettings get org.gnome.shell.extensions.logo-menu menu-button-system-monitor)" = "'resources'" ] \
+  || fail "the live USB's Logo Menu system monitor is not Resources"
 # bootc steps: copy, write settings, then finish.
 bootc install to-filesystem --help | grep -q -- '--skip-finalize' || fail "bootc has no install to-filesystem --skip-finalize"
 bootc install to-filesystem --help | grep -q -- '--bootloader' || fail "bootc has no install to-filesystem --bootloader"
