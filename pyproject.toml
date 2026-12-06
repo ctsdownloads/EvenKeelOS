@@ -41,3 +41,18 @@ no-tests = [
     "iso/src/evenkeel-os-installer/screens.py", "iso/src/evenkeel-os-installer/widgets.py",
     "iso/src/evenkeel-os-live-welcome",
 ]
+
+[tool.design-limits]
+python-file-lines = 600
+shell-file-lines = 300
+class-lines = 300
+class-methods = 25
+copied-tokens = 30
+repeated-text-words = 6
+repeated-path-files = 3
+
+[tool.design-limits.switched-off]
+markers = ["noqa", "pylint: disable", "pylint:disable", "shellcheck disable", "eslint-disable", "type: ignore", "nosec",
+           "jscpd:ignore", "pragma: no cover"]
+# An import after the line that adds the install folder to sys.path: how every program finds the shared files.
+allowed = ["noqa: E402"]

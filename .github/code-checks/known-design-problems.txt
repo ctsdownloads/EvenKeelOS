@@ -1,0 +1,168 @@
+big-class | build_files/evenkeel_os_panel.py | Window | 1183
+big-file | build_files/build.sh | lines of code | 664
+big-file | build_files/check-health.py | lines of code | 643
+big-file | build_files/evenkeel-os-tools | lines of code | 1319
+big-file | build_files/evenkeel_os_health.py | lines of code | 696
+big-file | build_files/evenkeel_os_panel.py | lines of code | 1351
+copied-code | build_files/evenkeel-os-codecs | build_files/evenkeel-os-update
+copied-code | build_files/evenkeel-os-hwrules | build_files/evenkeel-os-vpn
+copied-code | build_files/evenkeel_os_dialogs.py | build_files/evenkeel_os_panel.py
+dialog-option | build_files/evenkeel-os-tools | --timeout
+flag-argument | build_files/check-health.py | driver(builtin)
+flag-argument | build_files/check-root-helpers.py | add(fifo)
+flag-argument | build_files/evenkeel-os-tools | setup_checklist(first_login)
+flag-argument | build_files/evenkeel-os-vpn | note_added(keep)
+flag-argument | build_files/evenkeel-os-vpn | requested(booted)
+flag-argument | build_files/evenkeel_os_health.py | compare(note)
+flag-argument | build_files/evenkeel_os_packages/artcraft.py | fetch_and_install(quiet)
+flag-argument | build_files/evenkeel_os_packages/boxes.py | ensure_helpers(quiet)
+flag-argument | build_files/evenkeel_os_packages/boxes.py | repair(confirm)
+flag-argument | build_files/evenkeel_os_packages/boxes.py | repair_command(only_broken)
+flag-argument | build_files/evenkeel_os_packages/boxes.py | setup_box(again)
+flag-argument | build_files/evenkeel_os_packages/cli.py | take_lock(quiet)
+flag-argument | build_files/evenkeel_os_packages/flathub.py | install(announce)
+flag-argument | build_files/evenkeel_os_packages/targets.py | box_install(quiet)
+flag-argument | build_files/evenkeel_os_packages/targets.py | install_system(update)
+flag-argument | build_files/evenkeel_os_packages/windows.py | run_steps(quiet)
+flag-argument | build_files/evenkeel_os_packages/zoom.py | open_page(may_install)
+flag-argument | build_files/evenkeel_os_panel.py | open_guide(at_login)
+flag-argument | build_files/evenkeel_os_panel.py | open_window(first_login)
+flag-argument | build_files/evenkeel_os_ui.py | date_text(with_time)
+flag-argument | build_files/evenkeel_os_ui.py | progress(cancel)
+flag-argument | build_files/evenkeel_os_ui.py | progress(pulsate)
+flag-argument | iso/src/evenkeel-os-install-engine | run_logged(check)
+flag-argument | iso/src/evenkeel-os-installer/widgets.py | show_lines(to_chosen)
+python-in-shell | boot_test/run-rollback-tests.sh | lines of Python | 6
+python-in-shell | build_files/build.sh | lines of Python | 31
+python-in-shell | build_files/evenkeel-os-codecs-lib.sh | lines of Python | 1
+python-in-shell | build_files/initramfs.sh | lines of Python | 13
+python-in-shell | build_files/install-app-translations.sh | lines of Python | 1
+python-in-shell | iso/src/build.sh | lines of Python | 25
+reaches-into-tools | build_files/evenkeel_os_panel.py | DISK_UNLOCK_ON
+reaches-into-tools | build_files/evenkeel_os_panel.py | GUIDE_HIDDEN
+reaches-into-tools | build_files/evenkeel_os_panel.py | GUIDE_HIDDEN
+reaches-into-tools | build_files/evenkeel_os_panel.py | STATE
+reaches-into-tools | build_files/evenkeel_os_panel.py | cert_alerts
+reaches-into-tools | build_files/evenkeel_os_panel.py | paused_until
+reaches-into-tools | build_files/evenkeel_os_panel.py | updates_on
+reaches-into-tools | build_files/evenkeel_os_panel.py | when
+repeated-path | /etc/group | in several programs
+repeated-path | /etc/yum.repos.d | in several programs
+repeated-path | /run/user | in several programs
+repeated-path | /usr/bin | in several programs
+repeated-path | /usr/bin/bash | in several programs
+repeated-path | /usr/bin/evenkeel-os-layout | in several programs
+repeated-path | /usr/bin/evenkeel-os-packages | in several programs
+repeated-path | /usr/bin/evenkeel-os-tools | in several programs
+repeated-path | /usr/bin/python3 | in several programs
+repeated-path | /usr/bin/rpm-ostree | in several programs
+repeated-path | /usr/bin/systemctl | in several programs
+repeated-path | /usr/lib/evenkeel-os | in several programs
+repeated-path | /usr/lib/evenkeel-os-installer | in several programs
+repeated-path | /usr/lib/modules | in several programs
+repeated-path | /usr/lib/os-release | in several programs
+repeated-path | /usr/libexec/evenkeel-os-boot-writable | in several programs
+repeated-path | /usr/libexec/evenkeel-os-codecs-lib.sh | in several programs
+repeated-path | /usr/libexec/evenkeel-os-dialog | in several programs
+repeated-path | /usr/libexec/evenkeel-os-settings | in several programs
+repeated-path | /usr/libexec/evenkeel-os-tools-admin | in several programs
+repeated-path | /usr/sbin | in several programs
+repeated-path | /usr/share/applications | in several programs
+repeated-path | /var/lib/evenkeel-os/health-record.json | in several programs
+repeated-path | /var/lib/evenkeel-os/rolled-back | in several programs
+repeated-path | /var/lib/evenkeel-os/rolled-back-why | in several programs
+repeated-path | /var/lib/evenkeel-os/settings-repaired | in several programs
+repeated-text | A file of recent errors to email to your helper | in several programs
+repeated-text | Adding {title} to the system. A progress window shows it. | in several programs
+repeated-text | Adding {title} to the system. This can take a few minutes. | in several programs
+repeated-text | Check that the computer goes back by itself when a new versi | in several programs
+repeated-text | Done. Your change starts when you restart. | in several programs
+repeated-text | Firmware is the software built into the computer's own parts | in several programs
+repeated-text | Go back to the version from before the last update | in several programs
+repeated-text | Media codecs, disk unlock, getting apps and Webcam Control,  | in several programs
+repeated-text | Mullvad, Proton, IVPN or NordVPN, kept up to date | in several programs
+repeated-text | Remove things the computer no longer needs | in several programs
+repeated-text | See the warnings for full firmware storage, a full startup p | in several programs
+repeated-text | Skip the disk password at startup | in several programs
+repeated-text | Updates for the computer's own parts, like the BIOS | in several programs
+repeated-text | {path} already exists and belongs to something else. | in several programs
+repeated-text | {title} is updated to version {version}. | in several programs
+switched-off-warning | boot_test/boot-check | shellcheck disable=SC2329
+switched-off-warning | boot_test/boot-check-root | shellcheck disable=SC2329
+switched-off-warning | boot_test/check-lib.sh | shellcheck disable=SC2034
+switched-off-warning | boot_test/run-rollback-tests.sh | shellcheck disable=SC2016
+switched-off-warning | build_files/build.sh | shellcheck disable=SC2016
+switched-off-warning | build_files/check-appearance.py | noqa: BLE001
+switched-off-warning | build_files/check-root-helpers.py | noqa: PLC0415
+switched-off-warning | build_files/check-rules.py | noqa
+switched-off-warning | build_files/check-vpns.py | noqa: BLE001
+switched-off-warning | build_files/evenkeel-os-box-run | shellcheck disable=SC2016
+switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
+switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
+switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
+switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
+switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
+switched-off-warning | build_files/evenkeel-os-tools-admin | noqa: C901, PLR0912
+switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001
+switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001
+switched-off-warning | build_files/evenkeel_os_packages/cli.py | noqa: PLR0911
+switched-off-warning | build_files/evenkeel_os_packages/cli.py | noqa: SIM115
+switched-off-warning | build_files/evenkeel_os_packages/windows.py | noqa: PLW0603
+switched-off-warning | build_files/evenkeel_os_packages/windows.py | noqa: PLW0603
+switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: BLE001
+switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: PLC0415
+switched-off-warning | build_files/evenkeel_os_ui.py | noqa: PLC0415
+switched-off-warning | build_files/greenboot/evenkeel-os-boot-menu-repair | shellcheck disable=SC2016
+switched-off-warning | iso/src/evenkeel-os-install-engine | noqa: BLE001
+switched-off-warning | iso/src/evenkeel-os-installer/finish_screens.py | noqa: ERA001
+switched-off-warning | iso/src/evenkeel-os-installer/i18n.py | noqa: PLW0603
+switched-off-warning | iso/src/evenkeel-os-live-welcome | noqa: BLE001
+switched-off-warning | iso/verify-image.sh | shellcheck disable=SC2016
+switched-off-warning | tests/test_check_design.py | noqa
+switched-off-warning | tests/test_check_design.py | noqa
+switched-off-warning | tests/test_check_design.py | noqa
+switched-off-warning | tests/test_check_design.py | noqa
+switched-off-warning | tests/test_check_design.py | noqa: C901
+switched-off-warning | tests/test_check_design.py | noqa: C901
+switched-off-warning | tests/test_check_design.py | noqa: C901
+switched-off-warning | tests/test_check_design.py | shellcheck disable=SC2016
+switched-off-warning | tests/test_check_design.py | shellcheck disable=SC2016
+switched-off-warning | tests/test_tools.py | noqa: PLC0415
+text-key | build_files/evenkeel_os_panel.py | set_shown
+text-key | build_files/evenkeel_os_panel.py | set_shown
+text-key | build_files/evenkeel_os_panel.py | set_subtitle
+text-key | build_files/evenkeel_os_panel.py | set_subtitle
+text-key | build_files/evenkeel_os_panel.py | set_subtitle
+text-key | build_files/evenkeel_os_panel.py | set_subtitle
+untested-program | build_files/evenkeel-os-accent-icons | no test names it
+untested-program | build_files/evenkeel-os-appearance | no test names it
+untested-program | build_files/evenkeel-os-boot-label | no test names it
+untested-program | build_files/evenkeel-os-box-run | no test names it
+untested-program | build_files/evenkeel-os-codecs | no test names it
+untested-program | build_files/evenkeel-os-codecs-admin | no test names it
+untested-program | build_files/evenkeel-os-codecs-setup | no test names it
+untested-program | build_files/evenkeel-os-flathub-apps | no test names it
+untested-program | build_files/evenkeel-os-flatpak-languages | no test names it
+untested-program | build_files/evenkeel-os-language-follow | no test names it
+untested-program | build_files/evenkeel-os-network-ask | no test names it
+untested-program | build_files/evenkeel-os-update | no test names it
+untested-program | build_files/evenkeel-os-updates-pause-check | no test names it
+untested-program | build_files/evenkeel_os_appearance.py | no test names it
+untested-program | build_files/evenkeel_os_letin_page.py | no test names it
+untested-program | build_files/evenkeel_os_yours.py | no test names it
+untested-program | build_files/greenboot/10-evenkeel-os-login-screen.sh | no test names it
+untested-program | build_files/greenboot/20-evenkeel-os-networking.sh | no test names it
+untested-program | build_files/greenboot/40-evenkeel-os-still-works.sh | no test names it
+untested-program | build_files/greenboot/93-evenkeel-os-health-record.sh | no test names it
+untested-program | build_files/greenboot/evenkeel-os-boot-menu-repair | no test names it
+untested-program | build_files/greenboot/evenkeel-os-boot-writable | no test names it
+untested-program | build_files/greenboot/evenkeel-os-greenboot-arm | no test names it
+untested-program | build_files/greenboot/evenkeel-os-health | no test names it
+untested-program | build_files/greenboot/evenkeel-os-settings-test | no test names it
+untested-program | build_files/greenboot/evenkeel-os-wait-started | no test names it
+untested-program | build_files/samba/50-evenkeel-os-sharing | no test names it
+untested-program | iso/src/evenkeel-os-installer/disk_screens.py | no test names it
+untested-program | iso/src/evenkeel-os-installer/finish_screens.py | no test names it
+untested-program | iso/src/evenkeel-os-installer/locale_screens.py | no test names it
+untested-program | iso/src/evenkeel-os-installer/widgets.py | no test names it
+untested-program | iso/src/evenkeel-os-live-welcome | no test names it

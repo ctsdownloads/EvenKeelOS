@@ -1,6 +1,7 @@
 name: Code checks
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]     # edited: the notes' Design review line is read again
     branches:
       - main
   push:
@@ -53,6 +54,15 @@ jobs:
             ${{ github.event_name == 'pull_request' && 'HEAD^1'
             || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') && 'origin/main' || '' }}
         run: build_files/run-code-checks.sh code-checks-report.txt
+
+      - name: Design review noted
+        # Dependabot's version bumps change no code of ours, so they carry no design review.
+        if: always() && github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+        env:
+          NOTES: ${{ github.event.pull_request.body }}
+        run: |
+          grep -qE '^Design review: .+' <<<"$NOTES" \
+            || { echo "::error::The pull request notes need a line starting 'Design review:'"; exit 1; }
 
       - name: Keep the report
         if: failure()
