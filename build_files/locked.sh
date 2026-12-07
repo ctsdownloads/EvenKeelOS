@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Reads locked-versions.txt; sourced by build.sh, build-resources.sh and app-texts.sh with its path.
+# Reads locked-versions.txt; sourced by build.sh, the build-*.sh stages and app-texts.sh with its path.
 LOCKED=$1
 
 locked() {        # $1: kind, $2: source or name; each matching line's fields 3 and 4
@@ -19,4 +19,17 @@ extension_zip() { # $1: uuid, $2: folder; extensions.gnome.org's zip at its lock
   echo "$sha  $zip" | sha256sum -c --quiet -
   python3 -I -m zipfile -e "$zip" "$2"
   rm "$zip"
+}
+
+signed_file() {   # $1: ghostty or zig, $2: file; its makers' file at the locked version, sha256-checked (and $2.minisig)
+  local version sha url
+  read -r version sha < <(locked signed "$1")
+  case $1 in
+    ghostty) url=https://release.files.ghostty.org/$version/ghostty-$version.tar.gz ;;
+    zig) url=https://ziglang.org/download/$version/zig-x86_64-linux-$version.tar.xz ;;
+    *) echo "ERROR: no signed file called $1" >&2; return 1 ;;
+  esac
+  download "$url" "$2"
+  download "$url.minisig" "$2.minisig"
+  echo "$sha  $2" | sha256sum -c --quiet -
 }

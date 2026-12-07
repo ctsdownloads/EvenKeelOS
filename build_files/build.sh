@@ -19,8 +19,6 @@ grep -v '^#' /ctx/extra-dictionaries.txt | while read -r file sha url; do
   install -Dm644 "/tmp/$file" "$dir/$file" && rm "/tmp/$file"
 done
 for d in bs_BA tg_TG; do [ -f "/usr/share/hunspell/$d.dic" ] || fail "no $d spell check"; done
-# Ghostty (scottames/ghostty COPR) replaces Ptyxis as the default terminal.
-curl -fsSL --retry 3 "https://copr.fedorainfracloud.org/coprs/scottames/ghostty/repo/fedora-$(rpm -E %fedora)/scottames-ghostty-fedora-$(rpm -E %fedora).repo" -o /etc/yum.repos.d/ghostty.repo
 # Outside packages install at the exact versions in locked-versions.txt.
 # shellcheck source=build_files/locked.sh
 . /ctx/locked.sh /ctx/locked-versions.txt
@@ -42,14 +40,14 @@ gpg_home() {      # runs a command with a temporary gpg home folder: the image's
 schemas() {       # grep finding nothing but deprecation notes is fine; a schema error still stops the build
   glib-compile-schemas /usr/share/glib-2.0/schemas 2>&1 | { grep -v 'deprecated' || [ $? -eq 1 ]; }
 }
-mapfile -t pkgs < <(locked copr scottames/ghostty | tr ' ' -)
-dnf5 -y install "${pkgs[@]}" || locked_failed Ghostty
-rm -f /etc/yum.repos.d/ghostty.repo
+# Ghostty (built from source, copied in by the Containerfile) replaces Ptyxis; it needs Fedora's gtk4-layer-shell.
+dnf5 -y install gtk4-layer-shell
+! ldd /usr/bin/ghostty | grep 'not found' || fail "Ghostty needs a library the image doesn't have (above)"
 dnf5 -y remove ptyxis
 rpm -q ptyxis >/dev/null 2>&1 && fail "Ptyxis is still installed"
 install -Dm644 /ctx/xdg-terminals.list /etc/xdg/xdg-terminals.list
 [ -s /usr/share/applications/com.mitchellh.ghostty.desktop ] || fail "Ghostty's launcher is missing, so xdg-terminal-exec has no terminal"
-for p in $(grep -v '^#' /ctx/default-apps.txt) firefox nautilus ghostty nautilus-python gnome-control-center orca; do
+for p in $(grep -v '^#' /ctx/default-apps.txt) firefox nautilus nautilus-python gnome-control-center orca; do
   rpm -q "$p" >/dev/null || fail "default app $p is not installed"
 done
 # uupd, Homebrew and Bazaar from Universal Blue; Bazaar replaces GNOME Software.

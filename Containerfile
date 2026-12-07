@@ -13,8 +13,15 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build-resources.sh
 
+# Ghostty (the terminal), built the same way from its makers' signed source.
+FROM ${BASE_IMAGE} AS ghostty
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build-ghostty.sh
+
 FROM ${BASE_IMAGE}
 COPY --from=resources /out/usr/ /usr/
+COPY --from=ghostty /out/usr/ /usr/
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \

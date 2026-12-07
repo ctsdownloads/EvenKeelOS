@@ -59,7 +59,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `build_files/evenkeel-os-shell-theme.sh` | Adds one rule to GNOME Shell's own style file at build time so the lock screen's password box uses the accent color; fails the build if GNOME renames that part |
 | `build_files/evenkeel-os-no-bootc.tuned.conf` | Keeps tuned from running bootc, and waiting on updates, at every power-mode switch |
 | `build_files/check-*.py` | Build tests: packages are read correctly, printer drivers are recognized in any folder (`check-printer-drivers.py`), power modes skip bootc, docs keep up, and (`check-root-helpers.py`) every root helper refuses hostile input, bad device rules are refused and no-password rules stay at the computer. |
-| `build_files/locked-versions.txt`, `locked.sh`, `check-locked-versions.py`, `update-locked-versions.sh`, `build-resources.sh`, `run-pr-checks.py`, `.github/workflows/check-versions.yml` | The exact versions of the outside packages and the ISO build tool, the build check that they match, and the daily check for newer ones (see [Locked versions](#locked-versions)) |
+| `build_files/locked-versions.txt`, `locked.sh`, `check-locked-versions.py`, `update-locked-versions.sh`, `build-resources.sh`, `build-ghostty.sh`, `run-pr-checks.py`, `.github/workflows/check-versions.yml` | The exact versions of the outside packages and the ISO build tool, the build check that they match, and the daily check for newer ones (see [Locked versions](#locked-versions)) |
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
@@ -368,7 +368,7 @@ These are locked to exact versions in
 [`build_files/locked-versions.txt`](../build_files/locked-versions.txt):
 
 - the Universal Blue packages (uupd, Bazaar, Homebrew setup, ujust and its
-  disk-encryption helper) and Ghostty, from Copr;
+  disk-encryption helper), from Universal Blue's Copr;
 - Dash to Panel, from Fedora's build archive (Koji), checked against Fedora's
   signature (the build reads that key's id with gpg, in a temporary folder);
 - the GNOME extensions ArcMenu and Logo Menu, from extensions.gnome.org, checked
@@ -377,7 +377,14 @@ These are locked to exact versions in
 - Resources, the task manager, at one release of its source code, checked
   against that release's commit. `build_files/build-resources.sh` compiles it on
   Fedora's image in its own build stage (the `Containerfile`), and only the files
-  it installs are copied into the image, so the compilers aren't.
+  it installs are copied into the image, so the compilers aren't;
+- Ghostty, the terminal, from its makers' release file, and the Zig compiler
+  that release asks for, from ziglang.org. Each is checked against a sha256
+  checksum and against its makers' minisign signature (the public keys are the
+  ones published on ghostty.org and ziglang.org). `build_files/build-ghostty.sh`
+  compiles it in its own build stage, the same way as Resources, using Fedora's
+  own font libraries (as GTK does) and with its man pages. Fedora's own Zig is too
+  old for it; Ghostty isn't in Fedora at all.
 
 `build_files/build.sh` installs the Copr packages at exactly those versions. At
 the end of the build, `build_files/check-locked-versions.py` fails the build if a
@@ -394,8 +401,10 @@ GitHub actions.
 Actions tab. It runs `build_files/update-locked-versions.sh`, which asks Copr and
 Fedora for the newest version of each locked package (with Fedora's own package
 tool, dnf5, in a Fedora container), asks extensions.gnome.org for the newest
-ArcMenu and Logo Menu for the image's GNOME, and asks GitHub for Titanoboa's
-newest `main` commit and Resources' newest release.
+ArcMenu and Logo Menu for the image's GNOME, asks GitHub for Titanoboa's
+newest `main` commit and Resources' newest release, and looks for Ghostty's newest
+release and the Zig version it asks for. A new Ghostty or Zig only builds if its
+makers' signature checks out.
 
 If anything is newer, it opens a pull request named "Update locked versions" on
 the branch `update-locked-versions`. The pull request is assigned to
