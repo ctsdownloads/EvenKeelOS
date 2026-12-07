@@ -63,6 +63,40 @@ while IFS= read -r line; do
         line="$kind $source $tag $new"
       fi
       printf '%s\n' "$line" >> "$new_lock"; continue ;;
+    signed)
+      # Ghostty's newest x.y.z release; Zig follows at the version that Ghostty release asks for
+      case $source in
+        ghostty)
+          latest=$(git ls-remote --tags --refs https://github.com/ghostty-org/ghostty \
+            | awk '{sub("refs/tags/v", "", $2)} $2 ~ /^[0-9]+\.[0-9]+\.[0-9]+$/ {print $2}' | sort -V | tail -1)
+          link=https://github.com/ghostty-org/ghostty/releases/tag/v$latest
+          if [ "$latest" != "$name" ]; then
+            gz=$(mktemp)
+            # A new tag can come before its release file; then the check keeps this version until the next day.
+            if curl -fsSL "https://release.files.ghostty.org/$latest/ghostty-$latest.tar.gz" -o "$gz"; then
+              zig_needed=$(tar -xzOf "$gz" "ghostty-$latest/build.zig.zon" \
+                | awk -F'"' '/minimum_zig_version/ {print $2}')
+              [ -n "$zig_needed" ] || { echo "ERROR: Ghostty $latest names no Zig version"; exit 1; }
+              sha=$(sha256sum "$gz")
+            else
+              latest=$name
+            fi
+            rm -f "$gz"
+          fi ;;
+        zig)
+          # No new Ghostty: Zig stays where it is
+          latest=${zig_needed:-$name}; link=https://ziglang.org/download/
+          [ "$latest" = "$name" ] || sha=$(curl -fsSL https://ziglang.org/download/index.json \
+            | jq -r --arg v "$latest" '.[$v]["x86_64-linux"].shasum') ;;
+        *) echo "ERROR: no signed file called $source"; exit 1 ;;
+      esac
+      [[ $latest =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "ERROR: unexpected $source version: $latest"; exit 1; }
+      if [ "$latest" != "$name" ]; then
+        [[ ${sha%% *} =~ ^[0-9a-f]{64}$ ]] || { echo "ERROR: no sha256 for $source $latest"; exit 1; }
+        echo "- **$source**: version $name to $latest, $link (the build checks its makers' signature)" >> "$notes"
+        line="$kind $source $latest ${sha%% *}"
+      fi
+      printf '%s\n' "$line" >> "$new_lock"; continue ;;
     *) printf '%s\n' "$line" >> "$new_lock"; continue ;;
   esac
   [ -n "$new" ] || { echo "ERROR: no version of $label found in $source"; exit 1; }

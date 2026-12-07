@@ -36,10 +36,8 @@ ${version%-*}/${version##*-}/noarch/gnome-shell-extension-dash-to-panel-$version
     awk -v RS= -v ORS='\n\n' '!/(^|\n)msgid "Install"\nmsgid_plural "Installs"/' "$out" > "$work/p"
     mv "$work/p" "$out" ;;
   ghostty)
-    read -r _ version < <(locked copr ghostty)
-    base=https://download.copr.fedorainfracloud.org/results/scottames/ghostty/fedora-$(build_files/fedora-version.sh)-x86_64
-    download "$base/Packages/g/ghostty-$version.src.rpm" "$work/s.rpm"
-    (cd "$work" && rpm2cpio s.rpm | cpio -idm --quiet && tar xzf ./*.tar.gz --wildcards '*/po/*.pot')
+    signed_file ghostty "$work/g.tar.gz"
+    (cd "$work" && tar xzf g.tar.gz --wildcards '*/po/*.pot')
     cp "$(find "$work" -name '*.pot')" "$out" ;;
   *) echo "ERROR: unknown app $app"; exit 1 ;;
 esac

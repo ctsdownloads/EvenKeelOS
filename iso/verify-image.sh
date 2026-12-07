@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.." || exit 1
 sys=${1-localhost/evenkeel-os}
 live=${2-localhost/evenkeel-os-live}
 logo_sum=$(sha256sum build_files/fastfetch-logo.txt | cut -d' ' -f1)
-apps="$(grep -v '^#' build_files/default-apps.txt | tr '\n' ' ')firefox nautilus ghostty gnome-control-center orca bazaar"
+apps="$(grep -v '^#' build_files/default-apps.txt | tr '\n' ' ')firefox nautilus gnome-control-center orca bazaar"
 
 # Runs checks inside an image; prints PASS or FAIL per check.
 # shellcheck disable=SC2016
@@ -43,6 +43,7 @@ ok 'Flatpak files open in Bazaar' '[ "$(XDG_CURRENT_DESKTOP=GNOME gio mime appli
 ok 'Wheelhouse in the Utilities folder, the other tools inside it' 'dconf read /org/gnome/desktop/app-folders/folders/Utilities/apps | grep -qF evenkeel-os-tools.desktop && ( for a in evenkeel-os-update evenkeel-os-install-package evenkeel-os-remove-apps evenkeel-os-repair-boxes evenkeel-os-login-apps evenkeel-os-codecs; do grep -qx NoDisplay=true /usr/share/applications/$a.desktop || exit 1; done )'
 ok 'app changes for older computers listed, LibreOffice gone' '[ -s /usr/share/evenkeel-os/flathub-app-changes.txt ] && ! rpm -q libreoffice-writer libreoffice-calc libreoffice-impress >/dev/null'
 ok 'Firewall, Htop, nvtop, Input Remapper and Tweaks out of Show Apps' '( for a in firewall-config htop nvtop input-remapper-gtk org.gnome.tweaks; do grep -qx NoDisplay=true /usr/share/applications/$a.desktop || exit 1; done )'
+ok 'Ghostty built in from its source, not a package' '[ -x /usr/bin/ghostty ] && ! rpm -q ghostty >/dev/null'
 ok 'Resources built in, System Monitor gone' '[ -x /usr/bin/resources ] && [ -x /usr/libexec/resources/resources-kill ] && ! rpm -q gnome-system-monitor >/dev/null'
 ok 'login screen shows the EvenKeelOS logo' 'gs org.gnome.login-screen logo | grep -qF /usr/share/pixmaps/evenkeel-os-gdm-logo.png && [ -s /usr/share/pixmaps/evenkeel-os-gdm-logo.png ]'
 ok 'installed boot-menu entry will be named EvenKeelOS (system-release)' '[ "$(sed "s/ *release.*//" /etc/system-release)" = EvenKeelOS ]'

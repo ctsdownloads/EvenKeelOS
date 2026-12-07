@@ -81,7 +81,7 @@ can't change, so it stays working.
 | Dock | Firefox, Calendar, Files, Bazaar and Text Editor |
 | Logo Menu | The [Logo Menu](https://github.com/Aryan20/Logomenu) extension on the top-left logo: About My System, Activities, App Grid, Bazaar, Resources, Ghostty, Extensions, and Wheelhouse, which the build adds |
 | Windows-style layout | Optional, per user: a bottom bar from [Dash to Panel](https://github.com/home-sweet-gnome/dash-to-panel) and a start menu from [ArcMenu](https://gitlab.com/arcmenu/ArcMenu) on the EvenKeelOS logo, opening to the app categories, with Settings, System Update and Wheelhouse. It opens on the desktop at login, with no overview. Pick it in the installer (**Coming from Windows** picks it for you), or switch any time in Wheelhouse, Desktop layout (or `evenkeel-os-layout windows` / `current`), then log out and in |
-| Terminal | [Ghostty](https://ghostty.org/), replacing Ptyxis everywhere |
+| Terminal | [Ghostty](https://ghostty.org/), replacing Ptyxis everywhere. Built into the image from its makers' signed source code ([`build_files/build-ghostty.sh`](build_files/build-ghostty.sh)), not from an outside package source |
 | System monitor | [Resources](https://apps.gnome.org/Resources/), built into the image from its own source code at a locked version ([`build_files/build-resources.sh`](build_files/build-resources.sh)), so it's on the live USB too. Fedora's System Monitor is removed. Computers that had the Flathub copy have it removed after updating |
 | Security | The few helpers that run as root take a fixed set of commands and refuse anything else; every build tests them with hostile input, and the VPN helper takes only the four VPN names, or an app already added to the system. No-password actions are for the person at the computer only, not a remote login or a program running outside the desktop session. Device rules from apps can't open the computer's own disks, or every keyboard and mouse at once (a rule must name the device's maker). See [Apps from .rpm and .deb files](docs/apps.md#apps-from-rpm-and-deb-files) |
 | Fingerprint | On where the laptop has a supported reader; enroll in Settings, Users. A password is still set at install |
@@ -141,12 +141,13 @@ other projects, under their own licenses, with their source available there:
   comes from Cisco through Fedora's Cisco repository.
 - **The updater and Homebrew setup:** <https://github.com/ublue-os/uupd>, built in
   <https://copr.fedorainfracloud.org/coprs/ublue-os/packages/>.
-- **Ghostty:** built in <https://copr.fedorainfracloud.org/coprs/scottames/ghostty/>,
-  source at <https://github.com/ghostty-org/ghostty>.
+- **Ghostty:** compiled during the image build from its makers' signed release at
+  <https://release.files.ghostty.org/>, source at <https://github.com/ghostty-org/ghostty>,
+  with the Zig compiler from <https://ziglang.org/download/>.
 - **Resources:** compiled during the image build from
   <https://github.com/nokyan/resources> at a locked release.
-- **Locked versions:** the Universal Blue and Ghostty packages, Dash to Panel,
-  ArcMenu, Logo Menu, Resources and the ISO build tool are locked to exact versions and
+- **Locked versions:** the Universal Blue packages, Dash to Panel, ArcMenu, Logo
+  Menu, Resources, Ghostty, Zig and the ISO build tool are locked to exact versions and
   checked daily for newer ones; Dash to Panel must carry Fedora's signature. See
   [Locked versions](docs/building.md#locked-versions).
 - **Signatures checked first:** every GitHub build checks Fedora's signature on the
