@@ -10,7 +10,7 @@ PLACE_WORDS = {net.WORK: N_("a Work network"), net.PUBLIC: N_("a Public place")}
 ZONE_TITLES = {net.HOME: N_("{name} is your home network"), net.WORK: N_("{name} is your work network"),
                net.PUBLIC: N_("{name} is a public place")}
 NETWORK_COLOURS = {net.HOME: "ek-home", net.PUBLIC: "ek-public"}      # Work keeps the navy every banner has
-SECTION_PAGES = {"layout": "yours", "yours": "yours", "network": "network", "sharing": "sharing", "bootopts": "disk",
+SECTION_PAGES = {"layout": "look", "look": "look", "network": "network", "sharing": "sharing", "bootopts": "updates",
                  "webcam": "apps"}
 
 
@@ -66,7 +66,7 @@ def sharing_banner(state, nets, ready, running, home):
         return (_("Nothing is shared yet"), _("Add a folder and set the sharing password below."), False)
     if not running:
         return (_("Sharing didn't start"), _("Turn sharing off and on again. If this stays, use Save problem "
-                                             "details in Get help."), True)
+                                             "details in Help."), True)
     wired = any(n.kind == net.WIRED for n in home)
     return (_("Sharing on {networks}").format(networks=", ".join(n.name for n in home)),
             _("Other computers find this one as {host}: in Files under Network on Linux, in Finder "
@@ -81,7 +81,7 @@ def network_words(on, default):
     if default is None:
         return (_("The firewall isn't answering"),
                 _("Network safety can't check or change it right now. Restart the computer. If this stays, use "
-                  "Save problem details in Get help."))
+                  "Save problem details in Help."))
     if on:
         zone = on.zone or default or net.PUBLIC
         title = (_(ZONE_TITLES[zone]).format(name=on.name) if zone in ZONE_TITLES else

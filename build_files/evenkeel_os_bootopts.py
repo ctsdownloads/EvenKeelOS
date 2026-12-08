@@ -173,7 +173,7 @@ def status_words(upcoming, running, on, failed):
         return _("It didn't work"), failed + " " + _("The switches show what the next start uses."), False
     if upcoming is None:
         return (_("The boot options can't be read right now"),
-                _("Try again in a minute. If this stays, use Save problem details in Get help."), False)
+                _("Try again in a minute. If this stays, use Save problem details in Help."), False)
     if same(upcoming, running):
         return (_("In use") if on else _("No boot options added"),
                 " ".join(on) or _("The computer starts with the usual settings."), False)

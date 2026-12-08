@@ -51,7 +51,7 @@ Nothing touches the disk until you install.
    files (EFI), a 2 GB boot partition for the kernels (`/boot`, as Fedora makes it since Fedora 43), and the rest
    for the system and your files.
    - **Coming from Windows** picks the Windows-style layout and opens **New to EvenKeelOS?** at login. **I already
-     use Linux** picks the Standard layout and doesn't open it (it's still in Wheelhouse, Get help). The layout
+     use Linux** picks the Standard layout and doesn't open it (it's still in Wheelhouse, Help). The layout
      step after it can still pick the other layout. Both get the setup checklist.
    - After you join a password Wi-Fi on the Network step, the installer asks "Where is NETWORK-NAME?" with **Home**,
      **Work** or **Public place**. The answer is saved with that network and carried over to the installed system.
@@ -81,7 +81,7 @@ Updates are automatic: `uupd` runs daily at 4 am (or at the next start) for the
 system, Flatpaks, app boxes and Homebrew. A new system is used from the next
 restart.
 
-**System Update** in Wheelhouse, Engine room, Updates updates now, with no password for the person at
+**System Update** in Wheelhouse, Updates and disk updates now, with no password for the person at
 the computer (from anywhere else, it asks). It shows the download and install
 steps, lists what's new, and warns first on a low battery.
 If the automatic update is already running, it follows that one. From a
@@ -245,4 +245,4 @@ any time.
 **New to EvenKeelOS?** opens in Wheelhouse after the setup checklist closes: where things are, coming from Windows,
 and what's different. It's the first page of the [EvenKeelOS guide](guide.md). It opens at every login until **Don't
 show this again at login** at its end is ticked, or never, after **I already use Linux** in the installer. The guide
-is in Wheelhouse, Get help, any time.
+is in Wheelhouse, Help, any time.

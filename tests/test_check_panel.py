@@ -1,0 +1,54 @@
+import importlib
+import runpy
+import shutil
+import sys
+from pathlib import Path
+
+import evenkeel_os_guide as guide
+import pytest
+from panel_fakes import install_toolkit
+
+CHECK = "build_files/check-panel.py"
+REAL_EXISTS, REAL_RGLOB = Path.exists, Path.rglob
+
+
+def run_check(monkeypatch, extra_tool=None):
+    """The build check on this code, as in a built image: every icon, program and Settings page is there."""
+    install_toolkit(monkeypatch)
+    monkeypatch.setattr(shutil, "which", lambda name: name)
+    monkeypatch.setattr(Path, "rglob", lambda folder, pattern: iter([folder / pattern]) if str(folder).startswith(
+        "/usr/share/icons") else REAL_RGLOB(folder, pattern))
+    monkeypatch.setattr(Path, "exists", lambda path: str(path).startswith("/usr/share/applications/gnome-") or
+                        REAL_EXISTS(path))
+    monkeypatch.delitem(sys.modules, "evenkeel_os_panel", raising=False)
+    panel = importlib.import_module("evenkeel_os_panel")
+    if extra_tool:
+        tools = panel.tool_list()
+        monkeypatch.setattr(panel, "tool_list", lambda: [*tools, extra_tool(panel)])
+    runpy.run_path(CHECK, run_name="__main__")
+
+
+def test_every_tool_is_on_a_tab_and_every_guide_link_names_a_tab(monkeypatch, capsys):
+    run_check(monkeypatch)
+    out = capsys.readouterr().out
+    assert out.startswith("Wheelhouse window: ")
+    assert out.endswith(" rows on 7 tabs, every icon and command present\n")
+
+
+def test_a_guide_link_to_a_page_that_is_no_tab_fails_the_check(monkeypatch, capsys):
+    key, title, icon, about, articles = guide.TOPICS[0]
+    heading, _steps = articles[0]
+    broken = (key, title, icon, about, [(heading, [("Open the old page.", "page:overview")]), *articles[1:]])
+    monkeypatch.setattr(guide, "TOPICS", [broken, *guide.TOPICS[1:]])
+    with pytest.raises(SystemExit) as stopped:
+        run_check(monkeypatch)
+    assert stopped.value.code == 1
+    assert "shows something that isn't there: page:overview" in capsys.readouterr().out
+
+
+def test_a_tool_on_a_part_no_tab_shows_fails_the_check(monkeypatch, capsys):
+    with pytest.raises(SystemExit) as stopped:
+        run_check(monkeypatch, lambda panel: panel.Tool("nowhere", "Group", "Lost tool", "", "go-next-symbolic",
+                                                         "zoom"))
+    assert stopped.value.code == 1
+    assert "Lost tool is on a part of the window no tab shows: nowhere" in capsys.readouterr().out

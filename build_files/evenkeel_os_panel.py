@@ -23,7 +23,7 @@ import evenkeel_os_sharing as sharing  # noqa: E402
 import evenkeel_os_webcam as webcam  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs, open_file  # noqa: E402
-from evenkeel_os_ui import N_, _, day_text, grown, human, icon_button, ngettext, short_home  # noqa: E402
+from evenkeel_os_ui import N_, NC_, _, day_text, grown, human, icon_button, ngettext, pgettext, short_home  # noqa: E402
 from evenkeel_os_packages import zoom  # noqa: E402
 
 APP_ID = "io.github.ctsdownloads.evenkeel-os.Tools"
@@ -52,25 +52,26 @@ CSS = b"""
 .ek-drop.ek-over { border-color: @accent_color; background: alpha(@accent_color, 0.08); }
 .ek-layout { border-radius: 16px; padding: 14px; border: 2px solid transparent; }
 .ek-layout:checked { border-color: @accent_bg_color; background: alpha(@accent_bg_color, 0.15); }
+.ek-top { background: #12355b; color: #f4f1ea; box-shadow: none; }
+.ek-top .ek-brand image { color: #2bb3a3; }
+.ek-top entry { background: #ffffff; color: #1e1e1e; border-radius: 12px; min-height: 40px; }
+.ek-top button.ek-tab { background: none; color: #c9d4e2; border-radius: 999px; min-height: 40px; padding: 0 14px; }
+.ek-top button.ek-tab:hover { background: alpha(#f4f1ea, 0.12); }
+.ek-top button.ek-tab:checked { background: #f4f1ea; color: #12355b; font-weight: bold; }
+.ek-tabs { padding: 0 12px 10px; }
 """
 
-PAGES = [("overview", N_("Overview"), "go-home-symbolic"),
-         ("apps", N_("Apps"), "view-app-grid-symbolic"),
-         ("yours", N_("Make it yours"), "applications-graphics-symbolic"),
-         ("help", N_("Get help"), "help-about-symbolic"),
-         ("updates", N_("Updates"), "software-update-available-symbolic"),
-         ("disk", N_("Disk and startup"), "drive-harddisk-symbolic"),
-         ("network", N_("Network safety"), "security-high-symbolic"),
-         ("sharing", N_("Shared folders"), "folder-remote-symbolic"),
-         ("safety", N_("Safety nets"), "edit-undo-symbolic")]
-# The sidebar's sections: name, what is in them, icon, and their pages in PAGES order.
-SECTIONS = [(N_("Wheelhouse"), N_("Start here: overview, apps, your look and help"),
-             "evenkeel-os-ships-wheel-symbolic", ("overview", "apps", "yours", "help")),
-            (N_("Engine room"), N_("Updates, disk and startup"), "evenkeel-os-engine-room-symbolic",
-             ("updates", "disk")),
-            (N_("Crow's nest"), N_("Network safety and shared folders"), "evenkeel-os-crows-nest-symbolic",
-             ("network", "sharing")),
-            (N_("Anchor"), N_("Undo an update and test the safety nets"), "evenkeel-os-anchor-symbolic", ("safety",))]
+TAB = "Wheelhouse tab"        # the translators' context for the tab names (NC_ needs it written out to find it)
+# The tabs: name, icon, and the parts of the window shown on each, in order (the tools' page names).
+TABS = [("home", NC_("Wheelhouse tab", "Home"), "go-home-symbolic", ("home",)),
+        ("apps", NC_("Wheelhouse tab", "Apps"), "view-app-grid-symbolic", ("apps",)),
+        ("updates", NC_("Wheelhouse tab", "Updates and disk"), "software-update-available-symbolic",
+         ("updates", "disk", "safety")),
+        ("network", NC_("Wheelhouse tab", "Network safety"), "network-wireless-symbolic", ("network",)),
+        ("sharing", NC_("Wheelhouse tab", "Shared folders"), "folder-remote-symbolic", ("sharing",)),
+        ("look", NC_("Wheelhouse tab", "Look and feel"), "applications-graphics-symbolic", ("look",)),
+        ("help", NC_("Wheelhouse tab", "Help"), "help-about-symbolic", ("help",))]
+TAB_OF = {part: key for key, _name, _icon, parts in TABS for part in parts}
 
 
 def tr(text):
@@ -79,7 +80,7 @@ def tr(text):
 
 
 def page_names():
-    return {k: _(n) for k, n, _icon in PAGES}
+    return {k: pgettext(TAB, n) for k, n, _icon, _parts in TABS}
 
 
 def spawn(argv, done=None, panel=None):
@@ -142,13 +143,13 @@ def tool_list():
     t = [TOOLS]
     p = [PACKAGES]
     return [
-        Tool("overview", N_("Quick fixes"), *jobs.JOBS["undo-update"], "edit-undo-symbolic", t + ["undo-update"],
+        Tool("home", N_("Quick fixes"), *jobs.JOBS["undo-update"], "edit-undo-symbolic", t + ["undo-update"],
              "evenkeel-os-tools undo-update", N_("rollback revert")),
-        Tool("overview", N_("Quick fixes"), *jobs.JOBS["free-space"], "user-trash-symbolic", t + ["free-space"],
+        Tool("home", N_("Quick fixes"), *jobs.JOBS["free-space"], "user-trash-symbolic", t + ["free-space"],
              "evenkeel-os-tools free-space", N_("clean storage")),
-        Tool("overview", N_("Quick fixes"), *jobs.JOBS["problem-details"], "document-save-symbolic",
+        Tool("home", N_("Quick fixes"), *jobs.JOBS["problem-details"], "document-save-symbolic",
              t + ["problem-details"], "evenkeel-os-tools problem-details", N_("logs report error")),
-        Tool("overview", N_("Getting started"), *jobs.JOBS["setup"], "checkbox-checked-symbolic", t + ["setup"],
+        Tool("home", N_("Getting started"), *jobs.JOBS["setup"], "checkbox-checked-symbolic", t + ["setup"],
              "evenkeel-os-tools setup", N_("first start")),
         Tool("updates", N_("Updating"), N_("System Update"), N_("Update the system, apps, app boxes and Homebrew now"),
              "software-update-available-symbolic", ["/usr/bin/evenkeel-os-update"], "evenkeel-os-update",
@@ -222,21 +223,21 @@ def tool_list():
              N_("kernel arguments karg kargs grub flicker psr panel replay amdgpu i915 xe nvme freeze")),
         Tool("disk", N_("Starting the computer"), *jobs.JOBS["bios"], "system-reboot-symbolic", t + ["bios"],
              "evenkeel-os-tools bios", N_("uefi firmware setup")),
-        Tool("yours", N_("Desktop layout"), *jobs.JOBS["layout"], "view-grid-symbolic", "layout",
+        Tool("look", N_("Desktop layout"), *jobs.JOBS["layout"], "view-grid-symbolic", "layout",
              "evenkeel-os-layout windows (or current)", N_("taskbar start menu windows-style dock top bar")),
-        Tool("yours", N_("Colors and wallpaper"), N_("Accent color and wallpaper"),
+        Tool("look", N_("Colors and wallpaper"), N_("Accent color and wallpaper"),
              N_("Teal to start. Folder icons follow whatever color you pick."), "applications-graphics-symbolic",
              ["gnome-control-center", "background"], "", N_("theme folder appearance background")),
-        Tool("yours", N_("Light and dark"), N_("Light and dark"),
+        Tool("look", N_("Light and dark"), N_("Light and dark"),
              N_("Switch to the dark style at sunset, or at times you pick"),
-             "weather-clear-night-symbolic", "yours", "",
+             "weather-clear-night-symbolic", "look", "",
              N_("dark mode light mode schedule night sunset sunrise theme")),
-        Tool("yours", N_("Wallpaper slideshow"), N_("Wallpaper slideshow"),
+        Tool("look", N_("Wallpaper slideshow"), N_("Wallpaper slideshow"),
              N_("Change the wallpaper to the next picture in a folder"),
-             "image-x-generic-symbolic", "yours", "", N_("background pictures photos rotate change")),
-        Tool("yours", N_("Fonts and text"), N_("Fonts and text size"),
+             "image-x-generic-symbolic", "look", "", N_("background pictures photos rotate change")),
+        Tool("look", N_("Fonts and text"), N_("Fonts and text size"),
              N_("Pick the fonts for menus, documents and code"),
-             "font-x-generic-symbolic", "yours", "", N_("font typeface bigger smaller text scaling large text")),
+             "font-x-generic-symbolic", "look", "", N_("font typeface bigger smaller text scaling large text")),
         Tool("help", N_("How to do things"), N_("EvenKeelOS guide"),
              N_("How to do things, step by step: the desktop, files, apps and more"), "help-about-symbolic",
              "guide", "evenkeel-os-tools --page=guide", N_("guide manual help how to tutorial windows beginner")),
@@ -269,12 +270,12 @@ class Window(Adw.ApplicationWindow):
         self.subtitles = {}          # a Tool's key -> its rows, for rows whose text shows the current state
         self.current = None          # the tool running now: one at a time, its windows on the "tool" page
         self.current_argv = None
-        self.before = "overview"     # the page to go back to from the tool page
+        self.before = "home"         # the page to go back to from the tool page
         self.dialogs = Dialogs(self, self.on_dialogs)
         self.banner = None
         self.usual = False           # Zoom meetings open in the usual browser; read with the rest of the state
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
-        for key, _name, _icon in PAGES:
+        for key, _name, _icon, _parts in TABS:
             self.stack.add_named(self.page(key), key)
         self.results = Adw.PreferencesGroup()
         search_page = Adw.PreferencesPage()
@@ -282,95 +283,93 @@ class Window(Adw.ApplicationWindow):
         self.stack.add_named(search_page, "search")
         self.stack.add_named(self.dialogs.widget, "tool")
         self.trail = []              # pages the back arrow returns to, newest last
+        self.last_tab = "home"       # the page an emptied search box goes back to
         self.guide_pages()
-        content = self.build_content()
-        side_view = self.build_sidebar()
-        self.build_split(side_view, content)
+        self.toasts.set_child(self.build_content())
+        self.set_content(self.toasts)
         self.connect("close-request", self.on_close)
         self.refresh()
 
     def build_content(self):
-        """The right side: the pages under a header with the back arrow, and the bar for a tool left open."""
-        self.content_title = Adw.WindowTitle(title=_("Overview"))
-        content_bar = Adw.HeaderBar(title_widget=self.content_title)
+        """The navy top bar and its tabs, the pages under them, and the bar for a tool left open."""
         self.back = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text=_("Back"), visible=False)
         self.back.connect("clicked", lambda *_args: self.go_back())
-        content_bar.pack_start(self.back)
+        brand = Gtk.Box(spacing=8, css_classes=["ek-brand"])
+        brand.append(Gtk.Image(icon_name="evenkeel-os-ships-wheel-symbolic", pixel_size=22))
+        self.brand_name = Gtk.Label(label=_("Wheelhouse"), css_classes=["heading"])
+        brand.append(self.brand_name)
+        self.search = Gtk.SearchEntry(placeholder_text=_("Search tools"), hexpand=True)
+        self.search.connect("search-changed", self.on_search)
+        top = Adw.HeaderBar(title_widget=Adw.Clamp(child=self.search, maximum_size=560, hexpand=True),
+                            css_classes=["ek-top"])
+        top.pack_start(self.back)
+        top.pack_start(brand)
         content = Adw.ToolbarView(content=self.stack)
-        content.add_top_bar(content_bar)
+        content.add_top_bar(top)
+        content.add_top_bar(self.build_tabs())
         self.waiting = Adw.Banner(button_label=_("Show"))     # a tool is open while another page is shown
         self.waiting.connect("button-clicked", lambda *_args: self.show_tool())
         content.add_top_bar(self.waiting)
+        # A narrow window: the name leaves room for the search box.
+        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 900sp"))
+        narrow.add_setter(self.brand_name, "visible", False)
+        self.add_breakpoint(narrow)
         return content
 
-    def build_sidebar(self):
-        """The left side: the search box and the list of pages."""
-        self.search = Gtk.SearchEntry(placeholder_text=_("Search tools"), margin_start=10, margin_end=10,
-                                      margin_bottom=6)
-        self.search.connect("search-changed", self.on_search)
-        self.search.connect("activate", lambda *_args: self.split.set_show_content(True))
-        self.sidebar = Gtk.ListBox(css_classes=["navigation-sidebar"])
-        icons = {k: i for k, _name, i in PAGES}
-        self.page_rows = {}
-        for name, about, icon, keys in SECTIONS:
-            self.sidebar.append(self.section_heading(name, about, icon))
-            for key in keys:
-                box = Gtk.Box(spacing=12, margin_top=6, margin_bottom=6, margin_start=18)
-                box.append(Gtk.Image.new_from_icon_name(icons[key]))
-                box.append(Gtk.Label(label=page_names()[key], xalign=0, wrap=True, hexpand=True))
-                r = Gtk.ListBoxRow(child=box)
-                r.key = key
-                self.page_rows[key] = r
-                self.sidebar.append(r)
-        self.sidebar.connect("row-selected", self.on_page)
-        self.sidebar.connect("row-activated", self.on_page)       # the page already shown, picked again after a search
-        side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        side.append(self.search)
-        side.append(Gtk.ScrolledWindow(child=self.sidebar, vexpand=True))
-        side_view = Adw.ToolbarView(content=side)
-        side_view.add_top_bar(Adw.HeaderBar(title_widget=Adw.WindowTitle(title=_("EvenKeelOS Wheelhouse"))))
-        return side_view
+    def build_tabs(self):
+        """A tab for each page, in a row that scrolls sideways when the window is too narrow for all of them."""
+        row = Gtk.Box(spacing=4, halign=Gtk.Align.CENTER)
+        self.tabs = {}
+        for key, _name, icon, _parts in TABS:
+            tab = Gtk.ToggleButton(child=Adw.ButtonContent(icon_name=icon, label=page_names()[key]),
+                                   css_classes=["ek-tab"])
+            tab.connect("clicked", self.on_tab, key)
+            self.tabs[key] = tab
+            row.append(tab)
+        self.tab_scroll = Gtk.ScrolledWindow(child=row, hexpand=True, vscrollbar_policy=Gtk.PolicyType.NEVER,
+                                             propagate_natural_height=True)
+        self.more = Gtk.Button(icon_name="go-next-symbolic", tooltip_text=_("More pages"), visible=False,
+                               valign=Gtk.Align.CENTER, css_classes=["circular"])
+        self.more.connect("clicked", self.on_more)
+        self.tab_scroll.get_hadjustment().connect("changed", self.on_tabs_resized)
+        bar = Gtk.Box(spacing=6, css_classes=["ek-top", "ek-tabs"])
+        bar.append(self.tab_scroll)
+        bar.append(self.more)
+        return bar
+
+    def on_more(self, _button):
+        """Scroll the tabs one width along, and back to the start from the end."""
+        adj = self.tab_scroll.get_hadjustment()
+        end = adj.get_upper() - adj.get_page_size()
+        adj.set_value(0 if adj.get_value() >= end else min(end, adj.get_value() + adj.get_page_size()))
+
+    def on_tabs_resized(self, adj):
+        """The arrow shows only while some tabs don't fit."""
+        self.more.set_visible(adj.get_upper() > adj.get_page_size() + 1)
+
+    def mark_tab(self, key):
+        """Light the tab of the page shown (none for the search results); the others go dark."""
+        for k, tab in self.tabs.items():
+            tab.set_active(k == key)
 
     def fit_to_text(self):
         """Resize at once when the text size changes, to the size the window would open at now."""
         if not (self.is_maximized() or self.is_fullscreen()):
             self.set_default_size(*grown(WINDOW_WIDTH, WINDOW_HEIGHT, Gdk))
 
-    @staticmethod
-    def section_heading(name, about, icon):
-        """A sidebar heading over its pages: not a page itself, so it can't be picked."""
-        top = Gtk.Box(spacing=12)
-        top.append(Gtk.Image.new_from_icon_name(icon))
-        top.append(Gtk.Label(label=_(name), xalign=0, wrap=True, hexpand=True, css_classes=["heading"]))
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, margin_top=12, margin_start=6)
-        box.append(top)
-        box.append(Gtk.Label(label=_(about), xalign=0, wrap=True, margin_start=28,
-                             css_classes=["caption", "dim-label"]))
-        return Gtk.ListBoxRow(child=box, selectable=False, activatable=False, focusable=False)
-
-    def build_split(self, side_view, content):
-        """Put the two sides together, folding into one at a narrow width."""
-        split = Adw.NavigationSplitView(sidebar=Adw.NavigationPage(child=side_view, title=_("Wheelhouse")),
-                                        content=Adw.NavigationPage(child=content, title=_("Overview")),
-                                        min_sidebar_width=230, max_sidebar_width=260)
-        self.split = split
-        self.toasts.set_child(split)
-        self.set_content(self.toasts)
-        bp = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 640sp"))
-        bp.add_setter(split, "collapsed", True)
-        self.add_breakpoint(bp)
-
     def page(self, key):
+        """A tab's page: each of its parts in turn, with its sections and tool rows."""
         page = Adw.PreferencesPage()
-        self.page_start(key, page)
-        self.tool_groups(key, page)
-        self.page_end(key, page)
+        for part in next(parts for k, _name, _icon, parts in TABS if k == key):
+            self.page_start(part, page)
+            self.tool_groups(part, page)
+            self.page_end(part, page)
         return page
 
     def page_start(self, key, page):
         """The sections a page has above its tool rows."""
-        banners = {"overview": self.overview_banner, "apps": self.drop_zone, "disk": self.disk_space,
-                   "yours": self.layout_picker}
+        banners = {"home": self.home_banner, "apps": self.drop_zone, "disk": self.disk_space,
+                   "look": self.layout_picker}
         sections = {"network": self.network_page, "sharing": self.sharing_page}
         if key in banners:
             page.add(banners[key]())
@@ -401,7 +400,7 @@ class Window(Adw.ApplicationWindow):
             self.webcam_section(page)
         if key == "disk":
             self.boot_section(page)
-        if key == "yours":
+        if key == "look":
             for g in yours.Yours(self).groups():
                 page.add(g)
         if key == "help":
@@ -416,7 +415,7 @@ class Window(Adw.ApplicationWindow):
             self.subtitles.setdefault(tool.key, []).append(r)
         return r
 
-    def overview_banner(self):
+    def home_banner(self):
         g = Adw.PreferencesGroup()
         box, self.banner_title, self.banner_sub = banner("object-select-symbolic")
         self.banner_icon = box.get_first_child()
@@ -545,13 +544,6 @@ class Window(Adw.ApplicationWindow):
         else:
             self.go(key if kind == "page" else f"guide-{key}")
 
-    def page_title(self, name):
-        if name == "guide":
-            return _(guide.TITLE)
-        if name.startswith("guide-"):
-            return _(guide.topic(name[len("guide-"):])[1])
-        return page_names().get(name, _("Search"))
-
     def go(self, name):
         """Open a page from inside another; the back arrow returns, one page at a time."""
         here = self.stack.get_visible_child_name()
@@ -560,11 +552,13 @@ class Window(Adw.ApplicationWindow):
         self.show_page(name)
         self.back.set_visible(True)
         self.show_waiting()
-        self.split.set_show_content(True)
 
     def show_page(self, name):
+        """Show a page and light its tab: the guide's pages are under Help, search results under none."""
         self.stack.set_visible_child_name(name)
-        self.content_title.set_title(self.page_title(name))
+        if name in self.tabs:
+            self.last_tab = name
+        self.mark_tab(name if name in self.tabs else "help" if name.startswith("guide") else None)
 
     def open_guide(self, at_login=False):
         if at_login:
@@ -1243,10 +1237,8 @@ class Window(Adw.ApplicationWindow):
             self.before = self.stack.get_visible_child_name()
         self.dialogs.show(self.busy())
         self.stack.set_visible_child_name("tool")
-        self.content_title.set_title(self.busy() or _("Wheelhouse"))
         self.back.set_visible(True)
         self.waiting.set_revealed(False)
-        self.split.set_show_content(True)
 
     def on_dialogs(self):
         """A tool asked something: show it. Nothing left open and no tool running: back to the page."""
@@ -1309,24 +1301,22 @@ class Window(Adw.ApplicationWindow):
         else:
             self.activate_tool(next(t for t in self.tools if t.command == "evenkeel-os-update"))
 
-    def on_page(self, box, row):
-        if row is None:
-            return
+    def on_tab(self, _button, key):
+        self.open_tab(key)
+
+    def open_tab(self, key):
+        """A tab's page, fresh: no search words, nothing to go back to."""
         self.search.set_text("")
         self.trail.clear()
         self.back.set_visible(False)
-        self.stack.set_visible_child_name(row.key)
+        self.show_page(key)
         self.show_waiting()
-        self.content_title.set_title(page_names()[row.key])
-        self.split.set_show_content(True)
 
     def on_search(self, entry):
         words = entry.get_text().lower().split()
         if not words:
-            row = self.sidebar.get_selected_row()
-            self.back.set_visible(False)
-            self.stack.set_visible_child_name(row.key if row else "overview")
-            self.show_waiting()
+            if self.stack.get_visible_child_name() == "search":
+                self.open_tab(self.last_tab)
             return
         page = self.stack.get_child_by_name("search")
         page.remove(self.results)
@@ -1336,16 +1326,13 @@ class Window(Adw.ApplicationWindow):
         for tool in self.tools:
             if tool.matches(words) and tool.title not in shown:
                 shown.add(tool.title)
-                self.results.add(self.row(tool, where=f"{names[tool.page]}: {tr(tool.about)}".rstrip(": ")))
+                self.results.add(self.row(tool, where=f"{names[TAB_OF[tool.page]]}: {tr(tool.about)}".rstrip(": ")))
         if not shown:
             self.results.set_description(_("No tool matches. Try another word."))
         page.add(self.results)
         self.back.set_visible(False)
-        self.stack.set_visible_child_name("search")
+        self.show_page("search")
         self.show_waiting()
-        self.content_title.set_title(_("Search"))
-        if not self.split.get_collapsed():      # narrow window: the results show on Enter, keeping the box in view
-            self.split.set_show_content(True)
 
     def on_drop(self, _target, value, _x, _y, box):
         box.remove_css_class("ek-over")
@@ -1401,12 +1388,13 @@ class Window(Adw.ApplicationWindow):
         if page == "guide":
             self.open_guide(at_login)
             return
-        self.sidebar.select_row(self.page_rows.get(page, self.page_rows["overview"]))
+        key = page if page in self.tabs else "home"
+        self.open_tab(key)
         self.present()
-        self.sidebar.get_selected_row().grab_focus()      # not the search box, so its hint stays readable
+        self.tabs[key].grab_focus()      # not the search box, so its hint stays readable
 
 
-def open_window(tools_module, page="overview", first_login=False):
+def open_window(tools_module, page="home", first_login=False):
     """Open the window, or bring it to the front on the page asked for; first_login shows the guide."""
     app = Adw.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     provider = Gtk.CssProvider()

@@ -1,4 +1,4 @@
-"""Make it yours, in Wheelhouse: light and dark on a schedule, a wallpaper slideshow, and fonts and text size."""
+"""Look and feel, in Wheelhouse: light and dark on a schedule, a wallpaper slideshow, and fonts and text size."""
 import datetime
 
 import gi

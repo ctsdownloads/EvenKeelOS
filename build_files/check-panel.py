@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Build check for the Wheelhouse window: every tool is on a real page with an icon and a command."""
+"""Build check for the Wheelhouse window: every tool is on a real tab with an icon and a command."""
 import re
 import shutil
 import sys
@@ -14,10 +14,11 @@ from evenkeel_os_ui import load_program  # noqa: E402
 ICONS = [Path("/usr/share/icons/Adwaita"), Path("/usr/share/icons/hicolor")]
 problems = []
 tools = panel.tool_list()
-pages = {k for k, _, _ in panel.PAGES}
+tabs = {k for k, _, _, _ in panel.TABS}
 SHOWN = {"object-select-symbolic", "emblem-important-symbolic", "go-next-symbolic", "document-send-symbolic",
-         "view-refresh-symbolic", "edit-copy-symbolic", "go-previous-symbolic", "help-about-symbolic"}
-icons = {t.icon for t in tools} | {i for _, _, i in panel.PAGES} | set(dialogs.ICONS.values()) | SHOWN
+         "view-refresh-symbolic", "edit-copy-symbolic", "go-previous-symbolic", "help-about-symbolic",
+         "evenkeel-os-ships-wheel-symbolic"}
+icons = {t.icon for t in tools} | {i for _, _, i, _ in panel.TABS} | set(dialogs.ICONS.values()) | SHOWN
 problems.extend(
     f"icon {i} is not in this image" for i in sorted(icons) if not any(next(d.rglob(f"{i}.svg"), None) for d in ICONS)
 )
@@ -27,7 +28,7 @@ topics = {t[0] for t in guide.TOPICS}
 def is_there(show):
     kind, _, key = show.partition(":")
     panel_file = Path(f"/usr/share/applications/gnome-{key}-panel.desktop")
-    return (kind == "page" and key in pages) or (kind == "topic" and key in topics) or (
+    return (kind == "page" and key in tabs) or (kind == "topic" and key in topics) or (
         kind == "settings" and panel_file.exists())
 
 
@@ -39,8 +40,8 @@ for _key, title, _icon, _about, articles in guide.TOPICS:
             if show and not is_there(show)
         )
 for t in tools:
-    if t.page not in pages:
-        problems.append(f"{t.title} is on a page that doesn't exist: {t.page}")
+    if t.page not in panel.TAB_OF:
+        problems.append(f"{t.title} is on a part of the window no tab shows: {t.page}")
     if isinstance(t.action, list) and not shutil.which(t.action[0]):
         problems.append(f"{t.title} runs {t.action[0]}, which isn't in this image")
 # Every Wheelhouse job and every Install Package File job has a row in the window.
@@ -75,4 +76,4 @@ if problems:
     for p in problems:
         print(f"  - {p}")
     sys.exit(1)
-print(f"Wheelhouse window: {len(tools)} rows on {len(pages)} pages, every icon and command present")
+print(f"Wheelhouse window: {len(tools)} rows on {len(tabs)} tabs, every icon and command present")
