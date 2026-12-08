@@ -17,7 +17,7 @@ The seven tabs, left to right:
 
 | Tab | What is on it |
 |-----|---------------|
-| Home | The status banner, Quick fixes and the setup checklist (below, Home) |
+| Home | How the computer is doing, Finish setting up, a card for each part, and Quick fixes (below, Home) |
 | Apps | Getting, adding and removing apps, codecs, a VPN, Webcam Control and Zoom |
 | Updates and disk | Updates, then Disk and startup with Boot options, then Safety nets (below, each under its own heading) |
 | Network safety | Home, Work or Public place for each network, and what each lets in |
@@ -38,13 +38,20 @@ terminal, or at login, the same tools still open their own small windows.
 
 ### Home
 
+The top of Home is a picture of the sea at dawn, with a dial at the right that fills the first time Home shows.
+
 | Item | What it does |
 |------|--------------|
-| Status banner | Says **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before **The startup partition is nearly full** (with **Details**) |
+| Top of Home | Says **All good** and **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before **The startup partition is nearly full** (with **Details**). A warning turns it amber and puts an exclamation mark in the dial |
+| Chips | Under the title: automatic updates on, paused or off, or a new version ready; how much disk space is free; and whether this computer is on a Home or Work network, in a Public place, on another firewall setting, or not connected. In a narrow window they go one under another; narrower still, the dial goes |
+| Finish setting up | **Continue** opens the setup checklist: codecs, disk unlock, apps and Webcam Control. See [First login](install.md#first-login) |
+| Your computer | Six cards: Updates, Disk (with **Free up space**), Network safety (the place and the network's name), Apps (with **Get apps**), Shared folders (what its tab's banner says) and Look and feel (the desktop layout). A card's name opens its tab. The cards rise in one after another the first time Home shows |
 | Undo the last update | Goes back to the version before the last update |
 | Free up disk space | Removes unused app parts, old update files and container images. Your files aren't touched |
 | Save problem details | Saves recent errors to one file to email your helper |
-| Setup checklist | Codecs, disk unlock, apps and Webcam Control. See [First login](install.md#first-login) |
+
+With **Reduce Animation** on in Settings, Accessibility, Seeing, nothing on Home moves: the dial is full and the cards are
+there from the start.
 
 ### Updates
 

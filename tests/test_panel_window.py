@@ -108,7 +108,8 @@ def page_of(panel, monkeypatch, key):
                 args[0].add(marker)
             return marker
         return build
-    for name in ("home_banner", "drop_zone", "disk_space", "layout_picker", "network_page", "sharing_page",
+    shown.home = types.SimpleNamespace(footer=leaf("footer"))
+    for name in ("home_start", "drop_zone", "disk_space", "layout_picker", "network_page", "sharing_page",
                  "boot_section", "terminal_list", "webcam_section"):
         setattr(shown, name, leaf(name))
     shown.row = lambda row_tool: Widget(row=row_tool.title)
@@ -116,7 +117,7 @@ def page_of(panel, monkeypatch, key):
         Yours=lambda _window: types.SimpleNamespace(groups=lambda: [Widget(leaf="yours group")])))
     page = shown.page(key)
     held = []
-    for (item,) in page.told("add"):
+    for (item,) in page.box.told("append") if key == "home" else page.told("add"):
         if "leaf" in item.kwargs:
             held.append(item.kwargs["leaf"])
         else:
@@ -125,12 +126,21 @@ def page_of(panel, monkeypatch, key):
     return held, made
 
 
-def test_the_home_page_starts_with_its_banner_then_the_tool_groups(panel, monkeypatch):
+def test_home_is_its_own_top_then_quick_fixes_then_the_footer_with_no_setup_row(panel, monkeypatch):
     held, made = page_of(panel, monkeypatch, "home")
-    assert held == ["home_banner",
+    assert held == ["home_start",
                     ("Quick fixes", ["Undo the last update", "Free up disk space", "Save problem details"]),
-                    ("Getting started", ["Setup checklist"])]
-    assert made == ["home_banner"]
+                    "footer"]
+    assert made == ["home_start", "footer"]
+
+
+def test_home_starts_with_its_parts_and_the_layout_in_use(panel, commands):
+    commands.answer(LAYOUT, stdout="windows\n")
+    calls = []
+    shown = window(panel, home=types.SimpleNamespace(fill=recorder(calls, "fill"),
+                                                     show_layout=recorder(calls, "show_layout")))
+    shown.home_start("page")
+    assert calls == [("fill", ("page",), {}), ("show_layout", ("windows",), {})]
 
 
 def test_the_apps_page_starts_with_the_drop_zone_and_ends_with_webcam_control(panel, monkeypatch):
@@ -304,7 +314,8 @@ def show_network(panel, nets, default, services=None, let_in=None):
     """A window showing the network state; returns it with the rows it had before."""
     old_rows = [Widget(), Widget()]
     labels = {name: Widget() for name in ("net_title", "net_sub", "net_banner", "net_fix", "net_list", "let_in")}
-    shown = window(panel, net_rows=old_rows, net_switches={"ssh": Widget(), "ipp": Widget()}, **labels)
+    shown = window(panel, net_rows=old_rows, net_switches={"ssh": Widget(), "ipp": Widget()}, home=Widget(),
+                   **labels)
     shown.on_place = lambda *_args: None
     shown.save_place = recorder(calls := [], "save_place")
     shown.calls = calls
@@ -324,7 +335,13 @@ def test_a_connected_home_network_is_shown_with_its_words_colour_and_row(panel):
     assert shown.net_fix.told("set_visible") == [(False,)]
     assert shown.net_list.told("remove") == [(row,) for row in old_rows]
     assert shown.let_in.told("show") == [(["entry"], net.HOME)]
+    assert shown.home.told("show_network") == [(net.HOME, "Cafe")]
     assert shown.net_updating is False
+
+
+def test_home_hears_of_no_network_when_none_is_connected(panel):
+    shown, _old = show_network(panel, [network("Away", zone=net.HOME, device="")], net.PUBLIC)
+    assert shown.home.told("show_network") == [(None, "")]
 
 
 def test_a_default_that_is_not_public_warns_and_shows_the_fix_button(panel):
@@ -793,7 +810,7 @@ def test_a_risky_setting_is_picked_only_after_add_anyway(panel, monkeypatch, ans
     assert shown.boot_want == picked
 
 
-INIT_STEPS = [("new", "Stack"), ("new", "SearchEntry"), ("new", "Banner"), ("call", "add_breakpoint"),
+INIT_STEPS = [("new", "Stack"), ("new", "SearchEntry"), ("new", "Banner"), *[("call", "add_breakpoint")] * 3,
               ("call", "connect:close-request"), ("call", "refresh")]
 
 
@@ -851,8 +868,10 @@ def test_the_top_bar_holds_the_back_arrow_the_name_the_search_box_and_the_tabs(p
     assert [args[0] for args in tabs.told("append")] == [opened.tab_scroll, opened.more]
     assert waiting is opened.waiting
     assert opened.more.handlers == [("clicked", opened.on_more, ())]
-    ((narrow,),) = opened.told("add_breakpoint")
+    (narrow,), (chips,), (least,) = opened.told("add_breakpoint")
     assert narrow.told("add_setter") == [(opened.brand_name, "visible", False)]
+    assert chips.told("add_setter")[0] == (opened.brand_name, "visible", False)
+    assert least.told("add_setter")[0] == (opened.brand_name, "visible", False)
 
 
 
@@ -974,9 +993,8 @@ def test_the_webcam_tool_found_by_search_opens_the_apps_page(panel, monkeypatch)
 
 
 def overview(panel):
-    """A window with only what the Overview banner and its rows need."""
-    return window(panel, subtitles={}, **{name: Widget() for name in (
-        "banner_title", "banner_sub", "banner_button", "banner", "banner_icon", "disk_row", "disk_bar")})
+    """A window with only what showing the state needs: Home, the disk row and the rows with a state."""
+    return window(panel, subtitles={}, **{name: Widget() for name in ("home", "disk_row", "disk_bar")})
 
 
 def test_the_rows_that_show_the_current_state_are_found_by_their_tools_key_not_their_words(panel):
@@ -995,13 +1013,13 @@ def overview_state(**changes):
             "unlock": False, "usual": False, "chrome": False, **changes}
 
 
-def test_overview_warns_when_the_startup_partition_is_nearly_full(panel):
+def test_the_state_read_goes_to_home_and_to_the_disk_row(panel):
     shown = overview(panel)
-    shown.show_state(overview_state(boot_low=True))
-    assert shown.banner_title.told("set_label") == [("The startup partition is nearly full",)]
-    assert shown.banner_sub.told("set_label") == [("It has less room than one new version needs.",)]
-    assert shown.banner_action == "boot-space"
-    assert shown.banner.told("add_css_class") == [("ek-warn",)]
+    state = overview_state()
+    shown.show_state(state)
+    assert shown.home.told("show") == [(state,)]
+    assert shown.disk_row.told("set_title") == [("1.0 GB free",)]
+    assert shown.disk_bar.told("set_value") == [(0.5,)]
 
 
 def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, tmp_path):
@@ -1017,10 +1035,10 @@ def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, t
     assert sent[-1]["boot_low"] is True
 
 
-def test_the_banner_details_open_the_startup_partition_warning(panel):
+def test_homes_details_button_opens_the_startup_partition_warning(panel):
     calls = []
-    shown = window(panel, banner_action="boot-space", run_tool=lambda *args: calls.append(args))
-    shown.on_banner_button(None)
+    shown = window(panel, run_tool=lambda *args: calls.append(args))
+    shown.on_home_button("boot-space")
     assert calls == [("Startup partition", [TOOLS, "boot-space"])]
 
 
@@ -1058,3 +1076,25 @@ def test_every_show_me_in_the_guide_that_opens_a_page_names_a_tab(panel):
              for _heading, steps in articles for _text, show in steps if show.startswith("page:")}
     assert pages <= set(panel.page_names())
     assert pages
+
+
+def test_home_hears_what_the_sharing_banner_says(panel):
+    shown = window(panel, share_rows=[], **{name: Widget() for name in (
+        "home", "share_title", "share_sub", "share_banner", "share_switch", "share_pw", "share_pw_button",
+        "share_list")})
+    shown.show_sharing({"on": True, "passwords": {}, "folders": []}, [], True, False)
+    assert shown.home.told("show_sharing") == [("Sharing waits for a Home network",)]
+
+
+def test_a_new_layout_shows_on_its_home_card(panel, commands):
+    commands.answer(LAYOUT, stdout="current\n")
+    shown = window(panel, home=Widget(), toast=lambda _text: None)
+    shown.on_layout(Widget(), "windows")
+    assert shown.home.told("show_layout") == [("windows",)]
+
+
+def test_the_window_style_holds_homes_too(panel, monkeypatch):
+    provider = Widget()
+    monkeypatch.setattr(panel.Gtk, "CssProvider", lambda: provider)
+    panel.open_window(types.SimpleNamespace())
+    assert provider.told("load_from_data") == [(panel.CSS + panel.home_page.CSS,)]
