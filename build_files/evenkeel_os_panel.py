@@ -14,6 +14,7 @@ import evenkeel_os_bootopts as bootopts  # noqa: E402
 import evenkeel_os_bootspace as bootspace  # noqa: E402
 import evenkeel_os_guide as guide  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_home as home_page  # noqa: E402
 import evenkeel_os_jobs as jobs  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_letin_page as letin_page  # noqa: E402
@@ -23,7 +24,7 @@ import evenkeel_os_sharing as sharing  # noqa: E402
 import evenkeel_os_webcam as webcam  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs, open_file  # noqa: E402
-from evenkeel_os_ui import N_, NC_, _, day_text, grown, human, icon_button, ngettext, pgettext, short_home  # noqa: E402
+from evenkeel_os_ui import N_, NC_, _, grown, human, icon_button, ngettext, pgettext, short_home  # noqa: E402
 from evenkeel_os_packages import zoom  # noqa: E402
 
 APP_ID = "io.github.ctsdownloads.evenkeel-os.Tools"
@@ -149,7 +150,7 @@ def tool_list():
              "evenkeel-os-tools free-space", N_("clean storage")),
         Tool("home", N_("Quick fixes"), *jobs.JOBS["problem-details"], "document-save-symbolic",
              t + ["problem-details"], "evenkeel-os-tools problem-details", N_("logs report error")),
-        Tool("home", N_("Getting started"), *jobs.JOBS["setup"], "checkbox-checked-symbolic", t + ["setup"],
+        Tool("home", N_("Finish setting up"), *jobs.JOBS["setup"], "checkbox-checked-symbolic", t + ["setup"],
              "evenkeel-os-tools setup", N_("first start")),
         Tool("updates", N_("Updating"), N_("System Update"), N_("Update the system, apps, app boxes and Homebrew now"),
              "software-update-available-symbolic", ["/usr/bin/evenkeel-os-update"], "evenkeel-os-update",
@@ -272,7 +273,7 @@ class Window(Adw.ApplicationWindow):
         self.current_argv = None
         self.before = "home"         # the page to go back to from the tool page
         self.dialogs = Dialogs(self, self.on_dialogs)
-        self.banner = None
+        self.home = home_page.Home(self)
         self.usual = False           # Zoom meetings open in the usual browser; read with the rest of the state
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         for key, _name, _icon, _parts in TABS:
@@ -314,6 +315,8 @@ class Window(Adw.ApplicationWindow):
         narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 900sp"))
         narrow.add_setter(self.brand_name, "visible", False)
         self.add_breakpoint(narrow)
+        for bp in self.home.narrow(self.brand_name):
+            self.add_breakpoint(bp)
         return content
 
     def build_tabs(self):
@@ -359,7 +362,7 @@ class Window(Adw.ApplicationWindow):
 
     def page(self, key):
         """A tab's page: each of its parts in turn, with its sections and tool rows."""
-        page = Adw.PreferencesPage()
+        page = home_page.Page() if key == "home" else Adw.PreferencesPage()
         for part in next(parts for k, _name, _icon, parts in TABS if k == key):
             self.page_start(part, page)
             self.tool_groups(part, page)
@@ -368,9 +371,8 @@ class Window(Adw.ApplicationWindow):
 
     def page_start(self, key, page):
         """The sections a page has above its tool rows."""
-        banners = {"home": self.home_banner, "apps": self.drop_zone, "disk": self.disk_space,
-                   "look": self.layout_picker}
-        sections = {"network": self.network_page, "sharing": self.sharing_page}
+        banners = {"apps": self.drop_zone, "disk": self.disk_space, "look": self.layout_picker}
+        sections = {"home": self.home_start, "network": self.network_page, "sharing": self.sharing_page}
         if key in banners:
             page.add(banners[key]())
         if key in sections:
@@ -380,7 +382,7 @@ class Window(Adw.ApplicationWindow):
         """The page's tool rows, in a group for each heading."""
         groups = {}
         for tool in self.tools:
-            if tool.page != key or panel_words.section_page(tool.action):      # a section
+            if tool.page != key or panel_words.section_page(tool.action) or tool.title == home_page.SETUP:
                 continue
             if tool.group not in groups:
                 groups[tool.group] = Adw.PreferencesGroup(title=_(tool.group))
@@ -389,6 +391,8 @@ class Window(Adw.ApplicationWindow):
 
     def page_end(self, key, page):
         """The sections a page has below its tool rows."""
+        if key == "home":
+            self.home.footer(page)
         if key == "updates":
             g = Adw.PreferencesGroup(title=_("Apps from their own download sources"))
             g.add(Adw.ActionRow(title=_("Checked every day too"),
@@ -415,17 +419,9 @@ class Window(Adw.ApplicationWindow):
             self.subtitles.setdefault(tool.key, []).append(r)
         return r
 
-    def home_banner(self):
-        g = Adw.PreferencesGroup()
-        box, self.banner_title, self.banner_sub = banner("object-select-symbolic")
-        self.banner_icon = box.get_first_child()
-        self.banner_action = ""
-        self.banner_button = Gtk.Button(valign=Gtk.Align.CENTER, css_classes=["pill"], visible=False)
-        self.banner_button.connect("clicked", self.on_banner_button)
-        box.append(self.banner_button)
-        self.banner = box
-        g.add(box)
-        return g
+    def home_start(self, page):
+        self.home.fill(page)
+        self.home.show_layout(current_layout())
 
     def drop_zone(self):
         g = Adw.PreferencesGroup()
@@ -622,6 +618,7 @@ class Window(Adw.ApplicationWindow):
             row.set_sensitive(services is not None)
             row.set_active(bool(services) and service in services)
         self.let_in.show(let_in, shown.here)
+        self.home.show_network(shown.here, next((n.name for n in nets if n.device), ""))
         self.net_updating = False
 
     def fill_network_list(self, nets, default):
@@ -722,6 +719,7 @@ class Window(Adw.ApplicationWindow):
         has_pw = user in state["passwords"]
         home = [n for n in nets if n.device and n.zone == net.HOME]
         title, sub, warn = panel_words.sharing_banner(state, nets, ready, running, home)
+        self.home.show_sharing(title)
         self.share_title.set_label(title)
         self.share_sub.set_label(sub)
         self.share_banner.remove_css_class("ek-warn")
@@ -1138,36 +1136,7 @@ class Window(Adw.ApplicationWindow):
         GLib.idle_add(self.show_state, state)
 
     def show_state(self, s):
-        if s["staged"]:
-            title, sub, button, warn = (_("A new version is ready"), _("It starts when you restart the computer."),
-                                        ("restart", N_("Restart now")), False)
-        elif s["paused"]:
-            title, sub, button, warn = (_("Automatic updates are paused until {day}").format(
-                                            day=day_text(s["paused"])),
-                                        _("After an undo, so the same update doesn't come straight back. They turn "
-                                          "back on by themselves."), ("updates", N_("Resume now")), True)
-        elif not s["on"]:
-            title, sub, button, warn = (_("Automatic updates are off"),
-                                        _("Nothing updates until you run System Update."), ("updates", N_("Turn on")),
-                                        True)
-        elif s["boot_low"]:
-            title, sub, button, warn = (_("The startup partition is nearly full"),
-                                        _("It has less room than one new version needs."),
-                                        ("boot-space", N_("Details")), True)
-        else:
-            title, sub, button, warn = (_("Your computer is in good shape"), _("Automatic updates are on."),
-                                        ("update", N_("Update now")), False)
-        if s["since"]:
-            sub += " " + _("This version is from {when}.").format(when=s["since"])
-        self.banner_title.set_label(title)
-        self.banner_sub.set_label(sub)
-        self.banner_action, label = button
-        self.banner_button.set_label(_(label))
-        self.banner.remove_css_class("ek-warn")
-        self.banner_icon.set_from_icon_name("emblem-important-symbolic" if warn else "object-select-symbolic")
-        if warn:
-            self.banner.add_css_class("ek-warn")
-        self.banner_button.set_visible(True)
+        self.home.show(s)
         d, mb = s["disk"], 1_000_000
         self.disk_row.set_title(_("{size} free").format(size=human(d.free // mb)))
         self.disk_row.set_subtitle(_("{used} of {total} used").format(used=human(d.used // mb),
@@ -1290,8 +1259,8 @@ class Window(Adw.ApplicationWindow):
         d.connect("response", answered)
         d.present(self)
 
-    def on_banner_button(self, button):
-        action = self.banner_action
+    def on_home_button(self, action):
+        """The button on the top of Home: what it does depends on what Home is showing."""
         if action == "restart":
             restart_now()
         elif action == "updates":
@@ -1374,6 +1343,7 @@ class Window(Adw.ApplicationWindow):
         if current_layout() == key:
             return
         if subprocess.run([LAYOUT, key], capture_output=True, check=False).returncode == 0:
+            self.home.show_layout(key)
             self.toast(_("Log out and back in to see the new layout."))
             return
         self.toast(_("The layout didn't change."))
@@ -1398,7 +1368,7 @@ def open_window(tools_module, page="home", first_login=False):
     """Open the window, or bring it to the front on the page asked for; first_login shows the guide."""
     app = Adw.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     provider = Gtk.CssProvider()
-    provider.load_from_data(CSS)
+    provider.load_from_data(CSS + home_page.CSS)
 
     def command_line(a, cl):
         args = cl.get_arguments()[1:]

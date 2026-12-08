@@ -35,6 +35,7 @@ The start menu, windows, the menu at the end of the bar, notifications, screensh
 
 1. With the Windows-style layout: click the sailboat button at the bottom left, then Wheelhouse.
 2. With the standard layout: click the logo at the top left, then Wheelhouse.
+3. It opens on Home: how the computer is doing, and a card for each part. Click a card to open it.
 
 ### Change the layout
 

@@ -40,6 +40,8 @@ TOPICS = [
          (N_("Open Wheelhouse"), [
              (N_("With the Windows-style layout: click the sailboat button at the bottom left, then Wheelhouse."), ""),
              (N_("With the standard layout: click the logo at the top left, then Wheelhouse."), ""),
+             (N_("It opens on Home: how the computer is doing, and a card for each part. Click a card to open it."),
+              "page:home"),
          ]),
          (N_("Change the layout"), [
              (N_("Open Wheelhouse, Look and feel."), "page:look"),
