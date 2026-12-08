@@ -200,3 +200,8 @@ def test_a_folder_that_cannot_be_deleted_stays_on_the_list(system, monkeypatch, 
     vpn.remove_added_folders([{"path": folder}])
     assert json.loads(vpn.ADDED.read_text())["folders"] == [folder]
     assert capsys.readouterr().out == f"{folder} was not removed: not allowed\n"
+
+
+def test_main_runs_only_as_root(monkeypatch, refused):
+    monkeypatch.setattr(evenkeel_os_ui.os, "geteuid", lambda: 1000)
+    assert refused(vpn.main, ["evenkeel-os-vpn", "remove", "mullvad"]) == "This helper runs as root, through polkit."

@@ -128,8 +128,7 @@ def page_of(panel, monkeypatch, key):
 def test_the_overview_page_starts_with_its_banner_then_the_tool_groups(panel, monkeypatch):
     held, made = page_of(panel, monkeypatch, "overview")
     assert held == ["overview_banner",
-                    ("Quick fixes", ["Undo the last update", "Free up disk space", "Save problem details",
-                                     "Certificate alerts"]),
+                    ("Quick fixes", ["Undo the last update", "Free up disk space", "Save problem details"]),
                     ("Getting started", ["Setup checklist"])]
     assert made == ["overview_banner"]
 
@@ -406,6 +405,32 @@ def test_a_helper_that_refuses_gives_its_own_last_line_only_for_its_own_codes(pa
     assert shown.last_reply == (rc, toast)
     assert "after" not in [name for name, _args, _kwargs in shown.calls]
     assert shown.calls[-2:] == [("refresh", (), {}), ("timeout", (REFRESH_AFTER, shown.refresh), {})]
+
+
+def switched(panel, monkeypatch, program, on):
+    """The SSH switch on the Network safety page, turned on or off, with the helper answering as program does."""
+    shown = reply_window(panel, monkeypatch, program)
+    shown.net_updating = False
+    row = Widget()
+    row.get_active = lambda: on
+    row.get_title = lambda: "SSH"
+    shown.on_net_switch(row, None, "ssh")
+    program.finish()
+    return shown
+
+
+@pytest.mark.parametrize(("on", "args", "done"), [(True, ["firewall", "ssh", "on"], "SSH: on."),
+                                                  (False, ["firewall", "ssh", "off"], "SSH: off.")])
+def test_a_firewall_switch_asks_the_helper_and_says_when_it_worked(panel, monkeypatch, on, args, done):
+    program = Program()
+    shown = switched(panel, monkeypatch, program, on)
+    assert program.started == [(panel.ADMIN + args, STARTED_FLAGS)]
+    assert shown.calls[0] == ("toast", (done,), {})
+
+
+def test_a_firewall_switch_that_fails_shows_the_helpers_reason(panel, monkeypatch):
+    shown = switched(panel, monkeypatch, Program(out="The firewall didn't reload.\n", rc=1), on=True)
+    assert shown.calls[0] == ("toast", ("The firewall didn't reload.",), {})
 
 
 def test_a_helper_that_did_not_exit_counts_as_failed(panel, monkeypatch):
@@ -874,9 +899,19 @@ def overview(panel):
         "banner_title", "banner_sub", "banner_button", "banner", "banner_icon", "disk_row", "disk_bar")})
 
 
+def test_the_rows_that_show_the_current_state_are_found_by_their_tools_key_not_their_words(panel):
+    shown = overview(panel)
+    for t in panel.tool_list():
+        shown.row(t)
+    assert sorted(shown.subtitles) == ["disk-unlock", "updates", "zoom"]
+    shown.show_state(overview_state(unlock=True))
+    assert shown.subtitles["updates"][0].told("set_subtitle")[-1] == ("On. Turn them on or off.",)
+    assert shown.subtitles["disk-unlock"][0].told("set_subtitle")[-1] == ("On. Skip the disk password at startup.",)
+
+
 def overview_state(**changes):
     disk = types.SimpleNamespace(free=10 ** 9, used=10 ** 9, total=2 * 10 ** 9)
-    return {"staged": None, "paused": None, "on": True, "certs": 0, "boot_low": False, "since": "", "disk": disk,
+    return {"staged": None, "paused": None, "on": True, "boot_low": False, "since": "", "disk": disk,
             "unlock": False, "usual": False, "chrome": False, **changes}
 
 
@@ -889,29 +924,6 @@ def test_overview_warns_when_the_startup_partition_is_nearly_full(panel):
     assert shown.banner.told("add_css_class") == [("ek-warn",)]
 
 
-def test_a_certificate_warning_comes_before_the_startup_partition(panel):
-    shown = overview(panel)
-    shown.show_state(overview_state(boot_low=True, certs=1))
-    assert shown.banner_action == "certificates"
-
-
-@pytest.mark.parametrize(("certs", "shown_row"), [(0, False), (2, True)])
-def test_certificate_alerts_shows_on_overview_only_while_one_needs_attention_whatever_the_banner_says(
-        panel, certs, shown_row):
-    shown = overview(panel)
-    row = Widget()
-    shown.subtitles = {"Certificate alerts": [row]}
-    shown.show_state(overview_state(staged={"staged": True}, certs=certs))
-    assert shown.banner_action == "restart"
-    assert row.told("set_visible") == [(shown_row,)]
-
-
-def test_certificate_alerts_is_a_quick_fix_on_overview_and_searchable(panel):
-    tool, = [t for t in panel.tool_list() if t.title == "Certificate alerts"]
-    assert (tool.page, tool.group) == ("overview", "Quick fixes")
-    assert tool.action[1:] == ["certificates"]
-
-
 def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, tmp_path):
     sent = []
     monkeypatch.setattr(panel.GLib, "idle_add", lambda fn, state: sent.append(state))
@@ -919,7 +931,7 @@ def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, t
     monkeypatch.setattr(panel.zoom, "chrome_command", lambda: "")
     monkeypatch.setattr(panel.zoom, "uses_usual_browser", lambda: False)
     tools_module = types.SimpleNamespace(updates_on=lambda: True, paused_until=lambda: None, when=lambda d: "",
-                                         DISK_UNLOCK_ON=tmp_path / "unlock", cert_alerts=list)
+                                         DISK_UNLOCK_ON=tmp_path / "unlock")
     monkeypatch.setattr(panel.health, "deployments", lambda: [{"booted": True}])
     window(panel, t=tools_module).read_state()
     assert sent[-1]["boot_low"] is True
@@ -942,3 +954,20 @@ def test_the_open_window_resizes_when_the_text_size_changes_unless_maximized(pan
     shown.set_default_size = lambda w, h: sizes.append((w, h))
     shown.fit_to_text()
     assert sizes == resized
+
+
+def test_picking_a_windows_program_opens_a_file_window_for_exe_and_msi_and_runs_the_pick(panel, monkeypatch):
+    calls = []
+    shown = window(panel, run_tool=recorder(calls, "run_tool"))
+    opened = []
+    monkeypatch.setattr(panel, "open_file", lambda *args: opened.append(args))
+    shown.pick_windows_file()
+    (parent, title, (name, patterns), picked), = opened
+    assert (parent, title, name, patterns) == (shown, "Pick a Windows program", "Windows programs (.exe, .msi)",
+                                               ["*.exe", "*.msi", "*.EXE", "*.MSI"])
+    picked(None)
+    assert calls == []
+    picked("/home/a/Downloads/setup.exe")
+    assert calls == [("run_tool", ("Windows programs", [panel.PACKAGES, "windows", "/home/a/Downloads/setup.exe"]),
+                      {})]
+

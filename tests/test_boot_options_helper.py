@@ -96,15 +96,15 @@ def test_settings_it_cannot_read_first_stop_it(system, commands, refused):
 
 
 def test_main_needs_root_and_the_set_command(monkeypatch, capsys):
-    monkeypatch.setattr(boot_options.os, "geteuid", lambda: 1000)
+    monkeypatch.setattr(evenkeel_os_ui.os, "geteuid", lambda: 1000)
     assert stops(boot_options.main, ["evenkeel-os-boot-options", "set"]) == 1
-    monkeypatch.setattr(boot_options.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(evenkeel_os_ui.os, "geteuid", lambda: 0)
     assert stops(boot_options.main, ["evenkeel-os-boot-options", "add", ABM]) == USAGE
     capsys.readouterr()
 
 
 def test_main_takes_the_lock_and_hands_the_settings_over(monkeypatch, tmp_path):
-    monkeypatch.setattr(boot_options.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(evenkeel_os_ui.os, "geteuid", lambda: 0)
     monkeypatch.setattr(boot_options, "LOCK", tmp_path / "run" / "boot-options.lock")
     got = []
     monkeypatch.setattr(boot_options, "change", got.append)

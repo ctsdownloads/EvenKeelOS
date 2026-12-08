@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health  # noqa: E402
-from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, save_json, usage, write_file  # noqa: E402
+from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, require_root, save_json, usage, write_file  # noqa: E402
 
 LIST = Path("/usr/share/evenkeel-os/vpns.json")
 KEYS = Path("/usr/share/evenkeel-os/vpn-keys")
@@ -272,8 +272,7 @@ def services(package):
 
 
 def main(argv):
-    if os.geteuid() != 0:
-        fail("This helper runs through polkit (pkexec).")
+    require_root()
     match argv[1:]:
         case ["services", package] if PACKAGE_NAME.fullmatch(package):
             services(package)

@@ -49,61 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       VPN-ის დამატება მისი კომპანიის საკუთარი ჩამოტვირთვის წყაროდან (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME-ის გარეშე: აირჩიეთ ერთ-ერთი)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"„{name}“ Fedora-სთან ერთად მოდის. ნდობით აღჭურვილთა სია ყოველ გაშვებაზე "
-"ხელახლა იქმნება Fedora-ს მიმდინარე სიის საფუძველზე, ამიტომ განახლება მას ან "
-"ცვლის, ან შლის; დატოვეთ ავტომატური განახლებები ჩართული. თუ ეს გაფრთხილება "
-"განახლებისა და გადატვირთვის შემდეგაც დარჩება, აცნობეთ თქვენს დამხმარეს."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"„{name}“ ვადაგასულია, მაგრამ მის ფაილში ({file}) {n} სერტიფიკატია, და მისი "
-"წაშლა ყველა სერტიფიკატს წაშლის, მათ შორის კარგებსაც. აცნობეთ თქვენს "
-"დამხმარეს."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"„{name}“ ვადაგასულია. ის ისე დაემატა, რომ Wheelhouse-ს მისი წაშლა არ შეუძლია;"
-" შეატყობინეთ თქვენს დამხმარეს."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "„{name}“ წაშლილია და აღარ არის სანდო."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"„{name}“ დაემატა ამ კომპიუტერს და ვადა გაუვიდა {date}-ს. ვადაგასულ "
-"სერტიფიკატს არ უნდა ენდობოდეთ. წაშალეთ, თუ აღარ გჭირდებათ; თუ გჭირდებათ, "
-"სთხოვეთ ახალი იმას, ვინც მოგცათ. მის წასაშლელად თქვენი პაროლია საჭირო."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"„{name}“ დაემატა ამ კომპიუტერს და მისი ვადა იწურება {date}-ს. მანამდე სთხოვეთ"
-" ახალი იმას, ვინც ის მოგცათ."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
@@ -180,11 +125,6 @@ msgstr "აღმოჩენილია ახალი ტიპის ლე
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "კაფე, სასტუმრო, აეროპორტი ან ნებისმიერი სხვა ადგილი. არაფერი შემოვა."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} სერტიფიკატს ყურადღება სჭირდება"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -275,11 +215,6 @@ msgid ""
 msgstr ""
 "გაშვებულია დაბრუნების სატესტო ასლი. ჯერ გადატვირთეთ, რომ კომპიუტერი "
 "ჩვეულებრივ ვერსიას დაუბრუნდეს."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"უსაფრთხოების სერტიფიკატს ვადა გაუვიდა, ვადა 30 დღის განმავლობაში გასდის, ან "
-"ის წაშლილია."
 
 msgid "A slideshow of your own pictures"
 msgstr "თქვენი სურათების სლაიდშოუ"
@@ -415,9 +350,6 @@ msgstr "დაამატეთ, ჩართეთ ან წაშალე�
 
 msgid "Added by you"
 msgstr "თქვენ მიერ დამატებული"
-
-msgid "Added to this computer"
-msgstr "დამატებულია ამ კომპიუტერზე"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -650,9 +582,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS-ის დასაყენებლად საჭიროა ავტორიზაცია"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "სანდო სერტიფიკატის წასაშლელად საჭიროა ავტორიზაცია"
-
 msgid "Automatic"
 msgstr "ავტომატური"
 
@@ -775,11 +704,6 @@ msgstr ""
 " მაშინვე არ დაბრუნდეს. თუ ამის შემდეგ პრობლემა კვლავ განმეორდება, გამორთეთ "
 "ავტომატური განახლებები Wheelhouse-ში და აცნობეთ თქვენს დამხმარეს."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"ავტომატური განახლებები, განახლების გაუქმება, მიკროპროგრამისა და "
-"სერტიფიკატების გაფრთხილებები"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -878,23 +802,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "გაუქმება"
-
-msgid "Certificate"
-msgstr "სერტიფიკატი"
-
-msgid "Certificate alert"
-msgstr "სერტიფიკატის გაფრთხილება"
-
-msgid "Certificate alerts"
-msgstr "სერტიფიკატების გაფრთხილებები"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"სერტიფიკატები არის ის, რის მეშვეობითაც კომპიუტერი ხვდება, რომ დაცული ვებსაიტი"
-" ნამდვილია. გაფრთხილება ჩნდება, როცა რომელიმე ვადაგასულია, მალე იწურება ან "
-"წაშლილია."
 
 msgid "Change"
 msgstr "შეცვლა"
@@ -1183,9 +1090,6 @@ msgstr "მიმდინარეობს პრობლემის დე�
 
 msgid "Colors and wallpaper"
 msgstr "ფერები და ფონი"
-
-msgid "Comes with the system"
-msgstr "სისტემასთან ერთად მოყვება"
 
 msgid "Coming from Windows"
 msgstr "Windows-იდან გადასვლა"
@@ -1614,14 +1518,6 @@ msgstr ""
 msgid "Experience"
 msgstr "საწყისი წერტილი"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "ვადა ამოიწურა {date}-ს"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "ვადა იწურება {date}-ს"
-
 msgid "Fair"
 msgstr "საშუალო"
 
@@ -1773,14 +1669,6 @@ msgstr ""
 "პაროლიანი ქსელისთვის შემდეგ პატარა ფანჯარა გკითხავთ, სად არის ის: „სახლი“, "
 "„სამსახური“ თუ „საჯარო ადგილი“. დარწმუნებული არ ხართ? დატოვეთ „საჯარო "
 "ადგილი“."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"ვადაგასული სერტიფიკატისთვის, რომელიც ამ კომპიუტერს დაემატა, ის გთავაზობთ "
-"ღილაკს „წაშლა“. Fedora-ს საკუთარ სერტიფიკატებს განახლებები ცვლის, ამიტომ "
-"ავტომატური განახლებები ჩართული დატოვეთ."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2429,21 +2317,6 @@ msgstr "თუ ისევ გჭირდებათ, ის Wheelhouse-შ�
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "ჩართულია. მომდევნო გადატვირთვიდან დისკი თავისით განიბლოკება."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"მისი ფაილი შეიცვალა ან ერთზე მეტ სერტიფიკატს შეიცავს, ამიტომ არაფერი წაიშალა."
-" შეატყობინეთ თქვენს დამხმარეს."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"მისი ფაილი წაშლილია, მაგრამ „{name}“ მაინც სანდოა: ის სხვაგანაც დაემატა. "
-"აცნობეთ თქვენს დამხმარეს."
-
 msgid "January"
 msgstr "იანვარი"
 
@@ -2767,14 +2640,6 @@ msgstr "Wi-Fi ვერ მოიძებნა."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi ქსელები ვერ მოიძებნა."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"გაფრთხილებები არ არის: არცერთი უსაფრთხოების სერტიფიკატი, რომელსაც ეს "
-"კომპიუტერი ენდობა, არ არის ვადაგასული, არ იწურება ვადა 30 დღის განმავლობაში "
-"და არც წაშლილა."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "თუ 2 წუთში პასუხი არ იქნება, ის ავტომატურად დაბრუნდება."
@@ -3122,9 +2987,6 @@ msgstr "გახსენით Wheelhouse, „სამანქანო გ�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "გახსენით Wheelhouse, „სამანქანო განყოფილება“, „დისკი და გაშვება“. „ხშირი გამოსწორებები“-ში ჩართეთ ის, რომელიც პრობლემას შეესაბამება."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "გახსენით Wheelhouse. სანამ რომელიმე სერტიფიკატს ყურადღება სჭირდება, „მიმოხილვა“ აჩვენებს „სერტიფიკატების გაფრთხილებები“-ს „სწრაფი გამოსწორებები“-ს ქვეშ."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "გახსენით Wheelhouse, „დახმარების მიღება“, „პრობლემის დეტალების შენახვა“."
@@ -3196,9 +3058,6 @@ msgstr "აპის გახსნა"
 
 msgid "Open it"
 msgstr "გახსნა"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "გახსენით კომპიუტერის BIOS-ის პარამეტრების ეკრანი"
 
 msgid "Open the computer's own settings screen"
 msgstr "გახსენით კომპიუტერის საკუთარი პარამეტრების ეკრანი"
@@ -3700,9 +3559,6 @@ msgstr "აპების წაშლა"
 msgid "Remove Apps is open"
 msgstr "„აპების წაშლა“ ღიაა"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "ამ კომპიუტერზე დამატებული სერტიფიკატის წაშლა სანდო სიიდან"
-
 msgid "Remove an app"
 msgstr "აპის წაშლა"
 
@@ -3711,9 +3567,6 @@ msgstr "აპების წაშლა"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm ან .deb ფაილებიდან დაყენებული აპების წაშლა"
-
-msgid "Remove it"
-msgstr "წაშლა"
 
 msgid "Remove media codecs"
 msgstr "მედიაკოდეკების წაშლა"
@@ -3734,9 +3587,6 @@ msgstr "იმ ელემენტების წაშლა, რომლ�
 msgid "Remove {title}?"
 msgstr "წავშალოთ {title}?"
 
-msgid "Removed"
-msgstr "წაშლილია"
-
 msgid "Removed. Restart to finish."
 msgstr "წაშლილია. დასასრულებლად გადატვირთეთ."
 
@@ -3747,9 +3597,6 @@ msgstr ""
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "სისტემის განახლების ძველი ფაილებისა და აპების გამოუყენებელი ნაწილების წაშლა."
-
-msgid "Removing the certificate."
-msgstr "მიმდინარეობს სერტიფიკატის წაშლა."
 
 msgid "Removing the test marker."
 msgstr "მიმდინარეობს სატესტო მარკერის წაშლა."
@@ -4002,10 +3849,6 @@ msgstr "უსაფრთხო ჩატვირთვა ჩართულ�
 
 msgid "Secure Boot on or off is fine."
 msgstr "უსაფრთხო ჩატვირთვა ჩართულიც შეიძლება იყოს და გამორთულიც."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"უსაფრთხოების სერტიფიკატები, რომლებსაც ვადა გაუვიდა, მალე გაუვა ან წაიშალა"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "მონიშნეთ ის და დააჭირეთ Delete-ს. ის ნაგვის ყუთში გადავა."
@@ -4687,17 +4530,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "კამერა ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"სერტიფიკატი „{name}“ ამ კომპიუტერს დაემატა და წაიშალა, ამიტომ ის აღარ არის "
-"სანდო. თუ ის თქვენ არ წაგიშლიათ, აცნობეთ თქვენს დამხმარეს."
-
-msgid "The certificates couldn't be checked."
-msgstr "სერტიფიკატების შემოწმება ვერ მოხერხდა."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "ცვლილება არ შესრულებულა და არაფერი დარჩენილა."
 
@@ -5300,11 +5132,6 @@ msgstr ""
 "თუ პარამეტრების დაბრუნება არ იმუშავებს, არ არსებობს უფრო ადრინდელი ვერსია, "
 "რომელსაც დაუბრუნდებოდეთ, ამიტომ ტესტი არ ჩატარდება. სცადეთ მომდევნო "
 "განახლების შემდეგ."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"ამ უსაფრთხოების სერტიფიკატებს ყურადღება სჭირდებათ. აირჩიეთ ერთი, რომ ნახოთ, "
-"რა უნდა გააკეთოთ."
 
 msgid "They open in Chrome."
 msgstr "ისინი იხსნება Chrome-ში."
@@ -6111,9 +5938,6 @@ msgstr ""
 "მოწყობილობები, როცა EvenKeelOS დაყენდება. სადაც დარწმუნებული არ ხართ, აირჩიეთ"
 " „საჯარო ადგილი“."
 
-msgid "Where it's from"
-msgstr "საიდან არის"
-
 msgid "Where things are"
 msgstr "სად არის ყველაფერი"
 
@@ -6215,9 +6039,6 @@ msgstr "Windows-ის პროგრამები (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows-ის სტილი"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows-ის სტილის ქვედა ზოლი ან სტანდარტული ზედა ზოლი"
 
 msgid "Wired"
 msgstr "სადენიანი"
@@ -7191,17 +7012,6 @@ msgstr "{n} ტბ"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "ჯერჯერობით {n} წამი"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} უსაფრთხოების სერტიფიკატს ვადა გაუვიდა, 30 დღეში გაუვა ან წაიშალა. "
-"გახსენით Wheelhouse, რომ ნახოთ, რომელს."
 
 #, python-brace-format
 msgid ""
@@ -9203,14 +9013,21 @@ msgstr "დაალაგეთ Wheelhouse-ის გვერდები ო�
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "უფრო დიდი საწყისი ღილაკი, უფრო მკაფიო ნაბიჯები, Wheelhouse ზომას მაშინვე იცვლის"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "უსაფრთხოების სერტიფიკატები, რომლებსაც ვადა გაუვიდა, 30 დღეში გაუვა ან წაიშალა"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire სერტიფიკატი სანდოობა ვადაგასული"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE ცვლის LibreOffice-ს; დაემატა კამერა და დოკუმენტების სკანერი"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources ჩაშენებულია (live USB-ზეც); სისტემის მონიტორი ამოღებულია"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "ავტომატური განახლებები, განახლების გაუქმება და მიკროპროგრამა"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "არაფერი შეცვლილა, ამიტომ ფაიერვოლი უცვლელი დარჩა: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"სერტიფიკატების გაფრთხილებები წაიშალა; ფაიერვოლის გადამრთველები ახლა ამბობენ, "
+"რატომ ვერ მუშაობენ"

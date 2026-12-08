@@ -196,25 +196,39 @@ class Request:
 
     def pick_file(self, window):
         name, _sep, patterns = self.req.get("file-filter", "").partition("|")
-        filters = Gio.ListStore.new(Gtk.FileFilter)
-        dialog = Gtk.FileDialog(title=self.req.get("title") or _("Pick a file"))
-        if patterns.strip():
-            f = Gtk.FileFilter(name=name.strip())
-            for p in patterns.split():
-                f.add_pattern(p)
-            filters.append(f)
-            dialog.set_filters(filters)
-            dialog.set_default_filter(f)
-        downloads = user_folder("DOWNLOAD")
-        if downloads.is_dir():
-            dialog.set_initial_folder(Gio.File.new_for_path(str(downloads)))
 
-        def picked(d, result):
-            try:
-                self.reply("ok", value=d.open_finish(result).get_path())
-            except GLib.Error:
+        def picked(path):
+            if path is None:
                 self.reply("cancel")
-        dialog.open(window, self.cancellable, picked)
+            else:
+                self.reply("ok", value=path)
+        open_file(window, self.req.get("title") or _("Pick a file"), (name.strip(), patterns.split()), picked,
+                  self.cancellable)
+
+
+def open_file(window, title, kind, picked, cancellable=None):
+    """A file window in Downloads showing kind (name, patterns; none: any file); picked(path), or None if cancelled."""
+    dialog = Gtk.FileDialog(title=title)
+    filter_name, patterns = kind
+    if patterns:
+        f = Gtk.FileFilter(name=filter_name)
+        for p in patterns:
+            f.add_pattern(p)
+        filters = Gio.ListStore.new(Gtk.FileFilter)
+        filters.append(f)
+        dialog.set_filters(filters)
+        dialog.set_default_filter(f)
+    downloads = user_folder("DOWNLOAD")
+    if downloads.is_dir():
+        dialog.set_initial_folder(Gio.File.new_for_path(str(downloads)))
+
+    def done(d, result):
+        try:
+            path = d.open_finish(result).get_path()
+        except GLib.Error:
+            path = None
+        picked(path)
+    dialog.open(window, cancellable, done)
 
 
 class Dialogs:

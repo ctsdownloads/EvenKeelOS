@@ -49,66 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       VPN-ро аз манбаи боргирии худи ширкат илова мекунад (mullvad, proton, ivpn,\n"
 "                                        nordvpn; бе NAME: якеро интихоб кунед)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"«{name}» бо Fedora меояд. Рӯйхати боэътимод ҳар бор ҳангоми оғози компютер аз"
-" рӯйхати ҷории Fedora аз нав сохта мешавад, бинобар ин навсозӣ онро иваз ё "
-"тоза мекунад; навсозиҳои худкорро фаъол нигоҳ доред. Агар ин огоҳӣ пас аз "
-"навсозӣ ва бозоғозӣ боқӣ монад, ба ёвари худ хабар диҳед."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"Мӯҳлати «{name}» гузаштааст, вале файли он ({file}) {n} сертификат дорад ва "
-"тоза кардани он ҳамаашонро, аз ҷумла сертификатҳои дурустро низ, тоза "
-"мекунад. Ба ёвари худ хабар диҳед."
-msgstr[1] ""
-"Мӯҳлати «{name}» гузаштааст, вале файли он ({file}) {n} сертификат дорад ва "
-"тоза кардани он ҳамаашонро, аз ҷумла сертификатҳои дурустро низ, тоза "
-"мекунад. Ба ёвари худ хабар диҳед."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"Мӯҳлати «{name}» гузаштааст. Он бо тарзе илова шудааст, ки Wheelhouse онро "
-"тоза карда наметавонад; ба ёвари худ хабар диҳед."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "«{name}» тоза карда шуд ва дигар боэътимод нест."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"«{name}» ба ин компютер илова шуда буд ва мӯҳлаташ {date} гузашт. Ба "
-"сертификати мӯҳлаташ гузашта набояд такя кард. Агар ба он дигар ниёз надошта "
-"бошед, онро тоза кунед; агар ниёз дошта бошед, аз касе, ки онро ба шумо "
-"додааст, сертификати нав пурсед. Барои тоза кардани он пароли шумо лозим аст."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"«{name}» ба ин компютер илова шудааст ва мӯҳлаташ {date} ба охир мерасад. То "
-"он вақт аз касе, ки онро ба шумо додааст, сертификати нав пурсед."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %d-%m"
@@ -186,12 +126,6 @@ msgstr "Камераи дарунсохти навъи нав, ки дар но�
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Кафе, меҳмонхона, фурудгоҳ ё ҷои дигар. Ҳеҷ чиз дохил намешавад."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} сертификат ба диққат ниёз дорад"
-msgstr[1] "{n} сертификат ба диққат ниёз дорад"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -283,11 +217,6 @@ msgid ""
 msgstr ""
 "Нусхаи санҷишии бозгашт кор карда истодааст. Аввал бозоғозӣ кунед, то "
 "компютер ба версияи муқаррарӣ баргардад."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Мӯҳлати сертификати амниятӣ гузашт, дар давоми 30 рӯз мегузарад ё он тоза "
-"карда шуд."
 
 msgid "A slideshow of your own pictures"
 msgstr "Намоиши слайдӣ аз аксҳои худи шумо"
@@ -423,9 +352,6 @@ msgstr "Илова, фаъол ё тоза кардани VPN ё хизмати 
 
 msgid "Added by you"
 msgstr "Аз ҷониби шумо илова шудааст"
-
-msgid "Added to this computer"
-msgstr "Ба ин компютер илова шудааст"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Илова кардани принтер ва файлҳои драйвери принтер аз истеҳсолкунанда"
@@ -665,9 +591,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Барои насб кардани EvenKeelOS тасдиқи ҳаққоният лозим аст"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Барои тоза кардани сертификати боэътимод тасдиқи ҳаққоният лозим аст"
-
 msgid "Automatic"
 msgstr "Худкор"
 
@@ -790,10 +713,6 @@ msgstr ""
 "фавран барнагардад. Агар пас аз ин мушкил баргардад, «Навсозиҳои худкор»-ро "
 "дар Wheelhouse хомӯш кунед ва ба ёвари худ хабар диҳед."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Навсозиҳои худкор, ботил сохтани навсозӣ, огоҳиҳои прошивка ва сертификатҳо"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -892,23 +811,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Бекор кардан"
-
-msgid "Certificate"
-msgstr "Сертификат"
-
-msgid "Certificate alert"
-msgstr "Огоҳии сертификат"
-
-msgid "Certificate alerts"
-msgstr "Огоҳиҳои сертификат"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Сертификатҳо ба компютер имкон медиҳанд, ки бидонад вебсайти бехатар ҳақиқӣ "
-"аст. Огоҳӣ вақте пайдо мешавад, ки мӯҳлати яке аз онҳо гузашт, ба наздикӣ "
-"мегузарад ё он тоза карда шуд."
 
 msgid "Change"
 msgstr "Тағйир додан"
@@ -1199,9 +1101,6 @@ msgstr "Тафсилоти мушкил ҷамъ карда мешавад."
 
 msgid "Colors and wallpaper"
 msgstr "Рангҳо ва тасвири пасзамина"
-
-msgid "Comes with the system"
-msgstr "Ҳамроҳи система меояд"
 
 msgid "Coming from Windows"
 msgstr "Аз Windows омадаед"
@@ -1629,14 +1528,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Нуқтаи оғоз"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Мӯҳлат гузашт: {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Мӯҳлат то: {date}"
-
 msgid "Fair"
 msgstr "Миёна"
 
@@ -1787,14 +1678,6 @@ msgid ""
 msgstr ""
 "Барои шабакаи паролдор баъд равзанаи хурд мепурсад, ки он дар куҷост: «Хона»,"
 " «Кор» ё «Ҷои ҷамъиятӣ». Боварӣ надоред? «Ҷои ҷамъиятӣ»-ро нигоҳ доред."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Барои сертификати мӯҳлаташ гузаштае, ки ба ин компютер илова шуда буд, он "
-"«Тоза кардан»-ро пешниҳод мекунад. Сертификатҳои худи Fedora бо навсозиҳо "
-"иваз мешаванд, бинобар ин навсозиҳои худкорро фаъол нигоҳ доред."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2449,21 +2332,6 @@ msgstr "Агар боз хоҳед, он дар Wheelhouse ҳаст."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "Фаъол аст. Аз бозоғозии навбатӣ диск худ аз худ кушода мешавад."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Файли он тағйир ёфтааст ё зиёда аз як сертификат дорад, бинобар ин ҳеҷ чиз "
-"тоза карда нашуд. Ба ёвари худ хабар диҳед."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Файли он тоза шуд, вале «{name}» ҳанӯз боэътимод аст: он дар ҷои дигар низ "
-"илова шудааст. Ба ёвари худ хабар диҳед."
-
 msgid "January"
 msgstr "Январ"
 
@@ -2788,14 +2656,6 @@ msgstr "Wi-Fi пайдо нашуд."
 
 msgid "No Wi-Fi networks found."
 msgstr "Ҳеҷ шабакаи Wi-Fi пайдо нашуд."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Огоҳӣ нест: мӯҳлати ягон сертификати амниятие, ки ин компютер ба он бовар "
-"дорад, нагузаштааст, дар давоми 30 рӯз намегузарад ва ягонтоаш тоза "
-"нашудааст."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Агар дар давоми 2 дақиқа ҷавоб набошад: он худ аз худ бармегардад."
@@ -3147,9 +3007,6 @@ msgstr "Wheelhouse, Ҳуҷраи муҳаррик, Диск ва оғози ко
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse, Ҳуҷраи муҳаррик, Диск ва оғози корро кушоед. Дар зери «Ислоҳҳои маъмул» ислоҳеро, ки ба мушкил мувофиқ аст, фаъол кунед."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse-ро кушоед. То даме ки сертификат таваҷҷӯҳро талаб мекунад, «Шарҳи умумӣ» «Огоҳиҳои сертификат»-ро дар зери «Ислоҳҳои зуд» нишон медиҳад."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Wheelhouse, Гирифтани кумак, Захира кардани тафсилоти мушкилро кушоед."
 
@@ -3219,9 +3076,6 @@ msgstr "Кушодани барнома"
 
 msgid "Open it"
 msgstr "Кушодан"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Кушодани экрани танзимоти BIOS-и компютер"
 
 msgid "Open the computer's own settings screen"
 msgstr "Кушодани экрани танзимоти худи компютер"
@@ -3728,11 +3582,6 @@ msgstr "Тоза кардани барномаҳо"
 msgid "Remove Apps is open"
 msgstr "«Тоза кардани барномаҳо» кушода аст"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Тоза кардани сертификате, ки ба ин компютер илова шудааст, аз рӯйхати "
-"боэътимоди он"
-
 msgid "Remove an app"
 msgstr "Тоза кардани барнома"
 
@@ -3741,9 +3590,6 @@ msgstr "Тоза кардани барномаҳо"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Тоза кардани барномаҳое, ки аз файлҳои .rpm ё .deb насб шудаанд"
-
-msgid "Remove it"
-msgstr "Тоза кардан"
 
 msgid "Remove media codecs"
 msgstr "Тоза кардани кодекҳои медиа"
@@ -3765,9 +3611,6 @@ msgstr "Тоза кардани чизҳое, ки компютер дигар �
 msgid "Remove {title}?"
 msgstr "{title}-ро тоза мекунед?"
 
-msgid "Removed"
-msgstr "Тоза шуд"
-
 msgid "Removed. Restart to finish."
 msgstr "Тоза шуд. Барои анҷом додан бозоғозӣ кунед."
 
@@ -3778,9 +3621,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Файлҳои кӯҳнаи навсозии система ва қисмҳои истифоданашудаи барномаҳо тоза "
 "карда мешаванд."
-
-msgid "Removing the certificate."
-msgstr "Сертификат тоза карда мешавад."
 
 msgid "Removing the test marker."
 msgstr "Нишонаи санҷиш тоза карда мешавад."
@@ -4041,11 +3881,6 @@ msgstr "Secure Boot фаъол аст."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot фаъол бошад ё хомӯш, фарқ надорад."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Сертификатҳои амниятие, ки мӯҳлаташон гузашт, ба наздикӣ мегузарад ё тоза "
-"карда шуданд"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr ""
@@ -4733,18 +4568,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Камера ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Сертификати «{name}» ба ин компютер илова шуда буд ва тоза карда шуд, бинобар"
-" ин он дигар боэътимод нест. Агар шумо онро тоза накарда бошед, ба ёвари худ "
-"хабар диҳед."
-
-msgid "The certificates couldn't be checked."
-msgstr "Сертификатҳоро санҷидан нашуд."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Тағйир ворид нашуд ва ҳеҷ чиз боқӣ намонд."
 
@@ -5360,11 +5183,6 @@ msgstr ""
 "Агар барқарорсозии танзимот кор накунад, версияи пештарае барои баргаштан "
 "нест, бинобар ин санҷиш иҷро намешавад. Онро пас аз навсозии навбатӣ кӯшиш "
 "кунед."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Ин сертификатҳои амниятӣ ба диққат ниёз доранд. Барои дидани он ки чӣ бояд "
-"кард, якеро интихоб кунед."
 
 msgid "They open in Chrome."
 msgstr "Онҳо дар Chrome кушода мешаванд."
@@ -6178,9 +5996,6 @@ msgstr ""
 "дастгоҳҳои дигар дар он ба чӣ расида метавонанд. Дар ҳар ҷое, ки боварӣ "
 "надоред, «Ҷои ҷамъиятӣ»-ро интихоб кунед."
 
-msgid "Where it's from"
-msgstr "Аз куҷост"
-
 msgid "Where things are"
 msgstr "Чизҳо дар куҷоянд"
 
@@ -6284,9 +6099,6 @@ msgstr "Барномаҳои Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Услуби Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Навори поёнии услуби Windows ё навори болоии стандартӣ"
 
 msgid "Wired"
 msgstr "Симӣ"
@@ -7269,20 +7081,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "то ҳол {n} сония"
 msgstr[1] "то ҳол {n} сония"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} сертификати амниятӣ мӯҳлаташ гузашт, дар давоми 30 рӯз мегузарад ё тоза "
-"карда шуд. Барои дидани кадомаш Wheelhouse-ро кушоед."
-msgstr[1] ""
-"{n} сертификати амниятӣ мӯҳлаташон гузашт, дар давоми 30 рӯз мегузарад ё тоза"
-" карда шуданд. Барои дидани кадомҳояш Wheelhouse-ро кушоед."
 
 #, python-brace-format
 msgid ""
@@ -9328,14 +9126,22 @@ msgstr "Саҳифаҳои Wheelhouse-ро ба чор бахш ҷудо кун�
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Тугмаи «Оғоз»-и калонтар, қадамҳои равшантар, Wheelhouse андозаро фавран тағйир медиҳад"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Сертификатҳои амниятие, ки мӯҳлаташон гузашт, дар давоми 30 рӯз мегузарад ё тоза карда шуданд"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire сертификат эътимод мӯҳлат"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE ба ҷои LibreOffice меояд; Камера ва Сканери ҳуҷҷатҳо илова шуданд"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources дарунсохт аст (дар live USB низ); Мониторинги система хориҷ карда шуд"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Навсозиҳои худкор, ботил сохтани навсозӣ ва прошивка"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Ҳеҷ чиз тағйир наёфт, барои ҳамин девори оташ мисли пештара монд: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Огоҳиҳои сертификат тоза шуданд; тугмаҳои девори оташ мегӯянд, ки чаро кор "
+"накарданд"

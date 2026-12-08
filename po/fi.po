@@ -49,67 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       lisää VPN sen yrityksen omasta latauslähteestä (mullvad, proton, ivpn,\n"
 "                                        nordvpn; ilman NAME: valitse yksi)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" tulee Fedoran mukana. Luotettujen varmenteiden luettelo "
-"muodostetaan joka käynnistyksellä uudelleen Fedoran nykyisestä luettelosta, "
-"joten päivitys korvaa tai poistaa sen. Pidä automaattiset päivitykset päällä."
-" Jos tämä varoitus ei katoa päivityksen ja uudelleenkäynnistyksen jälkeen, "
-"kerro siitä tukihenkilöllesi."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" on vanhentunut, mutta sen tiedosto ({file}) sisältää {n} "
-"varmenteen, ja tiedoston poistaminen poistaisi ne kaikki, myös kunnossa "
-"olevat. Kerro tästä tukihenkilöllesi."
-msgstr[1] ""
-"\"{name}\" on vanhentunut, mutta sen tiedosto ({file}) sisältää {n} "
-"varmennetta, ja tiedoston poistaminen poistaisi ne kaikki, myös kunnossa "
-"olevat. Kerro tästä tukihenkilöllesi."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" on vanhentunut. Se on lisätty tavalla, jota Wheelhouse ei voi "
-"poistaa. Kerro asiasta tukihenkilöllesi."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" on poistettu, eikä siihen enää luoteta."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" on lisätty tälle tietokoneelle, ja se vanheni {date}. "
-"Vanhentuneeseen varmenteeseen ei pidä luottaa. Poista se, jos et enää "
-"tarvitse sitä. Jos tarvitset, pyydä uusi siltä, joka antoi sen sinulle. "
-"Poistaminen vaatii salasanasi."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" on lisätty tälle tietokoneelle, ja se vanhenee {date}. Pyydä ennen"
-" sitä uusi siltä, joka antoi sen sinulle."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d.%-m."
@@ -190,12 +129,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Kahvila, hotelli, lentokenttä tai mikä tahansa muu paikka. Mikään ei pääse "
 "sisään."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} varmenne vaatii huomiota"
-msgstr[1] "{n} varmennetta vaatii huomiota"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -288,11 +221,6 @@ msgid ""
 msgstr ""
 "Palautustestikopio on käynnissä. Käynnistä ensin uudelleen, jotta tietokone "
 "palaa tavalliseen versioon."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Tietoturvavarmenne on vanhentunut, vanhenee 30 päivän kuluessa tai on "
-"poistettu."
 
 msgid "A slideshow of your own pictures"
 msgstr "Diaesitys omista kuvistasi"
@@ -429,9 +357,6 @@ msgstr "Lisää, kytke päälle tai poista VPN tai sovelluksen taustapalvelu"
 
 msgid "Added by you"
 msgstr "Lisäämäsi"
-
-msgid "Added to this computer"
-msgstr "Lisätty tälle tietokoneelle"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Tulostimen ja valmistajan tulostinajuritiedostojen lisääminen"
@@ -668,9 +593,6 @@ msgstr "Korjaustestin tärkeiden asetusten poistaminen vaatii tunnistautumisen"
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS:n asentaminen vaatii tunnistautumisen"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Luotetun varmenteen poistaminen vaatii tunnistautumisen"
-
 msgid "Automatic"
 msgstr "Automaattinen"
 
@@ -793,11 +715,6 @@ msgstr ""
 " ei tule heti takaisin. Jos ongelma palaa sen jälkeen, kytke Automaattiset "
 "päivitykset pois päältä Wheelhousessa ja kerro asiasta tukihenkilöllesi."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automaattiset päivitykset, päivityksen kumoaminen, laiteohjelmisto- ja "
-"varmennevaroitukset"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -896,23 +813,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Peruuta"
-
-msgid "Certificate"
-msgstr "Varmenne"
-
-msgid "Certificate alert"
-msgstr "Varmennevaroitus"
-
-msgid "Certificate alerts"
-msgstr "Varmennevaroitukset"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Varmenteiden avulla tietokone tietää, että suojattu verkkosivusto on aito. "
-"Varoitus tulee näkyviin, kun jokin niistä on vanhentunut, vanhenee pian tai "
-"on poistettu."
 
 msgid "Change"
 msgstr "Muuta"
@@ -1197,9 +1097,6 @@ msgstr "Kerätään ongelman tietoja."
 
 msgid "Colors and wallpaper"
 msgstr "Värit ja taustakuva"
-
-msgid "Comes with the system"
-msgstr "Tulee järjestelmän mukana"
 
 msgid "Coming from Windows"
 msgstr "Windowsista siirtyville"
@@ -1631,14 +1528,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Lähtökohta"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Vanhentunut {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Vanhenee {date}"
-
 msgid "Fair"
 msgstr "Tyydyttävä"
 
@@ -1788,14 +1677,6 @@ msgid ""
 msgstr ""
 "Jos verkossa on salasana, pieni ikkuna kysyy sen jälkeen, missä verkko on: "
 "Koti, Työ vai Julkinen paikka. Etkö ole varma? Pidä Julkinen paikka."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Jos tälle tietokoneelle lisätty varmenne on vanhentunut, tarjolla on Poista "
-"se. Fedoran omat varmenteet korvautuvat päivityksillä, joten pidä "
-"automaattiset päivitykset päällä."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2449,21 +2330,6 @@ msgstr ""
 "Se on päällä. Seuraavasta uudelleenkäynnistyksestä alkaen levyn lukitus "
 "avautuu itsestään."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Sen tiedosto on muuttunut tai siinä on useampi kuin yksi varmenne, joten "
-"mitään ei poistettu. Kerro tästä tukihenkilöllesi."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Sen tiedosto on poistettu, mutta \"{name}\" on yhä luotettu: se on lisätty "
-"myös muualle. Kerro tästä tukihenkilöllesi."
-
 msgid "January"
 msgstr "tammikuu"
 
@@ -2787,13 +2653,6 @@ msgstr "Wi-Fiä ei löytynyt."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi-verkkoja ei löytynyt."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Ei varoituksia: yksikään tämän tietokoneen luottama tietoturvavarmenne ei ole"
-" vanhentunut, vanhene 30 päivän kuluessa tai ole poistettu."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Ei vastausta 2 minuutissa: se palaa takaisin itsestään."
@@ -3140,9 +2999,6 @@ msgstr "Avaa Wheelhouse, Konehuone, Levy ja käynnistys. Palkki näyttää, kuin
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Avaa Wheelhouse, Konehuone, Levy ja käynnistys. Kytke Yleiset korjaukset -kohdasta päälle se, joka vastaa ongelmaa."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Avaa Wheelhouse. Kun jokin varmenne vaatii huomiota, Yleiskatsaus näyttää kohdassa Pikakorjaukset kohteen Varmennevaroitukset."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Avaa Wheelhouse, Hae apua, Tallenna ongelman tiedot."
 
@@ -3212,9 +3068,6 @@ msgstr "Avaa sovellus"
 
 msgid "Open it"
 msgstr "Avaa se"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Avaa tietokoneen BIOS-asetusnäyttö"
 
 msgid "Open the computer's own settings screen"
 msgstr "Avaa tietokoneen omat asetukset"
@@ -3720,11 +3573,6 @@ msgstr "Poista sovelluksia"
 msgid "Remove Apps is open"
 msgstr "Poista sovelluksia on auki"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Poista tälle tietokoneelle lisätty varmenne luotettujen varmenteiden "
-"luettelosta"
-
 msgid "Remove an app"
 msgstr "Poista sovellus"
 
@@ -3733,9 +3581,6 @@ msgstr "Poista sovelluksia"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Poista .rpm- tai .deb-tiedostoista asennetut sovellukset"
-
-msgid "Remove it"
-msgstr "Poista se"
 
 msgid "Remove media codecs"
 msgstr "Poista mediakoodekit"
@@ -3756,9 +3601,6 @@ msgstr "Poista asiat, joita tietokone ei enää tarvitse"
 msgid "Remove {title}?"
 msgstr "Poistetaanko {title}?"
 
-msgid "Removed"
-msgstr "Poistettu"
-
 msgid "Removed. Restart to finish."
 msgstr "Poistettu. Käynnistä uudelleen viimeistelläksesi."
 
@@ -3769,9 +3611,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Poistetaan vanhat järjestelmäpäivitystiedostot ja käyttämättömät sovelluksen "
 "osat."
-
-msgid "Removing the certificate."
-msgstr "Poistetaan varmenne."
 
 msgid "Removing the test marker."
 msgstr "Poistetaan testimerkintä."
@@ -4027,9 +3866,6 @@ msgstr "Suojattu käynnistys on päällä."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Suojattu käynnistys voi olla päällä tai pois päältä – kumpikin käy."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "Vanhentuneet, pian vanhenevat tai poistetut tietoturvavarmenteet"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Valitse se ja paina Delete-näppäintä. Se siirtyy roskakoriin."
@@ -4710,18 +4546,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Varmenne \"{name}\" lisättiin tälle tietokoneelle, ja se on poistettu, joten "
-"siihen ei enää luoteta. Jos et poistanut sitä itse, kerro siitä "
-"tukihenkilöllesi."
-
-msgid "The certificates couldn't be checked."
-msgstr "Varmenteita ei voitu tarkistaa."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Muutosta ei tehty, eikä mitään jäänyt jäljelle."
 
@@ -5339,11 +5163,6 @@ msgstr ""
 "Ei ole olemassa aiempaa versiota, johon voisi palata, jos asetusten "
 "palauttaminen ei toimi, joten testiä ei suoriteta. Kokeile seuraavan "
 "päivityksen jälkeen."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Nämä tietoturvavarmenteet vaativat huomiota. Valitse yksi, niin näet, mitä "
-"tehdä."
 
 msgid "They open in Chrome."
 msgstr "Ne avautuvat Chromessa."
@@ -6153,9 +5972,6 @@ msgstr ""
 "yhteyden, kun EvenKeelOS on asennettu. Valitse Julkinen paikka aina, kun et "
 "ole varma."
 
-msgid "Where it's from"
-msgstr "Mistä se on peräisin"
-
 msgid "Where things are"
 msgstr "Missä asiat ovat"
 
@@ -6260,9 +6076,6 @@ msgstr "Windows-ohjelmat (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows-tyylinen"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows-tyylinen alapalkki tai tavallinen yläpalkki"
 
 msgid "Wired"
 msgstr "Langallinen"
@@ -7227,20 +7040,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} sekunti tähän mennessä"
 msgstr[1] "{n} sekuntia tähän mennessä"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} tietoturvavarmenne on vanhentunut, vanhenee 30 päivän kuluessa tai on "
-"poistettu. Avaa Wheelhouse, niin näet mikä."
-msgstr[1] ""
-"{n} tietoturvavarmennetta on vanhentunut, vanhenee 30 päivän kuluessa tai on "
-"poistettu. Avaa Wheelhouse, niin näet mitkä."
 
 #, python-brace-format
 msgid ""
@@ -9249,14 +9048,21 @@ msgstr "Jaa Wheelhouse-sovelluksen sivut neljään osioon"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Isompi Käynnistä-painike, selkeämmät vaiheet, Wheelhouse muuttaa kokoaan heti"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Tietoturvavarmenteet, jotka ovat vanhentuneet, vanhenevat 30 päivän kuluessa tai on poistettu"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "varmenne ssl tls https luottamus vanheneminen"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE korvaa LibreOfficen; Kamera ja Asiakirjaskanneri lisätty"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resurssit on sisäänrakennettu (myös live-USB:llä); Järjestelmänvalvonta poistettu"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Automaattiset päivitykset, päivityksen kumoaminen ja laiteohjelmisto"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Mikään ei muuttunut, joten palomuuri jäi ennalleen: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Varmennevaroitukset poistettu; palomuurin kytkimet kertovat, miksi ne "
+"epäonnistuvat"

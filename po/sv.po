@@ -49,66 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       lägg till ett VPN från företagets egen hämtningskälla (mullvad, proton, ivpn,\n"
 "                                        nordvpn; utan NAME: välj ett)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"”{name}” ingår i Fedora. Listan över betrodda certifikat byggs om från "
-"Fedoras aktuella lista vid varje start, så en uppdatering ersätter eller tar "
-"bort det. Låt automatiska uppdateringar vara på. Om varningen finns kvar "
-"efter uppdatering och omstart ska du berätta det för din hjälpare."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"”{name}” har gått ut, men dess fil ({file}) innehåller {n} certifikat, och om"
-" du tar bort den försvinner alla, även de giltiga. Berätta det för din "
-"hjälpare."
-msgstr[1] ""
-"”{name}” har gått ut, men dess fil ({file}) innehåller {n} certifikat, och om"
-" du tar bort den försvinner alla, även de giltiga. Berätta det för din "
-"hjälpare."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"”{name}” har gått ut. Det lades till på ett sätt som Wheelhouse inte kan ta "
-"bort. Berätta det för din hjälpare."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "”{name}” har tagits bort och är inte längre betrott."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"”{name}” lades till på den här datorn och gick ut den {date}. Ett utgånget "
-"certifikat bör man inte lita på. Ta bort det om du inte längre behöver det. "
-"Om du behöver det kan du be den som gav dig det om ett nytt. Du behöver ditt "
-"lösenord för att ta bort det."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"”{name}” lades till på den här datorn och går ut den {date}. Be den som gav "
-"dig det om ett nytt innan dess."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d %B"
@@ -188,12 +128,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Ett kafé, hotell, en flygplats eller var som helst annars. Ingenting kommer "
 "in."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} certifikat behöver åtgärdas"
-msgstr[1] "{n} certifikat behöver åtgärdas"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -282,11 +216,6 @@ msgid ""
 msgstr ""
 "En testkopia för återställningstestet körs. Starta om först, så att datorn "
 "går tillbaka till den vanliga versionen."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Ett säkerhetscertifikat har gått ut, går ut inom 30 dagar eller har tagits "
-"bort."
 
 msgid "A slideshow of your own pictures"
 msgstr "Ett bildspel med dina egna bilder"
@@ -423,9 +352,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Tillagt av dig"
-
-msgid "Added to this computer"
-msgstr "Tillagt på den här datorn"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Lägga till en skrivare, och drivrutinsfiler från skrivartillverkaren"
@@ -659,9 +585,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Autentisering krävs för att installera EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Autentisering krävs för att ta bort ett betrott certifikat"
-
 msgid "Automatic"
 msgstr "Automatiskt"
 
@@ -785,11 +708,6 @@ msgstr ""
 " det stänger du av Automatiska uppdateringar i Wheelhouse och berättar det "
 "för din hjälpare."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automatiska uppdateringar, ångra en uppdatering, varningar om fast "
-"programvara och certifikat"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -887,23 +805,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Avbryt"
-
-msgid "Certificate"
-msgstr "Certifikat"
-
-msgid "Certificate alert"
-msgstr "Certifikatvarning"
-
-msgid "Certificate alerts"
-msgstr "Certifikatvarningar"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Certifikat är datorns sätt att veta att en säker webbplats är äkta. En "
-"varning visas när ett certifikat har gått ut, snart går ut eller har tagits "
-"bort."
 
 msgid "Change"
 msgstr "Ändra"
@@ -1184,9 +1085,6 @@ msgstr "Samlar in probleminformation."
 
 msgid "Colors and wallpaper"
 msgstr "Färger och bakgrundsbild"
-
-msgid "Comes with the system"
-msgstr "Ingår i systemet"
 
 msgid "Coming from Windows"
 msgstr "Kommer från Windows"
@@ -1614,14 +1512,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Utgångsläge"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Gick ut {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Går ut {date}"
-
 msgid "Fair"
 msgstr "Godtagbart"
 
@@ -1771,14 +1661,6 @@ msgid ""
 msgstr ""
 "För ett nätverk med lösenord frågar sedan ett litet fönster var det finns: "
 "Hem, Arbete eller Offentlig plats. Osäker? Behåll Offentlig plats."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"För ett utgånget certifikat som lades till på den här datorn erbjuds Ta bort "
-"det. Fedoras egna ersätts av uppdateringar, så låt automatiska uppdateringar "
-"vara på."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2422,21 +2304,6 @@ msgstr "Det finns i Wheelhouse om du vill ha det igen."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "Det är på. Från och med nästa omstart låses disken upp av sig själv."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Dess fil har ändrats eller innehåller fler än ett certifikat, så ingenting "
-"togs bort. Berätta det för din hjälpare."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Dess fil har tagits bort, men ”{name}” är fortfarande betrott: det har lagts "
-"till någon annanstans också. Berätta det för din hjälpare."
-
 msgid "January"
 msgstr "januari"
 
@@ -2752,13 +2619,6 @@ msgstr "Inget Wi-Fi hittades."
 
 msgid "No Wi-Fi networks found."
 msgstr "Inga Wi-Fi-nätverk hittades."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Inga varningar: inget säkerhetscertifikat som den här datorn litar på har "
-"gått ut, går ut inom 30 dagar eller har tagits bort."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Inget svar inom 2 minuter: den går tillbaka av sig själv."
@@ -3103,9 +2963,6 @@ msgstr "Öppna Wheelhouse, Maskinrum, Disk och start. Fältet visar hur mycket s
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Öppna Wheelhouse, Maskinrum, Disk och start. Under Vanliga lösningar slår du på den som passar problemet."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Öppna Wheelhouse. Så länge ett certifikat kräver uppmärksamhet visar Översikt Certifikatvarningar under Snabba lösningar."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Öppna Wheelhouse, Få hjälp, Spara probleminformation."
 
@@ -3175,9 +3032,6 @@ msgstr "Öppna ett program"
 
 msgid "Open it"
 msgstr "Öppna det"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Öppna datorns BIOS-inställningsskärm"
 
 msgid "Open the computer's own settings screen"
 msgstr "Öppna datorns egen inställningsskärm"
@@ -3668,11 +3522,6 @@ msgstr "Ta bort program"
 msgid "Remove Apps is open"
 msgstr "Ta bort program är öppet"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Ta bort ett certifikat som lagts till på den här datorn från listan över "
-"betrodda certifikat"
-
 msgid "Remove an app"
 msgstr "Ta bort ett program"
 
@@ -3681,9 +3530,6 @@ msgstr "Ta bort program"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Ta bort program som installerats från .rpm- eller .deb-filer"
-
-msgid "Remove it"
-msgstr "Ta bort det"
 
 msgid "Remove media codecs"
 msgstr "Ta bort mediekodekar"
@@ -3704,9 +3550,6 @@ msgstr "Ta bort saker som datorn inte längre behöver"
 msgid "Remove {title}?"
 msgstr "Vill du ta bort {title}?"
 
-msgid "Removed"
-msgstr "Borttaget"
-
 msgid "Removed. Restart to finish."
 msgstr "Borttaget. Starta om för att slutföra."
 
@@ -3715,9 +3558,6 @@ msgstr "Tar bort gamla hämtningar av kommandoradsverktyg."
 
 msgid "Removing old system update files and unused app parts."
 msgstr "Tar bort gamla systemuppdateringsfiler och oanvända programdelar."
-
-msgid "Removing the certificate."
-msgstr "Tar bort certifikatet."
 
 msgid "Removing the test marker."
 msgstr "Tar bort testmarkören."
@@ -3968,10 +3808,6 @@ msgstr "Secure Boot är på."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot på eller av går bra."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Säkerhetscertifikat som har gått ut, snart går ut eller har tagits bort"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Markera den och tryck på Delete. Den hamnar i papperskorgen."
@@ -4642,18 +4478,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kameran ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Certifikatet ”{name}” lades till på den här datorn och har tagits bort, så "
-"det är inte längre betrott. Om du inte tog bort det ska du berätta det för "
-"din hjälpare."
-
-msgid "The certificates couldn't be checked."
-msgstr "Certifikaten kunde inte kontrolleras."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Ändringen gjordes inte, och ingenting lämnades kvar."
 
@@ -5264,11 +5088,6 @@ msgstr ""
 "Det finns ingen tidigare version att falla tillbaka på om det inte fungerar "
 "att lägga tillbaka inställningarna, så testet körs inte. Prova efter nästa "
 "uppdatering."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"De här säkerhetscertifikaten behöver åtgärdas. Välj ett för att se vad du ska"
-" göra."
 
 msgid "They open in Chrome."
 msgstr "De öppnas i Chrome."
@@ -6066,9 +5885,6 @@ msgstr ""
 "Var finns {network}? Det här anger vad andra enheter i nätverket kan nå när "
 "EvenKeelOS har installerats. Välj Offentlig plats överallt där du är osäker."
 
-msgid "Where it's from"
-msgstr "Var det kommer ifrån"
-
 msgid "Where things are"
 msgstr "Var saker finns"
 
@@ -6171,9 +5987,6 @@ msgstr "Windows-program (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows-stil"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Panel längst ner i Windows-stil eller standardsystemraden längst upp"
 
 msgid "Wired"
 msgstr "Trådbundet"
@@ -7145,20 +6958,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} sekund hittills"
 msgstr[1] "{n} sekunder hittills"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} säkerhetscertifikat har gått ut, går ut inom 30 dagar eller har tagits "
-"bort. Öppna Wheelhouse för att se vilket."
-msgstr[1] ""
-"{n} säkerhetscertifikat har gått ut, går ut inom 30 dagar eller har tagits "
-"bort. Öppna Wheelhouse för att se vilka."
 
 #, python-brace-format
 msgid ""
@@ -9206,14 +9005,21 @@ msgstr "Sortera Wheelhouses sidor i fyra avsnitt"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Större startknapp, tydligare steg, Wheelhouse ändrar storlek direkt"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Säkerhetscertifikat som har gått ut, går ut inom 30 dagar eller har tagits bort"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire certifikat betrodd förfaller utgånget"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE ersätter LibreOffice; Kamera och Dokumentskanner tillagda"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resurser inbyggda (även på live-USB); Systemövervakare borttagen"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Automatiska uppdateringar, ångra en uppdatering och fast programvara"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Ingenting ändrades, så brandväggen lämnades som den var: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Certifikatvarningar borttagna; brandväggens knappar berättar varför de "
+"misslyckas"

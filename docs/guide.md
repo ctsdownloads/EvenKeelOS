@@ -241,7 +241,7 @@ Adding a printer, and printer driver files from the maker.
 
 ## Updates and safety
 
-Automatic updates, undoing an update, firmware and certificate alerts.
+Automatic updates, undoing an update and firmware.
 
 ### Updates happen on their own
 
@@ -274,12 +274,6 @@ Automatic updates, undoing an update, firmware and certificate alerts.
 2. Plug the computer in. Open Wheelhouse, Engine room, Updates, Update firmware.
 3. If updates are listed, click Update and type your password. Some finish while the computer restarts.
 4. If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile.
-
-### Certificate alerts
-
-1. Certificates are how the computer knows a secure website is real. An alert shows when one has expired, expires soon, or was removed.
-2. Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes.
-3. For an expired one that was added to this computer, it offers Remove it. Fedora's own ones are replaced by updates, so keep automatic updates on.
 
 ## Making it yours
 

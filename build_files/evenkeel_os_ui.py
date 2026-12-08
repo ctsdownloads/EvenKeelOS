@@ -296,6 +296,12 @@ def fail(msg, code=1):
     sys.exit(code)
 
 
+def require_root(code=1):
+    """For a helper: stop unless it runs as root (started through polkit)."""
+    if os.geteuid() != 0:
+        fail("This helper runs as root, through polkit.", code)
+
+
 def usage(doc):
     """For a helper: print the usage lines of its help text; the exit code for arguments it doesn't take."""
     print(doc.split("\n\n")[1])

@@ -49,72 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       додати VPN із власного джерела завантаження компанії (mullvad, proton, ivpn,\n"
 "                                        nordvpn; без NAME: вибрати)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"«{name}» постачається з Fedora. Список довірених сертифікатів щоразу під час "
-"запуску створюється заново з поточного списку Fedora, тому оновлення замінить"
-" або видалить цей сертифікат; не вимикайте автоматичні оновлення. Якщо це "
-"сповіщення не зникне після оновлення та перезавантаження, повідомте свого "
-"помічника."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"Термін дії «{name}» закінчився, але його файл ({file}) містить {n} "
-"сертифікат, і видалення файлу видалить їх усі, зокрема й дійсні. Повідомте "
-"свого помічника."
-msgstr[1] ""
-"Термін дії «{name}» закінчився, але його файл ({file}) містить {n} "
-"сертифікати, і видалення файлу видалить їх усі, зокрема й дійсні. Повідомте "
-"свого помічника."
-msgstr[2] ""
-"Термін дії «{name}» закінчився, але його файл ({file}) містить {n} "
-"сертифікатів, і видалення файлу видалить їх усі, зокрема й дійсні. Повідомте "
-"свого помічника."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"Термін дії «{name}» закінчився. Його додано у спосіб, який не дозволяє "
-"Wheelhouse його видалити; повідомте свого помічника."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "«{name}» видалено, і йому більше не довіряють."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"Сертифікат «{name}» було додано до цього комп’ютера, і його термін дії "
-"закінчився {date}. На сертифікат, термін дії якого закінчився, не варто "
-"покладатися. Видаліть його, якщо він вам більше не потрібен; якщо потрібен, "
-"попросіть у того, хто його вам дав, новий. Щоб видалити його, потрібно ввести"
-" ваш пароль."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"Сертифікат «{name}» було додано до цього комп’ютера, і його термін дії "
-"закінчується {date}. До того часу попросіть у того, хто вам його дав, новий."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
@@ -194,13 +128,6 @@ msgstr "Виявлено вбудовану камеру, характерну �
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Кафе, готель, аеропорт чи будь-яке інше місце. Ніщо не потрапить всередину."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} сертифікат потребує уваги"
-msgstr[1] "{n} сертифікати потребують уваги"
-msgstr[2] "{n} сертифікатів потребують уваги"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -295,11 +222,6 @@ msgid ""
 msgstr ""
 "Запущено тестову копію для відкату. Спочатку перезавантажте комп’ютер, щоб "
 "він повернувся до звичайної версії."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Термін дії сертифіката безпеки закінчився, закінчується протягом 30 днів або "
-"сертифікат було видалено."
 
 msgid "A slideshow of your own pictures"
 msgstr "Слайд-шоу з ваших власних фотографій"
@@ -436,9 +358,6 @@ msgstr "Додати, увімкнути або видалити VPN чи фон
 
 msgid "Added by you"
 msgstr "Додано вами"
-
-msgid "Added to this computer"
-msgstr "Додано на цей комп’ютер"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Додавання принтера та файлів драйвера принтера від виробника"
@@ -672,9 +591,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Щоб встановити EvenKeelOS, потрібно пройти автентифікацію"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Щоб видалити довірений сертифікат, потрібно пройти автентифікацію"
-
 msgid "Automatic"
 msgstr "Автоматично"
 
@@ -797,11 +713,6 @@ msgstr ""
 "оновлення не повернулося одразу. Якщо проблема знову виникне після цього, "
 "вимкніть «Автоматичні оновлення» у Wheelhouse і повідомте свого помічника."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Автоматичні оновлення, скасування оновлення, сповіщення про мікропрограми та "
-"сертифікати"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -900,23 +811,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Скасувати"
-
-msgid "Certificate"
-msgstr "Сертифікат"
-
-msgid "Certificate alert"
-msgstr "Сповіщення про сертифікат"
-
-msgid "Certificate alerts"
-msgstr "Сповіщення про сертифікати"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Завдяки сертифікатам комп’ютер знає, що захищений вебсайт справжній. "
-"Сповіщення з’являється, коли термін дії сертифіката закінчився, скоро "
-"закінчиться або сертифікат видалено."
 
 msgid "Change"
 msgstr "Змінити"
@@ -1203,9 +1097,6 @@ msgstr "Збираємо відомості про проблему."
 
 msgid "Colors and wallpaper"
 msgstr "Кольори та шпалери"
-
-msgid "Comes with the system"
-msgstr "Входить до складу системи"
 
 msgid "Coming from Windows"
 msgstr "Перехід із Windows"
@@ -1640,14 +1531,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Досвід"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Термін дії закінчився {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Термін дії закінчується {date}"
-
 msgid "Fair"
 msgstr "Задовільно"
 
@@ -1799,14 +1682,6 @@ msgstr ""
 "Для мережі з паролем потім з’являється невелике вікно із запитанням, де вона:"
 " «Дім», «Робота» чи «Громадське місце». Не впевнені? Залиште «Громадське "
 "місце»."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Для простроченого сертифіката, який було додано до цього комп’ютера, "
-"пропонується «Видалити». Власні сертифікати Fedora замінюються оновленнями, "
-"тому не вимикайте автоматичні оновлення."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2460,21 +2335,6 @@ msgstr "Воно є у Wheelhouse, якщо знову знадобиться."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "Увімкнено. Після наступного перезавантаження диск розблокується сам."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Його файл змінився або містить більше одного сертифіката, тому нічого не було"
-" видалено. Повідомте про це свого помічника."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Його файл видалено, але «{name}» досі вважається довіреним: його також було "
-"додано деінде. Повідомте свого помічника."
-
 msgid "January"
 msgstr "Січень"
 
@@ -2797,13 +2657,6 @@ msgstr "Мереж Wi-Fi не знайдено."
 
 msgid "No Wi-Fi networks found."
 msgstr "Мереж Wi-Fi не знайдено."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Немає сповіщень: жоден сертифікат безпеки, якому довіряє цей комп’ютер, не "
-"прострочено, не втрачає чинності протягом 30 днів і не був видалений."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr ""
@@ -3156,9 +3009,6 @@ msgstr "Відкрийте Wheelhouse, «Машинне відділення», 
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Відкрийте Wheelhouse, «Машинне відділення», «Диск і запуск». У розділі «Поширені виправлення» увімкніть те, яке відповідає проблемі."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Відкрийте Wheelhouse. Поки сертифікат потребує уваги, у розділі «Огляд» у блоці «Швидкі виправлення» відображаються «Сповіщення про сертифікати»."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "Відкрийте Wheelhouse, «Отримати допомогу», «Зберегти відомості про проблему»."
@@ -3229,9 +3079,6 @@ msgstr "Відкрити програму"
 
 msgid "Open it"
 msgstr "Відкрити"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Відкрити екран налаштувань BIOS комп’ютера"
 
 msgid "Open the computer's own settings screen"
 msgstr "Відкрити екран налаштувань самого комп’ютера"
@@ -3736,9 +3583,6 @@ msgstr "Видалити програми"
 msgid "Remove Apps is open"
 msgstr "Вікно «Видалити програми» відкрито"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "Видалити сертифікат, доданий до цього комп’ютера, зі списку довірених"
-
 msgid "Remove an app"
 msgstr "Видалити програму"
 
@@ -3747,9 +3591,6 @@ msgstr "Видалити програми"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Видалити програми, встановлені з файлів .rpm або .deb"
-
-msgid "Remove it"
-msgstr "Видалити"
 
 msgid "Remove media codecs"
 msgstr "Видалити медіакодеки"
@@ -3770,9 +3611,6 @@ msgstr "Видалити те, що комп’ютеру більше не по
 msgid "Remove {title}?"
 msgstr "Видалити {title}?"
 
-msgid "Removed"
-msgstr "Видалено"
-
 msgid "Removed. Restart to finish."
 msgstr "Видалено. Щоб завершити, перезавантажте комп’ютер."
 
@@ -3783,9 +3621,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Видалення старих файлів оновлень системи та невикористовуваних компонентів "
 "програм."
-
-msgid "Removing the certificate."
-msgstr "Видалення сертифіката."
 
 msgid "Removing the test marker."
 msgstr "Видалення позначки тестування."
@@ -4038,11 +3873,6 @@ msgstr "Secure Boot увімкнено."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot може бути як увімкнено, так і вимкнено."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Сертифікати безпеки, термін дії яких закінчився, скоро закінчиться або які "
-"було видалено"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Виберіть його та натисніть Delete. Він потрапить до Смітника."
@@ -4726,18 +4556,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Камера ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Сертифікат «{name}» було додано до цього комп’ютера, а потім видалено, тому "
-"він більше не є довіреним. Якщо ви його не видаляли, повідомте про це свого "
-"помічника."
-
-msgid "The certificates couldn't be checked."
-msgstr "Не вдалося перевірити сертифікати."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Зміну не внесено, і нічого зайвого не залишилося."
 
@@ -5364,11 +5182,6 @@ msgstr ""
 "Немає попередньої версії, до якої можна повернутися, якщо відновлення "
 "налаштувань не спрацює, тому тест не запускається. Спробуйте після наступного"
 " оновлення."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Ці сертифікати безпеки потребують уваги. Виберіть один, щоб дізнатися, що "
-"робити."
 
 msgid "They open in Chrome."
 msgstr "Вони відкриваються в Chrome."
@@ -6182,9 +5995,6 @@ msgstr ""
 "пристрої в ній після встановлення EvenKeelOS. Якщо не впевнені, вибирайте "
 "«Громадське місце»."
 
-msgid "Where it's from"
-msgstr "Звідки це"
-
 msgid "Where things are"
 msgstr "Де що знаходиться"
 
@@ -6286,9 +6096,6 @@ msgstr "Програми Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "У стилі Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Нижня панель у стилі Windows або стандартна верхня панель"
 
 msgid "Wired"
 msgstr "Дротова"
@@ -7257,23 +7064,6 @@ msgid_plural "{n} seconds so far"
 msgstr[0] "уже {n} секунда"
 msgstr[1] "уже {n} секунди"
 msgstr[2] "уже {n} секунд"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} сертифікат безпеки прострочено, він втрачає чинність протягом 30 днів або"
-" його видалено. Відкрийте Wheelhouse, щоб побачити, який саме."
-msgstr[1] ""
-"{n} сертифікати безпеки прострочено, вони втрачають чинність протягом 30 днів"
-" або їх видалено. Відкрийте Wheelhouse, щоб побачити, які саме."
-msgstr[2] ""
-"{n} сертифікатів безпеки прострочено, вони втрачають чинність протягом 30 "
-"днів або їх видалено. Відкрийте Wheelhouse, щоб побачити, які саме."
 
 #, python-brace-format
 msgid ""
@@ -9322,14 +9112,21 @@ msgstr "Розділіть сторінки Wheelhouse на чотири роз�
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Більша кнопка «Пуск», зрозуміліші кроки, Wheelhouse змінює розмір одразу"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Сертифікати безпеки, термін дії яких закінчився, закінчується протягом 30 днів або які було видалено"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "сертифікат ssl tls https довіра термін дії закінчився"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE замінює LibreOffice; додано Камеру та Сканер документів"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Ресурси вбудовано (і на live USB); Системний монітор вилучено"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Автоматичні оновлення, скасування оновлення та мікропрограми"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Нічого не змінилося, тож брандмауер залишився як був: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Сповіщення про сертифікати прибрано; перемикачі брандмауера пояснюють, чому "
+"вони не спрацювали"

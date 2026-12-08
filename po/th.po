@@ -49,63 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       เพิ่ม VPN จากแหล่งดาวน์โหลดของบริษัทนั้นเอง (mullvad, proton, ivpn,\n"
 "                                        nordvpn; ไม่มี NAME: เลือกเอง)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" มาพร้อมกับ Fedora "
-"รายการที่เชื่อถือจะถูกสร้างขึ้นใหม่จากรายการปัจจุบันของ Fedora "
-"ทุกครั้งที่เริ่มเครื่อง การอัปเดตจึงจะแทนที่หรือนำใบรับรองนี้ออก "
-"โปรดเปิดการอัปเดตอัตโนมัติไว้ "
-"หากการแจ้งเตือนนี้ยังอยู่หลังจากอัปเดตและรีสตาร์ทแล้ว โปรดแจ้งผู้ช่วยของคุณ"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" หมดอายุแล้ว แต่ไฟล์ของใบรับรองนี้ ({file}) มีใบรับรองอยู่ {n} ใบ "
-"และการลบไฟล์นี้จะลบใบรับรองทั้งหมดออก รวมถึงใบที่ยังใช้ได้ด้วย "
-"โปรดแจ้งผู้ช่วยของคุณ"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" หมดอายุแล้ว ใบรับรองนี้ถูกเพิ่มเข้ามาด้วยวิธีที่ Wheelhouse "
-"ลบออกไม่ได้ โปรดแจ้งผู้ช่วยของคุณ"
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" ถูกลบออกและไม่ได้รับความเชื่อถืออีกต่อไป"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" ถูกเพิ่มเข้ามาในคอมพิวเตอร์เครื่องนี้และหมดอายุเมื่อ {date} "
-"ไม่ควรเชื่อถือใบรับรองที่หมดอายุแล้ว หากไม่ต้องใช้แล้วให้ลบออก "
-"แต่ถ้ายังต้องใช้ ให้ขอใบรับรองใหม่จากผู้ที่ให้ใบนี้มา "
-"การลบออกต้องใช้รหัสผ่านของคุณ"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" ถูกเพิ่มเข้ามาในคอมพิวเตอร์เครื่องนี้และจะหมดอายุในวันที่ {date} "
-"ก่อนถึงวันนั้น ให้ขอใบใหม่จากคนที่ให้ใบนี้มา"
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%Aที่ %-d %B"
@@ -181,11 +124,6 @@ msgstr "พบกล้องในตัวแบบที่ใช้ในแ
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "ไม่ว่าจะเป็นร้านกาแฟ โรงแรม สนามบิน หรือที่ไหนก็ตาม ไม่มีอะไรเข้าถึงได้"
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "ใบรับรอง {n} ใบต้องได้รับการตรวจสอบ"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -275,10 +213,6 @@ msgid ""
 msgstr ""
 "กำลังเรียกใช้สำเนาทดสอบสำหรับการย้อนกลับ รีสตาร์ทก่อน "
 "เพื่อให้คอมพิวเตอร์กลับไปใช้เวอร์ชันปกติ"
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"ใบรับรองความปลอดภัยหมดอายุแล้ว กำลังจะหมดอายุภายใน 30 วัน หรือถูกลบออกไป"
 
 msgid "A slideshow of your own pictures"
 msgstr "สไลด์โชว์จากรูปภาพของคุณเอง"
@@ -413,9 +347,6 @@ msgstr "เพิ่ม เปิดใช้งาน หรือลบ VPN �
 
 msgid "Added by you"
 msgstr "เพิ่มโดยคุณ"
-
-msgid "Added to this computer"
-msgstr "เพิ่มลงในคอมพิวเตอร์เครื่องนี้แล้ว"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "การเพิ่มเครื่องพิมพ์ และไฟล์ไดรเวอร์เครื่องพิมพ์จากผู้ผลิต"
@@ -638,9 +569,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "ต้องยืนยันตัวตนเพื่อติดตั้ง EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "ต้องยืนยันตัวตนเพื่อลบใบรับรองที่เชื่อถือได้"
-
 msgid "Automatic"
 msgstr "อัตโนมัติ"
 
@@ -761,11 +689,6 @@ msgstr ""
 "เพื่อไม่ให้การอัปเดตที่มีปัญหากลับมาทันที หากปัญหากลับมาอีกหลังจากนั้น ให้ปิด"
 " \"การอัปเดตอัตโนมัติ\" ใน Wheelhouse แล้วแจ้งผู้ช่วยของคุณ"
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"การอัปเดตอัตโนมัติ การเลิกทำการอัปเดต "
-"การแจ้งเตือนเกี่ยวกับเฟิร์มแวร์และใบรับรอง"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -858,22 +781,6 @@ msgstr "สามารถติดตั้งซอฟต์แวร์แล
 
 msgid "Cancel"
 msgstr "ยกเลิก"
-
-msgid "Certificate"
-msgstr "ใบรับรอง"
-
-msgid "Certificate alert"
-msgstr "การแจ้งเตือนเกี่ยวกับใบรับรอง"
-
-msgid "Certificate alerts"
-msgstr "การแจ้งเตือนเกี่ยวกับใบรับรอง"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"ใบรับรองคือสิ่งที่ทำให้คอมพิวเตอร์รู้ว่าเว็บไซต์ที่ปลอดภัยนั้นเป็นของจริง "
-"จะมีข้อความเตือนปรากฏขึ้นเมื่อใบรับรองหมดอายุแล้ว กำลังจะหมดอายุ หรือถูกลบออก"
 
 msgid "Change"
 msgstr "เปลี่ยน"
@@ -1145,9 +1052,6 @@ msgstr "กำลังรวบรวมรายละเอียดของ
 
 msgid "Colors and wallpaper"
 msgstr "สีและภาพพื้นหลัง"
-
-msgid "Comes with the system"
-msgstr "มาพร้อมกับระบบ"
 
 msgid "Coming from Windows"
 msgstr "ย้ายมาจาก Windows"
@@ -1571,14 +1475,6 @@ msgstr ""
 msgid "Experience"
 msgstr "จุดเริ่มต้น"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "หมดอายุเมื่อ {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "หมดอายุ {date}"
-
 msgid "Fair"
 msgstr "ปานกลาง"
 
@@ -1722,14 +1618,6 @@ msgstr ""
 "สำหรับเครือข่ายที่มีรหัสผ่าน จะมีหน้าต่างเล็ก ๆ "
 "ถามว่าเครือข่ายนั้นอยู่ที่ไหน: บ้าน ที่ทำงาน หรือสถานที่สาธารณะ ถ้าไม่แน่ใจ "
 "ให้คงเป็น \"สถานที่สาธารณะ\" ไว้"
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"สำหรับใบรับรองที่หมดอายุซึ่งถูกเพิ่มเข้ามาในคอมพิวเตอร์เครื่องนี้ "
-"จะมีตัวเลือก \"ลบออก\" ส่วนใบรับรองของ Fedora เองจะถูกแทนที่ด้วยการอัปเดต "
-"จึงควรเปิดการอัปเดตอัตโนมัติไว้"
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2368,21 +2256,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "เปิดใช้งานอยู่แล้ว ตั้งแต่การรีสตาร์ทครั้งถัดไป ดิสก์จะปลดล็อกเองโดยอัตโนมัติ"
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"ไฟล์ของใบรับรองนี้มีการเปลี่ยนแปลงหรือมีใบรับรองมากกว่าหนึ่งใบ "
-"จึงไม่ได้ลบอะไรออก โปรดแจ้งผู้ช่วยของคุณ"
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"ไฟล์ถูกลบออกแล้ว แต่ \"{name}\" ยังคงได้รับความเชื่อถืออยู่: "
-"มีการเพิ่มไว้ที่อื่นด้วย โปรดแจ้งผู้ช่วยของคุณ"
-
 msgid "January"
 msgstr "มกราคม"
 
@@ -2701,14 +2574,6 @@ msgstr "ไม่พบ Wi-Fi"
 
 msgid "No Wi-Fi networks found."
 msgstr "ไม่พบเครือข่าย Wi-Fi"
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"ไม่มีการแจ้งเตือน: "
-"ไม่มีใบรับรองความปลอดภัยที่คอมพิวเตอร์เครื่องนี้เชื่อถือที่หมดอายุ "
-"หมดอายุภายใน 30 วัน หรือถูกลบออก"
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "หากไม่มีการตอบภายใน 2 นาที: ระบบจะย้อนกลับเอง"
@@ -3053,9 +2918,6 @@ msgstr "เปิด Wheelhouse > ห้องเครื่อง > ดิส�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "เปิด Wheelhouse > ห้องเครื่อง > ดิสก์และการเริ่มต้นระบบ ใต้ \"วิธีแก้ปัญหาทั่วไป\" ให้เปิดรายการที่ตรงกับปัญหา"
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "เปิด Wheelhouse ขณะที่ใบรับรองต้องการความสนใจ \"ภาพรวม\" จะแสดง \"การแจ้งเตือนเกี่ยวกับใบรับรอง\" ใต้ \"การแก้ไขด่วน\""
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "เปิด Wheelhouse > ขอความช่วยเหลือ > บันทึกรายละเอียดปัญหา"
 
@@ -3125,9 +2987,6 @@ msgstr "เปิดแอป"
 
 msgid "Open it"
 msgstr "เปิด"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "เปิดหน้าจอการตั้งค่า BIOS ของคอมพิวเตอร์"
 
 msgid "Open the computer's own settings screen"
 msgstr "เปิดหน้าจอการตั้งค่าของคอมพิวเตอร์เอง"
@@ -3613,9 +3472,6 @@ msgstr "ลบแอป"
 msgid "Remove Apps is open"
 msgstr "\"ลบแอป\" เปิดอยู่"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "ลบใบรับรองที่เพิ่มไว้ในคอมพิวเตอร์เครื่องนี้ออกจากรายการที่เชื่อถือได้"
-
 msgid "Remove an app"
 msgstr "ลบแอป"
 
@@ -3624,9 +3480,6 @@ msgstr "ลบแอป"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "ลบแอปที่ติดตั้งจากไฟล์ .rpm หรือ .deb"
-
-msgid "Remove it"
-msgstr "ลบออก"
 
 msgid "Remove media codecs"
 msgstr "ลบตัวแปลงสัญญาณสื่อ"
@@ -3647,9 +3500,6 @@ msgstr "ลบสิ่งที่คอมพิวเตอร์ไม่ต
 msgid "Remove {title}?"
 msgstr "ลบ {title} ไหม?"
 
-msgid "Removed"
-msgstr "ลบออกแล้ว"
-
 msgid "Removed. Restart to finish."
 msgstr "ลบแล้ว รีสตาร์ทเพื่อดำเนินการให้เสร็จสิ้น"
 
@@ -3658,9 +3508,6 @@ msgstr "กำลังลบไฟล์ดาวน์โหลดเก่า
 
 msgid "Removing old system update files and unused app parts."
 msgstr "กำลังลบไฟล์อัปเดตระบบเก่าและส่วนประกอบของแอปที่ไม่ได้ใช้งาน"
-
-msgid "Removing the certificate."
-msgstr "กำลังลบใบรับรอง"
 
 msgid "Removing the test marker."
 msgstr "กำลังลบเครื่องหมายการทดสอบ"
@@ -3910,10 +3757,6 @@ msgstr "Secure Boot เปิดอยู่"
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot จะเปิดหรือปิดก็ได้"
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"ใบรับรองความปลอดภัยที่หมดอายุแล้ว กำลังจะหมดอายุเร็ว ๆ นี้ หรือถูกลบออกไป"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "เลือกรายการนั้นแล้วกด Delete รายการจะถูกย้ายไปที่ถังขยะ"
@@ -4576,17 +4419,6 @@ msgstr "ปุ่มที่มุมขวาบนของหน้าต่
 msgid "The camera ({device})"
 msgstr "กล้อง ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"ใบรับรอง \"{name}\" เคยถูกเพิ่มเข้ามาในคอมพิวเตอร์เครื่องนี้และถูกลบออกไปแล้ว"
-" จึงไม่ได้รับความเชื่อถืออีกต่อไป ถ้าคุณไม่ได้ลบออกเอง โปรดแจ้งผู้ช่วยของคุณ"
-
-msgid "The certificates couldn't be checked."
-msgstr "ตรวจสอบใบรับรองไม่ได้"
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "ไม่ได้มีการเปลี่ยนแปลงใด ๆ และไม่มีอะไรตกค้าง"
 
@@ -5172,11 +5004,6 @@ msgid ""
 msgstr ""
 "ไม่มีเวอร์ชันก่อนหน้าให้กลับไปใช้หากการนำการตั้งค่ากลับคืนไม่ได้ผล "
 "การทดสอบจึงไม่ทำงาน ลองหลังจากการอัปเดตครั้งถัดไป"
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"ใบรับรองความปลอดภัยเหล่านี้ต้องการการตรวจสอบ "
-"เลือกสักรายการเพื่อดูว่าจะต้องทำอย่างไร"
 
 msgid "They open in Chrome."
 msgstr "จะเปิดใน Chrome"
@@ -5974,9 +5801,6 @@ msgstr ""
 "ส่วนนี้กำหนดว่าอุปกรณ์อื่นบนเครือข่ายนี้จะเข้าถึงอะไรได้บ้างเมื่อติดตั้ง "
 "EvenKeelOS แล้ว เลือก \"สถานที่สาธารณะ\" ทุกครั้งที่ไม่แน่ใจ"
 
-msgid "Where it's from"
-msgstr "มาจากไหน"
-
 msgid "Where things are"
 msgstr "อะไรอยู่ที่ไหน"
 
@@ -6078,9 +5902,6 @@ msgstr "โปรแกรม Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "สไตล์ Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "แถบด้านล่างสไตล์ Windows หรือแถบด้านบนแบบมาตรฐาน"
 
 msgid "Wired"
 msgstr "แบบใช้สาย"
@@ -7038,17 +6859,6 @@ msgstr "{n} TB"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "ผ่านไป {n} วินาทีแล้ว"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"ใบรับรองความปลอดภัย {n} ใบหมดอายุแล้ว จะหมดอายุภายใน 30 วัน หรือถูกลบออก เปิด"
-" Wheelhouse เพื่อดูว่าใบไหน"
 
 #, python-brace-format
 msgid ""
@@ -9088,14 +8898,21 @@ msgstr "จัดหน้าของ Wheelhouse เป็นสี่ส่ว
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "ปุ่มเริ่มใหญ่ขึ้น ขั้นตอนชัดเจนขึ้น Wheelhouse ปรับขนาดได้ทันที"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "ใบรับรองความปลอดภัยที่หมดอายุแล้ว หมดอายุภายใน 30 วัน หรือถูกลบออกไป"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire ใบรับรอง ความเชื่อถือ หมดอายุ"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE มาแทนที่ LibreOffice เพิ่มกล้องและตัวสแกนเอกสาร"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "มี Resources ในตัวระบบ (รวมถึง live USB) นำตัวติดตามระบบออกแล้ว"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "การอัปเดตอัตโนมัติ การเลิกทำการอัปเดต และเฟิร์มแวร์"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "ไม่มีอะไรเปลี่ยนแปลง ไฟร์วอลล์จึงอยู่ตามเดิม: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"ลบการแจ้งเตือนเกี่ยวกับใบรับรองออกแล้ว "
+"และสวิตช์ไฟร์วอลล์จะบอกสาเหตุเมื่อทำงานไม่สำเร็จ"

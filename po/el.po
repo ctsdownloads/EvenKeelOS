@@ -49,67 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       προσθήκη VPN από την επίσημη πηγή λήψης της εταιρείας του (mullvad, proton, ivpn,\n"
 "                                        nordvpn· χωρίς NAME: επιλέξτε ένα)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"Το «{name}» παρέχεται με το Fedora. Η λίστα αξιόπιστων πιστοποιητικών "
-"δημιουργείται ξανά από την τρέχουσα λίστα του Fedora σε κάθε εκκίνηση, οπότε "
-"μια ενημέρωση το αντικαθιστά ή το αφαιρεί. Αφήστε τις αυτόματες ενημερώσεις "
-"ενεργοποιημένες. Αν αυτή η ειδοποίηση παραμένει μετά την ενημέρωση και την "
-"επανεκκίνηση, ενημερώστε το άτομο που σας βοηθά."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"Το «{name}» έχει λήξει, αλλά το αρχείο του ({file}) περιέχει {n} "
-"πιστοποιητικό, και αν το αφαιρέσετε, θα αφαιρεθούν όλα, ακόμα και τα έγκυρα. "
-"Ενημερώστε το άτομο που σας βοηθά."
-msgstr[1] ""
-"Το «{name}» έχει λήξει, αλλά το αρχείο του ({file}) περιέχει {n} "
-"πιστοποιητικά, και αν το αφαιρέσετε, θα αφαιρεθούν όλα, ακόμα και τα έγκυρα. "
-"Ενημερώστε το άτομο που σας βοηθά."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"Το «{name}» έχει λήξει. Προστέθηκε με τρόπο που το Wheelhouse δεν μπορεί να "
-"το αφαιρέσει. Ενημερώστε το άτομο που σας βοηθά."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "Το «{name}» αφαιρέθηκε και δεν είναι πλέον αξιόπιστο."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"Το «{name}» προστέθηκε σε αυτόν τον υπολογιστή και έληξε στις {date}. Δεν "
-"πρέπει να βασίζεστε σε ένα ληγμένο πιστοποιητικό. Αφαιρέστε το αν δεν το "
-"χρειάζεστε πια. Αν το χρειάζεστε, ζητήστε ένα νέο από το άτομο που σας το "
-"έδωσε. Για να το αφαιρέσετε, χρειάζεται ο κωδικός πρόσβασής σας."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"Το «{name}» προστέθηκε σε αυτόν τον υπολογιστή και λήγει στις {date}. Ζητήστε"
-" ένα νέο από το άτομο που σας το έδωσε πριν από τότε."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d %B"
@@ -192,12 +131,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Μια καφετέρια, ένα ξενοδοχείο, ένα αεροδρόμιο ή οπουδήποτε αλλού. Τίποτα δεν "
 "μπαίνει μέσα."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} πιστοποιητικό χρειάζεται προσοχή"
-msgstr[1] "{n} πιστοποιητικά χρειάζονται προσοχή"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -291,10 +224,6 @@ msgid ""
 msgstr ""
 "Εκτελείται ένα αντίγραφο δοκιμής επαναφοράς. Κάντε πρώτα επανεκκίνηση, ώστε ο"
 " υπολογιστής να επιστρέψει στην κανονική έκδοση."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Ένα πιστοποιητικό ασφαλείας έληξε, λήγει μέσα σε 30 ημέρες ή αφαιρέθηκε."
 
 msgid "A slideshow of your own pictures"
 msgstr "Μια παρουσίαση διαφανειών με τις δικές σας εικόνες"
@@ -436,9 +365,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Προστέθηκε από εσάς"
-
-msgid "Added to this computer"
-msgstr "Προστέθηκε σε αυτόν τον υπολογιστή"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -686,10 +612,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Απαιτείται έλεγχος ταυτότητας για την εγκατάσταση του EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr ""
-"Απαιτείται έλεγχος ταυτότητας για να αφαιρέσετε ένα αξιόπιστο πιστοποιητικό"
-
 msgid "Automatic"
 msgstr "Αυτόματο"
 
@@ -813,11 +735,6 @@ msgstr ""
 "μετά από αυτό, απενεργοποιήστε τις Αυτόματες ενημερώσεις στο Wheelhouse και "
 "ενημερώστε το άτομο που σας βοηθά."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Αυτόματες ενημερώσεις, αναίρεση ενημέρωσης, ειδοποιήσεις για υλικολογισμικό "
-"και πιστοποιητικά"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -917,23 +834,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Ακύρωση"
-
-msgid "Certificate"
-msgstr "Πιστοποιητικό"
-
-msgid "Certificate alert"
-msgstr "Ειδοποίηση πιστοποιητικού"
-
-msgid "Certificate alerts"
-msgstr "Ειδοποιήσεις πιστοποιητικών"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Τα πιστοποιητικά είναι ο τρόπος με τον οποίο ο υπολογιστής αναγνωρίζει ότι "
-"ένας ασφαλής ιστότοπος είναι πραγματικός. Εμφανίζεται μια ειδοποίηση όταν ένα"
-" πιστοποιητικό έχει λήξει, λήγει σύντομα ή έχει αφαιρεθεί."
 
 msgid "Change"
 msgstr "Αλλαγή"
@@ -1229,9 +1129,6 @@ msgstr "Συλλογή των λεπτομερειών του προβλήματ
 
 msgid "Colors and wallpaper"
 msgstr "Χρώματα και ταπετσαρία"
-
-msgid "Comes with the system"
-msgstr "Παρέχεται με το σύστημα"
 
 msgid "Coming from Windows"
 msgstr "Έρχομαι από τα Windows"
@@ -1670,14 +1567,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Αφετηρία"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Έληξε στις {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Λήγει στις {date}"
-
 msgid "Fair"
 msgstr "Μέτριος"
 
@@ -1828,15 +1717,6 @@ msgstr ""
 "Για ένα δίκτυο με κωδικό πρόσβασης, ένα μικρό παράθυρο ρωτά στη συνέχεια πού "
 "βρίσκεται: Σπίτι, Εργασία ή Δημόσιος χώρος. Δεν είστε βέβαιοι; Αφήστε την "
 "επιλογή «Δημόσιος χώρος»."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Για ένα πιστοποιητικό που έχει λήξει και είχε προστεθεί σε αυτόν τον "
-"υπολογιστή, προσφέρεται η επιλογή «Αφαίρεση». Τα πιστοποιητικά του ίδιου του "
-"Fedora αντικαθίστανται από ενημερώσεις, οπότε αφήστε τις αυτόματες "
-"ενημερώσεις ενεργοποιημένες."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2504,22 +2384,6 @@ msgstr ""
 "Είναι ενεργοποιημένο. Από την επόμενη επανεκκίνηση, ο δίσκος θα ξεκλειδώνει "
 "αυτόματα."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Το αρχείο του άλλαξε ή περιέχει περισσότερα από ένα πιστοποιητικά, οπότε δεν "
-"αφαιρέθηκε τίποτα. Ενημερώστε το άτομο που σας βοηθά."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Το αρχείο του αφαιρέθηκε, αλλά το «{name}» εξακολουθεί να θεωρείται "
-"αξιόπιστο: έχει προστεθεί και σε άλλο σημείο. Ενημερώστε το άτομο που σας "
-"βοηθά."
-
 msgid "January"
 msgstr "Ιανουάριος"
 
@@ -2850,13 +2714,6 @@ msgstr "Δεν βρέθηκε Wi-Fi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Δεν βρέθηκαν δίκτυα Wi-Fi."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Καμία ειδοποίηση: κανένα πιστοποιητικό ασφαλείας που εμπιστεύεται αυτός ο "
-"υπολογιστής δεν έχει λήξει, δεν λήγει μέσα σε 30 ημέρες ούτε έχει αφαιρεθεί."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Αν δεν υπάρξει απάντηση σε 2 λεπτά: επιστρέφει αυτόματα."
@@ -3220,9 +3077,6 @@ msgstr "Ανοίξτε το Wheelhouse, Μηχανοστάσιο, Δίσκος �
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Ανοίξτε το Wheelhouse, Μηχανοστάσιο, Δίσκος και εκκίνηση. Στην ενότητα «Συνήθεις λύσεις», ενεργοποιήστε αυτήν που ταιριάζει με το πρόβλημα."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Ανοίξτε το Wheelhouse. Όσο ένα πιστοποιητικό χρειάζεται προσοχή, η Επισκόπηση εμφανίζει τις Ειδοποιήσεις πιστοποιητικών στις Γρήγορες διορθώσεις."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "Ανοίξτε το Wheelhouse, Λήψη βοήθειας, Αποθήκευση λεπτομερειών προβλήματος."
@@ -3293,9 +3147,6 @@ msgstr "Άνοιγμα εφαρμογής"
 
 msgid "Open it"
 msgstr "Άνοιγμα"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Άνοιγμα της οθόνης ρυθμίσεων του BIOS του υπολογιστή"
 
 msgid "Open the computer's own settings screen"
 msgstr "Άνοιγμα της οθόνης ρυθμίσεων του υπολογιστή"
@@ -3817,11 +3668,6 @@ msgstr "Αφαίρεση εφαρμογών"
 msgid "Remove Apps is open"
 msgstr "Η λειτουργία «Αφαίρεση εφαρμογών» είναι ανοιχτή"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Αφαίρεση ενός πιστοποιητικού που έχει προστεθεί σε αυτόν τον υπολογιστή από "
-"τη λίστα αξιόπιστων πιστοποιητικών του"
-
 msgid "Remove an app"
 msgstr "Αφαίρεση μιας εφαρμογής"
 
@@ -3830,9 +3676,6 @@ msgstr "Αφαίρεση εφαρμογών"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Αφαίρεση εφαρμογών που έχουν εγκατασταθεί από αρχεία .rpm ή .deb"
-
-msgid "Remove it"
-msgstr "Αφαίρεση"
 
 msgid "Remove media codecs"
 msgstr "Αφαίρεση κωδικοποιητών πολυμέσων"
@@ -3855,9 +3698,6 @@ msgstr "Αφαίρεση στοιχείων που δεν χρειάζεται �
 msgid "Remove {title}?"
 msgstr "Να γίνει αφαίρεση του {title};"
 
-msgid "Removed"
-msgstr "Αφαιρέθηκε"
-
 msgid "Removed. Restart to finish."
 msgstr "Αφαιρέθηκε. Κάντε επανεκκίνηση για να ολοκληρωθεί η διαδικασία."
 
@@ -3868,9 +3708,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Αφαίρεση παλιών αρχείων ενημερώσεων συστήματος και μη χρησιμοποιούμενων "
 "τμημάτων εφαρμογών."
-
-msgid "Removing the certificate."
-msgstr "Αφαίρεση του πιστοποιητικού."
 
 msgid "Removing the test marker."
 msgstr "Αφαίρεση του δείκτη δοκιμής."
@@ -4136,10 +3973,6 @@ msgstr "Η Ασφαλής εκκίνηση είναι ενεργοποιημέν
 msgid "Secure Boot on or off is fine."
 msgstr ""
 "Η Ασφαλής εκκίνηση μπορεί να είναι είτε ενεργοποιημένη είτε απενεργοποιημένη."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Πιστοποιητικά ασφαλείας που έχουν λήξει, λήγουν σύντομα ή έχουν αφαιρεθεί"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Επιλέξτε το και πατήστε Delete. Πηγαίνει στα Απορρίμματα."
@@ -4841,18 +4674,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Η κάμερα ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Το πιστοποιητικό «{name}» είχε προστεθεί σε αυτόν τον υπολογιστή και "
-"αφαιρέθηκε, οπότε δεν είναι πλέον αξιόπιστο. Αν δεν το αφαιρέσατε εσείς, "
-"ενημερώστε το άτομο που σας βοηθά."
-
-msgid "The certificates couldn't be checked."
-msgstr "Δεν ήταν δυνατός ο έλεγχος των πιστοποιητικών."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Η αλλαγή δεν έγινε και δεν έμεινε τίποτα πίσω."
 
@@ -5490,11 +5311,6 @@ msgstr ""
 "Δεν υπάρχει προηγούμενη έκδοση στην οποία μπορείτε να επιστρέψετε, αν η "
 "επαναφορά των ρυθμίσεων δεν λειτουργήσει, οπότε η δοκιμή δεν εκτελείται. "
 "Δοκιμάστε το μετά την επόμενη ενημέρωση."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Αυτά τα πιστοποιητικά ασφαλείας χρειάζονται την προσοχή σας. Επιλέξτε ένα για"
-" να δείτε τι πρέπει να κάνετε."
 
 msgid "They open in Chrome."
 msgstr "Ανοίγουν στο Chrome."
@@ -6333,9 +6149,6 @@ msgstr ""
 "μπορούν να φτάνουν στον υπολογιστή μόλις εγκατασταθεί το EvenKeelOS. Επιλέξτε"
 " «Δημόσιος χώρος» όπου δεν είστε βέβαιοι."
 
-msgid "Where it's from"
-msgstr "Από πού προέρχεται"
-
 msgid "Where things are"
 msgstr "Πού βρίσκονται τα πράγματα"
 
@@ -6440,9 +6253,6 @@ msgstr "Προγράμματα Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Σε στιλ Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Κάτω γραμμή σε στιλ Windows ή η τυπική επάνω γραμμή"
 
 msgid "Wired"
 msgstr "Ενσύρματο"
@@ -7435,20 +7245,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} δευτερόλεπτο μέχρι στιγμής"
 msgstr[1] "{n} δευτερόλεπτα μέχρι στιγμής"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} πιστοποιητικό ασφαλείας έληξε, λήγει μέσα σε 30 ημέρες ή αφαιρέθηκε. "
-"Ανοίξτε το Wheelhouse για να δείτε ποιο."
-msgstr[1] ""
-"{n} πιστοποιητικά ασφαλείας έληξαν, λήγουν μέσα σε 30 ημέρες ή αφαιρέθηκαν. "
-"Ανοίξτε το Wheelhouse για να δείτε ποια."
 
 #, python-brace-format
 msgid ""
@@ -9516,14 +9312,22 @@ msgstr "Ταξινομήστε τις σελίδες του Wheelhouse σε τέ
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Μεγαλύτερο κουμπί έναρξης, πιο καθαρά βήματα, το Wheelhouse αλλάζει μέγεθος αμέσως"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Πιστοποιητικά ασφαλείας που έχουν λήξει, λήγουν εντός 30 ημερών ή έχουν αφαιρεθεί"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "πιστοποιητικό ssl tls https αξιόπιστο εμπιστοσύνη λήξη certificate trust expire"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "Το ONLYOFFICE αντικαθιστά το LibreOffice· προστέθηκαν Κάμερα και Σαρωτής εγγράφων"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Οι Πόροι είναι ενσωματωμένοι (και στο live USB)· αφαιρέθηκε η Παρακολούθηση συστήματος"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Αυτόματες ενημερώσεις, αναίρεση ενημέρωσης και υλικολογισμικό"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Δεν άλλαξε τίποτα, οπότε το τείχος προστασίας έμεινε όπως ήταν: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Οι ειδοποιήσεις πιστοποιητικών αφαιρέθηκαν· οι διακόπτες του τείχους "
+"προστασίας λένε γιατί αποτυγχάνουν"

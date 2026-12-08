@@ -14,6 +14,7 @@ import evenkeel_os_bootopts as bootopts  # noqa: E402
 import evenkeel_os_bootspace as bootspace  # noqa: E402
 import evenkeel_os_guide as guide  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_jobs as jobs  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_letin_page as letin_page  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
@@ -21,8 +22,8 @@ import evenkeel_os_panel_words as panel_words  # noqa: E402
 import evenkeel_os_sharing as sharing  # noqa: E402
 import evenkeel_os_webcam as webcam  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
-from evenkeel_os_dialogs import Dialogs  # noqa: E402
-from evenkeel_os_ui import N_, _, day_text, grown, human, icon_button, ngettext, short_home, user_folder  # noqa: E402
+from evenkeel_os_dialogs import Dialogs, open_file  # noqa: E402
+from evenkeel_os_ui import N_, _, day_text, grown, human, icon_button, ngettext, short_home  # noqa: E402
 from evenkeel_os_packages import zoom  # noqa: E402
 
 APP_ID = "io.github.ctsdownloads.evenkeel-os.Tools"
@@ -129,6 +130,7 @@ class Tool:
     action: str | list
     command: str = ""
     keywords: str = ""
+    key: str = ""         # for a row whose text shows the current state
 
     def matches(self, words):
         text = " ".join([tr(self.title), self.title, tr(self.about), self.about, self.command,
@@ -140,29 +142,21 @@ def tool_list():
     t = [TOOLS]
     p = [PACKAGES]
     return [
-        Tool("overview", N_("Quick fixes"), N_("Undo the last update"),
-             N_("Go back to the version from before the last update"),
-             "edit-undo-symbolic", t + ["undo-update"], "evenkeel-os-tools undo-update", N_("rollback revert")),
-        Tool("overview", N_("Quick fixes"), N_("Free up disk space"), N_("Remove things the computer no longer needs"),
-             "user-trash-symbolic", t + ["free-space"], "evenkeel-os-tools free-space", N_("clean storage")),
-        Tool("overview", N_("Quick fixes"), N_("Save problem details"),
-             N_("A file of recent errors to email to your helper"),
-             "document-save-symbolic", t + ["problem-details"], "evenkeel-os-tools problem-details",
-             N_("logs report error")),
-        Tool("overview", N_("Quick fixes"), N_("Certificate alerts"),
-             N_("Security certificates that expired, expire within 30 days or were removed"), "security-high-symbolic",
-             t + ["certificates"], "evenkeel-os-tools certificates", N_("certificate ssl tls https trust expire")),
-        Tool("overview", N_("Getting started"), N_("Setup checklist"),
-             N_("Media codecs, disk unlock, getting apps and Webcam Control, one at a time"),
-             "checkbox-checked-symbolic", t + ["setup"], "evenkeel-os-tools setup", N_("first start")),
+        Tool("overview", N_("Quick fixes"), *jobs.JOBS["undo-update"], "edit-undo-symbolic", t + ["undo-update"],
+             "evenkeel-os-tools undo-update", N_("rollback revert")),
+        Tool("overview", N_("Quick fixes"), *jobs.JOBS["free-space"], "user-trash-symbolic", t + ["free-space"],
+             "evenkeel-os-tools free-space", N_("clean storage")),
+        Tool("overview", N_("Quick fixes"), *jobs.JOBS["problem-details"], "document-save-symbolic",
+             t + ["problem-details"], "evenkeel-os-tools problem-details", N_("logs report error")),
+        Tool("overview", N_("Getting started"), *jobs.JOBS["setup"], "checkbox-checked-symbolic", t + ["setup"],
+             "evenkeel-os-tools setup", N_("first start")),
         Tool("updates", N_("Updating"), N_("System Update"), N_("Update the system, apps, app boxes and Homebrew now"),
              "software-update-available-symbolic", ["/usr/bin/evenkeel-os-update"], "evenkeel-os-update",
              N_("upgrade uupd")),
-        Tool("updates", N_("Updating"), N_("Automatic updates"), N_("Turn them on or off"), "alarm-symbolic",
-             t + ["updates"], "evenkeel-os-tools updates", N_("pause resume")),
-        Tool("updates", N_("Updating"), N_("Update firmware"),
-             N_("Updates for the computer's own parts, like the BIOS"),
-             "preferences-system-symbolic", t + ["firmware"], "evenkeel-os-tools firmware", N_("fwupd uefi")),
+        Tool("updates", N_("Updating"), *jobs.JOBS["updates"], "alarm-symbolic", t + ["updates"],
+             "evenkeel-os-tools updates", N_("pause resume"), key="updates"),
+        Tool("updates", N_("Updating"), *jobs.JOBS["firmware"], "preferences-system-symbolic", t + ["firmware"],
+             "evenkeel-os-tools firmware", N_("fwupd uefi")),
         Tool("safety", N_("If something went wrong"), N_("Undo the last update"),
              N_("Go back to the version from before the last update. Automatic updates then pause for 3 days."),
              "edit-undo-symbolic", t + ["undo-update"], "evenkeel-os-tools undo-update", N_("rollback revert")),
@@ -186,14 +180,13 @@ def tool_list():
              N_("h264 video audio")),
         Tool("apps", N_("Fixes and extras"), N_("Remove media codecs"), N_("Take the extra formats out again"),
              "edit-delete-symbolic", "codecs-remove", "evenkeel-os-codecs remove", N_("uninstall h264")),
-        Tool("apps", N_("More ways to get apps"), N_("Get a VPN"),
-             N_("Mullvad, Proton, IVPN or NordVPN, kept up to date"),
-             "network-vpn-symbolic", p + ["vpn"], "evenkeel-os-packages vpn", N_("mullvad proton ivpn nordvpn")),
+        Tool("apps", N_("More ways to get apps"), *jobs.JOBS["vpn"], "network-vpn-symbolic", p + ["vpn"],
+             "evenkeel-os-packages vpn", N_("mullvad proton ivpn nordvpn")),
         Tool("apps", N_("More ways to get apps"), N_("Windows programs"),
              N_("Pick an .exe or .msi to get its Linux version"),
              "application-x-executable-symbolic", "windows", "evenkeel-os-packages windows FILE", N_("exe msi")),
         Tool("apps", N_("More ways to get apps"), N_("Zoom meetings"), "", "camera-video-symbolic", "zoom", "",
-             N_("chrome")),
+             N_("chrome"), key="zoom"),
         Tool("apps", N_("Meetings in the browser"), N_("Webcam Control"),
              N_("Your camera's size, frame rate, light, color and framing, in Brave and Chrome"),
              "camera-video-symbolic", "webcam",
@@ -220,21 +213,17 @@ def tool_list():
              N_("samba smb share sharing windows mac network folder files nas")),
         Tool("disk", N_("Disk space"), N_("Free up disk space"), N_("Remove old system versions and unused app parts"),
              "user-trash-symbolic", t + ["free-space"], "evenkeel-os-tools free-space", N_("clean storage")),
-        Tool("disk", N_("Starting the computer"), N_("Unlock disk automatically"),
-             N_("Skip the disk password at startup. Uses the computer's security chip."), "channel-secure-symbolic",
-             t + ["disk-unlock"], "evenkeel-os-tools disk-unlock", N_("tpm luks encryption")),
+        Tool("disk", N_("Starting the computer"), *jobs.JOBS["disk-unlock"], "channel-secure-symbolic",
+             t + ["disk-unlock"], "evenkeel-os-tools disk-unlock", N_("tpm luks encryption"), key="disk-unlock"),
         Tool("disk", N_("Boot options"), N_("Boot options"),
              N_("Fixes for screen flicker and drive freezes, or your own kernel settings"),
              "preferences-other-symbolic",
              "bootopts", "pkexec /usr/libexec/evenkeel-os-boot-options set SETTING... (the full list)",
              N_("kernel arguments karg kargs grub flicker psr panel replay amdgpu i915 xe nvme freeze")),
-        Tool("disk", N_("Starting the computer"), N_("Restart into BIOS settings"),
-             N_("Open the computer's own settings screen"),
-             "system-reboot-symbolic", t + ["bios"], "evenkeel-os-tools bios", N_("uefi firmware setup")),
-        Tool("yours", N_("Desktop layout"), N_("Desktop layout"),
-             N_("Standard top bar, or Windows-style bottom bar and start menu"),
-             "view-grid-symbolic", "layout", "evenkeel-os-layout windows (or current)",
-             N_("taskbar start menu windows-style dock top bar")),
+        Tool("disk", N_("Starting the computer"), *jobs.JOBS["bios"], "system-reboot-symbolic", t + ["bios"],
+             "evenkeel-os-tools bios", N_("uefi firmware setup")),
+        Tool("yours", N_("Desktop layout"), *jobs.JOBS["layout"], "view-grid-symbolic", "layout",
+             "evenkeel-os-layout windows (or current)", N_("taskbar start menu windows-style dock top bar")),
         Tool("yours", N_("Colors and wallpaper"), N_("Accent color and wallpaper"),
              N_("Teal to start. Folder icons follow whatever color you pick."), "applications-graphics-symbolic",
              ["gnome-control-center", "background"], "", N_("theme folder appearance background")),
@@ -260,13 +249,10 @@ def tool_list():
         Tool("help", N_("Something not right?"), N_("Save problem details"),
              N_("Makes one file of recent errors. Email it to your helper."), "document-save-symbolic",
              t + ["problem-details"], "evenkeel-os-tools problem-details", N_("logs report error")),
-        Tool("safety", N_("Check that it can't break"), N_("Test automatic rollback"),
-             N_("Check that the computer goes back by itself when a new version won't start, and puts back deleted "
-                "settings"), "view-refresh-symbolic", t + ["test-rollback"], "evenkeel-os-tools test-rollback",
-             N_("greenboot repair settings")),
-        Tool("safety", N_("Check that it can't break"), N_("Test warning messages"),
-             N_("See the warnings for full firmware storage, a full startup partition and disk unlock"),
-             "dialog-warning-symbolic", t + ["test-messages"], "evenkeel-os-tools test-messages",
+        Tool("safety", N_("Check that it can't break"), *jobs.JOBS["test-rollback"], "view-refresh-symbolic",
+             t + ["test-rollback"], "evenkeel-os-tools test-rollback", N_("greenboot repair settings")),
+        Tool("safety", N_("Check that it can't break"), *jobs.JOBS["test-messages"], "dialog-warning-symbolic",
+             t + ["test-messages"], "evenkeel-os-tools test-messages",
              N_("firmware efivarfs nvram secure boot boot partition tpm")),
     ]
 
@@ -280,7 +266,7 @@ class Window(Adw.ApplicationWindow):
         self.text_size.connect("changed::text-scaling-factor", lambda *_args: self.fit_to_text())
         self.tools = tool_list()
         self.toasts = Adw.ToastOverlay()
-        self.subtitles = {}          # Tool -> its row, for rows whose text shows the current state
+        self.subtitles = {}          # a Tool's key -> its rows, for rows whose text shows the current state
         self.current = None          # the tool running now: one at a time, its windows on the "tool" page
         self.current_argv = None
         self.before = "overview"     # the page to go back to from the tool page
@@ -290,7 +276,6 @@ class Window(Adw.ApplicationWindow):
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         for key, _name, _icon in PAGES:
             self.stack.add_named(self.page(key), key)
-        self.set_shown(N_("Certificate alerts"), False)         # on Overview only while a certificate needs attention
         self.results = Adw.PreferencesGroup()
         search_page = Adw.PreferencesPage()
         search_page.add(self.results)
@@ -427,8 +412,8 @@ class Window(Adw.ApplicationWindow):
         r.add_prefix(Gtk.Image.new_from_icon_name(tool.icon))
         r.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
         r.connect("activated", lambda *_args: self.activate_tool(tool))
-        if not where:
-            self.subtitles.setdefault(tool.title, []).append(r)
+        if tool.key and not where:
+            self.subtitles.setdefault(tool.key, []).append(r)
         return r
 
     def overview_banner(self):
@@ -601,8 +586,8 @@ class Window(Adw.ApplicationWindow):
         """Which place the network you're on is, every saved network's place, and what each place lets in."""
         box, self.net_title, self.net_sub = banner("security-high-symbolic", _("Checking the network…"))
         self.net_fix = Gtk.Button(label=_("Fix"), valign=Gtk.Align.CENTER, css_classes=["pill"], visible=False)
-        self.net_fix.connect("clicked", lambda *_args: self.admin(["firewall", "default"],
-                                                                  _("New networks are a Public place now.")))
+        self.net_fix.connect("clicked", lambda *_args: self.admin_reply(["firewall", "default"],
+                                                                        _("New networks are a Public place now.")))
         box.append(self.net_fix)
         self.net_banner = box
         g = Adw.PreferencesGroup()
@@ -703,17 +688,8 @@ class Window(Adw.ApplicationWindow):
 
     def on_net_switch(self, row, _param, service):
         if not self.net_updating:
-            self.admin(["firewall", service, "on" if row.get_active() else "off"],
-                       (_("{name}: on.") if row.get_active() else _("{name}: off.")).format(name=row.get_title()))
-
-    def admin(self, args, done_text):
-        """A firewall change as administrator (asks for the password); the page shows what really happened."""
-        def done(rc):
-            self.toast(done_text if rc == 0 else _("Nothing changed."))
-            self.refresh()
-        if not spawn(ADMIN + args, done):
-            self.toast(_("Nothing changed."))
-            self.refresh()
+            self.admin_reply(["firewall", service, "on" if row.get_active() else "off"],
+                             (_("{name}: on.") if row.get_active() else _("{name}: off.")).format(name=row.get_title()))
 
     def sharing_page(self, page):
         """Whether sharing is on and working here, the sharing password, and the folders shared."""
@@ -1164,7 +1140,6 @@ class Window(Adw.ApplicationWindow):
         state["staged"] = next((d for d in ds if d.get("staged")), None)
         booted = next((d for d in ds if d.get("booted")), None)
         state["since"] = self.t.when(booted) if booted else ""
-        state["certs"] = len(self.t.cert_alerts() or [])
         state["boot_low"] = bool(bootspace.boot_low())
         GLib.idle_add(self.show_state, state)
 
@@ -1181,12 +1156,6 @@ class Window(Adw.ApplicationWindow):
             title, sub, button, warn = (_("Automatic updates are off"),
                                         _("Nothing updates until you run System Update."), ("updates", N_("Turn on")),
                                         True)
-        elif s["certs"]:
-            n = s["certs"]
-            title, sub, button, warn = (ngettext("A certificate needs attention", "{n} certificates need attention",
-                                                 n).format(n=n),
-                                        _("A security certificate expired, expires within 30 days, or was removed."),
-                                        ("certificates", N_("Details")), True)
         elif s["boot_low"]:
             title, sub, button, warn = (_("The startup partition is nearly full"),
                                         _("It has less room than one new version needs."),
@@ -1205,28 +1174,23 @@ class Window(Adw.ApplicationWindow):
         if warn:
             self.banner.add_css_class("ek-warn")
         self.banner_button.set_visible(True)
-        self.set_shown(N_("Certificate alerts"), bool(s["certs"]))
         d, mb = s["disk"], 1_000_000
         self.disk_row.set_title(_("{size} free").format(size=human(d.free // mb)))
         self.disk_row.set_subtitle(_("{used} of {total} used").format(used=human(d.used // mb),
                                                                       total=human(d.total // mb)))
         self.disk_bar.set_value(d.used / d.total if d.total else 0)
-        self.set_subtitle(N_("Automatic updates"), _("On. Turn them on or off.") if s["on"] and not s["paused"] else
-                          _("Paused. Turn them on or off.") if s["paused"] else _("Off. Turn them on or off."))
-        self.set_subtitle(N_("Unlock disk automatically"), _("On. Skip the disk password at startup.") if s["unlock"]
-                          else _("Off. Skip the disk password at startup."))
+        self.show_status("updates", _("On. Turn them on or off.") if s["on"] and not s["paused"] else
+                         _("Paused. Turn them on or off.") if s["paused"] else _("Off. Turn them on or off."))
+        self.show_status("disk-unlock", _("On. Skip the disk password at startup.") if s["unlock"]
+                         else _("Off. Skip the disk password at startup."))
         self.usual = s["usual"]
-        self.set_subtitle(N_("Zoom meetings"), _("They open in Chrome.") if s["chrome"] else
-                          _("They open in your usual browser. Choose to be asked about Chrome again.") if s["usual"]
-                          else _("The first meeting asks whether to install Chrome or use your usual browser."))
+        self.show_status("zoom", _("They open in Chrome.") if s["chrome"] else
+                         _("They open in your usual browser. Choose to be asked about Chrome again.") if s["usual"]
+                         else _("The first meeting asks whether to install Chrome or use your usual browser."))
         return False
 
-    def set_shown(self, title, shown):
-        for r in self.subtitles.get(title, []):
-            r.set_visible(shown)
-
-    def set_subtitle(self, title, text):
-        for r in self.subtitles.get(title, []):
+    def show_status(self, key, text):
+        for r in self.subtitles.get(key, []):
             r.set_subtitle(text)
 
     def activate_tool(self, tool):
@@ -1340,8 +1304,6 @@ class Window(Adw.ApplicationWindow):
             restart_now()
         elif action == "updates":
             self.run_tool(N_("Automatic updates"), [TOOLS, "updates"])
-        elif action == "certificates":
-            self.run_tool(N_("Certificate alerts"), [TOOLS, "certificates"])
         elif action == "boot-space":
             self.run_tool(N_("Startup partition"), [TOOLS, "boot-space"])
         else:
@@ -1405,23 +1367,11 @@ class Window(Adw.ApplicationWindow):
         return bool(files)
 
     def pick_windows_file(self):
-        f = Gtk.FileFilter(name=_("Windows programs (.exe, .msi)"))
-        for pattern in ("*.exe", "*.msi", "*.EXE", "*.MSI"):
-            f.add_pattern(pattern)
-        filters = Gio.ListStore.new(Gtk.FileFilter)
-        filters.append(f)
-        downloads = user_folder("DOWNLOAD")
-        dialog = Gtk.FileDialog(title=_("Pick a Windows program"), filters=filters, default_filter=f)
-        if downloads.is_dir():
-            dialog.set_initial_folder(Gio.File.new_for_path(str(downloads)))
-
-        def picked(d, result):
-            try:
-                path = d.open_finish(result).get_path()
-            except GLib.Error:
-                return
-            self.run_tool(N_("Windows programs"), [PACKAGES, "windows", path])
-        dialog.open(self, None, picked)
+        def picked(path):
+            if path is not None:
+                self.run_tool(N_("Windows programs"), [PACKAGES, "windows", path])
+        open_file(self, _("Pick a Windows program"),
+                  (_("Windows programs (.exe, .msi)"), ["*.exe", "*.msi", "*.EXE", "*.MSI"]), picked)
 
     def zoom_choice(self):
         if not self.usual:

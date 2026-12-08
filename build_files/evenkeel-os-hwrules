@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
-from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, usage, write_file  # noqa: E402
+from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, require_root, usage, write_file  # noqa: E402
 
 RULES = Path("/etc/udev/rules.d")
 MAX_RULE_BYTES = 64 * 1024
@@ -164,8 +164,7 @@ def remove(pkg):
 
 
 def main(argv):
-    if os.geteuid() != 0:
-        fail("This helper runs through polkit (pkexec).")
+    require_root()
     match argv[1:]:
         case ["add", pkg, *files] if files and PACKAGE_NAME.fullmatch(pkg):
             add(pkg, files)

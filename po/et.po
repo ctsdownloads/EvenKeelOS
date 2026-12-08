@@ -49,66 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       lisa VPN selle ettevõtte enda allalaadimisallikast (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME puudub: vali üks)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" on Fedora-ga kaasas. Usaldusnimekiri koostatakse igal käivitusel "
-"uuesti Fedora kehtiva nimekirja põhjal, nii et uuendus asendab selle või "
-"jätab välja; hoia automaatsed uuendused sisse lülitatud. Kui see teade jääb "
-"alles ka pärast uuendamist ja taaskäivitamist, anna sellest oma abistajale "
-"teada."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" on aegunud, kuid selle failis ({file}) on {n} sertifikaat ja faili"
-" eemaldamine eemaldaks need kõik, ka korras olevad. Anna sellest oma "
-"abistajale teada."
-msgstr[1] ""
-"\"{name}\" on aegunud, kuid selle failis ({file}) on {n} sertifikaati ja "
-"faili eemaldamine eemaldaks need kõik, ka korras olevad. Anna sellest oma "
-"abistajale teada."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" on aegunud. See lisati viisil, mida Wheelhouse ei saa eemaldada; "
-"anna sellest oma abistajale teada."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" on eemaldatud ja seda ei peeta enam usaldusväärseks."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" lisati sellesse arvutisse ja aegus {date}. Aegunud sertifikaati ei"
-" tohiks usaldada. Eemalda see, kui sa seda enam ei vaja; kui vajad, küsi "
-"selle andjalt uut. Selle eemaldamiseks on vaja sinu parooli."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" lisati sellesse arvutisse ja see aegub {date}. Küsi enne seda "
-"kuupäeva uut sertifikaati sellelt, kes sulle vana andis."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d. %B"
@@ -187,12 +127,6 @@ msgstr "Leiti uuemat tüüpi sülearvuti sisseehitatud kaamera."
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Kohvik, hotell, lennujaam või mis tahes muu koht. Mitte miski ei pääse sisse."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} sertifikaat vajab tähelepanu"
-msgstr[1] "{n} sertifikaati vajab tähelepanu"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -281,9 +215,6 @@ msgid ""
 msgstr ""
 "Käimas on tagasipööramise testkoopia. Taaskäivita kõigepealt arvuti, et see "
 "läheks tagasi tavalisele versioonile."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr "Turvasertifikaat on aegunud, aegub 30 päeva jooksul või on eemaldatud."
 
 msgid "A slideshow of your own pictures"
 msgstr "Slaidiesitus sinu enda piltidest"
@@ -418,9 +349,6 @@ msgstr "Lisa, lülita sisse või eemalda VPN või rakenduse taustateenus"
 
 msgid "Added by you"
 msgstr "Sinu lisatud"
-
-msgid "Added to this computer"
-msgstr "Sellele arvutile lisatud"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Printeri ja tootja pakutavate printeridraiverite failide lisamine"
@@ -650,9 +578,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS-i paigaldamiseks on vajalik autentimine"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Usaldatud sertifikaadi eemaldamiseks on vajalik autentimine"
-
 msgid "Automatic"
 msgstr "Automaatne"
 
@@ -774,11 +699,6 @@ msgstr ""
 "tagasi ei tuleks. Kui probleem pärast seda naaseb, lülita Wheelhouse'is "
 "automaatsed uuendused välja ja anna sellest oma abistajale teada."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automaatsed uuendused, uuenduse tagasivõtmine, püsivara- ja "
-"sertifikaadihoiatused"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -874,22 +794,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Loobu"
-
-msgid "Certificate"
-msgstr "Sertifikaat"
-
-msgid "Certificate alert"
-msgstr "Sertifikaadi hoiatus"
-
-msgid "Certificate alerts"
-msgstr "Sertifikaatide hoiatused"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Sertifikaatide abil teab arvuti, et turvaline veebisait on ehtne. Hoiatus "
-"kuvatakse, kui sertifikaat on aegunud, aegub peagi või on eemaldatud."
 
 msgid "Change"
 msgstr "Muuda"
@@ -1169,9 +1073,6 @@ msgstr "Probleemi üksikasjade kogumine."
 
 msgid "Colors and wallpaper"
 msgstr "Värvid ja taustapilt"
-
-msgid "Comes with the system"
-msgstr "Tuleb süsteemiga kaasa"
 
 msgid "Coming from Windows"
 msgstr "Windowsist tulijale"
@@ -1599,14 +1500,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Varasem kogemus"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Aegunud {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Aegub {date}"
-
 msgid "Fair"
 msgstr "Rahuldav"
 
@@ -1756,14 +1649,6 @@ msgid ""
 msgstr ""
 "Parooliga võrgu puhul küsib väike aken siis, kus see on: Kodu, Töö või Avalik"
 " koht. Pole kindel? Jäta „Avalik koht“."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Kui sellesse arvutisse lisatud sertifikaat on aegunud, pakutakse valikut "
-"„Eemalda see“. Fedora enda sertifikaadid asendatakse uuendustega, seega hoia "
-"automaatsed uuendused sees."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2412,21 +2297,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "See on sees. Alates järgmisest taaskäivitusest avaneb ketas ise lukust."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Selle faili sisu on muutunud või see sisaldab rohkem kui ühte sertifikaati, "
-"mistõttu ei eemaldatud midagi. Anna sellest oma abistajale teada."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Selle fail on eemaldatud, kuid „{name}“ on endiselt usaldatud: see lisati ka "
-"mujale. Anna sellest oma abistajale teada."
-
 msgid "January"
 msgstr "jaanuar"
 
@@ -2744,13 +2614,6 @@ msgstr "Wi-Fi-t ei leitud."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi-võrke ei leitud."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Hoiatusi pole: ükski turvasertifikaat, mida see arvuti usaldab, ei ole "
-"aegunud, ei aegu 30 päeva jooksul ega ole eemaldatud."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Kui 2 minuti jooksul vastust ei tule, läheb see ise tagasi."
@@ -3093,9 +2956,6 @@ msgstr "Ava Wheelhouse, Masinaruum, Ketas ja käivitus. Riba näitab, kui palju 
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Ava Wheelhouse, Masinaruum, Ketas ja käivitus. Jaotises Levinud lahendused lülita sisse see, mis probleemile vastab."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Ava Wheelhouse. Kuni mõni sertifikaat vajab tähelepanu, kuvab Ülevaade jaotises Kiirparandused kirjed Sertifikaatide hoiatused."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Ava Wheelhouse, Küsi abi, Salvesta probleemi üksikasjad."
 
@@ -3163,9 +3023,6 @@ msgstr "Ava rakendus"
 
 msgid "Open it"
 msgstr "Ava see"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Ava arvuti BIOS-i sätete kuva"
 
 msgid "Open the computer's own settings screen"
 msgstr "Ava arvuti enda sätete kuva"
@@ -3663,11 +3520,6 @@ msgstr "Eemalda rakendused"
 msgid "Remove Apps is open"
 msgstr "„Eemalda rakendused“ on avatud"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Eemalda sellesse arvutisse lisatud sertifikaat usaldatud sertifikaatide "
-"loendist"
-
 msgid "Remove an app"
 msgstr "Eemalda rakendus"
 
@@ -3676,9 +3528,6 @@ msgstr "Eemalda rakendused"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Eemalda .rpm- või .deb-failidest paigaldatud rakendused"
-
-msgid "Remove it"
-msgstr "Eemalda see"
 
 msgid "Remove media codecs"
 msgstr "Eemalda meediakodekid"
@@ -3699,9 +3548,6 @@ msgstr "Eemalda asjad, mida arvuti enam ei vaja"
 msgid "Remove {title}?"
 msgstr "Kas eemaldada {title}?"
 
-msgid "Removed"
-msgstr "Eemaldatud"
-
 msgid "Removed. Restart to finish."
 msgstr "Eemaldatud. Lõpetamiseks taaskäivita."
 
@@ -3711,9 +3557,6 @@ msgstr "Vanade käsureatööriistade allalaadimiste eemaldamine."
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Vanade süsteemiuuenduse failide ja kasutamata rakenduseosade eemaldamine."
-
-msgid "Removing the certificate."
-msgstr "Sertifikaadi eemaldamine."
 
 msgid "Removing the test marker."
 msgstr "Testimärgise eemaldamine."
@@ -3966,9 +3809,6 @@ msgstr "Turvaline käivitus on sisse lülitatud."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Turvaline käivitus võib olla nii sees kui ka väljas."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "Turvasertifikaadid, mis on aegunud, aeguvad varsti või on eemaldatud"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Vali see ja vajuta Delete. See läheb prügikasti."
@@ -4636,18 +4476,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kaamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Sertifikaat „{name}“ lisati sellesse arvutisse ja on eemaldatud, nii et seda "
-"enam ei usaldata. Kui sina seda ei eemaldanud, anna sellest oma abistajale "
-"teada."
-
-msgid "The certificates couldn't be checked."
-msgstr "Sertifikaate ei saanud kontrollida."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Muudatust ei tehtud ja midagi ei jäänud alles."
 
@@ -5254,10 +5082,6 @@ msgid ""
 msgstr ""
 "Puudub varasem versioon, millele naasta, kui sätete taastamine ei toimi, "
 "seega testi ei käivitata. Proovi seda pärast järgmist uuendust."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Need turvasertifikaadid vajavad tähelepanu. Vali üks, et näha, mida teha."
 
 msgid "They open in Chrome."
 msgstr "Need avanevad Chrome'is."
@@ -6049,9 +5873,6 @@ msgstr ""
 "pääsevad, kui EvenKeelOS on paigaldatud. Vali „Avalik koht“ kõikjal, kus sa "
 "pole kindel."
 
-msgid "Where it's from"
-msgstr "Kust see pärit on"
-
 msgid "Where things are"
 msgstr "Kus asjad on"
 
@@ -6154,9 +5975,6 @@ msgstr "Windowsi programmid (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windowsi stiilis"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windowsi stiilis alumine riba või standardne ülemine riba"
 
 msgid "Wired"
 msgstr "Juhtmega"
@@ -7126,20 +6944,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "seni {n} sekund"
 msgstr[1] "seni {n} sekundit"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} turvasertifikaat on aegunud, aegub 30 päeva jooksul või on eemaldatud. "
-"Ava Wheelhouse, et näha, millised need on."
-msgstr[1] ""
-"{n} turvasertifikaati on aegunud, aegub 30 päeva jooksul või on eemaldatud. "
-"Ava Wheelhouse, et näha, millised need on."
 
 #, python-brace-format
 msgid ""
@@ -9189,14 +8993,21 @@ msgstr "Jaga Wheelhouse'i lehed nelja jaotisse"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Suurem Start-nupp, selgemad sammud, Wheelhouse muudab suurust kohe"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Turvasertifikaadid, mis on aegunud, aeguvad 30 päeva jooksul või on eemaldatud"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "sertifikaat ssl tls https usaldus aegumine certificate trust expire"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE asendab LibreOffice'i; lisatud Kaamera ja Dokumendiskanner"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources on sisse ehitatud (ka live USB-l); Süsteemijälgija eemaldatud"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Automaatsed uuendused, uuenduse tagasivõtmine ja püsivara"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Midagi ei muutunud, nii et tulemüür jäi samaks: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Sertifikaatide hoiatused eemaldatud; tulemüüri lülitid ütlevad, miks need "
+"ebaõnnestuvad"

@@ -5,12 +5,12 @@ import types
 import pytest
 
 import evenkeel_os_health as health
+import evenkeel_os_jobs
 import evenkeel_os_ui
 from fake_screen import Screen
 
 tools = evenkeel_os_ui.load_program("/usr/bin/evenkeel-os-tools", "tools")
 TITLE = "Window title"
-CERT_REMOVE = "/usr/libexec/evenkeel-os-cert-remove"
 USAGE_SHOWN = 2
 REOPENED_WINDOWS = 4
 ASKED_AGAIN_WINDOWS = 3
@@ -803,144 +803,6 @@ def test_the_boot_options_wording():
     assert "Recommended: Go back now. The computer restarts with the boot options you had before." in last[0]
 
 
-# certificate alerts
-
-def alert(kind, **fields):
-    return {"name": "Old CA", "kind": kind, "ends": "2026-01-02T00:00:00+00:00", "added": True, "file": "old.pem",
-            "fingerprint": "ff00", **fields}
-
-
-def test_certificates_say_when_they_cannot_be_checked(screen, monkeypatch):
-    monkeypatch.setattr(tools, "cert_alerts", lambda: None)
-    assert tools.certificates() == 1
-    assert screen.said == [("warning", "The certificates couldn't be checked.", "Certificate alerts")]
-
-
-def test_certificates_say_when_there_are_no_alerts(screen, monkeypatch):
-    monkeypatch.setattr(tools, "cert_alerts", list)
-    assert tools.certificates() == 0
-    assert screen.said[0][0] == "info"
-    assert screen.said[0][1].startswith("No alerts: no security certificate this computer trusts has expired")
-
-
-def test_certificates_list_each_alert_and_stop_when_none_is_picked(screen, monkeypatch):
-    alerts = [alert("expired"), alert("expiring", added=False), alert("removed", name="Gone")]
-    monkeypatch.setattr(tools, "cert_alerts", lambda: alerts)
-    screen.picks = [None]
-    assert tools.certificates() == 0
-    text, columns, rows, size = screen.picked[0]
-    assert columns == ["Certificate", "Problem", "Where it's from"]
-    assert rows == [("Old CA", "Expired 2026-01-02", "Added to this computer"),
-                    ("Old CA", "Expires 2026-01-02", "Comes with the system"),
-                    ("Gone", "Removed", "Added to this computer")]
-    assert size == tools.CERT_LIST_SIZE
-
-
-def test_certificates_explain_the_one_picked(screen, monkeypatch):
-    alerts = [alert("expired"), alert("removed")]
-    monkeypatch.setattr(tools, "cert_alerts", lambda: alerts)
-    monkeypatch.setattr(tools, "explain_certificate", lambda picked, w: (picked["kind"], w))
-    screen.picks = [1]
-    assert tools.certificates() == ("removed", "Certificate alerts")
-
-
-def test_a_removed_certificate_is_explained_and_its_alert_dropped(screen, commands):
-    commands.answer(tools.CERTS, "seen")
-    assert tools.explain_certificate(alert("removed"), "w") == 0
-    assert screen.said[0][0] == "warning"
-    assert screen.said[0][1].startswith('The certificate "Old CA" was added to this computer and has been removed')
-    assert commands.ran == [[tools.CERTS, "seen", "ff00"]]
-
-
-def test_an_expired_certificate_that_can_be_removed_goes_on_to_removing_it(screen, monkeypatch):
-    monkeypatch.setattr(tools, "remove_expired_certificate", lambda found, w: ("removing", found["file"], w))
-    assert tools.explain_certificate(alert("expired"), "w") == ("removing", "old.pem", "w")
-    assert screen.said == []
-
-
-def test_a_warning_for_any_other_alert_drops_nothing(screen, commands):
-    assert tools.explain_certificate(alert("expiring"), "w") == 0
-    assert screen.said[0][1] == ('"Old CA" was added to this computer and expires on 2026-01-02. Ask whoever gave it '
-                                 'to you for a new one before then.')
-    assert commands.ran == []
-
-
-@pytest.mark.parametrize(("fields", "start"), [
-    ({"kind": "removed"}, 'The certificate "Old CA" was added'),
-    ({"kind": "expired", "added": False}, '"Old CA" comes with Fedora. The trusted list is rebuilt'),
-    ({"kind": "expiring"}, '"Old CA" was added to this computer and expires on 2026-01-02.'),
-    ({"kind": "expired", "file": ""}, '"Old CA" has expired. It was added in a way Wheelhouse can\'t remove'),
-    ({"kind": "expired", "file": "bad/name.pem"}, '"Old CA" has expired. It was added in a way'),
-    ({"kind": "expired", "in_file": 1, "file": "old.pem"}, None),
-])
-def test_the_warning_depends_on_the_alert(fields, start):
-    warning = tools.certificate_warning(alert(**fields))
-    assert (warning is None) if start is None else warning.startswith(start)
-
-
-def test_the_warning_for_a_file_with_several_certificates_counts_them():
-    warning = tools.certificate_warning(alert("expired", in_file=3))
-    assert warning == ('"Old CA" has expired, but its file (old.pem) holds 3 certificates, and removing it would '
-                       'remove them all, the good ones too. Tell your helper.')
-
-
-def test_marking_an_alert_seen_runs_the_check_with_its_fingerprint(commands):
-    commands.answer(tools.CERTS, "seen")
-    tools.mark_alert_seen("ab12")
-    assert commands.ran == [[tools.CERTS, "seen", "ab12"]]
-
-
-def removal(screen, commands, trusted_code, monkeypatch):
-    """Remove an expired certificate the person agreed to remove, with the check afterwards answering trusted_code."""
-    monkeypatch.setattr(tools, "cert_alerts", list)
-    commands.answer(tools.CERTS, "seen")
-    commands.answer(tools.CERTS, "trusted", returncode=trusted_code)
-    screen.answers = ["ok"]
-    return tools.remove_expired_certificate(alert("expired"), "w")
-
-
-def test_removing_an_expired_certificate(screen, commands, monkeypatch):
-    assert removal(screen, commands, 1, monkeypatch) == 0
-    assert screen.jobs == [("Removing the certificate.", ["pkexec", CERT_REMOVE, "old.pem", "ff00"], None, "w")]
-    assert screen.said == [("info", '"Old CA" is removed and no longer trusted.', "w")]
-    assert commands.ran == [[tools.CERTS, "seen", "ff00"], [tools.CERTS, "trusted", "ff00"]]
-
-
-def test_a_certificate_that_is_still_trusted_after_removal_says_so(screen, commands, monkeypatch):
-    assert removal(screen, commands, 0, monkeypatch) == 1
-    assert screen.said[0][1].startswith('Its file is removed, but "Old CA" is still trusted')
-
-
-def test_certificates_that_cannot_be_checked_after_removal_say_so(screen, commands, monkeypatch):
-    assert removal(screen, commands, tools.CERTS_UNCHECKED, monkeypatch) == 1
-    assert screen.said == [("warning", "The certificates couldn't be checked.", "w")]
-
-
-def test_removing_a_certificate_can_be_declined(screen):
-    screen.answers = [None]
-    assert tools.remove_expired_certificate(alert("expired"), "w") == 0
-    assert screen.asked[0][1:] == ("Remove it", "Keep it", None, "w")
-    assert screen.jobs == []
-
-
-def test_a_removal_that_fails_says_why(screen):
-    screen.answers = ["ok", "ok"]
-    screen.codes = [tools.CERT_FILE_CHANGED, 126]
-    assert tools.remove_expired_certificate(alert("expired"), "w") == 1
-    assert tools.remove_expired_certificate(alert("expired"), "w") == 1
-    assert screen.said == [
-        ("warning", "Its file changed or holds more than one certificate, so nothing was removed. Tell your "
-         "helper.", "w"),
-        ("warning", "The administrator password wasn't given, so nothing was changed.", "w")]
-
-
-def test_a_removal_that_fails_in_another_way_points_to_the_log(screen):
-    screen.answers = ["ok"]
-    screen.codes = [1]
-    assert tools.remove_expired_certificate(alert("expired"), "w") == 1
-    assert screen.said[0][1] == f"It didn't work.\n\nThe details are in {tools.LOG}"
-
-
 # the command line
 
 @pytest.fixture
@@ -1345,3 +1207,18 @@ def test_the_startup_partition_command_is_known(monkeypatch):
     monkeypatch.setattr(tools, "boot_space", lambda: "boot space ran")
     monkeypatch.setattr(tools, "UNLISTED_TOOLS", [("boot-space", "Startup partition", "", tools.boot_space)])
     assert tools.run_command(["boot-space"]) == "boot space ran"
+
+
+def test_the_tools_list_takes_each_jobs_name_and_line_from_evenkeel_os_jobs():
+    assert [(key, name, about) for key, name, about, _fn in tools.TOOLS] == [
+        (key, *evenkeel_os_jobs.JOBS[key]) for key, *_rest in tools.TOOLS]
+    assert {key for key, *_rest in tools.TOOLS} == set(evenkeel_os_jobs.JOBS)
+
+
+@pytest.mark.parametrize(("rc", "typed", "got"), [(0, "secret\n", "secret"), (0, "\n", None), (1, "", None)])
+def test_the_password_box_has_the_usual_width_and_gives_what_was_typed(monkeypatch, commands, rc, typed, got):
+    monkeypatch.setattr(tools, "GUI", True)
+    commands.answer(tools.ui.DIALOGS, returncode=rc, stdout=typed)
+    assert tools.password("Your disk password:") == got
+    assert commands.ran[-1] == [tools.ui.DIALOGS, f"--title={tools.ui.TITLE}", f"--width={tools.ui.DIALOG_WIDTH}",
+                                "--password", "--text=Your disk password:"]

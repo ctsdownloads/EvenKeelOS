@@ -49,65 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       VPN එකක් එහි සමාගමේම බාගැනීම් මූලාශ්‍රයෙන් එක් කරන්න (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME නොමැති නම්: එකක් තෝරන්න)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" Fedora සමඟ එනවා. සෑම ආරම්භක අවස්ථාවකදීම විශ්වාසනීය ලැයිස්තුව "
-"Fedora හි වත්මන් ලැයිස්තුවෙන් නැවත සකස් කෙරේ, එබැවින් යාවත්කාලීනයක් එය "
-"ප්‍රතිස්ථාපනය කරයි හෝ ඉවත් කරයි; ස්වයංක්‍රීය යාවත්කාලීන ක්‍රියාත්මකව තබා "
-"ගන්න. යාවත්කාලීන කර නැවත ආරම්භ කළ පසුවත් මෙම ඇඟවීම දිගටම පවතින්නේ නම්, ඔබේ "
-"සහායකයාට ඒ බව කියන්න."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" කල් ඉකුත් වී ඇත, නමුත් එහි ගොනුව ({file}) තුළ සහතික {n}ක් තිබේ. එය"
-" ඉවත් කළහොත්, හොඳ ඒවා ඇතුළුව සියල්ලම ඉවත් වනු ඇත. ඔබේ සහායකයාට මේ බව දන්වන්න."
-msgstr[1] ""
-"\"{name}\" කල් ඉකුත් වී ඇත, නමුත් එහි ගොනුව ({file}) තුළ සහතික {n}ක් තිබේ. එය"
-" ඉවත් කළහොත්, හොඳ ඒවා ඇතුළුව සියල්ලම ඉවත් වනු ඇත. ඔබේ සහායකයාට මේ බව දන්වන්න."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" කල් ඉකුත් වී ඇත. එය Wheelhouse ට ඉවත් කළ නොහැකි ආකාරයකින් එක් කර "
-"ඇත; ඔබේ සහායකයාට පවසන්න."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" ඉවත් කර ඇති අතර එය තවදුරටත් විශ්වාස නොකෙරේ."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" මෙම පරිගණකයට එක් කරන ලද අතර එය {date} දින කල් ඉකුත් විය. කල් ඉකුත්"
-" වූ සහතිකයක් විශ්වාස නොකළ යුතුයි. ඔබට එය තවදුරටත් අවශ්‍ය නැතිනම් එය ඉවත් "
-"කරන්න; අවශ්‍ය නම්, එය ඔබට දුන් අයගෙන් අලුත් එකක් ඉල්ලන්න. එය ඉවත් කිරීමට ඔබේ "
-"මුරපදය අවශ්‍ය වේ."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" මෙම පරිගණකයට එක් කරන ලද අතර එය {date} දින කල් ඉකුත් වේ. එයට කලින්,"
-" එය ඔබට දුන් කෙනාගෙන් අලුත් එකක් ඉල්ලන්න."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%B %-d %A"
@@ -187,12 +128,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "කැෆේ එකක්, හෝටලයක්, ගුවන් තොටුපළක් හෝ වෙනත් ඕනෑම තැනක්. කිසිවක් ඇතුළු වන්නේ "
 "නැත."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "සහතික {n} කට අවධානය අවශ්‍යයි"
-msgstr[1] "සහතික {n} කට අවධානය අවශ්‍යයි"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -282,11 +217,6 @@ msgid ""
 msgstr ""
 "ආපසු හැරවීමේ පරීක්ෂණ පිටපතක් ක්‍රියාත්මක වෙමින් පවතී. පළමුව නැවත ආරම්භ කරන්න,"
 " එවිට පරිගණකය සාමාන්‍ය අනුවාදයට ආපසු යයි."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"ආරක්ෂක සහතිකයක් කල් ඉකුත් වී ඇත, දින 30ක් ඇතුළත කල් ඉකුත් වේ, නැතහොත් එය ඉවත්"
-" කර ඇත."
 
 msgid "A slideshow of your own pictures"
 msgstr "ඔබේම පින්තූරවලින් සැකසුණු ස්ලයිඩ් සංදර්ශනයක්"
@@ -423,9 +353,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "ඔබ විසින් එක් කරන ලදී"
-
-msgid "Added to this computer"
-msgstr "මෙම පරිගණකයට එක් කරන ලදි"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "මුද්‍රණ යන්ත්‍රයක් සහ නිෂ්පාදකයාගේ මුද්‍රණ යන්ත්‍ර ධාවක ගොනු එක් කිරීම"
@@ -660,9 +587,6 @@ msgstr "අලුත්වැඩියා පරීක්ෂණය සඳහා 
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS ස්ථාපනය කිරීමට සත්‍යාපනය අවශ්‍ය වේ"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "විශ්වාසනීය සහතිකයක් ඉවත් කිරීමට සත්‍යාපනය අවශ්‍ය වේ"
-
 msgid "Automatic"
 msgstr "ස්වයංක්‍රීය"
 
@@ -785,11 +709,6 @@ msgstr ""
 "විරාම වේ. ඉන් පසුවත් ගැටලුව නැවත ඇති වුවහොත්, Wheelhouse තුළ ස්වයංක්‍රීය "
 "යාවත්කාලීන අක්‍රිය කර ඔබේ සහායකයාට දන්වන්න."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"ස්වයංක්‍රීය යාවත්කාලීන, යාවත්කාලීනයක් අහෝසි කිරීම, ෆර්ම්වෙයාර් සහ සහතික "
-"ඇඟවීම්"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -886,23 +805,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "අවලංගු කරන්න"
-
-msgid "Certificate"
-msgstr "සහතිකය"
-
-msgid "Certificate alert"
-msgstr "සහතික පිළිබඳ ඇඟවීම"
-
-msgid "Certificate alerts"
-msgstr "සහතික පිළිබඳ ඇඟවීම්"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"ආරක්‍ෂිත වෙබ් අඩවියක් සැබෑ එකක් බව පරිගණකයට දැනගැනීමට හැකි වන්නේ සහතික මඟිනි."
-" යම් සහතිකයක් කල් ඉකුත් වී ඇත්නම්, ළඟදීම කල් ඉකුත් වීමට නියමිත නම්, නැතහොත් "
-"ඉවත් කර ඇත්නම් ඒ පිළිබඳව ඇඟවීමක් දිස් වේ."
 
 msgid "Change"
 msgstr "වෙනස් කරන්න"
@@ -1184,9 +1086,6 @@ msgstr "ගැටලුවේ විස්තර එකතු කරමින්
 
 msgid "Colors and wallpaper"
 msgstr "වර්ණ සහ බිතුපත"
-
-msgid "Comes with the system"
-msgstr "පද්ධතිය සමඟ එනවා"
 
 msgid "Coming from Windows"
 msgstr "Windows වෙතින් එනවා නම්"
@@ -1615,14 +1514,6 @@ msgstr ""
 msgid "Experience"
 msgstr "ආරම්භක පෙනුම"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "කල් ඉකුත් විය: {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "කල් ඉකුත් වේ: {date}"
-
 msgid "Fair"
 msgstr "මධ්‍යම"
 
@@ -1770,14 +1661,6 @@ msgid ""
 msgstr ""
 "මුරපදයක් ඇති ජාලයක් සඳහා, කුඩා කවුළුවක් පසුව එය කොහිදැයි අසයි: නිවස, වැඩපොළ "
 "හෝ පොදු ස්ථානය. විශ්වාස නැද්ද? \"පොදු ස්ථානය\" තබා ගන්න."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"මෙම පරිගණකයට එක් කළ කල් ඉකුත් වූ එකක් සඳහා, එය \"එය ඉවත් කරන්න\" ඉදිරිපත් "
-"කරයි. Fedora හිම ඒවා යාවත්කාලීන මඟින් ප්‍රතිස්ථාපනය වේ, එබැවින් ස්වයංක්‍රීය "
-"යාවත්කාලීන ක්‍රියාත්මකව තබා ගන්න."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2426,21 +2309,6 @@ msgstr ""
 "එය ක්‍රියාත්මකයි. ඔබේ මීළඟ නැවත ආරම්භයේ සිට, තැටිය ස්වයංක්‍රීයව අගුළු හරිනු "
 "ඇත."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"එහි ගොනුව වෙනස් වී ඇති නිසා හෝ එහි සහතික එකකට වඩා ඇති නිසා කිසිවක් ඉවත් "
-"නොකෙරිණි. ඔබේ සහායකයාට දන්වන්න."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"එහි ගොනුව ඉවත් කර ඇත, නමුත් \"{name}\" තවමත් විශ්වාස කෙරේ: එය වෙනත් තැනක ද "
-"එක් කර ඇත. ඔබේ සහායකයාට දන්වන්න."
-
 msgid "January"
 msgstr "ජනවාරි"
 
@@ -2759,13 +2627,6 @@ msgstr "Wi-Fi සොයාගත නොහැකි විය."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi ජාල කිසිවක් හමු නොවීය."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"ඇඟවීම් නැත: මෙම පරිගණකය විශ්වාස කරන කිසිදු ආරක්ෂක සහතිකයක් කල් ඉකුත් වී නැත, "
-"ඉදිරි දින 30ක් ඇතුළත කල් ඉකුත් වන්නේ නැත, හෝ ඉවත් කර නැත."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "මිනිත්තු 2ක් ඇතුළත ප්‍රතිචාරයක් නැතිනම්: එය ස්වයංක්‍රීයව ආපසු යයි."
@@ -3116,9 +2977,6 @@ msgstr "Wheelhouse, එන්ජින් කාමරය, තැටිය ස�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse, එන්ජින් කාමරය, තැටිය සහ ආරම්භය විවෘත කරන්න. \"සාමාන්‍ය විසඳුම්\" යටතේ, ගැටලුවට ගැළපෙන එක ක්‍රියාත්මක කරන්න."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse විවෘත කරන්න. සහතිකයකට අවධානය අවශ්‍ය අතරතුර, \"දළ විශ්ලේෂණය\" හි \"ඉක්මන් විසඳුම්\" යටතේ \"සහතික පිළිබඳ ඇඟවීම්\" පෙන්වයි."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Wheelhouse, \"උදව් ලබා ගන්න\", \"ගැටලු විස්තර සුරකින්න\" විවෘත කරන්න."
 
@@ -3188,9 +3046,6 @@ msgstr "යෙදුමක් විවෘත කරන්න"
 
 msgid "Open it"
 msgstr "එය විවෘත කරන්න"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "පරිගණකයේ BIOS සැකසුම් තිරය විවෘත කරන්න"
 
 msgid "Open the computer's own settings screen"
 msgstr "පරිගණකයේම සැකසුම් තිරය විවෘත කරන්න"
@@ -3694,10 +3549,6 @@ msgstr "යෙදුම් ඉවත් කරන්න"
 msgid "Remove Apps is open"
 msgstr "\"යෙදුම් ඉවත් කරන්න\" විවෘතයි"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"මෙම පරිගණකයට එක් කර ඇති සහතිකයක් එහි විශ්වාසනීය ලැයිස්තුවෙන් ඉවත් කරන්න"
-
 msgid "Remove an app"
 msgstr "යෙදුමක් ඉවත් කරන්න"
 
@@ -3706,9 +3557,6 @@ msgstr "යෙදුම් ඉවත් කරන්න"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm හෝ .deb ගොනුවලින් ස්ථාපනය කළ යෙදුම් ඉවත් කරන්න"
-
-msgid "Remove it"
-msgstr "එය ඉවත් කරන්න"
 
 msgid "Remove media codecs"
 msgstr "මාධ්‍ය කෝඩෙක් ඉවත් කරන්න"
@@ -3729,9 +3577,6 @@ msgstr "පරිගණකයට තවදුරටත් අවශ්‍ය න
 msgid "Remove {title}?"
 msgstr "{title} ඉවත් කරන්නද?"
 
-msgid "Removed"
-msgstr "ඉවත් කර ඇත"
-
 msgid "Removed. Restart to finish."
 msgstr "ඉවත් කරන ලදි. අවසන් කිරීමට නැවත ආරම්භ කරන්න."
 
@@ -3741,9 +3586,6 @@ msgstr "පැරණි විධාන පේළි මෙවලම් බා�
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "පැරණි පද්ධති යාවත්කාලීන ගොනු සහ භාවිත නොවන යෙදුම් කොටස් ඉවත් කරමින් පවතී."
-
-msgid "Removing the certificate."
-msgstr "සහතිකය ඉවත් කරමින් පවතී."
 
 msgid "Removing the test marker."
 msgstr "පරීක්ෂණ සලකුණ ඉවත් කරමින් පවතී."
@@ -3994,9 +3836,6 @@ msgstr "Secure Boot ක්‍රියාත්මකයි."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot ක්‍රියාත්මක හෝ අක්‍රිය වීම ගැටලුවක් නොවේ."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "කල් ඉකුත් වූ, ළඟදීම කල් ඉකුත් වන හෝ ඉවත් කළ ආරක්ෂක සහතික"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "එය තෝරා Delete ඔබන්න. එය ඉවතලන බදුනට යයි."
@@ -4669,17 +4508,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "කැමරාව ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"\"{name}\" සහතිකය මෙම පරිගණකයට එක් කර තිබූ අතර එය ඉවත් කර ඇත, එබැවින් එය "
-"තවදුරටත් විශ්වාස නොකෙරේ. ඔබ එය ඉවත් නොකළේ නම්, ඔබේ සහායකයාට දන්වන්න."
-
-msgid "The certificates couldn't be checked."
-msgstr "සහතික පරීක්ෂා කළ නොහැකි විය."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "වෙනස සිදු නොකළ අතර, කිසිවක් ඉතිරි නොවීය."
 
@@ -5284,9 +5112,6 @@ msgid ""
 msgstr ""
 "සැකසුම් ආපසු තැබීම ක්‍රියා නොකළහොත් ආපසු යාමට පෙර අනුවාදයක් නැත, එබැවින් "
 "පරීක්ෂණය ක්‍රියාත්මක නොවේ. ඊළඟ යාවත්කාලීනයෙන් පසු එය උත්සාහ කරන්න."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr "මෙම ආරක්ෂක සහතිකවලට අවධානය අවශ්‍යයි. කළ යුතු දේ බැලීමට එකක් තෝරන්න."
 
 msgid "They open in Chrome."
 msgstr "ඒවා Chrome හි විවෘත වේ."
@@ -6091,9 +5916,6 @@ msgstr ""
 "{network} කොහිද? EvenKeelOS ස්ථාපනය කළ පසු එහි ඇති අනෙක් උපාංගවලට ළඟා විය "
 "හැකි දේ මෙය සකසයි. ඔබට විශ්වාස නැති ඕනෑම තැනක \"පොදු ස්ථානය\" තෝරන්න."
 
-msgid "Where it's from"
-msgstr "එය පැමිණෙන තැන"
-
 msgid "Where things are"
 msgstr "දේවල් ඇති තැන්"
 
@@ -6195,9 +6017,6 @@ msgstr "Windows වැඩසටහන් (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows ආකාරය"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows ආකාරයේ පහළ තීරුව හෝ සම්මත ඉහළ තීරුව"
 
 msgid "Wired"
 msgstr "රැහැන් සහිත"
@@ -7170,20 +6989,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "මෙතෙක් තත්පර {n}"
 msgstr[1] "මෙතෙක් තත්පර {n}"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"ආරක්ෂක සහතික {n} ක් කල් ඉකුත් වී, දින 30ක් ඇතුළත කල් ඉකුත් වන, හෝ ඉවත් කර ඇත."
-" ඒවා මොනවාදැයි බැලීමට Wheelhouse විවෘත කරන්න."
-msgstr[1] ""
-"ආරක්ෂක සහතික {n} ක් කල් ඉකුත් වී, දින 30ක් ඇතුළත කල් ඉකුත් වන, හෝ ඉවත් කර ඇත."
-" ඒවා මොනවාදැයි බැලීමට Wheelhouse විවෘත කරන්න."
 
 #, python-brace-format
 msgid ""
@@ -9230,14 +9035,19 @@ msgstr "Wheelhouse පිටු කොටස් හතරකට වර්ග ක
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "විශාල ආරම්භක බොත්තම, වඩා පැහැදිලි පියවර, Wheelhouse වහාම ප්‍රමාණය වෙනස් කරයි"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "කල් ඉකුත් වූ, දින 30ක් ඇතුළත කල් ඉකුත් වන හෝ ඉවත් කළ ආරක්ෂක සහතික"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire සහතිකය විශ්වාසය කල් ඉකුත්"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE මගින් LibreOffice ප්‍රතිස්ථාපනය කරයි; කැමරාව සහ ලේඛන ස්කැනරය එක් කළා"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources ඇතුළත් කර ඇත (ලයිව් USB හිදීත්); පද්ධති නිරීක්ෂකය ඉවත් කළා"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "ස්වයංක්‍රීය යාවත්කාලීන, යාවත්කාලීනයක් අහෝසි කිරීම සහ ෆර්ම්වෙයාර්"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "කිසිවක් වෙනස් වී නැත, එබැවින් ෆයර්වෝලය කලින් තිබූ ලෙසම පවතී: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr "සහතික පිළිබඳ ඇඟවීම් ඉවත් කළා; ෆයර්වෝල ස්විච අසාර්ථක වූ විට හේතුව පවසයි"

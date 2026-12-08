@@ -49,70 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       adaugă un VPN din sursa de descărcare proprie a companiei (mullvad, proton, ivpn,\n"
 "                                        nordvpn; fără NAME: alegi unul)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"„{name}” este inclus în Fedora. Lista de încredere este refăcută din lista "
-"curentă a Fedora la fiecare pornire, așa că o actualizare îl înlocuiește sau "
-"îl elimină; lasă actualizările automate activate. Dacă această alertă rămâne "
-"după actualizare și repornire, spune-i persoanei care te ajută."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"„{name}” a expirat, dar fișierul său ({file}) conține {n} certificat, iar "
-"eliminarea lui le-ar elimina pe toate, inclusiv pe cele bune. Spune-i "
-"persoanei care te ajută."
-msgstr[1] ""
-"„{name}” a expirat, dar fișierul său ({file}) conține {n} certificate, iar "
-"eliminarea lui le-ar elimina pe toate, inclusiv pe cele bune. Spune-i "
-"persoanei care te ajută."
-msgstr[2] ""
-"„{name}” a expirat, dar fișierul său ({file}) conține {n} de certificate, iar"
-" eliminarea lui le-ar elimina pe toate, inclusiv pe cele bune. Spune-i "
-"persoanei care te ajută."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"„{name}” a expirat. A fost adăugat într-un mod pe care Wheelhouse nu îl poate"
-" elimina; spune-i persoanei care te ajută."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "„{name}” a fost eliminat și nu mai este de încredere."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"„{name}” a fost adăugat pe acest calculator și a expirat la {date}. Nu te "
-"baza pe un certificat expirat. Elimină-l dacă nu mai ai nevoie de el; dacă ai"
-" nevoie, cere-i unul nou celui care ți l-a dat. Eliminarea lui îți cere "
-"parola."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"„{name}” a fost adăugat pe acest calculator și expiră la {date}. Cere-i unul "
-"nou celui care ți l-a dat înainte de această dată."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
@@ -192,13 +128,6 @@ msgstr ""
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "O cafenea, un hotel, un aeroport sau orice alt loc. Nimic nu intră."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "Un certificat necesită atenție"
-msgstr[1] "{n} certificate necesită atenție"
-msgstr[2] "{n} certificate necesită atenție"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -290,11 +219,6 @@ msgid ""
 msgstr ""
 "Rulează o copie de test pentru revenire. Repornește mai întâi, ca să revină "
 "calculatorul la versiunea obișnuită."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Un certificat de securitate a expirat, expiră în 30 de zile sau a fost "
-"eliminat."
 
 msgid "A slideshow of your own pictures"
 msgstr "O prezentare de diapozitive cu propriile tale poze"
@@ -433,9 +357,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Adăugat de tine"
-
-msgid "Added to this computer"
-msgstr "Adăugat la acest calculator"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -674,10 +595,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Este necesară autentificarea pentru a instala EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr ""
-"Este necesară autentificarea pentru a elimina un certificat de încredere"
-
 msgid "Automatic"
 msgstr "Automat"
 
@@ -801,11 +718,6 @@ msgstr ""
 "dezactivează Actualizări automate în Wheelhouse și spune-i persoanei care te "
 "ajută."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Actualizări automate, anularea unei actualizări, alerte privind firmware-ul "
-"și certificatele"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -902,23 +814,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Anulează"
-
-msgid "Certificate"
-msgstr "Certificat"
-
-msgid "Certificate alert"
-msgstr "Alertă privind certificatul"
-
-msgid "Certificate alerts"
-msgstr "Alerte privind certificatele"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Certificatele sunt modul în care calculatorul știe că un site web securizat "
-"este autentic. O alertă apare atunci când un certificat a expirat, expiră în "
-"curând sau a fost eliminat."
 
 msgid "Change"
 msgstr "Modifică"
@@ -1199,9 +1094,6 @@ msgstr "Se colectează detaliile problemei."
 
 msgid "Colors and wallpaper"
 msgstr "Culori și fundal"
-
-msgid "Comes with the system"
-msgstr "Este inclus în sistem"
 
 msgid "Coming from Windows"
 msgstr "Dacă vii de la Windows"
@@ -1633,14 +1525,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Punct de plecare"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Expirat la {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Expiră la {date}"
-
 msgid "Fair"
 msgstr "Acceptabilă"
 
@@ -1790,14 +1674,6 @@ msgid ""
 msgstr ""
 "Pentru o rețea cu parolă, o fereastră mică întreabă apoi unde se află: Acasă,"
 " Serviciu sau Loc public. Nu ești sigur? Lasă Loc public."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Pentru unul expirat care a fost adăugat pe acest calculator, oferă Elimină-l."
-" Cele ale Fedora sunt înlocuite prin actualizări, așa că lasă actualizările "
-"automate activate."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2450,21 +2326,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "Este activat. De la următoarea repornire, discul se va debloca automat."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Fișierul său s-a modificat sau conține mai multe certificate, așa că nu s-a "
-"eliminat nimic. Spune-i persoanei care te ajută."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Fișierul său a fost eliminat, dar „{name}” este în continuare de încredere: a"
-" fost adăugat și în altă parte. Spune-i persoanei care te ajută."
-
 msgid "January"
 msgstr "ianuarie"
 
@@ -2791,14 +2652,6 @@ msgstr "Nu s-a găsit Wi-Fi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Nu s-au găsit rețele Wi-Fi."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Nicio alertă: niciun certificat de securitate pe care acest calculator îl "
-"consideră de încredere nu a expirat, nu expiră în următoarele 30 de zile și "
-"nici nu a fost eliminat."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Dacă nu răspunzi în 2 minute: revine automat la starea anterioară."
@@ -3152,9 +3005,6 @@ msgstr "Deschide Wheelhouse, Sala mașinilor, Disc și pornire. Bara arată cât
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Deschide Wheelhouse, Sala mașinilor, Disc și pornire. Sub Soluții frecvente, activează-o pe cea care se potrivește problemei."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Deschide Wheelhouse. Cât timp un certificat necesită atenție, Prezentare generală afișează Alerte privind certificatele la Remedieri rapide."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Deschide Wheelhouse, Obține ajutor, Salvează detaliile problemei."
 
@@ -3224,9 +3074,6 @@ msgstr "Deschide o aplicație"
 
 msgid "Open it"
 msgstr "Deschide-l"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Deschide ecranul de setări BIOS al calculatorului"
 
 msgid "Open the computer's own settings screen"
 msgstr "Deschide ecranul de setări proprii al calculatorului"
@@ -3735,10 +3582,6 @@ msgstr "Elimină aplicații"
 msgid "Remove Apps is open"
 msgstr "Fereastra Elimină aplicații este deschisă"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Elimină din lista de încredere un certificat adăugat pe acest calculator"
-
 msgid "Remove an app"
 msgstr "Elimină o aplicație"
 
@@ -3747,9 +3590,6 @@ msgstr "Elimină aplicații"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Elimină aplicațiile instalate din fișiere .rpm sau .deb"
-
-msgid "Remove it"
-msgstr "Elimină-l"
 
 msgid "Remove media codecs"
 msgstr "Elimină codecurile media"
@@ -3771,9 +3611,6 @@ msgstr "Elimină ce nu mai trebuie calculatorului"
 msgid "Remove {title}?"
 msgstr "Elimini {title}?"
 
-msgid "Removed"
-msgstr "Eliminat"
-
 msgid "Removed. Restart to finish."
 msgstr "Eliminat. Repornește pentru a finaliza."
 
@@ -3784,9 +3621,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Se elimină fișierele vechi de actualizare a sistemului și părțile de "
 "aplicații nefolosite."
-
-msgid "Removing the certificate."
-msgstr "Se elimină certificatul."
 
 msgid "Removing the test marker."
 msgstr "Se elimină marcajul de test."
@@ -4039,11 +3873,6 @@ msgstr "Secure Boot este activat."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot poate fi activat sau dezactivat, nu contează."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Certificate de securitate care au expirat, expiră în curând sau au fost "
-"eliminate"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Selectează-l și apasă Delete. Ajunge în Coșul de gunoi."
@@ -4727,18 +4556,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Camera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Certificatul „{name}” a fost adăugat pe acest calculator și a fost eliminat, "
-"așa că nu mai este de încredere. Dacă nu l-ai eliminat tu, spune-i persoanei "
-"care te ajută."
-
-msgid "The certificates couldn't be checked."
-msgstr "Certificatele nu au putut fi verificate."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Schimbarea nu a fost făcută și nu a rămas nimic în urmă."
 
@@ -5363,11 +5180,6 @@ msgstr ""
 "Nu există nicio versiune anterioară la care să se revină dacă punerea la loc "
 "a setărilor nu funcționează, așa că testul nu rulează. Încearcă după "
 "următoarea actualizare."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Aceste certificate de securitate au nevoie de atenție. Alege unul ca să vezi "
-"ce ai de făcut."
 
 msgid "They open in Chrome."
 msgstr "Se deschid în Chrome."
@@ -6178,9 +5990,6 @@ msgstr ""
 "Unde este {network}? Asta stabilește la ce pot ajunge alte dispozitive din ea"
 " după ce EvenKeelOS este instalat. Alege Loc public oriunde nu ești sigur."
 
-msgid "Where it's from"
-msgstr "De unde provine"
-
 msgid "Where things are"
 msgstr "Unde se află lucrurile"
 
@@ -6282,9 +6091,6 @@ msgstr "Programe Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "În stil Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Bară inferioară în stil Windows sau bară superioară standard"
 
 msgid "Wired"
 msgstr "Prin cablu"
@@ -7264,23 +7070,6 @@ msgid_plural "{n} seconds so far"
 msgstr[0] "{n} secundă până acum"
 msgstr[1] "{n} secunde până acum"
 msgstr[2] "{n} de secunde până acum"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} certificat de securitate a expirat, expiră în 30 de zile sau a fost "
-"eliminat. Deschide Wheelhouse ca să vezi care."
-msgstr[1] ""
-"{n} certificate de securitate au expirat, expiră în 30 de zile sau au fost "
-"eliminate. Deschide Wheelhouse ca să vezi care."
-msgstr[2] ""
-"{n} de certificate de securitate au expirat, expiră în 30 de zile sau au fost"
-" eliminate. Deschide Wheelhouse ca să vezi care."
 
 #, python-brace-format
 msgid ""
@@ -9329,14 +9118,21 @@ msgstr "Împarte paginile Wheelhouse în patru secțiuni"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Buton Start mai mare, pași mai clari, Wheelhouse se redimensionează imediat"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Certificate de securitate care au expirat, expiră în termen de 30 de zile sau au fost eliminate"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire certificat încredere expirare"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE înlocuiește LibreOffice; au fost adăugate Cameră și Scaner de documente"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resurse integrate (și pe live USB); Monitor de sistem eliminat"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Actualizări automate, anularea unei actualizări și firmware"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Nu s-a schimbat nimic, așa că firewall-ul a rămas cum era: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Alertele privind certificatele au fost eliminate; comutatoarele firewall-ului"
+" spun de ce eșuează"

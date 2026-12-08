@@ -49,67 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       şirketin kendi indirme kaynağından bir VPN ekler (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME yoksa: birini seçin)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" Fedora ile birlikte gelir. Güvenilir liste, her başlatmada "
-"Fedora'nın güncel listesinden yeniden oluşturulur; bu nedenle bir güncelleme "
-"bu listeyi değiştirir veya kaldırır. Otomatik güncellemeleri açık tutun. Bu "
-"uyarı güncelleme ve yeniden başlatma işleminden sonra da devam ederse "
-"yardımcınıza bildirin."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" sertifikasının süresi doldu, ancak dosyası ({file}) {n} sertifika "
-"içeriyor ve onu kaldırmak, geçerli olanlar da dâhil hepsini kaldırır. "
-"Yardımcınıza bildirin."
-msgstr[1] ""
-"\"{name}\" sertifikasının süresi doldu, ancak dosyası ({file}) {n} sertifika "
-"içeriyor ve onu kaldırmak, geçerli olanlar da dâhil hepsini kaldırır. "
-"Yardımcınıza bildirin."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" sertifikasının süresi doldu. Wheelhouse'un kaldıramayacağı bir "
-"yolla eklenmiş; yardımcınıza bildirin."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" kaldırıldı ve artık güvenilir değil."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" bu bilgisayara eklenmişti ve süresi {date} tarihinde doldu. Süresi"
-" dolmuş bir sertifikaya güvenilmemelidir. Artık gerekmiyorsa kaldırın; "
-"gerekiyorsa, size kim verdiyse ondan yenisini isteyin. Kaldırmak için "
-"parolanız gerekir."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" bu bilgisayara eklenmişti ve süresi {date} tarihinde doluyor. O "
-"tarihten önce, size kim verdiyse ondan yenisini isteyin."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%-d %B %A"
@@ -191,12 +130,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Bir kafe, otel, havalimanı veya başka herhangi bir yer. Hiçbir şey içeri "
 "girmez."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} sertifika ilgilenmenizi bekliyor"
-msgstr[1] "{n} sertifika ilgilenmenizi bekliyor"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -286,11 +219,6 @@ msgid ""
 msgstr ""
 "Bir geri alma test kopyası çalışıyor. Önce yeniden başlatın, böylece "
 "bilgisayar normal sürüme döner."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Bir güvenlik sertifikasının süresi doldu, 30 gün içinde dolacak ya da "
-"sertifika kaldırıldı."
 
 msgid "A slideshow of your own pictures"
 msgstr "Kendi resimlerinizden oluşan bir slayt gösterisi"
@@ -426,9 +354,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Sizin eklediğiniz"
-
-msgid "Added to this computer"
-msgstr "Bu bilgisayara eklendi"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Yazıcı ekleme ve üreticinin yazıcı sürücüsü dosyaları"
@@ -666,9 +591,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS'u kurmak için kimlik doğrulaması gerekiyor"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Güvenilir bir sertifikayı kaldırmak için kimlik doğrulama gerekiyor"
-
 msgid "Automatic"
 msgstr "Otomatik"
 
@@ -791,11 +713,6 @@ msgstr ""
 "güncelleme hemen geri gelmez. Sorun bundan sonra yeniden olursa "
 "Wheelhouse'taki Otomatik güncellemeler'i kapatın ve yardımcınıza bildirin."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Otomatik güncellemeler, bir güncellemeyi geri alma, ürün yazılımı ve "
-"sertifika uyarıları"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -894,23 +811,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "İptal"
-
-msgid "Certificate"
-msgstr "Sertifika"
-
-msgid "Certificate alert"
-msgstr "Sertifika uyarısı"
-
-msgid "Certificate alerts"
-msgstr "Sertifika uyarıları"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Sertifikalar, bilgisayarın güvenli bir web sitesinin gerçek olduğunu "
-"anlamasını sağlar. Bir sertifika süresi dolduğunda, yakında dolacaksa veya "
-"kaldırılmışsa bir uyarı gösterilir."
 
 msgid "Change"
 msgstr "Değiştir"
@@ -1193,9 +1093,6 @@ msgstr "Sorunla ilgili ayrıntılar toplanıyor."
 
 msgid "Colors and wallpaper"
 msgstr "Renkler ve duvar kağıdı"
-
-msgid "Comes with the system"
-msgstr "Sistemle birlikte gelir"
 
 msgid "Coming from Windows"
 msgstr "Windows'tan geliyorum"
@@ -1634,14 +1531,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Başlangıç noktası"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Süresi {date} tarihinde doldu"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Süresi {date} tarihinde doluyor"
-
 msgid "Fair"
 msgstr "Orta"
 
@@ -1791,14 +1680,6 @@ msgid ""
 msgstr ""
 "Parolalı bir ağ için ardından küçük bir pencere nerede olduğunu sorar: Ev, İş"
 " ya da Halka açık yer. Emin değil misiniz? Halka açık yer'de bırakın."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Bu bilgisayara eklenmiş ve süresi dolmuş bir sertifika için Kaldır seçeneğini"
-" sunar. Fedora'nın kendi sertifikaları güncellemelerle yenilenir, bu yüzden "
-"otomatik güncellemeleri açık tutun."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2447,21 +2328,6 @@ msgstr ""
 "Açık. Bir sonraki yeniden başlatmanızdan itibaren diskin kilidi kendiliğinden"
 " açılır."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Dosyası değişmiş ya da birden fazla sertifika içeriyor, bu yüzden hiçbir şey "
-"kaldırılmadı. Yardımcınıza bildirin."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Dosyası kaldırıldı, ancak \"{name}\" hâlâ güvenilir durumda: başka bir yere "
-"de eklenmiş. Yardımcınıza bildirin."
-
 msgid "January"
 msgstr "Ocak"
 
@@ -2785,13 +2651,6 @@ msgstr "Wi-Fi bulunamadı."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi ağı bulunamadı."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Uyarı yok: Bu bilgisayarın güvendiği güvenlik sertifikalarından hiçbirinin "
-"süresi dolmadı, 30 gün içinde dolmuyor ve hiçbiri kaldırılmadı."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "2 dakika içinde yanıt verilmezse: kendi kendine geri döner."
@@ -3134,9 +2993,6 @@ msgstr "Wheelhouse'u açın: Makine dairesi > Disk ve başlangıç. Çubuk ne ka
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse'u açın: Makine dairesi > Disk ve başlangıç. Yaygın düzeltmeler altında, sorununuza uyanı açın."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse uygulamasını açın. Bir sertifika dikkat gerektirdiği sürece, Genel bakış sayfası Hızlı çözümler altında Sertifika uyarıları öğesini gösterir."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Wheelhouse'u açın: Yardım al > Sorun ayrıntılarını kaydet."
 
@@ -3205,9 +3061,6 @@ msgstr "Bir uygulama aç"
 
 msgid "Open it"
 msgstr "Aç"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Bilgisayarın BIOS ayarları ekranını açın"
 
 msgid "Open the computer's own settings screen"
 msgstr "Bilgisayarın kendi ayarlar ekranını açın"
@@ -3707,10 +3560,6 @@ msgstr "Uygulamaları Kaldır"
 msgid "Remove Apps is open"
 msgstr "Uygulamaları Kaldır açık"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Bu bilgisayara eklenmiş bir sertifikayı güvenilenler listesinden kaldır"
-
 msgid "Remove an app"
 msgstr "Bir uygulamayı kaldır"
 
@@ -3719,9 +3568,6 @@ msgstr "Uygulamaları kaldır"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm veya .deb dosyalarından kurulan uygulamaları kaldır"
-
-msgid "Remove it"
-msgstr "Kaldır"
 
 msgid "Remove media codecs"
 msgstr "Medya kodeklerini kaldır"
@@ -3742,9 +3588,6 @@ msgstr "Bilgisayarın artık ihtiyaç duymadığı şeyleri kaldır"
 msgid "Remove {title}?"
 msgstr "{title} kaldırılsın mı?"
 
-msgid "Removed"
-msgstr "Kaldırıldı"
-
 msgid "Removed. Restart to finish."
 msgstr "Kaldırıldı. Tamamlamak için yeniden başlatın."
 
@@ -3755,9 +3598,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Eski sistem güncelleme dosyaları ve kullanılmayan uygulama parçaları "
 "kaldırılıyor."
-
-msgid "Removing the certificate."
-msgstr "Sertifika kaldırılıyor."
 
 msgid "Removing the test marker."
 msgstr "Test işareti kaldırılıyor."
@@ -4013,9 +3853,6 @@ msgstr "Güvenli Önyükleme açık."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Güvenli Önyükleme açık veya kapalı olabilir."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "Süresi dolmuş, yakında dolacak veya kaldırılmış güvenlik sertifikaları"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Seçin ve Delete tuşuna basın. Çöp'e gider."
@@ -4697,17 +4534,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"\"{name}\" sertifikası bu bilgisayara eklenmişti ve kaldırıldı, bu yüzden "
-"artık güvenilir değil. Onu siz kaldırmadıysanız yardımcınıza bildirin."
-
-msgid "The certificates couldn't be checked."
-msgstr "Sertifikalar kontrol edilemedi."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Değişiklik yapılmadı ve hiçbir şey geride kalmadı."
 
@@ -5315,11 +5141,6 @@ msgid ""
 msgstr ""
 "Ayarları geri yüklemek işe yaramazsa geri dönebileceğiniz daha eski bir sürüm"
 " yok, bu yüzden test çalışmıyor. Bir sonraki güncellemeden sonra deneyin."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Bu güvenlik sertifikaları ilgilenmenizi bekliyor. Ne yapılacağını görmek için"
-" birini seçin."
 
 msgid "They open in Chrome."
 msgstr "Chrome'da açılırlar."
@@ -6127,9 +5948,6 @@ msgstr ""
 " nelere ulaşabileceğini belirler. Emin olmadığınız her yerde Halka açık yer'i"
 " seçin."
 
-msgid "Where it's from"
-msgstr "Nereden geldiği"
-
 msgid "Where things are"
 msgstr "Her şey nerede"
 
@@ -6232,9 +6050,6 @@ msgstr "Windows programları (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows tarzı"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows tarzı alt çubuk veya standart üst çubuk"
 
 msgid "Wired"
 msgstr "Kablolu"
@@ -7211,20 +7026,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "şimdiye kadar {n} saniye"
 msgstr[1] "şimdiye kadar {n} saniye"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} güvenlik sertifikasının süresi doldu, 30 gün içinde doluyor ya da "
-"sertifika kaldırıldı. Hangileri olduğunu görmek için Wheelhouse'u açın."
-msgstr[1] ""
-"{n} güvenlik sertifikasının süresi doldu, 30 gün içinde doluyor ya da "
-"sertifika kaldırıldı. Hangileri olduğunu görmek için Wheelhouse'u açın."
 
 #, python-brace-format
 msgid ""
@@ -9271,14 +9072,23 @@ msgstr "Wheelhouse sayfalarını dört bölüme ayırın"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Daha büyük Başlat düğmesi, daha net adımlar, Wheelhouse anında yeniden boyutlanır"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Süresi dolmuş, 30 gün içinde dolacak veya kaldırılmış olan güvenlik sertifikaları"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire sertifika güven süre dolması"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE, LibreOffice yerine geçti; Kamera ve Belge Tarayıcı eklendi"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Kaynaklar sisteme dahil (live USB'de de); Sistem Gözlemcisi kaldırıldı"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Otomatik güncellemeler, bir güncellemeyi geri alma ve ürün yazılımı"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Hiçbir şey değişmedi, bu yüzden güvenlik duvarı olduğu gibi bırakıldı: "
+"{reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Sertifika uyarıları kaldırıldı; güvenlik duvarı anahtarları neden başarısız "
+"olduklarını söylüyor"

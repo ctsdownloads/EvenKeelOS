@@ -49,78 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       cuir VPN leis ó fhoinse íoslódála na cuideachta féin (mullvad, proton, ivpn,\n"
 "                                        nordvpn; gan NAME: roghnaigh ceann)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"Tagann \"{name}\" le Fedora. Atógtar an liosta iontaofa ó liosta reatha "
-"Fedora ag gach tosú, mar sin cuirfidh nuashonrú ceann eile ina áit nó "
-"bainfidh sé é; coinnigh na nuashonruithe uathoibríocha casta air. Má fhanann "
-"an foláireamh seo tar éis duit nuashonrú agus atosú, inis do do chúntóir."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"Tá \"{name}\" imithe in éag, ach tá {n} deimhniú ina chomhad ({file}), agus "
-"dá mbainfí é, bhainfí iad go léir, na cinn mhaithe freisin. Inis do do "
-"chúntóir."
-msgstr[1] ""
-"Tá \"{name}\" imithe in éag, ach tá {n} dheimhniú ina chomhad ({file}), agus "
-"dá mbainfí é, bhainfí iad go léir, na cinn mhaithe freisin. Inis do do "
-"chúntóir."
-msgstr[2] ""
-"Tá \"{name}\" imithe in éag, ach tá {n} dheimhniú ina chomhad ({file}), agus "
-"dá mbainfí é, bhainfí iad go léir, na cinn mhaithe freisin. Inis do do "
-"chúntóir."
-msgstr[3] ""
-"Tá \"{name}\" imithe in éag, ach tá {n} ndeimhniú ina chomhad ({file}), agus "
-"dá mbainfí é, bhainfí iad go léir, na cinn mhaithe freisin. Inis do do "
-"chúntóir."
-msgstr[4] ""
-"Tá \"{name}\" imithe in éag, ach tá {n} deimhniú ina chomhad ({file}), agus "
-"dá mbainfí é, bhainfí iad go léir, na cinn mhaithe freisin. Inis do do "
-"chúntóir."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"Tá \"{name}\" imithe in éag. Cuireadh leis é ar bhealach nach féidir le "
-"Wheelhouse a bhaint; inis do do chúntóir."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "Baineadh \"{name}\" agus níl muinín as a thuilleadh."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"Cuireadh \"{name}\" leis an ríomhaire seo agus chuaigh sé in éag ar an "
-"{date}. Níor cheart brath ar dheimhniú atá imithe in éag. Bain é mura bhfuil "
-"gá agat leis a thuilleadh; má tá gá agat leis, iarr ceann nua ar an duine a "
-"thug é duit. Teastaíonn d'fhocal faire chun é a bhaint."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"Cuireadh \"{name}\" leis an ríomhaire seo agus rachaidh sé in éag ar an "
-"{date}. Iarr ceann nua ar an duine a thug é duit roimh an dáta sin."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d %B"
@@ -204,15 +132,6 @@ msgstr ""
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Caifé, óstán, aerfort, nó áit ar bith eile. Ní thagann aon rud isteach."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "Tá aird de dhíth ar {n} deimhniú"
-msgstr[1] "Tá aird de dhíth ar {n} dheimhniú"
-msgstr[2] "Tá aird de dhíth ar {n} dheimhniú"
-msgstr[3] "Tá aird de dhíth ar {n} ndeimhniú"
-msgstr[4] "Tá aird de dhíth ar {n} deimhniú"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -305,11 +224,6 @@ msgid ""
 msgstr ""
 "Tá cóip thástála um rolladh siar ag rith. Atosaigh ar dtús, ionas go rachaidh"
 " an ríomhaire ar ais go dtí an gnáthleagan."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Tá deimhniú slándála imithe in éag, rachaidh sé in éag laistigh de 30 lá, nó "
-"baineadh é."
 
 msgid "A slideshow of your own pictures"
 msgstr "Taispeántas sleamhnán de do chuid grianghraf féin"
@@ -447,9 +361,6 @@ msgstr "Cuir VPN nó seirbhís chúlra aipe leis, cas air é nó bain é"
 
 msgid "Added by you"
 msgstr "Curtha leis agat féin"
-
-msgid "Added to this computer"
-msgstr "Curtha leis an ríomhaire seo"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Printéir agus comhaid tiománaí printéara ón déantóir a chur leis"
@@ -687,9 +598,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Teastaíonn fíordheimhniú chun EvenKeelOS a shuiteáil"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Teastaíonn fíordheimhniú chun deimhniú iontaofa a bhaint"
-
 msgid "Automatic"
 msgstr "Uathoibríoch"
 
@@ -815,11 +723,6 @@ msgstr ""
 "ina dhiaidh sin, cas as Nuashonruithe uathoibríocha in Wheelhouse agus inis "
 "do do chúntóir."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Nuashonruithe uathoibríocha, nuashonrú a chealú, foláirimh faoi dhochtearraí "
-"agus faoi dheimhnithe"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -920,23 +823,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Cealaigh"
-
-msgid "Certificate"
-msgstr "Deimhniú"
-
-msgid "Certificate alert"
-msgstr "Foláireamh deimhnithe"
-
-msgid "Certificate alerts"
-msgstr "Foláirimh deimhnithe"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Is iad deimhnithe an dóigh a bhfuil a fhios ag an ríomhaire go bhfuil suíomh "
-"gréasáin slán fíor. Taispeántar foláireamh nuair a bhíonn ceann díobh imithe "
-"in éag, ag dul in éag go luath, nó bainte."
 
 msgid "Change"
 msgstr "Athraigh"
@@ -1225,9 +1111,6 @@ msgstr "Sonraí na faidhbe á mbailiú."
 
 msgid "Colors and wallpaper"
 msgstr "Dathanna agus cúlbhrat"
-
-msgid "Comes with the system"
-msgstr "Tagann sé leis an gcóras"
 
 msgid "Coming from Windows"
 msgstr "Ag teacht ó Windows"
@@ -1660,14 +1543,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Pointe tosaigh"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Imithe in éag {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Rachaidh sé in éag an {date}"
-
 msgid "Fair"
 msgstr "Measartha"
 
@@ -1817,14 +1692,6 @@ msgid ""
 msgstr ""
 "I gcás líonra a bhfuil focal faire leis, fiafraíonn fuinneog bheag ansin cá "
 "bhfuil sé: Baile, Obair nó Áit phoiblí. Níl tú cinnte? Coinnigh Áit phoiblí."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"I gcás ceann atá imithe in éag agus a cuireadh leis an ríomhaire seo, "
-"tairgtear Bain é. Cuireann nuashonruithe cinn nua in ionad chinn Fedora féin,"
-" mar sin coinnigh na nuashonruithe uathoibríocha casta air."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2484,21 +2351,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "Tá sé casta air. Ón gcéad atosú eile, díghlasálfaidh an diosca leis féin."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"D'athraigh a chomhad nó tá níos mó ná deimhniú amháin ann, mar sin níor "
-"baineadh aon rud. Inis do do chúntóir."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Baineadh an comhad, ach tá \"{name}\" fós iontaofa: cuireadh leis in áit "
-"éigin eile freisin. Inis do do chúntóir."
-
 msgid "January"
 msgstr "Eanáir"
 
@@ -2830,13 +2682,6 @@ msgstr "Níor aimsíodh aon Wi-Fi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Níor aimsíodh aon líonraí Wi-Fi."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Gan aon fholáirimh: níl aon deimhniú slándála a bhfuil muinín ag an ríomhaire"
-" seo as imithe in éag, ag dul in éag laistigh de 30 lá, ná bainte."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Gan freagra faoi cheann 2 nóiméad: téann sé ar ais leis féin."
@@ -3184,9 +3029,6 @@ msgstr "Oscail Wheelhouse, Seomra innill, Diosca agus tosú. Taispeánann an bar
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Oscail Wheelhouse, Seomra innill, Diosca agus tosú. Faoi Réitigh choitianta, cas air an ceann a thagann leis an bhfadhb."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Oscail Wheelhouse. Fad is a theastaíonn aird ó dheimhniú, taispeánann Forléargas Foláirimh deimhnithe faoi Réitigh thapa."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Oscail Wheelhouse, Faigh cabhair, Sábháil sonraí na faidhbe."
 
@@ -3256,9 +3098,6 @@ msgstr "Oscail aip"
 
 msgid "Open it"
 msgstr "Oscail é"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Oscail scáileán socruithe BIOS an ríomhaire"
 
 msgid "Open the computer's own settings screen"
 msgstr "Oscail scáileán socruithe an ríomhaire féin"
@@ -3776,9 +3615,6 @@ msgstr "Bain Aipeanna"
 msgid "Remove Apps is open"
 msgstr "Tá Bain Aipeanna oscailte"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "Bain deimhniú a cuireadh leis an ríomhaire seo óna liosta iontaofa"
-
 msgid "Remove an app"
 msgstr "Bain aip"
 
@@ -3787,9 +3623,6 @@ msgstr "Bain aipeanna"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Bain aipeanna a suiteáladh ó chomhaid .rpm nó .deb"
-
-msgid "Remove it"
-msgstr "Bain é"
 
 msgid "Remove media codecs"
 msgstr "Bain codecanna meán"
@@ -3810,9 +3643,6 @@ msgstr "Bain rudaí nach dteastaíonn ón ríomhaire a thuilleadh"
 msgid "Remove {title}?"
 msgstr "An mian leat {title} a bhaint?"
 
-msgid "Removed"
-msgstr "Bainte"
-
 msgid "Removed. Restart to finish."
 msgstr "Bainte. Atosaigh chun críochnú."
 
@@ -3823,9 +3653,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Seanchomhaid nuashonraithe an chórais agus codanna aipeanna nach n-úsáidtear "
 "á mbaint."
-
-msgid "Removing the certificate."
-msgstr "An deimhniú á bhaint."
 
 msgid "Removing the test marker."
 msgstr "An marcóir tástála á bhaint."
@@ -4081,11 +3908,6 @@ msgstr "Tá Tosú Slán casta air."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Tá sé ceart go leor an Tosú Slán a bheith casta air nó casta as."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Deimhnithe slándála a chuaigh in éag, atá le dul in éag go luath nó a "
-"baineadh"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Roghnaigh é agus brúigh Delete. Téann sé go dtí an Bosca Bruscair."
@@ -4780,17 +4602,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "An ceamara ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Cuireadh an deimhniú \"{name}\" leis an ríomhaire seo agus baineadh é, mar "
-"sin níl sé iontaofa a thuilleadh. Mura tusa a bhain é, inis do do chúntóir."
-
-msgid "The certificates couldn't be checked."
-msgstr "Níorbh fhéidir na deimhnithe a sheiceáil."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Ní dhearnadh an t-athrú, agus níor fágadh aon rud ina dhiaidh."
 
@@ -5438,11 +5249,6 @@ msgstr ""
 "Níl aon leagan níos luaithe ann le filleadh air mura n-oibríonn cur ar ais na"
 " socruithe, mar sin ní ritheann an tástáil. Bain triail as tar éis an chéad "
 "nuashonraithe eile."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Ní mór aird a thabhairt ar na deimhnithe slándála seo. Roghnaigh ceann chun a"
-" fheiceáil cad ba chóir a dhéanamh."
 
 msgid "They open in Chrome."
 msgstr "Osclaíonn siad i gChrome."
@@ -6268,9 +6074,6 @@ msgstr ""
 "bhaint amach nuair a bheidh EvenKeelOS suiteáilte. Roghnaigh Áit phoiblí áit "
 "ar bith nach bhfuil tú cinnte."
 
-msgid "Where it's from"
-msgstr "Cá as a thagann sé"
-
 msgid "Where things are"
 msgstr "Cá bhfuil na rudaí"
 
@@ -6374,9 +6177,6 @@ msgstr "Cláir Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Stíl Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Barra ag an mbun i stíl Windows nó an barra caighdeánach ag an mbarr"
 
 msgid "Wired"
 msgstr "Sreangaithe"
@@ -7367,29 +7167,6 @@ msgstr[1] "{n} shoicind go dtí seo"
 msgstr[2] "{n} shoicind go dtí seo"
 msgstr[3] "{n} soicind go dtí seo"
 msgstr[4] "{n} soicind go dtí seo"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"Tá {n} deimhniú slándála imithe in éag, ag dul in éag laistigh de 30 lá nó "
-"bainte. Oscail Wheelhouse chun a fheiceáil cé acu."
-msgstr[1] ""
-"Tá {n} dheimhniú slándála imithe in éag, ag dul in éag laistigh de 30 lá nó "
-"bainte. Oscail Wheelhouse chun a fheiceáil cé acu."
-msgstr[2] ""
-"Tá {n} dheimhniú slándála imithe in éag, ag dul in éag laistigh de 30 lá nó "
-"bainte. Oscail Wheelhouse chun a fheiceáil cé acu."
-msgstr[3] ""
-"Tá {n} ndeimhniú slándála imithe in éag, ag dul in éag laistigh de 30 lá nó "
-"bainte. Oscail Wheelhouse chun a fheiceáil cé acu."
-msgstr[4] ""
-"Tá {n} deimhniú slándála imithe in éag, ag dul in éag laistigh de 30 lá nó "
-"bainte. Oscail Wheelhouse chun a fheiceáil cé acu."
 
 #, python-brace-format
 msgid ""
@@ -9402,14 +9179,22 @@ msgstr "Eagraigh leathanaigh Wheelhouse i gceithre rannán"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Cnaipe tosaigh níos mó, céimeanna níos soiléire, athraíonn Wheelhouse méid láithreach"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Deimhnithe slándála atá imithe in éag, a rachaidh in éag laistigh de 30 lá nó a baineadh"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "deimhniú muinín éag certificate ssl tls https trust expire"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "Tá ONLYOFFICE in ionad LibreOffice; Ceamara agus Scanóir Cáipéisí curtha leis"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources ionsuite (ar USB beo freisin); Monatóir an Chórais bainte"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Nuashonruithe uathoibríocha, nuashonrú a chealú agus dochtearraí"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Níor athraigh aon rud, mar sin fágadh an balla dóiteáin mar a bhí: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Baineadh na foláirimh deimhnithe; insíonn lasca an bhalla dóiteáin cén fáth a"
+" dteipeann orthu"

@@ -188,10 +188,14 @@ def test_dialog_options_the_dialog_program_does_not_know_are_found(tmp_path, mon
                                    "OTHER = make()\n")
     py = write(tmp_path, "tool.py", 'zenity("--question", f"--text={t}", "--timeout=30")\n'
                                     'subprocess.run([ui.DIALOGS, "--password"])\nprint("--other")\n')
-    sh = write(tmp_path, "tool", '#!/usr/bin/bash\n"$zenity" --question --no-markup --icon=x\necho --skipped\n')
+    sh = write(tmp_path, "tool", '#!/usr/bin/bash\ndialog --question --no-markup --icon=x\necho --skipped\n'
+                                 'out=$(dialog --info --width=1) | dialog --progress --auto-close\n'
+                                 'echo my-dialog --nope\n')
     found = list(design.unsupported_dialog_options([py, sh]))
     assert found == [("dialog-option", py, "--password"), ("dialog-option", py, "--timeout"),
-                     ("dialog-option", sh, "--icon")]
+                     ("dialog-option", sh, "--auto-close"), ("dialog-option", sh, "--icon"),
+                     ("dialog-option", sh, "--info"), ("dialog-option", sh, "--progress"),
+                     ("dialog-option", sh, "--width")]
 
 
 def test_copied_code_in_any_language_is_found_by_jscpd_on_copies_named_by_kind(tmp_path, monkeypatch):

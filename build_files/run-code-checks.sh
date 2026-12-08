@@ -19,8 +19,8 @@ mapfile -t shell <<<"$listed"
 listed=$(python3 build_files/check-rules.py --list js) || exit 1
 mapfile -t js <<<"$listed"
 root_helpers=(evenkeel-os-tools-admin evenkeel-os-tools-safe evenkeel-os-hwrules evenkeel-os-vpn evenkeel-os-app-updates
-  evenkeel-os-cert-remove evenkeel-os-certs evenkeel-os-boot-options evenkeel_os_health.py greenboot/evenkeel-os-settings
-  greenboot/evenkeel-os-settings-test greenboot/evenkeel-os-health check-root-helpers.py check-vpns.py
+  evenkeel-os-boot-options evenkeel_os_health.py greenboot/evenkeel-os-settings
+  greenboot/evenkeel-os-settings-test greenboot/evenkeel-os-health check-root-helpers.py check-polkit.py check-vpns.py
   check-settings-repair.py check-locked-versions.py check-health.py evenkeel_os_sharing.py evenkeel_os_letin.py
   evenkeel_os_ui.py evenkeel_os_network.py)
 

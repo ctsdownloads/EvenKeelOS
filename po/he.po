@@ -49,63 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       הוספת VPN ממקור ההורדה של החברה עצמה (mullvad, proton, ivpn,\n"
 "                                        nordvpn; בלי NAME: בחירה מרשימה)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"„{name}” מגיע עם Fedora. רשימת האישורים המהימנים נבנית מחדש מהרשימה הנוכחית "
-"של Fedora בכל הפעלה, כך שעדכון יחליף או יסיר אותו; כדאי להשאיר את העדכונים "
-"האוטומטיים פעילים. אם ההתראה הזו נשארת גם אחרי עדכון והפעלה מחדש, יש לפנות "
-"למי שעוזר לך."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"תוקפו של „{name}” פג, אבל הקובץ שלו ({file}) מכיל {n} אישור, והסרתו תסיר את "
-"כל מה שבו, גם את האישורים התקינים. יש לפנות למי שעוזר לך."
-msgstr[1] ""
-"תוקפו של „{name}” פג, אבל הקובץ שלו ({file}) מכיל {n} אישורים, והסרתו תסיר את"
-" כולם, גם את התקינים. יש לפנות למי שעוזר לך."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"תוקפו של „{name}” פג. הוא נוסף בדרך ש-Wheelhouse לא יכול להסיר; יש לפנות למי "
-"שעוזר לך."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "„{name}” הוסר ואינו מהימן עוד."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"„{name}” נוסף למחשב הזה ותוקפו פג ב-{date}. אין לסמוך על אישור שתוקפו פג. "
-"אפשר להסיר אותו אם כבר אין בו צורך; אם עדיין יש בו צורך, יש לבקש אישור חדש "
-"ממי שנתן לך אותו. הסרתו דורשת את הססמה שלך."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"„{name}” נוסף למחשב הזה ותוקפו יפוג ב-{date}. כדאי לבקש אישור חדש ממי שנתן לך"
-" אותו לפני כן."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d ב%B"
@@ -181,12 +124,6 @@ msgstr "נמצאה מצלמה מובנית מהסוג של מחשבים נייד
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "בית קפה, מלון, שדה תעופה או כל מקום אחר. שום דבר לא נכנס."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} אישור דורש תשומת לב"
-msgstr[1] "{n} אישורים דורשים תשומת לב"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -273,9 +210,6 @@ msgid ""
 msgstr ""
 "עותק בדיקה של חזרה לאחור פועל כעת. יש להפעיל מחדש קודם, כדי שהמחשב יחזור "
 "לגרסה הרגילה."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr "תוקפו של אישור אבטחה פג, יפוג בתוך 30 יום, או שהאישור הוסר."
 
 msgid "A slideshow of your own pictures"
 msgstr "מצגת של התמונות שלך"
@@ -406,9 +340,6 @@ msgstr "הוספה, הפעלה או הסרה של VPN או של שירות רק�
 
 msgid "Added by you"
 msgstr "נוסף על ידך"
-
-msgid "Added to this computer"
-msgstr "נוסף למחשב הזה"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "הוספת מדפסת, וקובצי מנהלי התקן מהיצרן"
@@ -620,9 +551,6 @@ msgstr "נדרש אימות כדי למחוק הגדרות חשובות לצור
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "נדרש אימות כדי להתקין את EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "נדרש אימות כדי להסיר אישור מהימן"
-
 msgid "Automatic"
 msgstr "אוטומטי"
 
@@ -742,9 +670,6 @@ msgstr ""
 " אם הבעיה חוזרת אחרי זה, יש לכבות את „עדכונים אוטומטיים” ב-Wheelhouse ולפנות "
 "למי שעוזר לך."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr "עדכונים אוטומטיים, ביטול עדכון, התראות קושחה ואישורים"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -836,22 +761,6 @@ msgstr "יכול להתקין תכנה ולשנות הגדרות מערכת. י�
 
 msgid "Cancel"
 msgstr "ביטול"
-
-msgid "Certificate"
-msgstr "אישור"
-
-msgid "Certificate alert"
-msgstr "התראת אישור"
-
-msgid "Certificate alerts"
-msgstr "התראות אישורים"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"אישורים הם הדרך שבה המחשב יודע שאתר מאובטח הוא אמיתי. התראה מופיעה כשתוקפו של"
-" אישור פג, עומד לפוג בקרוב, או כשאישור הוסר."
 
 msgid "Change"
 msgstr "שינוי"
@@ -1124,9 +1033,6 @@ msgstr "פרטי הבעיה נאספים."
 
 msgid "Colors and wallpaper"
 msgstr "צבעים ורקע"
-
-msgid "Comes with the system"
-msgstr "מגיע עם המערכת"
 
 msgid "Coming from Windows"
 msgstr "מגיעים מ-Windows"
@@ -1540,14 +1446,6 @@ msgstr "הכול עודכן, למעט: %s. שום דבר לא התקלקל. ני
 msgid "Experience"
 msgstr "נקודת התחלה"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "התוקף פג ב-{date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "בתוקף עד {date}"
-
 msgid "Fair"
 msgstr "סבירה"
 
@@ -1684,13 +1582,6 @@ msgid ""
 msgstr ""
 "ברשת עם ססמה, חלון קטן ישאל אחר כך איפה היא: „בית”, „עבודה” או „מקום ציבורי”."
 " לא בטוח? כדאי להשאיר „מקום ציבורי”."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"לאישור שתוקפו פג ושנוסף למחשב הזה מוצעת האפשרות „הסרה”. האישורים של Fedora "
-"עצמה מוחלפים בעדכונים, ולכן כדאי להשאיר את העדכונים האוטומטיים פעילים."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2313,21 +2204,6 @@ msgstr "הוא נמצא ב-Wheelhouse אם יהיה בו צורך שוב."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "זה פעיל. מההפעלה מחדש הבאה, נעילת הדיסק תשוחרר מעצמה."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"הקובץ שלו השתנה או מכיל יותר מאישור אחד, ולכן שום דבר לא הוסר. יש לפנות למי "
-"שעוזר לך."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"הקובץ שלו הוסר, אבל „{name}” עדיין מהימן: הוא נוסף גם במקום אחר. יש לפנות למי"
-" שעוזר לך."
-
 msgid "January"
 msgstr "ינואר"
 
@@ -2633,13 +2509,6 @@ msgstr "לא נמצא רכיב רשת אלחוטית."
 
 msgid "No Wi-Fi networks found."
 msgstr "לא נמצאו רשתות אלחוטיות."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"אין התראות: אף אישור אבטחה שהמחשב הזה סומך עליו לא פג, לא יפוג בתוך 30 יום "
-"ולא הוסר."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "אם אין תשובה תוך 2 דקות: המחשב יחזור לאחור מעצמו."
@@ -2976,9 +2845,6 @@ msgstr "יש לפתוח את Wheelhouse, „חדר המנועים”, „דיס�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "יש לפתוח את Wheelhouse, „חדר המנועים”, „דיסק והפעלה”. תחת „תיקונים נפוצים”, להפעיל את התיקון שמתאים לבעיה."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "פתחו את Wheelhouse. כל עוד אישור זקוק לתשומת לב, „סקירה” מציגה „התראות אישורים” תחת „תיקונים מהירים”."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "יש לפתוח את Wheelhouse, „קבלת עזרה”, „שמירת פרטי הבעיה”."
 
@@ -3047,9 +2913,6 @@ msgstr "פתיחת יישום"
 
 msgid "Open it"
 msgstr "פתיחה"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "פתיחת מסך הגדרות ה-BIOS של המחשב"
 
 msgid "Open the computer's own settings screen"
 msgstr "פתיחת מסך ההגדרות של המחשב עצמו"
@@ -3527,9 +3390,6 @@ msgstr "הסרת יישומים"
 msgid "Remove Apps is open"
 msgstr "„הסרת יישומים” פתוח"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "הסרת אישור שנוסף למחשב הזה מרשימת האישורים המהימנים"
-
 msgid "Remove an app"
 msgstr "הסרת יישום"
 
@@ -3538,9 +3398,6 @@ msgstr "הסרת יישומים"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "הסרת יישומים שהותקנו מקובצי ‎.rpm או ‎.deb"
-
-msgid "Remove it"
-msgstr "הסרה"
 
 msgid "Remove media codecs"
 msgstr "הסרת מקודדי מדיה"
@@ -3561,9 +3418,6 @@ msgstr "הסרת דברים שהמחשב כבר לא צריך"
 msgid "Remove {title}?"
 msgstr "להסיר את {title}?"
 
-msgid "Removed"
-msgstr "הוסר"
-
 msgid "Removed. Restart to finish."
 msgstr "הוסר. יש להפעיל מחדש כדי לסיים."
 
@@ -3572,9 +3426,6 @@ msgstr "הורדות ישנות של כלי שורת פקודה מוסרות."
 
 msgid "Removing old system update files and unused app parts."
 msgstr "קובצי עדכון מערכת ישנים וחלקי יישומים שלא בשימוש מוסרים."
-
-msgid "Removing the certificate."
-msgstr "האישור מוסר."
 
 msgid "Removing the test marker."
 msgstr "סמן הבדיקה מוסר."
@@ -3821,9 +3672,6 @@ msgstr "האתחול המאובטח פעיל."
 
 msgid "Secure Boot on or off is fine."
 msgstr "אתחול מאובטח פעיל או כבוי, שניהם בסדר."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "אישורי אבטחה שתוקפם פג, יפוג בקרוב, או שהוסרו"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "יש לבחור אותו וללחוץ Delete. הוא עובר לאשפה."
@@ -4474,17 +4322,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "המצלמה ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"האישור „{name}” נוסף למחשב הזה והוסר, ולכן הוא כבר לא מהימן. אם לא הסרת אותו "
-"בעצמך, יש לפנות למי שעוזר לך."
-
-msgid "The certificates couldn't be checked."
-msgstr "לא ניתן היה לבדוק את האישורים."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "השינוי לא בוצע, ושום דבר לא נשאר אחריו."
 
@@ -5065,9 +4902,6 @@ msgid ""
 msgstr ""
 "אין גרסה קודמת לחזור אליה אם החזרת ההגדרות לא עובדת, ולכן הבדיקה לא רצה. כדאי"
 " לנסות אחרי העדכון הבא."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr "אישורי האבטחה האלה דורשים תשומת לב. יש לבחור אחד כדי לראות מה לעשות."
 
 msgid "They open in Chrome."
 msgstr "הם נפתחים ב-Chrome."
@@ -5841,9 +5675,6 @@ msgstr ""
 "איפה {network}? כאן נקבע למה התקנים אחרים ברשת יוכלו להגיע אחרי ש-EvenKeelOS "
 "תותקן. בכל מקום שלא בטוחים לגביו, כדאי לבחור „מקום ציבורי”."
 
-msgid "Where it's from"
-msgstr "המקור"
-
 msgid "Where things are"
 msgstr "איפה הדברים נמצאים"
 
@@ -5942,9 +5773,6 @@ msgstr "תכניות Windows ‏(‎.exe, ‎.msi)"
 
 msgid "Windows-style"
 msgstr "בסגנון Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "סרגל תחתון בסגנון Windows או הסרגל העליון הרגיל"
 
 msgid "Wired"
 msgstr "קווי"
@@ -6901,20 +6729,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} שנייה עד כה"
 msgstr[1] "{n} שניות עד כה"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"‏{n} אישור אבטחה פג, יפוג בתוך 30 יום או הוסר. כדי לראות איזה, יש לפתוח את "
-"Wheelhouse."
-msgstr[1] ""
-"‏{n} אישורי אבטחה פגו, יפוגו בתוך 30 יום או הוסרו. כדי לראות אילו, יש לפתוח "
-"את Wheelhouse."
 
 #, python-brace-format
 msgid ""
@@ -8905,14 +8719,19 @@ msgstr "חלוקת הדפים של Wheelhouse לארבעה אזורים"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "כפתור התחלה גדול יותר, שלבים ברורים יותר, Wheelhouse משנה גודל בזמן אמת"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "אישורי אבטחה שתוקפם פג, יפוג בתוך 30 יום, או שהוסרו"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire אישור מהימן תוקף"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "‏ONLYOFFICE מחליף את ‏LibreOffice; נוספו מצלמה וסורק מסמכים"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "‏משאבים מובנים (גם ב-USB חי); צג המערכת הוסר"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "עדכונים אוטומטיים, ביטול עדכון וקושחה"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "שום דבר לא השתנה, ולכן חומת האש נשארה כפי שהייתה: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr "התראות האישורים הוסרו; מתגי חומת האש מסבירים מדוע הם נכשלים"

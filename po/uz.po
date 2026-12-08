@@ -49,67 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       VPN-ni oʻz kompaniyasining yuklab olish manbaidan qoʻshish (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME berilmasa: birini tanlash)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"“{name}” Fedora bilan birga keladi. Ishonchli roʻyxat har safar ishga "
-"tushganda Fedora-ning joriy roʻyxatidan qayta tuziladi, shuning uchun "
-"yangilanish uni almashtiradi yoki olib tashlaydi; avtomatik yangilanishlarni "
-"yoqilgan holda qoldiring. Agar bu ogohlantirish yangilash va qayta ishga "
-"tushirishdan keyin ham qolsa, yordamchingizga xabar bering."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"“{name}” muddati tugagan, lekin uning faylida ({file}) {n} ta sertifikat bor "
-"va uni oʻchirish ularning hammasini, yaxshilarini ham oʻchiradi. "
-"Yordamchingizga xabar bering."
-msgstr[1] ""
-"“{name}” muddati tugagan, lekin uning faylida ({file}) {n} ta sertifikat bor "
-"va uni oʻchirish ularning hammasini, yaxshilarini ham oʻchiradi. "
-"Yordamchingizga xabar bering."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"“{name}” muddati tugagan. U Wheelhouse oʻchira olmaydigan usulda qoʻshilgan; "
-"yordamchingizga xabar bering."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "“{name}” olib tashlandi va endi ishonchli emas."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"“{name}” ushbu kompyuterga qoʻshilgan va muddati {date} da tugagan. Muddati "
-"tugagan sertifikatga tayanib boʻlmaydi. Agar u endi kerak boʻlmasa, uni "
-"oʻchiring; agar kerak boʻlsa, uni sizga bergan kishidan yangisini soʻrang. "
-"Uni oʻchirish uchun parolingiz kerak."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"“{name}” ushbu kompyuterga qoʻshilgan va muddati {date} da tugaydi. Undan "
-"oldin uni sizga bergan kishidan yangisini soʻrang."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d-%B"
@@ -189,12 +128,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Kafe, mehmonxona, aeroport yoki boshqa istalgan joy. Hech narsa kirib "
 "kelmaydi."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} ta sertifikatga eʼtibor kerak"
-msgstr[1] "{n} ta sertifikatga eʼtibor kerak"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -287,11 +220,6 @@ msgid ""
 msgstr ""
 "Qaytarish sinovi nusxasi ishlamoqda. Kompyuter odatdagi versiyaga qaytishi "
 "uchun avval qayta ishga tushiring."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Xavfsizlik sertifikati muddati tugagan, 30 kun ichida tugaydi yoki olib "
-"tashlangan."
 
 msgid "A slideshow of your own pictures"
 msgstr "Oʻz rasmlaringizdan slayd-shou"
@@ -427,9 +355,6 @@ msgstr "VPN yoki ilovaning fon xizmatini qoʻshish, yoqish yoki olib tashlash"
 
 msgid "Added by you"
 msgstr "Siz tomonidan qoʻshilgan"
-
-msgid "Added to this computer"
-msgstr "Ushbu kompyuterga qoʻshildi"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -672,9 +597,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS-ni oʻrnatish uchun autentifikatsiya talab qilinadi"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Ishonchli sertifikatni oʻchirish uchun autentifikatsiya talab qilinadi"
-
 msgid "Automatic"
 msgstr "Avtomatik"
 
@@ -798,11 +720,6 @@ msgstr ""
 "Wheelhouse-da “Avtomatik yangilanishlar”ni oʻchiring va yordamchingizga xabar"
 " bering."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Avtomatik yangilanishlar, yangilanishni bekor qilish, proshivka va sertifikat"
-" haqidagi ogohlantirishlar"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -901,23 +818,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Bekor qilish"
-
-msgid "Certificate"
-msgstr "Sertifikat"
-
-msgid "Certificate alert"
-msgstr "Sertifikat haqida ogohlantirish"
-
-msgid "Certificate alerts"
-msgstr "Sertifikat haqidagi ogohlantirishlar"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Sertifikatlar — bu kompyuterning xavfsiz veb-sayt haqiqiy ekanligini bilish "
-"usuli. Sertifikat muddati tugaganida, tez orada tugayotganida yoki olib "
-"tashlanganida ogohlantirish koʻrsatiladi."
 
 msgid "Change"
 msgstr "Oʻzgartirish"
@@ -1207,9 +1107,6 @@ msgstr "Muammo tafsilotlari yigʻilmoqda."
 
 msgid "Colors and wallpaper"
 msgstr "Ranglar va fon rasmi"
-
-msgid "Comes with the system"
-msgstr "Tizim bilan birga keladi"
 
 msgid "Coming from Windows"
 msgstr "Windows-dan oʻtayotganlar uchun"
@@ -1647,14 +1544,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Boshlanish nuqtasi"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Muddati tugagan: {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Muddati tugaydi: {date}"
-
 msgid "Fair"
 msgstr "Oʻrtacha"
 
@@ -1804,15 +1693,6 @@ msgid ""
 msgstr ""
 "Parolli tarmoqda kichik oyna u qayerda ekanini soʻraydi: Uy, Ish yoki Jamoat "
 "joyi. Ishonchingiz komil emasmi? “Jamoat joyi”ni qoldiring."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Ushbu kompyuterga qoʻshilgan va muddati tugagan sertifikat uchun “Uni "
-"oʻchirish” taklif qilinadi. Fedora-ning oʻz sertifikatlari yangilanishlar "
-"bilan almashtiriladi, shuning uchun avtomatik yangilanishlarni yoqilgan holda"
-" qoldiring."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2467,21 +2347,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "Yoqildi. Keyingi qayta ishga tushirishdan boshlab disk oʻzi qulfdan chiqadi."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Uning fayli oʻzgargan yoki unda bir nechta sertifikat bor, shuning uchun hech"
-" narsa oʻchirilmagan. Yordamchingizga xabar bering."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Uning fayli oʻchirildi, lekin “{name}” hali ham ishonchli: u boshqa joyga ham"
-" qoʻshilgan. Yordamchingizga xabar bering."
-
 msgid "January"
 msgstr "Yanvar"
 
@@ -2807,14 +2672,6 @@ msgstr "Wi-Fi topilmadi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi tarmoqlari topilmadi."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Ogohlantirishlar yoʻq: ushbu kompyuter ishonadigan birorta xavfsizlik "
-"sertifikatining muddati tugamagan, 30 kun ichida tugamaydi va u olib "
-"tashlanmagan."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "2 daqiqa ichida javob boʻlmasa: u oʻzi oldingi versiyaga qaytadi."
@@ -3166,9 +3023,6 @@ msgstr "Wheelhouse > Mashinalar xonasi > Disk va ishga tushirish boʻlimini ochi
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse > Mashinalar xonasi > Disk va ishga tushirish boʻlimini oching. “Koʻp uchraydigan tuzatishlar” ostida muammoga mos keladiganini yoqing."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse-ni oching. Sertifikat diqqat talab qilayotgan paytda “Umumiy koʻrinish” boʻlimida “Tezkor tuzatishlar” ostida “Sertifikat haqidagi ogohlantirishlar” koʻrsatiladi."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "Wheelhouse > Yordam olish > Muammo tafsilotlarini saqlash boʻlimini oching."
@@ -3239,9 +3093,6 @@ msgstr "Ilovani ochish"
 
 msgid "Open it"
 msgstr "Uni ochish"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Kompyuterning BIOS sozlamalari ekranini ochish"
 
 msgid "Open the computer's own settings screen"
 msgstr "Kompyuterning oʻz sozlamalari ekranini ochish"
@@ -3743,10 +3594,6 @@ msgstr "Ilovalarni oʻchirish"
 msgid "Remove Apps is open"
 msgstr "“Ilovalarni oʻchirish” oynasi ochiq"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Ushbu kompyuterga qoʻshilgan sertifikatni ishonchli roʻyxatdan olib tashlash"
-
 msgid "Remove an app"
 msgstr "Ilovani oʻchirish"
 
@@ -3755,9 +3602,6 @@ msgstr "Ilovalarni oʻchirish"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm yoki .deb fayllardan oʻrnatilgan ilovalarni oʻchirish"
-
-msgid "Remove it"
-msgstr "Uni oʻchirish"
 
 msgid "Remove media codecs"
 msgstr "Media kodeklarini olib tashlash"
@@ -3778,9 +3622,6 @@ msgstr "Kompyuterga endi kerak boʻlmagan narsalarni oʻchirish"
 msgid "Remove {title}?"
 msgstr "{title} oʻchirilsinmi?"
 
-msgid "Removed"
-msgstr "Oʻchirildi"
-
 msgid "Removed. Restart to finish."
 msgstr "Oʻchirildi. Yakunlash uchun qayta ishga tushiring."
 
@@ -3791,9 +3632,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Eski tizim yangilanishi fayllari va ishlatilmayotgan ilova qismlari "
 "oʻchirilmoqda."
-
-msgid "Removing the certificate."
-msgstr "Sertifikat oʻchirilmoqda."
 
 msgid "Removing the test marker."
 msgstr "Sinov belgisi olib tashlanmoqda."
@@ -4053,11 +3891,6 @@ msgstr "Xavfsiz yuklash yoqilgan."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Xavfsiz yuklash yoqilgan ham, oʻchirilgan ham boʻlishi mumkin."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Muddati tugagan, tez orada muddati tugaydigan yoki oʻchirib tashlangan "
-"xavfsizlik sertifikatlari"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr ""
@@ -4751,18 +4584,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"“{name}” sertifikati ushbu kompyuterga qoʻshilgan edi va olib tashlandi, "
-"shuning uchun u endi ishonchli emas. Agar uni siz olib tashlamagan "
-"boʻlsangiz, yordamchingizga xabar bering."
-
-msgid "The certificates couldn't be checked."
-msgstr "Sertifikatlarni tekshirib boʻlmadi."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Oʻzgartirish kiritilmadi va hech narsa qolmadi."
 
@@ -5382,11 +5203,6 @@ msgid ""
 msgstr ""
 "Sozlamalarni qaytarish ishlamasa, qaytish uchun oldingi versiya yoʻq, shuning"
 " uchun sinov ishga tushmaydi. Uni keyingi yangilanishdan keyin sinab koʻring."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Bu xavfsizlik sertifikatlariga eʼtibor kerak. Nima qilishni koʻrish uchun "
-"bittasini tanlang."
 
 msgid "They open in Chrome."
 msgstr "Ular Chrome-da ochiladi."
@@ -6204,9 +6020,6 @@ msgstr ""
 "nimaga yetib bora olishini belgilaydi. Ishonchingiz komil boʻlmagan har "
 "qanday joyda “Jamoat joyi”ni tanlang."
 
-msgid "Where it's from"
-msgstr "Qayerdan olingan"
-
 msgid "Where things are"
 msgstr "Narsalar qayerda"
 
@@ -6311,9 +6124,6 @@ msgstr "Windows dasturlari (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows uslubi"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows uslubidagi pastki panel yoki standart yuqori panel"
 
 msgid "Wired"
 msgstr "Simli"
@@ -7297,20 +7107,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "hozircha {n} soniya"
 msgstr[1] "hozircha {n} soniya"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} ta xavfsizlik sertifikatining muddati tugagan, 30 kun ichida tugaydi yoki"
-" u olib tashlangan. Qaysi biri ekanini koʻrish uchun Wheelhouse-ni oching."
-msgstr[1] ""
-"{n} ta xavfsizlik sertifikatining muddati tugagan, 30 kun ichida tugaydi yoki"
-" ular olib tashlangan. Qaysilari ekanini koʻrish uchun Wheelhouse-ni oching."
 
 #, python-brace-format
 msgid ""
@@ -9362,14 +9158,23 @@ msgstr "Wheelhouse sahifalarini toʻrtta boʻlimga ajrating"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Kattaroq Boshlash tugmasi, aniqroq qadamlar, Wheelhouse oʻlchamini darhol oʻzgartiradi"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Muddati tugagan, 30 kun ichida muddati tugaydigan yoki oʻchirib tashlangan xavfsizlik sertifikatlari"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire sertifikat ishonch muddati"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE LibreOffice o‘rnini egalladi; Kamera va Hujjat skaneri qo‘shildi"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resurslar o‘rnatilgan (live USB’da ham); Tizim monitori olib tashlandi"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Avtomatik yangilanishlar, yangilanishni bekor qilish va proshivka"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Hech narsa oʻzgarmadi, shuning uchun xavfsizlik devori avvalgidek qoldi: "
+"{reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Sertifikat haqidagi ogohlantirishlar olib tashlandi; xavfsizlik devori "
+"tugmalari nega ishlamaganini aytadi"

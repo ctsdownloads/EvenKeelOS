@@ -144,3 +144,11 @@ def test_remove_deletes_only_the_packages_files_and_reloads_udev(rules, commands
     assert capsys.readouterr().out == f"Removed {rules / '70-pad.rules'}\n"
     assert commands.ran == [["/usr/bin/udevadm", "control", "--reload"],
                             ["/usr/bin/udevadm", "trigger", "--action=change"]]
+
+
+ROOT_ONLY = "This helper runs as root, through polkit."
+
+
+def test_main_runs_only_as_root(monkeypatch, refused):
+    monkeypatch.setattr(evenkeel_os_ui.os, "geteuid", lambda: 1000)
+    assert refused(hwrules.main, ["evenkeel-os-hwrules", "remove", "pkg"]) == ROOT_ONLY

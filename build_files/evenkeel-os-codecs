@@ -8,13 +8,8 @@ title=$(gettext "Install Media Codecs")
 . /usr/libexec/evenkeel-os-codecs-lib.sh
 SETUP=/usr/libexec/evenkeel-os-codecs-setup
 ADMIN=/usr/libexec/evenkeel-os-codecs-admin
-# Started from Wheelhouse: windows show inside it, through the same options and answers as zenity's.
-zenity=zenity; [ -n "${EVENKEEL_OS_PANEL:-}" ] && zenity=/usr/libexec/evenkeel-os-dialog
-# A window width grown with the text size, as Wheelhouse's are (no more than fits a 1366 x 768 screen).
-width() {
-  awk -v n="$1" -v s="$(gsettings get org.gnome.desktop.interface text-scaling-factor 2>/dev/null)" \
-    'BEGIN { if (s + 0 < 1) s = 1; w = int(n * s + 0.5); print (w > 1200 ? 1200 : w) }'
-}
+# shellcheck source=build_files/evenkeel-os-dialog-lib.sh
+. /usr/libexec/evenkeel-os-dialog-lib.sh
 ARGS=("$@")
 NO_RESTART=""   # set by --no-restart: the installed window doesn't offer a restart (the setup checklist does)
 
@@ -50,7 +45,7 @@ ask() {   # prints web or full, or nothing for "Not now"
   local note out rc everything
   note=$(gettext "Either choice installs with no password.")
   everything=$(gettext "Everything")
-  out=$("$zenity" --question --title="$title" --width="$(width 600)" \
+  out=$(dialog --question --title="$title" --width="$(width 600)" \
         --ok-label="$(gettext "Web video only")" --extra-button="$everything" --cancel-label="$(gettext "Not now")" \
         --text="$(gettext "Some video formats (like most web video) need extra codecs that Fedora, and this system, leave out because of patents in some countries. Installing them is your choice and your responsibility.\n\nWeb video only: lets Firefox play most web video. A small addition to the system.\n\nEverything: plays all common video and audio, in every app. It replaces some parts of the system, so system updates take a little longer.\n\nNot now: they're in Wheelhouse, Apps, Media codecs, any time.\n\nPick by what you need. If you only watch video in Firefox, Web video only is enough.")\n\n$note" 2>/dev/null); rc=$?
   if [ "$rc" -eq 0 ]; then say web; elif [ "$out" = "$everything" ]; then say full; fi
@@ -61,16 +56,16 @@ install_with_window() {   # $1 = web or full
   run_helper "$1" >"$log" 2>&1 &
   pid=$!
   ( while kill -0 "$pid" 2>/dev/null; do echo; sleep 1; done; echo 100 ) | \
-    "$zenity" --progress --pulsate --auto-close --no-cancel --title="$title" --text="$(gettext "Installing the codecs. This can take a few minutes.")"
+    dialog --progress --pulsate --auto-close --no-cancel --title="$title" --text="$(gettext "Installing the codecs. This can take a few minutes.")"
   wait "$pid"; rc=$?
   if [ "$rc" -eq 0 ] && [ -n "$NO_RESTART" ]; then     # the setup checklist offers the restart
-    "$zenity" --info --title="$title" --width="$(width 480)" \
+    dialog --info --title="$title" --width="$(width 480)" \
       --text="$(gettext "The codecs are installed. They start working after a restart, which the setup checklist offers at its end.")"
   elif [ "$rc" -eq 0 ]; then
-    "$zenity" --question --title="$title" --ok-label="$(gettext "Restart now")" --cancel-label="$(gettext "Later")" \
+    dialog --question --title="$title" --ok-label="$(gettext "Restart now")" --cancel-label="$(gettext "Later")" \
       --text="$(gettext "The codecs are installed.\n\nRecommended: Restart now to start using them. Or Later.")" && systemctl reboot
   else
-    "$zenity" --error --title="$title" --width="$(width 520)" \
+    dialog --error --title="$title" --width="$(width 520)" \
       --text="$(gettext "It didn't work, and nothing was changed.")\n\n$(sed -n '/^error:/,$p' "$log" | head -n 10 | head -c 900)\n\n$(gettext "Try again later.")"
   fi
   rm -f "$log"

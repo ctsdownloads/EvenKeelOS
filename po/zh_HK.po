@@ -49,51 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       從該公司自己的下載來源新增 VPN（mullvad、proton、ivpn、\n"
 "                                        nordvpn；沒有 NAME：選擇一個）"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"「{name}」隨 Fedora 提供。每次啟動時，信任清單都會根據 Fedora "
-"目前的清單重新建立，因此更新會取代或移除它；請保持自動更新開啟。如果更新並重新啟動後此提示仍然存在，請通知你的協助者。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] "「{name}」已過期，但其檔案（{file}）包含 {n} 個憑證，移除它會把所有憑證一併移除，包括有效的憑證。請通知你的協助者。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr "「{name}」已過期。它的新增方式令 Wheelhouse 無法將其移除；請通知你的協助者。"
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "「{name}」已移除，不再受信任。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"「{name}」曾新增至此電腦，並已於 {date} "
-"過期。不應倚賴已過期的憑證。如果你不再需要它，請將它移除；如果仍需要，請向提供它給你的人索取新的憑證。移除它需要你的密碼。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr "「{name}」曾新增至此電腦，並將於 {date} 過期。請在此之前向提供它給你的人索取新的憑證。"
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%-m月%-d日%A"
@@ -164,11 +119,6 @@ msgstr "找到一個較新型的手提電腦內置鏡頭。"
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "咖啡店、酒店、機場或任何其他地方。任何連線都無法進入。"
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} 個憑證需要留意"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -244,9 +194,6 @@ msgid ""
 "A rollback test copy is running. Restart first, so the computer goes back to "
 "the usual version."
 msgstr "正在運行回滾測試副本。請先重新啟動，讓電腦回復至平時使用的版本。"
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr "安全憑證已過期、將於 30 日內過期，或已被移除。"
 
 msgid "A slideshow of your own pictures"
 msgstr "輪播你自己的圖片"
@@ -370,9 +317,6 @@ msgstr "新增、開啟或移除 VPN 或應用程式的背景服務"
 
 msgid "Added by you"
 msgstr "由你新增"
-
-msgid "Added to this computer"
-msgstr "已新增至此電腦"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "新增打印機，以及來自製造商的打印機驅動程式檔案"
@@ -571,9 +515,6 @@ msgstr "需要驗證才能刪除修復測試的重要設定"
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "需要驗證才能安裝 EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "需要驗證才能移除受信任的憑證"
-
 msgid "Automatic"
 msgstr "自動"
 
@@ -680,9 +621,6 @@ msgid ""
 msgstr ""
 "之後自動更新會暫停 3 日，以免有問題的更新馬上回來。如果之後問題再次出現，請在 Wheelhouse 中關閉「自動更新」，並通知你的協助者。"
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr "自動更新、撤銷更新、韌體及憑證提示"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -767,20 +705,6 @@ msgstr "可以安裝軟件和更改系統設定。點擊以開啟此權限。"
 
 msgid "Cancel"
 msgstr "取消"
-
-msgid "Certificate"
-msgstr "憑證"
-
-msgid "Certificate alert"
-msgstr "憑證提示"
-
-msgid "Certificate alerts"
-msgstr "憑證提示"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr "憑證是電腦用來確認安全網站真偽的方法。當有憑證已過期、快將過期或已被移除時，系統會顯示提示。"
 
 msgid "Change"
 msgstr "更改"
@@ -1022,9 +946,6 @@ msgstr "正在收集問題詳情。"
 
 msgid "Colors and wallpaper"
 msgstr "顏色和牆紙"
-
-msgid "Comes with the system"
-msgstr "隨系統提供"
 
 msgid "Coming from Windows"
 msgstr "從 Windows 轉過來"
@@ -1417,14 +1338,6 @@ msgstr "除以下項目外，所有項目均已更新：%s。沒有東西損壞�
 msgid "Experience"
 msgstr "起點"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "已於 {date} 過期"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "於 {date} 過期"
-
 msgid "Fair"
 msgstr "尚可"
 
@@ -1556,11 +1469,6 @@ msgid ""
 "For a network with a password, a small window then asks where it is: Home, "
 "Work or Public place. Not sure? Keep Public place."
 msgstr "如果網絡需要密碼，之後會有一個小視窗詢問它在哪裏：「家居」、「工作」或「公共場所」。不確定？請保留「公共場所」。"
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr "如果是曾新增至此電腦而已過期的憑證，它會提供「移除」。Fedora 自己的憑證會由更新取代，因此請保持自動更新開啟。"
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2138,17 +2046,6 @@ msgstr "如果你想再次使用，它在 Wheelhouse 中。"
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "已開啟。從下次重新啟動起，磁碟會自動解鎖。"
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr "它的檔案已改變或包含多於一個憑證，因此沒有移除任何東西。請通知你的協助者。"
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr "它的檔案已移除，但「{name}」仍然受信任：它也曾被新增至其他地方。請通知你的協助者。"
-
 msgid "January"
 msgstr "1月"
 
@@ -2443,11 +2340,6 @@ msgstr "找不到 Wi-Fi。"
 
 msgid "No Wi-Fi networks found."
 msgstr "找不到 Wi-Fi 網絡。"
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr "沒有提示：這部電腦信任的安全憑證均未過期、不會在 30 日內過期，亦未被移除。"
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "2 分鐘內沒有回應：它會自動退回。"
@@ -2765,9 +2657,6 @@ msgstr "開啟 Wheelhouse、「機艙」、「磁碟與啟動」。長條會顯�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "開啟 Wheelhouse、「機艙」、「磁碟與啟動」。在「常見修正」下，開啟與問題相符的那一項。"
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "開啟 Wheelhouse。當有憑證需要處理時，「概覽」會在「快速修正」下顯示「憑證提示」。"
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "開啟 Wheelhouse、「取得協助」、「儲存問題詳情」。"
 
@@ -2831,9 +2720,6 @@ msgstr "開啟應用程式"
 
 msgid "Open it"
 msgstr "開啟"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "開啟電腦的 BIOS 設定畫面"
 
 msgid "Open the computer's own settings screen"
 msgstr "開啟電腦本身的設定畫面"
@@ -3262,9 +3148,6 @@ msgstr "移除應用程式"
 msgid "Remove Apps is open"
 msgstr "「移除應用程式」已開啟"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "將曾新增至這部電腦的憑證從信任清單中移除"
-
 msgid "Remove an app"
 msgstr "移除應用程式"
 
@@ -3273,9 +3156,6 @@ msgstr "移除應用程式"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "移除從 .rpm 或 .deb 檔案安裝的應用程式"
-
-msgid "Remove it"
-msgstr "移除"
 
 msgid "Remove media codecs"
 msgstr "移除媒體編解碼器"
@@ -3296,9 +3176,6 @@ msgstr "移除電腦不再需要的東西"
 msgid "Remove {title}?"
 msgstr "要移除 {title} 嗎？"
 
-msgid "Removed"
-msgstr "已移除"
-
 msgid "Removed. Restart to finish."
 msgstr "已移除。請重新啟動以完成。"
 
@@ -3307,9 +3184,6 @@ msgstr "正在移除舊的命令列工具下載。"
 
 msgid "Removing old system update files and unused app parts."
 msgstr "正在移除舊的系統更新檔案和不使用的應用程式元件。"
-
-msgid "Removing the certificate."
-msgstr "正在移除憑證。"
 
 msgid "Removing the test marker."
 msgstr "正在移除測試標記。"
@@ -3544,9 +3418,6 @@ msgstr "安全啟動已開啟。"
 
 msgid "Secure Boot on or off is fine."
 msgstr "安全啟動開啟或關閉都可以。"
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "已過期、快將過期或已被移除的安全憑證"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "選取它並按 Delete 鍵。它會移到回收筒。"
@@ -4165,15 +4036,6 @@ msgstr "視窗右上角的按鈕可將視窗最小化、最大化和關閉，與
 msgid "The camera ({device})"
 msgstr "相機（{device}）"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr "憑證「{name}」曾新增至這部電腦，現已被移除，因此不再受信任。如果不是你移除它的，請通知你的協助者。"
-
-msgid "The certificates couldn't be checked."
-msgstr "無法檢查憑證。"
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "沒有作出變更，也沒有留下任何東西。"
 
@@ -4701,9 +4563,6 @@ msgid ""
 "There's no earlier version to fall back to if putting the settings back "
 "doesn't work, so the test doesn't run. Try it after the next update."
 msgstr "如果放回設定不成功，就沒有較早的版本可以退回，因此測試不會運行。請在下次更新後再試。"
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr "這些安全憑證需要留意。選擇一個，看看需要做甚麼。"
 
 msgid "They open in Chrome."
 msgstr "它們會在 Chrome 中開啟。"
@@ -5415,9 +5274,6 @@ msgid ""
 "EvenKeelOS is installed. Pick Public place anywhere you're not sure."
 msgstr "{network} 在哪裏？這會設定安裝 EvenKeelOS 後，此網絡上的其他裝置可以連到甚麼。凡是不確定的地方，都請選擇「公共場所」。"
 
-msgid "Where it's from"
-msgstr "來自哪裏"
-
 msgid "Where things are"
 msgstr "東西在哪裏"
 
@@ -5510,9 +5366,6 @@ msgstr "Windows 程式（.exe、.msi）"
 
 msgid "Windows-style"
 msgstr "Windows 風格"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows 風格的底部列或標準頂部列"
 
 msgid "Wired"
 msgstr "有線"
@@ -6422,15 +6275,6 @@ msgstr "{n} TB"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "目前已 {n} 秒"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] "{n} 個安全憑證已過期、將於 30 日內過期，或已被移除。請開啟 Wheelhouse 查看是哪些。"
 
 #, python-brace-format
 msgid ""
@@ -8448,14 +8292,19 @@ msgstr "將 Wheelhouse 的頁面分成四個部分"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "更大的「開始」按鈕、更清晰的步驟，Wheelhouse 即時調整大小"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "已過期、將於 30 日內過期或已被移除的安全憑證"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire 憑證 信任 到期"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE 取代 LibreOffice，新增相機和文件掃描器"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "內置 Resources（Live USB 同樣包含），移除系統監視器"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "自動更新、撤銷更新和韌體"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "沒有任何改變，所以防火牆維持原樣：{reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr "已移除憑證提示；防火牆開關失敗時會說明原因"

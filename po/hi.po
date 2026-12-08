@@ -49,66 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       कंपनी के अपने डाउनलोड स्रोत से VPN जोड़ें (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME न हो तो: कोई एक चुनें)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" Fedora के साथ आता है। विश्वसनीय सर्टिफ़िकेट की लिस्ट हर बार सिस्टम"
-" चालू होने पर Fedora की मौजूदा लिस्ट से फिर से बनाई जाती है, इसलिए अपडेट आने "
-"पर वह बदल जाती है या हट जाती है; ऑटोमैटिक अपडेट चालू रखें। अगर अपडेट करने और "
-"रीस्टार्ट करने के बाद भी यह अलर्ट बना रहता है, तो अपने हेल्पर को बताएँ।"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" की समय-सीमा खत्म हो गई है, लेकिन इसकी फ़ाइल ({file}) में {n} "
-"सर्टिफ़िकेट है, और इसे हटाने से उसमें मौजूद सब हट जाएँगे, अच्छे वाले भी। अपने"
-" हेल्पर को बताएँ।"
-msgstr[1] ""
-"\"{name}\" की समय-सीमा खत्म हो गई है, लेकिन इसकी फ़ाइल ({file}) में {n} "
-"सर्टिफ़िकेट हैं, और इसे हटाने से वे सभी हट जाएँगे, अच्छे वाले भी। अपने हेल्पर"
-" को बताएँ।"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" की समय-सीमा खत्म हो गई है। इसे ऐसे जोड़ा गया था कि Wheelhouse इसे "
-"हटा नहीं सकता; अपने हेल्पर को बताएँ।"
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" हटा दिया गया है और अब विश्वसनीय नहीं है।"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" को इस कंप्यूटर में जोड़ा गया था और इसकी समय-सीमा {date} को खत्म हो"
-" गई। जिस सर्टिफ़िकेट की समय-सीमा खत्म हो चुकी हो, उस पर भरोसा नहीं करना "
-"चाहिए। अगर आपको इसकी अब ज़रूरत नहीं है, तो इसे हटा दें; अगर है, तो इसे देने "
-"वाले से नया सर्टिफ़िकेट माँगें। इसे हटाने के लिए आपका पासवर्ड चाहिए।"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" को इस कंप्यूटर में जोड़ा गया था और इसकी समय-सीमा {date} को खत्म हो"
-" जाएगी। उससे पहले, जिसने आपको यह दिया था, उससे नया सर्टिफ़िकेट माँग लें।"
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
@@ -185,12 +125,6 @@ msgstr "नए तरह के लैपटॉप में लगा एक �
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "कैफ़े, होटल, एयरपोर्ट या कोई भी दूसरी जगह। कुछ भी अंदर नहीं आ सकता।"
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} सर्टिफ़िकेट पर ध्यान देने की ज़रूरत है"
-msgstr[1] "{n} सर्टिफ़िकेट पर ध्यान देने की ज़रूरत है"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -280,11 +214,6 @@ msgid ""
 msgstr ""
 "रोलबैक टेस्ट कॉपी चल रही है। पहले रीस्टार्ट करें, ताकि कंप्यूटर सामान्य "
 "वर्ज़न पर वापस लौट जाए।"
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"किसी सुरक्षा सर्टिफ़िकेट की समय-सीमा खत्म हो गई है, 30 दिनों के अंदर खत्म "
-"होने वाली है, या उसे हटा दिया गया है।"
 
 msgid "A slideshow of your own pictures"
 msgstr "आपकी अपनी तस्वीरों का स्लाइडशो"
@@ -419,9 +348,6 @@ msgstr "VPN या किसी ऐप की बैकग्राउंड स
 
 msgid "Added by you"
 msgstr "आपके द्वारा जोड़ा गया"
-
-msgid "Added to this computer"
-msgstr "इस कंप्यूटर में जोड़ा गया"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "प्रिंटर और निर्माता की ओर से प्रिंटर ड्राइवर फ़ाइलें जोड़ना"
@@ -652,9 +578,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS इंस्टॉल करने के लिए प्रमाणीकरण की ज़रूरत है"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "किसी विश्वसनीय सर्टिफ़िकेट को हटाने के लिए प्रमाणीकरण की ज़रूरत है"
-
 msgid "Automatic"
 msgstr "ऑटोमैटिक"
 
@@ -773,9 +696,6 @@ msgstr ""
 "वापस न आए। अगर उसके बाद समस्या फिर से आए, तो Wheelhouse में \"ऑटोमैटिक "
 "अपडेट\" बंद करें और अपने हेल्पर को बताएँ।"
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr "ऑटोमैटिक अपडेट, अपडेट को पूर्ववत करना, फ़र्मवेयर और सर्टिफ़िकेट अलर्ट"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -872,23 +792,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "रद्द करें"
-
-msgid "Certificate"
-msgstr "सर्टिफ़िकेट"
-
-msgid "Certificate alert"
-msgstr "सर्टिफ़िकेट अलर्ट"
-
-msgid "Certificate alerts"
-msgstr "सर्टिफ़िकेट अलर्ट"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"सर्टिफ़िकेट की मदद से कंप्यूटर जानता है कि कोई सुरक्षित वेबसाइट असली है। जब "
-"किसी सर्टिफ़िकेट की समय-सीमा खत्म हो चुकी हो, जल्द ही खत्म होने वाली हो या "
-"उसे हटा दिया गया हो, तो एक अलर्ट दिखाया जाता है।"
 
 msgid "Change"
 msgstr "बदलें"
@@ -1172,9 +1075,6 @@ msgstr "समस्या की जानकारी इकट्ठा क�
 
 msgid "Colors and wallpaper"
 msgstr "रंग और वॉलपेपर"
-
-msgid "Comes with the system"
-msgstr "सिस्टम के साथ आता है"
 
 msgid "Coming from Windows"
 msgstr "Windows से आ रहे हैं"
@@ -1600,14 +1500,6 @@ msgstr ""
 msgid "Experience"
 msgstr "शुरुआत"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "{date} को समय-सीमा खत्म हो गई"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "{date} को समय-सीमा खत्म हो जाएगी"
-
 msgid "Fair"
 msgstr "ठीक-ठाक"
 
@@ -1757,14 +1649,6 @@ msgid ""
 msgstr ""
 "पासवर्ड वाले नेटवर्क के लिए, इसके बाद एक छोटी विंडो पूछती है कि वह कहाँ है: "
 "घर, दफ़्तर या सार्वजनिक जगह। पक्का नहीं पता? \"सार्वजनिक जगह\" ही रहने दें।"
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"इस कंप्यूटर में जोड़े गए किसी सर्टिफ़िकेट की समय-सीमा खत्म होने पर यह \"इसे "
-"हटाएँ\" का विकल्प देता है। Fedora के अपने सर्टिफ़िकेट अपडेट से बदल दिए जाते "
-"हैं, इसलिए ऑटोमैटिक अपडेट चालू रखें।"
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2411,21 +2295,6 @@ msgstr "अगर आपको यह फिर से चाहिए, तो �
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "यह चालू है। आपके अगले रीस्टार्ट से, डिस्क अपने आप अनलॉक हो जाएगी।"
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"इसकी फ़ाइल बदल गई है या इसमें एक से ज़्यादा सर्टिफ़िकेट हैं, इसलिए कुछ भी "
-"हटाया नहीं गया। अपने हेल्पर को बताएँ।"
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"इसकी फ़ाइल हटा दी गई है, लेकिन \"{name}\" अभी भी विश्वसनीय है: इसे कहीं और भी"
-" जोड़ा गया था। अपने हेल्पर को बताएँ।"
-
 msgid "January"
 msgstr "जनवरी"
 
@@ -2749,14 +2618,6 @@ msgstr "कोई वाई-फाई नहीं मिला।"
 
 msgid "No Wi-Fi networks found."
 msgstr "कोई भी वाई-फाई नेटवर्क नहीं मिला।"
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"कोई अलर्ट नहीं: इस कंप्यूटर के भरोसे वाले किसी भी सुरक्षा सर्टिफ़िकेट की "
-"समय-सीमा न तो खत्म हुई है, न 30 दिनों के अंदर खत्म होने वाली है, और न ही कोई "
-"हटाया गया है।"
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "2 मिनट में कोई जवाब नहीं आया: यह अपने आप वापस चला जाएगा।"
@@ -3106,9 +2967,6 @@ msgstr "Wheelhouse, \"इंजन रूम\", \"डिस्क और स्�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse, \"इंजन रूम\", \"डिस्क और स्टार्टअप\" खोलें। \"आम फ़िक्स\" में, समस्या से मेल खाने वाला फ़िक्स चालू करें।"
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse खोलें। जब किसी सर्टिफ़िकेट पर ध्यान देने की ज़रूरत हो, तब \"ओवरव्यू\" में \"झटपट फ़िक्स\" के अंतर्गत \"सर्टिफ़िकेट अलर्ट\" दिखते हैं।"
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Wheelhouse, \"मदद पाएँ\", \"समस्या की जानकारी सेव करें\" खोलें।"
 
@@ -3178,9 +3036,6 @@ msgstr "कोई ऐप खोलें"
 
 msgid "Open it"
 msgstr "इसे खोलें"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "कंप्यूटर की BIOS सेटिंग स्क्रीन खोलें"
 
 msgid "Open the computer's own settings screen"
 msgstr "कंप्यूटर की अपनी सेटिंग स्क्रीन खोलें"
@@ -3677,11 +3532,6 @@ msgstr "ऐप्स हटाएँ"
 msgid "Remove Apps is open"
 msgstr "\"ऐप्स हटाएँ\" खुला है"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"इस कंप्यूटर में जोड़े गए किसी सर्टिफ़िकेट को विश्वसनीय सर्टिफ़िकेट की लिस्ट "
-"से हटाएँ"
-
 msgid "Remove an app"
 msgstr "एक ऐप हटाएँ"
 
@@ -3690,9 +3540,6 @@ msgstr "ऐप्स हटाएँ"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm या .deb फ़ाइलों से इंस्टॉल किए गए ऐप्स हटाएँ"
-
-msgid "Remove it"
-msgstr "इसे हटाएँ"
 
 msgid "Remove media codecs"
 msgstr "मीडिया कोडेक हटाएँ"
@@ -3713,9 +3560,6 @@ msgstr "उन चीज़ों को हटाएँ जिनकी कं�
 msgid "Remove {title}?"
 msgstr "{title} हटाएँ?"
 
-msgid "Removed"
-msgstr "हटाया गया"
-
 msgid "Removed. Restart to finish."
 msgstr "हटा दिया गया। पूरा करने के लिए रीस्टार्ट करें।"
 
@@ -3726,9 +3570,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "पुरानी सिस्टम अपडेट फ़ाइलें और ऐप के इस्तेमाल न होने वाले हिस्से हटाए जा रहे "
 "हैं।"
-
-msgid "Removing the certificate."
-msgstr "सर्टिफ़िकेट हटाया जा रहा है।"
 
 msgid "Removing the test marker."
 msgstr "टेस्ट मार्कर हटाया जा रहा है।"
@@ -3983,11 +3824,6 @@ msgstr "सिक्योर बूट चालू है।"
 
 msgid "Secure Boot on or off is fine."
 msgstr "सिक्योर बूट चालू या बंद, दोनों ठीक हैं।"
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"वे सुरक्षा सर्टिफ़िकेट जिनकी समय-सीमा खत्म हो चुकी है, जल्द ही खत्म होने वाली"
-" है या जिन्हें हटा दिया गया है"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "इसे चुनें और Delete की दबाएँ। यह रद्दी में चला जाता है।"
@@ -4664,18 +4500,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "कैमरा ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"इस कंप्यूटर में \"{name}\" सर्टिफ़िकेट जोड़ा गया था और उसे हटा दिया गया है, "
-"इसलिए अब उस पर भरोसा नहीं किया जाता। अगर आपने इसे हटाया नहीं था, तो अपने "
-"हेल्पर को बताएँ।"
-
-msgid "The certificates couldn't be checked."
-msgstr "सर्टिफ़िकेट की जाँच नहीं की जा सकी।"
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "बदलाव नहीं किया गया, और कुछ भी पीछे नहीं छोड़ा गया।"
 
@@ -5288,11 +5112,6 @@ msgid ""
 msgstr ""
 "अगर सेटिंग वापस करने से काम नहीं बनता, तो वापस जाने के लिए कोई पुराना वर्ज़न "
 "मौजूद नहीं है, इसलिए टेस्ट नहीं चलता। अगले अपडेट के बाद इसे आज़माएँ।"
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"इन सुरक्षा सर्टिफ़िकेट पर ध्यान देने की ज़रूरत है। यह देखने के लिए कि क्या "
-"करना है, कोई एक चुनें।"
 
 msgid "They open in Chrome."
 msgstr "वे Chrome में खुलते हैं।"
@@ -6106,9 +5925,6 @@ msgstr ""
 "दूसरे डिवाइस किन चीज़ों तक पहुँच सकते हैं। जहाँ भी पक्का न पता हो, "
 "\"सार्वजनिक जगह\" चुनें।"
 
-msgid "Where it's from"
-msgstr "यह कहाँ से है"
-
 msgid "Where things are"
 msgstr "चीज़ें कहाँ हैं"
 
@@ -6214,9 +6030,6 @@ msgstr "Windows प्रोग्राम (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows-स्टाइल"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows-स्टाइल निचला बार या स्टैंडर्ड ऊपरी बार"
 
 msgid "Wired"
 msgstr "वायर्ड"
@@ -7174,22 +6987,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "अब तक {n} सेकंड"
 msgstr[1] "अब तक {n} सेकंड"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} सुरक्षा सर्टिफ़िकेट की समय-सीमा खत्म हो गई है, 30 दिनों के अंदर खत्म होने"
-" वाली है, या उसे हटा दिया गया है। कौन-सा है, यह देखने के लिए Wheelhouse "
-"खोलें।"
-msgstr[1] ""
-"{n} सुरक्षा सर्टिफ़िकेट की समय-सीमा खत्म हो गई है, 30 दिनों के अंदर खत्म होने"
-" वाली है, या उन्हें हटा दिया गया है। कौन-से हैं, यह देखने के लिए Wheelhouse "
-"खोलें।"
 
 #, python-brace-format
 msgid ""
@@ -9206,14 +9003,21 @@ msgstr "Wheelhouse के पेजों को चार सेक्शन �
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "बड़ा स्टार्ट बटन, ज़्यादा साफ़ चरण, Wheelhouse का आकार तुरंत बदलता है"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "वे सुरक्षा सर्टिफ़िकेट जिनकी समय-सीमा खत्म हो चुकी है, 30 दिनों के अंदर खत्म होने वाली है या जिन्हें हटा दिया गया है"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "सर्टिफ़िकेट ssl tls https भरोसा समय-सीमा"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE ने LibreOffice की जगह ली; कैमरा और डॉक्यूमेंट स्कैनर जोड़े गए"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "रिसोर्सेज अब सिस्टम में शामिल (लाइव USB में भी); सिस्टम मॉनिटर हटाया गया"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "ऑटोमैटिक अपडेट, अपडेट को पूर्ववत करना और फ़र्मवेयर"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "कुछ भी नहीं बदला, इसलिए फ़ायरवॉल जैसा था वैसा ही रहा: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"सर्टिफ़िकेट अलर्ट हटा दिए गए; फ़ायरवॉल स्विच अब बताते हैं कि वे क्यों विफल "
+"हुए"

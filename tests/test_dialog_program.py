@@ -1,10 +1,11 @@
 import importlib
 import sys
+import types
 
 import pytest
 
 import evenkeel_os_ui
-from panel_fakes import install_toolkit
+from panel_fakes import ToolkitError, Widget, install_toolkit
 
 dialog = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-dialog", "dialog_program")
 
@@ -47,3 +48,32 @@ def test_enter_presses_no_only_when_no_is_the_default(dialogs, flags, first, oth
     assert buttons[first].told("grab_focus") == [()]
     assert buttons[other].told("grab_focus") == []
     assert shown.ok is buttons["Yes, add it"]
+
+
+def test_a_file_window_starts_in_downloads_with_its_filter_and_hands_over_the_pick(dialogs, monkeypatch, tmp_path):
+    made = Widget()
+    monkeypatch.setattr(dialogs.Gtk, "FileDialog", lambda **_kwargs: made)
+    monkeypatch.setattr(dialogs, "user_folder", lambda _name: tmp_path)
+    got = []
+    dialogs.open_file("window", "Pick a Windows program", ("Windows programs", ["*.exe", "*.msi"]), got.append)
+    (f,), = made.told("set_default_filter")
+    assert f.told("add_pattern") == [("*.exe",), ("*.msi",)]
+    assert len(made.told("set_initial_folder")) == 1
+    (window, cancellable, done), = made.told("open")
+    assert (window, cancellable) == ("window", None)
+
+    def cancelled(_result):
+        raise ToolkitError
+    done(types.SimpleNamespace(open_finish=lambda _result: types.SimpleNamespace(get_path=lambda: "/d/a.exe")), None)
+    done(types.SimpleNamespace(open_finish=cancelled), None)
+    assert got == ["/d/a.exe", None]
+
+
+def test_a_file_window_with_no_patterns_has_no_filter(dialogs, monkeypatch, tmp_path):
+    made = Widget()
+    monkeypatch.setattr(dialogs.Gtk, "FileDialog", lambda **_kwargs: made)
+    monkeypatch.setattr(dialogs, "user_folder", lambda _name: tmp_path / "missing")
+    dialogs.open_file("window", "Pick a file", ("", []), print)
+    assert made.told("set_default_filter") == []
+    assert made.told("set_initial_folder") == []
+

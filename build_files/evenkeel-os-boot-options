@@ -7,7 +7,6 @@
 While it saves, restarting and shutting down are blocked, and it checks the next start's settings afterwards.
 """
 import fcntl
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_bootopts as bootopts  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
-from evenkeel_os_ui import _, fail, save_json  # noqa: E402
+from evenkeel_os_ui import _, fail, require_root, save_json  # noqa: E402
 
 LOCK = Path("/run/evenkeel-os/boot-options.lock")
 # A restart while rpm-ostree writes the new version loses the change, so the system holds restarts until it's done.
@@ -52,8 +51,7 @@ def change(settings):
 
 
 def main(argv):
-    if os.geteuid() != 0:
-        fail("This helper runs as root, through polkit.")
+    require_root()
     if argv[1:2] != ["set"]:
         fail(__doc__, 2)
     LOCK.parent.mkdir(parents=True, exist_ok=True)

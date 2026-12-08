@@ -49,71 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       dodaje VPN iz izvora za preuzimanje njegove tvrtke (mullvad, proton, ivpn,\n"
 "                                        nordvpn; bez NAME: odabir)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"„{name}” dolazi uz Fedoru. Popis pouzdanih certifikata ponovno se sastavlja "
-"iz Fedorina trenutačnog popisa pri svakom pokretanju, pa ga ažuriranje "
-"zamjenjuje ili uklanja; ostavite automatska ažuriranja uključena. Ako ovo "
-"upozorenje ostane i nakon ažuriranja i ponovnog pokretanja, obavijestite svog"
-" pomagača."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"„{name}” je istekao, ali njegova datoteka ({file}) sadrži {n} certifikat, a "
-"njezinim bi se uklanjanjem uklonili svi, pa i valjani. Obavijestite svog "
-"pomagača."
-msgstr[1] ""
-"„{name}” je istekao, ali njegova datoteka ({file}) sadrži {n} certifikata, a "
-"njezinim bi se uklanjanjem uklonili svi, pa i valjani. Obavijestite svog "
-"pomagača."
-msgstr[2] ""
-"„{name}” je istekao, ali njegova datoteka ({file}) sadrži {n} certifikata, a "
-"njezinim bi se uklanjanjem uklonili svi, pa i valjani. Obavijestite svog "
-"pomagača."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"„{name}” je istekao. Dodan je na način koji Wheelhouse ne može poništiti; "
-"obavijestite svog pomagača."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "„{name}” je uklonjen i više nije pouzdan."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"„{name}” dodan je na ovo računalo i istekao je {date}. Na certifikat koji je "
-"istekao ne biste se trebali oslanjati. Uklonite ga ako vam više nije "
-"potreban; ako jest, zatražite novi od osobe koja vam ga je dala. Za "
-"uklanjanje je potrebna vaša lozinka."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"„{name}” dodan je na ovo računalo i istječe {date}. Prije toga zatražite novi"
-" od osobe koja vam ga je dala."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d. %B"
@@ -194,13 +129,6 @@ msgstr ""
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Kafić, hotel, zračna luka ili bilo koje drugo mjesto. Ništa ne ulazi."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} certifikat zahtijeva pažnju"
-msgstr[1] "{n} certifikata zahtijevaju pažnju"
-msgstr[2] "{n} certifikata zahtijeva pažnju"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -293,10 +221,6 @@ msgid ""
 msgstr ""
 "Pokrenuta je probna kopija za test vraćanja. Najprije ponovno pokrenite "
 "računalo kako bi se vratilo na uobičajenu verziju."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Sigurnosni certifikat je istekao, istječe u roku od 30 dana ili je uklonjen."
 
 msgid "A slideshow of your own pictures"
 msgstr "Dijaprojekcija vaših vlastitih slika"
@@ -433,9 +357,6 @@ msgstr "Dodajte, uključite ili uklonite VPN ili pozadinsku uslugu aplikacije"
 
 msgid "Added by you"
 msgstr "Dodali ste vi"
-
-msgid "Added to this computer"
-msgstr "Dodano na ovo računalo"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -676,9 +597,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Potrebna je provjera autentičnosti za instalaciju EvenKeelOS-a"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Potrebna je provjera autentičnosti za uklanjanje pouzdanog certifikata"
-
 msgid "Automatic"
 msgstr "Automatski"
 
@@ -801,11 +719,6 @@ msgstr ""
 "ažuriranje ne bi odmah vratilo. Ako se problem nakon toga ponovno pojavi, "
 "isključite Automatska ažuriranja u Wheelhouseu i obavijestite svog pomagača."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automatska ažuriranja, poništavanje ažuriranja, upozorenja o firmveru i "
-"certifikatima"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -902,23 +815,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Odustani"
-
-msgid "Certificate"
-msgstr "Certifikat"
-
-msgid "Certificate alert"
-msgstr "Upozorenje o certifikatu"
-
-msgid "Certificate alerts"
-msgstr "Upozorenja o certifikatima"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Certifikati su način na koji računalo zna da je sigurna web-stranica prava. "
-"Pojavljuje se upozorenje kad je neki certifikat istekao, uskoro istječe ili "
-"je uklonjen."
 
 msgid "Change"
 msgstr "Promijeni"
@@ -1201,9 +1097,6 @@ msgstr "Prikupljanje pojedinosti o problemu."
 
 msgid "Colors and wallpaper"
 msgstr "Boje i pozadina"
-
-msgid "Comes with the system"
-msgstr "Dolazi sa sustavom"
 
 msgid "Coming from Windows"
 msgstr "Prelazak s Windowsa"
@@ -1639,14 +1532,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Polazište"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Isteklo {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Istječe {date}"
-
 msgid "Fair"
 msgstr "Osrednja"
 
@@ -1793,14 +1678,6 @@ msgid ""
 msgstr ""
 "Za mrežu s lozinkom zatim se u malom prozoru pita gdje se nalazi: Dom, Posao "
 "ili Javno mjesto. Niste sigurni? Zadržite Javno mjesto."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Za certifikat koji je istekao, a dodan je na ovo računalo, nudi Ukloni ga. "
-"Fedorine vlastite certifikate zamjenjuju ažuriranja, pa ostavite automatska "
-"ažuriranja uključena."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2448,21 +2325,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "Uključeno je. Od sljedećeg ponovnog pokretanja disk će se sam otključati."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Njegova se datoteka promijenila ili sadrži više od jednog certifikata, pa "
-"ništa nije uklonjeno. Obavijestite svog pomagača."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Njegova je datoteka uklonjena, ali „{name}” je i dalje pouzdan: dodan je i "
-"negdje drugdje. Obavijestite svog pomagača."
-
 msgid "January"
 msgstr "siječanj"
 
@@ -2783,13 +2645,6 @@ msgstr "Nije pronađen Wi-Fi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Nisu pronađene Wi-Fi mreže."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Nema upozorenja: nijedan sigurnosni certifikat kojem ovo računalo vjeruje "
-"nije istekao, neće isteći u roku od 30 dana niti je uklonjen."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Nema odgovora u roku od 2 minute: automatski se vraća."
@@ -3138,9 +2993,6 @@ msgstr "Otvorite Wheelhouse, Strojarnica, Disk i pokretanje. Traka prikazuje kol
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Otvorite Wheelhouse, Strojarnica, Disk i pokretanje. U odjeljku Uobičajena rješenja uključite ono koje odgovara problemu."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Otvorite Wheelhouse. Dok neki certifikat zahtijeva pažnju, Pregled prikazuje Upozorenja o certifikatima u odjeljku Brza rješenja."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Otvorite Wheelhouse, Zatražite pomoć, Spremi pojedinosti o problemu."
 
@@ -3210,9 +3062,6 @@ msgstr "Otvori aplikaciju"
 
 msgid "Open it"
 msgstr "Otvori"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Otvori zaslon s postavkama BIOS-a računala"
 
 msgid "Open the computer's own settings screen"
 msgstr "Otvori zaslon postavki računala"
@@ -3715,9 +3564,6 @@ msgstr "Ukloni aplikacije"
 msgid "Remove Apps is open"
 msgstr "Alat Ukloni aplikacije je otvoren"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "Ukloni certifikat dodan na ovo računalo s popisa pouzdanih certifikata"
-
 msgid "Remove an app"
 msgstr "Ukloni aplikaciju"
 
@@ -3726,9 +3572,6 @@ msgstr "Ukloni aplikacije"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Ukloni aplikacije instalirane iz .rpm ili .deb datoteka"
-
-msgid "Remove it"
-msgstr "Ukloni ga"
 
 msgid "Remove media codecs"
 msgstr "Ukloni medijske kodeke"
@@ -3749,9 +3592,6 @@ msgstr "Ukloni stvari koje računalu više nisu potrebne"
 msgid "Remove {title}?"
 msgstr "Želite li ukloniti {title}?"
 
-msgid "Removed"
-msgstr "Uklonjeno"
-
 msgid "Removed. Restart to finish."
 msgstr "Uklonjeno. Ponovno pokrenite računalo da biste dovršili."
 
@@ -3762,9 +3602,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Uklanjanje starih datoteka ažuriranja sustava i nekorištenih dijelova "
 "aplikacija."
-
-msgid "Removing the certificate."
-msgstr "Uklanjanje certifikata."
 
 msgid "Removing the test marker."
 msgstr "Uklanjanje oznake za testiranje."
@@ -4021,10 +3858,6 @@ msgstr "Sigurno pokretanje je uključeno."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Sigurno pokretanje može biti uključeno ili isključeno."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Sigurnosni certifikati koji su istekli, uskoro istječu ili su uklonjeni"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Odaberite je i pritisnite Delete. Ide u Smeće."
@@ -4710,17 +4543,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Certifikat „{name}” dodan je na ovo računalo i uklonjen je, pa mu se više ne "
-"vjeruje. Ako ga niste vi uklonili, obavijestite svog pomagača."
-
-msgid "The certificates couldn't be checked."
-msgstr "Certifikate nije bilo moguće provjeriti."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Promjena nije napravljena i ništa nije ostalo."
 
@@ -5343,11 +5165,6 @@ msgid ""
 msgstr ""
 "Nema ranije verzije na koju se možete vratiti ako vraćanje postavki ne "
 "uspije, pa se test ne pokreće. Pokušajte nakon sljedećeg ažuriranja."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Ovi sigurnosni certifikati zahtijevaju pažnju. Odaberite jedan da biste "
-"vidjeli što trebate učiniti."
 
 msgid "They open in Chrome."
 msgstr "Otvaraju se u Chromeu."
@@ -6159,9 +5976,6 @@ msgstr ""
 "Gdje je {network}? Time se određuje do čega drugi uređaji na njoj mogu doći "
 "nakon instalacije EvenKeelOS-a. Odaberite Javno mjesto kad god niste sigurni."
 
-msgid "Where it's from"
-msgstr "Odakle dolazi"
-
 msgid "Where things are"
 msgstr "Gdje se što nalazi"
 
@@ -6264,9 +6078,6 @@ msgstr "Programi za Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "U stilu Windowsa"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Donja traka u stilu Windowsa ili standardna gornja traka"
 
 msgid "Wired"
 msgstr "Žično"
@@ -7235,23 +7046,6 @@ msgid_plural "{n} seconds so far"
 msgstr[0] "{n} sekunda dosad"
 msgstr[1] "{n} sekunde dosad"
 msgstr[2] "{n} sekundi dosad"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} sigurnosni certifikat je istekao, istječe u roku od 30 dana ili je "
-"uklonjen. Otvorite Wheelhouse da biste vidjeli koji."
-msgstr[1] ""
-"{n} sigurnosna certifikata su istekla, istječu u roku od 30 dana ili su "
-"uklonjena. Otvorite Wheelhouse da biste vidjeli koji."
-msgstr[2] ""
-"{n} sigurnosnih certifikata je isteklo, istječe u roku od 30 dana ili je "
-"uklonjeno. Otvorite Wheelhouse da biste vidjeli koji."
 
 #, python-brace-format
 msgid ""
@@ -9267,14 +9061,21 @@ msgstr "Rasporedite stranice programa Wheelhouse u četiri odjeljka"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Veća tipka Start, jasniji koraci, Wheelhouse odmah mijenja veličinu"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Sigurnosni certifikati koji su istekli, istječu u roku od 30 dana ili su uklonjeni"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certifikat ssl tls https pouzdanost istek"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE zamjenjuje LibreOffice; dodani Kamera i Skener dokumenata"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources je ugrađen (i na live USB-u); Nadzornik sustava uklonjen"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Automatska ažuriranja, poništavanje ažuriranja i firmver"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Ništa se nije promijenilo, pa je vatrozid ostao kakav je bio: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Upozorenja o certifikatima uklonjena su; prekidači vatrozida kažu zašto nisu "
+"uspjeli"

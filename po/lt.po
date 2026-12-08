@@ -49,71 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       pridėti VPN iš jo bendrovės atsisiuntimo šaltinio (mullvad, proton, ivpn,\n"
 "                                        nordvpn; be NAME: pasirinkti)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"„{name}“ pateikiamas kartu su „Fedora“. Patikimų sertifikatų sąrašas "
-"kiekvieno paleidimo metu sudaromas iš naujo pagal dabartinį „Fedora“ sąrašą, "
-"todėl naujinimas jį pakeičia arba pašalina; palikite automatinius naujinimus "
-"įjungtus. Jei šis įspėjimas neišnyksta po naujinimo ir paleidimo iš naujo, "
-"praneškite savo pagalbininkui."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"„{name}“ nebegalioja, bet jo faile ({file}) yra {n} sertifikatas, o pašalinus"
-" failą būtų pašalinti visi sertifikatai, taip pat ir galiojantys. Praneškite "
-"savo pagalbininkui."
-msgstr[1] ""
-"„{name}“ nebegalioja, bet jo faile ({file}) yra {n} sertifikatai, o pašalinus"
-" failą būtų pašalinti visi sertifikatai, taip pat ir galiojantys. Praneškite "
-"savo pagalbininkui."
-msgstr[2] ""
-"„{name}“ nebegalioja, bet jo faile ({file}) yra {n} sertifikatų, o pašalinus "
-"failą būtų pašalinti visi sertifikatai, taip pat ir galiojantys. Praneškite "
-"savo pagalbininkui."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"„{name}“ nebegalioja. Jis buvo pridėtas taip, kad Wheelhouse negali jo "
-"pašalinti; praneškite savo pagalbininkui."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "„{name}“ pašalintas ir nebelaikomas patikimu."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"„{name}“ buvo pridėtas į šį kompiuterį ir nebegalioja nuo {date}. "
-"Nebegaliojančiu sertifikatu nereikėtų pasikliauti. Pašalinkite jį, jei jo "
-"nebereikia; jei reikia, paprašykite naujo sertifikato to, kas jums jį davė. "
-"Norint jį pašalinti, reikės jūsų slaptažodžio."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"„{name}“ buvo pridėtas į šį kompiuterį ir galioja iki {date}. Iki tol "
-"paprašykite naujo sertifikato to, kas jums jį davė."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%B %-d d., %A"
@@ -193,13 +128,6 @@ msgstr "Rasta naujesnio tipo nešiojamųjų kompiuterių įmontuota kamera."
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Kavinė, viešbutis, oro uostas ar bet kuri kita vieta. Nieko neįleidžiama."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "Reikia atkreipti dėmesį į {n} sertifikatą"
-msgstr[1] "Reikia atkreipti dėmesį į {n} sertifikatus"
-msgstr[2] "Reikia atkreipti dėmesį į {n} sertifikatų"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -291,11 +219,6 @@ msgid ""
 msgstr ""
 "Veikia grąžinimo bandomoji kopija. Pirmiausia paleiskite iš naujo, kad "
 "kompiuteris grįžtų prie įprastos versijos."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Saugos sertifikatas nebegalioja, baigs galioti per 30 dienų arba buvo "
-"pašalintas."
 
 msgid "A slideshow of your own pictures"
 msgstr "Jūsų nuotraukų skaidrių peržiūra"
@@ -430,9 +353,6 @@ msgstr "Pridėti, įjungti arba pašalinti VPN arba programos foninę paslaugą"
 
 msgid "Added by you"
 msgstr "Pridėjote jūs"
-
-msgid "Added to this computer"
-msgstr "Pridėta į šį kompiuterį"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -671,9 +591,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Norint įdiegti EvenKeelOS, reikia patvirtinti tapatybę"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Norint pašalinti patikimą sertifikatą, reikia patvirtinti tapatybę"
-
 msgid "Automatic"
 msgstr "Automatinis"
 
@@ -796,11 +713,6 @@ msgstr ""
 " iškart nesugrįžtų. Jei po to problema pasikartos, Wheelhouse išjunkite "
 "„Automatiniai naujinimai“ ir praneškite savo pagalbininkui."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automatiniai naujinimai, naujinimo atšaukimas, programinės aparatinės įrangos"
-" ir sertifikatų įspėjimai"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -898,23 +810,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Atsisakyti"
-
-msgid "Certificate"
-msgstr "Sertifikatas"
-
-msgid "Certificate alert"
-msgstr "Įspėjimas dėl sertifikato"
-
-msgid "Certificate alerts"
-msgstr "Sertifikatų įspėjimai"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Sertifikatai – tai būdas kompiuteriui žinoti, kad saugi svetainė yra tikra. "
-"Įspėjimas rodomas, kai sertifikatas nebegalioja, netrukus nebegalios arba "
-"buvo pašalintas."
 
 msgid "Change"
 msgstr "Keisti"
@@ -1204,9 +1099,6 @@ msgstr "Renkama išsami informacija apie problemą."
 
 msgid "Colors and wallpaper"
 msgstr "Spalvos ir fonas"
-
-msgid "Comes with the system"
-msgstr "Pateikiama kartu su sistema"
 
 msgid "Coming from Windows"
 msgstr "Perėjusiems iš „Windows“"
@@ -1639,14 +1531,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Pradžios taškas"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Nebegalioja nuo {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Galioja iki {date}"
-
 msgid "Fair"
 msgstr "Vidutinis"
 
@@ -1796,14 +1680,6 @@ msgid ""
 msgstr ""
 "Jei tinklas su slaptažodžiu, mažas langas paklaus, kur jis yra: „Namai“, "
 "„Darbas“ ar „Viešoji vieta“. Nesate tikri? Palikite „Viešoji vieta“."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Nebegaliojančiam sertifikatui, kuris buvo pridėtas į šį kompiuterį, siūloma "
-"„Pašalinti“. Pačios „Fedora“ sertifikatus pakeičia naujinimai, todėl palikite"
-" automatinius naujinimus įjungtus."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2457,21 +2333,6 @@ msgstr "Jei vėl jo norėsite, jį rasite Wheelhouse."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "Įjungta. Nuo kito paleidimo iš naujo diskas atsirakins pats."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Jo failas pasikeitė arba jame yra daugiau nei vienas sertifikatas, todėl "
-"nieko nebuvo pašalinta. Praneškite savo pagalbininkui."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Jo failas pašalintas, bet „{name}“ vis dar laikomas patikimu: jis buvo "
-"pridėtas ir kitoje vietoje. Praneškite savo pagalbininkui."
-
 msgid "January"
 msgstr "Sausis"
 
@@ -2798,13 +2659,6 @@ msgstr "„Wi-Fi“ nerastas."
 
 msgid "No Wi-Fi networks found."
 msgstr "Nerasta jokių „Wi-Fi“ tinklų."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Įspėjimų nėra: nė vienas saugos sertifikatas, kuriuo šis kompiuteris "
-"pasitiki, nėra pasibaigęs, nepasibaigs per 30 dienų ir nebuvo pašalintas."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Jei per 2 minutes neatsakysite, kompiuteris pats grįš atgal."
@@ -3158,9 +3012,6 @@ msgstr "Atidarykite Wheelhouse, „Mašinų skyrius“, „Diskas ir paleidimas�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Atidarykite Wheelhouse, „Mašinų skyrius“, „Diskas ir paleidimas“. Skiltyje „Dažni sprendimai“ įjunkite tą, kuris atitinka problemą."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Atidarykite Wheelhouse. Kol sertifikatui reikia dėmesio, „Apžvalga“ skiltyje „Greiti pataisymai“ rodo „Sertifikatų įspėjimai“."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "Atidarykite Wheelhouse, „Gauti pagalbos“, „Išsaugoti informaciją apie "
@@ -3232,9 +3083,6 @@ msgstr "Atidaryti programą"
 
 msgid "Open it"
 msgstr "Atidaryti"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Atidaryti kompiuterio BIOS nustatymų ekraną"
 
 msgid "Open the computer's own settings screen"
 msgstr "Atidaryti paties kompiuterio nustatymų ekraną"
@@ -3747,10 +3595,6 @@ msgstr "Pašalinti programas"
 msgid "Remove Apps is open"
 msgstr "Langas „Pašalinti programas“ atidarytas"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Pašalinti į šį kompiuterį pridėtą sertifikatą iš patikimų sertifikatų sąrašo"
-
 msgid "Remove an app"
 msgstr "Pašalinti programą"
 
@@ -3759,9 +3603,6 @@ msgstr "Pašalinti programas"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Pašalinti programas, įdiegtas iš .rpm arba .deb failų"
-
-msgid "Remove it"
-msgstr "Pašalinti"
 
 msgid "Remove media codecs"
 msgstr "Pašalinti medijos kodekus"
@@ -3782,9 +3623,6 @@ msgstr "Pašalinti tai, ko kompiuteriui nebereikia"
 msgid "Remove {title}?"
 msgstr "Pašalinti {title}?"
 
-msgid "Removed"
-msgstr "Pašalinta"
-
 msgid "Removed. Restart to finish."
 msgstr "Pašalinta. Kad užbaigtumėte, paleiskite iš naujo."
 
@@ -3794,9 +3632,6 @@ msgstr "Šalinami seni atsisiųsti komandinės eilutės įrankiai."
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Šalinami seni sistemos naujinimo failai ir nenaudojamos programų dalys."
-
-msgid "Removing the certificate."
-msgstr "Šalinamas sertifikatas."
 
 msgid "Removing the test marker."
 msgstr "Šalinama bandomoji žymė."
@@ -4053,11 +3888,6 @@ msgstr "Saugioji įkrova įjungta."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Tinka ir įjungta, ir išjungta saugioji įkrova."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Saugos sertifikatai, kurie nebegalioja, netrukus baigs galioti arba buvo "
-"pašalinti"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Pažymėkite jį ir paspauskite „Delete“. Jis perkeliamas į šiukšlinę."
@@ -4748,18 +4578,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Sertifikatas „{name}“ buvo pridėtas į šį kompiuterį ir yra pašalintas, todėl "
-"nebelaikomas patikimu. Jei ne jūs jį pašalinote, praneškite savo "
-"pagalbininkui."
-
-msgid "The certificates couldn't be checked."
-msgstr "Nepavyko patikrinti sertifikatų."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Pakeitimas nebuvo atliktas, ir nieko neliko."
 
@@ -5381,11 +5199,6 @@ msgid ""
 msgstr ""
 "Nėra ankstesnės versijos, į kurią būtų galima grįžti, jei nustatymų atkūrimas"
 " neveiktų, todėl testas nevykdomas. Pabandykite po kito naujinimo."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Reikia atkreipti dėmesį į šiuos saugos sertifikatus. Pasirinkite vieną, kad "
-"pamatytumėte, ką daryti."
 
 msgid "They open in Chrome."
 msgstr "Jie atidaromi „Chrome“."
@@ -6205,9 +6018,6 @@ msgstr ""
 "pasiekti, kai bus įdiegta EvenKeelOS. Visur, kur nesate tikri, rinkitės "
 "„Viešoji vieta“."
 
-msgid "Where it's from"
-msgstr "Iš kur tai"
-
 msgid "Where things are"
 msgstr "Kur kas yra"
 
@@ -6309,9 +6119,6 @@ msgstr "„Windows“ programos (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "„Windows“ stiliaus"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "„Windows“ stiliaus apatinė juosta arba standartinė viršutinė juosta"
 
 msgid "Wired"
 msgstr "Laidinis"
@@ -7282,23 +7089,6 @@ msgid_plural "{n} seconds so far"
 msgstr[0] "Kol kas {n} sekundė"
 msgstr[1] "Kol kas {n} sekundės"
 msgstr[2] "Kol kas {n} sekundžių"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} saugos sertifikatas nebegalioja, baigs galioti per 30 dienų arba buvo "
-"pašalintas. Atidarykite Wheelhouse, kad pamatytumėte, kuris."
-msgstr[1] ""
-"{n} saugos sertifikatai nebegalioja, baigs galioti per 30 dienų arba buvo "
-"pašalinti. Atidarykite Wheelhouse, kad pamatytumėte, kurie."
-msgstr[2] ""
-"{n} saugos sertifikatų nebegalioja, baigs galioti per 30 dienų arba buvo "
-"pašalinta. Atidarykite Wheelhouse, kad pamatytumėte, kurie."
 
 #, python-brace-format
 msgid ""
@@ -9345,14 +9135,21 @@ msgstr "Suskirstyti Wheelhouse puslapius į keturias dalis"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Didesnis pradžios mygtukas, suprantamesni žingsniai, Wheelhouse keičia dydį iškart"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Saugos sertifikatai, kurie nebegalioja, baigs galioti per 30 dienų arba buvo pašalinti"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "sertifikatas ssl tls https patikimumas galiojimas"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE pakeičia LibreOffice; pridėtos Kamera ir Dokumentų skaitytuvas"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources įtraukta į sistemą (ir į live USB); Sistemos monitorius pašalintas"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr ""
+"Automatiniai naujinimai, naujinimo atšaukimas ir programinė aparatinė įranga"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Nieko nepasikeitė, todėl užkarda liko tokia, kokia buvo: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Sertifikatų įspėjimai pašalinti; užkardos jungikliai nurodo, kodėl nepavyksta"

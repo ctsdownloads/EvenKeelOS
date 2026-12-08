@@ -250,7 +250,7 @@ TOPICS = [
          ]),
      ]),
     ("updates", N_("Updates and safety"), "software-update-available-symbolic",
-     N_("Automatic updates, undoing an update, firmware and certificate alerts"), [
+     N_("Automatic updates, undoing an update and firmware"), [
          (N_("Updates happen on their own"), [
              (N_("Every day at 4 am, or at the next start, the system, your apps and app boxes update."), ""),
              (N_("A new system version is used from the next restart. Keep working, and restart when it suits you."),
@@ -285,14 +285,6 @@ TOPICS = [
               ""),
              (N_("If it says the firmware storage is too full, follow its steps. The computer is safe to use "
                  "meanwhile."), ""),
-         ]),
-         (N_("Certificate alerts"), [
-             (N_("Certificates are how the computer knows a secure website is real. An alert shows when one has "
-                 "expired, expires soon, or was removed."), ""),
-             (N_("Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."),
-              "page:overview"),
-             (N_("For an expired one that was added to this computer, it offers Remove it. Fedora's own ones are "
-                 "replaced by updates, so keep automatic updates on."), ""),
          ]),
      ]),
     ("yours", N_("Making it yours"), "applications-graphics-symbolic",

@@ -49,75 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       إضافة VPN من مصدر التنزيل الخاص بشركته (mullvad، proton، ivpn،\n"
 "                                        nordvpn؛ دون NAME: اختر واحدًا)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"الشهادة \"{name}\" تأتي مع Fedora. يُعاد بناء القائمة الموثوقة من قائمة "
-"Fedora الحالية عند كل بدء تشغيل، لذا يستبدلها التحديث أو يزيلها؛ أبقِ "
-"التحديثات التلقائية مفعّلة. إن بقي هذا التنبيه بعد التحديث وإعادة التشغيل، "
-"فأخبر مساعدك."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"انتهت صلاحية \"{name}\"، لكن ملفها ({file}) يحتوي على {n} شهادة، وإزالته "
-"ستزيلها جميعًا، بما فيها الصالحة. أخبر مساعدك."
-msgstr[1] ""
-"انتهت صلاحية \"{name}\"، لكن ملفها ({file}) يحتوي على {n} شهادة، وإزالته "
-"ستزيلها جميعًا، بما فيها الصالحة. أخبر مساعدك."
-msgstr[2] ""
-"انتهت صلاحية \"{name}\"، لكن ملفها ({file}) يحتوي على {n} شهادتين، وإزالته "
-"ستزيلها جميعًا، بما فيها الصالحة. أخبر مساعدك."
-msgstr[3] ""
-"انتهت صلاحية \"{name}\"، لكن ملفها ({file}) يحتوي على {n} شهادات، وإزالته "
-"ستزيلها جميعًا، بما فيها الصالحة. أخبر مساعدك."
-msgstr[4] ""
-"انتهت صلاحية \"{name}\"، لكن ملفها ({file}) يحتوي على {n} شهادة، وإزالته "
-"ستزيلها جميعًا، بما فيها الصالحة. أخبر مساعدك."
-msgstr[5] ""
-"انتهت صلاحية \"{name}\"، لكن ملفها ({file}) يحتوي على {n} شهادة، وإزالته "
-"ستزيلها جميعًا، بما فيها الصالحة. أخبر مساعدك."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"انتهت صلاحية \"{name}\". أُضيفت بطريقة لا يستطيع Wheelhouse إزالتها؛ أخبر "
-"مساعدك."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "أُزيلت \"{name}\" ولم تعد موثوقة."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"أُضيفت \"{name}\" إلى هذا الكمبيوتر وانتهت صلاحيتها في {date}. لا ينبغي "
-"الاعتماد على شهادة منتهية الصلاحية. أزِلها إن لم تعد بحاجة إليها؛ وإن كنت "
-"بحاجة إليها، فاطلب شهادة جديدة ممن أعطاك إياها. تتطلب إزالتها كلمة سرك."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"أُضيفت \"{name}\" إلى هذا الكمبيوتر وتنتهي صلاحيتها في {date}. اطلب شهادة "
-"جديدة ممن أعطاك إياها قبل ذلك التاريخ."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A، %-d %B"
@@ -201,16 +132,6 @@ msgstr ""
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "مقهى أو فندق أو مطار أو أي مكان آخر. لا شيء يدخل."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} شهادة تحتاج إلى انتباه"
-msgstr[1] "{n} شهادة تحتاج إلى انتباه"
-msgstr[2] "{n} شهادتان تحتاجان إلى انتباه"
-msgstr[3] "{n} شهادات تحتاج إلى انتباه"
-msgstr[4] "{n} شهادة تحتاج إلى انتباه"
-msgstr[5] "{n} شهادة تحتاج إلى انتباه"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -299,10 +220,6 @@ msgid ""
 msgstr ""
 "نسخة اختبار للرجوع إلى الإصدار السابق قيد التشغيل. أعد التشغيل أولاً، حتى "
 "يعود الكمبيوتر إلى الإصدار المعتاد."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"انتهت صلاحية شهادة الأمان، أو ستنتهي صلاحيتها خلال 30 يومًا، أو تمت إزالتها."
 
 msgid "A slideshow of your own pictures"
 msgstr "عرض شرائح من صورك الخاصة"
@@ -434,9 +351,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "أضفته أنت"
-
-msgid "Added to this computer"
-msgstr "أُضيفت إلى هذا الكمبيوتر"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "إضافة طابعة وملفات برنامج تشغيل الطابعة من الشركة المصنعة"
@@ -654,9 +568,6 @@ msgstr "يلزم إجراء المصادقة لحذف الإعدادات الم�
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "المصادقة مطلوبة لتثبيت EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "المصادقة مطلوبة لإزالة شهادة موثوقة"
-
 msgid "Automatic"
 msgstr "تلقائي"
 
@@ -776,10 +687,6 @@ msgstr ""
 "السيئ على الفور. إذا عادت المشكلة بعد ذلك، فأوقف تشغيل التحديثات التلقائية في"
 " Wheelhouse وأخبر مساعدك."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"التحديثات التلقائية، والتراجع عن تحديث، وتنبيهات البرامج الثابتة والشهادات"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -870,23 +777,6 @@ msgstr "يمكنه تثبيت البرامج وتغيير إعدادات الن�
 
 msgid "Cancel"
 msgstr "إلغاء"
-
-msgid "Certificate"
-msgstr "شهادة"
-
-msgid "Certificate alert"
-msgstr "تنبيه بشأن الشهادة"
-
-msgid "Certificate alerts"
-msgstr "تنبيهات الشهادات"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"الشهادات هي الطريقة التي يعرف بها الكمبيوتر أن موقعًا إلكترونيًا آمنًا هو "
-"موقع حقيقي. يظهر تنبيه عندما تكون إحدى الشهادات قد انتهت صلاحيتها، أو ستنتهي "
-"صلاحيتها قريبًا، أو تمت إزالتها."
 
 msgid "Change"
 msgstr "تغيير"
@@ -1158,9 +1048,6 @@ msgstr "جارٍ جمع تفاصيل المشكلة."
 
 msgid "Colors and wallpaper"
 msgstr "الألوان والخلفية"
-
-msgid "Comes with the system"
-msgstr "مضمّن في النظام"
 
 msgid "Coming from Windows"
 msgstr "قادم من Windows"
@@ -1581,14 +1468,6 @@ msgstr ""
 msgid "Experience"
 msgstr "نقطة البداية"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "انتهت صلاحيتها في {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "تنتهي صلاحيتها في {date}"
-
 msgid "Fair"
 msgstr "مقبول"
 
@@ -1735,13 +1614,6 @@ msgid ""
 msgstr ""
 "بالنسبة لشبكة محمية بكلمة سر، ستظهر نافذة صغيرة تسألك عن مكانها: المنزل أو "
 "العمل أو مكان عام. لستَ متأكدًا؟ أبقِ الخيار على \"مكان عام\"."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"للشهادة منتهية الصلاحية التي أُضيفت إلى هذا الكمبيوتر، يعرض \"إزالتها\". أما "
-"شهادات Fedora نفسها فتستبدلها التحديثات، لذا أبقِ التحديثات التلقائية مفعّلة."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2372,20 +2244,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "إنه مُفعَّل. بدءًا من إعادة التشغيل التالية، سيتم فتح قفل القرص تلقائيًا."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"تغيّر ملفها أو أنه يحتوي على أكثر من شهادة، لذا لم يُزَل شيء. أخبر مساعدك."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"أُزيل ملفها، لكن \"{name}\" لا تزال موثوقة: فقد أُضيفت في مكان آخر أيضًا. "
-"أخبر مساعدك."
-
 msgid "January"
 msgstr "يناير"
 
@@ -2699,13 +2557,6 @@ msgstr "لم يتم العثور على شبكة واي فاي."
 
 msgid "No Wi-Fi networks found."
 msgstr "لم يتم العثور على شبكات واي فاي."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"لا توجد تنبيهات: لا توجد شهادة أمان يثق بها هذا الكمبيوتر انتهت صلاحيتها، أو "
-"ستنتهي خلال 30 يومًا، أو أُزيلت."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "إن لم يأتِ رد خلال دقيقتين: يعود من تلقاء نفسه."
@@ -3051,9 +2902,6 @@ msgstr "افتح Wheelhouse، ثم \"غرفة المحركات\"، ثم \"الق
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "افتح Wheelhouse، ثم \"غرفة المحركات\"، ثم \"القرص وبدء التشغيل\". ضمن \"الحلول الشائعة\"، شغّل الحل المطابق للمشكلة."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "افتح Wheelhouse. ما دامت هناك شهادة تحتاج إلى اهتمام، تعرض «نظرة عامة» «تنبيهات الشهادات» ضمن «حلول سريعة»."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "افتح Wheelhouse، ثم \"الحصول على مساعدة\"، ثم \"حفظ تفاصيل المشكلة\"."
 
@@ -3123,9 +2971,6 @@ msgstr "فتح تطبيق"
 
 msgid "Open it"
 msgstr "افتحه"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "افتح شاشة إعدادات BIOS في الكمبيوتر"
 
 msgid "Open the computer's own settings screen"
 msgstr "افتح شاشة الإعدادات الخاصة بالكمبيوتر نفسه"
@@ -3619,9 +3464,6 @@ msgstr "إزالة التطبيقات"
 msgid "Remove Apps is open"
 msgstr "نافذة \"إزالة التطبيقات\" مفتوحة"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "إزالة شهادة تمت إضافتها إلى هذا الكمبيوتر من قائمة الشهادات الموثوقة"
-
 msgid "Remove an app"
 msgstr "إزالة تطبيق"
 
@@ -3630,9 +3472,6 @@ msgstr "إزالة التطبيقات"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "إزالة التطبيقات المثبتة من ملفات .rpm أو .deb"
-
-msgid "Remove it"
-msgstr "إزالتها"
 
 msgid "Remove media codecs"
 msgstr "إزالة برامج ترميز الوسائط"
@@ -3653,9 +3492,6 @@ msgstr "إزالة الأشياء التي لم يعد الكمبيوتر بحا
 msgid "Remove {title}?"
 msgstr "هل تريد إزالة {title}؟"
 
-msgid "Removed"
-msgstr "تمت الإزالة"
-
 msgid "Removed. Restart to finish."
 msgstr "تمت الإزالة. أعد التشغيل للانتهاء."
 
@@ -3665,9 +3501,6 @@ msgstr "جارٍ إزالة تنزيلات أدوات سطر الأوامر ال
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "جارٍ إزالة ملفات تحديثات النظام القديمة وأجزاء التطبيقات غير المستخدمة."
-
-msgid "Removing the certificate."
-msgstr "جارٍ إزالة الشهادة."
 
 msgid "Removing the test marker."
 msgstr "جارٍ إزالة علامة الاختبار."
@@ -3916,10 +3749,6 @@ msgstr "\"التمهيد الآمن\" مُفعَّل."
 
 msgid "Secure Boot on or off is fine."
 msgstr "لا بأس بتشغيل \"التمهيد الآمن\" أو إيقافه."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"شهادات الأمان التي انتهت صلاحيتها أو ستنتهي صلاحيتها قريبًا أو تمت إزالتها"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "حدّده واضغط Delete. ينتقل إلى المهملات."
@@ -4579,17 +4408,6 @@ msgstr "الأزرار في أعلى يمين النافذة تصغّرها وت
 msgid "The camera ({device})"
 msgstr "الكاميرا ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"تمت إضافة الشهادة \"{name}\" إلى هذا الكمبيوتر ثم تمت إزالتها، ولذلك لم تعد "
-"موثوقة. إذا لم تكن أنت من أزالها، فأخبر مساعدك."
-
-msgid "The certificates couldn't be checked."
-msgstr "تعذّر التحقق من الشهادات."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "لم يُجرَ التغيير، ولم يُترَك أي شيء خلفه."
 
@@ -5225,9 +5043,6 @@ msgid ""
 msgstr ""
 "لا يوجد إصدار سابق للعودة إليه إن لم تنجح استعادة الإعدادات، لذا لا يعمل "
 "الاختبار. جرّبه بعد التحديث التالي."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr "تحتاج شهادات الأمان هذه إلى انتباه. اختر واحدة لمعرفة ما يجب فعله."
 
 msgid "They open in Chrome."
 msgstr "تُفتح في Chrome."
@@ -6011,9 +5826,6 @@ msgstr ""
 "أين تقع {network}؟ يحدد هذا ما يمكن للأجهزة الأخرى عليها الوصول إليه بعد "
 "تثبيت EvenKeelOS. اختر \"مكان عام\" كلما لم تكن متأكدًا."
 
-msgid "Where it's from"
-msgstr "مصدره"
-
 msgid "Where things are"
 msgstr "أين توجد الأشياء"
 
@@ -6113,9 +5925,6 @@ msgstr "برامج Windows (.exe، .msi)"
 
 msgid "Windows-style"
 msgstr "على غرار Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "الشريط السفلي على غرار Windows أو الشريط العلوي القياسي"
 
 msgid "Wired"
 msgstr "سلكي"
@@ -7076,32 +6885,6 @@ msgstr[2] "{n} ثانيتان حتى الآن"
 msgstr[3] "{n} ثوانٍ حتى الآن"
 msgstr[4] "{n} ثانية حتى الآن"
 msgstr[5] "{n} ثانية حتى الآن"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} شهادة أمان انتهت صلاحيتها، أو تنتهي خلال 30 يومًا، أو أُزيلت. افتح "
-"Wheelhouse لمعرفة أيها."
-msgstr[1] ""
-"{n} شهادة أمان انتهت صلاحيتها، أو تنتهي خلال 30 يومًا، أو أُزيلت. افتح "
-"Wheelhouse لمعرفة أيها."
-msgstr[2] ""
-"{n} شهادتا أمان انتهت صلاحيتهما، أو تنتهي خلال 30 يومًا، أو أُزيلتا. افتح "
-"Wheelhouse لمعرفة أيهما."
-msgstr[3] ""
-"{n} شهادات أمان انتهت صلاحيتها، أو تنتهي خلال 30 يومًا، أو أُزيلت. افتح "
-"Wheelhouse لمعرفة أيها."
-msgstr[4] ""
-"{n} شهادة أمان انتهت صلاحيتها، أو تنتهي خلال 30 يومًا، أو أُزيلت. افتح "
-"Wheelhouse لمعرفة أيها."
-msgstr[5] ""
-"{n} شهادة أمان انتهت صلاحيتها، أو تنتهي خلال 30 يومًا، أو أُزيلت. افتح "
-"Wheelhouse لمعرفة أيها."
 
 #, python-brace-format
 msgid ""
@@ -9140,14 +8923,19 @@ msgstr "ترتيب صفحات Wheelhouse في أربعة أقسام"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "زر ابدأ أكبر، وخطوات أوضح، ويتغير حجم Wheelhouse مباشرة"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "شهادات الأمان التي انتهت صلاحيتها، أو ستنتهي صلاحيتها خلال 30 يومًا، أو التي تمت إزالتها"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "شهادة ثقة انتهاء الصلاحية certificate ssl tls https trust expire"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "‏ONLYOFFICE يحل محل ‏LibreOffice؛ إضافة الكاميرا وماسح المستندات"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "‏موارد مدمج الآن (وعلى USB المباشر أيضًا)؛ إزالة مراقب النظام"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "التحديثات التلقائية، والتراجع عن تحديث، والبرامج الثابتة"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "لم يتغير شيء، لذا بقي جدار الحماية كما كان: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr "تمت إزالة تنبيهات الشهادات؛ ومفاتيح جدار الحماية تبيّن سبب فشلها"
