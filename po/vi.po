@@ -49,62 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       thêm một VPN từ nguồn tải xuống riêng của công ty đó (mullvad, proton, ivpn,\n"
 "                                        nordvpn; không có NAME: chọn một)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" đi kèm với Fedora. Danh sách tin cậy được xây dựng lại từ danh "
-"sách hiện tại của Fedora mỗi lần khởi động, vì vậy bản cập nhật sẽ thay thế "
-"hoặc bỏ danh sách đó; hãy bật cập nhật tự động. Nếu cảnh báo này vẫn còn sau "
-"khi cập nhật và khởi động lại, hãy báo cho người hỗ trợ của bạn."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" đã hết hạn, nhưng tệp ({file}) của nó chứa {n} chứng chỉ, và việc "
-"xóa tệp này sẽ xóa tất cả các chứng chỉ, kể cả những chứng chỉ hợp lệ. Hãy "
-"báo cho người hỗ trợ của bạn."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" đã hết hạn. Nó đã được thêm vào theo cách mà Wheelhouse không thể "
-"xóa; hãy báo cho người hỗ trợ của bạn."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" đã bị xóa và không còn được tin cậy nữa."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" đã được thêm vào máy tính này và đã hết hạn vào {date}. Không nên "
-"tin tưởng vào chứng chỉ đã hết hạn. Hãy xóa nó nếu bạn không còn cần nữa; nếu"
-" vẫn cần, hãy yêu cầu người đã cung cấp cho bạn cấp một cái mới. Cần nhập mật"
-" khẩu của bạn để xóa."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" đã được thêm vào máy tính này và sẽ hết hạn vào {date}. Trước thời"
-" điểm đó, hãy yêu cầu người đã cấp cho bạn cấp một cái mới."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
@@ -183,11 +127,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Quán cà phê, khách sạn, sân bay hoặc bất cứ nơi nào khác. Không có gì lọt vào"
 " được."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} chứng chỉ cần chú ý"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -278,10 +217,6 @@ msgid ""
 msgstr ""
 "Đang chạy bản sao thử nghiệm để khôi phục về phiên bản trước. Trước tiên hãy "
 "khởi động lại để máy tính quay lại phiên bản thông thường."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Chứng chỉ bảo mật đã hết hạn, sẽ hết hạn trong vòng 30 ngày hoặc đã bị xóa."
 
 msgid "A slideshow of your own pictures"
 msgstr "Một trình chiếu các bức ảnh của riêng bạn"
@@ -417,9 +352,6 @@ msgstr "Thêm, bật hoặc gỡ bỏ VPN hoặc dịch vụ chạy nền của 
 
 msgid "Added by you"
 msgstr "Do bạn thêm"
-
-msgid "Added to this computer"
-msgstr "Đã thêm vào máy tính này"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Thêm máy in và các tệp trình điều khiển máy in từ nhà sản xuất"
@@ -651,9 +583,6 @@ msgstr "Cần xác thực để xóa các cài đặt quan trọng cho bài ki�
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Cần xác thực để cài đặt EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Cần xác thực để xóa chứng chỉ tin cậy"
-
 msgid "Automatic"
 msgstr "Tự động"
 
@@ -774,9 +703,6 @@ msgstr ""
 "có lỗi không quay lại ngay lập tức. Nếu sau đó sự cố vẫn tái diễn, hãy tắt "
 "Cập nhật tự động trong Wheelhouse và báo cho người hỗ trợ của bạn."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr "Cập nhật tự động, hoàn tác cập nhật, cảnh báo về firmware và chứng chỉ"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -869,22 +795,6 @@ msgstr "Có thể cài đặt phần mềm và thay đổi cài đặt hệ th�
 
 msgid "Cancel"
 msgstr "Hủy"
-
-msgid "Certificate"
-msgstr "Chứng chỉ"
-
-msgid "Certificate alert"
-msgstr "Cảnh báo về chứng chỉ"
-
-msgid "Certificate alerts"
-msgstr "Cảnh báo về chứng chỉ"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Chứng chỉ là cách để máy tính biết rằng một trang web bảo mật là thật. Thông "
-"báo sẽ hiển thị khi một chứng chỉ đã hết hạn, sắp hết hạn hoặc đã bị xóa."
 
 msgid "Change"
 msgstr "Thay đổi"
@@ -1162,9 +1072,6 @@ msgstr "Đang thu thập thông tin chi tiết về sự cố."
 
 msgid "Colors and wallpaper"
 msgstr "Màu sắc và hình nền"
-
-msgid "Comes with the system"
-msgstr "Đi kèm với hệ thống"
 
 msgid "Coming from Windows"
 msgstr "Chuyển từ Windows sang"
@@ -1590,14 +1497,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Điểm xuất phát"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Đã hết hạn {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Hết hạn vào {date}"
-
 msgid "Fair"
 msgstr "Trung bình"
 
@@ -1747,14 +1646,6 @@ msgid ""
 msgstr ""
 "Đối với mạng có mật khẩu, một cửa sổ nhỏ sẽ hỏi mạng đó ở đâu: Nhà, Nơi làm "
 "việc hay Nơi công cộng. Bạn không chắc? Hãy giữ Nơi công cộng."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Với một chứng chỉ đã hết hạn từng được thêm vào máy tính này, nó đề xuất Xóa "
-"đi. Các chứng chỉ của chính Fedora được thay thế qua các bản cập nhật, vì vậy"
-" hãy giữ bật cập nhật tự động."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2400,21 +2291,6 @@ msgstr "Nó nằm trong Wheelhouse nếu bạn muốn dùng lại."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "Đã bật. Từ lần khởi động lại tiếp theo, ổ đĩa sẽ tự động mở khóa."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Tệp của nó đã thay đổi hoặc chứa nhiều hơn một chứng chỉ, nên không có gì bị "
-"xóa. Hãy báo cho người hỗ trợ của bạn."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Tệp của nó đã bị xóa, nhưng \"{name}\" vẫn được tin cậy: nó cũng đã được thêm"
-" vào một nơi khác. Hãy báo cho người hỗ trợ của bạn."
-
 msgid "January"
 msgstr "Tháng 1"
 
@@ -2735,13 +2611,6 @@ msgstr "Không tìm thấy Wi-Fi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Không tìm thấy mạng Wi-Fi nào."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Không có cảnh báo: không có chứng chỉ bảo mật nào mà máy tính này tin cậy đã "
-"hết hạn, sẽ hết hạn trong vòng 30 ngày hoặc đã bị xóa."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Nếu không có phản hồi trong 2 phút: hệ thống sẽ tự động quay lại."
@@ -3088,9 +2957,6 @@ msgstr "Mở Wheelhouse, Phòng máy, Ổ đĩa và khởi động. Thanh này c
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Mở Wheelhouse, Phòng máy, Ổ đĩa và khởi động. Trong mục Các cách khắc phục phổ biến, hãy bật cách khắc phục phù hợp với sự cố."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Mở Wheelhouse. Khi có chứng chỉ cần chú ý, Tổng quan hiển thị Cảnh báo về chứng chỉ trong Cách khắc phục nhanh."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Mở Wheelhouse, Nhận trợ giúp, Lưu thông tin chi tiết về sự cố."
 
@@ -3158,9 +3024,6 @@ msgstr "Mở một ứng dụng"
 
 msgid "Open it"
 msgstr "Mở ra"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Mở màn hình cài đặt BIOS của máy tính"
 
 msgid "Open the computer's own settings screen"
 msgstr "Mở màn hình cài đặt của máy tính"
@@ -3654,11 +3517,6 @@ msgstr "Gỡ ứng dụng"
 msgid "Remove Apps is open"
 msgstr "Cửa sổ Gỡ ứng dụng đang mở"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Xóa một chứng chỉ đã được thêm vào máy tính này khỏi danh sách tin cậy của "
-"máy tính"
-
 msgid "Remove an app"
 msgstr "Gỡ ứng dụng"
 
@@ -3667,9 +3525,6 @@ msgstr "Gỡ ứng dụng"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Gỡ các ứng dụng được cài đặt từ tệp .rpm hoặc .deb"
-
-msgid "Remove it"
-msgstr "Xóa đi"
 
 msgid "Remove media codecs"
 msgstr "Gỡ codec đa phương tiện"
@@ -3691,9 +3546,6 @@ msgstr "Xóa những thứ mà máy tính không còn cần nữa"
 msgid "Remove {title}?"
 msgstr "Gỡ {title}?"
 
-msgid "Removed"
-msgstr "Đã xóa"
-
 msgid "Removed. Restart to finish."
 msgstr "Đã gỡ. Hãy khởi động lại để hoàn tất."
 
@@ -3703,9 +3555,6 @@ msgstr "Đang xóa các bản tải xuống công cụ dòng lệnh cũ."
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Đang xóa các tệp cập nhật hệ thống cũ và các phần ứng dụng không sử dụng."
-
-msgid "Removing the certificate."
-msgstr "Đang xóa chứng chỉ."
 
 msgid "Removing the test marker."
 msgstr "Đang xóa dấu đánh dấu thử nghiệm."
@@ -3960,9 +3809,6 @@ msgstr "Khởi động an toàn đang bật."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Bật hoặc tắt Khởi động an toàn đều được."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "Các chứng chỉ bảo mật đã hết hạn, sắp hết hạn hoặc đã bị xóa"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Chọn mục đó rồi nhấn phím Delete. Nó sẽ được chuyển vào Thùng rác."
@@ -4640,18 +4486,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Camera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Chứng chỉ \"{name}\" đã được thêm vào máy tính này và sau đó đã bị xóa, nên "
-"hiện không còn được tin cậy nữa. Nếu bạn không xóa nó, hãy báo cho người hỗ "
-"trợ của bạn."
-
-msgid "The certificates couldn't be checked."
-msgstr "Không thể kiểm tra các chứng chỉ."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Thay đổi chưa được thực hiện, và không có gì bị bỏ lại."
 
@@ -5254,11 +5088,6 @@ msgid ""
 msgstr ""
 "Không có phiên bản trước để quay lại nếu việc khôi phục cài đặt không thành "
 "công, vì vậy bài kiểm tra không chạy. Hãy thử sau bản cập nhật tiếp theo."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Các chứng chỉ bảo mật này cần chú ý. Hãy chọn một chứng chỉ để xem cần làm "
-"gì."
 
 msgid "They open in Chrome."
 msgstr "Chúng mở trong Chrome."
@@ -6070,9 +5899,6 @@ msgstr ""
 "thể truy cập sau khi EvenKeelOS được cài đặt. Hãy chọn Nơi công cộng ở bất cứ"
 " đâu bạn không chắc chắn."
 
-msgid "Where it's from"
-msgstr "Nguồn gốc"
-
 msgid "Where things are"
 msgstr "Mọi thứ nằm ở đâu"
 
@@ -6174,9 +6000,6 @@ msgstr "Chương trình Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Kiểu Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Thanh dưới theo kiểu Windows hoặc thanh trên tiêu chuẩn"
 
 msgid "Wired"
 msgstr "Có dây"
@@ -7152,17 +6975,6 @@ msgstr "{n} TB"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "đến nay {n} giây"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} chứng chỉ bảo mật đã hết hạn, sẽ hết hạn trong vòng 30 ngày hoặc đã bị "
-"xóa. Hãy mở Wheelhouse để xem là những chứng chỉ nào."
 
 #, python-brace-format
 msgid ""
@@ -9208,14 +9020,21 @@ msgstr "Chia các trang của Wheelhouse thành bốn mục"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Nút Bắt đầu lớn hơn, các bước rõ ràng hơn, Wheelhouse đổi kích thước ngay"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Các chứng chỉ bảo mật đã hết hạn, sẽ hết hạn trong vòng 30 ngày hoặc đã bị xóa"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire chứng chỉ tin cậy hết hạn"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE thay thế LibreOffice; đã thêm Máy ảnh và Trình quét tài liệu"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources được tích hợp sẵn (cả trên USB live); đã gỡ Trình theo dõi hệ thống"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Cập nhật tự động, hoàn tác bản cập nhật và firmware"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Không có gì thay đổi nên tường lửa được giữ nguyên: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Đã bỏ cảnh báo về chứng chỉ; các công tắc tường lửa nói rõ lý do khi không "
+"thành công"

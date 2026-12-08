@@ -34,9 +34,14 @@ while read -r url; do
   rm -rf /tmp/dep
 done < <(grep '^git+' build.zig.zon.txt)
 # Zig downloads the rest from Ghostty's server by fingerprint; fonts use Fedora's libraries, as GTK does.
-DESTDIR=/out ../zig/zig build --prefix /usr -Doptimize=ReleaseFast -Dcpu=baseline \
+read -r version _ < <(locked signed ghostty)      # the tarball has no git history to read it from
+DESTDIR=/out ../zig/zig build --prefix /usr -Doptimize=ReleaseFast -Dcpu=baseline -Dversion-string="$version" \
   -Dpie=true -Demit-docs -fsys=fontconfig -fsys=freetype -fsys=harfbuzz
 [ -x /out/usr/bin/ghostty ] || { echo "ERROR: Ghostty built, but /usr/bin/ghostty is missing" >&2; exit 1; }
+about=$(/out/usr/bin/ghostty +version)
+if ! { grep -qx "  - version: $version" <<<"$about" && grep -qx "  - channel: stable" <<<"$about"; }; then
+  echo "ERROR: Ghostty doesn't call itself the stable $version release" >&2; exit 1
+fi
 # The image remakes these shared caches with every app in them; Ghostty's own copies would replace them.
 rm -f /out/usr/share/icons/hicolor/icon-theme.cache /out/usr/share/applications/mimeinfo.cache
 # Ghostty's library for other programs (nothing here uses it), and terminfo Fedora's ncurses-term already has.

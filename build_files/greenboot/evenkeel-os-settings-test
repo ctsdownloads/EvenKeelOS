@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health  # noqa: E402
-from evenkeel_os_ui import fail  # noqa: E402
+from evenkeel_os_ui import fail, require_root  # noqa: E402
 
 SETTINGS = "/usr/libexec/evenkeel-os-settings"
 NO_SAVED_COPY = 7
@@ -47,8 +47,7 @@ def check_ready():
 def main(argv):
     if len(argv) != 1:
         fail(__doc__, 2)
-    if os.geteuid() != 0:
-        fail("This helper runs as root, through polkit.", 2)
+    require_root(2)
     check_ready()
     rc = subprocess.run([SETTINGS, "fresh"], check=False).returncode
     if rc != 0:

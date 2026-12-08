@@ -28,18 +28,6 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/evenkeel-os-settings-test</annotate>
   </action>
 
-  <!-- Certificate alerts: removing a certificate added to this computer. The admin password every time. -->
-  <action id="io.github.ctsdownloads.evenkeel-os.cert-remove">
-    <description>Remove a certificate added to this computer from its trusted list</description>
-    <message>Authentication is required to remove a trusted certificate</message>
-    <defaults>
-      <allow_any>auth_admin</allow_any>
-      <allow_inactive>auth_admin</allow_inactive>
-      <allow_active>auth_admin</allow_active>
-    </defaults>
-    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/evenkeel-os-cert-remove</annotate>
-  </action>
-
   <!-- Boot options: kernel settings the computer starts with. The admin password every time. -->
   <action id="io.github.ctsdownloads.evenkeel-os.boot-options">
     <description>Change the kernel settings the computer starts with</description>

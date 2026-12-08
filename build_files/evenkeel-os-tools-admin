@@ -43,7 +43,7 @@ import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
 import evenkeel_os_sharing as sharing  # noqa: E402
 import evenkeel_os_webcam as webcam  # noqa: E402
-from evenkeel_os_ui import _, fail, save_json  # noqa: E402
+from evenkeel_os_ui import _, fail, require_root, save_json  # noqa: E402
 
 DISK_UNLOCK_ON = Path(health.DISK_UNLOCK_ON)
 # Extra kernel arguments the running test copy was made with (a driver block), taken off with its marker.
@@ -211,15 +211,23 @@ def firewall(service, state):
         cmd = ["/usr/bin/cupsctl", "--share-printers" if state == "on" else "--no-share-printers"]
     r = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if r.returncode != 0:
+        if service == "ssh" and state == "on":      # enabling can work when starting fails
+            subprocess.run(["/usr/bin/systemctl", "disable", "--now", "sshd.service"], capture_output=True, check=False)
         home_lets_in(service, "off" if state == "on" else "on")       # put the firewall back as it was
-        fail(f"{service} didn't change, so the firewall was left as it was: {(r.stderr or r.stdout).strip()}")
+        fail(_("It didn't change, so the firewall was left as it was: {reason}").format(reason=why(r)))
+
+
+def why(r):
+    """The first line of a failed command's message that says what went wrong (not systemctl's link notes)."""
+    lines = [line.strip() for line in (r.stderr or r.stdout).splitlines()]
+    return next((line for line in lines if line and not line.startswith(("Created symlink", "Removed"))), "")
 
 
 def firewall_default():
     r = subprocess.run(["/usr/bin/firewall-cmd", "--set-default-zone=evenkeel-public"], capture_output=True, text=True,
                        check=False)
     if r.returncode != 0:
-        fail(f"The firewall didn't take the change: {r.stderr.strip()}")
+        fail(_("The firewall didn't take the change: {reason}").format(reason=why(r)))
 
 
 USER = re.compile(r"^[a-z_][a-z0-9_.-]{0,31}$")
@@ -565,8 +573,7 @@ def delete_crash_reports():
 
 
 def main(argv):  # noqa: C901, PLR0912  # one flat case per command, nothing nested
-    if os.geteuid() != 0:
-        fail("This helper runs as root, through polkit.")
+    require_root()
     match argv[1:]:
         case [("updates" | "webcam-control") as switch, ("on" | "off") as state]:
             (updates if switch == "updates" else webcam_control)(state)

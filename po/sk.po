@@ -49,71 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       pridať VPN z vlastného zdroja na stiahnutie danej spoločnosti (mullvad, proton, ivpn,\n"
 "                                        nordvpn; bez NAME: vybrať si jednu)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"„{name}“ je súčasťou Fedory. Zoznam dôveryhodných certifikátov sa pri každom "
-"spustení obnovuje na základe aktuálneho zoznamu systému Fedora, takže "
-"aktualizácia ho nahradí alebo odstráni. Nechajte automatické aktualizácie "
-"zapnuté. Ak toto upozornenie pretrváva aj po aktualizácii a reštartovaní, "
-"povedzte to svojmu pomocníkovi."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"Platnosť certifikátu „{name}“ vypršala, ale jeho súbor ({file}) obsahuje {n} "
-"certifikát a jeho odstránením by sa odstránili všetky, aj tie platné. "
-"Povedzte to svojmu pomocníkovi."
-msgstr[1] ""
-"Platnosť certifikátu „{name}“ vypršala, ale jeho súbor ({file}) obsahuje {n} "
-"certifikáty a jeho odstránením by sa odstránili všetky, aj tie platné. "
-"Povedzte to svojmu pomocníkovi."
-msgstr[2] ""
-"Platnosť certifikátu „{name}“ vypršala, ale jeho súbor ({file}) obsahuje {n} "
-"certifikátov a jeho odstránením by sa odstránili všetky, aj tie platné. "
-"Povedzte to svojmu pomocníkovi."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"Platnosť certifikátu „{name}“ vypršala. Bol pridaný spôsobom, ktorý "
-"Wheelhouse nedokáže odstrániť; povedzte to svojmu pomocníkovi."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "Certifikát „{name}“ je odstránený a už nie je dôveryhodný."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"Certifikát „{name}“ bol pridaný do tohto počítača a jeho platnosť sa skončila"
-" {date}. Na certifikát, ktorý už vypršal, by ste sa nemali spoliehať. Ak ho "
-"už nepotrebujete, odstráňte ho. Ak ho potrebujete, požiadajte osobu, ktorá "
-"vám ho dala, o nový. Na jeho odstránenie je potrebné vaše heslo."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"Certifikát „{name}“ bol pridaný do tohto počítača a jeho platnosť vyprší "
-"{date}. Predtým požiadajte osobu, ktorá vám ho dala, o nový."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d. %-m."
@@ -192,13 +127,6 @@ msgstr "Našla sa vstavaná kamera novšieho typu, aký sa používa v notebooko
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Kaviareň, hotel, letisko alebo kdekoľvek inde. Nič sa nedostane dnu."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} certifikát si vyžaduje pozornosť"
-msgstr[1] "{n} certifikáty si vyžadujú pozornosť"
-msgstr[2] "{n} certifikátov si vyžaduje pozornosť"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -290,10 +218,6 @@ msgid ""
 msgstr ""
 "Beží testovacia kópia na test automatického návratu. Najprv reštartujte, aby "
 "sa počítač vrátil k bežnej verzii."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Bezpečnostný certifikát vypršal, vyprší do 30 dní alebo bol odstránený."
 
 msgid "A slideshow of your own pictures"
 msgstr "Prezentácia vašich vlastných obrázkov"
@@ -431,9 +355,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Pridané vami"
-
-msgid "Added to this computer"
-msgstr "Pridané do tohto počítača"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Pridávanie tlačiarne a súborov ovládača tlačiarne od výrobcu"
@@ -664,9 +585,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Na inštaláciu EvenKeelOS je potrebné overenie"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Na odstránenie dôveryhodného certifikátu je potrebné overenie"
-
 msgid "Automatic"
 msgstr "Automatické"
 
@@ -789,11 +707,6 @@ msgstr ""
 "aktualizácia hneď nevrátila. Ak sa problém potom vráti, vypnite Automatické "
 "aktualizácie vo Wheelhouse a povedzte to svojmu pomocníkovi."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automatické aktualizácie, vrátenie aktualizácie späť, upozornenia týkajúce sa"
-" firmvéru a certifikátov"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -889,23 +802,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Zrušiť"
-
-msgid "Certificate"
-msgstr "Certifikát"
-
-msgid "Certificate alert"
-msgstr "Upozornenie na certifikát"
-
-msgid "Certificate alerts"
-msgstr "Upozornenia na certifikáty"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Certifikáty umožňujú počítaču overiť, že zabezpečená webová stránka je pravá."
-" Upozornenie sa zobrazí, keď platnosť certifikátu vypršala, čoskoro vyprší "
-"alebo bol certifikát odstránený."
 
 msgid "Change"
 msgstr "Zmeniť"
@@ -1185,9 +1081,6 @@ msgstr "Zhromažďujú sa podrobnosti o probléme."
 
 msgid "Colors and wallpaper"
 msgstr "Farby a tapeta"
-
-msgid "Comes with the system"
-msgstr "Je súčasťou systému"
 
 msgid "Coming from Windows"
 msgstr "Prechádzam z Windows"
@@ -1615,14 +1508,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Východisko"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Platnosť vypršala {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Platnosť vyprší {date}"
-
 msgid "Fair"
 msgstr "Priemerné"
 
@@ -1772,14 +1657,6 @@ msgid ""
 msgstr ""
 "Pri sieti s heslom sa potom v malom okne zobrazí otázka, kde sa nachádza: "
 "Domov, Práca alebo Verejné miesto. Nie ste si istí? Nechajte Verejné miesto."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Pri certifikáte, ktorý bol pridaný do tohto počítača a jeho platnosť "
-"vypršala, ponúkne Odstrániť ho. Vlastné certifikáty Fedory sa nahrádzajú "
-"aktualizáciami, preto nechajte automatické aktualizácie zapnuté."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2423,21 +2300,6 @@ msgstr "Ak to budete znova chcieť, nájdete to vo Wheelhouse."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "Je to zapnuté. Po ďalšom reštarte sa disk odomkne sám."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Jeho súbor sa zmenil alebo obsahuje viac ako jeden certifikát, takže nič "
-"nebolo odstránené. Informujte svojho pomocníka."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Jeho súbor bol odstránený, ale certifikát „{name}“ je stále dôveryhodný: bol "
-"pridaný aj inde. Povedzte to svojmu pomocníkovi."
-
 msgid "January"
 msgstr "január"
 
@@ -2761,13 +2623,6 @@ msgstr "Nenašla sa žiadna sieť Wi-Fi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Nenašli sa žiadne siete Wi-Fi."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Žiadne upozornenia: žiadny bezpečnostný certifikát, ktorému tento počítač "
-"dôveruje, nevypršal, nevyprší v priebehu 30 dní ani nebol odstránený."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Bez odpovede do 2 minút: systém sa sám vráti späť."
@@ -3115,9 +2970,6 @@ msgstr "Otvorte Wheelhouse, Strojovňa, Disk a spustenie. Ukazovateľ zobrazuje,
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Otvorte Wheelhouse, Strojovňa, Disk a spustenie. V časti Bežné opravy zapnite tú, ktorá zodpovedá problému."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Otvorte Wheelhouse. Kým niektorý certifikát vyžaduje pozornosť, Prehľad zobrazuje v časti Rýchle opravy položku Upozornenia na certifikáty."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Otvorte Wheelhouse, Získať pomoc, Uložiť podrobnosti o probléme."
 
@@ -3186,9 +3038,6 @@ msgstr "Otvoriť aplikáciu"
 
 msgid "Open it"
 msgstr "Otvoriť"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Otvoriť obrazovku nastavení systému BIOS počítača"
 
 msgid "Open the computer's own settings screen"
 msgstr "Otvoriť obrazovku nastavení počítača"
@@ -3685,10 +3534,6 @@ msgstr "Odstrániť aplikácie"
 msgid "Remove Apps is open"
 msgstr "Okno Odstrániť aplikácie je otvorené"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Odstrániť certifikát pridaný do tohto počítača zo zoznamu dôveryhodných"
-
 msgid "Remove an app"
 msgstr "Odstrániť aplikáciu"
 
@@ -3697,9 +3542,6 @@ msgstr "Odstrániť aplikácie"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Odstrániť aplikácie nainštalované zo súborov .rpm alebo .deb"
-
-msgid "Remove it"
-msgstr "Odstrániť ho"
 
 msgid "Remove media codecs"
 msgstr "Odstrániť kodeky médií"
@@ -3720,9 +3562,6 @@ msgstr "Odstrániť veci, ktoré počítač už nepotrebuje"
 msgid "Remove {title}?"
 msgstr "Odstrániť {title}?"
 
-msgid "Removed"
-msgstr "Odstránené"
-
 msgid "Removed. Restart to finish."
 msgstr "Odstránené. Na dokončenie reštartujte."
 
@@ -3733,9 +3572,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Odstraňujú sa staré súbory aktualizácií systému a nepoužívané časti "
 "aplikácií."
-
-msgid "Removing the certificate."
-msgstr "Odstraňuje sa certifikát."
 
 msgid "Removing the test marker."
 msgstr "Odstraňuje sa značka testu."
@@ -3987,11 +3823,6 @@ msgstr "Bezpečné spustenie je zapnuté."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Bezpečné spustenie môže byť zapnuté aj vypnuté."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Bezpečnostné certifikáty, ktoré vypršali, čoskoro vypršia alebo boli "
-"odstránené"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Vyberte ho a stlačte kláves Delete. Presunie sa do Koša."
@@ -4676,18 +4507,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Certifikát „{name}“ bol pridaný do tohto počítača a následne bol odstránený, "
-"takže už nie je dôveryhodný. Ak ste to neodstránili vy, povedzte to svojmu "
-"pomocníkovi."
-
-msgid "The certificates couldn't be checked."
-msgstr "Certifikáty sa nepodarilo skontrolovať."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Zmena sa nevykonala a nič po nej nezostalo."
 
@@ -5305,11 +5124,6 @@ msgstr ""
 "Ak obnovenie nastavení nebude fungovať, nie je k dispozícii žiadna staršia "
 "verzia, ku ktorej by sa dalo vrátiť, takže sa test nespustí. Skúste to po "
 "ďalšej aktualizácii."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Tieto bezpečnostné certifikáty si vyžadujú pozornosť. Vyberte jeden a "
-"zistíte, čo treba urobiť."
 
 msgid "They open in Chrome."
 msgstr "Otvárajú sa v Chrome."
@@ -6118,9 +5932,6 @@ msgstr ""
 "dostať iné zariadenia v tejto sieti. Všade, kde si nie ste istí, vyberte "
 "Verejné miesto."
 
-msgid "Where it's from"
-msgstr "Odkiaľ to pochádza"
-
 msgid "Where things are"
 msgstr "Kde sa veci nachádzajú"
 
@@ -6223,9 +6034,6 @@ msgstr "Programy pre Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "V štýle Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Spodný panel v štýle Windows alebo štandardný horný panel"
 
 msgid "Wired"
 msgstr "Káblové"
@@ -7203,23 +7011,6 @@ msgid_plural "{n} seconds so far"
 msgstr[0] "Zatiaľ {n} sekunda"
 msgstr[1] "Zatiaľ {n} sekundy"
 msgstr[2] "Zatiaľ {n} sekúnd"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} bezpečnostný certifikát vypršal, vyprší do 30 dní alebo bol odstránený. "
-"Otvorte Wheelhouse a uvidíte ktorý."
-msgstr[1] ""
-"{n} bezpečnostné certifikáty vypršali, vypršia do 30 dní alebo boli "
-"odstránené. Otvorte Wheelhouse a uvidíte ktoré."
-msgstr[2] ""
-"{n} bezpečnostných certifikátov vypršalo, vyprší do 30 dní alebo bolo "
-"odstránených. Otvorte Wheelhouse a uvidíte ktoré."
 
 #, python-brace-format
 msgid ""
@@ -9271,14 +9062,21 @@ msgstr "Rozdeľte stránky Wheelhouse do štyroch sekcií"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Väčšie tlačidlo Štart, jasnejšie kroky, Wheelhouse mení veľkosť hneď"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Bezpečnostné certifikáty, ktoré vypršali, vypršia do 30 dní alebo boli odstránené"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire certifikát dôvera dôveryhodný platnosť vypršanie"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE nahrádza LibreOffice; pridané Fotoaparát a Skener dokumentov"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources je súčasťou systému (aj na live USB); Monitor systému odstránený"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Automatické aktualizácie, vrátenie aktualizácie a firmvér"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Nič sa nezmenilo, takže firewall zostal taký, aký bol: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Upozornenia na certifikáty boli odstránené; prepínače firewallu hovoria, "
+"prečo zlyhali"

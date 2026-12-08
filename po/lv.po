@@ -49,73 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       pievienot VPN no tā uzņēmuma lejupielādes avota (mullvad, proton, ivpn,\n"
 "                                        nordvpn; bez NAME: izvēlēties)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"“{name}” ir iekļauts Fedora komplektācijā. Uzticamo sertifikātu saraksts "
-"katrā startēšanas reizē tiek izveidots no jauna pēc Fedora pašreizējā "
-"saraksta, tāpēc atjauninājums to aizstāj vai izņem; atstājiet automātiskos "
-"atjauninājumus ieslēgtus. Ja šis brīdinājums neizzūd arī pēc atjaunināšanas "
-"un pārstartēšanas, pastāstiet par to savam palīgam."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"Sertifikāta “{name}” derīguma termiņš ir beidzies, taču tā failā ({file}) ir "
-"{n} sertifikāts, un, to noņemot, tiktu noņemti visi, arī derīgie. Pastāstiet "
-"par to savam palīgam."
-msgstr[1] ""
-"Sertifikāta “{name}” derīguma termiņš ir beidzies, taču tā failā ({file}) ir "
-"{n} sertifikāti, un, to noņemot, tiktu noņemti visi, arī derīgie. Pastāstiet "
-"par to savam palīgam."
-msgstr[2] ""
-"Sertifikāta “{name}” derīguma termiņš ir beidzies, taču tā failā ({file}) ir "
-"{n} sertifikātu, un, to noņemot, tiktu noņemti visi, arī derīgie. Pastāstiet "
-"par to savam palīgam."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"Sertifikāta “{name}” derīguma termiņš ir beidzies. Tas tika pievienots tā, ka"
-" Wheelhouse to nevar noņemt; pastāstiet par to savam palīgam."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr ""
-"Sertifikāts “{name}” ir noņemts, un tas vairs netiek uzskatīts par uzticamu."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"Sertifikāts “{name}” tika pievienots šim datoram, un tā derīguma termiņš "
-"beidzās {date}. Uz sertifikātu, kuram beidzies derīguma termiņš, nevajadzētu "
-"paļauties. Noņemiet to, ja tas vairs nav vajadzīgs; ja ir vajadzīgs, "
-"palūdziet jaunu tam, kas to jums iedeva. Lai to noņemtu, nepieciešama jūsu "
-"parole."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"Sertifikāts “{name}” tika pievienots šim datoram, un tā derīguma termiņš "
-"beidzas {date}. Līdz tam palūdziet jaunu tam, kas to jums iedeva."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d. %B"
@@ -195,13 +128,6 @@ msgstr "Tika atrasta jaunāka tipa iebūvētā klēpjdatora kamera."
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Kafejnīca, viesnīca, lidosta vai jebkura cita vieta. Nekas neiekļūst iekšā."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} sertifikātam nepieciešama uzmanība"
-msgstr[1] "{n} sertifikātiem nepieciešama uzmanība"
-msgstr[2] "{n} sertifikātiem nepieciešama uzmanība"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -291,10 +217,6 @@ msgid ""
 msgstr ""
 "Darbojas atgriešanas testa kopija. Vispirms pārstartējiet, lai dators "
 "atgrieztos pie parastās versijas."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Drošības sertifikāts ir beidzies, beigsies 30 dienu laikā vai ir noņemts."
 
 msgid "A slideshow of your own pictures"
 msgstr "Jūsu pašu attēlu slaidrāde"
@@ -427,9 +349,6 @@ msgstr "Pievienot, ieslēgt vai noņemt VPN vai lietotnes fona pakalpojumu"
 
 msgid "Added by you"
 msgstr "Jūsu pievienots"
-
-msgid "Added to this computer"
-msgstr "Pievienots šim datoram"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Printera un ražotāja printera draiveru failu pievienošana"
@@ -663,9 +582,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Lai instalētu EvenKeelOS, ir nepieciešama autentifikācija"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Lai noņemtu uzticamu sertifikātu, ir nepieciešama autentifikācija"
-
 msgid "Automatic"
 msgstr "Automātiski"
 
@@ -789,11 +705,6 @@ msgstr ""
 " “Automātiskie atjauninājumi” programmā Wheelhouse un pastāstiet par to savam"
 " palīgam."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automātiskie atjauninājumi, atjauninājuma atsaukšana, aparātprogrammatūra un "
-"sertifikātu brīdinājumi"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -893,23 +804,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Atcelt"
-
-msgid "Certificate"
-msgstr "Sertifikāts"
-
-msgid "Certificate alert"
-msgstr "Sertifikāta brīdinājums"
-
-msgid "Certificate alerts"
-msgstr "Sertifikātu brīdinājumi"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Sertifikāti ir veids, kā dators pārliecinās, ka droša vietne ir īsta. "
-"Brīdinājums tiek parādīts, ja kāda sertifikāta derīguma termiņš ir beidzies "
-"vai drīz beigsies vai ja sertifikāts ir noņemts."
 
 msgid "Change"
 msgstr "Mainīt"
@@ -1199,9 +1093,6 @@ msgstr "Tiek apkopota informācija par problēmu."
 
 msgid "Colors and wallpaper"
 msgstr "Krāsas un fona attēls"
-
-msgid "Comes with the system"
-msgstr "Iekļauts sistēmā"
 
 msgid "Coming from Windows"
 msgstr "Pāreja no Windows"
@@ -1632,14 +1523,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Sākumpunkts"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Derīguma termiņš beidzies {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Derīguma termiņš beidzas {date}"
-
 msgid "Fair"
 msgstr "Vidēja"
 
@@ -1790,14 +1673,6 @@ msgstr ""
 "Ja tīklam ir parole, pēc tam neliels logs pajautā, kur tas atrodas: “Mājas”, "
 "“Darbs” vai “Publiska vieta”. Neesat pārliecināti? Atstājiet “Publiska "
 "vieta”."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Ja šim datoram pievienotam sertifikātam ir beidzies derīguma termiņš, tiek "
-"piedāvāts “Noņemt to”. Fedora sertifikātus aizstāj atjauninājumi, tāpēc "
-"atstājiet automātiskos atjauninājumus ieslēgtus."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2449,21 +2324,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "Tas ir ieslēgts. Sākot ar nākamo pārstartēšanu, disks atbloķēsies pats."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Tā fails ir mainīts vai satur vairāk nekā vienu sertifikātu, tāpēc nekas "
-"netika noņemts. Pastāstiet par to savam palīgam."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Tā fails ir noņemts, bet “{name}” joprojām ir uzticams: tas tika pievienots "
-"arī citur. Pastāstiet par to savam palīgam."
-
 msgid "January"
 msgstr "janvāris"
 
@@ -2788,14 +2648,6 @@ msgstr "Wi-Fi nav atrasts."
 
 msgid "No Wi-Fi networks found."
 msgstr "Nav atrasts neviens Wi-Fi tīkls."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Nav brīdinājumu: nevienam drošības sertifikātam, kuram šis dators uzticas, "
-"nav beidzies derīguma termiņš, tas nebeidzas 30 dienu laikā un nav ticis "
-"noņemts."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Ja 2 minūšu laikā nav atbildes, atgriešana notiek automātiski."
@@ -3141,9 +2993,6 @@ msgstr "Atveriet Wheelhouse, “Mašīntelpa”, “Disks un startēšana”. Jo
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Atveriet Wheelhouse, “Mašīntelpa”, “Disks un startēšana”. Sadaļā “Bieži sastopami risinājumi” ieslēdziet to, kas atbilst problēmai."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Atveriet Wheelhouse. Kamēr kādam sertifikātam nepieciešama uzmanība, sadaļā “Pārskats” zem “Ātrie risinājumi” tiek rādīti “Sertifikātu brīdinājumi”."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "Atveriet Wheelhouse, “Saņemt palīdzību”, “Saglabāt informāciju par problēmu”."
@@ -3214,9 +3063,6 @@ msgstr "Atvērt lietotni"
 
 msgid "Open it"
 msgstr "Atvērt to"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Atvērt datora BIOS iestatījumu ekrānu"
 
 msgid "Open the computer's own settings screen"
 msgstr "Atvērt datora iebūvēto iestatījumu ekrānu"
@@ -3727,10 +3573,6 @@ msgstr "Noņemt lietotnes"
 msgid "Remove Apps is open"
 msgstr "Logs “Noņemt lietotnes” ir atvērts"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Noņemt šim datoram pievienotu sertifikātu no tā uzticamo sertifikātu saraksta"
-
 msgid "Remove an app"
 msgstr "Noņemt lietotni"
 
@@ -3739,9 +3581,6 @@ msgstr "Noņemt lietotnes"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Noņemt lietotnes, kas instalētas no .rpm vai .deb failiem"
-
-msgid "Remove it"
-msgstr "Noņemt to"
 
 msgid "Remove media codecs"
 msgstr "Noņemt multivides kodekus"
@@ -3762,9 +3601,6 @@ msgstr "Noņemt lietas, kas datoram vairs nav vajadzīgas"
 msgid "Remove {title}?"
 msgstr "Vai noņemt {title}?"
 
-msgid "Removed"
-msgstr "Noņemts"
-
 msgid "Removed. Restart to finish."
 msgstr "Noņemts. Lai pabeigtu, pārstartējiet."
 
@@ -3774,9 +3610,6 @@ msgstr "Notiek vecu komandrindas rīku lejupielāžu noņemšana."
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Tiek noņemti vecie sistēmas atjauninājumu faili un nelietotās lietotņu daļas."
-
-msgid "Removing the certificate."
-msgstr "Notiek sertifikāta noņemšana."
 
 msgid "Removing the test marker."
 msgstr "Notiek testa marķiera noņemšana."
@@ -4028,11 +3861,6 @@ msgstr "Drošā sāknēšana ir ieslēgta."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Drošā sāknēšana var būt gan ieslēgta, gan izslēgta."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Drošības sertifikāti, kuriem ir beidzies derīguma termiņš, kuriem drīz "
-"beigsies derīguma termiņš vai kuri ir noņemti"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Atlasiet to un nospiediet taustiņu Delete. Tas nonāk miskastē."
@@ -4709,18 +4537,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Sertifikāts “{name}” tika pievienots šim datoram un ir noņemts, tāpēc tas "
-"vairs netiek uzskatīts par uzticamu. Ja jūs to nenoņēmāt, pastāstiet par to "
-"savam palīgam."
-
-msgid "The certificates couldn't be checked."
-msgstr "Sertifikātus neizdevās pārbaudīt."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Izmaiņas netika veiktas, un nekas nepalika pāri."
 
@@ -5338,11 +5154,6 @@ msgstr ""
 "Nav iepriekšējas versijas, pie kuras atgriezties, ja iestatījumu atjaunošana "
 "neizdodas, tāpēc tests netiek palaists. Izmēģiniet to pēc nākamā "
 "atjauninājuma."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Šiem drošības sertifikātiem nepieciešama uzmanība. Izvēlieties vienu, lai "
-"redzētu, kas jādara."
 
 msgid "They open in Chrome."
 msgstr "Tās tiek atvērtas pārlūkprogrammā Chrome."
@@ -6161,9 +5972,6 @@ msgstr ""
 " pēc EvenKeelOS instalēšanas. Izvēlieties “Publiska vieta” visur, kur neesat "
 "pārliecināti."
 
-msgid "Where it's from"
-msgstr "No kurienes tas ir"
-
 msgid "Where things are"
 msgstr "Kur atrodas lietas"
 
@@ -6266,9 +6074,6 @@ msgstr "Windows programmas (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows stilā"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows stila apakšējā josla vai standarta augšējā josla"
 
 msgid "Wired"
 msgstr "Vadu"
@@ -7238,23 +7043,6 @@ msgid_plural "{n} seconds so far"
 msgstr[0] "līdz šim {n} sekunde"
 msgstr[1] "līdz šim {n} sekundes"
 msgstr[2] "līdz šim {n} sekunžu"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} drošības sertifikātam ir beidzies vai 30 dienu laikā beigsies derīguma "
-"termiņš, vai tas ir noņemts. Atveriet Wheelhouse, lai redzētu, kuram."
-msgstr[1] ""
-"{n} drošības sertifikātiem ir beidzies vai 30 dienu laikā beigsies derīguma "
-"termiņš, vai tie ir noņemti. Atveriet Wheelhouse, lai redzētu, kuriem."
-msgstr[2] ""
-"{n} drošības sertifikātiem ir beidzies vai 30 dienu laikā beigsies derīguma "
-"termiņš, vai tie ir noņemti. Atveriet Wheelhouse, lai redzētu, kuriem."
 
 #, python-brace-format
 msgid ""
@@ -9296,14 +9084,21 @@ msgstr "Sadaliet Wheelhouse lapas četrās sadaļās"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Lielāka sākuma poga, skaidrāki soļi, Wheelhouse maina izmēru uzreiz"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Drošības sertifikāti, kuriem ir beidzies derīguma termiņš, kuriem derīguma termiņš beigsies 30 dienu laikā vai kuri ir noņemti"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "sertifikāts ssl tls https uzticams termiņš beidzas"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE aizstāj LibreOffice; pievienotas Kamera un Dokumentu skeneris"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources iebūvēts (arī live USB); Sistēmas monitors noņemts"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr ""
+"Automātiskie atjauninājumi, atjauninājuma atsaukšana un aparātprogrammatūra"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Nekas nemainījās, tāpēc ugunsmūris palika tāds, kāds bija: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Sertifikātu brīdinājumi noņemti; ugunsmūra slēdži norāda, kāpēc tie neizdodas"

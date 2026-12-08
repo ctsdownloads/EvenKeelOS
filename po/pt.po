@@ -49,65 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       adicionar uma VPN a partir da fonte de transferência da própria empresa (mullvad, proton, ivpn,\n"
 "                                        nordvpn; sem NAME: escolher uma)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" vem com o Fedora. A lista de certificados fidedignos é "
-"reconstruída a partir da lista atual do Fedora em cada arranque, por isso uma"
-" atualização substitui-o ou retira-o; mantenha as atualizações automáticas "
-"ativadas. Se este alerta continuar após atualizar e reiniciar, informe o seu "
-"ajudante."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" expirou, mas o seu ficheiro ({file}) contém {n} certificado, e "
-"removê-lo removeria todos, incluindo os válidos. Informe o seu ajudante."
-msgstr[1] ""
-"\"{name}\" expirou, mas o seu ficheiro ({file}) contém {n} certificados, e "
-"removê-lo removeria todos, incluindo os válidos. Informe o seu ajudante."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" expirou. Foi adicionado de uma forma que o Wheelhouse não consegue"
-" remover; informe o seu ajudante."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" foi removido e já não é fidedigno."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" foi adicionado a este computador e expirou em {date}. Não deve "
-"confiar num certificado expirado. Remova-o se já não precisar dele; se ainda "
-"precisar, peça um novo à pessoa que lho deu. Para o remover, é necessária a "
-"sua palavra-passe."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" foi adicionado a este computador e expira em {date}. Peça um novo "
-"à pessoa que lho deu antes dessa data."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d de %B"
@@ -185,12 +126,6 @@ msgstr "Foi detetada uma câmara integrada do tipo dos portáteis mais recentes.
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Um café, um hotel, um aeroporto ou qualquer outro lugar. Nada entra."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "Um certificado precisa de atenção"
-msgstr[1] "{n} certificados precisam de atenção"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -280,11 +215,6 @@ msgid ""
 msgstr ""
 "Está a ser executada uma cópia de teste de reversão. Reinicie primeiro, para "
 "que o computador volte à versão habitual."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Um certificado de segurança expirou, expira dentro de 30 dias ou foi "
-"removido."
 
 msgid "A slideshow of your own pictures"
 msgstr "Uma apresentação de diapositivos com as suas próprias fotografias"
@@ -424,9 +354,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Adicionado por si"
-
-msgid "Added to this computer"
-msgstr "Adicionado a este computador"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -669,9 +596,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "É necessária autenticação para instalar o EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "É necessária autenticação para remover um certificado fidedigno"
-
 msgid "Automatic"
 msgstr "Automático"
 
@@ -794,11 +718,6 @@ msgstr ""
 "atualização problemática não volte logo. Se o problema voltar depois disso, "
 "desative as Atualizações automáticas no Wheelhouse e informe o seu ajudante."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Atualizações automáticas, anular uma atualização, alertas de firmware e de "
-"certificados"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -895,23 +814,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Cancelar"
-
-msgid "Certificate"
-msgstr "Certificado"
-
-msgid "Certificate alert"
-msgstr "Alerta de certificado"
-
-msgid "Certificate alerts"
-msgstr "Alertas de certificados"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Os certificados são a forma como o computador sabe que um site seguro é "
-"genuíno. É apresentado um alerta quando um certificado expirou, expira em "
-"breve ou foi removido."
 
 msgid "Change"
 msgstr "Alterar"
@@ -1197,9 +1099,6 @@ msgstr "A recolher os detalhes do problema."
 
 msgid "Colors and wallpaper"
 msgstr "Cores e papel de parede"
-
-msgid "Comes with the system"
-msgstr "Vem com o sistema"
 
 msgid "Coming from Windows"
 msgstr "Vindo do Windows"
@@ -1632,14 +1531,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Ponto de partida"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Expirou em {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Expira em {date}"
-
 msgid "Fair"
 msgstr "Razoável"
 
@@ -1790,14 +1681,6 @@ msgstr ""
 "Numa rede com palavra-passe, aparece depois uma pequena janela a perguntar "
 "onde está: Casa, Trabalho ou Local público. Não tem a certeza? Mantenha Local"
 " público."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Para um certificado expirado que tenha sido adicionado a este computador, "
-"propõe Remover. Os do próprio Fedora são substituídos pelas atualizações, por"
-" isso mantenha as atualizações automáticas ativadas."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2453,21 +2336,6 @@ msgstr ""
 "Está ativado. A partir do próximo reinício, o disco desbloqueia-se "
 "automaticamente."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"O ficheiro foi alterado ou contém mais do que um certificado, por isso nada "
-"foi removido. Informe o seu ajudante."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"O ficheiro foi removido, mas \"{name}\" continua a ser fidedigno: também foi "
-"adicionado noutro local. Informe o seu ajudante."
-
 msgid "January"
 msgstr "janeiro"
 
@@ -2797,13 +2665,6 @@ msgstr "Nenhum Wi-Fi encontrado."
 
 msgid "No Wi-Fi networks found."
 msgstr "Não foram encontradas redes Wi-Fi."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Sem alertas: nenhum certificado de segurança em que este computador confia "
-"expirou, expira nos próximos 30 dias ou foi removido."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Sem resposta em 2 minutos: volta atrás sozinho."
@@ -3153,9 +3014,6 @@ msgstr "Abra o Wheelhouse, Casa das máquinas, Disco e arranque. A barra mostra 
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Abra o Wheelhouse, Casa das máquinas, Disco e arranque. Em Soluções comuns, ative a que corresponde ao problema."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Abra o Wheelhouse. Enquanto um certificado precisar de atenção, a Visão geral mostra Alertas de certificados em Soluções rápidas."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Abra o Wheelhouse, Obter ajuda, Guardar detalhes do problema."
 
@@ -3225,9 +3083,6 @@ msgstr "Abrir uma aplicação"
 
 msgid "Open it"
 msgstr "Abrir"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Abrir o ecrã de definições da BIOS do computador"
 
 msgid "Open the computer's own settings screen"
 msgstr "Abrir o ecrã de definições do próprio computador"
@@ -3737,11 +3592,6 @@ msgstr "Remover aplicações"
 msgid "Remove Apps is open"
 msgstr "A janela \"Remover aplicações\" está aberta"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Remover um certificado adicionado a este computador da sua lista de "
-"certificados fidedignos"
-
 msgid "Remove an app"
 msgstr "Remover uma aplicação"
 
@@ -3750,9 +3600,6 @@ msgstr "Remover aplicações"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Remover aplicações instaladas a partir de ficheiros .rpm ou .deb"
-
-msgid "Remove it"
-msgstr "Remover"
 
 msgid "Remove media codecs"
 msgstr "Remover codecs multimédia"
@@ -3774,9 +3621,6 @@ msgstr "Remover coisas de que o computador já não precisa"
 msgid "Remove {title}?"
 msgstr "Remover {title}?"
 
-msgid "Removed"
-msgstr "Removido"
-
 msgid "Removed. Restart to finish."
 msgstr "Removido. Reinicie para concluir."
 
@@ -3787,9 +3631,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "A remover ficheiros antigos de atualizações do sistema e componentes de "
 "aplicações não utilizados."
-
-msgid "Removing the certificate."
-msgstr "A remover o certificado."
 
 msgid "Removing the test marker."
 msgstr "A remover o marcador de teste."
@@ -4041,10 +3882,6 @@ msgstr "O Arranque Seguro está ativado."
 
 msgid "Secure Boot on or off is fine."
 msgstr "O Arranque Seguro pode estar ativado ou desativado."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Certificados de segurança que expiraram, expiram em breve ou foram removidos"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Selecione-o e prima a tecla Delete. Vai para o Lixo."
@@ -4741,17 +4578,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "A câmara ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"O certificado \"{name}\" foi adicionado a este computador e foi removido, por"
-" isso já não é fidedigno. Se não o removeu, informe o seu ajudante."
-
-msgid "The certificates couldn't be checked."
-msgstr "Não foi possível verificar os certificados."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "A alteração não foi feita, e não ficou nada para trás."
 
@@ -5374,11 +5200,6 @@ msgstr ""
 "Não há nenhuma versão anterior para onde voltar se a reposição das definições"
 " não resultar, por isso o teste não é executado. Experimente depois da "
 "próxima atualização."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Estes certificados de segurança precisam de atenção. Escolha um para ver o "
-"que fazer."
 
 msgid "They open in Chrome."
 msgstr "Abrem no Chrome."
@@ -6195,9 +6016,6 @@ msgstr ""
 "podem aceder depois de o EvenKeelOS estar instalado. Escolha Local público "
 "sempre que não tiver a certeza."
 
-msgid "Where it's from"
-msgstr "De onde é"
-
 msgid "Where things are"
 msgstr "Onde estão as coisas"
 
@@ -6298,9 +6116,6 @@ msgstr "Programas do Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Estilo Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Barra inferior ao estilo do Windows ou barra superior padrão"
 
 msgid "Wired"
 msgstr "Com fios"
@@ -7273,20 +7088,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} segundo até agora"
 msgstr[1] "{n} segundos até agora"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} certificado de segurança expirou, expira dentro de 30 dias ou foi "
-"removido. Abra o Wheelhouse para ver qual."
-msgstr[1] ""
-"{n} certificados de segurança expiraram, expiram dentro de 30 dias ou foram "
-"removidos. Abra o Wheelhouse para ver quais."
 
 #, python-brace-format
 msgid ""
@@ -9334,14 +9135,21 @@ msgstr "Organize as páginas do Wheelhouse em quatro secções"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Botão Iniciar maior, passos mais claros, o Wheelhouse muda de tamanho em direto"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Certificados de segurança que expiraram, expiram dentro de 30 dias ou foram removidos"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificado ssl tls https confiança expiração"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE substitui o LibreOffice; Câmara e Digitalizador de documentos adicionados"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources integrado (também no USB live); Monitor do sistema removido"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Atualizações automáticas, anular uma atualização e firmware"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Nada foi alterado, por isso a firewall ficou como estava: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Alertas de certificados removidos; os interruptores da firewall indicam "
+"porque falham"

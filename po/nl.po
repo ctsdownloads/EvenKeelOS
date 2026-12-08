@@ -49,68 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       een VPN toevoegen vanaf de eigen downloadbron van het bedrijf (mullvad, proton, ivpn,\n"
 "                                        nordvpn; geen NAME: kies er een)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" wordt meegeleverd met Fedora. De lijst met vertrouwde certificaten"
-" wordt bij elke start opnieuw opgebouwd uit de huidige lijst van Fedora, dus "
-"een update vervangt of verwijdert dit certificaat. Laat automatische updates "
-"aanstaan. Als deze waarschuwing blijft na het bijwerken en opnieuw opstarten,"
-" laat het dan uw helper weten."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" is verlopen, maar het bijbehorende bestand ({file}) bevat {n} "
-"certificaat. Als u het verwijdert, worden ze allemaal verwijderd, ook de "
-"goede. Laat het uw helper weten."
-msgstr[1] ""
-"\"{name}\" is verlopen, maar het bijbehorende bestand ({file}) bevat {n} "
-"certificaten. Als u het verwijdert, worden ze allemaal verwijderd, ook de "
-"goede. Laat het uw helper weten."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" is verlopen. Het is toegevoegd op een manier die Wheelhouse niet "
-"kan verwijderen; laat het uw helper weten."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" is verwijderd en wordt niet langer vertrouwd."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" is aan deze computer toegevoegd en is verlopen op {date}. Op een "
-"verlopen certificaat kunt u niet vertrouwen. Verwijder het als u het niet "
-"meer nodig hebt; hebt u het wel nodig, vraag dan degene die het u heeft "
-"gegeven om een nieuw exemplaar. Voor het verwijderen hebt u uw wachtwoord "
-"nodig."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" is aan deze computer toegevoegd en verloopt op {date}. Vraag voor "
-"die tijd een nieuw certificaat aan bij degene die het u heeft gegeven."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d %B"
@@ -189,12 +127,6 @@ msgstr "Er is een ingebouwde laptopcamera van het nieuwere soort gevonden."
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Een café, hotel, luchthaven of waar dan ook. Niets komt binnen."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "Een certificaat vraagt aandacht"
-msgstr[1] "{n} certificaten vragen aandacht"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -285,11 +217,6 @@ msgid ""
 msgstr ""
 "Er draait een testkopie voor terugdraaien. Start eerst opnieuw op, zodat de "
 "computer teruggaat naar de gebruikelijke versie."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Een beveiligingscertificaat is verlopen, verloopt binnen 30 dagen of is "
-"verwijderd."
 
 msgid "A slideshow of your own pictures"
 msgstr "Een diavoorstelling van uw eigen foto’s"
@@ -431,9 +358,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Door u toegevoegd"
-
-msgid "Added to this computer"
-msgstr "Toegevoegd aan deze computer"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -677,9 +601,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Authenticatie is vereist om EvenKeelOS te installeren"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Authenticatie is vereist om een vertrouwd certificaat te verwijderen"
-
 msgid "Automatic"
 msgstr "Automatisch"
 
@@ -801,11 +722,6 @@ msgstr ""
 "niet meteen terugkomt. Als het probleem daarna terugkomt, schakel dan "
 "Automatische updates uit in Wheelhouse en laat het uw helper weten."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automatische updates, een update ongedaan maken, firmware- en "
-"certificaatwaarschuwingen"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -904,23 +820,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Annuleren"
-
-msgid "Certificate"
-msgstr "Certificaat"
-
-msgid "Certificate alert"
-msgstr "Certificaatwaarschuwing"
-
-msgid "Certificate alerts"
-msgstr "Certificaatwaarschuwingen"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Certificaten zijn de manier waarop de computer weet dat een beveiligde "
-"website echt is. Er verschijnt een waarschuwing wanneer een certificaat is "
-"verlopen, binnenkort verloopt of is verwijderd."
 
 msgid "Change"
 msgstr "Wijzigen"
@@ -1205,9 +1104,6 @@ msgstr "De details van het probleem worden verzameld."
 
 msgid "Colors and wallpaper"
 msgstr "Kleuren en achtergrondafbeelding"
-
-msgid "Comes with the system"
-msgstr "Wordt meegeleverd met het systeem"
 
 msgid "Coming from Windows"
 msgstr "Overstappen van Windows"
@@ -1638,14 +1534,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Startpunt"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Verlopen {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Verloopt op {date}"
-
 msgid "Fair"
 msgstr "Redelijk"
 
@@ -1796,14 +1684,6 @@ msgstr ""
 "Bij een netwerk met een wachtwoord vraagt een klein venster daarna waar het "
 "is: Thuis, Werk of Openbare plek. Weet u het niet zeker? Houd Openbare plek "
 "aan."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Voor een verlopen certificaat dat aan deze computer is toegevoegd, wordt "
-"Verwijder het aangeboden. De eigen certificaten van Fedora worden door "
-"updates vervangen, dus laat automatische updates aanstaan."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2462,21 +2342,6 @@ msgstr ""
 "Het staat aan. Vanaf uw volgende herstart wordt de schijf automatisch "
 "ontgrendeld."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Het bestand is gewijzigd of bevat meer dan één certificaat, dus er is niets "
-"verwijderd. Laat het uw helper weten."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Het bestand is verwijderd, maar \"{name}\" wordt nog steeds vertrouwd: het is"
-" ook ergens anders toegevoegd. Laat het uw helper weten."
-
 msgid "January"
 msgstr "januari"
 
@@ -2796,13 +2661,6 @@ msgstr "Geen wifi gevonden."
 
 msgid "No Wi-Fi networks found."
 msgstr "Geen wifi-netwerken gevonden."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Geen waarschuwingen: geen enkel beveiligingscertificaat dat deze computer "
-"vertrouwt, is verlopen, verloopt binnen 30 dagen of is verwijderd."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Geen reactie binnen 2 minuten: het gaat vanzelf terug."
@@ -3150,9 +3008,6 @@ msgstr "Open Wheelhouse, Machinekamer, Schijf en opstarten. De balk laat zien ho
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Open Wheelhouse, Machinekamer, Schijf en opstarten. Schakel onder Veelvoorkomende oplossingen de optie in die bij het probleem past."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Open Wheelhouse. Zolang een certificaat aandacht nodig heeft, toont Overzicht Certificaatwaarschuwingen onder Snelle oplossingen."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Open Wheelhouse, Hulp krijgen, Probleemdetails opslaan."
 
@@ -3222,9 +3077,6 @@ msgstr "Een app openen"
 
 msgid "Open it"
 msgstr "Open het"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Open het BIOS-instellingenscherm van de computer"
 
 msgid "Open the computer's own settings screen"
 msgstr "Open het eigen instellingenscherm van de computer"
@@ -3729,11 +3581,6 @@ msgstr "Apps verwijderen"
 msgid "Remove Apps is open"
 msgstr "Apps verwijderen is geopend"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Verwijder een certificaat dat aan deze computer is toegevoegd uit de lijst "
-"met vertrouwde certificaten"
-
 msgid "Remove an app"
 msgstr "Een app verwijderen"
 
@@ -3742,9 +3589,6 @@ msgstr "Apps verwijderen"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Apps verwijderen die zijn geïnstalleerd vanaf .rpm- of .deb-bestanden"
-
-msgid "Remove it"
-msgstr "Verwijder het"
 
 msgid "Remove media codecs"
 msgstr "Mediacodecs verwijderen"
@@ -3765,9 +3609,6 @@ msgstr "Verwijder dingen die de computer niet meer nodig heeft"
 msgid "Remove {title}?"
 msgstr "{title} verwijderen?"
 
-msgid "Removed"
-msgstr "Verwijderd"
-
 msgid "Removed. Restart to finish."
 msgstr "Verwijderd. Start opnieuw op om te voltooien."
 
@@ -3777,9 +3618,6 @@ msgstr "Oude downloads van opdrachtregelhulpmiddelen worden verwijderd."
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Oude systeemupdatebestanden en ongebruikte app-onderdelen worden verwijderd."
-
-msgid "Removing the certificate."
-msgstr "Het certificaat wordt verwijderd."
 
 msgid "Removing the test marker."
 msgstr "De testmarkering wordt verwijderd."
@@ -4032,11 +3870,6 @@ msgstr "Secure Boot staat aan."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot aan of uit is prima."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Beveiligingscertificaten die zijn verlopen, binnenkort verlopen of zijn "
-"verwijderd"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Selecteer het en druk op Delete. Het gaat naar de Prullenbak."
@@ -4724,18 +4557,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "De camera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Het certificaat \"{name}\" was aan deze computer toegevoegd en is verwijderd,"
-" dus het wordt niet langer vertrouwd. Als u het niet hebt verwijderd, laat "
-"het dan uw helper weten."
-
-msgid "The certificates couldn't be checked."
-msgstr "De certificaten konden niet worden gecontroleerd."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "De wijziging is niet doorgevoerd, en er is niets achtergelaten."
 
@@ -5363,11 +5184,6 @@ msgstr ""
 "Er is geen eerdere versie om op terug te vallen als het terugzetten van de "
 "instellingen niet werkt, dus de test wordt niet uitgevoerd. Probeer het na de"
 " volgende update."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Deze beveiligingscertificaten vragen om aandacht. Kies er een om te zien wat "
-"u moet doen."
 
 msgid "They open in Chrome."
 msgstr "Ze worden geopend in Chrome."
@@ -6185,9 +6001,6 @@ msgstr ""
 "kunnen bereiken zodra EvenKeelOS is geïnstalleerd. Kies Openbare plek overal "
 "waar u het niet zeker weet."
 
-msgid "Where it's from"
-msgstr "Waar het vandaan komt"
-
 msgid "Where things are"
 msgstr "Waar dingen te vinden zijn"
 
@@ -6290,9 +6103,6 @@ msgstr "Windows-programma’s (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows-stijl"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Balk onderaan in Windows-stijl of de standaardbalk bovenaan"
 
 msgid "Wired"
 msgstr "Bekabeld"
@@ -7263,20 +7073,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} seconde tot nu toe"
 msgstr[1] "{n} seconden tot nu toe"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} beveiligingscertificaat is verlopen, verloopt binnen 30 dagen of is "
-"verwijderd. Open Wheelhouse om te zien welke."
-msgstr[1] ""
-"{n} beveiligingscertificaten zijn verlopen, verlopen binnen 30 dagen of zijn "
-"verwijderd. Open Wheelhouse om te zien welke."
 
 #, python-brace-format
 msgid ""
@@ -9329,14 +9125,22 @@ msgstr "De pagina's van Wheelhouse in vier secties indelen"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Grotere startknop, duidelijkere stappen, Wheelhouse past direct van grootte aan"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Beveiligingscertificaten die zijn verlopen, binnen 30 dagen verlopen of zijn verwijderd"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificaat ssl tls https vertrouwen verlopen"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE vervangt LibreOffice; Camera en Documentscanner toegevoegd"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Systeembronnen ingebouwd (ook op live-USB); Systeemmonitor verwijderd"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Automatische updates, een update ongedaan maken en firmware"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Er is niets veranderd, dus de firewall is gelaten zoals hij was: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Certificaatwaarschuwingen verwijderd; firewallschakelaars vertellen waarom ze"
+" mislukken"

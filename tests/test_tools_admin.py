@@ -174,3 +174,40 @@ def test_sharing_keeps_the_computers_name_as_avahi_gives_it(commands, monkeypatc
     admin.sharing_sync()
     assert options.read_text() == "OPTIONS=--preserve-case -i enp1s0 -i wlp2s0\n"
     assert commands.ran[-1] == ["/usr/bin/systemctl", "restart", "--no-block", "wsdd.service"]
+
+
+def stopped_with(job, capsys):
+    with pytest.raises(SystemExit) as stop:
+        job()
+    return stop.value.code, capsys.readouterr().out
+
+
+def test_a_printer_switch_that_fails_puts_the_firewall_back_and_says_why(monkeypatch, capsys, commands):
+    put = []
+    monkeypatch.setattr(admin, "home_lets_in", lambda service, state: put.append((service, state)) or "")
+    commands.answer("/usr/bin/cupsctl", returncode=1, stderr="cupsd isn't running\n")
+    assert stopped_with(lambda: admin.firewall("ipp", "on"), capsys) == (
+        1, "It didn't change, so the firewall was left as it was: cupsd isn't running\n")
+    assert put == [("ipp", "on"), ("ipp", "off")]
+    assert commands.ran == [["/usr/bin/cupsctl", "--share-printers"]]
+
+
+def test_ssh_that_fails_to_start_is_switched_off_again_and_the_reason_skips_systemds_link_notes(
+        monkeypatch, capsys, commands):
+    monkeypatch.setattr(admin, "home_lets_in", lambda service, state: "")
+    commands.answer("/usr/bin/systemctl", "enable", returncode=1, stderr=(
+        "Created symlink '/etc/systemd/system/multi-user.target.wants/sshd.service'.\n"
+        "Job for sshd.service failed because the control process exited with error code.\n"
+        "See \"systemctl status sshd.service\" for details.\n"))
+    commands.answer("/usr/bin/systemctl", "disable")
+    assert stopped_with(lambda: admin.firewall("ssh", "on"), capsys) == (
+        1, "It didn't change, so the firewall was left as it was: Job for sshd.service failed because the control "
+           "process exited with error code.\n")
+    assert commands.ran == [["/usr/bin/systemctl", "enable", "--now", "sshd.service"],
+                            ["/usr/bin/systemctl", "disable", "--now", "sshd.service"]]
+
+
+def test_a_firewall_default_that_fails_says_why(capsys, commands):
+    commands.answer("/usr/bin/firewall-cmd", returncode=1, stderr="Error: INVALID_ZONE\n")
+    assert stopped_with(admin.firewall_default, capsys) == (
+        1, "The firewall didn't take the change: Error: INVALID_ZONE\n")

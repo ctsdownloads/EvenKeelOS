@@ -49,69 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       ஒரு VPN-ஐ அதன் நிறுவனத்தின் சொந்தப் பதிவிறக்க மூலத்திலிருந்து சேர்க்கும் (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME இல்லையெனில்: ஒன்றைத் தேர்வுசெய்யலாம்)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" Fedora-வுடன் வருகிறது. நம்பகமான பட்டியல் ஒவ்வொரு தொடக்கத்திலும் "
-"Fedora-வின் தற்போதைய பட்டியலிலிருந்து மீண்டும் உருவாக்கப்படுகிறது, எனவே ஒரு "
-"புதுப்பிப்பு இதை மாற்றும் அல்லது நீக்கும்; தானியங்கு புதுப்பிப்புகளை "
-"இயக்கத்திலேயே வையுங்கள். புதுப்பித்து மறுதொடக்கம் செய்த பிறகும் இந்த "
-"எச்சரிக்கை இருந்தால், உங்கள் உதவியாளரிடம் சொல்லுங்கள்."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" காலாவதியாகிவிட்டது, ஆனால் அதன் கோப்பில் ({file}) {n} சான்றிதழ் "
-"உள்ளது; அதை நீக்கினால் நல்லவை உட்பட அனைத்தும் நீக்கப்படும். உங்கள் "
-"உதவியாளரிடம் சொல்லுங்கள்."
-msgstr[1] ""
-"\"{name}\" காலாவதியாகிவிட்டது, ஆனால் அதன் கோப்பில் ({file}) {n} சான்றிதழ்கள் "
-"உள்ளன; அதை நீக்கினால் நல்லவை உட்பட அனைத்தும் நீக்கப்படும். உங்கள் "
-"உதவியாளரிடம் சொல்லுங்கள்."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" காலாவதியாகிவிட்டது. இது Wheelhouse-ஆல் அகற்ற முடியாத வகையில் "
-"சேர்க்கப்பட்டது; உங்கள் உதவியாளரிடம் சொல்லுங்கள்."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" அகற்றப்பட்டுவிட்டது, இனி அது நம்பகமானதாகக் கருதப்படாது."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" இந்தக் கணினியில் சேர்க்கப்பட்டது, மேலும் அது {date} அன்று "
-"காலாவதியானது. காலாவதியான சான்றிதழை நம்பக் கூடாது. உங்களுக்கு இனி இது "
-"தேவையில்லை என்றால், இதை அகற்றி விடுங்கள்; உங்களுக்குத் தேவைப்பட்டால், இதை "
-"உங்களுக்குக் கொடுத்தவரிடம் புதிய ஒன்றை கேட்டுப் பெறுங்கள். அதை அகற்ற உங்கள் "
-"கடவுச்சொல் தேவை."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" இந்தக் கணினியில் சேர்க்கப்பட்டது, மேலும் இது {date} அன்று "
-"காலாவதியாகிறது. அதை உங்களுக்குக் கொடுத்தவரிடம் அதற்கு முன்னதாகவே ஒரு "
-"புதியதைக் கேட்டுப் பெறுங்கள்."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%B %-d, %A"
@@ -191,12 +128,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "ஒரு கஃபே, ஹோட்டல், விமான நிலையம் அல்லது வேறு எந்த இடத்திலும். எதுவும் உள்ளே "
 "நுழையாது."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} சான்றிதழுக்குக் கவனம் தேவை"
-msgstr[1] "{n} சான்றிதழ்களுக்குக் கவனம் தேவை"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -292,11 +223,6 @@ msgid ""
 msgstr ""
 "திரும்பச் செல்லும் சோதனை நகல் இயங்குகிறது. முதலில் கணினியை மறுதொடக்கம் "
 "செய்யுங்கள், அப்போது அது வழக்கமான பதிப்பிற்குத் திரும்பும்."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"பாதுகாப்புச் சான்றிதழ் காலாவதியாகிவிட்டது, 30 நாட்களுக்குள் காலாவதியாகிறது "
-"அல்லது அகற்றப்பட்டுவிட்டது."
 
 msgid "A slideshow of your own pictures"
 msgstr "உங்கள் சொந்தப் படங்களின் ஸ்லைடுஷோ"
@@ -433,9 +359,6 @@ msgstr "VPN-ஐ அல்லது ஓர் ஆப்பின் பின்�
 
 msgid "Added by you"
 msgstr "உங்களால் சேர்க்கப்பட்டது"
-
-msgid "Added to this computer"
-msgstr "இந்தக் கணினியில் சேர்க்கப்பட்டது"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -679,9 +602,6 @@ msgstr "பழுதுபார்ப்புச் சோதனையின�
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS-ஐ நிறுவ அங்கீகாரம் தேவை"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "நம்பகமான சான்றிதழை அகற்ற அங்கீகாரம் தேவை"
-
 msgid "Automatic"
 msgstr "தானியங்கு"
 
@@ -806,11 +726,6 @@ msgstr ""
 "Wheelhouse-இல் \"தானியங்கு புதுப்பிப்புகள்\"-ஐ முடக்கி, உங்கள் உதவியாளரிடம் "
 "சொல்லுங்கள்."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"தானியங்கு புதுப்பிப்புகள், புதுப்பிப்பைச் செயல்தவிர்த்தல், ஃபர்ம்வேர் மற்றும்"
-" சான்றிதழ் எச்சரிக்கைகள்"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -913,23 +828,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "ரத்துசெய்"
-
-msgid "Certificate"
-msgstr "சான்றிதழ்"
-
-msgid "Certificate alert"
-msgstr "சான்றிதழ் எச்சரிக்கை"
-
-msgid "Certificate alerts"
-msgstr "சான்றிதழ் எச்சரிக்கைகள்"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"பாதுகாப்பான இணையதளம் உண்மையானது என்பதை கணினி அறிந்துகொள்வதற்கான வழி "
-"சான்றிதழ்கள் ஆகும். ஒரு சான்றிதழ் காலாவதியாகிவிட்டால், விரைவில் காலாவதியாகப் "
-"போகிறது அல்லது அகற்றப்பட்டிருந்தால், ஒரு எச்சரிக்கை காட்டப்படும்."
 
 msgid "Change"
 msgstr "மாற்று"
@@ -1227,9 +1125,6 @@ msgstr "சிக்கலின் விவரங்களைச் சேக�
 
 msgid "Colors and wallpaper"
 msgstr "நிறங்களும் வால்பேப்பரும்"
-
-msgid "Comes with the system"
-msgstr "கணினியுடன் வருகிறது"
 
 msgid "Coming from Windows"
 msgstr "Windows-இலிருந்து வருபவர்களுக்கு"
@@ -1669,14 +1564,6 @@ msgstr ""
 msgid "Experience"
 msgstr "தொடக்க நிலை"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "காலாவதியானது: {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "காலாவதியாகும் தேதி: {date}"
-
 msgid "Fair"
 msgstr "பரவாயில்லை"
 
@@ -1827,14 +1714,6 @@ msgstr ""
 "கடவுச்சொல் உள்ள நெட்வொர்க்கிற்கு, பிறகு ஒரு சிறிய சாளரம் அது எங்கே உள்ளது "
 "என்று கேட்கும்: \"வீடு\", \"பணியிடம்\" அல்லது \"பொது இடம்\". உறுதியாகத் "
 "தெரியவில்லையா? \"பொது இடம்\" என்பதையே வைத்திருங்கள்."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"இந்தக் கணினியில் சேர்க்கப்பட்டு காலாவதியான ஒன்றுக்கு, அது \"அதை அகற்று\" "
-"என்பதை வழங்கும். Fedora-வின் சொந்தச் சான்றிதழ்கள் புதுப்பிப்புகளால் "
-"மாற்றப்படுகின்றன, எனவே தானியங்கு புதுப்பிப்புகளை இயக்கத்திலேயே வையுங்கள்."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2505,21 +2384,6 @@ msgstr ""
 "இது இயக்கத்தில் உள்ளது. உங்கள் அடுத்த மறுதொடக்கத்திலிருந்து, வட்டு தானாகவே "
 "திறக்கும்."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"அதன் கோப்பு மாற்றப்பட்டுள்ளது அல்லது ஒன்றுக்கு மேற்பட்ட சான்றிதழ்களைக் "
-"கொண்டுள்ளது, எனவே எதுவும் அகற்றப்படவில்லை. உங்கள் உதவியாளரிடம் சொல்லுங்கள்."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"அதன் கோப்பு அகற்றப்பட்டது, ஆனால் \"{name}\" இன்னும் நம்பகமானதாக உள்ளது: அது "
-"வேறு இடத்திலும் சேர்க்கப்பட்டுள்ளது. உங்கள் உதவியாளரிடம் சொல்லுங்கள்."
-
 msgid "January"
 msgstr "ஜனவரி"
 
@@ -2851,14 +2715,6 @@ msgstr "Wi-Fi எதுவும் கிடைக்கவில்லை."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi நெட்வொர்க்குகள் எதுவும் கிடைக்கவில்லை."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"எந்த எச்சரிக்கையும் இல்லை: இந்தக் கணினி நம்பும் எந்தப் பாதுகாப்புச் "
-"சான்றிதழும் காலாவதியாகவில்லை, 30 நாட்களுக்குள் காலாவதியாகப் போவதில்லை, அல்லது"
-" அகற்றப்படவில்லை."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr ""
@@ -3219,9 +3075,6 @@ msgstr "Wheelhouse > இயந்திர அறை > வட்டு மற்
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse > இயந்திர அறை > வட்டு மற்றும் தொடக்கம் என்பதைத் திறங்கள். \"பொதுவான தீர்வுகள்\" என்பதன் கீழ், சிக்கலுக்குப் பொருந்தும் ஒன்றை இயக்குங்கள்."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse-ஐத் திறக்கவும். ஒரு சான்றிதழுக்குக் கவனம் தேவைப்படும் வரை, \"மேலோட்டம்\" பக்கம் \"விரைவான திருத்தங்கள்\" என்பதன் கீழ் \"சான்றிதழ் எச்சரிக்கைகள்\" என்பதைக் காட்டும்."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Wheelhouse > \"உதவி பெறு\" > \"சிக்கல் விவரங்களைச் சேமி\" என்பதைத் திறங்கள்."
 
@@ -3296,9 +3149,6 @@ msgstr "ஆப்பைத் திற"
 
 msgid "Open it"
 msgstr "அதைத் திற"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "கணினியின் BIOS அமைப்புகள் திரையைத் திறக்கவும்"
 
 msgid "Open the computer's own settings screen"
 msgstr "கணினியின் சொந்த அமைப்புகள் திரையைத் திறக்கவும்"
@@ -3828,11 +3678,6 @@ msgstr "ஆப்களை அகற்று"
 msgid "Remove Apps is open"
 msgstr "\"ஆப்களை அகற்று\" திறந்துள்ளது"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"இந்தக் கணினியில் சேர்க்கப்பட்ட ஒரு சான்றிதழை அதன் நம்பகமான பட்டியலிலிருந்து "
-"அகற்றவும்"
-
 msgid "Remove an app"
 msgstr "ஒரு ஆப்பை அகற்று"
 
@@ -3841,9 +3686,6 @@ msgstr "ஆப்களை அகற்று"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm அல்லது .deb கோப்புகளிலிருந்து நிறுவப்பட்ட ஆப்களை அகற்றவும்"
-
-msgid "Remove it"
-msgstr "அதை அகற்று"
 
 msgid "Remove media codecs"
 msgstr "மீடியா கோடெக்குகளை அகற்று"
@@ -3864,9 +3706,6 @@ msgstr "கணினிக்கு இனி தேவையில்லாத�
 msgid "Remove {title}?"
 msgstr "{title}-ஐ அகற்றவா?"
 
-msgid "Removed"
-msgstr "அகற்றப்பட்டது"
-
 msgid "Removed. Restart to finish."
 msgstr "அகற்றப்பட்டது. முடிக்க கணினியை மறுதொடக்கம் செய்யுங்கள்."
 
@@ -3877,9 +3716,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "பழைய கணினிப் புதுப்பிப்புக் கோப்புகளையும் பயன்படுத்தப்படாத ஆப் பகுதிகளையும் "
 "அகற்றுகிறது."
-
-msgid "Removing the certificate."
-msgstr "சான்றிதழை அகற்றுகிறது."
 
 msgid "Removing the test marker."
 msgstr "சோதனை அடையாளத்தை அகற்றுகிறது."
@@ -4146,11 +3982,6 @@ msgstr "Secure Boot இயக்கத்தில் உள்ளது."
 msgid "Secure Boot on or off is fine."
 msgstr ""
 "Secure Boot இயக்கத்தில் இருந்தாலும் முடக்கத்தில் இருந்தாலும் பரவாயில்லை."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"காலாவதியாகிவிட்ட, விரைவில் காலாவதியாகப் போகும் அல்லது அகற்றப்பட்ட "
-"பாதுகாப்புச் சான்றிதழ்கள்"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr ""
@@ -4853,18 +4684,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "கேமரா ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"\"{name}\" என்ற சான்றிதழ் இந்தக் கணினியில் சேர்க்கப்பட்டு பின்னர் "
-"அகற்றப்பட்டது, எனவே அது இனி நம்பகமானதாகக் கருதப்படுவதில்லை. நீங்கள் அதை "
-"அகற்றவில்லை என்றால், உங்கள் உதவியாளரிடம் சொல்லுங்கள்."
-
-msgid "The certificates couldn't be checked."
-msgstr "சான்றிதழ்களைச் சரிபார்க்க முடியவில்லை."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "மாற்றம் செய்யப்படவில்லை, எதுவும் மிச்சம் விடப்படவில்லை."
 
@@ -5488,11 +5307,6 @@ msgstr ""
 "அமைப்புகளை மீட்டமைப்பது வேலை செய்யாவிட்டால் திரும்பிச் செல்ல முந்தைய பதிப்பு "
 "எதுவும் இல்லை, எனவே சோதனை இயங்காது. அடுத்த புதுப்பிப்புக்குப் பிறகு "
 "முயற்சிக்கவும்."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"இந்தப் பாதுகாப்புச் சான்றிதழ்களுக்குக் கவனம் தேவை. என்ன செய்ய வேண்டும் என்று "
-"பார்க்க ஒன்றைத் தேர்ந்தெடுங்கள்."
 
 msgid "They open in Chrome."
 msgstr "அவை Chrome-இல் திறக்கப்படுகின்றன."
@@ -6329,9 +6143,6 @@ msgstr ""
 "எதை அணுகலாம் என்பதை இது அமைக்கும். உறுதியில்லாத எந்த இடத்திலும் \"பொது இடம்\""
 " என்பதைத் தேர்ந்தெடுங்கள்."
 
-msgid "Where it's from"
-msgstr "இது எங்கிருந்து வந்தது"
-
 msgid "Where things are"
 msgstr "எது எங்கே இருக்கிறது"
 
@@ -6438,9 +6249,6 @@ msgstr "Windows நிரல்கள் (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows பாணி"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows பாணி கீழ்ப் பட்டி அல்லது நிலையான மேல் பட்டி"
 
 msgid "Wired"
 msgstr "கம்பி இணைப்பு"
@@ -7432,20 +7240,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "இதுவரை {n} வினாடி"
 msgstr[1] "இதுவரை {n} வினாடிகள்"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} பாதுகாப்புச் சான்றிதழ் காலாவதியானது, 30 நாட்களுக்குள் காலாவதியாகும், "
-"அல்லது அகற்றப்பட்டது. எது என்று பார்க்க Wheelhouse-ஐத் திறங்கள்."
-msgstr[1] ""
-"{n} பாதுகாப்புச் சான்றிதழ்கள் காலாவதியாகின, 30 நாட்களுக்குள் காலாவதியாகும், "
-"அல்லது அகற்றப்பட்டன. எவை என்று பார்க்க Wheelhouse-ஐத் திறங்கள்."
 
 #, python-brace-format
 msgid ""
@@ -9510,14 +9304,22 @@ msgstr "Wheelhouse பக்கங்களை நான்கு பிரி�
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "பெரிய தொடக்கப் பொத்தான், தெளிவான படிகள், Wheelhouse உடனுக்குடன் அளவு மாறும்"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "காலாவதியாகிவிட்ட, 30 நாட்களுக்குள் காலாவதியாகப் போகும் அல்லது அகற்றப்பட்ட பாதுகாப்புச் சான்றிதழ்கள்"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire சான்றிதழ் நம்பகம் காலாவதி"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE, LibreOffice-ஐ மாற்றுகிறது; கேமரா மற்றும் ஆவண ஸ்கேனர் சேர்க்கப்பட்டன"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources உள்ளமைந்துள்ளது (லைவ் USB-யிலும்); கணினி கண்காணிப்பான் நீக்கப்பட்டது"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr ""
+"தானியங்கு புதுப்பிப்புகள், புதுப்பிப்பைச் செயல்தவிர்த்தல் மற்றும் ஃபர்ம்வேர்"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "எதுவும் மாறவில்லை, அதனால் ஃபயர்வால் முன்பிருந்தபடியே உள்ளது: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"சான்றிதழ் எச்சரிக்கைகள் நீக்கப்பட்டன; ஃபயர்வால் சுவிட்சுகள் ஏன் தோல்வியடைந்தன"
+" என்று சொல்கின்றன"

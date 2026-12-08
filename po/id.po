@@ -49,64 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       tambahkan VPN dari sumber unduhan milik perusahaannya sendiri (mullvad, proton, ivpn,\n"
 "                                        nordvpn; tanpa NAME: pilih salah satu)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" sudah disertakan dalam Fedora. Daftar tepercaya dibuat ulang dari "
-"daftar Fedora saat ini setiap kali komputer dinyalakan, jadi pembaruan akan "
-"mengganti atau menghapusnya; biarkan pembaruan otomatis tetap aktif. Jika "
-"peringatan ini masih muncul setelah memperbarui dan memulai ulang, beri tahu "
-"orang yang membantu Anda."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" sudah kedaluwarsa, tetapi berkasnya ({file}) berisi {n} "
-"sertifikat, dan menghapusnya akan menghapus semuanya, termasuk yang masih "
-"baik. Beri tahu orang yang membantu Anda."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" sudah kedaluwarsa. Sertifikat ini ditambahkan dengan cara yang "
-"tidak bisa dihapus oleh Wheelhouse; beri tahu orang yang membantu Anda."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" sudah dihapus dan tidak lagi dipercaya."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" ditambahkan ke komputer ini dan kedaluwarsa pada {date}. "
-"Sertifikat yang sudah kedaluwarsa tidak boleh diandalkan. Hapus jika Anda "
-"sudah tidak membutuhkannya; jika masih membutuhkannya, minta yang baru kepada"
-" pemberi sertifikat. Untuk menghapusnya, Anda perlu memasukkan kata sandi."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" telah ditambahkan ke komputer ini dan akan kedaluwarsa pada "
-"{date}. Sebelum tanggal itu, minta yang baru kepada orang yang memberikannya "
-"kepada Anda."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d %B"
@@ -183,11 +125,6 @@ msgstr "Ditemukan kamera bawaan seperti yang ada di laptop model baru."
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Kafe, hotel, bandara, atau di mana pun. Tidak ada yang bisa masuk."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} sertifikat perlu diperhatikan"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -279,11 +216,6 @@ msgid ""
 msgstr ""
 "Salinan uji pemulihan otomatis sedang berjalan. Mulai ulang dulu, supaya "
 "komputer kembali ke versi biasanya."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Sertifikat keamanan sudah kedaluwarsa, akan kedaluwarsa dalam 30 hari, atau "
-"sudah dihapus."
 
 msgid "A slideshow of your own pictures"
 msgstr "Tayangan slide foto Anda sendiri"
@@ -420,9 +352,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Ditambahkan oleh Anda"
-
-msgid "Added to this computer"
-msgstr "Ditambahkan ke komputer ini"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Menambahkan pencetak dan berkas driver pencetak dari produsen"
@@ -658,9 +587,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Diperlukan autentikasi untuk menginstal EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Diperlukan autentikasi untuk menghapus sertifikat tepercaya"
-
 msgid "Automatic"
 msgstr "Otomatis"
 
@@ -786,11 +712,6 @@ msgstr ""
 "itu, nonaktifkan Pembaruan otomatis di Wheelhouse dan beri tahu orang yang "
 "membantu Anda."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Pembaruan otomatis, mengurungkan pembaruan, peringatan firmware dan "
-"sertifikat"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -888,23 +809,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Batal"
-
-msgid "Certificate"
-msgstr "Sertifikat"
-
-msgid "Certificate alert"
-msgstr "Peringatan sertifikat"
-
-msgid "Certificate alerts"
-msgstr "Peringatan sertifikat"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Sertifikat adalah cara komputer mengetahui bahwa situs web yang aman itu "
-"asli. Peringatan muncul saat ada sertifikat yang sudah kedaluwarsa, akan "
-"segera kedaluwarsa, atau sudah dihapus."
 
 msgid "Change"
 msgstr "Ubah"
@@ -1186,9 +1090,6 @@ msgstr "Mengumpulkan detail masalah."
 
 msgid "Colors and wallpaper"
 msgstr "Warna dan latar belakang"
-
-msgid "Comes with the system"
-msgstr "Sudah termasuk dalam sistem"
 
 msgid "Coming from Windows"
 msgstr "Beralih dari Windows"
@@ -1618,14 +1519,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Titik awal"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Sudah kedaluwarsa {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Berlaku hingga {date}"
-
 msgid "Fair"
 msgstr "Cukup"
 
@@ -1775,14 +1668,6 @@ msgid ""
 msgstr ""
 "Untuk jaringan berkata sandi, sebuah jendela kecil lalu menanyakan lokasinya:"
 " Rumah, Kantor, atau Tempat umum. Tidak yakin? Biarkan Tempat umum."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Untuk sertifikat kedaluwarsa yang ditambahkan ke komputer ini, tersedia "
-"pilihan Hapus. Sertifikat bawaan Fedora diganti oleh pembaruan, jadi biarkan "
-"pembaruan otomatis tetap aktif."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2443,21 +2328,6 @@ msgstr ""
 "Sudah aktif. Mulai saat komputer dimulai ulang berikutnya, kunci disk akan "
 "terbuka sendiri."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Berkasnya berubah atau berisi lebih dari satu sertifikat, jadi tidak ada yang"
-" dihapus. Beri tahu orang yang membantu Anda."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Berkasnya sudah dihapus, tetapi \"{name}\" masih dipercaya: sertifikat ini "
-"juga ditambahkan di tempat lain. Beri tahu orang yang membantu Anda."
-
 msgid "January"
 msgstr "Januari"
 
@@ -2781,13 +2651,6 @@ msgstr "Wi-Fi tidak ditemukan."
 
 msgid "No Wi-Fi networks found."
 msgstr "Tidak ada jaringan Wi-Fi yang ditemukan."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Tidak ada peringatan: tidak ada sertifikat keamanan tepercaya di komputer ini"
-" yang sudah kedaluwarsa, akan kedaluwarsa dalam 30 hari, atau sudah dihapus."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Tidak ada jawaban dalam 2 menit: komputer kembali dengan sendirinya."
@@ -3134,9 +2997,6 @@ msgstr "Buka Wheelhouse, Ruang mesin, Disk dan penyalaan. Bilahnya menunjukkan b
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Buka Wheelhouse, Ruang mesin, Disk dan penyalaan. Di bagian Perbaikan umum, aktifkan yang sesuai dengan masalahnya."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Buka Wheelhouse. Selama ada sertifikat yang perlu diperhatikan, Ikhtisar menampilkan Peringatan sertifikat di bawah Perbaikan cepat."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Buka Wheelhouse, Dapatkan bantuan, Simpan detail masalah."
 
@@ -3206,9 +3066,6 @@ msgstr "Buka aplikasi"
 
 msgid "Open it"
 msgstr "Buka"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Buka layar pengaturan BIOS komputer"
 
 msgid "Open the computer's own settings screen"
 msgstr "Buka layar pengaturan komputer itu sendiri"
@@ -3701,10 +3558,6 @@ msgstr "Hapus Aplikasi"
 msgid "Remove Apps is open"
 msgstr "Hapus Aplikasi sedang terbuka"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Hapus sertifikat yang ditambahkan ke komputer ini dari daftar tepercaya"
-
 msgid "Remove an app"
 msgstr "Hapus aplikasi"
 
@@ -3713,9 +3566,6 @@ msgstr "Hapus aplikasi"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Hapus aplikasi yang diinstal dari berkas .rpm atau .deb"
-
-msgid "Remove it"
-msgstr "Hapus"
 
 msgid "Remove media codecs"
 msgstr "Hapus codec media"
@@ -3736,9 +3586,6 @@ msgstr "Hapus hal-hal yang sudah tidak dibutuhkan komputer"
 msgid "Remove {title}?"
 msgstr "Hapus {title}?"
 
-msgid "Removed"
-msgstr "Dihapus"
-
 msgid "Removed. Restart to finish."
 msgstr "Sudah dihapus. Mulai ulang untuk menyelesaikan."
 
@@ -3749,9 +3596,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Menghapus berkas pembaruan sistem lama dan bagian aplikasi yang tidak "
 "digunakan."
-
-msgid "Removing the certificate."
-msgstr "Menghapus sertifikat."
 
 msgid "Removing the test marker."
 msgstr "Menghapus penanda uji."
@@ -4007,11 +3851,6 @@ msgstr "Secure Boot aktif."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot boleh diaktifkan atau dinonaktifkan."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Sertifikat keamanan yang sudah kedaluwarsa, akan segera kedaluwarsa, atau "
-"sudah dihapus"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Pilih lalu tekan Delete. Item itu masuk ke Tempat Sampah."
@@ -4684,18 +4523,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Sertifikat \"{name}\" pernah ditambahkan ke komputer ini dan sudah dihapus, "
-"jadi tidak lagi dipercaya. Jika bukan Anda yang menghapusnya, beri tahu orang"
-" yang membantu Anda."
-
-msgid "The certificates couldn't be checked."
-msgstr "Sertifikat tidak dapat diperiksa."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Perubahan tidak dilakukan, dan tidak ada yang tertinggal."
 
@@ -5297,11 +5124,6 @@ msgstr ""
 "Tidak ada versi sebelumnya yang bisa digunakan sebagai cadangan jika "
 "mengembalikan pengaturan tidak berhasil, jadi tes tidak dijalankan. Coba "
 "setelah pembaruan berikutnya."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Sertifikat keamanan ini perlu diperhatikan. Pilih salah satu untuk melihat "
-"apa yang perlu dilakukan."
 
 msgid "They open in Chrome."
 msgstr "Rapat dibuka di Chrome."
@@ -6108,9 +5930,6 @@ msgstr ""
 " di jaringan itu setelah EvenKeelOS terinstal. Pilih Tempat umum di mana pun "
 "Anda tidak yakin."
 
-msgid "Where it's from"
-msgstr "Dari mana asalnya"
-
 msgid "Where things are"
 msgstr "Di mana letak berbagai hal"
 
@@ -6216,9 +6035,6 @@ msgstr "Program Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Gaya Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Bilah bawah bergaya Windows atau bilah atas standar"
 
 msgid "Wired"
 msgstr "Kabel"
@@ -7196,17 +7012,6 @@ msgstr "{n} TB"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} detik sejauh ini"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} sertifikat keamanan sudah kedaluwarsa, akan kedaluwarsa dalam 30 hari, "
-"atau sudah dihapus. Buka Wheelhouse untuk melihat yang mana."
 
 #, python-brace-format
 msgid ""
@@ -9210,14 +9015,22 @@ msgstr "Kelompokkan halaman Wheelhouse ke dalam empat bagian"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Tombol mulai lebih besar, langkah lebih jelas, Wheelhouse berubah ukuran langsung"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Sertifikat keamanan yang sudah kedaluwarsa, akan kedaluwarsa dalam 30 hari, atau sudah dihapus"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire sertifikat tepercaya kedaluwarsa"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE menggantikan LibreOffice; Kamera dan Pemindai Dokumen ditambahkan"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources sudah terpasang (juga di USB live); Pemantau Sistem dihapus"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Pembaruan otomatis, urungkan pembaruan, dan firmware"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Tidak ada yang berubah, jadi firewall dibiarkan seperti semula: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Peringatan sertifikat dihapus; sakelar firewall kini menjelaskan alasan "
+"kegagalannya"

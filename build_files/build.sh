@@ -74,12 +74,13 @@ dnf5 -y install /usr/bin/gettext /usr/bin/msgfmt
 command -v gettext >/dev/null || fail "gettext is missing: the shell tools can't show their words"
 # Shared modules: windows and notices, network places, what works on this computer, and room for starting it.
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py \
-  /ctx/evenkeel_os_bootspace.py
+  /ctx/evenkeel_os_bootspace.py /ctx/evenkeel_os_jobs.py
 python3 -I -c 'import sys; sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_ui, evenkeel_os_health, evenkeel_os_bootspace' \
   || fail "the shared modules do not load"
 # Started from Wheelhouse, a tool's windows show inside it through evenkeel-os-dialog.
 install -Dm755 /ctx/evenkeel-os-dialog /usr/libexec/evenkeel-os-dialog
+install -Dm644 /ctx/evenkeel-os-dialog-lib.sh /usr/libexec/evenkeel-os-dialog-lib.sh
 python3 -I /ctx/check-dialogs.py /ctx /usr/libexec/evenkeel-os-dialog
 # System Update: uupd with a progress window, no password (uupd's polkit rule, narrowed to the person at the computer).
 install -Dm644 /ctx/40-evenkeel-os-uupd.rules /usr/share/polkit-1/rules.d/40-evenkeel-os-uupd.rules
@@ -138,18 +139,11 @@ user_unit graphical-session.target evenkeel-os-text-size.service
 install -Dm755 /ctx/evenkeel-os-tools /usr/bin/evenkeel-os-tools
 install -Dm755 /ctx/evenkeel-os-tools-admin /usr/libexec/evenkeel-os-tools-admin
 install -Dm644 /ctx/io.github.ctsdownloads.evenkeel-os.tools.policy /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.tools.policy
-# Certificate alerts: each person's own daily check (no admin rights), switched on from /usr for every account.
-install -Dm755 /ctx/evenkeel-os-certs /usr/libexec/evenkeel-os-certs
-install -Dm644 -t /usr/lib/systemd/user /ctx/evenkeel-os-certs.service
-user_unit timers.target evenkeel-os-certs.timer
-# Removing an added certificate: its own polkit action (in the tools policy), with the password every time.
-install -Dm755 /ctx/evenkeel-os-cert-remove /usr/libexec/evenkeel-os-cert-remove
-# The trusted list follows Fedora's at every start, even after a certificate was added.
+# The trusted certificate list follows Fedora's at every start, even after a certificate was added.
 install -Dm644 /ctx/evenkeel-os-ca-trust.service /usr/lib/systemd/system/evenkeel-os-ca-trust.service
 ln -sfn ../evenkeel-os-ca-trust.service /usr/lib/systemd/system/multi-user.target.wants/evenkeel-os-ca-trust.service
 [ -f /usr/lib/systemd/system/multi-user.target.wants/evenkeel-os-ca-trust.service ] && [ -x /usr/bin/update-ca-trust ] \
   || fail "the trusted certificate list isn't rebuilt at every start"
-python3 -I /ctx/check-certs.py
 # Harmless Wheelhouse jobs need no password for an admin at the computer.
 install -Dm755 /ctx/evenkeel-os-tools-safe /usr/libexec/evenkeel-os-tools-safe
 # Automatic updates pause for 3 days after an undo; System Update itself is never paused.
@@ -779,3 +773,4 @@ python3 -I /ctx/check-locked-versions.py /ctx/locked-versions.txt \
 
 # Root helpers refuse hostile input, and no-password permissions stay with the person at the computer.
 python3 -I /ctx/check-root-helpers.py
+python3 -I /ctx/check-polkit.py

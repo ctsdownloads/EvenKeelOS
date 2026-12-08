@@ -49,53 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       その会社自身のダウンロード元から VPN を追加します（mullvad、proton、ivpn、\n"
 "                                        nordvpn。NAME なし：1 つ選びます）"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"「{name}」は Fedora に付属しています。信頼リストは、起動するたびに Fedora "
-"の現在のリストから再構築されるため、更新が行われると置き換えられるか削除されます。自動更新はオンのままにしてください。更新して再起動してもこの警告が消えない場合は、サポートしてくれる人に連絡してください。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"「{name}」は期限切れですが、そのファイル（{file}）には {n} "
-"件の証明書が含まれており、これを削除すると、有効なものも含めてすべてが削除されてしまいます。サポートしてくれる人に連絡してください。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr "「{name}」の有効期限が切れています。Wheelhouse が削除できない方法で追加されました。サポートしてくれる人に伝えてください。"
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "「{name}」は削除され、信頼されなくなりました。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"「{name}」がこのコンピューターに追加され、{date}に期限切れになりました。期限切れの証明書は信頼すべきではありません。もう必要がなければ削除してください。必要な場合は、これをくれた人に新しいものを依頼しましょう。削除するには、パスワードが必要です。"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"「{name}」がこのコンピューターに追加され、{date}に期限切れになります。それまでに、これをくれた人に新しいものを頼んでおいてください。"
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%-m月%-d日%A"
@@ -167,11 +120,6 @@ msgstr "新しいタイプのノートコンピューターに搭載されてい
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "カフェ、ホテル、空港など、その他どこでも。外からは何も入れません。"
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} 件の証明書に確認が必要です"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -251,9 +199,6 @@ msgid ""
 "A rollback test copy is running. Restart first, so the computer goes back to "
 "the usual version."
 msgstr "ロールバックのテスト用コピーが実行中です。先に再起動して、コンピューターをいつものバージョンに戻してください。"
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr "セキュリティ証明書が期限切れになったか、30日以内に期限切れになるか、削除されました。"
 
 msgid "A slideshow of your own pictures"
 msgstr "自分の写真のスライドショー"
@@ -379,9 +324,6 @@ msgstr "VPN またはアプリのバックグラウンドサービスを追加�
 
 msgid "Added by you"
 msgstr "自分で追加したもの"
-
-msgid "Added to this computer"
-msgstr "このコンピューターに追加されたもの"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "プリンターの追加と、メーカー提供のプリンタードライバーファイル"
@@ -582,9 +524,6 @@ msgstr "修復テストの重要な設定を削除するには、認証が必要
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS をインストールするには認証が必要です"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "信頼できる証明書を削除するには、認証が必要です"
-
 msgid "Automatic"
 msgstr "自動"
 
@@ -693,9 +632,6 @@ msgstr ""
 "その後、問題のあるアップデートがすぐにまた入ってこないよう、自動更新は3日間一時停止されます。その後も問題が再発する場合は、Wheelhouse "
 "で「自動更新」をオフにして、サポートしてくれる人に伝えてください。"
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr "自動更新、アップデートを元に戻す方法、ファームウェア、証明書の警告"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -781,21 +717,6 @@ msgstr "ソフトウェアをインストールし、システム設定を変更
 
 msgid "Cancel"
 msgstr "キャンセル"
-
-msgid "Certificate"
-msgstr "証明書"
-
-msgid "Certificate alert"
-msgstr "証明書の警告"
-
-msgid "Certificate alerts"
-msgstr "証明書の警告"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"証明書は、安全なウェブサイトが本物であることをコンピューターが確認するためのものです。証明書が期限切れになったとき、まもなく期限切れになるとき、または削除されたときに警告が表示されます。"
 
 msgid "Change"
 msgstr "変更"
@@ -1044,9 +965,6 @@ msgstr "問題の詳細を収集しています。"
 
 msgid "Colors and wallpaper"
 msgstr "色と壁紙"
-
-msgid "Comes with the system"
-msgstr "システムに付属"
 
 msgid "Coming from Windows"
 msgstr "Windows から移行"
@@ -1444,14 +1362,6 @@ msgstr "%s 以外はすべて更新されました。何も壊れていません
 msgid "Experience"
 msgstr "これまでの環境"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "期限切れ：{date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "有効期限：{date}"
-
 msgid "Fair"
 msgstr "普通"
 
@@ -1584,13 +1494,6 @@ msgid ""
 "Work or Public place. Not sure? Keep Public place."
 msgstr ""
 "パスワード付きのネットワークの場合は、次に小さなウィンドウで、そのネットワークが「ホーム」、「職場」、「公共の場所」のどれかを尋ねられます。わからない場合は「公共の場所」のままにしてください。"
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"このコンピューターに追加された証明書が期限切れになった場合は、「削除する」が表示されます。Fedora "
-"独自の証明書はアップデートで置き換えられるため、自動更新はオンのままにしてください。"
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2181,17 +2084,6 @@ msgstr "もう一度必要な場合は、Wheelhouse にあります。"
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "オンになっています。次回再起動時から、ディスクは自動的にロック解除されます。"
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr "そのファイルが変更されたか、複数の証明書が含まれているため、何も削除されませんでした。サポートしてくれる人に伝えてください。"
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr "そのファイルは削除されましたが、「{name}」はまだ信頼されています。別の場所にも追加されています。サポートしてくれる人に伝えてください。"
-
 msgid "January"
 msgstr "1月"
 
@@ -2489,12 +2381,6 @@ msgstr "Wi-Fi が見つかりません。"
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi ネットワークが見つかりません。"
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"警告はありません：このコンピューターが信頼しているセキュリティ証明書に、期限切れのもの、30日以内に期限が切れるもの、削除されたものはありません。"
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "2分以内に応答がない場合：自動的に戻ります。"
@@ -2813,9 +2699,6 @@ msgstr "Wheelhouse を開き、「機関室」の「ディスクと起動」を�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse を開き、「機関室」の「ディスクと起動」を選びます。「よくある修正」で、問題に合うものをオンにします。"
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse を開きます。証明書に対応が必要な間は、「概要」の「クイック修正」に「証明書の警告」が表示されます。"
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Wheelhouse を開き、「ヘルプを見る」の「問題の詳細を保存」を選びます。"
 
@@ -2879,9 +2762,6 @@ msgstr "アプリを開く"
 
 msgid "Open it"
 msgstr "開く"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "コンピューターの BIOS 設定画面を開く"
 
 msgid "Open the computer's own settings screen"
 msgstr "コンピューター自体の設定画面を開く"
@@ -3318,9 +3198,6 @@ msgstr "アプリの削除"
 msgid "Remove Apps is open"
 msgstr "「アプリの削除」が開いています"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "このコンピューターに追加された証明書を信頼リストから削除します"
-
 msgid "Remove an app"
 msgstr "アプリを削除する"
 
@@ -3329,9 +3206,6 @@ msgstr "アプリを削除"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm または .deb ファイルからインストールしたアプリを削除する"
-
-msgid "Remove it"
-msgstr "削除する"
 
 msgid "Remove media codecs"
 msgstr "メディアコーデックを削除する"
@@ -3352,9 +3226,6 @@ msgstr "コンピューターに不要になったものを削除する"
 msgid "Remove {title}?"
 msgstr "{title} を削除しますか？"
 
-msgid "Removed"
-msgstr "削除しました"
-
 msgid "Removed. Restart to finish."
 msgstr "削除しました。完了するには再起動してください。"
 
@@ -3363,9 +3234,6 @@ msgstr "古いコマンドラインツールのダウンロードを削除して
 
 msgid "Removing old system update files and unused app parts."
 msgstr "古いシステムアップデートファイルと未使用のアプリの部品を削除しています。"
-
-msgid "Removing the certificate."
-msgstr "証明書を削除しています。"
 
 msgid "Removing the test marker."
 msgstr "テストマーカーを削除しています。"
@@ -3603,9 +3471,6 @@ msgstr "セキュアブートがオンになっています。"
 
 msgid "Secure Boot on or off is fine."
 msgstr "セキュアブートはオンでもオフでも問題ありません。"
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "期限切れになった、まもなく期限切れになる、または削除されたセキュリティ証明書"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "選択して、Delete キーを押してください。ゴミ箱に移動します。"
@@ -4232,16 +4097,6 @@ msgstr "ウィンドウの右上にあるボタンは、Windows と同様に、�
 msgid "The camera ({device})"
 msgstr "カメラ（{device}）"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"証明書「{name}」はこのコンピューターに追加されたものの、その後削除されたため、現在は信頼されていません。あなたが削除していない場合は、サポートしてくれる人に伝えてください。"
-
-msgid "The certificates couldn't be checked."
-msgstr "証明書を確認できませんでした。"
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "変更は行われず、何も残っていません。"
 
@@ -4780,9 +4635,6 @@ msgid ""
 "doesn't work, so the test doesn't run. Try it after the next update."
 msgstr ""
 "設定を元に戻してもうまくいかない場合に備えて戻れる以前のバージョンがないため、テストは実行されません。次のアップデートの後に試してみてください。"
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr "これらのセキュリティ証明書は確認が必要です。1つ選ぶと、どうすればよいかが表示されます。"
 
 msgid "They open in Chrome."
 msgstr "Chrome で開きます。"
@@ -5512,9 +5364,6 @@ msgstr ""
 "{network}はどこにありますか？EvenKeelOS "
 "のインストール後に、このネットワーク上の他のデバイスがどこまでアクセスできるかを決めます。わからない場合は、どこでも「公共の場所」を選んでください。"
 
-msgid "Where it's from"
-msgstr "入手元"
-
 msgid "Where things are"
 msgstr "どこに何があるか"
 
@@ -5607,9 +5456,6 @@ msgstr "Windows プログラム（.exe、.msi）"
 
 msgid "Windows-style"
 msgstr "Windows スタイル"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows スタイルの下部バーまたは標準の上部バー"
 
 msgid "Wired"
 msgstr "有線"
@@ -6534,17 +6380,6 @@ msgstr "{n} TB"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "これまでに{n}秒経過"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} 件のセキュリティ証明書が期限切れになったか、30日以内に期限切れになるか、削除されました。どれかを確認するには Wheelhouse "
-"を開いてください。"
 
 #, python-brace-format
 msgid ""
@@ -8525,14 +8360,19 @@ msgstr "Wheelhouse のページを4つのセクションに分ける"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "大きなスタートボタン、わかりやすい手順、Wheelhouse のサイズ変更がすぐに反映"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "期限切れになった、30日以内に期限切れになる、または削除されたセキュリティ証明書"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire 証明書 信頼 期限切れ"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICEがLibreOfficeを置き換え、カメラとドキュメントスキャナーを追加"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resourcesを標準搭載（ライブUSBにも対応）、システムモニターを削除"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "自動更新、アップデートを元に戻す方法、ファームウェア"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "変更されなかったため、ファイアウォールはそのままです：{reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr "証明書の警告を削除しました。ファイアウォールのスイッチは失敗した理由を表示します"

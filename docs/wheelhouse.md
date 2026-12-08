@@ -33,10 +33,9 @@ terminal, or at login, the same tools still open their own small windows.
 
 | Item | What it does |
 |------|--------------|
-| Status banner | Says **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before a certificate warning, and that one before **The startup partition is nearly full** (with **Details**) |
+| Status banner | Says **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before **The startup partition is nearly full** (with **Details**) |
 | Undo the last update | Goes back to the version before the last update |
 | Free up disk space | Removes unused app parts, old update files and container images. Your files aren't touched |
-| Certificate alerts | Shows only while a certificate needs attention. Lists trusted certificates that expired, expire within 30 days, or were removed, with **Remove it** for an expired one you added. See below |
 | Save problem details | Saves recent errors to one file to email your helper |
 | Setup checklist | Codecs, disk unlock, apps and Webcam Control. See [First login](install.md#first-login) |
 
@@ -145,8 +144,8 @@ Never asked:
 |------|--------------|
 | Banner | Says which network you're on and what it lets in. Its color follows the place: teal for Home, navy for Work, dark amber for a Public place. If the firewall isn't running, or new networks aren't a Public place, it turns amber and says so |
 | Your networks | Lists every saved Wi-Fi and wired network with a **Home** / **Work** / **Public place** picker for each (open Wi-Fi just shows Public place). A change takes effect at once for a connected network, or the next time it connects if that can't be done at once |
-| Log in from another computer (SSH) | Under **Also let in, on Home**. Off to start. On starts the SSH server and lets it in on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password |
-| Share my printer | Under **Also let in, on Home**. Off to start. On shares printers plugged into this computer and lets them be reached on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password |
+| Log in from another computer (SSH) | Under **Also let in, on Home**. Off to start. On starts the SSH server and lets it in on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password. If the change fails, it says why |
+| Share my printer | Under **Also let in, on Home**. Off to start. On shares printers plugged into this computer and lets them be reached on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password. If the change fails, it says why |
 | Apps and ports let in | Pick a place (it starts on the place of the network you're on) to see what it lets in beyond its own settings. **Let an app in** and **Open a port** add to it, and each entry's bin closes it again. Each change asks for the administrator password |
 
 Changing a network's place doesn't ask for a password for an administrator user (Fedora's NetworkManager rule for
@@ -462,42 +461,6 @@ Undo the last update or picking a version in the boot menu; restart first). It
 also refuses when greenboot was switched off with `systemctl mask`. If deleting
 stops partway or the restart doesn't start, it says the settings are already
 deleted and to restart now. The test's marker is cleared at any good start.
-
-**Certificate alerts.** The certificates the computer trusts for secure
-websites and connections are checked: Fedora's list and the certificate files
-added to the computer (in `/etc/pki/ca-trust/source/anchors`). The check runs 3
-minutes after the session starts and once a day, as the person logged in, with
-no admin rights. It changes nothing in the system. The trusted list is rebuilt
-at every start from Fedora's current list plus the added files (Fedora's own
-`update-ca-trust extract`, run by `evenkeel-os-ca-trust.service`), so
-certificates Fedora updates replace or drop are replaced or dropped here too,
-even after a certificate was added. An alert (a desktop notification, and a warning at the
-top of Wheelhouse, Overview, with a **Details** button) shows when a
-certificate has expired, expires within 30 days, or (one added to the computer)
-was removed. While one needs attention, Overview shows **Certificate alerts** under Quick fixes,
-which lists them (also `evenkeel-os-tools certificates`, and the banner's **Details**); it
-has no sidebar page, since it has nothing to show on most computers. For an expired certificate that was added to
-the computer, it offers **Remove it**; nothing is removed without you. It has
-its own permission ("remove a trusted certificate") and asks for the admin
-password every time. The helper is `/usr/libexec/evenkeel-os-cert-remove`. It
-refuses a file that holds more than one certificate (it would remove the good
-ones too: tell your helper), never follows a link, and accepts file names with
-spaces or brackets. Before removing, it checks, as root, that the file still
-holds exactly the one certificate you confirmed (by its fingerprint). If the
-file changed, nothing is removed. It never opens a link, pipe or device. Files
-whose names Wheelhouse can't handle show "tell your helper" instead of
-**Remove it**. After removing, Wheelhouse checks that the certificate
-is really no longer trusted and says so if it still is. For an expiring added one, it says to ask whoever gave it for a
-new one. For built-in ones, it says Fedora's updates replace them, so keep
-automatic updates on. A removed certificate is no longer trusted. The alert
-goes away once read. A certificate removed in Wheelhouse raises no "removed"
-alert for any account on the computer (the removal is recorded in
-`/var/lib/evenkeel-os/certs-removed`). An expired certificate is never put back
-or extended.
-
-Rebuilding the trusted list at every start also recreates the links in
-`/etc/pki/tls/certs`, so a link someone added there by hand is gone after a
-restart. Add certificates in `/etc/pki/ca-trust/source/anchors` instead.
 
 **Get a VPN.** Pick Mullvad, Proton, IVPN or NordVPN. It asks you to confirm, then the password. It adds that
 company's own download source and the app to the system (not a box), then offers a restart. Nothing is installed until

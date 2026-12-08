@@ -49,67 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       gehitu VPN bat bere enpresaren deskarga-iturritik (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME gabe: aukeratu bat)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" Fedorarekin dator. Konfiantzazko zerrenda Fedoraren uneko "
-"zerrendatik berreraikitzen da abio bakoitzean, beraz, eguneratze batek "
-"ordezkatu edo kendu egiten du; utzi eguneratze automatikoak aktibatuta. Abisu"
-" hau eguneratu eta berrabiarazi ondoren ere agertzen bada, esan zure "
-"laguntzaileari."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" iraungita dago, baina bere fitxategiak ({file}) {n} ziurtagiri du,"
-" eta fitxategia kenduz gero, denak kenduko lirateke, onak ere bai. Esan zure "
-"laguntzaileari."
-msgstr[1] ""
-"\"{name}\" iraungita dago, baina bere fitxategiak ({file}) {n} ziurtagiri "
-"ditu, eta fitxategia kenduz gero, denak kenduko lirateke, onak ere bai. Esan "
-"zure laguntzaileari."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" iraungita dago. Wheelhouse-k kendu ezin duen moduan gehitu zen; "
-"esan zure laguntzaileari."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" kendu egin da eta jada ez da fidagarritzat hartzen."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" ordenagailu honetan gehitu zen eta {date}(e)an iraungi zen. Ez "
-"zenuke iraungitako ziurtagiri batean fidatu behar. Kendu ezazu jada behar ez "
-"baduzu; behar baduzu, eskatu berri bat eman zizunari. Kentzeko zure pasahitza"
-" behar da."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" ordenagailu honetan gehitu zen eta {date}(e)an iraungiko da. Data "
-"hori iritsi aurretik, eskatu berri bat eman zizunari."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%B %-d(a), %A"
@@ -192,12 +131,6 @@ msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Kafetegi bat, hotel bat, aireportu bat edo beste edozein leku. Ezer ez da "
 "sartzen."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} ziurtagirik arreta behar du"
-msgstr[1] "{n} ziurtagirik arreta behar dute"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -290,11 +223,6 @@ msgid ""
 msgstr ""
 "Atzera-egitearen proba-kopia bat exekutatzen ari da. Berrabiarazi lehenik, "
 "ordenagailua ohiko bertsiora itzul dadin."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Segurtasun-ziurtagiri bat iraungi da, 30 egun barru iraungiko da, edo kendu "
-"egin da."
 
 msgid "A slideshow of your own pictures"
 msgstr "Zure argazkien diapositiba-aurkezpena"
@@ -434,9 +362,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Zuk gehitu duzu"
-
-msgid "Added to this computer"
-msgstr "Ordenagailu honetan gehitu da"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -674,9 +599,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Autentifikazioa behar da EvenKeelOS instalatzeko"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Autentifikazioa behar da ziurtagiri fidagarri bat kentzeko"
-
 msgid "Automatic"
 msgstr "Automatikoa"
 
@@ -799,11 +721,6 @@ msgstr ""
 "berehala itzul ez dadin. Horren ondoren arazoa itzultzen bada, desaktibatu "
 "Eguneratze automatikoak Wheelhouse-n eta esan zure laguntzaileari."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Eguneratze automatikoak, eguneratze bat desegitea, firmwarea eta ziurtagirien"
-" abisuak"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -901,23 +818,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Utzi"
-
-msgid "Certificate"
-msgstr "Ziurtagiria"
-
-msgid "Certificate alert"
-msgstr "Ziurtagiri-abisua"
-
-msgid "Certificate alerts"
-msgstr "Ziurtagirien abisuak"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Ziurtagiriei esker daki ordenagailuak webgune seguru bat benetakoa dela. "
-"Abisu bat agertzen da ziurtagiri bat iraungi denean, laster iraungiko denean "
-"edo kendu denean."
 
 msgid "Change"
 msgstr "Aldatu"
@@ -1205,9 +1105,6 @@ msgstr "Arazoaren xehetasunak biltzen."
 
 msgid "Colors and wallpaper"
 msgstr "Koloreak eta horma-papera"
-
-msgid "Comes with the system"
-msgstr "Sistemarekin dator"
 
 msgid "Coming from Windows"
 msgstr "Windows-etik etorrita"
@@ -1635,14 +1532,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Abiapuntua"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Iraungi zen: {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Iraungiko da: {date}"
-
 msgid "Fair"
 msgstr "Ertaina"
 
@@ -1792,14 +1681,6 @@ msgid ""
 msgstr ""
 "Pasahitza duen sare baten kasuan, leiho txiki batek galdetzen du non dagoen: "
 "Etxea, Lana edo Leku publikoa. Ez zaude ziur? Mantendu Leku publikoa."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Ordenagailu honetan gehitu eta iraungi den ziurtagiri batentzat, Kendu aukera"
-" eskaintzen du. Fedorarenak eguneratzeek ordezkatzen dituzte, beraz, utzi "
-"eguneratze automatikoak aktibatuta."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2452,21 +2333,6 @@ msgstr ""
 "Aktibatuta dago. Hurrengo berrabiaraztetik aurrera, diskoa bere kabuz "
 "desblokeatuko da."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Bere fitxategia aldatu egin da edo ziurtagiri bat baino gehiago ditu, beraz, "
-"ez da ezer kendu. Esan zure laguntzaileari."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Fitxategia kendu da, baina \"{name}\" fidagarritzat hartzen da oraindik: "
-"beste leku batean ere gehitu zen. Esan zure laguntzaileari."
-
 msgid "January"
 msgstr "Urtarrila"
 
@@ -2792,13 +2658,6 @@ msgstr "Ez da wifirik aurkitu."
 
 msgid "No Wi-Fi networks found."
 msgstr "Ez da wifi-sarerik aurkitu."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Ez dago abisurik: ordenagailu honek fidagarritzat duen segurtasun-ziurtagiri "
-"bat ere ez da iraungi, ez da 30 egun barru iraungiko, eta ez da kendu."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "2 minututan erantzunik ez badago, bere kabuz itzuliko da."
@@ -3153,9 +3012,6 @@ msgstr "Ireki Wheelhouse, Makina-gela, Diskoa eta abioa. Barrak erakusten du zen
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Ireki Wheelhouse, Makina-gela, Diskoa eta abioa. Ohiko konponbideak atalean, aktibatu arazoarekin bat datorrena."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Ireki Wheelhouse. Ziurtagiri batek arreta behar duen bitartean, Ikuspegi orokorra atalak Ziurtagirien abisuak erakusten ditu Konponketa azkarrak atalean."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Ireki Wheelhouse, Lortu laguntza, Gorde arazoaren xehetasunak."
 
@@ -3225,9 +3081,6 @@ msgstr "Ireki aplikazio bat"
 
 msgid "Open it"
 msgstr "Ireki ezazu"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Ireki ordenagailuaren BIOS ezarpenen pantaila"
 
 msgid "Open the computer's own settings screen"
 msgstr "Ireki ordenagailuaren ezarpen-pantaila propioa"
@@ -3737,10 +3590,6 @@ msgstr "Kendu aplikazioak"
 msgid "Remove Apps is open"
 msgstr "Kendu aplikazioak irekita dago"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Kendu ordenagailu honetan gehitutako ziurtagiri bat zerrenda fidagarritik"
-
 msgid "Remove an app"
 msgstr "Kendu aplikazio bat"
 
@@ -3749,9 +3598,6 @@ msgstr "Kendu aplikazioak"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Kendu .rpm edo .deb fitxategietatik instalatutako aplikazioak"
-
-msgid "Remove it"
-msgstr "Kendu"
 
 msgid "Remove media codecs"
 msgstr "Kendu multimedia kodekak"
@@ -3773,9 +3619,6 @@ msgstr "Kendu ordenagailuak jada behar ez dituen gauzak"
 msgid "Remove {title}?"
 msgstr "{title} kendu nahi duzu?"
 
-msgid "Removed"
-msgstr "Kenduta"
-
 msgid "Removed. Restart to finish."
 msgstr "Kenduta. Berrabiarazi amaitzeko."
 
@@ -3786,9 +3629,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Sistema-eguneratzeen fitxategi zaharrak eta erabiltzen ez diren aplikazio-"
 "zatiak kentzen."
-
-msgid "Removing the certificate."
-msgstr "Ziurtagiria kentzen."
 
 msgid "Removing the test marker."
 msgstr "Proba-markagailua kentzen."
@@ -4044,11 +3884,6 @@ msgstr "Abio segurua aktibatuta dago."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Abio segurua aktibatuta edo desaktibatuta egotea ondo dago."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Iraungita dauden, laster iraungiko diren edo kenduta dauden segurtasun-"
-"ziurtagiriak"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Hautatu eta sakatu Delete tekla. Zakarrontzira joaten da."
@@ -4739,18 +4574,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"\"{name}\" ziurtagiria ordenagailu honetan gehitu zen eta gero kendu egin da,"
-" beraz, jada ez da fidagarritzat hartzen. Ez baduzu zuk kendu, esan zure "
-"laguntzaileari."
-
-msgid "The certificates couldn't be checked."
-msgstr "Ezin izan dira ziurtagiriak egiaztatu."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Ez da aldaketa egin, eta ez da ezer geratu atzean."
 
@@ -5368,11 +5191,6 @@ msgstr ""
 "Ez dago lehenagoko bertsiorik atzera itzultzeko ezarpenak berrezartzeak "
 "funtzionatzen ez badu, beraz, proba ez da exekutatzen. Probatu hurrengo "
 "eguneratzearen ondoren."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Segurtasun-ziurtagiri hauek arreta behar dute. Aukeratu bat zer egin "
-"ikusteko."
 
 msgid "They open in Chrome."
 msgstr "Chrome-n irekitzen dira."
@@ -6188,9 +6006,6 @@ msgstr ""
 "daitezkeen EvenKeelOS instalatu ondoren. Aukeratu Leku publikoa ziur ez "
 "zauden edozein lekutan."
 
-msgid "Where it's from"
-msgstr "Nondik datorren"
-
 msgid "Where things are"
 msgstr "Non dauden gauzak"
 
@@ -6294,9 +6109,6 @@ msgstr "Windows programak (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows estilokoa"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows estiloko beheko barra edo goiko barra estandarra"
 
 msgid "Wired"
 msgstr "Hariduna"
@@ -7282,20 +7094,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} segundo orain arte"
 msgstr[1] "{n} segundo orain arte"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} segurtasun-ziurtagiri iraungi da, 30 egun barru iraungiko da edo kendu "
-"egin da. Ireki Wheelhouse zein den ikusteko."
-msgstr[1] ""
-"{n} segurtasun-ziurtagiri iraungi dira, 30 egun barru iraungiko dira edo "
-"kendu egin dira. Ireki Wheelhouse zein diren ikusteko."
 
 #, python-brace-format
 msgid ""
@@ -9347,14 +9145,21 @@ msgstr "Antolatu Wheelhouse-ren orriak lau ataletan"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Hasiera-botoi handiagoa, urrats argiagoak, Wheelhouse-k tamaina berehala aldatzen du"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Iraungitako, 30 egun barru iraungiko diren edo kendutako segurtasun-ziurtagiriak"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire ziurtagiria fidagarritasuna iraungi"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICEk LibreOffice ordezkatzen du; Kamera eta Dokumentu-eskanerra gehitu dira"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Baliabideak integratuta daude (live USBan ere); Sistemaren monitorea kendu da"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Eguneratze automatikoak, eguneratze bat desegitea eta firmwarea"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Ezer ez da aldatu, beraz suebakia lehen bezala geratu da: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Ziurtagirien abisuak kendu dira; suebakiaren etengailuek zergatik huts egiten"
+" duten esaten dute"

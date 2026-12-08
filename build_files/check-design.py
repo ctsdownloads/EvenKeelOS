@@ -27,6 +27,7 @@ PYTHON_CALL = re.compile(r"(?:\bpython[\d.]*|\$\{?\w*PY\w*\}?)\b[^#\n]*?(?:\s-c\
 SHELL_TEXT = re.compile(r"\bgettext \"([^\"$]+)\"")
 DIALOG_NAMES = re.compile(r"\bzenity\b|\bDIALOGS\b")
 OPTION = re.compile(r"(?<![\w-])--([a-z][a-z-]*)")
+SHELL_DIALOG = re.compile(r"(?<![\w$-])dialog --")         # evenkeel-os-dialog-lib.sh's window, in a shell tool
 TOOLS_HANDLE = "t"
 SIZED = {"big-file", "big-class", "python-in-shell"}          # the last field is a size: it may only go down
 MOVABLE = {"flag-argument", "text-key", "reaches-into-tools", "repeated-text", "switched-off-warning",
@@ -282,7 +283,7 @@ def dialog_calls(path, text):
                 yield from OPTION.findall(" ".join(ast.unparse(a) for a in n.args))
     else:
         for line in text.split("\n"):
-            if '"$zenity"' in line:
+            if SHELL_DIALOG.search(line):
                 yield from OPTION.findall(line)
 
 

@@ -49,61 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       افزودن یک VPN از منبع بارگیری خود شرکت سازنده (mullvad, proton, ivpn,\n"
 "                                        nordvpn؛ بدون NAME: انتخاب یکی)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"«{name}» همراه Fedora آمده است. فهرست مورد اعتماد در هر راه‌اندازی از روی "
-"فهرست کنونی Fedora از نو ساخته می‌شود، پس یک به‌روزرسانی آن را جایگزین یا حذف"
-" می‌کند؛ به‌روزرسانی‌های خودکار را روشن نگه دارید. اگر این هشدار پس از "
-"به‌روزرسانی و راه‌اندازی دوباره باقی ماند، به کمک‌کار خود اطلاع دهید."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"«{name}» منقضی شده است، اما پرونده‌اش ({file}) {n} گواهی را در خود دارد و حذف"
-" آن همه را حذف می‌کند، حتی گواهی‌های سالم را. به کمک‌کار خود اطلاع دهید."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"«{name}» منقضی شده است. به شکلی افزوده شده که Wheelhouse نمی‌تواند آن را حذف "
-"کند؛ به کمک‌کار خود اطلاع دهید."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "«{name}» حذف شده و دیگر مورد اعتماد نیست."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"«{name}» به این رایانه افزوده شده بود و در {date} منقضی شد. به گواهی "
-"منقضی‌شده نباید تکیه کرد. اگر دیگر به آن نیازی ندارید، حذفش کنید؛ اگر هنوز "
-"نیاز دارید، از کسی که آن را به شما داده است یک گواهی تازه بخواهید. حذف آن به "
-"گذرواژهٔ شما نیاز دارد."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"«{name}» به این رایانه افزوده شده و در {date} منقضی می‌شود. پیش از آن تاریخ، "
-"از کسی که آن را به شما داده است یک گواهی تازه بخواهید."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d %B"
@@ -180,11 +125,6 @@ msgstr "یک دوربین داخلی از نوع لپ‌تاپ‌های جدید
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "کافه، هتل، فرودگاه یا هر جای دیگر. هیچ‌چیز وارد نمی‌شود."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} گواهی نیاز به رسیدگی دارد"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -276,9 +216,6 @@ msgid ""
 msgstr ""
 "یک رونوشت آزمایشی بازگشت در حال اجراست. ابتدا دوباره راه‌اندازی کنید تا "
 "رایانه به نسخهٔ معمول برگردد."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr "یک گواهی امنیتی منقضی شده است، ظرف ۳۰ روز منقضی می‌شود یا حذف شده است."
 
 msgid "A slideshow of your own pictures"
 msgstr "نمایش اسلایدی از عکس‌های خودتان"
@@ -412,9 +349,6 @@ msgstr "افزودن، روشن کردن یا حذف یک VPN یا خدمت پس
 
 msgid "Added by you"
 msgstr "افزوده‌شده به‌دست شما"
-
-msgid "Added to this computer"
-msgstr "افزوده‌شده به این رایانه"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "افزودن چاپگر و پرونده‌های راه‌انداز چاپگر از سازنده"
@@ -646,9 +580,6 @@ msgstr "برای حذف تنظیمات مهم در آزمون تعمیر، تأ�
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "برای نصب EvenKeelOS، تأیید هویت لازم است"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "برای حذف یک گواهی مورد اعتماد، تأیید هویت لازم است"
-
 msgid "Automatic"
 msgstr "خودکار"
 
@@ -771,10 +702,6 @@ msgstr ""
 "برنگردد. اگر پس از آن مشکل برگشت، «به‌روزرسانی‌های خودکار» را در Wheelhouse "
 "خاموش کنید و به کمک‌کار خود اطلاع دهید."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"به‌روزرسانی‌های خودکار، برگرداندن یک به‌روزرسانی، هشدارهای ثابت‌افزار و گواهی"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -871,22 +798,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "لغو"
-
-msgid "Certificate"
-msgstr "گواهی"
-
-msgid "Certificate alert"
-msgstr "هشدار گواهی"
-
-msgid "Certificate alerts"
-msgstr "هشدارهای گواهی"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"گواهی‌ها راهی هستند که رایانه با آن می‌فهمد یک وب‌سایت امن واقعی است. وقتی "
-"یکی منقضی شده، به‌زودی منقضی می‌شود یا حذف شده باشد، هشداری نشان داده می‌شود."
 
 msgid "Change"
 msgstr "تغییر"
@@ -1169,9 +1080,6 @@ msgstr "در حال جمع‌آوری جزئیات مشکل."
 
 msgid "Colors and wallpaper"
 msgstr "رنگ‌ها و تصویر پس‌زمینه"
-
-msgid "Comes with the system"
-msgstr "همراه سامانه"
 
 msgid "Coming from Windows"
 msgstr "از Windows می‌آیم"
@@ -1596,14 +1504,6 @@ msgstr ""
 msgid "Experience"
 msgstr "نقطهٔ شروع"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "منقضی‌شده در {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "انقضا: {date}"
-
 msgid "Fair"
 msgstr "متوسط"
 
@@ -1748,14 +1648,6 @@ msgid ""
 msgstr ""
 "برای شبکه‌ای با گذرواژه، سپس پنجرهٔ کوچکی می‌پرسد کجاست: «خانه»، «محل کار» یا"
 " «مکان عمومی». مطمئن نیستید؟ «مکان عمومی» را نگه دارید."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"برای گواهی منقضی‌شده‌ای که به این رایانه افزوده شده بود، «حذف آن» را پیشنهاد "
-"می‌دهد. گواهی‌های خود Fedora با به‌روزرسانی‌ها جایگزین می‌شوند، پس "
-"به‌روزرسانی‌های خودکار را روشن نگه دارید."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2398,21 +2290,6 @@ msgstr "اگر دوباره آن را خواستید، در Wheelhouse هست."
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "روشن است. از راه‌اندازی دوبارهٔ بعدی، قفل دیسک خودبه‌خود باز می‌شود."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"پرونده‌اش تغییر کرده یا بیش از یک گواهی دارد، پس چیزی حذف نشد. به کمک‌کارتان "
-"اطلاع دهید."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"پرونده‌اش حذف شد، اما «{name}» هنوز مورد اعتماد است: جای دیگری هم افزوده شده "
-"بود. به کمک‌کارتان اطلاع دهید."
-
 msgid "January"
 msgstr "ژانویه"
 
@@ -2728,13 +2605,6 @@ msgstr "وای‌فای پیدا نشد."
 
 msgid "No Wi-Fi networks found."
 msgstr "هیچ شبکهٔ وای‌فای پیدا نشد."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"هشداری نیست: هیچ گواهی امنیتی مورد اعتماد این رایانه منقضی نشده، ظرف ۳۰ روز "
-"منقضی نمی‌شود و حذف نشده است."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "اگر تا ۲ دقیقه پاسخی نیاید: خودبه‌خود برمی‌گردد."
@@ -3075,9 +2945,6 @@ msgstr "Wheelhouse، «موتورخانه»، «دیسک و راه‌انداز�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse، «موتورخانه»، «دیسک و راه‌اندازی» را باز کنید. زیر «رفع مشکلات رایج»، آنچه با مشکل جور است روشن کنید."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse را باز کنید. تا زمانی که گواهی‌ای به توجه نیاز دارد، «نمای کلّی» گزینهٔ «هشدارهای گواهی» را زیر «رفع‌های سریع» نشان می‌دهد."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Wheelhouse، «دریافت کمک»، «ذخیرهٔ جزئیات مشکل» را باز کنید."
 
@@ -3146,9 +3013,6 @@ msgstr "گشودن یک برنامه"
 
 msgid "Open it"
 msgstr "گشودن آن"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "باز کردن صفحهٔ تنظیمات BIOS رایانه"
 
 msgid "Open the computer's own settings screen"
 msgstr "باز کردن صفحهٔ تنظیمات خود رایانه"
@@ -3637,9 +3501,6 @@ msgstr "حذف برنامه‌ها"
 msgid "Remove Apps is open"
 msgstr "«حذف برنامه‌ها» باز است"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "حذف گواهی افزوده‌شده به این رایانه از فهرست مورد اعتماد آن"
-
 msgid "Remove an app"
 msgstr "حذف یک برنامه"
 
@@ -3648,9 +3509,6 @@ msgstr "حذف برنامه‌ها"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "حذف برنامه‌های نصب‌شده از پرونده‌های .rpm یا .deb"
-
-msgid "Remove it"
-msgstr "حذف آن"
 
 msgid "Remove media codecs"
 msgstr "حذف کدک‌های رسانه"
@@ -3671,9 +3529,6 @@ msgstr "حذف چیزهایی که رایانه دیگر نیاز ندارد"
 msgid "Remove {title}?"
 msgstr "{title} حذف شود؟"
 
-msgid "Removed"
-msgstr "حذف شد"
-
 msgid "Removed. Restart to finish."
 msgstr "حذف شد. برای پایان کار، دوباره راه‌اندازی کنید."
 
@@ -3684,9 +3539,6 @@ msgid "Removing old system update files and unused app parts."
 msgstr ""
 "در حال حذف پرونده‌های قدیمی به‌روزرسانی سامانه و بخش‌های بی‌استفادهٔ "
 "برنامه‌ها."
-
-msgid "Removing the certificate."
-msgstr "در حال حذف گواهی."
 
 msgid "Removing the test marker."
 msgstr "در حال حذف نشانگر آزمون."
@@ -3941,10 +3793,6 @@ msgstr "راه‌اندازی امن روشن است."
 
 msgid "Secure Boot on or off is fine."
 msgstr "راه‌اندازی امن روشن یا خاموش، هر دو خوب است."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"گواهی‌های امنیتی که منقضی شده‌اند، به‌زودی منقضی می‌شوند یا حذف شده‌اند"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "آن را انتخاب کنید و کلید Delete را بزنید. به زباله‌دان می‌رود."
@@ -4613,17 +4461,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "دوربین ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"گواهی «{name}» به این رایانه افزوده شده بود و حذف شده است، پس دیگر مورد "
-"اعتماد نیست. اگر شما آن را حذف نکرده‌اید، به کمک‌کارتان اطلاع دهید."
-
-msgid "The certificates couldn't be checked."
-msgstr "گواهی‌ها بررسی نشدند."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "تغییر انجام نشد و چیزی هم به جا نماند."
 
@@ -5209,11 +5046,6 @@ msgid ""
 msgstr ""
 "اگر برگرداندن تنظیمات کار نکند، نسخهٔ پیشینی برای بازگشت نیست، پس آزمون اجرا "
 "نمی‌شود. پس از به‌روزرسانی بعدی امتحان کنید."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"این گواهی‌های امنیتی نیاز به رسیدگی دارند. یکی را انتخاب کنید تا ببینید چه "
-"باید کرد."
 
 msgid "They open in Chrome."
 msgstr "در Chrome باز می‌شوند."
@@ -6016,9 +5848,6 @@ msgstr ""
 "{network} کجاست؟ این تعیین می‌کند که پس از نصب EvenKeelOS دستگاه‌های دیگر روی"
 " آن به چه چیزی برسند. هر جا مطمئن نیستید، «مکان عمومی» را انتخاب کنید."
 
-msgid "Where it's from"
-msgstr "از کجا آمده"
-
 msgid "Where things are"
 msgstr "هر چیز کجاست"
 
@@ -6119,9 +5948,6 @@ msgstr "برنامه‌های Windows (.exe، .msi)"
 
 msgid "Windows-style"
 msgstr "سبک Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "نوار پایین به سبک Windows یا نوار بالای استاندارد"
 
 msgid "Wired"
 msgstr "سیمی"
@@ -7088,17 +6914,6 @@ msgstr "{n} ترابایت"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "تا کنون {n} ثانیه"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} گواهی امنیتی منقضی شده، ظرف ۳۰ روز منقضی می‌شود یا حذف شده است. برای دیدن"
-" اینکه کدام، Wheelhouse را باز کنید."
 
 #, python-brace-format
 msgid ""
@@ -9100,14 +8915,20 @@ msgstr "صفحه‌های Wheelhouse را در چهار بخش دسته‌بند
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "دکمهٔ شروع بزرگ‌تر، مراحل واضح‌تر، تغییر اندازهٔ فوری Wheelhouse"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "گواهی‌های امنیتی که منقضی شده‌اند، ظرف ۳۰ روز منقضی می‌شوند یا حذف شده‌اند"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire گواهی اعتماد انقضا"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE جایگزین LibreOffice شد؛ دوربین و اسکنر اسناد اضافه شدند"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "منابع به‌صورت پیش‌فرض داخل سیستم است (روی USB زنده هم)؛ نظارت‌گر سیستم حذف شد"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "به‌روزرسانی‌های خودکار، برگرداندن یک به‌روزرسانی و ثابت‌افزار"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "چیزی تغییر نکرد، پس دیوار آتش همان‌طور که بود ماند: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"هشدارهای گواهی حذف شد؛ کلیدهای دیوار آتش دلیل ناموفق بودن را نشان می‌دهند"

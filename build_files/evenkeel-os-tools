@@ -16,7 +16,6 @@
                                     puts back deleted settings
   evenkeel-os-tools rolled-back --at-login   say once that the computer went back or put back settings by itself
   evenkeel-os-tools restart-question KIND first|last   ask before an automatic restart (the startup check runs it)
-  evenkeel-os-tools certificates    security certificates that expired, expire within 30 days or were removed
   evenkeel-os-tools boot-space      whether the partition with the kernels has room for the next update
   evenkeel-os-tools test-messages   see a warning (full firmware storage, startup partition, disk unlock) as it shows
   evenkeel-os-tools setup           the setup checklist: media codecs, disk unlock, getting apps, Webcam Control
@@ -38,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_bootspace as bootspace
 import evenkeel_os_health as health
+import evenkeel_os_jobs as jobs
 import evenkeel_os_ui as ui
 import evenkeel_os_webcam as webcam
 from evenkeel_os_ui import (GUI, N_, _, ask, ask_default_no, free_mb, human, ngettext, notify, offer_restart,
@@ -45,16 +45,11 @@ from evenkeel_os_ui import (GUI, N_, _, ask, ask_default_no, free_mb, human, nge
 
 TITLE = N_("EvenKeelOS Wheelhouse")
 TEST_LIST_SIZE = {"width": 560, "height": 620}
-CERT_LIST_SIZE = {"width": 760, "height": 420}
 TOOL_LIST_SIZE = {"width": 900, "height": 500}
 ui.TITLE = _(TITLE)
 ui.ICON = "applications-system-symbolic"
 ADMIN = "/usr/libexec/evenkeel-os-tools-admin"
 SETTINGS_TEST = "/usr/libexec/evenkeel-os-settings-test"   # its own polkit action: the password every time
-CERTS = "/usr/libexec/evenkeel-os-certs"      # the certificate check; runs as you, writes CERT_ALERTS
-CERT_REMOVE = "/usr/libexec/evenkeel-os-cert-remove"    # its own polkit action: the password every time
-# The file names CERT_REMOVE takes (its NAME; check-root-helpers.py checks they match).
-CERT_FILE = re.compile(r"[A-Za-z0-9][^/\x00-\x1f\x7f]{0,254}")
 SAFE = "/usr/libexec/evenkeel-os-tools-safe"
 LAYOUT = "/usr/bin/evenkeel-os-layout"
 LAYOUTS = {"current": N_("the standard layout: a top bar and the logo menu"),
@@ -74,11 +69,8 @@ ROLLED_BACK_SHOWN = STATE / "rolled-back-shown"     # the automatic rollback not
 # "repair|test <time> <saved time>", then the paths put back; written by evenkeel-os-settings in greenboot's red.d
 SETTINGS_REPAIRED = Path("/var/lib/evenkeel-os/settings-repaired")
 SETTINGS_SHOWN = STATE / "settings-repaired-shown"   # the settings repair note this user has seen
-CERT_ALERTS = STATE / "cert-alerts.json"      # written by evenkeel-os-certs
 FWUPD_NOTHING_TO_DO = 2
 FWUPD_REFRESH = ["fwupdmgr", "refresh", "--force", "--no-remote-check", "--no-metadata-check", "--no-unreported-check"]
-CERT_FILE_CHANGED = 3
-CERTS_UNCHECKED = 2
 LISTED_PATHS = 10
 MAX_LISTED_NAMES = 12
 ZENITY_CANCEL_CODE = 4
@@ -94,8 +86,7 @@ UNLOCK_FAILED = N_("Automatic disk unlock didn't work at this start, so the disk
 def password(text):
     """The disk password, typed. None when cancelled."""
     if GUI:
-        r = subprocess.run([ui.DIALOGS, f"--title={ui.TITLE}", "--password", f"--text={text}"],
-                           capture_output=True, text=True, check=False)
+        r = ui.zenity("--password", f"--text={text}")
         return r.stdout.rstrip("\n") if r.returncode == 0 and r.stdout.strip() else None
     try:
         return getpass.getpass(text + " ") or None
@@ -1338,132 +1329,15 @@ def ask_administrator_to_keep(end):
     return health.KEEP_ANSWER if rc == 0 else None
 
 
-def cert_alerts():
-    """The certificate alerts (see evenkeel-os-certs), checked now; None when they can't be checked or read."""
-    if subprocess.run([CERTS, "check"], capture_output=True, check=False).returncode != 0:
-        return None
-    try:
-        return json.loads(CERT_ALERTS.read_text())
-    except (OSError, ValueError):
-        return None
-
-
-def certificates():
-    w = _("Certificate alerts")
-    alerts = cert_alerts()
-    if alerts is None:
-        say(_("The certificates couldn't be checked."), "warning", title=w)
-        return 1
-    if not alerts:
-        say(_("No alerts: no security certificate this computer trusts has expired, expires within 30 days, or was "
-              "removed."), title=w)
-        return 0
-    status = {"expired": lambda a: _("Expired {date}").format(date=a["ends"][:10]),
-              "expiring": lambda a: _("Expires {date}").format(date=a["ends"][:10]),
-              "removed": lambda a: _("Removed")}
-    rows = [(a["name"], status[a["kind"]](a),
-             _("Added to this computer") if a["added"] else _("Comes with the system")) for a in alerts]
-    i = pick_from_list(_("These security certificates need attention. Pick one to see what to do."),
-                       [_("Certificate"), _("Problem"), _("Where it's from")], rows, **CERT_LIST_SIZE)
-    if i is None:
-        return 0
-    return explain_certificate(alerts[i], w)
-
-
-def explain_certificate(a, w):
-    """Say what to do about one alert; an expired certificate added here can be removed."""
-    warning = certificate_warning(a)
-    if warning:
-        say(warning, "warning", title=w)
-        if a["kind"] == "removed":
-            mark_alert_seen(a["fingerprint"])
-        return 0
-    return remove_expired_certificate(a, w)
-
-
-def certificate_warning(a):
-    """What to tell the person about an alert that can't be dealt with here; None when it can be removed."""
-    name = a["name"]
-    if a["kind"] == "removed":
-        return _("The certificate \"{name}\" was added to this computer and has been removed, so it's no longer "
-                 "trusted. If you didn't remove it, tell your helper.").format(name=name)
-    if not a["added"]:
-        return _("\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's current list at every "
-                 "start, so an update replaces or drops it; keep automatic updates on. If this alert stays after "
-                 "updating and restarting, tell your helper.").format(name=name)
-    if a["kind"] == "expiring":
-        return _("\"{name}\" was added to this computer and expires on {date}. Ask whoever gave it to you for a new "
-                 "one before then.").format(name=name, date=a["ends"][:10])
-    if not a["file"] or not CERT_FILE.fullmatch(a["file"]):
-        return _("\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell your helper.").format(
-            name=name)
-    if a.get("in_file", 1) > 1:
-        return ngettext("\"{name}\" has expired, but its file ({file}) holds {n} certificate, and removing it would "
-                        "remove them all, the good ones too. Tell your helper.",
-                        "\"{name}\" has expired, but its file ({file}) holds {n} certificates, and removing it would "
-                        "remove them all, the good ones too. Tell your helper.", a["in_file"]).format(
-                            name=name, file=a["file"], n=a["in_file"])
-    return None
-
-
-def mark_alert_seen(fingerprint):
-    """Drop a removed certificate's alert; if that fails, it's shown again."""
-    subprocess.run([CERTS, "seen", fingerprint], capture_output=True, check=False)
-
-
-def remove_expired_certificate(a, w):
-    name = a["name"]
-    if ask(_("\"{name}\" was added to this computer and expired on {date}. An expired certificate shouldn't be "
-             "relied on. Remove it if you no longer need it; if you do, ask whoever gave it to you for a new one. "
-             "Removing it needs your password.").format(name=name, date=a["ends"][:10]),
-           ok=_("Remove it"), cancel=_("Keep it"), title=w) != "ok":
-        return 0
-    rc = run_with_progress(N_("Removing the certificate."), ["pkexec", CERT_REMOVE, a["file"], a["fingerprint"]],
-                           title=w)
-    if rc != 0:
-        say(failure(rc, _("Its file changed or holds more than one certificate, so nothing was removed. Tell "
-                          "your helper.") if rc == CERT_FILE_CHANGED
-                    else _("It didn't work.\n\nThe details are in {log}").format(log=LOG)), "warning", title=w)
-        return 1
-    cert_alerts()
-    mark_alert_seen(a["fingerprint"])      # removed here: no "removed" alert
-    still = subprocess.run([CERTS, "trusted", a["fingerprint"]], capture_output=True, check=False).returncode
-    if still == CERTS_UNCHECKED:
-        say(_("The certificates couldn't be checked."), "warning", title=w)
-        return 1
-    if still == 0:
-        say(_("Its file is removed, but \"{name}\" is still trusted: it was added somewhere else too. Tell your "
-              "helper.").format(name=name), "warning", title=w)
-        return 1
-    say(_("\"{name}\" is removed and no longer trusted.").format(name=name), title=w)
-    return 0
-
-
 def get_vpn():
     return subprocess.run(["/usr/bin/evenkeel-os-packages", "vpn"], check=False).returncode
 
 
-TOOLS = [("firmware", N_("Update firmware"), N_("Updates for the computer's own parts, like the BIOS"), firmware),
-         ("disk-unlock", N_("Unlock disk automatically"), N_("Skip the disk password at startup"), disk_unlock),
-         ("free-space", N_("Free up disk space"), N_("Remove things the computer no longer needs"), free_space),
-         ("bios", N_("Restart into BIOS settings"), N_("Open the computer's BIOS settings screen"), bios),
-         ("updates", N_("Automatic updates"), N_("Turn them on or off"), updates),
-         ("undo-update", N_("Undo the last update"), N_("Go back to the version from before the last update"),
-          undo_update),
-         ("problem-details", N_("Save problem details"), N_("A file of recent errors to email to your helper"),
-          problem_details),
-         ("setup", N_("Setup checklist"), N_("Media codecs, disk unlock, getting apps and Webcam Control, one at "
-                                             "a time"),
-          setup_checklist),
-         ("layout", N_("Desktop layout"), N_("Windows-style bottom bar or the standard top bar"), layout),
-         ("vpn", N_("Get a VPN"), N_("Mullvad, Proton, IVPN or NordVPN, kept up to date"), get_vpn),
-         ("certificates", N_("Certificate alerts"),
-          N_("Security certificates that expired, expire soon or were removed"), certificates),
-         ("test-rollback", N_("Test automatic rollback"),
-          N_("Check that the computer goes back by itself when a new version won't start, and puts back deleted "
-             "settings"), test_rollback),
-         ("test-messages", N_("Test warning messages"),
-          N_("See the warnings for full firmware storage, a full startup partition and disk unlock"), test_messages)]
+TOOLS = [(key, *jobs.JOBS[key], fn) for key, fn in (
+    ("firmware", firmware), ("disk-unlock", disk_unlock), ("free-space", free_space), ("bios", bios),
+    ("updates", updates), ("undo-update", undo_update), ("problem-details", problem_details),
+    ("setup", setup_checklist), ("layout", layout), ("vpn", get_vpn), ("test-rollback", test_rollback),
+    ("test-messages", test_messages))]
 
 
 # Started by a button in Wheelhouse, so not in the list of tools.

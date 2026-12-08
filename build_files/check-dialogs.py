@@ -13,11 +13,12 @@ from pathlib import Path
 folder, program = Path(sys.argv[1]), sys.argv[2]
 problems = []
 
-# 1. zenity only through DIALOGS / $zenity
-ALLOWED = re.compile(r'shutil\.which\("zenity"\)|else "zenity"|^zenity=zenity;|command -v zenity|HELPERS|'
+# 1. zenity only through DIALOGS / dialog
+ALLOWED = re.compile(r'shutil\.which\("zenity"\)|else "zenity"|else zenity "\$@"|command -v zenity|HELPERS|'
                      r'HELPER_CHECK|^\s*#|"""|zenity\'s|^from evenkeel_os_ui import')
 files = [folder / "evenkeel_os_ui.py", folder / "evenkeel-os-tools", folder / "evenkeel-os-update",
-         folder / "evenkeel-os-codecs", *sorted((folder / "evenkeel_os_packages").glob("*.py"))]
+         folder / "evenkeel-os-codecs", folder / "evenkeel-os-dialog-lib.sh",
+         *sorted((folder / "evenkeel_os_packages").glob("*.py"))]
 for f in files:
     for n, line in enumerate(f.read_text().splitlines(), 1):
         if re.search(r'(?<![\w$"-])zenity(?![\w=(\'])|"zenity"', line) and not ALLOWED.search(line):

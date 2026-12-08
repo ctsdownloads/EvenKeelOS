@@ -1,0 +1,21 @@
+"""The jobs evenkeel-os-tools runs: each one's name and one line about it, for its own list and Wheelhouse's rows."""
+from evenkeel_os_ui import N_
+
+JOBS = {
+    "firmware": (N_("Update firmware"), N_("Updates for the computer's own parts, like the BIOS")),
+    "disk-unlock": (N_("Unlock disk automatically"),
+                    N_("Skip the disk password at startup. Uses the computer's security chip.")),
+    "free-space": (N_("Free up disk space"), N_("Remove things the computer no longer needs")),
+    "bios": (N_("Restart into BIOS settings"), N_("Open the computer's own settings screen")),
+    "updates": (N_("Automatic updates"), N_("Turn them on or off")),
+    "undo-update": (N_("Undo the last update"), N_("Go back to the version from before the last update")),
+    "problem-details": (N_("Save problem details"), N_("A file of recent errors to email to your helper")),
+    "setup": (N_("Setup checklist"), N_("Media codecs, disk unlock, getting apps and Webcam Control, one at a time")),
+    "layout": (N_("Desktop layout"), N_("Standard top bar, or Windows-style bottom bar and start menu")),
+    "vpn": (N_("Get a VPN"), N_("Mullvad, Proton, IVPN or NordVPN, kept up to date")),
+    "test-rollback": (N_("Test automatic rollback"),
+                      N_("Check that the computer goes back by itself when a new version won't start, and puts back "
+                         "deleted settings")),
+    "test-messages": (N_("Test warning messages"),
+                      N_("See the warnings for full firmware storage, a full startup partition and disk unlock")),
+}

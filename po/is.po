@@ -49,67 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       bæta við VPN frá eigin niðurhalsstað fyrirtækisins (mullvad, proton, ivpn,\n"
 "                                        nordvpn; án NAME: veldu eitt)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"„{name}“ fylgir með Fedora. Listinn yfir traust vottorð er endurgerður út frá"
-" núverandi lista Fedora við hverja ræsingu, svo uppfærsla kemur í stað þess "
-"eða fjarlægir það; hafðu sjálfvirkar uppfærslur virkar. Ef þessi viðvörun "
-"hverfur ekki eftir uppfærslu og endurræsingu skaltu láta aðstoðarmann þinn "
-"vita."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"„{name}“ er útrunnið, en skráin sem það er í ({file}) inniheldur {n} vottorð "
-"og ef hún er fjarlægð hverfa þau öll, líka þau góðu. Láttu aðstoðarmann þinn "
-"vita."
-msgstr[1] ""
-"„{name}“ er útrunnið, en skráin sem það er í ({file}) inniheldur {n} vottorð "
-"og ef hún er fjarlægð hverfa þau öll, líka þau góðu. Láttu aðstoðarmann þinn "
-"vita."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"„{name}“ er útrunnið. Því var bætt við á þann hátt að Wheelhouse getur ekki "
-"fjarlægt það; láttu aðstoðarmann þinn vita."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "„{name}“ hefur verið fjarlægt og er ekki lengur treyst."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"„{name}“ var bætt við þessa tölvu og rann út {date}. Ekki ætti að treysta á "
-"útrunnið vottorð. Fjarlægðu það ef þú þarft það ekki lengur; ef þú þarft það,"
-" biddu þann sem gaf þér það um nýtt. Þú þarft að slá inn lykilorðið þitt til "
-"að fjarlægja það."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"„{name}“ var bætt við þessa tölvu og rennur út {date}. Biddu þann sem gaf þér"
-" það um nýtt áður en það rennur út."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A, %-d. %B"
@@ -188,12 +127,6 @@ msgstr "Innbyggð myndavél af nýrri gerð í fartölvu fannst."
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 "Kaffihús, hótel, flugvöllur eða hvar sem er annars staðar. Ekkert kemst inn."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} vottorð þarfnast athygli"
-msgstr[1] "{n} vottorð þarfnast athygli"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -282,10 +215,6 @@ msgid ""
 msgstr ""
 "Prófunarafrit fyrir afturköllun er í gangi. Endurræstu fyrst, svo að tölvan "
 "fari aftur í venjulegu útgáfuna."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Öryggisvottorð er útrunnið, rennur út innan 30 daga eða hefur verið fjarlægt."
 
 msgid "A slideshow of your own pictures"
 msgstr "Myndasýning með þínum eigin myndum"
@@ -420,9 +349,6 @@ msgstr "Bæta við, kveikja á eða fjarlægja VPN eða bakgrunnsþjónustu forr
 
 msgid "Added by you"
 msgstr "Bætt við af þér"
-
-msgid "Added to this computer"
-msgstr "Bætt við þessa tölvu"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Að bæta við prentara og reklaskrám frá framleiðanda"
@@ -652,9 +578,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Auðkenningar er krafist til að setja upp EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Auðkenningar er krafist til að fjarlægja traust vottorð"
-
 msgid "Automatic"
 msgstr "Sjálfvirkt"
 
@@ -776,11 +699,6 @@ msgstr ""
 "ekki strax aftur. Ef vandamálið kemur aftur eftir það skaltu slökkva á "
 "sjálfvirkum uppfærslum í Wheelhouse og láta aðstoðarmann þinn vita."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Sjálfvirkar uppfærslur, afturköllun uppfærslu, viðvaranir um fastbúnað og "
-"vottorð"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -878,23 +796,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Hætta við"
-
-msgid "Certificate"
-msgstr "Vottorð"
-
-msgid "Certificate alert"
-msgstr "Viðvörun um vottorð"
-
-msgid "Certificate alerts"
-msgstr "Viðvaranir um vottorð"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Vottorð eru það sem tölvan notar til að vita að örugg vefsíða sé ósvikin. "
-"Viðvörun birtist þegar vottorð er útrunnið, rennur bráðum út eða hefur verið "
-"fjarlægt."
 
 msgid "Change"
 msgstr "Breyta"
@@ -1177,9 +1078,6 @@ msgstr "Safna upplýsingum um vandamálið."
 
 msgid "Colors and wallpaper"
 msgstr "Litir og veggfóður"
-
-msgid "Comes with the system"
-msgstr "Fylgir með kerfinu"
 
 msgid "Coming from Windows"
 msgstr "Að koma frá Windows"
@@ -1604,14 +1502,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Upphafspunktur"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Rann út {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Rennur út {date}"
-
 msgid "Fair"
 msgstr "Sæmilegt"
 
@@ -1760,14 +1650,6 @@ msgstr ""
 "Fyrir net með lykilorði spyr lítill gluggi þá hvar það er: Heimili, "
 "Vinnustaður eða Almenningsstaður. Ertu ekki viss? Veldu áfram "
 "Almenningsstaður."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Fyrir útrunnið vottorð sem var bætt við þessa tölvu býðst „Fjarlægja það“. "
-"Vottorðum Fedora sjálfrar er skipt út með uppfærslum, svo hafðu sjálfvirkar "
-"uppfærslur virkar."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2418,21 +2300,6 @@ msgstr ""
 "Kveikt er á þessu. Frá og með næstu endurræsingu aflæsist diskurinn "
 "sjálfkrafa."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Skrá þess hefur breyst eða inniheldur fleiri en eitt vottorð, svo ekkert var "
-"fjarlægt. Láttu aðstoðarmann þinn vita."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Skrá þess hefur verið fjarlægð, en „{name}“ er enn treyst: því var líka bætt "
-"við annars staðar. Láttu aðstoðarmann þinn vita."
-
 msgid "January"
 msgstr "janúar"
 
@@ -2750,13 +2617,6 @@ msgstr "Ekkert Wi-Fi fannst."
 
 msgid "No Wi-Fi networks found."
 msgstr "Engin þráðlaus net fundust."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Engar viðvaranir: ekkert öryggisvottorð sem þessi tölva treystir er útrunnið,"
-" rennur út innan 30 daga eða hefur verið fjarlægt."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Ekkert svar innan 2 mínútna: það fer sjálfkrafa til baka."
@@ -3104,9 +2964,6 @@ msgstr "Opnaðu Wheelhouse, Vélarrúm, Diskur og ræsing. Stikan sýnir hve mik
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Opnaðu Wheelhouse, Vélarrúm, Diskur og ræsing. Undir „Algengar lagfæringar“ skaltu kveikja á þeirri sem passar við vandamálið."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Opnaðu Wheelhouse. Á meðan vottorð þarfnast athygli sýnir Yfirlit Viðvaranir um vottorð undir Fljótlegar lagfæringar."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "Opnaðu Wheelhouse, Fá aðstoð, Vista upplýsingar um vandamál."
 
@@ -3176,9 +3033,6 @@ msgstr "Opna forrit"
 
 msgid "Open it"
 msgstr "Opna það"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Opna BIOS-stillingaskjá tölvunnar"
 
 msgid "Open the computer's own settings screen"
 msgstr "Opna stillingaskjá tölvunnar sjálfrar"
@@ -3671,11 +3525,6 @@ msgstr "Fjarlægja forrit"
 msgid "Remove Apps is open"
 msgstr "Glugginn „Fjarlægja forrit“ er opinn"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Fjarlægja vottorð sem hefur verið bætt við þessa tölvu af listanum yfir "
-"traust vottorð"
-
 msgid "Remove an app"
 msgstr "Fjarlægja forrit"
 
@@ -3684,9 +3533,6 @@ msgstr "Fjarlægja forrit"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "Fjarlægja forrit sem sett voru upp úr .rpm- eða .deb-skrám"
-
-msgid "Remove it"
-msgstr "Fjarlægja það"
 
 msgid "Remove media codecs"
 msgstr "Fjarlægja margmiðlunarkóðara"
@@ -3707,9 +3553,6 @@ msgstr "Fjarlægja það sem tölvan þarf ekki lengur"
 msgid "Remove {title}?"
 msgstr "Fjarlægja {title}?"
 
-msgid "Removed"
-msgstr "Fjarlægt"
-
 msgid "Removed. Restart to finish."
 msgstr "Fjarlægt. Endurræstu til að ljúka."
 
@@ -3718,9 +3561,6 @@ msgstr "Fjarlægi gömul niðurhöl skipanalínutóla."
 
 msgid "Removing old system update files and unused app parts."
 msgstr "Fjarlægi gamlar kerfisuppfærsluskrár og ónotaða forritahluta."
-
-msgid "Removing the certificate."
-msgstr "Fjarlægi vottorðið."
 
 msgid "Removing the test marker."
 msgstr "Fjarlægi prófunarmerkið."
@@ -3975,10 +3815,6 @@ msgstr "Kveikt er á Secure Boot."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Það er í lagi hvort sem kveikt eða slökkt er á Secure Boot."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Öryggisvottorð sem eru útrunnin, renna bráðum út eða hafa verið fjarlægð"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Veldu hana og ýttu á Delete. Hún fer í ruslið."
@@ -4648,18 +4484,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Myndavélin ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"Vottorðinu „{name}“ var bætt við þessa tölvu og það hefur verið fjarlægt, svo"
-" því er ekki lengur treyst. Ef þú fjarlægðir það ekki skaltu láta "
-"aðstoðarmann þinn vita."
-
-msgid "The certificates couldn't be checked."
-msgstr "Ekki var hægt að athuga vottorðin."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Breytingin var ekki gerð og ekkert var skilið eftir."
 
@@ -5267,10 +5091,6 @@ msgstr ""
 "Engin eldri útgáfa er til að falla aftur á ef ekki tekst að setja "
 "stillingarnar aftur inn, svo prófið keyrir ekki. Prófaðu það eftir næstu "
 "uppfærslu."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Þessi öryggisvottorð þarfnast athygli. Veldu eitt til að sjá hvað á að gera."
 
 msgid "They open in Chrome."
 msgstr "Þeir opnast í Chrome."
@@ -6068,9 +5888,6 @@ msgstr ""
 "EvenKeelOS hefur verið sett upp. Veldu Almenningsstaður hvar sem þú ert ekki "
 "viss."
 
-msgid "Where it's from"
-msgstr "Hvaðan það kemur"
-
 msgid "Where things are"
 msgstr "Hvar hlutirnir eru"
 
@@ -6172,9 +5989,6 @@ msgstr "Windows-forrit (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows-stíll"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Neðsta stika í Windows-stíl eða hefðbundna efsta stikan"
 
 msgid "Wired"
 msgstr "Snúrutengt"
@@ -7130,20 +6944,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} sekúnda hingað til"
 msgstr[1] "{n} sekúndur hingað til"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} öryggisvottorð er útrunnið, rennur út innan 30 daga eða hefur verið "
-"fjarlægt. Opnaðu Wheelhouse til að sjá hvert."
-msgstr[1] ""
-"{n} öryggisvottorð eru útrunnin, renna út innan 30 daga eða hafa verið "
-"fjarlægð. Opnaðu Wheelhouse til að sjá hver."
 
 #, python-brace-format
 msgid ""
@@ -9146,14 +8946,23 @@ msgstr "Raðaðu síðum Wheelhouse í fjóra hluta"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Stærri upphafshnappur, skýrari skref, Wheelhouse breytir stærð strax"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Öryggisvottorð sem eru útrunnin, renna út innan 30 daga eða hafa verið fjarlægð"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "vottorð ssl tls https traust útrunnið"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE kemur í stað LibreOffice; Myndavél og Skjalaskanni bætt við"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources innbyggt (einnig á live USB); Kerfisvakt fjarlægð"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Sjálfvirkar uppfærslur, að afturkalla uppfærslu og fastbúnaður"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+"Engu var breytt, svo eldveggurinn var skilinn eftir eins og hann var: "
+"{reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Viðvaranir um vottorð fjarlægðar; rofar eldveggsins segja hvers vegna þeir "
+"mistakast"

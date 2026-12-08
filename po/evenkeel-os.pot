@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-06 08:23+0000\n"
+"POT-Creation-Date: 2026-12-08 06:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,48 +49,6 @@ msgid ""
 "  evenkeel-os-packages vpn [NAME]       add a VPN from its company's own "
 "download source (mullvad, proton, ivpn,\n"
 "                                        nordvpn; no NAME: pick one)"
-msgstr ""
-
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, "
-"tell your helper."
-msgstr ""
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr ""
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever "
-"gave it to you for a new one before then."
 msgstr ""
 
 #. Translators: Webcam Control, in the browser. Under the title; $CAMERA$ is the camera's name.
@@ -199,12 +157,6 @@ msgstr ""
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr ""
 
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It "
 "isn't an update.\n"
@@ -275,9 +227,6 @@ msgstr ""
 msgid ""
 "A rollback test copy is running. Restart first, so the computer goes back to "
 "the usual version."
-msgstr ""
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
 msgstr ""
 
 msgid ""
@@ -417,9 +366,6 @@ msgid "Add, turn on or remove a VPN or an app's background service"
 msgstr ""
 
 msgid "Added by you"
-msgstr ""
-
-msgid "Added to this computer"
 msgstr ""
 
 msgid "Adding Webcam Control to Brave and Chrome."
@@ -633,9 +579,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr ""
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr ""
-
 #. Translators: Webcam Control, in the browser. Switch next to Exposure, White balance and Focus: the camera sets it by itself.
 msgid "Automatic"
 msgstr ""
@@ -743,7 +686,7 @@ msgid ""
 "in Wheelhouse and tell your helper."
 msgstr ""
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
+msgid "Automatic updates, undoing an update and firmware"
 msgstr ""
 
 msgid ""
@@ -865,20 +808,6 @@ msgstr ""
 
 #. Translators: Webcam Control, in the browser. Button that closes the new-profile box without saving.
 msgid "Cancel"
-msgstr ""
-
-msgid "Certificate"
-msgstr ""
-
-msgid "Certificate alert"
-msgstr ""
-
-msgid "Certificate alerts"
-msgstr ""
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
 msgstr ""
 
 msgid "Change"
@@ -1143,9 +1072,6 @@ msgid "Color strength"
 msgstr ""
 
 msgid "Colors and wallpaper"
-msgstr ""
-
-msgid "Comes with the system"
 msgstr ""
 
 msgid "Coming from Windows"
@@ -1585,14 +1511,6 @@ msgstr ""
 msgid "Experience"
 msgstr ""
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr ""
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr ""
-
 #. Translators: Webcam Control, in the browser. Camera setting: how much light the camera lets in.
 msgid "Exposure"
 msgstr ""
@@ -1747,11 +1665,6 @@ msgstr ""
 msgid ""
 "For a network with a password, a small window then asks where it is: Home, "
 "Work or Public place. Not sure? Keep Public place."
-msgstr ""
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
 msgstr ""
 
 msgid ""
@@ -2211,6 +2124,10 @@ msgstr ""
 msgid "It could not reach the internet. Check the connection, then try again."
 msgstr ""
 
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr ""
+
 msgid "It didn't work"
 msgstr ""
 
@@ -2341,17 +2258,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 
 msgid "It's set up again. From your next restart, the disk unlocks by itself."
-msgstr ""
-
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
 msgstr ""
 
 msgid "January"
@@ -2692,11 +2598,6 @@ msgid "No Wi-Fi found."
 msgstr ""
 
 msgid "No Wi-Fi networks found."
-msgstr ""
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
 msgstr ""
 
 msgid "No answer in 2 minutes: it goes back by itself."
@@ -3096,11 +2997,6 @@ msgid "Open Wheelhouse, Make it yours."
 msgstr ""
 
 msgid ""
-"Open Wheelhouse. While one needs attention, Overview shows Certificate "
-"alerts under Quick fixes."
-msgstr ""
-
-msgid ""
 "Open Wi-Fi, with no password, is always a Public place, because anyone can "
 "make one with the same name."
 msgstr ""
@@ -3121,9 +3017,6 @@ msgid "Open an app"
 msgstr ""
 
 msgid "Open it"
-msgstr ""
-
-msgid "Open the computer's BIOS settings screen"
 msgstr ""
 
 msgid "Open the computer's own settings screen"
@@ -3568,9 +3461,6 @@ msgstr ""
 msgid "Remove Apps is open"
 msgstr ""
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-
 msgid "Remove an app"
 msgstr ""
 
@@ -3578,9 +3468,6 @@ msgid "Remove apps"
 msgstr ""
 
 msgid "Remove apps installed from .rpm or .deb files"
-msgstr ""
-
-msgid "Remove it"
 msgstr ""
 
 msgid "Remove media codecs"
@@ -3602,9 +3489,6 @@ msgstr ""
 msgid "Remove {title}?"
 msgstr ""
 
-msgid "Removed"
-msgstr ""
-
 msgid "Removed. Restart to finish."
 msgstr ""
 
@@ -3612,9 +3496,6 @@ msgid "Removing old command-line tool downloads."
 msgstr ""
 
 msgid "Removing old system update files and unused app parts."
-msgstr ""
-
-msgid "Removing the certificate."
 msgstr ""
 
 msgid "Removing the test marker."
@@ -3884,13 +3765,6 @@ msgid "Secure Boot is on."
 msgstr ""
 
 msgid "Secure Boot on or off is fine."
-msgstr ""
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-
-msgid ""
-"Security certificates that expired, expire within 30 days or were removed"
 msgstr ""
 
 msgid ""
@@ -4526,15 +4400,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr ""
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-
-msgid "The certificates couldn't be checked."
-msgstr ""
-
 msgid "The change was not made, and nothing was left behind."
 msgstr ""
 
@@ -5110,9 +4975,6 @@ msgstr ""
 msgid ""
 "There's no earlier version to fall back to if putting the settings back "
 "doesn't work, so the test doesn't run. Try it after the next update."
-msgstr ""
-
-msgid "These security certificates need attention. Pick one to see what to do."
 msgstr ""
 
 msgid "They open in Chrome."
@@ -5909,9 +5771,6 @@ msgid ""
 "EvenKeelOS is installed. Pick Public place anywhere you're not sure."
 msgstr ""
 
-msgid "Where it's from"
-msgstr ""
-
 msgid "Where things are"
 msgstr ""
 
@@ -6009,9 +5868,6 @@ msgid "Windows programs (.exe, .msi)"
 msgstr ""
 
 msgid "Windows-style"
-msgstr ""
-
-msgid "Windows-style bottom bar or the standard top bar"
 msgstr ""
 
 msgid "Wired"
@@ -6387,9 +6243,6 @@ msgstr ""
 
 msgid ""
 "camera webcam brave chrome resolution frame rate fps meet teams extension"
-msgstr ""
-
-msgid "certificate ssl tls https trust expire"
 msgstr ""
 
 msgid "chatting"
@@ -7583,16 +7436,6 @@ msgstr[1] ""
 
 #, python-brace-format
 msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-msgstr[1] ""
-
-#, python-brace-format
-msgid ""
 "{other}: no more automatic restarts, and what broke stays broken. Needs an "
 "administrator to approve it."
 msgstr ""
@@ -8304,4 +8147,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "Resources built in (live USB too); System Monitor removed"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
 msgstr ""

@@ -49,63 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       VPN-ді оның компаниясының өз жүктеу көзінен қосу (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME жоқ болса: біреуін таңдау)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"\"{name}\" Fedora-мен бірге келеді. Сенімді тізім әр іске қосу кезінде "
-"Fedora-ның ағымдағы тізімінен қайта жасалады, сондықтан жаңарту оны "
-"ауыстырады немесе алып тастайды; автоматты жаңартуларды қосулы күйде "
-"қалдырыңыз. Егер бұл ескерту жаңарту мен қайта іске қосқаннан кейін де "
-"жойылмаса, көмекшіңізге хабарлаңыз."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"\"{name}\" мерзімі аяқталды, бірақ оның файлында ({file}) {n} сертификат бар,"
-" және оны жойсаңыз, барлығы — тіпті жарамдылары да — жойылады. Көмекшіңізге "
-"хабарлаңыз."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"\"{name}\" мерзімі аяқталды. Ол Wheelhouse жоя алмайтындай етіп қосылған; "
-"көмекшіңізге айтыңыз."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "\"{name}\" жойылды және енді сенімді емес."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"\"{name}\" осы компьютерге қосылып, {date} күні мерзімі аяқталды. Мерзімі "
-"өткен сертификатқа сенуге болмайды. Егер сізге бұдан былай қажет болмаса, оны"
-" жойыңыз; қажет болса, оны сізге берген адамнан жаңасын сұраңыз. Оны жою үшін"
-" сіздің пароліңіз қажет."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"\"{name}\" осы компьютерге қосылды және {date} күні мерзімі аяқталады. Осы "
-"мерзімге дейін оны сізге берген адамнан жаңасын сұраңыз."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%-d %B, %A"
@@ -182,11 +125,6 @@ msgstr "Жаңа үлгідегі ноутбуктердегідей кіріс�
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Кафе, қонақүй, әуежай немесе кез келген басқа жер. Ешнәрсе кірмейді."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} сертификатқа назар аудару керек"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -278,11 +216,6 @@ msgid ""
 msgstr ""
 "Кері қайтару сынағының көшірмесі жұмыс істеп тұр. Алдымен қайта іске қосыңыз,"
 " сонда компьютер әдеттегі нұсқаға оралады."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Қауіпсіздік сертификатының мерзімі аяқталды, 30 күн ішінде аяқталады немесе "
-"жойылды."
 
 msgid "A slideshow of your own pictures"
 msgstr "Өзіңіздің суреттеріңізден құралған слайд-шоу"
@@ -418,9 +351,6 @@ msgstr "VPN-ді немесе қолданбаның фондық қызметі
 
 msgid "Added by you"
 msgstr "Сіз қосқан"
-
-msgid "Added to this computer"
-msgstr "Осы компьютерге қосылды"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr "Принтерді және өндірушіден алынған принтер драйвері файлдарын қосу"
@@ -656,9 +586,6 @@ msgstr "Жөндеу сынағы үшін маңызды баптауларды
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "EvenKeelOS орнату үшін аутентификация қажет"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Сенімді сертификатты жою үшін аутентификация қажет"
-
 msgid "Automatic"
 msgstr "Автоматты"
 
@@ -781,11 +708,6 @@ msgstr ""
 "қайта келмеуі үшін. Одан кейін мәселе қайталанса, Wheelhouse ішінде "
 "«Автоматты жаңартулар» параметрін өшіріп, көмекшіңізге хабарлаңыз."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Автоматты жаңартулар, жаңартуды болдырмау, микробағдарлама және сертификат "
-"туралы ескертулер"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -882,23 +804,6 @@ msgstr "Бағдарлама орнатып, жүйе баптауларын ө�
 
 msgid "Cancel"
 msgstr "Бас тарту"
-
-msgid "Certificate"
-msgstr "Сертификат"
-
-msgid "Certificate alert"
-msgstr "Сертификат туралы ескерту"
-
-msgid "Certificate alerts"
-msgstr "Сертификат туралы ескертулер"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"Сертификаттар арқылы компьютер қауіпсіз веб-сайттың шынайы екенін біледі. "
-"Біреуінің мерзімі өткенде, жақында өтетін болғанда немесе ол жойылғанда "
-"ескерту шығады."
 
 msgid "Change"
 msgstr "Өзгерту"
@@ -1187,9 +1092,6 @@ msgstr "Ақаулық туралы мәліметтер жиналып жаты
 
 msgid "Colors and wallpaper"
 msgstr "Түстер мен тұсқағаз"
-
-msgid "Comes with the system"
-msgstr "Жүйемен бірге келеді"
 
 msgid "Coming from Windows"
 msgstr "Windows-тан ауысу"
@@ -1623,14 +1525,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Бастапқы көрініс"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Мерзімі {date} өтті"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Мерзімі {date} күні аяқталады"
-
 msgid "Fair"
 msgstr "Орташа"
 
@@ -1781,14 +1675,6 @@ msgstr ""
 "Пароль қойылған желі болса, содан кейін шағын терезе оның қайда екенін "
 "сұрайды: «Үй», «Жұмыс» немесе «Қоғамдық орын». Сенімді емессіз бе? «Қоғамдық "
 "орын» күйінде қалдырыңыз."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Мерзімі өткен, осы компьютерге қосылған сертификат үшін «Оны жою» ұсынылады. "
-"Fedora-ның өз сертификаттары жаңартулар арқылы ауыстырылады, сондықтан "
-"автоматты жаңартуларды қосулы қалдырыңыз."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2441,21 +2327,6 @@ msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr ""
 "Қосулы. Келесі қайта іске қосқаннан бастап диск өздігінен құлыптан шығады."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"Оның файлы өзгерген немесе бірнеше сертификатты қамтиды, сондықтан ештеңе "
-"жойылмады. Көмекшіңізге хабарлаңыз."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"Оның файлы жойылды, бірақ \"{name}\" әлі де сенімді: ол басқа жерде де "
-"қосылған. Көмекшіңізге айтыңыз."
-
 msgid "January"
 msgstr "Қаңтар"
 
@@ -2779,14 +2650,6 @@ msgstr "Wi-Fi табылмады."
 
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi желілері табылмады."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Ескертулер жоқ: осы компьютер сенетін қауіпсіздік сертификаттарының "
-"ешқайсысының мерзімі өтпеген, 30 күн ішінде өтпейді және ешқайсысы "
-"жойылмаған."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "2 минут ішінде жауап болмаса, ол өздігінен кері оралады."
@@ -3139,9 +3002,6 @@ msgstr "Wheelhouse, «Машина бөлімі», «Диск және жүкт�
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Wheelhouse, «Машина бөлімі», «Диск және жүктеу» бөлімін ашыңыз. «Жиі қолданылатын түзетулер» астында мәселеге сәйкес келетінін қосыңыз."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Wheelhouse қолданбасын ашыңыз. Сертификатқа назар аудару қажет болғанда, «Шолу» бөлімінде «Жылдам түзетулер» астында «Сертификат туралы ескертулер» көрсетіледі."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "Wheelhouse, «Көмек алу», «Ақаулық туралы мәліметтерді сақтау» бөлімін ашыңыз."
@@ -3213,9 +3073,6 @@ msgstr "Қолданбаны ашу"
 
 msgid "Open it"
 msgstr "Оны ашу"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "Компьютердің BIOS параметрлері экранын ашу"
 
 msgid "Open the computer's own settings screen"
 msgstr "Компьютердің өзіндік параметрлер экранын ашу"
@@ -3712,9 +3569,6 @@ msgstr "Қолданбаларды жою"
 msgid "Remove Apps is open"
 msgstr "«Қолданбаларды жою» ашық"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "Осы компьютерге қосылған сертификатты оның сенімді тізімінен жою"
-
 msgid "Remove an app"
 msgstr "Қолданбаны жою"
 
@@ -3723,9 +3577,6 @@ msgstr "Қолданбаларды жою"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm немесе .deb файлдарынан орнатылған қолданбаларды жою"
-
-msgid "Remove it"
-msgstr "Оны жою"
 
 msgid "Remove media codecs"
 msgstr "Медиа кодектерін жою"
@@ -3746,9 +3597,6 @@ msgstr "Компьютерге енді қажет емес нәрселерді
 msgid "Remove {title}?"
 msgstr "{title} жою керек пе?"
 
-msgid "Removed"
-msgstr "Жойылды"
-
 msgid "Removed. Restart to finish."
 msgstr "Жойылды. Аяқтау үшін қайта іске қосыңыз."
 
@@ -3758,9 +3606,6 @@ msgstr "Ескі команда жолы құралдарының жүктеме
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Ескі жүйе жаңарту файлдары мен пайдаланылмайтын қолданба бөліктері жойылуда."
-
-msgid "Removing the certificate."
-msgstr "Сертификат жойылуда."
 
 msgid "Removing the test marker."
 msgstr "Сынақ белгісі жойылуда."
@@ -4017,11 +3862,6 @@ msgstr "Қауіпсіз жүктеу қосулы."
 
 msgid "Secure Boot on or off is fine."
 msgstr "Қауіпсіз жүктеу қосулы немесе өшірулі болуы маңызды емес."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Мерзімі өтіп кеткен, жақын арада мерзімі өтетін немесе жойылған қауіпсіздік "
-"сертификаттары"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr ""
@@ -4714,17 +4554,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "Камера ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"\"{name}\" сертификаты осы компьютерге қосылып, кейін жойылды, сондықтан ол "
-"енді сенімді емес. Егер оны сіз жоймаған болсаңыз, көмекшіңізге айтыңыз."
-
-msgid "The certificates couldn't be checked."
-msgstr "Сертификаттарды тексеру мүмкін болмады."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "Өзгеріс енгізілмеді және ештеңе қалдырылмады."
 
@@ -5333,11 +5162,6 @@ msgid ""
 msgstr ""
 "Баптауларды қайтару жұмыс істемесе, оралатын бұрынғы нұсқа жоқ, сондықтан "
 "сынақ іске қосылмайды. Келесі жаңартудан кейін байқап көріңіз."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Бұл қауіпсіздік сертификаттарына назар аудару қажет. Не істеу керектігін көру"
-" үшін біреуін таңдаңыз."
 
 msgid "They open in Chrome."
 msgstr "Олар Chrome-да ашылады."
@@ -6148,9 +5972,6 @@ msgstr ""
 "құрылғылар неге қол жеткізе алатынын белгілейді. Сенімді болмаған кез келген "
 "жерде «Қоғамдық орын» таңдаңыз."
 
-msgid "Where it's from"
-msgstr "Оның қайдан келгені"
-
 msgid "Where things are"
 msgstr "Нәрселер қайда орналасқан"
 
@@ -6253,9 +6074,6 @@ msgstr "Windows бағдарламалары (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows стилі"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows стиліндегі төменгі панель немесе стандартты жоғарғы панель"
 
 msgid "Wired"
 msgstr "Сымды"
@@ -7233,17 +7051,6 @@ msgstr "{n} TБ"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "Әзірге {n} секунд"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} қауіпсіздік сертификатының мерзімі аяқталды, 30 күн ішінде аяқталады "
-"немесе жойылды. Қайсысы екенін көру үшін Wheelhouse ашыңыз."
 
 #, python-brace-format
 msgid ""
@@ -9251,14 +9058,21 @@ msgstr "Wheelhouse беттерін төрт бөлімге топтастыру
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Үлкенірек «Бастау» түймесі, түсінікті қадамдар, Wheelhouse өлшемін бірден өзгертеді"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Мерзімі өткен, 30 күн ішінде мерзімі өтетін немесе жойылған қауіпсіздік сертификаттары"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire сертификат сенім мерзімі"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE LibreOffice орнын басады; Камера және Құжат сканері қосылды"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Ресурстар кірістірілген (live USB-де де); Жүйелік бақылаушы өшірілді"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Автоматты жаңартулар, жаңартуды болдырмау және микробағдарлама"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Ештеңе өзгерген жоқ, сондықтан брандмауэр бұрынғыша қалды: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"Сертификат туралы ескертулер жойылды; брандмауэр ауыстырғыштары сәтсіздік "
+"себебін айтады"

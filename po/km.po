@@ -49,63 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       បន្ថែម VPN ពីប្រភពទាញយកផ្ទាល់របស់ក្រុមហ៊ុនវា (mullvad, proton, ivpn,\n"
 "                                        nordvpn; បើគ្មាន NAME៖ ជ្រើសរើសមួយ)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"«{name}» ភ្ជាប់មកជាមួយ Fedora។ "
-"បញ្ជីដែលទុកចិត្តត្រូវបានបង្កើតឡើងវិញពីបញ្ជីបច្ចុប្បន្នរបស់ Fedora "
-"រាល់ពេលចាប់ផ្ដើម ដូច្នេះការធ្វើបច្ចុប្បន្នភាពនឹងជំនួស ឬដកវាចេញ។ "
-"សូមទុកការធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិឱ្យបើក។ បើការជូនដំណឹងនេះនៅតែមាន "
-"បន្ទាប់ពីធ្វើបច្ចុប្បន្នភាព និងចាប់ផ្ដើមឡើងវិញ សូមប្រាប់អ្នកជំនួយរបស់អ្នក។"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"«{name}» បានផុតកំណត់ហើយ ប៉ុន្តែឯកសាររបស់វា ({file}) មានវិញ្ញាបនបត្រ {n} "
-"ហើយការដកវាចេញនឹងដកវិញ្ញាបនបត្រទាំងអស់ចេញ រួមទាំងវិញ្ញាបនបត្រដែលនៅល្អផង។ "
-"សូមប្រាប់អ្នកជំនួយរបស់អ្នក។"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"«{name}» បានផុតកំណត់ហើយ។ វាត្រូវបានបន្ថែមតាមរបៀបដែល Wheelhouse "
-"មិនអាចដកចេញបានទេ។ សូមប្រាប់អ្នកជំនួយរបស់អ្នក។"
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "«{name}» ត្រូវបានដកចេញ ហើយលែងត្រូវបានទុកចិត្តទៀតហើយ។"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"«{name}» ត្រូវបានបន្ថែមទៅកុំព្យូទ័រនេះ ហើយបានផុតកំណត់នៅ {date}។ "
-"មិនគួរពឹងលើវិញ្ញាបនបត្រដែលផុតកំណត់ទេ។ ដកវាចេញ បើអ្នកលែងត្រូវការវា។ "
-"បើអ្នកនៅត្រូវការ សូមសុំវិញ្ញាបនបត្រថ្មីពីអ្នកដែលបានផ្ដល់វាឱ្យអ្នក។ "
-"ការដកវាចេញត្រូវការពាក្យសម្ងាត់របស់អ្នក។"
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"«{name}» ត្រូវបានបន្ថែមទៅកុំព្យូទ័រនេះ ហើយនឹងផុតកំណត់នៅ {date}។ "
-"សូមសុំវិញ្ញាបនបត្រថ្មីពីអ្នកដែលបានផ្ដល់វាឱ្យអ្នក មុនពេលនោះ។"
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%A %-d %B"
@@ -182,11 +125,6 @@ msgstr "បានរកឃើញកាមេរ៉ាភ្ជាប់ស្រ
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "ហាងកាហ្វេ សណ្ឋាគារ អាកាសយានដ្ឋាន ឬកន្លែងផ្សេងទៀត។ គ្មានអ្វីចូលបានទេ។"
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "វិញ្ញាបនបត្រ {n} ត្រូវការការយកចិត្តទុកដាក់"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -275,11 +213,6 @@ msgid ""
 msgstr ""
 "ច្បាប់ចម្លងសាកល្បងនៃការត្រឡប់ក្រោយកំពុងដំណើរការ។ សូមចាប់ផ្ដើមឡើងវិញជាមុនសិន "
 "ដើម្បីឱ្យកុំព្យូទ័រត្រឡប់ទៅកំណែធម្មតាវិញ។"
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"វិញ្ញាបនបត្រសុវត្ថិភាពបានផុតកំណត់ នឹងផុតកំណត់ក្នុងរយៈពេល 30 ថ្ងៃ "
-"ឬត្រូវបានដកចេញ។"
 
 msgid "A slideshow of your own pictures"
 msgstr "ការបង្ហាញស្លាយរូបភាពផ្ទាល់ខ្លួនរបស់អ្នក"
@@ -413,9 +346,6 @@ msgstr "បន្ថែម បើក ឬដក VPN ឬសេវាកម្ម�
 
 msgid "Added by you"
 msgstr "បានបន្ថែមដោយអ្នក"
-
-msgid "Added to this computer"
-msgstr "បានបន្ថែមទៅកុំព្យូទ័រនេះ"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -653,9 +583,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "ត្រូវមានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ ដើម្បីដំឡើង EvenKeelOS"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "ត្រូវមានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ ដើម្បីដកវិញ្ញាបនបត្រដែលទុកចិត្តចេញ"
-
 msgid "Automatic"
 msgstr "ស្វ័យប្រវត្តិ"
 
@@ -782,11 +709,6 @@ msgstr ""
 "បើបញ្ហាត្រឡប់មកវិញបន្ទាប់ពីនោះ សូមបិទ «ការធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិ»"
 " នៅក្នុង Wheelhouse ហើយប្រាប់អ្នកជំនួយរបស់អ្នក។"
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"ការធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិ ការត្រឡប់ការធ្វើបច្ចុប្បន្នភាពវិញ "
-"ការជូនដំណឹងអំពីហ្វឺមវែរ និងវិញ្ញាបនបត្រ"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -881,23 +803,6 @@ msgstr "អាចដំឡើងកម្មវិធី និងផ្លា�
 
 msgid "Cancel"
 msgstr "បោះបង់"
-
-msgid "Certificate"
-msgstr "វិញ្ញាបនបត្រ"
-
-msgid "Certificate alert"
-msgstr "ការជូនដំណឹងអំពីវិញ្ញាបនបត្រ"
-
-msgid "Certificate alerts"
-msgstr "ការជូនដំណឹងអំពីវិញ្ញាបនបត្រ"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"វិញ្ញាបនបត្រគឺជាវិធីដែលកុំព្យូទ័រដឹងថាគេហទំព័រដែលមានសុវត្ថិភាពមួយគឺពិតប្រាកដ។"
-" ការជូនដំណឹងនឹងបង្ហាញនៅពេលវិញ្ញាបនបត្រមួយបានផុតកំណត់ ជិតផុតកំណត់ "
-"ឬត្រូវបានដកចេញ។"
 
 msgid "Change"
 msgstr "ផ្លាស់ប្ដូរ"
@@ -1172,9 +1077,6 @@ msgstr "កំពុងប្រមូលព័ត៌មានលម្អិត
 
 msgid "Colors and wallpaper"
 msgstr "ពណ៌ និងរូបផ្ទៃខាងក្រោយ"
-
-msgid "Comes with the system"
-msgstr "ភ្ជាប់មកជាមួយប្រព័ន្ធ"
 
 msgid "Coming from Windows"
 msgstr "មកពី Windows"
@@ -1606,14 +1508,6 @@ msgstr ""
 msgid "Experience"
 msgstr "ចំណុចចាប់ផ្ដើម"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "ផុតកំណត់ {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "ផុតកំណត់នៅ {date}"
-
 msgid "Fair"
 msgstr "មធ្យម"
 
@@ -1758,15 +1652,6 @@ msgid ""
 msgstr ""
 "សម្រាប់បណ្ដាញដែលមានពាក្យសម្ងាត់ វីនដូតូចមួយនឹងសួរថាវានៅកន្លែងណា៖ ផ្ទះ "
 "កន្លែងធ្វើការ ឬកន្លែងសាធារណៈ។ មិនប្រាកដទេ? ទុកជា កន្លែងសាធារណៈ។"
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"សម្រាប់វិញ្ញាបនបត្រដែលផុតកំណត់ ដែលត្រូវបានបន្ថែមទៅកុំព្យូទ័រនេះ វាផ្ដល់ "
-"«ដកវាចេញ»។ វិញ្ញាបនបត្រផ្ទាល់របស់ Fedora "
-"ត្រូវបានជំនួសដោយការធ្វើបច្ចុប្បន្នភាព "
-"ដូច្នេះសូមទុកការធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិឱ្យបើក។"
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2415,21 +2300,6 @@ msgstr "វាមាននៅក្នុង Wheelhouse ប្រសិនបើ
 msgid "It's on. From your next restart, the disk unlocks by itself."
 msgstr "វាបើកហើយ។ ចាប់ពីការចាប់ផ្ដើមឡើងវិញលើកក្រោយ ថាសនឹងដោះសោដោយខ្លួនឯង។"
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"ឯកសាររបស់វាបានផ្លាស់ប្ដូរ ឬមានវិញ្ញាបនបត្រច្រើនជាងមួយ "
-"ដូច្នេះគ្មានអ្វីត្រូវបានដកចេញទេ។ សូមប្រាប់អ្នកជំនួយរបស់អ្នក។"
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"ឯកសាររបស់វាត្រូវបានដកចេញ ប៉ុន្តែ «{name}» នៅតែត្រូវបានទុកចិត្ត៖ "
-"វាក៏ត្រូវបានបន្ថែមនៅកន្លែងផ្សេងទៀតដែរ។ សូមប្រាប់អ្នកជំនួយរបស់អ្នក។"
-
 msgid "January"
 msgstr "ខែមករា"
 
@@ -2746,14 +2616,6 @@ msgstr "រកមិនឃើញ Wi-Fi ទេ។"
 
 msgid "No Wi-Fi networks found."
 msgstr "រកមិនឃើញបណ្ដាញ Wi-Fi ទេ។"
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"គ្មានការជូនដំណឹងទេ៖ "
-"គ្មានវិញ្ញាបនបត្រសុវត្ថិភាពណាមួយដែលកុំព្យូទ័រនេះទុកចិត្តបានផុតកំណត់ "
-"ឬនឹងផុតកំណត់ក្នុងរយៈពេល 30 ថ្ងៃ ឬត្រូវបានដកចេញនោះទេ។"
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "បើគ្មានចម្លើយក្នុងរយៈពេល 2 នាទី៖ វាត្រឡប់ក្រោយដោយខ្លួនឯង។"
@@ -3105,9 +2967,6 @@ msgstr "បើក Wheelhouse ផ្នែក «បន្ទប់ម៉ាស៊
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "បើក Wheelhouse ផ្នែក «បន្ទប់ម៉ាស៊ីន» «ថាស និងការចាប់ផ្ដើម»។ នៅក្រោម «ដំណោះស្រាយទូទៅ» បើកមួយដែលត្រូវនឹងបញ្ហា។"
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "បើក Wheelhouse។ ខណៈពេលដែលវិញ្ញាបនបត្រមួយត្រូវការការយកចិត្តទុកដាក់ «ទិដ្ឋភាពទូទៅ» បង្ហាញ «ការជូនដំណឹងអំពីវិញ្ញាបនបត្រ» នៅក្រោម «ដំណោះស្រាយរហ័ស»។"
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr "បើក Wheelhouse ផ្នែក «ទទួលជំនួយ» «រក្សាទុកព័ត៌មានលម្អិតអំពីបញ្ហា»។"
 
@@ -3177,9 +3036,6 @@ msgstr "បើកកម្មវិធីមួយ"
 
 msgid "Open it"
 msgstr "បើកវា"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "បើកអេក្រង់ការកំណត់ BIOS របស់កុំព្យូទ័រ"
 
 msgid "Open the computer's own settings screen"
 msgstr "បើកអេក្រង់ការកំណត់ផ្ទាល់របស់កុំព្យូទ័រ"
@@ -3665,9 +3521,6 @@ msgstr "លុបកម្មវិធីចេញ"
 msgid "Remove Apps is open"
 msgstr "«លុបកម្មវិធីចេញ» កំពុងបើក"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr "ដកវិញ្ញាបនបត្រដែលបានបន្ថែមទៅកុំព្យូទ័រនេះចេញពីបញ្ជីទុកចិត្តរបស់វា"
-
 msgid "Remove an app"
 msgstr "លុបកម្មវិធីមួយចេញ"
 
@@ -3676,9 +3529,6 @@ msgstr "លុបកម្មវិធីចេញ"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr "លុបកម្មវិធីដែលបានដំឡើងពីឯកសារ .rpm ឬ .deb"
-
-msgid "Remove it"
-msgstr "ដកវាចេញ"
 
 msgid "Remove media codecs"
 msgstr "ដកកូដិកមេឌៀ"
@@ -3699,9 +3549,6 @@ msgstr "លុបចោលអ្វីដែលកុំព្យូទ័រល
 msgid "Remove {title}?"
 msgstr "លុប {title} ចេញឬ?"
 
-msgid "Removed"
-msgstr "បានដកចេញ"
-
 msgid "Removed. Restart to finish."
 msgstr "បានដកចេញហើយ។ ចាប់ផ្ដើមឡើងវិញដើម្បីបញ្ចប់។"
 
@@ -3711,9 +3558,6 @@ msgstr "កំពុងលុបការទាញយកឧបករណ៍បន
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "កំពុងលុបឯកសារធ្វើបច្ចុប្បន្នភាពប្រព័ន្ធចាស់ៗ និងផ្នែកកម្មវិធីដែលមិនប្រើ។"
-
-msgid "Removing the certificate."
-msgstr "កំពុងដកវិញ្ញាបនបត្រចេញ។"
 
 msgid "Removing the test marker."
 msgstr "កំពុងដកសញ្ញាសម្គាល់ការសាកល្បងចេញ។"
@@ -3968,9 +3812,6 @@ msgstr "Secure Boot ត្រូវបានបើក។"
 
 msgid "Secure Boot on or off is fine."
 msgstr "Secure Boot បើក ឬបិទ ក៏មិនអីដែរ។"
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr "វិញ្ញាបនបត្រសុវត្ថិភាពដែលផុតកំណត់ ជិតផុតកំណត់ ឬត្រូវបានដកចេញ"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "ជ្រើសរើសវា ហើយចុច Delete។ វាចូលទៅក្នុង Trash (ធុងសំរាម)។"
@@ -4646,18 +4487,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "កាមេរ៉ា ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"វិញ្ញាបនបត្រ «{name}» ត្រូវបានបន្ថែមទៅកុំព្យូទ័រនេះ ហើយត្រូវបានដកចេញ "
-"ដូច្នេះវាលែងត្រូវបានទុកចិត្តទៀតហើយ។ បើអ្នកមិនបានដកវាចេញទេ "
-"សូមប្រាប់អ្នកជំនួយរបស់អ្នក។"
-
-msgid "The certificates couldn't be checked."
-msgstr "មិនអាចពិនិត្យមើលវិញ្ញាបនបត្របានទេ។"
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "ការផ្លាស់ប្ដូរមិនត្រូវបានធ្វើទេ ហើយគ្មានអ្វីនៅសល់ទេ។"
 
@@ -5255,11 +5084,6 @@ msgstr ""
 "មិនមានកំណែមុនសម្រាប់ត្រឡប់ទៅវិញទេ "
 "ប្រសិនបើការដាក់ការកំណត់ត្រឡប់មកវិញមិនដំណើរការ ដូច្នេះការសាកល្បងមិនដំណើរការទេ។"
 " សូមសាកវាបន្ទាប់ពីការធ្វើបច្ចុប្បន្នភាពលើកក្រោយ។"
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"វិញ្ញាបនបត្រសុវត្ថិភាពទាំងនេះត្រូវការការយកចិត្តទុកដាក់។ ជ្រើសរើសមួយ "
-"ដើម្បីមើលថាត្រូវធ្វើអ្វី។"
 
 msgid "They open in Chrome."
 msgstr "ពួកវាបើកនៅក្នុង Chrome។"
@@ -6062,9 +5886,6 @@ msgstr ""
 "តើ {network} នៅកន្លែងណា? នេះកំណត់ថាឧបករណ៍ផ្សេងទៀតនៅលើវាអាចចូលដល់អ្វីបានខ្លះ "
 "នៅពេលដំឡើង EvenKeelOS រួច។ ជ្រើសរើស កន្លែងសាធារណៈ នៅកន្លែងណាដែលអ្នកមិនប្រាកដ។"
 
-msgid "Where it's from"
-msgstr "មកពីណា"
-
 msgid "Where things are"
 msgstr "កន្លែងដែលរបស់នានានៅ"
 
@@ -6165,9 +5986,6 @@ msgstr "កម្មវិធី Windows (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "បែប Windows"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "របារខាងក្រោមបែប Windows ឬរបារខាងលើស្ដង់ដារ"
 
 msgid "Wired"
 msgstr "មានខ្សែ"
@@ -7142,17 +6960,6 @@ msgstr "{n} TB"
 msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "{n} វិនាទីមកដល់ពេលនេះ"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"វិញ្ញាបនបត្រសុវត្ថិភាព {n} បានផុតកំណត់ នឹងផុតកំណត់ក្នុងរយៈពេល 30 ថ្ងៃ "
-"ឬត្រូវបានដកចេញ។ បើក Wheelhouse ដើម្បីមើលថាមួយណាខ្លះ។"
 
 #, python-brace-format
 msgid ""
@@ -9159,14 +8966,23 @@ msgstr "តម្រៀបទំព័ររបស់ Wheelhouse ជាបួន
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "ប៊ូតុងចាប់ផ្ដើមធំជាងមុន ជំហានច្បាស់ជាងមុន និង Wheelhouse ប្ដូរទំហំភ្លាមៗ"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "វិញ្ញាបនបត្រសុវត្ថិភាពដែលផុតកំណត់ នឹងផុតកំណត់ក្នុងរយៈពេល 30 ថ្ងៃ ឬត្រូវបានដកចេញ"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "certificate ssl tls https trust expire វិញ្ញាបនបត្រ ទុកចិត្ត ផុតកំណត់"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "ONLYOFFICE ជំនួស LibreOffice; បានបន្ថែមកាមេរ៉ា និងកម្មវិធីស្កេនឯកសារ"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Resources មានភ្ជាប់មកស្រាប់ (លើ live USB ផងដែរ); បានលុបកម្មវិធីតាមដានប្រព័ន្ធ"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr ""
+"ការធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិ ការត្រឡប់ការធ្វើបច្ចុប្បន្នភាពវិញ "
+"និងហ្វឺមវែរ"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "គ្មានអ្វីផ្លាស់ប្ដូរទេ ដូច្នេះជញ្ជាំងការពារនៅដដែល៖ {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"បានលុបការជូនដំណឹងអំពីវិញ្ញាបនបត្រ "
+"ហើយកុងតាក់ជញ្ជាំងការពារប្រាប់មូលហេតុដែលវាបរាជ័យ"

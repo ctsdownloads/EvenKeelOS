@@ -49,65 +49,6 @@ msgstr ""
 "  evenkeel-os-packages vpn [NAME]       VPN hozzáadása a szolgáltató saját letöltési forrásából (mullvad, proton, ivpn,\n"
 "                                        nordvpn; NAME nélkül: választás)"
 
-#, python-brace-format
-msgid ""
-"\"{name}\" comes with Fedora. The trusted list is rebuilt from Fedora's "
-"current list at every start, so an update replaces or drops it; keep "
-"automatic updates on. If this alert stays after updating and restarting, tell"
-" your helper."
-msgstr ""
-"A(z) „{name}” a Fedora részét képezi. A megbízható listát minden indításkor "
-"újraépítjük a Fedora aktuális listája alapján, így egy frissítés lecseréli "
-"vagy eltávolítja azt; hagyja bekapcsolva az automatikus frissítéseket. Ha ez "
-"a figyelmeztetés a frissítés és az újraindítás után is megmarad, szóljon a "
-"segítőjének."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificate, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgid_plural ""
-"\"{name}\" has expired, but its file ({file}) holds {n} certificates, and "
-"removing it would remove them all, the good ones too. Tell your helper."
-msgstr[0] ""
-"A(z) „{name}” lejárt, de a fájlja ({file}) {n} tanúsítványt tartalmaz, és az "
-"eltávolításával mindegyik törlődne, a jók is. Szóljon a segítőjének."
-msgstr[1] ""
-"A(z) „{name}” lejárt, de a fájlja ({file}) {n} tanúsítványt tartalmaz, és az "
-"eltávolításával mindegyik törlődne, a jók is. Szóljon a segítőjének."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" has expired. It was added in a way Wheelhouse can't remove; tell "
-"your helper."
-msgstr ""
-"A(z) „{name}” lejárt. Olyan módon lett hozzáadva, hogy a Wheelhouse nem tudja"
-" eltávolítani; szóljon a segítőjének."
-
-#, python-brace-format
-msgid "\"{name}\" is removed and no longer trusted."
-msgstr "A(z) „{name}” el lett távolítva, és már nem megbízható."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expired on {date}. An expired "
-"certificate shouldn't be relied on. Remove it if you no longer need it; if "
-"you do, ask whoever gave it to you for a new one. Removing it needs your "
-"password."
-msgstr ""
-"A(z) „{name}” tanúsítványt ehhez a számítógéphez adták hozzá, és {date} "
-"napján lejárt. Lejárt tanúsítványra nem szabad hagyatkozni. Távolítsa el, ha "
-"már nincs rá szüksége; ha szüksége van rá, kérjen újat attól, akitől kapta. "
-"Az eltávolításhoz meg kell adnia a jelszavát."
-
-#, python-brace-format
-msgid ""
-"\"{name}\" was added to this computer and expires on {date}. Ask whoever gave"
-" it to you for a new one before then."
-msgstr ""
-"A(z) „{name}” tanúsítványt ehhez a számítógéphez adták hozzá, és {date} "
-"napján lejár. Még előtte kérjen újat attól, akitől kapta."
-
 #. Translators: a weekday and date ("Thursday, November 26"). Uses strftime codes.
 msgid "%A, %B %-d"
 msgstr "%B %-d., %A"
@@ -185,12 +126,6 @@ msgstr "Újabb típusú laptopba épített kamerát találtunk."
 
 msgid "A café, hotel, airport, or anywhere else. Nothing gets in."
 msgstr "Kávézó, szálloda, repülőtér vagy bármilyen más hely. Semmi sem jut be."
-
-#, python-brace-format
-msgid "A certificate needs attention"
-msgid_plural "{n} certificates need attention"
-msgstr[0] "{n} tanúsítvány figyelmet igényel"
-msgstr[1] "{n} tanúsítvány figyelmet igényel"
 
 msgid ""
 "A change to the boot options is waiting. It starts at your next restart. It isn't an update.\n"
@@ -283,10 +218,6 @@ msgid ""
 msgstr ""
 "Egy visszaállítási tesztmásolat fut. Előbb indítsa újra a gépet, hogy "
 "visszatérjen a szokásos verzióra."
-
-msgid "A security certificate expired, expires within 30 days, or was removed."
-msgstr ""
-"Egy biztonsági tanúsítvány lejárt, 30 napon belül lejár, vagy eltávolították."
 
 msgid "A slideshow of your own pictures"
 msgstr "Diavetítés a saját képeiből"
@@ -426,9 +357,6 @@ msgstr ""
 
 msgid "Added by you"
 msgstr "Ön adta hozzá"
-
-msgid "Added to this computer"
-msgstr "Hozzáadva ehhez a számítógéphez"
 
 msgid "Adding a printer, and printer driver files from the maker"
 msgstr ""
@@ -669,9 +597,6 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr "Az EvenKeelOS telepítéséhez hitelesítés szükséges"
 
-msgid "Authentication is required to remove a trusted certificate"
-msgstr "Megbízható tanúsítvány eltávolításához hitelesítés szükséges"
-
 msgid "Automatic"
 msgstr "Automatikus"
 
@@ -794,11 +719,6 @@ msgstr ""
 " ne jöjjön rögtön vissza. Ha a probléma ezután visszatér, kapcsolja ki az "
 "Automatikus frissítéseket a Wheelhouse-ban, és szóljon a segítőjének."
 
-msgid "Automatic updates, undoing an update, firmware and certificate alerts"
-msgstr ""
-"Automatikus frissítések, frissítés visszavonása, firmware- és tanúsítvány-"
-"értesítések"
-
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -900,23 +820,6 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Mégse"
-
-msgid "Certificate"
-msgstr "Tanúsítvány"
-
-msgid "Certificate alert"
-msgstr "Tanúsítvány-figyelmeztetés"
-
-msgid "Certificate alerts"
-msgstr "Tanúsítvány-figyelmeztetések"
-
-msgid ""
-"Certificates are how the computer knows a secure website is real. An alert "
-"shows when one has expired, expires soon, or was removed."
-msgstr ""
-"A tanúsítványok alapján tudja a számítógép, hogy egy biztonságos webhely "
-"valódi-e. Megjelenik egy figyelmeztetés, ha egy tanúsítvány lejárt, hamarosan"
-" lejár, vagy eltávolították."
 
 msgid "Change"
 msgstr "Módosítás"
@@ -1210,9 +1113,6 @@ msgstr "A probléma részleteinek gyűjtése."
 
 msgid "Colors and wallpaper"
 msgstr "Színek és háttérkép"
-
-msgid "Comes with the system"
-msgstr "A rendszerrel együtt érkezik"
 
 msgid "Coming from Windows"
 msgstr "Windowsról váltok"
@@ -1647,14 +1547,6 @@ msgstr ""
 msgid "Experience"
 msgstr "Kiindulópont"
 
-#, python-brace-format
-msgid "Expired {date}"
-msgstr "Lejárt: {date}"
-
-#, python-brace-format
-msgid "Expires {date}"
-msgstr "Lejár: {date}"
-
 msgid "Fair"
 msgstr "Közepes"
 
@@ -1806,14 +1698,6 @@ msgstr ""
 "Jelszavas hálózat esetén ezután egy kis ablak megkérdezi, hol van: Otthon, "
 "Munkahely vagy Nyilvános hely. Nem biztos benne? Hagyja a Nyilvános hely "
 "beállítást."
-
-msgid ""
-"For an expired one that was added to this computer, it offers Remove it. "
-"Fedora's own ones are replaced by updates, so keep automatic updates on."
-msgstr ""
-"Ha egy lejárt tanúsítványt ehhez a számítógéphez adtak hozzá, az Eltávolítás "
-"lehetőséget kínálja. A Fedora saját tanúsítványait a frissítések lecserélik, "
-"ezért hagyja bekapcsolva az automatikus frissítéseket."
 
 msgid ""
 "For everyone on this computer, on Home networks only, never on Work or a "
@@ -2476,21 +2360,6 @@ msgstr ""
 "Be van kapcsolva. A következő újraindítástól kezdve a lemez automatikusan "
 "feloldódik."
 
-msgid ""
-"Its file changed or holds more than one certificate, so nothing was removed. "
-"Tell your helper."
-msgstr ""
-"A fájlja megváltozott, vagy egynél több tanúsítványt tartalmaz, ezért semmi "
-"sem lett eltávolítva. Szóljon a segítőjének."
-
-#, python-brace-format
-msgid ""
-"Its file is removed, but \"{name}\" is still trusted: it was added somewhere "
-"else too. Tell your helper."
-msgstr ""
-"A fájlja el lett távolítva, de a(z) „{name}” továbbra is megbízható: máshol "
-"is hozzáadták. Szóljon a segítőjének."
-
 msgid "January"
 msgstr "január"
 
@@ -2820,14 +2689,6 @@ msgstr "Nem található Wi-Fi."
 
 msgid "No Wi-Fi networks found."
 msgstr "Nem található Wi-Fi-hálózat."
-
-msgid ""
-"No alerts: no security certificate this computer trusts has expired, expires "
-"within 30 days, or was removed."
-msgstr ""
-"Nincs figyelmeztetés: a számítógép által megbízhatónak tartott biztonsági "
-"tanúsítványok közül egy sem járt le, egy sem jár le 30 napon belül, és egyet "
-"sem távolítottak el."
 
 msgid "No answer in 2 minutes: it goes back by itself."
 msgstr "Ha 2 percen belül nem válaszol, magától visszaáll."
@@ -3185,9 +3046,6 @@ msgstr "Nyissa meg a következőt: Wheelhouse, Gépház, Lemez és rendszerindí
 msgid "Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem."
 msgstr "Nyissa meg a következőt: Wheelhouse, Gépház, Lemez és rendszerindítás. A Gyakori megoldások alatt kapcsolja be azt, amelyik megfelel a problémának."
 
-msgid "Open Wheelhouse. While one needs attention, Overview shows Certificate alerts under Quick fixes."
-msgstr "Nyissa meg a Wheelhouse-t. Amíg egy tanúsítvány figyelmet igényel, az Áttekintés a Gyorsjavítások alatt megjeleníti a(z) Tanúsítvány-figyelmeztetések elemet."
-
 msgid "Open Wheelhouse, Get help, Save problem details."
 msgstr ""
 "Nyissa meg a következőt: Wheelhouse, Segítségkérés, Probléma részleteinek "
@@ -3262,9 +3120,6 @@ msgstr "Alkalmazás megnyitása"
 
 msgid "Open it"
 msgstr "Megnyitás"
-
-msgid "Open the computer's BIOS settings screen"
-msgstr "A számítógép BIOS-beállítási képernyőjének megnyitása"
 
 msgid "Open the computer's own settings screen"
 msgstr "A számítógép saját beállítási képernyőjének megnyitása"
@@ -3783,11 +3638,6 @@ msgstr "Alkalmazások eltávolítása"
 msgid "Remove Apps is open"
 msgstr "Az Alkalmazások eltávolítása meg van nyitva"
 
-msgid "Remove a certificate added to this computer from its trusted list"
-msgstr ""
-"Egy ehhez a számítógéphez hozzáadott tanúsítvány eltávolítása a megbízható "
-"listáról"
-
 msgid "Remove an app"
 msgstr "Alkalmazás eltávolítása"
 
@@ -3796,9 +3646,6 @@ msgstr "Alkalmazások eltávolítása"
 
 msgid "Remove apps installed from .rpm or .deb files"
 msgstr ".rpm vagy .deb fájlokból telepített alkalmazások eltávolítása"
-
-msgid "Remove it"
-msgstr "Eltávolítás"
 
 msgid "Remove media codecs"
 msgstr "Médiakodekek eltávolítása"
@@ -3819,9 +3666,6 @@ msgstr "A számítógép számára már szükségtelen dolgok eltávolítása"
 msgid "Remove {title}?"
 msgstr "Eltávolítja a következőt: {title}?"
 
-msgid "Removed"
-msgstr "Eltávolítva"
-
 msgid "Removed. Restart to finish."
 msgstr "Eltávolítva. A befejezéshez indítsa újra a gépet."
 
@@ -3831,9 +3675,6 @@ msgstr "Régi parancssori eszközök letöltéseinek eltávolítása."
 msgid "Removing old system update files and unused app parts."
 msgstr ""
 "Régi rendszerfrissítési fájlok és nem használt alkalmazásrészek eltávolítása."
-
-msgid "Removing the certificate."
-msgstr "A tanúsítvány eltávolítása."
 
 msgid "Removing the test marker."
 msgstr "A tesztjelölő eltávolítása."
@@ -4090,11 +3931,6 @@ msgstr "A Biztonságos rendszerindítás be van kapcsolva."
 
 msgid "Secure Boot on or off is fine."
 msgstr "A Biztonságos rendszerindítás be- vagy kikapcsolva is rendben van."
-
-msgid "Security certificates that expired, expire soon or were removed"
-msgstr ""
-"Olyan biztonsági tanúsítványok, amelyek lejártak, hamarosan lejárnak, vagy el"
-" lettek távolítva"
 
 msgid "Select it and press Delete. It goes to the Trash."
 msgstr "Jelölje ki, és nyomja meg a Delete billentyűt. A Kukába kerül."
@@ -4780,18 +4616,6 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr "A kamera ({device})"
 
-#, python-brace-format
-msgid ""
-"The certificate \"{name}\" was added to this computer and has been removed, "
-"so it's no longer trusted. If you didn't remove it, tell your helper."
-msgstr ""
-"A(z) „{name}” tanúsítványt hozzáadták ehhez a számítógéphez, majd "
-"eltávolították, ezért már nem megbízható. Ha nem Ön távolította el, szóljon a"
-" segítőjének."
-
-msgid "The certificates couldn't be checked."
-msgstr "A tanúsítványokat nem sikerült ellenőrizni."
-
 msgid "The change was not made, and nothing was left behind."
 msgstr "A módosítás nem történt meg, és semmi nem maradt vissza."
 
@@ -5414,11 +5238,6 @@ msgstr ""
 "Nincs korábbi verzió, amelyre visszatérhetne, ha a beállítások visszaállítása"
 " nem működik, ezért a teszt nem fut le. Próbálja meg a következő frissítés "
 "után."
-
-msgid "These security certificates need attention. Pick one to see what to do."
-msgstr ""
-"Ezek a biztonsági tanúsítványok figyelmet igényelnek. Válasszon ki egyet, "
-"hogy lássa, mit kell tennie."
 
 msgid "They open in Chrome."
 msgstr "A Chrome-ban nyílnak meg."
@@ -6244,9 +6063,6 @@ msgstr ""
 "érhet el, miután az EvenKeelOS telepítve van. Ha nem biztos benne, válassza a"
 " Nyilvános hely lehetőséget."
 
-msgid "Where it's from"
-msgstr "Honnan származik"
-
 msgid "Where things are"
 msgstr "Hol vannak a dolgok?"
 
@@ -6350,9 +6166,6 @@ msgstr "Windows-programok (.exe, .msi)"
 
 msgid "Windows-style"
 msgstr "Windows-stílusú"
-
-msgid "Windows-style bottom bar or the standard top bar"
-msgstr "Windows-stílusú alsó sáv vagy a szokásos felső sáv"
 
 msgid "Wired"
 msgstr "Vezetékes"
@@ -7315,20 +7128,6 @@ msgid "{n} second so far"
 msgid_plural "{n} seconds so far"
 msgstr[0] "eddig {n} másodperc"
 msgstr[1] "eddig {n} másodperc"
-
-#, python-brace-format
-msgid ""
-"{n} security certificate expired, expire within 30 days or were removed. Open"
-" Wheelhouse to see which."
-msgid_plural ""
-"{n} security certificates expired, expire within 30 days or were removed. "
-"Open Wheelhouse to see which."
-msgstr[0] ""
-"{n} biztonsági tanúsítvány lejárt, 30 napon belül lejár, vagy el lett "
-"távolítva. Nyissa meg a Wheelhouse-t, hogy lássa, melyik."
-msgstr[1] ""
-"{n} biztonsági tanúsítvány lejárt, 30 napon belül lejár, vagy el lett "
-"távolítva. Nyissa meg a Wheelhouse-t, hogy lássa, melyik."
 
 #, python-brace-format
 msgid ""
@@ -9344,14 +9143,21 @@ msgstr "A Wheelhouse oldalainak rendezése négy szakaszba"
 msgid "Bigger start button, clearer steps, Wheelhouse resizes live"
 msgstr "Nagyobb Start gomb, világosabb lépések, a Wheelhouse azonnal átméreteződik"
 
-msgid "Security certificates that expired, expire within 30 days or were removed"
-msgstr "Biztonsági tanúsítványok, amelyek lejártak, 30 napon belül lejárnak, vagy el lettek távolítva"
-
-msgid "certificate ssl tls https trust expire"
-msgstr "tanúsítvány ssl tls https megbízhatóság lejárat"
-
 msgid "ONLYOFFICE replaces LibreOffice; Camera and Scanner added"
 msgstr "Az ONLYOFFICE leváltja a LibreOffice-t; Kamera és Dokumentumszkenner hozzáadva"
 
 msgid "Resources built in (live USB too); System Monitor removed"
 msgstr "Az Erőforrások beépítve (live USB-n is); a Rendszerfigyelő eltávolítva"
+
+msgid "Automatic updates, undoing an update and firmware"
+msgstr "Automatikus frissítések, frissítés visszavonása és firmware"
+
+#, python-brace-format
+msgid "It didn't change, so the firewall was left as it was: {reason}"
+msgstr "Semmi sem változott, így a tűzfal úgy maradt, ahogy volt: {reason}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Certificate alerts removed; firewall switches say why they fail"
+msgstr ""
+"A tanúsítvány-figyelmeztetések megszűntek; a tűzfalkapcsolók megmondják, "
+"miért hibáznak"
