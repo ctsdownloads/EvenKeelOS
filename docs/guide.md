@@ -38,7 +38,7 @@ The start menu, windows, the menu at the end of the bar, notifications, screensh
 
 ### Change the layout
 
-1. Open Wheelhouse, Make it yours.
+1. Open Wheelhouse, Look and feel.
 2. Pick Windows-style (a bar at the bottom and a start menu) or Standard (a bar at the top and a dock).
 3. Log out and back in to see it.
 
@@ -105,7 +105,7 @@ Your folders, USB drives, the trash, searching, zip files and sharing with other
 
 ### Open your folders from another computer at home
 
-1. Open Wheelhouse, Crow's nest, Shared folders.
+1. Open Wheelhouse, Shared folders.
 2. Set a sharing password, then turn on Share folders on Home networks.
 3. Click Add a folder and pick it. It starts as Read only: change it to Read and write if the other computer should save there too.
 4. On a Windows PC: File Explorer, Network. The Windows PC's own network must be set to Private.
@@ -194,7 +194,7 @@ Wi-Fi, how safe each network is, and Bluetooth.
 
 ### Home, Work or Public place
 
-1. Open Wheelhouse, Crow's nest, Network safety. Your networks lists every network this computer has joined.
+1. Open Wheelhouse, Network safety. Your networks lists every network this computer has joined.
 2. Public place: nothing on the network can reach your computer. Pick it for cafes, hotels and airports.
 3. Home: your phone and other computers can reach apps that ask for it, like file sharing.
 4. Work: like a Public place, nothing gets in and your folders aren't shared. The office's own shared drives still open.
@@ -203,14 +203,14 @@ Wi-Fi, how safe each network is, and Bluetooth.
 
 ### Let other computers in
 
-1. Open Wheelhouse, Crow's nest, Network safety. Under Also let in, on Home, there are two switches.
+1. Open Wheelhouse, Network safety. Under Also let in, on Home, there are two switches.
 2. Log in from another computer (SSH): for people who use a terminal. Leave it off if you don't know it.
 3. Share my printer: lets other computers use a printer plugged into this one.
 4. Both ask for your password, and work only on Home.
 
 ### Let an app or game in
 
-1. Open Wheelhouse, Crow's nest, Network safety. Under Apps and ports let in, pick the place.
+1. Open Wheelhouse, Network safety. Under Apps and ports let in, pick the place.
 2. Click Let an app in, type its name, like Minecraft or Jellyfin, and click it.
 3. Not in the list? Click Open a port and type the number the app's own instructions give.
 4. On a Public place it asks first, because strangers could reach it too. The bin next to it closes it again.
@@ -247,16 +247,16 @@ Automatic updates, undoing an update and firmware.
 
 1. Every day at 4 am, or at the next start, the system, your apps and app boxes update.
 2. A new system version is used from the next restart. Keep working, and restart when it suits you.
-3. To update now: open Wheelhouse, Engine room, Updates, System Update.
+3. To update now: open Wheelhouse, Updates and disk, System Update.
 
 ### Turn automatic updates off or on
 
-1. Open Wheelhouse, Engine room, Updates, Automatic updates. On is recommended.
+1. Open Wheelhouse, Updates and disk, Automatic updates. On is recommended.
 2. Click Turn off or Turn on. Turning them off asks for your password.
 
 ### Undo the last update
 
-1. If something stopped working after an update, open Wheelhouse, Anchor, Safety nets, Undo the last update.
+1. If something stopped working after an update, open Wheelhouse, Updates and disk, Undo the last update.
 2. Click Undo the update, type your password, and restart. Your files and apps aren't touched.
 3. Automatic updates pause for 3 days, so the same update doesn't come straight back. They turn back on by themselves.
 4. Changed your mind? Open Undo the last update again and click Use the newer version.
@@ -271,7 +271,7 @@ Automatic updates, undoing an update and firmware.
 ### Update firmware
 
 1. Firmware is the software built into the computer's own parts, like the BIOS.
-2. Plug the computer in. Open Wheelhouse, Engine room, Updates, Update firmware.
+2. Plug the computer in. Open Wheelhouse, Updates and disk, Update firmware.
 3. If updates are listed, click Update and type your password. Some finish while the computer restarts.
 4. If it says the firmware storage is too full, follow its steps. The computer is safe to use meanwhile.
 
@@ -281,7 +281,7 @@ The layout, colors, wallpaper, dark at night, fonts, screen size, night light, s
 
 ### Layout
 
-1. Open Wheelhouse, Make it yours, Desktop layout.
+1. Open Wheelhouse, Look and feel, Desktop layout.
 2. Pick Windows-style or Standard, click Switch, then log out and back in.
 
 ### Colors and wallpaper
@@ -292,19 +292,19 @@ The layout, colors, wallpaper, dark at night, fonts, screen size, night light, s
 
 ### Dark at night, light in the day
 
-1. Open Wheelhouse, Make it yours, Light and dark.
+1. Open Wheelhouse, Look and feel, Light and dark.
 2. Pick Sunset to sunrise, or Custom times and pick when dark starts and ends.
 3. You can still switch it yourself. It stays that way until the next change.
 
 ### A slideshow of your own pictures
 
 1. Put the pictures in one folder, for example in Pictures.
-2. Open Wheelhouse, Make it yours, Wallpaper slideshow, and click Choose.
+2. Open Wheelhouse, Look and feel, Wallpaper slideshow, and click Choose.
 3. Pick the folder, then how often it changes: every hour, every day or at each login.
 
 ### Fonts and text size
 
-1. Open Wheelhouse, Make it yours, Fonts and text.
+1. Open Wheelhouse, Look and feel, Fonts and text.
 2. Click a font to pick another, or change Text size. 1.00 is the normal size.
 3. The start menu's icons and EvenKeelOS's own windows grow with the text. Wheelhouse grows at once; other windows grow the next time they open.
 4. Click Back to the original to undo all of it.
@@ -338,19 +338,19 @@ Freeing space, the disk password, boot options and BIOS settings.
 
 ### Free up disk space
 
-1. Open Wheelhouse, Engine room, Disk and startup. The bar shows how much is free.
+1. Open Wheelhouse, Updates and disk. The bar shows how much is free.
 2. Click Free up disk space, then Free up space. Your files and apps aren't touched.
 
 ### Skip the disk password at startup
 
 1. If you type a disk password every time the computer starts, it can unlock by itself with the computer's security chip.
-2. Open Wheelhouse, Engine room, Disk and startup, Unlock disk automatically.
+2. Open Wheelhouse, Updates and disk, Unlock disk automatically.
 3. Click Turn on, type the disk password once, and restart.
 4. After a BIOS or firmware update, it may ask for the disk password again. After you log in, click Set it up again.
 
 ### Fix screen flicker or a drive that freezes
 
-1. Open Wheelhouse, Engine room, Disk and startup. Under Common fixes, turn on the one that matches the problem.
+1. Open Wheelhouse, Updates and disk. Under Common fixes, turn on the one that matches the problem.
 2. Click Apply and type your password. Saving takes about a minute: don't restart until it says Done.
 3. When it says Done, click Restart now. The fix starts at the restart.
 4. Didn't help? Turn it off, click Apply, and restart when it says Done.
@@ -358,7 +358,7 @@ Freeing space, the disk password, boot options and BIOS settings.
 
 ### BIOS settings
 
-1. Open Wheelhouse, Engine room, Disk and startup, Restart into BIOS settings.
+1. Open Wheelhouse, Updates and disk, Restart into BIOS settings.
 2. Save your work, then click Restart now.
 3. The BIOS screen uses the keyboard. When you're done, choose Save and Exit, or Exit.
 
@@ -368,7 +368,7 @@ Sending details to your helper, checking rollback, and terminal commands.
 
 ### Send details to your helper
 
-1. Open Wheelhouse, Get help, Save problem details.
+1. Open Wheelhouse, Help, Save problem details.
 2. Click Save details. It makes one file of recent errors, in Documents. Nothing is sent anywhere.
 3. Click Show the file, then attach it to an email to your helper.
 
@@ -378,7 +378,7 @@ Sending details to your helper, checking rollback, and terminal commands.
 
 ### Check that automatic rollback works
 
-1. Open Wheelhouse, Anchor, Safety nets, Test automatic rollback. Save your work first.
+1. Open Wheelhouse, Updates and disk, Test automatic rollback. Save your work first.
 2. Pick a test, click Start the test, and type your password.
 3. For the tests that break one thing, like Sound driver blocked, log in when the login screen shows.
 4. For those, a window asks before each restart. Click Restart now, or Not yet to save your work first.
@@ -386,5 +386,5 @@ Sending details to your helper, checking rollback, and terminal commands.
 
 ### Prefer the terminal?
 
-1. Open Wheelhouse, Get help, and scroll to the end. Every tool has its command there.
+1. Open Wheelhouse, Help, and scroll to the end. Every tool has its command there.
 2. Click the copy button next to a command, then paste it in Terminal.

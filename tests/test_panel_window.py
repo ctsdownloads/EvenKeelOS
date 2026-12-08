@@ -33,13 +33,13 @@ def window(panel, **attributes):
 
 
 def tool(panel, action, title="Odd tool"):
-    return panel.Tool("overview", "Group", title, "About it", "icon-name", action)
+    return panel.Tool("home", "Group", title, "About it", "icon-name", action)
 
 
 def test_a_tool_has_no_command_or_keywords_unless_given(panel):
     row = tool(panel, [TOOLS, "setup"])
     assert (row.page, row.group, row.title, row.about, row.icon, row.action) == (
-        "overview", "Group", "Odd tool", "About it", "icon-name", [TOOLS, "setup"])
+        "home", "Group", "Odd tool", "About it", "icon-name", [TOOLS, "setup"])
     assert (row.command, row.keywords) == ("", "")
 
 
@@ -71,9 +71,9 @@ def activations(panel, monkeypatch, action, spawned=True):
 
 @pytest.mark.parametrize(("action", "expected"), [
     ("windows", [("pick_windows_file", (), {})]), ("zoom", [("zoom_choice", (), {})]),
-    ("layout", [("show", ("yours",), {})]), ("yours", [("show", ("yours",), {})]),
+    ("layout", [("show", ("look",), {})]), ("look", [("show", ("look",), {})]),
     ("network", [("show", ("network",), {})]), ("sharing", [("show", ("sharing",), {})]),
-    ("bootopts", [("show", ("disk",), {})]), ("guide", [("open_guide", (), {})]),
+    ("bootopts", [("show", ("updates",), {})]), ("guide", [("open_guide", (), {})]),
     ("guide-welcome", [("go", ("guide-welcome",), {})]), ("codecs-remove", [("remove_codecs", (), {})])])
 def test_a_tool_named_by_a_word_opens_what_the_word_names(panel, monkeypatch, action, expected):
     assert activations(panel, monkeypatch, action) == expected
@@ -108,7 +108,7 @@ def page_of(panel, monkeypatch, key):
                 args[0].add(marker)
             return marker
         return build
-    for name in ("overview_banner", "drop_zone", "disk_space", "layout_picker", "network_page", "sharing_page",
+    for name in ("home_banner", "drop_zone", "disk_space", "layout_picker", "network_page", "sharing_page",
                  "boot_section", "terminal_list", "webcam_section"):
         setattr(shown, name, leaf(name))
     shown.row = lambda row_tool: Widget(row=row_tool.title)
@@ -125,12 +125,12 @@ def page_of(panel, monkeypatch, key):
     return held, made
 
 
-def test_the_overview_page_starts_with_its_banner_then_the_tool_groups(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "overview")
-    assert held == ["overview_banner",
+def test_the_home_page_starts_with_its_banner_then_the_tool_groups(panel, monkeypatch):
+    held, made = page_of(panel, monkeypatch, "home")
+    assert held == ["home_banner",
                     ("Quick fixes", ["Undo the last update", "Free up disk space", "Save problem details"]),
                     ("Getting started", ["Setup checklist"])]
-    assert made == ["overview_banner"]
+    assert made == ["home_banner"]
 
 
 def test_the_apps_page_starts_with_the_drop_zone_and_ends_with_webcam_control(panel, monkeypatch):
@@ -143,16 +143,20 @@ def test_the_apps_page_starts_with_the_drop_zone_and_ends_with_webcam_control(pa
     assert made == ["drop_zone", "webcam_section"]
 
 
-def test_the_disk_page_has_its_bar_first_and_the_boot_section_last(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "disk")
-    assert held == ["disk_space", ("Disk space", ["Free up disk space"]),
+def test_updates_and_disk_holds_updates_then_the_disk_and_startup_then_the_safety_nets(panel, monkeypatch):
+    held, made = page_of(panel, monkeypatch, "updates")
+    assert held == [("Updating", ["System Update", "Automatic updates", "Update firmware"]),
+                    ("Apps from their own download sources", ["Checked every day too"]),
+                    "disk_space", ("Disk space", ["Free up disk space"]),
                     ("Starting the computer", ["Unlock disk automatically", "Restart into BIOS settings"]),
-                    "boot_section"]
+                    "boot_section",
+                    ("If something went wrong", ["Undo the last update"]),
+                    ("Check that it can't break", ["Test automatic rollback", "Test warning messages"])]
     assert made == ["disk_space", "boot_section"]
 
 
-def test_the_yours_page_is_its_layout_picker_then_the_groups_of_its_own_module(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "yours")
+def test_look_and_feel_is_its_layout_picker_then_the_groups_of_its_own_module(panel, monkeypatch):
+    held, made = page_of(panel, monkeypatch, "look")
     assert held == ["layout_picker", ("Colors and wallpaper", ["Accent color and wallpaper"]), "yours group"]
     assert made == ["layout_picker"]
 
@@ -164,48 +168,124 @@ def test_the_network_and_sharing_pages_are_their_own_sections_with_no_tool_rows(
     assert made == [f"{key}_page"]
 
 
-def test_the_updates_page_ends_with_the_group_about_apps_from_their_own_sources(panel, monkeypatch):
-    held, _made = page_of(panel, monkeypatch, "updates")
-    assert held[0] == ("Updating", ["System Update", "Automatic updates", "Update firmware"])
-    assert [title for title, _rows in held] == ["Updating", "Apps from their own download sources"]
+def test_every_tools_page_is_a_part_of_exactly_one_tab(panel):
+    parts = [part for _key, _name, _icon, parts in panel.TABS for part in parts]
+    assert len(parts) == len(set(parts))
+    assert {tool.page for tool in panel.tool_list()} <= set(parts)
+    assert panel.TAB_OF == {"home": "home", "apps": "apps", "updates": "updates", "disk": "updates",
+                            "safety": "updates", "network": "network", "sharing": "sharing", "look": "look",
+                            "help": "help"}
 
 
-def test_the_safety_nets_page_holds_undo_and_the_two_tests(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "safety")
-    assert held == [("If something went wrong", ["Undo the last update"]),
-                    ("Check that it can't break", ["Test automatic rollback", "Test warning messages"])]
-    assert made == []
+def test_the_tab_names_are_translated_as_tab_names(panel, monkeypatch):
+    asked = []
+    monkeypatch.setattr(panel, "pgettext", lambda context, text: asked.append(context) or text.upper())
+    assert panel.page_names() == {"home": "HOME", "apps": "APPS", "updates": "UPDATES AND DISK",
+                                  "network": "NETWORK SAFETY", "sharing": "SHARED FOLDERS", "look": "LOOK AND FEEL",
+                                  "help": "HELP"}
+    assert set(asked) == {"Wheelhouse tab"}
 
 
-def test_each_page_is_in_exactly_one_sidebar_section(panel):
-    in_sections = [key for _name, _about, _icon, keys in panel.SECTIONS for key in keys]
-    assert in_sections == [key for key, _name, _icon in panel.PAGES]
+def tabbed(panel, **attributes):
+    """A window with its tabs and only what moving between pages needs."""
+    calls = []
+    shown = window(panel, **{"tabs": {key: Widget() for key in ("home", "updates", "help")}, "trail": ["x"],
+                             "last_tab": "home", "stack": Widget(), "search": Widget(), "back": Widget(),
+                             **attributes})
+    shown.show_waiting = recorder(calls, "show_waiting")
+    shown.present = recorder(calls, "present")
+    return shown, calls
 
 
-def test_a_section_heading_shows_its_icon_name_and_line_and_cannot_be_picked(panel):
-    row = panel.Window.section_heading("Anchor", "Undo an update and test the safety nets",
-                                       "evenkeel-os-anchor-symbolic")
-    assert row.kwargs["selectable"] is False
-    assert row.kwargs["activatable"] is False
-    assert row.kwargs["focusable"] is False
-    box = row.kwargs["child"]
-    top, line = (args[0] for args in box.told("append"))
-    assert line.kwargs["label"] == "Undo an update and test the safety nets"
-    assert line.kwargs["wrap"] is True
-    image, name = (args[0] for args in top.told("append"))
-    assert image.args == ("evenkeel-os-anchor-symbolic",)
-    assert name.kwargs["label"] == "Anchor" and name.kwargs["wrap"] is True
+def lit(shown):
+    return {key: tab.told("set_active")[-1][0] for key, tab in shown.tabs.items() if tab.told("set_active")}
 
 
-@pytest.mark.parametrize(("asked", "picked"), [("safety", "safety"), ("updates", "updates"), ("nowhere", "overview")])
-def test_opening_on_a_page_picks_its_row_by_name_whatever_headings_come_before_it(panel, asked, picked):
-    rows = {key: Widget(key=key) for key in ("overview", "updates", "safety")}
-    shown = window(panel, page_rows=rows, sidebar=Widget())
-    shown.present = lambda: None
-    shown.sidebar.get_selected_row = lambda: rows[picked]
+@pytest.mark.parametrize(("asked", "opened"), [("updates", "updates"), ("nowhere", "home")])
+def test_opening_on_a_page_shows_its_tab_fresh_and_focuses_the_tab(panel, asked, opened):
+    shown, calls = tabbed(panel)
     shown.show(asked)
-    assert shown.sidebar.told("select_row") == [(rows[picked],)]
-    assert rows[picked].told("grab_focus") == [()]
+    assert shown.stack.told("set_visible_child_name") == [(opened,)]
+    assert lit(shown) == {key: key == opened for key in shown.tabs}
+    assert shown.search.told("set_text") == [("",)]
+    assert shown.trail == []
+    assert shown.last_tab == opened
+    assert shown.back.told("set_visible") == [(False,)]
+    assert shown.tabs[opened].told("grab_focus") == [()]
+    assert [name for name, _args, _kwargs in calls] == ["show_waiting", "present"]
+
+
+def test_clicking_a_tab_opens_it_and_lights_only_it_even_when_it_was_lit_already(panel):
+    shown, _calls = tabbed(panel)
+    for _click in range(2):
+        shown.on_tab(shown.tabs["help"], "help")
+        assert lit(shown) == {"home": False, "updates": False, "help": True}
+    assert shown.stack.told("set_visible_child_name") == [("help",), ("help",)]
+    assert shown.last_tab == "help"
+
+
+def test_a_page_opened_from_inside_another_is_where_an_emptied_search_goes_back_to(panel):
+    shown, _calls = tabbed(panel, last_tab="help")
+    shown.show_page("updates")
+    assert shown.last_tab == "updates"
+    shown.show_page("guide")
+    assert shown.last_tab == "updates"
+
+
+@pytest.mark.parametrize(("upper", "shown_now"), [(900, True), (601, False), (500, False)])
+def test_the_arrow_shows_only_while_some_tabs_do_not_fit(panel, upper, shown_now):
+    adj = Widget()
+    adj.get_upper = lambda: upper
+    adj.get_page_size = lambda: 600
+    more = Widget()
+    window(panel, more=more).on_tabs_resized(adj)
+    assert more.told("set_visible") == [(shown_now,)]
+
+
+@pytest.mark.parametrize(("name", "tab"), [("guide", "help"), ("guide-welcome", "help"), ("search", None),
+                                          ("updates", "updates")])
+def test_a_page_lights_its_own_tab_the_guide_lights_help_and_search_results_none(panel, name, tab):
+    shown, _calls = tabbed(panel)
+    shown.show_page(name)
+    assert lit(shown) == {key: key == tab for key in shown.tabs}
+
+
+def test_emptying_the_search_box_goes_back_to_the_last_tab_only_from_the_results(panel):
+    shown, _calls = tabbed(panel, last_tab="updates")
+    shown.search.get_text = lambda: " "
+    shown.stack.get_visible_child_name = lambda: "help"
+    shown.on_search(shown.search)
+    assert shown.stack.told("set_visible_child_name") == []
+    shown.stack.get_visible_child_name = lambda: "search"
+    shown.on_search(shown.search)
+    assert shown.stack.told("set_visible_child_name") == [("updates",)]
+
+
+def test_search_results_name_the_tab_each_tool_is_on(panel):
+    page = Widget()
+    shown, calls = tabbed(panel, tools=panel.tool_list(), results=Widget())
+    shown.stack.get_child_by_name = lambda _name: page
+    shown.search.get_text = lambda: "LUKS"
+    rows = []
+    shown.row = lambda row_tool, where: rows.append((row_tool.title, where))
+    shown.on_search(shown.search)
+    assert rows == [("Unlock disk automatically", "Updates and disk: Skip the disk password at startup. Uses the "
+                                                  "computer's security chip.")]
+    assert shown.stack.told("set_visible_child_name") == [("search",)]
+    assert lit(shown) == {key: False for key in shown.tabs}
+    assert ("show_waiting", (), {}) in calls
+
+
+@pytest.mark.parametrize(("at", "end", "to"), [(0, 600, 300), (450, 600, 600), (600, 600, 0)])
+def test_the_arrow_moves_the_tabs_one_width_along_then_back_to_the_start(panel, at, end, to):
+    adj = Widget()
+    adj.get_value = lambda: at
+    adj.get_upper = lambda: end + 300
+    adj.get_page_size = lambda: 300
+    scroll = Widget()
+    scroll.get_hadjustment = lambda: adj
+    window(panel, tab_scroll=scroll).on_more(None)
+    assert adj.told("set_value") == [(to,)]
 
 
 def test_the_help_page_ends_with_the_terminal_list_and_has_a_row_for_each_guide_topic(panel, monkeypatch):
@@ -218,11 +298,6 @@ def test_the_help_page_ends_with_the_terminal_list_and_has_a_row_for_each_guide_
 def guide_rows(held):
     return [row for item in held if isinstance(item, tuple) and item[0] == "How to do things" for row in item[1]
             if row != "EvenKeelOS guide"]
-
-
-def test_a_page_that_is_not_one_of_the_pages_holds_nothing(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "search")
-    assert (held, made) == ([], [])
 
 
 def show_network(panel, nets, default, services=None, let_in=None):
@@ -718,62 +793,67 @@ def test_a_risky_setting_is_picked_only_after_add_anyway(panel, monkeypatch, ans
     assert shown.boot_want == picked
 
 
-INIT_STEPS = [("new", "Stack"), ("new", "Banner"), ("new", "SearchEntry"), ("new", "NavigationSplitView"),
-              ("call", "add_breakpoint"), ("call", "connect:close-request"), ("call", "refresh")]
+INIT_STEPS = [("new", "Stack"), ("new", "SearchEntry"), ("new", "Banner"), ("call", "add_breakpoint"),
+              ("call", "connect:close-request"), ("call", "refresh")]
 
 
-def test_the_window_builds_its_pages_sidebar_and_handlers_in_order(panel, monkeypatch, commands):
+def opened_window(panel, monkeypatch, commands, threads=None):
+    """A Wheelhouse window made on the noting toolkit, its state readers noted in threads instead of started."""
     commands.answer(LAYOUT, stdout="windows\n")
-    threads = []
     monkeypatch.setattr(panel, "Dialogs", Widget)
-    monkeypatch.setattr(panel, "threading", types.SimpleNamespace(Thread=lambda target, daemon: threads.append(
-        target) or JOURNAL.append(("call", "refresh")) or Widget()))
+    monkeypatch.setattr(panel, "threading", types.SimpleNamespace(Thread=lambda target, daemon: (
+        threads.append(target) if threads is not None else None) or JOURNAL.append(("call", "refresh")) or Widget()))
     monkeypatch.setattr(panel, "yours", types.SimpleNamespace(
         Yours=lambda _window: types.SimpleNamespace(groups=lambda: [Widget()])))
-    tools_module = types.SimpleNamespace()
-    opened = panel.Window("the app", tools_module)
+    return panel.Window("the app", types.SimpleNamespace())
+
+
+def test_the_window_builds_its_pages_tabs_and_handlers_in_order(panel, monkeypatch, commands):
+    threads = []
+    opened = opened_window(panel, monkeypatch, commands, threads)
     assert opened.kwargs == {"application": "the app", "title": "EvenKeelOS Wheelhouse", "default_width": 1040,
                              "default_height": 760}
-    assert opened.t is tools_module
     (signal, handler), = opened.text_size.told("connect")
     assert signal == "changed::text-scaling-factor"
     fitted = []
     opened.fit_to_text = lambda: fitted.append(True)
     handler(opened.text_size, "text-scaling-factor")
     assert fitted == [True]
-    page_keys = [key for key, _name, _icon in panel.PAGES]
+    tab_keys = [key for key, _name, _icon, _parts in panel.TABS]
     assert [args[1] for args in opened.stack.told("add_named")] == (
-        page_keys + ["search", "tool", "guide"] + [f"guide-{topic[0]}" for topic in guide.TOPICS])
-    rows = [row for (row,) in opened.sidebar.told("append")]
-    headings = [row for row in rows if row.kwargs.get("selectable") is False]
-    assert len(headings) == len(panel.SECTIONS)
-    expected = []
-    for _name, _about, _icon, keys in panel.SECTIONS:
-        expected += ["heading", *keys]
-    assert ["heading" if row in headings else row.key for row in rows] == expected
-    assert opened.page_rows == {row.key: row for row in rows if row not in headings}
-    assert [(signal, handler) for signal, handler, _extra in opened.sidebar.handlers] == [
-        ("row-selected", opened.on_page), ("row-activated", opened.on_page)]
+        tab_keys + ["search", "tool", "guide"] + [f"guide-{topic[0]}" for topic in guide.TOPICS])
+    assert list(opened.tabs) == tab_keys
+    for key, tab in opened.tabs.items():
+        assert tab.handlers == [("clicked", opened.on_tab, (key,))]
+        assert tab.kwargs["css_classes"] == ["ek-tab"]
+        assert tab.kwargs["child"].kwargs["label"] == panel.page_names()[key]
     assert ("close-request", opened.on_close, ()) in opened.handlers
-    assert opened.search.handlers[0][:2] == ("search-changed", opened.on_search)
+    assert opened.search.handlers == [("search-changed", opened.on_search, ())]
     assert [step for step in JOURNAL if step in INIT_STEPS] == INIT_STEPS[:-1] + [INIT_STEPS[-1]] * len(threads)
     assert threads == [opened.read_state, opened.read_webcam, opened.read_network, opened.read_boot]
-    assert opened.before == "overview"
-    assert opened.trail == []
+    assert (opened.before, opened.last_tab, opened.trail) == ("home", "home", [])
+    assert ("call", "connect:changed") in JOURNAL          # the tab row's width: the arrow follows it
 
 
-def test_the_two_sides_are_joined_in_a_split_that_folds_at_a_narrow_width(panel, monkeypatch, commands):
-    commands.answer(LAYOUT, stdout="windows\n")
-    monkeypatch.setattr(panel, "Dialogs", Widget)
-    monkeypatch.setattr(panel, "threading", types.SimpleNamespace(Thread=lambda **_kwargs: Widget()))
-    monkeypatch.setattr(panel, "yours", types.SimpleNamespace(
-        Yours=lambda _window: types.SimpleNamespace(groups=lambda: [Widget()])))
-    opened = panel.Window("the app", types.SimpleNamespace())
-    assert type(opened.split).__name__ == "NavigationSplitView"
-    assert opened.toasts.told("set_child") == [(opened.split,)]
+def test_the_top_bar_holds_the_back_arrow_the_name_the_search_box_and_the_tabs(panel, monkeypatch, commands):
+    opened = opened_window(panel, monkeypatch, commands)
+    content = opened.stack       # the pages, in the toolbar view the toasts hold
+    (view,), = opened.toasts.told("set_child")
+    assert view.kwargs["content"] is content
     assert opened.told("set_content") == [(opened.toasts,)]
-    ((breakpoint_,),) = opened.told("add_breakpoint")
-    assert breakpoint_.told("add_setter") == [(opened.split, "collapsed", True)]
+    (top,), (tabs,), (waiting,) = view.told("add_top_bar")
+    assert top.kwargs["css_classes"] == ["ek-top"]
+    assert top.kwargs["title_widget"].kwargs == {"child": opened.search, "maximum_size": 560, "hexpand": True}
+    (back,), (brand,) = top.told("pack_start")
+    assert back is opened.back
+    assert [args[0] for args in brand.told("append")][1] is opened.brand_name
+    assert tabs.kwargs["css_classes"] == ["ek-top", "ek-tabs"]
+    assert [args[0] for args in tabs.told("append")] == [opened.tab_scroll, opened.more]
+    assert waiting is opened.waiting
+    assert opened.more.handlers == [("clicked", opened.on_more, ())]
+    ((narrow,),) = opened.told("add_breakpoint")
+    assert narrow.told("add_setter") == [(opened.brand_name, "visible", False)]
+
 
 
 # Webcam Control's switch, on the Apps page
@@ -971,3 +1051,10 @@ def test_picking_a_windows_program_opens_a_file_window_for_exe_and_msi_and_runs_
     assert calls == [("run_tool", ("Windows programs", [panel.PACKAGES, "windows", "/home/a/Downloads/setup.exe"]),
                       {})]
 
+
+
+def test_every_show_me_in_the_guide_that_opens_a_page_names_a_tab(panel):
+    pages = {show.split(":", 1)[1] for _key, _title, _icon, _about, articles in guide.TOPICS
+             for _heading, steps in articles for _text, show in steps if show.startswith("page:")}
+    assert pages <= set(panel.page_names())
+    assert pages

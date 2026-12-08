@@ -7,7 +7,7 @@ select = ["E", "W", "F", "B", "N", "UP", "SIM", "RET", "PIE", "ERA", "C90", "PL"
 ignore = ["TRY003", "TRY300"]
 
 [tool.ruff.lint.pep8-naming]
-ignore-names = ["N_"]
+ignore-names = ["N_", "NC_"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10

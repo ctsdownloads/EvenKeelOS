@@ -1,4 +1,4 @@
-"""Make it yours: light and dark on a schedule, and a wallpaper slideshow from the person's own pictures."""
+"""Look and feel: light and dark on a schedule, and a wallpaper slideshow from the person's own pictures."""
 import datetime
 import json
 import math

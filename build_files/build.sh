@@ -168,10 +168,9 @@ install -Dm644 /ctx/evenkeel-os-disk-unlock-check.service /usr/lib/systemd/syste
 systemctl enable evenkeel-os-disk-unlock-check.service
 install -Dm644 /ctx/evenkeel-os-tools.desktop /usr/share/applications/evenkeel-os-tools.desktop
 install -Dm644 -t /usr/share/icons/hicolor/scalable/apps /ctx/branding/evenkeel-os-wheelhouse.svg
-install -Dm644 -t /usr/share/icons/hicolor/scalable/actions /ctx/branding/sections/*.svg
+install -Dm644 -t /usr/share/icons/hicolor/scalable/actions /ctx/branding/evenkeel-os-ships-wheel-symbolic.svg
 gtk-update-icon-cache -f /usr/share/icons/hicolor
-for icon in evenkeel-os-wheelhouse evenkeel-os-ships-wheel-symbolic evenkeel-os-engine-room-symbolic \
-  evenkeel-os-crows-nest-symbolic evenkeel-os-anchor-symbolic net.nokyan.Resources; do
+for icon in evenkeel-os-wheelhouse evenkeel-os-ships-wheel-symbolic net.nokyan.Resources; do
   grep -qa "$icon" /usr/share/icons/hicolor/icon-theme.cache || fail "The icon $icon isn't in the icon cache"
 done
 if ! { grep -qx "Icon=evenkeel-os-wheelhouse" /usr/share/applications/evenkeel-os-tools.desktop && grep -qx "Name=Wheelhouse" \
@@ -204,7 +203,7 @@ python3 -I /ctx/make-let-in-apps.py /usr/lib/evenkeel-os /ctx/let-in-checked.txt
 install -Dm644 /ctx/evenkeel-os-work-update.service /usr/lib/systemd/system/evenkeel-os-work-update.service
 ln -sfn ../evenkeel-os-work-update.service \
   /usr/lib/systemd/system/multi-user.target.wants/evenkeel-os-work-update.service
-# Make it yours: light and dark on a schedule and the wallpaper slideshow, applied at login and every 5 minutes.
+# Look and feel: light and dark on a schedule and the wallpaper slideshow, applied at login and every 5 minutes.
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_appearance.py /ctx/evenkeel_os_yours.py
 install -Dm755 /ctx/evenkeel-os-appearance /usr/bin/evenkeel-os-appearance
 install -Dm644 -t /usr/lib/systemd/user /ctx/evenkeel-os-appearance.service
@@ -642,7 +641,7 @@ sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true' \
   /usr/share/applications/{firewall-config,htop,nvtop,input-remapper-gtk,org.gnome.tweaks}.desktop
 install -Dm644 /ctx/evenkeel_os_dialogs.py /usr/lib/evenkeel-os/evenkeel_os_dialogs.py
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_panel.py /ctx/evenkeel_os_panel_words.py
-# The EvenKeelOS guide in Wheelhouse, Get help; New to EvenKeelOS? at login after the setup checklist until ticked.
+# The EvenKeelOS guide in Wheelhouse, Help; New to EvenKeelOS? at login after the setup checklist until ticked.
 install -Dm644 /ctx/evenkeel_os_guide.py /usr/lib/evenkeel-os/evenkeel_os_guide.py
 install -Dm644 /ctx/evenkeel-os-guide.desktop /etc/xdg/autostart/evenkeel-os-guide.desktop
 python3 -I /ctx/check-panel.py \

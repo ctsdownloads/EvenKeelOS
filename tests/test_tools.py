@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 import types
 
 import pytest
@@ -1162,13 +1163,13 @@ def test_the_boot_test_shows_the_measured_partition_and_the_warning_when_it_show
     found, said, warning = tools.boot_test().split("\n\n", 2)
     assert found == ("Measured now: the startup partition is 1000.0 MB, with 267.3 MB free. One new version (this "
                      "kernel and its startup files) takes 267.8 MB.")
-    assert said == "That's less, so Overview shows this warning:"
+    assert said == "That's less, so Home shows this warning:"
     assert warning.startswith("The startup partition holds the system's kernels. It has 267.3 MB free")
 
 
 def test_the_boot_test_with_enough_room_shows_no_warning(monkeypatch):
     monkeypatch.setattr(tools.bootspace, "boot_room", lambda: (900 * tools.BYTES_PER_MB, *ROOM[1:]))
-    assert tools.boot_test().endswith("\n\nThat's enough, so Overview doesn't show its warning.")
+    assert tools.boot_test().endswith("\n\nThat's enough, so Home doesn't show its warning.")
 
 
 def test_the_boot_test_says_when_it_cannot_measure(monkeypatch):
@@ -1222,3 +1223,31 @@ def test_the_password_box_has_the_usual_width_and_gives_what_was_typed(monkeypat
     assert tools.password("Your disk password:") == got
     assert commands.ran[-1] == [tools.ui.DIALOGS, f"--title={tools.ui.TITLE}", f"--width={tools.ui.DIALOG_WIDTH}",
                                 "--password", "--text=Your disk password:"]
+
+
+def test_a_rollback_after_a_boot_options_change_says_where_to_see_them(monkeypatch, tmp_path, screen):
+    monkeypatch.setattr(tools, "greenboot_state", lambda: "active")
+    monkeypatch.setattr(tools, "ROLLED_BACK", tmp_path / "rolled-back")
+    monkeypatch.setattr(tools, "ROLLED_BACK_SHOWN", tmp_path / "state" / "rolled-back-shown")
+    monkeypatch.setattr(tools, "STATE", tmp_path / "state")
+    monkeypatch.setattr(tools.health, "deployments", list)
+    monkeypatch.setattr(tools, "what_broke", lambda _stamp: "")
+    (tmp_path / "rolled-back").write_text("boot-options 1765000000\n")
+    assert tools.rolled_back_note() == 0
+    (kind, text, title), = screen.said
+    assert (kind, title) == ("warning", "Automatic rollback")
+    assert text.endswith("The setting that caused it isn't in use. Updates and disk, Boot options in Wheelhouse "
+                         "shows what's in use now.")
+    assert screen.notified == ["Your computer went back to the previous version."]
+    assert (tmp_path / "state" / "rolled-back-shown").read_text() == "1765000000"
+
+
+def test_main_with_a_page_or_nothing_opens_wheelhouse_on_that_page_or_home(monkeypatch):
+    opened = []
+    monkeypatch.setattr(tools, "GUI", True)
+    monkeypatch.setitem(sys.modules, "tools", tools)          # how it finds itself, as when it runs as a program
+    monkeypatch.setitem(sys.modules, "evenkeel_os_panel", types.SimpleNamespace(
+        open_window=lambda module, page: opened.append((module, page)) or 0))
+    assert tools.main(["evenkeel-os-tools"]) == 0
+    assert tools.main(["evenkeel-os-tools", "--page=look"]) == 0
+    assert opened == [(tools, "home"), (tools, "look")]

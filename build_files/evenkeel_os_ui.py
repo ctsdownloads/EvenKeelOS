@@ -36,6 +36,7 @@ NO_SCREEN_ROOM = (1200, 640)
 _translation = gettext.translation("evenkeel-os", fallback=True)
 _ = _translation.gettext
 ngettext = _translation.ngettext
+pgettext = _translation.pgettext
 
 
 try:
@@ -108,6 +109,11 @@ def load_program(path, name):
 
 def N_(text):
     """Marks text to translate where it is written down; _() translates it where it is shown."""
+    return text
+
+
+def NC_(_context, text):
+    """N_() for a word that needs a context to be translated right; pgettext(context, text) translates it."""
     return text
 
 

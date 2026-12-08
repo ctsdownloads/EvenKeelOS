@@ -4,32 +4,39 @@
 
 ## Wheelhouse
 
-**EvenKeelOS Wheelhouse** (just **Wheelhouse** under its icon) is one window with a sidebar. A ship is
-steered from its wheelhouse; this is where you steer your computer.
-A search box at the top of the sidebar finds any tool by its name, what it does, or its command. Show Apps has only Wheelhouse for these tools: Install Package File, Remove Apps,
+**EvenKeelOS Wheelhouse** (just **Wheelhouse** under its icon) is one window with a navy bar at the top and a row
+of tabs under it. A ship is steered from its wheelhouse; this is where you steer your computer.
+The search box in the middle of the top bar finds any tool by its name, what it does, or its command; each result
+says which tab it is on. Show Apps has only Wheelhouse for these tools: Install Package File, Remove Apps,
 Start Apps at Login, Repair App Boxes, Install Media Codecs and System Update no longer have their own icons, because
 they are inside it. Double-clicking an .rpm, .deb, .exe or .msi file still opens the right tool. The Windows-style
-start menu's System Update entry opens Wheelhouse on its Updates page. With the standard layout, the logo menu at
+start menu's System Update entry opens Wheelhouse on its Updates and disk tab. With the standard layout, the logo menu at
 the top left has a Wheelhouse entry, under Extensions.
 
-The sidebar's pages sit in four sections, each with a ship's name, its own icon and a plain line saying what is in it:
+The seven tabs, left to right:
 
-| Section | Pages |
-|---------|-------|
-| Wheelhouse | Overview, Apps, Make it yours, Get help |
-| Engine room | Updates, Disk and startup |
-| Crow's nest | Network safety, Shared folders |
-| Anchor | Safety nets |
+| Tab | What is on it |
+|-----|---------------|
+| Home | The status banner, Quick fixes and the setup checklist (below, Home) |
+| Apps | Getting, adding and removing apps, codecs, a VPN, Webcam Control and Zoom |
+| Updates and disk | Updates, then Disk and startup with Boot options, then Safety nets (below, each under its own heading) |
+| Network safety | Home, Work or Public place for each network, and what each lets in |
+| Shared folders | Folders other computers on a Home network can open |
+| Look and feel | Desktop layout, colors, light and dark, the wallpaper slideshow, and fonts and text size |
+| Help | The EvenKeelOS guide, problem details and every tool's command |
 
-The section names are headings, not pages. Wheelhouse opens on Overview.
+Wheelhouse opens on Home. The tab of the page shown is lit; the guide's pages light Help, and search results light
+none. In a window narrower than about 900 pixels (more with bigger text) the tabs scroll sideways, an arrow at the
+end of the row moves them along (and back to the start from the end), and the top bar shows the wheel without the
+word Wheelhouse, leaving room for the search box.
 
 A tool's questions, lists, password box and progress show inside the Wheelhouse window, under the tool's name,
-with a Back arrow at the top left. Back leaves the tool open: a bar at the top of every page says it is waiting for
+with a Back arrow at the top left of the top bar. Back leaves the tool open: a bar at the top of every page says it is waiting for
 an answer or still working, and its **Show** button goes back to it. One tool runs at a time: picking another while
 one is open says to finish it first, and Wheelhouse stays open until the open tool is done. The admin password box is GNOME's own, and picking a file opens GNOME's file window. Run from a
 terminal, or at login, the same tools still open their own small windows.
 
-### Overview
+### Home
 
 | Item | What it does |
 |------|--------------|
@@ -40,6 +47,8 @@ terminal, or at login, the same tools still open their own small windows.
 | Setup checklist | Codecs, disk unlock, apps and Webcam Control. See [First login](install.md#first-login) |
 
 ### Updates
+
+The first part of the Updates and disk tab.
 
 | Item | What it does |
 |------|--------------|
@@ -226,6 +235,8 @@ These ask for the administrator password. Root and system accounts can't share f
 
 ### Disk and startup
 
+On the Updates and disk tab, after Updates.
+
 | Item | What it does |
 |------|--------------|
 | Disk space | Shows how much is free, with a bar, and updates after Free up disk space |
@@ -328,7 +339,7 @@ Give it the full list of settings you want added. With no settings, it takes the
 are taken out too. It asks for the administrator password every time. It refuses what Wheelhouse refuses, but
 doesn't warn about risky settings. Only Wheelhouse does.
 
-### Make it yours
+### Look and feel
 
 | Item | What it does |
 |------|--------------|
@@ -338,16 +349,18 @@ doesn't warn about risky settings. Only Wheelhouse does.
 | Wallpaper slideshow | Pick a folder of your pictures (JPEG, PNG or WebP). The wallpaper changes to the next one, in name order, every hour, every day or at each login. Turn **Slideshow** off to keep the picture you have |
 | Fonts and text | The fonts for menus and windows, documents, and code and the terminal, and **Text size** (1.00 is normal; Large text in Settings, Accessibility is 1.25). **Back to the original** puts all four back. Bigger text also makes the start menu's icons (and the standard layout's start button) bigger right away (other apps' windows are up to each app), Wheelhouse grows at once, and EvenKeelOS's other windows, such as System Update's, start that much bigger the next time they open (Wheelhouse no bigger than the screen, other windows no wider than 1200). GNOME's own Settings has none of these |
 
-### Get help
+### Help
 
 | Item | What it does |
 |------|--------------|
-| EvenKeelOS guide | How to do things, step by step. It opens on a list of topics: **New to EvenKeelOS?**, **The desktop**, **Files**, **Apps**, **Internet and networks**, **Printing**, **Updates and safety**, **Making it yours**, **Disk and startup** and **Getting help**, each also listed on Get help. A topic is a page of numbered steps. **Show me** next to a step opens the Wheelhouse page, Settings page or topic it names, and the back arrow at the top left goes back one page at a time, to the guide. The same text is in [EvenKeelOS guide](guide.md). At login, **New to EvenKeelOS?** opens after the setup checklist, until **Don't show this again at login** at its end is ticked, and never after **I already use Linux** in the installer |
+| EvenKeelOS guide | How to do things, step by step. It opens on a list of topics: **New to EvenKeelOS?**, **The desktop**, **Files**, **Apps**, **Internet and networks**, **Printing**, **Updates and safety**, **Making it yours**, **Disk and startup** and **Getting help**, each also listed on Help. A topic is a page of numbered steps. **Show me** next to a step opens the Wheelhouse page, Settings page or topic it names, and the back arrow at the top left goes back one page at a time, to the guide. The same text is in [EvenKeelOS guide](guide.md). At login, **New to EvenKeelOS?** opens after the setup checklist, until **Don't show this again at login** at its end is ticked, and never after **I already use Linux** in the installer |
 | Undo the last update | Goes back to the version before the last update |
 | Save problem details | Saves recent errors to one file to email your helper |
 | Prefer the terminal? | Shows every tool's command, each with a copy button |
 
 ### Safety nets
+
+The last part of the Updates and disk tab.
 
 | Item | What it does |
 |------|--------------|
@@ -357,8 +370,8 @@ doesn't warn about risky settings. Only Wheelhouse does.
 
 ### Commands
 
-`evenkeel-os-tools` opens the window. `evenkeel-os-tools --page=updates` (or `apps`, `yours`, `help`, `disk`, `network`, `sharing`,
-`safety`, or `guide` for the EvenKeelOS guide) opens it on that page. All the old commands still work, such as `evenkeel-os-tools firmware`,
+`evenkeel-os-tools` opens the window on Home. `evenkeel-os-tools --page=updates` (or `home`, `apps`, `network`,
+`sharing`, `look`, `help`, or `guide` for the EvenKeelOS guide) opens it on that tab; any other name opens Home. All the old commands still work, such as `evenkeel-os-tools firmware`,
 `evenkeel-os-packages install`, `evenkeel-os-update` and `evenkeel-os-codecs`.
 
 ### Details
@@ -395,7 +408,7 @@ crash reports there.
 
 **Startup partition.** The partition with the kernels (`/boot`) holds about
 268 MB per system version, and up to three during an update. When it has less
-room than one more version, Overview warns with **Details**
+room than one more version, Home warns with **Details**
 (`evenkeel-os-tools boot-space`): an update then drops the earlier version kept
 for Undo the last update to make room, and later updates may stop installing. New
 installs make it 2 GB; computers installed before that have 1 GB, and

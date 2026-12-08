@@ -298,7 +298,7 @@ class ExperienceScreen(screens.ListScreen):
     @property
     def intro(self):
         return _("This sets what you see at first. The next step suggests a desktop layout to match, and the guide "
-                 "is in Wheelhouse, Get help, either way.")
+                 "is in Wheelhouse, Help, either way.")
 
     def items(self):
         return [(_(name), _(about), key == self.c.experience) for key, name, about in self.CHOICES]

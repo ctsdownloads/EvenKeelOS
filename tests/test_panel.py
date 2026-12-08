@@ -28,7 +28,7 @@ def host(monkeypatch):
 
 
 @pytest.mark.parametrize(("action", "page"), [
-    ("layout", "yours"), ("yours", "yours"), ("network", "network"), ("sharing", "sharing"), ("bootopts", "disk"),
+    ("layout", "look"), ("look", "look"), ("network", "network"), ("sharing", "sharing"), ("bootopts", "updates"),
     ("guide", None), ("guide-welcome", None), ("windows", None), ("zoom", None), ("codecs-remove", None),
     (["/usr/bin/evenkeel-os-tools", "setup"], None)])
 def test_a_tool_opens_a_page_only_when_its_action_names_a_section(action, page):
@@ -84,7 +84,7 @@ def test_sharing_that_does_not_run_says_to_turn_it_off_and_on_and_needs_attentio
     home = [network(zone=net.HOME)]
     assert words.sharing_banner(state(folders=[shared_folder()], passwords=[USER]), home, True, False, home) == (
         "Sharing didn't start",
-        "Turn sharing off and on again. If this stays, use Save problem details in Get help.", True)
+        "Turn sharing off and on again. If this stays, use Save problem details in Help.", True)
 
 
 def find_line(host_name=HOST):
@@ -111,7 +111,7 @@ def test_the_firewall_not_answering_is_said_without_a_place(host):
     assert words.network_banner([], None) == words.NetworkBanner(
         "The firewall isn't answering",
         "Network safety can't check or change it right now. Restart the computer. If this stays, use Save problem "
-        "details in Get help.", ("ek-warn",), False, None)
+        "details in Help.", ("ek-warn",), False, None)
 
 
 def test_the_firewall_not_answering_still_colours_the_banner_by_the_connected_network():

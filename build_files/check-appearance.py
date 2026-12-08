@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Build check: Make it yours' light and dark schedule and wallpaper slideshow, with a made-up gsettings."""
+"""Build check: Look and feel's light and dark schedule and wallpaper slideshow, with a made-up gsettings."""
 import datetime
 import sys
 import tempfile
@@ -155,6 +155,6 @@ for text in ("null", "[]", '{"schedule": "x", "every": 3, "dark_from": "25:99", 
     except Exception as e:  # noqa: BLE001  # any crash on a bad settings file is the finding
         problems.append(f"settings file {text!r} crashes: {e!r}")
 if problems:
-    sys.exit("ERROR: Make it yours, light and dark and slideshow:\n  " + "\n  ".join(problems))
-print("Make it yours: sunset and sunrise right in 4 places, every time zone (old names too) has a city, polar nights "
+    sys.exit("ERROR: Look and feel, light and dark and slideshow:\n  " + "\n  ".join(problems))
+print("Look and feel: sunset and sunrise right in 4 places, every time zone (old names too) has a city, polar nights "
       "and a damaged settings file are handled, schedule and slideshow work")

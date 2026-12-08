@@ -1,8 +1,8 @@
 #!/usr/bin/python3 -I
 """Wheelhouse: every EvenKeelOS tool in one window, from Show Apps; each job also runs on its own.
 
-  evenkeel-os-tools                 the Wheelhouse window (--page=overview, apps, yours, help, updates, disk,
-                                    network, sharing or safety)
+  evenkeel-os-tools                 the Wheelhouse window (--page=home, apps, updates, network, sharing, look,
+                                    help or guide)
   evenkeel-os-tools firmware        update firmware
   evenkeel-os-tools disk-unlock     unlock the disk automatically at startup (TPM)
   evenkeel-os-tools free-space      free up disk space
@@ -198,8 +198,8 @@ def firmware_full_text(needed, free, unlock_on):
     """What to do when the firmware's storage is too full; the sizes as fwupd gives them."""
     text = _("Your computer's firmware storage is too full for a Secure Boot security update: it has {free} free, "
              "and the update needs {needed}. That's a limit of the computer's own chip, not of EvenKeelOS, "
-             "and the computer is safe to use.\n\nTo make room:\n1. Restart into BIOS settings (Disk and startup in "
-             "Wheelhouse).\n2. In the Secure Boot settings, pick the option that restores the factory keys: Restore "
+             "and the computer is safe to use.\n\nTo make room:\n1. Restart into BIOS settings (Updates and disk "
+             "in Wheelhouse).\n2. In the Secure Boot settings, pick the option that restores the factory keys: Restore "
              "Factory Keys, Restore Secure Boot to Factory Settings or Reset All Keys, depending on the maker.\n3. If "
              "there's an option to allow Microsoft's third-party certificate (Allow Microsoft 3rd Party UEFI CA, or "
              "Enable Microsoft UEFI CA), turn it on. Without it, EvenKeelOS can't start while Secure Boot is on.\n4. "
@@ -368,7 +368,7 @@ def firmware_test(w):
 
 
 def boot_test():
-    """The startup partition measured now, and Overview's warning when it would show."""
+    """The startup partition measured now, and Home's warning when it would show."""
     room = bootspace.boot_room()
     if room is None:
         return _("The startup partition isn't mounted here, so it can't be measured.")
@@ -377,8 +377,8 @@ def boot_test():
               "startup files) takes {needed}.").format(size=megabytes(size), free=megabytes(free),
                                                      needed=megabytes(needed))
     if free < needed:
-        return found + "\n\n" + _("That's less, so Overview shows this warning:") + "\n\n" + boot_space_text(*room)
-    return found + "\n\n" + _("That's enough, so Overview doesn't show its warning.")
+        return found + "\n\n" + _("That's less, so Home shows this warning:") + "\n\n" + boot_space_text(*room)
+    return found + "\n\n" + _("That's enough, so Home doesn't show its warning.")
 
 
 def unlock_test():
@@ -1178,7 +1178,7 @@ def rolled_back_note():
               "the version from {since}, with the boot options it had before.").format(since=since) +
             ("\n\n" + _("What stopped working with them:") + f"\n{broke}\n\n" if broke else " ") +
             _("Your files and apps aren't touched, and automatic updates aren't paused.\n\nThe setting that caused "
-              "it isn't in use. Disk and startup, Boot options in Wheelhouse shows what's in use now."), "warning",
+              "it isn't in use. Updates and disk, Boot options in Wheelhouse shows what's in use now."), "warning",
             title=w)
     elif kind == "test":
         broke = what_broke(stamp)
@@ -1372,7 +1372,7 @@ def main(argv):
     page = next((a.split("=", 1)[1] for a in argv[1:2] if a.startswith("--page=")), None)
     if GUI and (len(argv) == 1 or page):
         import evenkeel_os_panel  # noqa: PLC0415  # GTK loads only when a window opens
-        return evenkeel_os_panel.open_window(sys.modules[__name__], page or "overview")
+        return evenkeel_os_panel.open_window(sys.modules[__name__], page or "home")
     if len(argv) > 1:
         return run_command(argv[1:])
     i = pick_from_list(_("Which tool do you want?"), [_("Tool"), _("What it does")],
