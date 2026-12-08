@@ -240,7 +240,8 @@ The computer also asks once about each password Wi-Fi network: Home, Work or Pub
 
 One restart at the end, if needed. **Later** shows it at the next login;
 **Don't show again** stops it. It's in [Wheelhouse](wheelhouse.md#wheelhouse)
-any time.
+any time: **Finish setting up** on Home until the checklist gets to its end, then
+**Setup checklist** under Quick fixes.
 
 **New to EvenKeelOS?** opens in Wheelhouse after the setup checklist closes: where things are, coming from Windows,
 and what's different. It's the first page of the [EvenKeelOS guide](guide.md). It opens at every login until **Don't

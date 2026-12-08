@@ -9,6 +9,7 @@ import evenkeel_os_network as net  # noqa: E402
 from evenkeel_os_ui import _, N_, grown, icon_button  # noqa: E402
 
 KEYS = {net.HOME: "home", net.WORK: "work", net.PUBLIC: "public"}
+LINE = N_("On top of what the place itself lets in. Each change asks for your password.")
 DIALOG_WIDTH = 480
 DIALOG_HEIGHT = 560
 # Translators: Home, Work and Public place are the names of kinds of network place; one whole sentence for each.
@@ -33,9 +34,7 @@ class LetIn:
     def __init__(self, window):
         self.window = window
         self.state, self.rows, self.followed, self.everything = {}, [], None, None
-        self.group = Adw.PreferencesGroup(title=_("Apps and ports let in"),
-                                          description=_("On top of what the place itself lets in. Each change asks "
-                                                        "for your password."))
+        self.group = Adw.PreferencesGroup()
         buttons = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
         for text, action in ((N_("Let an app in"), self.pick_app), (N_("Open a port"), self.ask_port)):
             b = Gtk.Button(label=_(text))

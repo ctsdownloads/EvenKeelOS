@@ -5,11 +5,15 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
+from gi.repository import Adw, Gio, GLib, GObject, Gtk, Pango  # noqa: E402
 import evenkeel_os_appearance as appearance  # noqa: E402
+import evenkeel_os_tiles as tiles  # noqa: E402
 from evenkeel_os_ui import _, N_, ngettext, short_home, time_format  # noqa: E402
 
 TIMES = [f"{h:02d}:{m:02d}" for h in range(24) for m in (0, 30)]
+SIZE_STEP = 0.05
+SIZES = (0.8, 2.0)              # the smallest and biggest text size
+BOTH_WAYS = GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE
 FONTS = tuple(zip(appearance.FONT_NAMES, (N_("Menus and windows"), N_("Documents"), N_("Code and terminal")),
                   strict=True))
 
@@ -30,9 +34,66 @@ class Yours:
         self.state = appearance.load()
         self.ui = Gio.Settings(schema_id="org.gnome.desktop.interface")
         self.time_format = time_format()
+        self.pages = self.groups()
 
     def groups(self):
-        return [self.schedule_group(), self.slideshow_group(), self.fonts_group()]
+        """Each section for its own page, with the line for the top of its page: none for fonts, its tool's says it."""
+        return [(self.schedule_group(), _("Switches the dark style for you. Night Light in Settings only warms the "
+                                          "colors. You can still switch it yourself any time.")),
+                (self.slideshow_group(), _("The wallpaper changes to the next picture in a folder of yours.")),
+                (self.fonts_group(), "")]
+
+    def dark_tile(self, opened):
+        """Dark style on Look and feel: Off, Sunset to sunrise or Custom times, set here or on its own page."""
+        card = tiles.Tile("weather-clear-night-symbolic", _("Dark style"),
+                          _("Switches the whole look, not just warmer colors"), opened)
+        row, self.dark_buttons = tiles.choices([_(v) for v in appearance.SCHEDULES.values()],
+                                               list(appearance.SCHEDULES).index(self.state["schedule"]),
+                                               self.mode.set_selected)
+        for name in ("margin_start", "margin_end", "margin_bottom"):
+            row.set_property(name, 18)
+        card.append(row)
+        return card
+
+    def slides_tile(self, opened):
+        """The slideshow on Look and feel, with its switch: the same as the one on its own page."""
+        card = tiles.Tile("image-x-generic-symbolic", _("Wallpaper slideshow"),
+                          _("A folder of your pictures, changed every hour, day or login"), opened)
+        switch = card.corner(Gtk.Switch())
+        switch.update_property([Gtk.AccessibleProperty.LABEL], [_("Wallpaper slideshow")])
+        self.slides.bind_property("active", switch, "active", BOTH_WAYS)
+        return card
+
+    def fonts_tile(self, opened):
+        """Fonts and text on Look and feel: smaller and bigger text, Change fonts and Back to the original."""
+        card = tiles.Tile("font-x-generic-symbolic", _("Fonts and text"),
+                          _("Bigger text also makes the start menu and Wheelhouse bigger"), opened)
+        card.set_orientation(Gtk.Orientation.HORIZONTAL)       # one under the other in a narrow window
+        card.top.set_hexpand(True)
+        card.row = Gtk.Box(spacing=8, margin_start=18, margin_end=18, margin_top=18, margin_bottom=18,
+                           valign=Gtk.Align.CENTER)       # its size buttons, then its font buttons
+        sizes, fonts = Gtk.Box(spacing=8), Gtk.Box(spacing=8)
+        card.buttons = fonts
+        card.row.append(sizes)
+        card.row.append(fonts)
+        size = Gtk.Label(width_chars=4, label=f"{self.ui.get_double('text-scaling-factor'):.2f}")
+        self.ui.connect("changed::text-scaling-factor",
+                        lambda ui, key: size.set_label(f"{ui.get_double(key):.2f}"))
+        for text, step, name in (("A-", -SIZE_STEP, _("Smaller text")), (None, 0, ""), ("A+", SIZE_STEP,
+                                                                                       _("Bigger text"))):
+            if not step:
+                sizes.append(size)
+                continue
+            b = Gtk.Button(label=text, tooltip_text=name, valign=Gtk.Align.CENTER)
+            b.connect("clicked", lambda *_args, s=step: self.ui.set_double("text-scaling-factor", round(
+                min(max(self.ui.get_double("text-scaling-factor") + s, SIZES[0]), SIZES[1]), 2)))
+            sizes.append(b)
+        for text, pressed in ((_("Change fonts"), opened), (_("Back to the original"), lambda: self.on_back(None))):
+            b = Gtk.Button(label=text, valign=Gtk.Align.CENTER, css_classes=["pill", "ek-outline"])
+            b.connect("clicked", lambda *_args, p=pressed: p())
+            fonts.append(b)
+        card.append(card.row)
+        return card
 
     def clock(self, t):
         return t.strftime(self.time_format)
@@ -47,9 +108,7 @@ class Yours:
         appearance.save(self.state)
 
     def schedule_group(self):
-        g = Adw.PreferencesGroup(title=_("Light and dark"),
-                                 description=_("Switches the dark style for you. Night Light in Settings only warms "
-                                               "the colors. You can still switch it yourself any time."))
+        g = Adw.PreferencesGroup()
         keys = list(appearance.SCHEDULES)
         self.mode = combo(_("Dark style"), [_(v) for v in appearance.SCHEDULES.values()],
                           keys.index(self.state["schedule"]))
@@ -97,6 +156,7 @@ class Yours:
         self.state.pop("period", None)              # applies at once, not at the next sunset
         self.save_and_apply()
         self.show_schedule()
+        self.dark_buttons[row.get_selected()].set_active(True)
 
     def on_time(self, row, _param, key):
         self.fresh()[key] = TIMES[row.get_selected()]
@@ -105,8 +165,7 @@ class Yours:
         self.show_schedule()
 
     def slideshow_group(self):
-        g = Adw.PreferencesGroup(title=_("Wallpaper slideshow"),
-                                 description=_("The wallpaper changes to the next picture in a folder of yours."))
+        g = Adw.PreferencesGroup()
         self.slides = Adw.SwitchRow(title=_("Slideshow"), active=bool(self.state["slideshow"]))
         self.slides.connect("notify::active", self.on_slides)
         g.add(self.slides)
@@ -165,10 +224,9 @@ class Yours:
         self.save_and_apply()
 
     def fonts_group(self):
-        g = Adw.PreferencesGroup(title=_("Fonts and text"))
-        back = Gtk.Button(label=_("Back to the original"), valign=Gtk.Align.CENTER)
+        g = Adw.PreferencesGroup()
+        back = Gtk.Button(label=_("Back to the original"), halign=Gtk.Align.END, margin_top=12)
         back.connect("clicked", self.on_back)
-        g.set_header_suffix(back)
         self.font_buttons = {}
         for key, title in FONTS:
             row = Adw.ActionRow(title=_(title))
@@ -178,12 +236,13 @@ class Yours:
             row.add_suffix(b)
             g.add(row)
             self.font_buttons[key] = b
-        size = Adw.SpinRow.new_with_range(0.8, 2.0, 0.05)
+        size = Adw.SpinRow.new_with_range(*SIZES, SIZE_STEP)
         size.set_title(_("Text size"))
         size.set_subtitle(_("1.00 is the normal size. Large text in Settings, Accessibility sets 1.25."))
         size.set_digits(2)
         self.ui.bind("text-scaling-factor", size, "value", Gio.SettingsBindFlags.DEFAULT)
         g.add(size)
+        g.add(back)
         return g
 
     def on_font(self, button, _param, key):

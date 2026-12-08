@@ -28,8 +28,9 @@ def host(monkeypatch):
 
 
 @pytest.mark.parametrize(("action", "page"), [
-    ("layout", "look"), ("look", "look"), ("network", "network"), ("sharing", "sharing"), ("bootopts", "updates"),
-    ("guide", None), ("guide-welcome", None), ("windows", None), ("zoom", None), ("codecs-remove", None),
+    ("layout", "look"), ("network", "network"), ("sharing", "sharing"), ("bootopts", "boot"), ("webcam", "webcam"),
+    ("ports", "ports"), ("dark", "dark"), ("slides", "slides"), ("fonts", "fonts"), ("look", None), ("guide", None),
+    ("guide-welcome", None), ("windows", None), ("zoom", None), ("codecs-remove", None),
     (["/usr/bin/evenkeel-os-tools", "setup"], None)])
 def test_a_tool_opens_a_page_only_when_its_action_names_a_section(action, page):
     assert words.section_page(action) == page

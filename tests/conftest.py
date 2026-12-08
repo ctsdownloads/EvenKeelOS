@@ -13,6 +13,7 @@ sys.path.insert(0, str(BUILD_FILES))
 
 import evenkeel_os_health  # noqa: E402  # after the path above
 import evenkeel_os_ui  # noqa: E402
+import panel_fakes  # noqa: E402
 
 installed_program = evenkeel_os_ui.load_program
 
@@ -84,3 +85,13 @@ def computer(monkeypatch, tmp_path):
     """A made-up computer: the health code looks for its files under tmp_path."""
     monkeypatch.setattr(evenkeel_os_health, "ROOT", tmp_path)
     return tmp_path
+
+
+@pytest.fixture
+def panel(monkeypatch):
+    """The Wheelhouse window's module, loaded on a toolkit that notes every call; its own modules are not kept."""
+    before = set(sys.modules)
+    panel_fakes.install_toolkit(monkeypatch)
+    yield evenkeel_os_ui.load_program("build_files/evenkeel_os_panel.py", "panel")
+    for name in set(sys.modules) - before:
+        del sys.modules[name]

@@ -24,7 +24,7 @@ def home(monkeypatch):
 
 def state(**changes):
     return {"staged": None, "paused": None, "on": True, "boot_low": False, "since": "", "disk": GOOD_DISK,
-            **changes}
+            "setup_done": False, **changes}
 
 
 class Window:
@@ -160,15 +160,6 @@ def test_animations_follow_gnomes_reduce_animation_setting(home, monkeypatch):
     assert home.animations_on() is False
 
 
-def test_the_page_is_wider_than_other_pages_and_holds_what_is_added(home):
-    page = home.Page()
-    (clamp,) = page.told("set_child")[0]
-    assert clamp.kwargs["maximum_size"] == home.PAGE_WIDTH
-    assert clamp.kwargs["child"] is page.box
-    page.add("part")
-    assert page.box.told("append") == [("part",)]
-
-
 def test_home_holds_the_hero_setup_the_cards_then_the_footer(home):
     made, page = built(home)
     hero, tile, cards, footer = [w for (w,) in page.told("add")]
@@ -178,6 +169,12 @@ def test_home_holds_the_hero_setup_the_cards_then_the_footer(home):
     assert labels(cards)[0] == "Your computer"
     assert len(made.cards) == CARDS
     assert footer.told("append")[1][0].kwargs["label"].startswith("Stuck? Help has step-by-step guides")
+
+
+@pytest.mark.parametrize("done", [False, True])
+def test_finish_setting_up_shows_until_the_checklist_got_to_its_end(home, monkeypatch, done):
+    made = shown(home, monkeypatch, setup_done=done)
+    assert made.tile.told("set_visible") == [(not done,)]
 
 
 def test_continue_opens_the_setup_checklist(home):

@@ -42,6 +42,8 @@ TOPICS = [
              (N_("With the standard layout: click the logo at the top left, then Wheelhouse."), ""),
              (N_("It opens on Home: how the computer is doing, and a card for each part. Click a card to open it."),
               "page:home"),
+             (N_("Some cards open a page inside their tab. The button at the top of that page goes back to the tab."),
+              ""),
          ]),
          (N_("Change the layout"), [
              (N_("Open Wheelhouse, Look and feel."), "page:look"),
@@ -222,8 +224,8 @@ TOPICS = [
              (N_("Both ask for your password, and work only on Home."), ""),
          ]),
          (N_("Let an app or game in"), [
-             (N_("Open Wheelhouse, Network safety. Under Apps and ports let in, pick the place."),
-              "page:network"),
+             (N_("Open Wheelhouse, Network safety, Apps and ports let in, and pick the place."),
+              "page:ports"),
              (N_("Click Let an app in, type its name, like Minecraft or Jellyfin, and click it."), ""),
              (N_("Not in the list? Click Open a port and type the number the app's own instructions give."), ""),
              (N_("On a Public place it asks first, because strangers could reach it too. The bin next to it closes it "
@@ -257,7 +259,7 @@ TOPICS = [
              (N_("Every day at 4 am, or at the next start, the system, your apps and app boxes update."), ""),
              (N_("A new system version is used from the next restart. Keep working, and restart when it suits you."),
               ""),
-             (N_("To update now: open Wheelhouse, Updates and disk, System Update."), "page:updates"),
+             (N_("To update now: open Wheelhouse, Updates and disk, and click Update now."), "page:updates"),
          ]),
          (N_("Turn automatic updates off or on"), [
              (N_("Open Wheelhouse, Updates and disk, Automatic updates. On is recommended."), "page:updates"),
@@ -354,8 +356,8 @@ TOPICS = [
                  "Set it up again."), ""),
          ]),
          (N_("Fix screen flicker or a drive that freezes"), [
-             (N_("Open Wheelhouse, Updates and disk. Under Common fixes, turn on the one that matches "
-                 "the problem."), "page:updates"),
+             (N_("Open Wheelhouse, Updates and disk, Boot options. Under Common fixes, turn on the one that matches "
+                 "the problem."), "page:boot"),
              (N_("Click Apply and type your password. Saving takes about a minute: don't restart until it says "
                  "Done."), ""),
              (N_("When it says Done, click Restart now. The fix starts at the restart."), ""),

@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+import time
 import types
 
 import pytest
@@ -957,11 +958,21 @@ def test_the_checklist_lists_webcam_control_and_runs_it_last(monkeypatch, screen
         monkeypatch.setattr(tools, name, lambda w, step=name: ran.append((step, w)))
     monkeypatch.setattr(tools.health, "deployments", list)
     monkeypatch.setattr(tools, "DISK_UNLOCK_ON", tmp_path / "unlock-on")
+    monkeypatch.setattr(tools.jobs, "STATE", tmp_path / "state")
+    monkeypatch.setattr(tools.jobs, "SETUP_DONE", tmp_path / "state" / "setup-done")
     screen.answers = ["ok"]
     assert tools.setup_checklist() == 0
+    assert (tmp_path / "state" / "setup-done").exists()       # Home stops offering Finish setting up
     assert "3. How to get apps\n4. Webcam Control, for meetings in the browser\n\n" in screen.asked[0][0]
     assert ran == [(step, "Setup checklist") for step in ("codecs_step", "disk_step", "apps_step", "webcam_step")]
     assert screen.said == [("info", "Setup is done. It's in Wheelhouse if you want it again.", "Setup checklist")]
+
+
+def test_later_leaves_setup_to_finish(monkeypatch, screen, tmp_path):
+    monkeypatch.setattr(tools.jobs, "SETUP_DONE", tmp_path / "setup-done")
+    screen.answers = ["cancel"]
+    assert tools.setup_checklist() == 1
+    assert not (tmp_path / "setup-done").exists()
 
 
 # full firmware storage, the startup partition and disk unlock after a Secure Boot change
@@ -1229,7 +1240,7 @@ def test_a_rollback_after_a_boot_options_change_says_where_to_see_them(monkeypat
     monkeypatch.setattr(tools, "greenboot_state", lambda: "active")
     monkeypatch.setattr(tools, "ROLLED_BACK", tmp_path / "rolled-back")
     monkeypatch.setattr(tools, "ROLLED_BACK_SHOWN", tmp_path / "state" / "rolled-back-shown")
-    monkeypatch.setattr(tools, "STATE", tmp_path / "state")
+    monkeypatch.setattr(tools.jobs, "STATE", tmp_path / "state")
     monkeypatch.setattr(tools.health, "deployments", list)
     monkeypatch.setattr(tools, "what_broke", lambda _stamp: "")
     (tmp_path / "rolled-back").write_text("boot-options 1765000000\n")
@@ -1251,3 +1262,41 @@ def test_main_with_a_page_or_nothing_opens_wheelhouse_on_that_page_or_home(monke
     assert tools.main(["evenkeel-os-tools"]) == 0
     assert tools.main(["evenkeel-os-tools", "--page=look"]) == 0
     assert opened == [(tools, "home"), (tools, "look")]
+
+
+def test_next_on_the_codecs_step_notes_it_was_answered_and_opens_the_codecs_window(monkeypatch, screen, commands,
+                                                                                     tmp_path):
+    monkeypatch.setattr(tools, "codecs_added", lambda: False)
+    commands.answer("/usr/bin/evenkeel-os-codecs")
+    monkeypatch.setattr(tools.jobs, "STATE", tmp_path / "state")
+    monkeypatch.setattr(tools, "CODECS_ASKED", tmp_path / "state" / "codecs-asked")
+    screen.answers = ["ok"]
+    tools.codecs_step("Setup checklist")
+    assert (tmp_path / "state" / "codecs-asked").exists()
+    assert commands.ran[-1] == ["/usr/bin/evenkeel-os-codecs", "gui", "--no-restart"]
+
+
+def test_dont_show_again_at_first_login_notes_it_and_stops(monkeypatch, screen, tmp_path):
+    monkeypatch.setattr(tools, "GUI", True)
+    monkeypatch.setattr(tools.jobs, "STATE", tmp_path / "state")
+    for name in ("SETUP_SHOWN", "CODECS_ASKED"):
+        monkeypatch.setattr(tools, name, tmp_path / "state" / name.lower())
+    screen.answers = ["extra"]
+    assert tools.setup_checklist(first_login=True) == 1
+    assert (tmp_path / "state" / "setup_shown").exists()
+
+
+def test_the_settings_note_is_said_once_for_each_repair(monkeypatch, screen, commands, tmp_path):
+    commands.answer("gsettings", stdout="'24h'\n")
+    now = int(time.time())
+    repaired = tmp_path / "repaired"
+    repaired.write_text(f"repair {now} {now}\n/etc/fstab\n")
+    monkeypatch.setattr(tools, "greenboot_state", lambda: "active")
+    monkeypatch.setattr(tools, "SETTINGS_REPAIRED", repaired)
+    monkeypatch.setattr(tools.jobs, "STATE", tmp_path / "state")
+    monkeypatch.setattr(tools, "SETTINGS_SHOWN", tmp_path / "state" / "settings-shown")
+    assert tools.settings_note() == 0
+    assert (tmp_path / "state" / "settings-shown").read_text() == str(now)
+    assert screen.notified == ["Your computer put back missing system settings."]
+    assert tools.settings_note() == 0
+    assert len(screen.said) == 1

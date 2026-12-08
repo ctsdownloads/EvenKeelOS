@@ -28,7 +28,8 @@ topics = {t[0] for t in guide.TOPICS}
 def is_there(show):
     kind, _, key = show.partition(":")
     panel_file = Path(f"/usr/share/applications/gnome-{key}-panel.desktop")
-    return (kind == "page" and key in tabs) or (kind == "topic" and key in topics) or (
+    pages = tabs | set(panel.panel_words.DETAIL_TAB)      # tabs, and pages inside a tab
+    return (kind == "page" and key in pages) or (kind == "topic" and key in topics) or (
         kind == "settings" and panel_file.exists())
 
 

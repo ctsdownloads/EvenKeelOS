@@ -1,5 +1,16 @@
 """The jobs evenkeel-os-tools runs: each one's name and one line about it, for its own list and Wheelhouse's rows."""
+import os
+from pathlib import Path
+
 from evenkeel_os_ui import N_
+
+STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "evenkeel-os"
+SETUP_DONE = STATE / "setup-done"       # the setup checklist got to its end, so Home stops offering it
+
+
+def setup_done():
+    STATE.mkdir(parents=True, exist_ok=True)
+    SETUP_DONE.touch()
 
 JOBS = {
     "firmware": (N_("Update firmware"), N_("Updates for the computer's own parts, like the BIOS")),
