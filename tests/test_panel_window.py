@@ -1,35 +1,16 @@
-import sys
 import types
 
 import evenkeel_os_guide as guide
 import evenkeel_os_network as net
-import evenkeel_os_ui
 import pytest
 from package_fakes import recorder
-from panel_fakes import JOURNAL, SubprocessFlags, ToolkitError, Widget, install_toolkit, network
+from panel_fakes import JOURNAL, Program, SubprocessFlags, Widget, network, window
 
 REFRESH_AFTER = 4
 TWO_TOOLS = 2
 LAYOUT = "/usr/bin/evenkeel-os-layout"
 TOOLS = "/usr/bin/evenkeel-os-tools"
 FAILED = 1
-
-
-@pytest.fixture
-def panel(monkeypatch):
-    """The Wheelhouse window's module, loaded on a toolkit that notes every call; its own modules are not kept."""
-    before = set(sys.modules)
-    install_toolkit(monkeypatch)
-    yield evenkeel_os_ui.load_program("build_files/evenkeel_os_panel.py", "panel")
-    for name in set(sys.modules) - before:
-        del sys.modules[name]
-
-
-def window(panel, **attributes):
-    """A Wheelhouse window made without opening anything, with only the attributes the test gives it."""
-    made = object.__new__(panel.Window)
-    made.__dict__.update(attributes)
-    return made
 
 
 def tool(panel, action, title="Odd tool"):
@@ -60,7 +41,7 @@ def test_two_tools_with_the_same_words_are_still_two_tools(panel):
 def activations(panel, monkeypatch, action, spawned=True):
     """The calls the window makes when a tool with this action is picked."""
     calls = []
-    shown = window(panel)
+    shown = window(panel, tabs={key: Widget() for key, _name, _icon, _parts in panel.TABS})
     for name in ("pick_windows_file", "zoom_choice", "show", "open_guide", "go", "remove_codecs", "run_tool",
                  "toast"):
         setattr(shown, name, recorder(calls, name))
@@ -71,9 +52,10 @@ def activations(panel, monkeypatch, action, spawned=True):
 
 @pytest.mark.parametrize(("action", "expected"), [
     ("windows", [("pick_windows_file", (), {})]), ("zoom", [("zoom_choice", (), {})]),
-    ("layout", [("show", ("look",), {})]), ("look", [("show", ("look",), {})]),
-    ("network", [("show", ("network",), {})]), ("sharing", [("show", ("sharing",), {})]),
-    ("bootopts", [("show", ("updates",), {})]), ("guide", [("open_guide", (), {})]),
+    ("layout", [("show", ("look",), {})]), ("network", [("show", ("network",), {})]),
+    ("sharing", [("show", ("sharing",), {})]), ("bootopts", [("go", ("boot",), {})]),
+    ("webcam", [("go", ("webcam",), {})]), ("ports", [("go", ("ports",), {})]), ("dark", [("go", ("dark",), {})]),
+    ("slides", [("go", ("slides",), {})]), ("fonts", [("go", ("fonts",), {})]), ("guide", [("open_guide", (), {})]),
     ("guide-welcome", [("go", ("guide-welcome",), {})]), ("codecs-remove", [("remove_codecs", (), {})])])
 def test_a_tool_named_by_a_word_opens_what_the_word_names(panel, monkeypatch, action, expected):
     assert activations(panel, monkeypatch, action) == expected
@@ -95,43 +77,54 @@ def test_a_word_that_names_nothing_is_started_as_a_program_too(panel, monkeypatc
     assert activations(panel, monkeypatch, "something-else") == [("spawn", ("something-else",), {})]
 
 
-def page_of(panel, monkeypatch, key):
-    """What a page holds, in order: a leaf section's name, or a group's title with its rows' titles."""
-    shown = window(panel, tools=panel.tool_list())
+def page_of(panel, key):
+    """What a page holds, in order: a section's name, or a heading with its cards' or rows' names."""
+    shown = window(panel, tools=panel.tool_list(), first_cards={}, last_cards={}, setup_row=None)
     made = []
 
     def leaf(name):
-        def build(*args):
+        def build(page):
             made.append(name)
-            marker = Widget(leaf=name)
-            if args:        # a section that is given the page adds itself to it
-                args[0].add(marker)
-            return marker
+            page.add(Widget(leaf=name))
         return build
     shown.home = types.SimpleNamespace(footer=leaf("footer"))
-    for name in ("home_start", "drop_zone", "disk_space", "layout_picker", "network_page", "sharing_page",
-                 "boot_section", "terminal_list", "webcam_section"):
+    for name in ("home_start", "apps_start", "updates_start", "disk_start", "network_page", "sharing_page",
+                 "look_start", "help_start"):
         setattr(shown, name, leaf(name))
     shown.row = lambda row_tool: Widget(row=row_tool.title)
-    monkeypatch.setattr(panel, "yours", types.SimpleNamespace(
-        Yours=lambda _window: types.SimpleNamespace(groups=lambda: [Widget(leaf="yours group")])))
-    page = shown.page(key)
+    shown.tile = lambda card_tool: Widget(row=card_tool.title)
     held = []
-    for (item,) in page.box.told("append") if key == "home" else page.told("add"):
+    for (item,) in shown.page(key).box.told("append"):
         if "leaf" in item.kwargs:
             held.append(item.kwargs["leaf"])
-        else:
-            rows = [row.kwargs.get("row") or row.kwargs["title"] for (row,) in item.told("add")]
-            held.append((item.kwargs["title"], rows))
+        elif "title" in item.kwargs:        # Home's rows
+            held.append((item.kwargs["title"], [row.kwargs["row"] for (row,) in item.told("add")]))
+        else:       # a heading and a grid of cards
+            (heading,), (cards,) = item.told("append")
+            held.append((heading.kwargs["label"], [card.kwargs["row"] for (card,) in cards.told("append")]))
     return held, made
 
 
-def test_home_is_its_own_top_then_quick_fixes_then_the_footer_with_no_setup_row(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "home")
-    assert held == ["home_start",
-                    ("Quick fixes", ["Undo the last update", "Free up disk space", "Save problem details"]),
-                    "footer"]
+def test_home_is_its_own_top_then_quick_fixes_with_setup_then_the_footer(panel):
+    held, made = page_of(panel, "home")
+    assert held == ["home_start", ("Quick fixes", ["Undo the last update", "Free up disk space",
+                                                   "Save problem details", "Setup checklist"]), "footer"]
     assert made == ["home_start", "footer"]
+
+
+@pytest.mark.parametrize(("key", "expected"), [
+    ("apps", ["apps_start", ("Add apps", ["Get apps", "Install a package file", "Windows programs"]),
+              ("Apps you added", ["Remove apps", "Start apps at login", "Repair app boxes"]),
+              ("Extras", ["Media codecs", "Remove media codecs", "Get a VPN", "Zoom meetings", "Webcam Control"])]),
+    ("updates", ["updates_start", ("Updates", ["Automatic updates", "Update firmware", "Undo the last update"]),
+                 "disk_start", ("Advanced", ["Boot options", "Restart into BIOS settings", "Test automatic rollback",
+                                             "Test warning messages"])]),
+    ("network", ["network_page"]), ("sharing", ["sharing_page"]), ("look", ["look_start"]),
+    ("help", ["help_start", ("EvenKeelOS guide", ["EvenKeelOS guide", *(t[1] for t in guide.TOPICS)]),
+              ("When something goes wrong", ["Save problem details", "Undo the last update"])])])
+def test_each_tab_is_its_own_sections_then_its_tools_cards_under_their_headings(panel, key, expected):
+    held, _made = page_of(panel, key)
+    assert held == expected
 
 
 def test_home_starts_with_its_parts_and_the_layout_in_use(panel, commands):
@@ -141,41 +134,6 @@ def test_home_starts_with_its_parts_and_the_layout_in_use(panel, commands):
                                                      show_layout=recorder(calls, "show_layout")))
     shown.home_start("page")
     assert calls == [("fill", ("page",), {}), ("show_layout", ("windows",), {})]
-
-
-def test_the_apps_page_starts_with_the_drop_zone_and_ends_with_webcam_control(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "apps")
-    assert held[0] == "drop_zone"
-    assert held[1] == ("Get apps", ["Get apps"])
-    assert held[-2][0] == "More ways to get apps"
-    assert "Webcam Control" not in held[-2][1]      # a section, not a row
-    assert held[-1] == "webcam_section"
-    assert made == ["drop_zone", "webcam_section"]
-
-
-def test_updates_and_disk_holds_updates_then_the_disk_and_startup_then_the_safety_nets(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "updates")
-    assert held == [("Updating", ["System Update", "Automatic updates", "Update firmware"]),
-                    ("Apps from their own download sources", ["Checked every day too"]),
-                    "disk_space", ("Disk space", ["Free up disk space"]),
-                    ("Starting the computer", ["Unlock disk automatically", "Restart into BIOS settings"]),
-                    "boot_section",
-                    ("If something went wrong", ["Undo the last update"]),
-                    ("Check that it can't break", ["Test automatic rollback", "Test warning messages"])]
-    assert made == ["disk_space", "boot_section"]
-
-
-def test_look_and_feel_is_its_layout_picker_then_the_groups_of_its_own_module(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "look")
-    assert held == ["layout_picker", ("Colors and wallpaper", ["Accent color and wallpaper"]), "yours group"]
-    assert made == ["layout_picker"]
-
-
-@pytest.mark.parametrize("key", ["network", "sharing"])
-def test_the_network_and_sharing_pages_are_their_own_sections_with_no_tool_rows(panel, monkeypatch, key):
-    held, made = page_of(panel, monkeypatch, key)
-    assert held == [f"{key}_page"]
-    assert made == [f"{key}_page"]
 
 
 def test_every_tools_page_is_a_part_of_exactly_one_tab(panel):
@@ -298,110 +256,122 @@ def test_the_arrow_moves_the_tabs_one_width_along_then_back_to_the_start(panel, 
     assert adj.told("set_value") == [(to,)]
 
 
-def test_the_help_page_ends_with_the_terminal_list_and_has_a_row_for_each_guide_topic(panel, monkeypatch):
-    held, made = page_of(panel, monkeypatch, "help")
-    assert held[-1] == "terminal_list"
-    assert made == ["terminal_list"]
-    assert [title for title in guide_rows(held)][:len(guide.TOPICS)] == [topic[1] for topic in guide.TOPICS]
-
-
-def guide_rows(held):
-    return [row for item in held if isinstance(item, tuple) and item[0] == "How to do things" for row in item[1]
-            if row != "EvenKeelOS guide"]
-
-
 def show_network(panel, nets, default, services=None, let_in=None):
-    """A window showing the network state; returns it with the rows it had before."""
-    old_rows = [Widget(), Widget()]
+    """A window showing the network state, its cards as they are made."""
     labels = {name: Widget() for name in ("net_title", "net_sub", "net_banner", "net_fix", "net_list", "let_in")}
-    shown = window(panel, net_rows=old_rows, net_switches={"ssh": Widget(), "ipp": Widget()}, home=Widget(),
-                   **labels)
-    shown.on_place = lambda *_args: None
+    shown = window(panel, net_rows=[], net_switches={"ssh": Widget(), "ipp": Widget()}, home=Widget(), **labels)
     shown.save_place = recorder(calls := [], "save_place")
     shown.calls = calls
     shown.show_network(nets, default, services, let_in)
-    return shown, old_rows
+    return shown
 
 
-def test_a_connected_home_network_is_shown_with_its_words_colour_and_row(panel):
+def words_of(card):
+    return card.name.kwargs["label"], card.line.told("set_label")[-1][0] if card.line.told("set_label") else \
+        card.line.kwargs["label"]
+
+
+def choices_on(card):
+    """The names of a card's choice buttons, and which is picked."""
+    (row,) = [w for (w,) in card.told("append") if "ek-seg" in w.kwargs.get("css_classes", [])]
+    buttons = [b for (b,) in row.told("append")]
+    return [b.kwargs["label"] for b in buttons], [b.kwargs["active"] for b in buttons].index(True) if any(
+        b.kwargs["active"] for b in buttons) else None, buttons
+
+
+def test_a_connected_home_network_is_shown_with_its_words_colour_and_card(panel):
     cafe = network("Cafe", zone=net.HOME)
-    shown, old_rows = show_network(panel, [cafe], net.PUBLIC, let_in=["entry"])
+    shown = show_network(panel, [cafe], net.PUBLIC, let_in=["entry"])
     assert shown.net_title.told("set_label") == [("Cafe is your home network",)]
     assert shown.net_sub.told("set_label") == [(
         "Phones, file sharing and apps you run can reach this computer. System services stay closed unless switched "
         "on below.",)]
-    assert shown.net_banner.told("remove_css_class") == [("ek-warn",), ("ek-home",), ("ek-public",)]
-    assert shown.net_banner.told("add_css_class") == [("ek-home",)]
+    assert shown.net_banner.told("colour") == [("ek-home",)]
     assert shown.net_fix.told("set_visible") == [(False,)]
-    assert shown.net_list.told("remove") == [(row,) for row in old_rows]
+    assert shown.net_list.told("remove_all") == [()]
+    (card,) = shown.net_rows
+    assert shown.net_list.told("append") == [(card,)]
+    assert "ek-picked" in card.kwargs["css_classes"]        # the one connected now
     assert shown.let_in.told("show") == [(["entry"], net.HOME)]
     assert shown.home.told("show_network") == [(net.HOME, "Cafe")]
     assert shown.net_updating is False
 
 
 def test_home_hears_of_no_network_when_none_is_connected(panel):
-    shown, _old = show_network(panel, [network("Away", zone=net.HOME, device="")], net.PUBLIC)
+    shown = show_network(panel, [network("Away", zone=net.HOME, device="")], net.PUBLIC)
     assert shown.home.told("show_network") == [(None, "")]
+    assert "ek-picked" not in shown.net_rows[0].kwargs["css_classes"]
 
 
 def test_a_default_that_is_not_public_warns_and_shows_the_fix_button(panel):
-    shown, _old = show_network(panel, [network(zone=net.HOME)], net.HOME)
-    assert shown.net_banner.told("add_css_class") == [("ek-home",), ("ek-warn",)]
+    shown = show_network(panel, [network(zone=net.HOME)], net.HOME)
+    assert shown.net_banner.told("colour") == [("ek-home", "ek-warn")]
     assert shown.net_fix.told("set_visible") == [(True,)]
     assert shown.net_sub.told("set_label") == [(
         "New networks on this computer aren't a Public place yet. Fix sets that.",)]
 
 
 def test_a_firewall_that_does_not_answer_is_said_and_has_no_fix_button(panel):
-    shown, _old = show_network(panel, [], None)
+    shown = show_network(panel, [], None)
     assert shown.net_title.told("set_label") == [("The firewall isn't answering",)]
     assert shown.net_fix.told("set_visible") == [(False,)]
-    assert shown.net_banner.told("add_css_class") == [("ek-warn",)]
+    assert shown.net_banner.told("colour") == [("ek-warn",)]
     assert shown.let_in.told("show") == [(None, None)]
 
 
-def test_no_saved_network_gives_a_row_that_says_so(panel):
-    shown, _old = show_network(panel, [], net.PUBLIC)
-    (row,) = shown.net_rows
-    assert row.kwargs == {"title": "No saved networks yet"}
-    assert shown.net_list.told("add") == [(row,)]
+def test_no_saved_network_gives_a_card_that_says_so(panel):
+    shown = show_network(panel, [], net.PUBLIC)
+    (card,) = shown.net_rows
+    assert words_of(card) == ("No saved networks yet", "")
+    assert shown.net_list.told("append") == [(card,)]
 
 
-def test_a_password_network_gets_a_drop_down_with_its_place_picked(panel):
+def test_a_password_network_gets_its_three_places_with_its_own_picked(panel):
     wired = network("Cable", kind=net.WIRED, device="eth0", zone=net.WORK)
-    shown, _old = show_network(panel, [wired], net.PUBLIC)
-    (row,) = shown.net_rows
-    assert row.kwargs["title"] == "Cable"
-    assert row.kwargs["subtitle"] == "Wired, connected now. Applies to every cable you plug in, not only this one"
-    assert row.kwargs["model"].args == (["Home", "Work", "Public place"],)
-    assert row.told("set_selected") == [(1,)]
-    assert row.handlers == [("notify::selected", shown.on_place, (wired,))]
+    shown = show_network(panel, [wired], net.PUBLIC)
+    (card,) = shown.net_rows
+    assert words_of(card) == ("Cable", "Wired, connected now. Applies to every cable you plug in, not only this one")
+    assert card.body.told("append")[0][0].kwargs["icon_name"] == "network-wired-symbolic"
+    names, picked, buttons = choices_on(card)
+    assert (names, picked) == (["Home", "Work", "Public place"], 1)
+    assert [b.told("add_css_class") for b in buttons] == [[("ek-evenkeel-home",)], [("ek-evenkeel-work",)],
+                                                          [("ek-evenkeel-public",)]]
+    (_signal, toggled, _extra) = buttons[0].handlers[0]
+    buttons[0].get_active = lambda: True
+    toggled(buttons[0])
+    assert shown.calls == [("save_place", (wired, net.HOME), {})]
 
 
-def test_a_zone_that_is_no_place_gets_its_own_entry_picked_last(panel):
-    shown, _old = show_network(panel, [network(zone="trusted")], net.PUBLIC)
-    (row,) = shown.net_rows
-    assert row.kwargs["model"].args == (["Home", "Work", "Public place", "Other (trusted)"],)
-    assert row.told("set_selected") == [(len(net.PLACES),)]
+def test_picking_a_place_while_showing_what_was_read_saves_nothing(panel):
+    shown = show_network(panel, [network(zone=net.WORK)], net.PUBLIC)
+    shown.net_updating = True
+    shown.on_place(0, network())
+    assert shown.calls == []
 
 
-def test_open_wifi_in_a_public_place_has_a_label_and_no_button(panel):
+def test_a_zone_that_is_no_place_has_none_of_the_three_picked_and_says_its_name(panel):
+    shown = show_network(panel, [network(zone="trusted")], net.PUBLIC)
+    (card,) = shown.net_rows
+    names, picked, _buttons = choices_on(card)
+    assert (names, picked) == (["Home", "Work", "Public place"], None)
+    assert words_of(card)[1] == "Wi-Fi, connected now. Other (trusted)"
+
+
+def test_open_wifi_in_a_public_place_has_no_choice_and_no_button(panel):
     open_wifi = network("Open", secured=False, zone="")
-    shown, _old = show_network(panel, [open_wifi], net.PUBLIC)
-    (row,) = shown.net_rows
-    assert row.kwargs == {"title": "Open", "use_markup": False,
-                          "subtitle": "Wi-Fi, connected now. Open Wi-Fi is always a Public place."}
-    (label,) = [args[0] for args in row.told("add_suffix")]
-    assert label.kwargs["label"] == "Public place"
+    shown = show_network(panel, [open_wifi], net.PUBLIC)
+    (card,) = shown.net_rows
+    assert words_of(card) == ("Open", "Wi-Fi, connected now. Open Wi-Fi is always a Public place.")
+    assert card.extra is None
 
 
 def test_open_wifi_set_to_another_place_has_a_button_that_makes_it_public(panel):
     open_wifi = network("Open", secured=False, zone=net.HOME)
-    shown, _old = show_network(panel, [open_wifi], net.PUBLIC)
-    (row,) = shown.net_rows
-    assert row.kwargs["subtitle"] == (
+    shown = show_network(panel, [open_wifi], net.PUBLIC)
+    (card,) = shown.net_rows
+    assert words_of(card)[1] == (
         "Wi-Fi, connected now. Open Wi-Fi, but set to Home. Anyone can make a network with its name.")
-    (button,) = [args[0] for args in row.told("add_suffix")]
+    (button,) = [b for (b,) in card.extra.told("append")]
     assert button.kwargs["label"] == "Make it a Public place"
     (_signal, handler, _extra) = button.handlers[0]
     handler(button)
@@ -412,40 +382,9 @@ def test_open_wifi_set_to_another_place_has_a_button_that_makes_it_public(panel)
     (None, False, False, False), (set(), True, False, False), ({"ssh"}, True, True, False),
     ({"ssh", "ipp"}, True, True, True)])
 def test_the_firewall_switches_follow_the_services_that_run(panel, services, sensitive, ssh_on, ipp_on):
-    shown, _old = show_network(panel, [], net.PUBLIC, services)
+    shown = show_network(panel, [], net.PUBLIC, services)
     assert [(name, row.told("set_sensitive"), row.told("set_active")) for name, row in shown.net_switches.items()] == [
         ("ssh", [(sensitive,)], [(ssh_on,)]), ("ipp", [(sensitive,)], [(ipp_on,)])]
-
-
-class Program:
-    """Gio.Subprocess: starting one is noted, and how it ends is what the test set."""
-
-    def __init__(self, out="", exited=True, rc=0, finish_error=False, start_error=False):
-        self.out, self.exited, self.rc, self.finish_error, self.start_error = out, exited, rc, finish_error, start_error
-        self.started, self.text, self.callback = [], None, None
-
-    def new(self, argv, flags):
-        self.started.append((argv, flags))
-        if self.start_error:
-            raise ToolkitError
-        return self
-
-    def communicate_utf8_async(self, text, _cancel, callback):
-        self.text, self.callback = text, callback
-
-    def communicate_utf8_finish(self, _result):
-        if self.finish_error:
-            raise ToolkitError
-        return True, self.out, ""
-
-    def get_if_exited(self):
-        return self.exited
-
-    def get_exit_status(self):
-        return self.rc
-
-    def finish(self):
-        self.callback(self, "result")
 
 
 def reply_window(panel, monkeypatch, program):
@@ -503,10 +442,9 @@ def switched(panel, monkeypatch, program, on):
     """The SSH switch on the Network safety page, turned on or off, with the helper answering as program does."""
     shown = reply_window(panel, monkeypatch, program)
     shown.net_updating = False
-    row = Widget()
-    row.get_active = lambda: on
-    row.get_title = lambda: "SSH"
-    shown.on_net_switch(row, None, "ssh")
+    switch = Widget()
+    switch.get_active = lambda: on
+    shown.on_net_switch(switch, None, "ssh", "SSH")
     program.finish()
     return shown
 
@@ -562,254 +500,6 @@ def test_after_any_runs_however_the_helper_ended_and_before_the_refresh(panel, m
 
 # Boot options: picked with the switches or typed, saved together with Apply
 
-PSR = ("i915.enable_psr=0",)
-ABM = "amdgpu.abmlevel=0"
-
-
-def boot_window(panel, monkeypatch, added=()):
-    """The Disk page's Boot options section, made on the noting toolkit, with Wheelhouse having added `added`."""
-    monkeypatch.setattr(panel.bootopts, "added", lambda: list(added))
-    shown = window(panel)
-    shown.boot_section(Widget())
-    shown.calls = []
-    shown.toast = recorder(shown.calls, "toast")
-    shown.helper_reply = recorder(shown.calls, "helper_reply")
-    return shown
-
-
-def switch_for(shown, settings):
-    return next(row for row, s, _about in shown.boot_switches if s == settings)
-
-
-def flip(shown, settings, on):
-    shown.on_boot_switch(types.SimpleNamespace(get_active=lambda: on), None, settings)
-
-
-def test_the_section_starts_checking_with_every_switch_greyed_out_and_nothing_to_apply(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    assert shown.boot_status.kwargs == {"title": "Checking…"}
-    assert shown.boot_pending.kwargs["visible"] is False
-    assert [b.kwargs["label"] for (b,) in shown.boot_pending.told("add_suffix")] == ["Cancel", "Apply"]
-    assert len(shown.boot_switches) == len(panel.bootopts.COMMON)
-    assert all(row.kwargs["sensitive"] is False for row, _s, _a in shown.boot_switches)
-    assert shown.boot_spinner.kwargs == {"visible": False}
-
-
-def test_what_is_read_sets_the_switches_and_says_what_is_in_use_and_what_is_next(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet", *PSR], ["quiet"])
-    row = switch_for(shown, PSR)
-    assert row.told("set_active")[-1] == (True,)
-    assert row.told("set_subtitle")[-1][0].startswith("On after you restart. Turns off Panel Self Refresh.")
-    assert shown.boot_status.told("set_title")[-1] == ("Done. Your change starts when you restart.",)
-    assert shown.boot_button.told("set_visible")[-1] == (True,)
-    assert shown.boot_pending.told("set_visible")[-1] == (False,)
-    assert shown.calls == []
-
-
-def test_flipping_a_switch_only_picks_it_until_apply(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet"], ["quiet"])
-    flip(shown, PSR, True)
-    assert shown.boot_want == list(PSR)
-    assert shown.boot_pending.told("set_visible")[-1] == (True,)
-    assert shown.calls == []        # nothing saved, no password asked
-    shown.show_boot(["quiet"], ["quiet"])       # a refresh keeps what's picked
-    assert shown.boot_want == list(PSR)
-    flip(shown, PSR, False)         # back as it was: nothing to apply
-    assert shown.boot_pending.told("set_visible")[-1] == (False,)
-
-
-def test_cancel_puts_back_what_is_saved(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet"], ["quiet"])
-    flip(shown, PSR, True)
-    shown.on_boot_cancel()
-    assert shown.boot_want == []
-    assert shown.boot_pending.told("set_visible")[-1] == (False,)
-
-
-def test_apply_saves_what_is_picked_and_shows_it_saving_with_nothing_else_to_click(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet"], ["quiet"])
-    flip(shown, PSR, True)
-    shown.on_boot_apply()
-    ((name, (argv, done), kwargs),) = shown.calls
-    assert (name, argv, done) == ("helper_reply", panel.BOOT_OPTIONS + ["set", *PSR], None)    # it says how it went
-    assert kwargs == {"after_any": shown.boot_done}
-    assert shown.boot_status.told("set_title")[-1] == ("Saving your change. This takes about a minute.",)
-    assert shown.boot_status.told("set_subtitle")[-1] == ("Don't restart until it says it's done.",)
-    assert shown.boot_spinner.told("set_visible")[-1] == (True,)
-    assert shown.boot_button.told("set_visible")[-1] == (False,)
-    assert switch_for(shown, PSR).told("set_sensitive")[-1] == (False,)
-    assert shown.boot_pending.told("set_visible")[-1] == (False,)
-    titles = len(shown.boot_status.told("set_title"))
-    shown.show_boot(["quiet"], ["quiet"])       # a refresh while saving leaves the progress up
-    assert len(shown.boot_status.told("set_title")) == titles
-
-
-def test_when_saving_ends_well_it_says_done_and_offers_the_restart(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet"], ["quiet"])
-    flip(shown, PSR, True)
-    shown.on_boot_apply()
-    shown.last_reply = (0, "Done. Your change starts when you restart.")
-    shown.boot_done()
-    shown.show_boot(["quiet", *PSR], ["quiet"])
-    assert (shown.boot_busy, shown.boot_dirty, shown.boot_failed) == (False, False, "")
-    assert shown.boot_status.told("set_title")[-1] == ("Done. Your change starts when you restart.",)
-    assert shown.boot_button.told("set_visible")[-1] == (True,)
-    assert shown.boot_spinner.told("set_visible")[-1] == (False,)
-
-
-def test_when_saving_fails_it_says_why_until_the_next_pick(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet"], ["quiet"])
-    flip(shown, PSR, True)
-    shown.on_boot_apply()
-    shown.last_reply = (1, "The boot options didn't change: busy")
-    shown.boot_done()
-    shown.show_boot(["quiet"], ["quiet"])
-    assert shown.boot_status.told("set_title")[-1] == ("It didn't work",)
-    assert shown.boot_status.told("set_subtitle")[-1] == (
-        "The boot options didn't change: busy The switches show what the next start uses.",)
-    assert shown.boot_want == []
-    flip(shown, PSR, True)
-    assert shown.boot_failed == ""
-
-
-SG, ABM_FIX = ("amdgpu.sg_display=0",), ("amdgpu.abmlevel=0",)
-
-
-def test_flipping_a_switch_off_and_on_again_leaves_nothing_to_apply(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet", *SG, *ABM_FIX], ["quiet", *SG, *ABM_FIX])
-    flip(shown, SG, False)
-    flip(shown, SG, True)       # now listed after the other one: the order doesn't count
-    assert shown.boot_pending.told("set_visible")[-1] == (False,)
-
-
-def saving_window(panel, monkeypatch, program):
-    """The section with its real helper_reply, a change picked and Apply clicked; program is the helper."""
-    shown = boot_window(panel, monkeypatch)
-    monkeypatch.setattr(panel.Gio, "Subprocess", types.SimpleNamespace(new=program.new))
-    monkeypatch.setattr(panel.GLib, "timeout_add_seconds", lambda *args: None)
-    del shown.helper_reply
-    shown.refresh = lambda: None
-    shown.show_boot(["quiet"], ["quiet"])
-    flip(shown, PSR, True)
-    shown.on_boot_apply()
-    return shown
-
-
-@pytest.mark.parametrize("said", ["Done. Your change starts when you restart.",
-                                  "Saved. The computer already uses these settings, so no restart is needed."])
-def test_the_helper_says_how_saving_went_and_the_row_checks_again_before_saying_more(panel, monkeypatch, said):
-    program = Program(out=f"{said}\n")
-    shown = saving_window(panel, monkeypatch, program)
-    program.finish()
-    assert shown.calls == [("toast", (said,), {})]
-    assert (shown.boot_busy, shown.boot_dirty, shown.boot_failed) == (False, False, "")
-    assert shown.boot_status.told("set_title")[-1] == ("Checking…",)
-    assert shown.boot_spinner.told("set_visible")[-1] == (False,)
-
-
-@pytest.mark.parametrize("rc", [126, 127])
-def test_a_password_not_given_keeps_the_picks_to_apply_again_and_is_no_failure(panel, monkeypatch, rc):
-    program = Program(rc=rc)
-    shown = saving_window(panel, monkeypatch, program)
-    program.finish()
-    assert (shown.boot_dirty, shown.boot_failed, shown.boot_want) == (True, "", list(PSR))
-    shown.show_boot(["quiet"], ["quiet"])
-    assert shown.boot_pending.told("set_visible")[-1] == (True,)
-    assert shown.boot_status.told("set_title")[-1] == ("No boot options added",)
-
-
-def test_a_failure_shows_until_the_next_start_changes_or_cancel(panel, monkeypatch):
-    program = Program(rc=1, out="The boot options didn't change: busy\n")
-    shown = saving_window(panel, monkeypatch, program)
-    program.finish()
-    shown.show_boot(["quiet"], ["quiet"])
-    assert shown.boot_status.told("set_title")[-1] == ("It didn't work",)
-    shown.show_boot(["quiet", *PSR], ["quiet"])
-    assert shown.boot_failed == ""
-    shown.boot_failed = "still"
-    shown.on_boot_cancel()
-    assert shown.boot_failed == ""
-
-
-def test_a_typed_setting_the_computer_already_starts_with_is_not_picked(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet", "rhgb"], ["quiet", "rhgb"])
-    shown.on_boot_add(typed("rhgb"))
-    assert shown.calls == [("toast", ("The computer already starts with rhgb.",), {})]
-    assert shown.boot_want == []
-
-
-def test_restart_now_restarts_the_way_the_top_bar_does(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    restarted = []
-    monkeypatch.setattr(panel, "restart_now", lambda: restarted.append(True))
-    shown.on_boot_button(None)
-    assert restarted == [True]
-
-
-def typed(text):
-    entry = Widget()
-    entry.get_text = lambda: text
-    return entry
-
-
-def test_a_typed_setting_is_picked_like_a_switch_and_its_trash_button_unpicks_it(panel, monkeypatch):
-    own = "nvidia_drm.fbdev=1"
-    trash = []
-    monkeypatch.setattr(panel, "icon_button", lambda *args, **kwargs: trash.append((args, kwargs)) or Widget())
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet"], ["quiet"])
-    entry = typed(own)
-    shown.on_boot_add(entry)
-    assert shown.boot_want == [own]
-    assert entry.told("set_text") == [("",)]
-    (row,) = shown.boot_rows
-    assert row.kwargs["title"] == own
-    (icon, _tip, label, take_out), kwargs = trash[-1]
-    assert (icon, label, kwargs) == ("user-trash-symbolic", f"Take out {own}", {"sensitive": True})
-    take_out()
-    assert shown.boot_want == []
-    assert shown.boot_rows == []
-    assert shown.calls == []
-
-
-@pytest.mark.parametrize(("text", "said"), [("", "Type a setting first."),
-                                            ("init=/bin/sh", "init runs a program with full control while the "
-                                                             "computer starts, so it can't be added here.")])
-def test_a_typed_setting_that_cannot_be_added_says_why(panel, monkeypatch, text, said):
-    shown = boot_window(panel, monkeypatch)
-    shown.on_boot_add(typed(text))
-    assert shown.calls == [("toast", (said,), {})]
-
-
-def test_typing_while_saving_does_nothing(panel, monkeypatch):
-    shown = boot_window(panel, monkeypatch)
-    shown.boot_busy = True
-    shown.on_boot_add(typed(ABM))
-    assert (shown.calls, shown.boot_want) == ([], [])
-
-
-@pytest.mark.parametrize(("answer", "picked"), [("add", ["nomodeset"]), ("cancel", [])])
-def test_a_risky_setting_is_picked_only_after_add_anyway(panel, monkeypatch, answer, picked):
-    shown = boot_window(panel, monkeypatch)
-    shown.show_boot(["quiet"], ["quiet"])
-    dialogs = []
-    monkeypatch.setattr(panel.Adw, "AlertDialog", lambda **kwargs: dialogs.append(Widget(**kwargs)) or dialogs[-1])
-    shown.on_boot_add(typed("nomodeset"))
-    (dialog,) = dialogs
-    assert dialog.kwargs["heading"] == "This setting is risky"
-    _signal, answered, _extra = dialog.handlers[0]
-    answered(dialog, answer)
-    assert shown.boot_want == picked
-
-
 INIT_STEPS = [("new", "Stack"), ("new", "SearchEntry"), ("new", "Banner"), *[("call", "add_breakpoint")] * 3,
               ("call", "connect:close-request"), ("call", "refresh")]
 
@@ -820,8 +510,9 @@ def opened_window(panel, monkeypatch, commands, threads=None):
     monkeypatch.setattr(panel, "Dialogs", Widget)
     monkeypatch.setattr(panel, "threading", types.SimpleNamespace(Thread=lambda target, daemon: (
         threads.append(target) if threads is not None else None) or JOURNAL.append(("call", "refresh")) or Widget()))
-    monkeypatch.setattr(panel, "yours", types.SimpleNamespace(
-        Yours=lambda _window: types.SimpleNamespace(groups=lambda: [Widget()])))
+    monkeypatch.setattr(panel, "yours", types.SimpleNamespace(Yours=lambda _window: types.SimpleNamespace(
+        pages=[(Widget(), "A line"), (Widget(), "A line"), (Widget(), "")],
+        dark_tile=lambda _opened: Widget(), slides_tile=lambda _opened: Widget(), fonts_tile=lambda _opened: Widget())))
     return panel.Window("the app", types.SimpleNamespace())
 
 
@@ -829,7 +520,7 @@ def test_the_window_builds_its_pages_tabs_and_handlers_in_order(panel, monkeypat
     threads = []
     opened = opened_window(panel, monkeypatch, commands, threads)
     assert opened.kwargs == {"application": "the app", "title": "EvenKeelOS Wheelhouse", "default_width": 1040,
-                             "default_height": 760}
+                             "default_height": 760, "width_request": 360, "height_request": 360}
     (signal, handler), = opened.text_size.told("connect")
     assert signal == "changed::text-scaling-factor"
     fitted = []
@@ -838,7 +529,8 @@ def test_the_window_builds_its_pages_tabs_and_handlers_in_order(panel, monkeypat
     assert fitted == [True]
     tab_keys = [key for key, _name, _icon, _parts in panel.TABS]
     assert [args[1] for args in opened.stack.told("add_named")] == (
-        tab_keys + ["search", "tool", "guide"] + [f"guide-{topic[0]}" for topic in guide.TOPICS])
+        tab_keys + ["search", "tool", "guide"] + [f"guide-{topic[0]}" for topic in guide.TOPICS] +
+        ["boot", "ports", "webcam", "dark", "slides", "fonts", "terminal"])
     assert list(opened.tabs) == tab_keys
     for key, tab in opened.tabs.items():
         assert tab.handlers == [("clicked", opened.on_tab, (key,))]
@@ -878,17 +570,15 @@ def test_the_top_bar_holds_the_back_arrow_the_name_the_search_box_and_the_tabs(p
 # Webcam Control's switch, on the Apps page
 
 def webcam_window(panel):
-    """The Apps page's Webcam Control section, made on the noting toolkit."""
-    shown = window(panel)
-    page = Widget()
-    shown.webcam_section(page)
-    return shown, page
+    """Webcam Control's section, made on the noting toolkit."""
+    shown = window(panel, webcam_card=Widget())
+    shown.webcam_section()
+    return shown, shown.webcam_group
 
 
 def test_the_webcam_section_is_a_switch_that_starts_greyed_out_with_both_installs_hidden(panel):
-    shown, page = webcam_window(panel)
-    (group,) = [g for (g,) in page.told("add")]
-    assert group.kwargs == {"title": "Meetings in the browser"}
+    shown, group = webcam_window(panel)
+    assert group.kwargs == {}
     assert group.told("add") == [(shown.webcam_switch,)]
     assert shown.webcam_switch.kwargs == {"title": "Webcam Control", "sensitive": False, "use_markup": False}
     assert shown.webcam_switch.told("add_suffix") == [(b,) for b in shown.webcam_installs]
@@ -917,6 +607,7 @@ def test_the_switch_shows_what_is_read(panel, state, browsers, brave_shown):
     assert shown.webcam_switch.told("set_sensitive") == [(True,)]
     assert shown.webcam_switch.told("set_active") == [(state == "on",)]
     assert shown.webcam_switch.told("set_subtitle") == [(panel.panel_words.webcam_line(state, browsers),)]
+    assert shown.webcam_card.told("set_subtitle") == shown.webcam_switch.told("set_subtitle")
     assert [b.told("set_visible") for b in shown.webcam_installs] == [[(brave_shown,)]] * 2
     assert shown.webcam_updating is False
 
@@ -986,15 +677,18 @@ def test_reading_the_state_happens_off_screen_and_is_shown_after(panel, monkeypa
     assert later == [(shown.show_webcam, "mixed", ["com.google.Chrome"])]
 
 
-def test_the_webcam_tool_found_by_search_opens_the_apps_page(panel, monkeypatch):
+def test_the_webcam_tool_found_by_search_opens_its_page(panel, monkeypatch):
     (found,) = [t for t in panel.tool_list() if t.action == "webcam"]
     assert found.matches(["webcam", "brave"])
-    assert activations(panel, monkeypatch, "webcam") == [("show", ("apps",), {})]
+    assert activations(panel, monkeypatch, "webcam") == [("go", ("webcam",), {})]
 
 
 def overview(panel):
     """A window with only what showing the state needs: Home, the disk row and the rows with a state."""
-    return window(panel, subtitles={}, **{name: Widget() for name in ("home", "disk_row", "disk_bar")})
+    shown = window(panel, subtitles={}, **{name: Widget() for name in (
+        "home", "disk_row", "disk_bar", "updates_banner", "setup_row")})
+    shown.disk_row.name, shown.updates_banner.title = Widget(), Widget()
+    return shown
 
 
 def test_the_rows_that_show_the_current_state_are_found_by_their_tools_key_not_their_words(panel):
@@ -1010,7 +704,7 @@ def test_the_rows_that_show_the_current_state_are_found_by_their_tools_key_not_t
 def overview_state(**changes):
     disk = types.SimpleNamespace(free=10 ** 9, used=10 ** 9, total=2 * 10 ** 9)
     return {"staged": None, "paused": None, "on": True, "boot_low": False, "since": "", "disk": disk,
-            "unlock": False, "usual": False, "chrome": False, **changes}
+            "unlock": False, "usual": False, "chrome": False, "setup_done": False, **changes}
 
 
 def test_the_state_read_goes_to_home_and_to_the_disk_row(panel):
@@ -1018,8 +712,19 @@ def test_the_state_read_goes_to_home_and_to_the_disk_row(panel):
     state = overview_state()
     shown.show_state(state)
     assert shown.home.told("show") == [(state,)]
-    assert shown.disk_row.told("set_title") == [("1.0 GB free",)]
+    assert shown.disk_row.name.told("set_label") == [("1.0 GB free",)]
     assert shown.disk_bar.told("set_value") == [(0.5,)]
+    assert shown.updates_banner.title.told("set_label") == [("Automatic updates on",)]
+    assert shown.updates_banner.told("colour") == [()]
+    assert shown.setup_row.told("set_visible") == [(False,)]
+
+
+def test_the_updates_banner_turns_amber_when_updates_need_you_and_setup_shows_once_done(panel):
+    shown = overview(panel)
+    shown.show_state(overview_state(on=False, setup_done=True))
+    assert shown.updates_banner.title.told("set_label") == [("Updates off",)]
+    assert shown.updates_banner.told("colour") == [("ek-warn",)]
+    assert shown.setup_row.told("set_visible") == [(True,)]
 
 
 def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, tmp_path):
@@ -1071,17 +776,17 @@ def test_picking_a_windows_program_opens_a_file_window_for_exe_and_msi_and_runs_
 
 
 
-def test_every_show_me_in_the_guide_that_opens_a_page_names_a_tab(panel):
+def test_every_show_me_in_the_guide_that_opens_a_page_names_a_tab_or_a_page_inside_one(panel):
     pages = {show.split(":", 1)[1] for _key, _title, _icon, _about, articles in guide.TOPICS
              for _heading, steps in articles for _text, show in steps if show.startswith("page:")}
-    assert pages <= set(panel.page_names())
-    assert pages
+    assert pages <= set(panel.page_names()) | set(panel.panel_words.DETAIL_TAB)
+    assert {"boot", "ports"} <= pages
 
 
 def test_home_hears_what_the_sharing_banner_says(panel):
     shown = window(panel, share_rows=[], **{name: Widget() for name in (
-        "home", "share_title", "share_sub", "share_banner", "share_switch", "share_pw", "share_pw_button",
-        "share_list")})
+        "home", "share_title", "share_sub", "share_banner", "share_switch", "share_tile", "share_pw",
+        "share_pw_button", "share_list")})
     shown.show_sharing({"on": True, "passwords": {}, "folders": []}, [], True, False)
     assert shown.home.told("show_sharing") == [("Sharing waits for a Home network",)]
 
@@ -1097,4 +802,116 @@ def test_the_window_style_holds_homes_too(panel, monkeypatch):
     provider = Widget()
     monkeypatch.setattr(panel.Gtk, "CssProvider", lambda: provider)
     panel.open_window(types.SimpleNamespace())
-    assert provider.told("load_from_data") == [(panel.CSS + panel.home_page.CSS,)]
+    assert provider.told("load_from_data") == [(panel.CSS + panel.home_page.CSS + panel.tiles.CSS,)]
+
+
+def test_dont_show_the_guide_again_is_saved_in_the_shared_state_folder(panel, monkeypatch, tmp_path):
+    monkeypatch.setattr(panel.jobs, "STATE", tmp_path / "state")
+    hidden = tmp_path / "state" / "guide-hidden"
+    shown = window(panel, t=types.SimpleNamespace(GUIDE_HIDDEN=hidden))
+    ticked = Widget()
+    ticked.get_active = lambda: True
+    shown.on_guide_hide(ticked)
+    assert hidden.exists()
+
+
+@pytest.mark.parametrize("works", [True, False])
+def test_restart_now_on_home_restarts_the_way_the_top_bar_does_or_says_it_didnt(panel, monkeypatch, works):
+    restarted = []
+    monkeypatch.setattr(panel.boot_page, "restart_now", lambda: restarted.append(True) or works)
+    shown = window(panel, toast=recorder(calls := [], "toast"))
+    shown.on_home_button("restart")
+    assert restarted == [True]
+    assert calls == ([] if works else [("toast", ("The restart didn't start. Use the menu at the top right.",), {})])
+
+
+def sharing_window(panel, folders, passwords=("root",)):
+    """Shared folders showing these folders, its helper calls noted."""
+    shown = window(panel, share_rows=[], **{name: Widget() for name in (
+        "home", "share_title", "share_sub", "share_banner", "share_switch", "share_tile", "share_pw",
+        "share_pw_button", "share_list")})
+    shown.admin_reply = recorder(calls := [], "admin_reply")
+    shown.ask_share_password = recorder(calls, "ask_share_password")
+    shown.calls = calls
+    shown.show_sharing({"on": True, "passwords": dict.fromkeys(passwords, "x"), "folders": folders}, [], True, True)
+    return shown
+
+
+def test_each_shared_folder_is_a_card_with_its_mode_picked_and_a_button_to_stop(panel, monkeypatch, tmp_path):
+    monkeypatch.setattr(panel.GLib, "get_user_name", lambda: "root")
+    here = {"owner": "root", "name": "Here", "path": str(tmp_path), "mode": "rw"}
+    gone = {"owner": "root", "name": "Gone", "path": str(tmp_path / "gone"), "mode": "ro"}
+    shown = sharing_window(panel, [here, gone, {**here, "owner": "someone else"}])
+    first, second = shown.share_rows
+    assert first.line.kwargs["label"] == str(tmp_path)
+    assert second.line.kwargs["label"].endswith(". Folder not found: it was moved or deleted.")
+    names, picked, buttons = choices_on(first)
+    assert (names, picked) == (["Read only", "Read and write"], 1)
+    (trash,) = first.top.told("add_overlay")[0]
+    (_signal, stop, _extra) = trash.handlers[0]
+    stop(trash)
+    buttons[0].get_active = lambda: True
+    (_signal, toggled, _extra) = buttons[0].handlers[0]
+    toggled(buttons[0])
+    shown.share_updating = True
+    toggled(buttons[0])
+    assert shown.calls == [("admin_reply", (["sharing", "remove", str(tmp_path)], "Here isn't shared now."), {}),
+                           ("admin_reply", (["sharing", "mode", str(tmp_path), "ro"], "Here: Read only."), {})]
+
+
+def test_no_folder_shared_gives_a_card_that_says_so(panel, monkeypatch):
+    monkeypatch.setattr(panel.GLib, "get_user_name", lambda: "root")
+    (card,) = sharing_window(panel, []).share_rows
+    assert card.name.kwargs["label"] == "No folders shared yet"
+
+
+@pytest.mark.parametrize(("active", "passwords", "expected"), [
+    (True, ("root",), [("admin_reply", (["sharing", "on"], "Sharing is on."), {})]),
+    (False, ("root",), [("admin_reply", (["sharing", "off"], "Sharing is off."), {})]),
+    (True, (), [("ask_share_password", (True,), {})])])
+def test_the_sharing_switch_turns_sharing_on_or_off_or_asks_for_a_password_first(panel, monkeypatch, active,
+                                                                                  passwords, expected):
+    monkeypatch.setattr(panel.GLib, "get_user_name", lambda: "root")
+    shown = sharing_window(panel, [], passwords)
+    switch = Widget()
+    switch.get_active = lambda: active
+    shown.on_share_switch(switch, None)
+    shown.share_updating = True
+    shown.on_share_switch(switch, None)
+    assert shown.calls == expected
+
+
+def test_a_folder_that_was_moved_or_deleted_has_only_stop_sharing_it(panel, monkeypatch, tmp_path):
+    monkeypatch.setattr(panel.GLib, "get_user_name", lambda: "root")
+    gone = {"owner": "root", "name": "Gone", "path": str(tmp_path / "gone"), "mode": "ro"}
+    shown = sharing_window(panel, [gone])
+    (card,) = shown.share_rows
+    assert card.kwargs["css_classes"] == ["card", "ek-tile", "ek-missing"]
+    assert card.line.kwargs["label"].endswith(". Folder not found: it was moved or deleted.")
+    (stop,) = [b for (b,) in card.extra.told("append")]
+    assert stop.kwargs["label"] == "Stop sharing it"
+    (_signal, clicked, _extra) = stop.handlers[0]
+    clicked(stop)
+    assert shown.calls == [("admin_reply", (["sharing", "remove", str(tmp_path / "gone")], "Gone isn't shared now."),
+                            {})]
+
+
+def in_use_label(button):
+    (inner,) = button.told("set_child")[0]
+    (head,) = inner.told("append")[1]
+    return head.told("append")[1][0]
+
+
+def test_a_layout_picked_now_is_in_use_from_the_next_login(panel, commands):
+    commands.answer(LAYOUT, stdout="current\n")
+    shown = window(panel)
+    shown.on_layout = lambda *_args: None
+    shown.layout_picker()
+    for b in shown.layout_buttons:
+        b.get_active = lambda: True
+        (_signal, toggled, _extra) = b.handlers[0]
+        toggled(b)
+    standard, windows = (in_use_label(b) for b in shown.layout_buttons)
+    assert (standard.kwargs["visible"], windows.kwargs["visible"]) == (True, False)
+    assert standard.told("set_label") == [("In use",)]
+    assert windows.told("set_label") == [("From your next login",)]

@@ -8,12 +8,12 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, GLib, Graphene, Gsk, Gtk  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
+import evenkeel_os_tiles as tiles  # noqa: E402
 from evenkeel_os_ui import N_, _, day_text, human  # noqa: E402
 
-SETUP = "Setup checklist"        # the tool shown as Finish setting up, not as a row
+SETUP = "Setup checklist"        # the tool shown as Finish setting up until setup is done
 SCENE_WIDTH, SCENE_HEIGHT = 944, 360      # the size the scene is drawn for; it fills the hero and is cropped
 HERO_HEIGHT = 360
-PAGE_WIDTH = 960
 DIAL_SIZE = 104
 DIAL_RADIUS = 62 / 75                      # of half the dial, as drawn in the design
 DIAL_LINE = 12 / 75
@@ -55,7 +55,7 @@ CSS = b"""
 .ek-hero.ek-warn .ek-hero-words { background-image: linear-gradient(to right, alpha(#4a2c00, 0.92),
   alpha(#4a2c00, 0.45) 50%, alpha(#4a2c00, 0.1)); }
 .ek-hero.ek-warn .ek-dial image, .ek-hero.ek-warn .ek-chip image { color: #f0b44c; }
-.ek-tile { border-radius: 18px; padding: 14px 18px; }
+.ek-setup { border-radius: 18px; padding: 14px 18px; }
 .ek-mark { min-width: 44px; min-height: 44px; border-radius: 14px; background: alpha(currentColor, 0.08); }
 .ek-card { border-radius: 18px; padding: 18px; }
 .ek-card button.ek-open { padding: 0; background: none; }
@@ -162,17 +162,6 @@ def animations_on():
     return Gtk.Settings.get_default().get_property("gtk-enable-animations")
 
 
-class Page(Gtk.ScrolledWindow):
-    """Home's page: wider than the other tabs' pages, for the three columns of cards."""
-
-    def __init__(self):
-        super().__init__(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
-        self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=22, margin_top=22, margin_bottom=28,
-                           margin_start=24, margin_end=24)
-        self.set_child(Adw.Clamp(child=self.box, maximum_size=PAGE_WIDTH, tightening_threshold=PAGE_WIDTH))
-        self.add = self.box.append        # filled the way the other tabs' pages are
-
-
 class Home:
     """Home's parts; window is Wheelhouse's window (its tools, its tabs, and where the state comes from)."""
 
@@ -255,8 +244,8 @@ class Home:
         return words
 
     def setup_tile(self):
-        tile = self.tile = Gtk.Box(spacing=14, css_classes=["card", "ek-tile"])
-        tile.append(self.mark_icon("checkbox-checked-symbolic"))
+        tile = self.tile = Gtk.Box(spacing=14, css_classes=["card", "ek-setup"])
+        tile.append(tiles.mark("checkbox-checked-symbolic"))
         words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True, valign=Gtk.Align.CENTER)
         words.append(Gtk.Label(label=_("Finish setting up"), xalign=0, wrap=True, css_classes=["heading"]))
         words.append(Gtk.Label(label=_("Codecs, disk unlock, apps and Webcam Control"), xalign=0, wrap=True,
@@ -266,11 +255,6 @@ class Home:
         go.connect("clicked", lambda *_args: self.start_tool(SETUP))
         tile.append(go)
         return tile
-
-    @staticmethod
-    def mark_icon(icon):
-        return Gtk.Image(icon_name=icon, pixel_size=24, halign=Gtk.Align.START, valign=Gtk.Align.CENTER,
-                         css_classes=["ek-mark"])
 
     def card_grid(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -297,7 +281,7 @@ class Home:
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, css_classes=["card", "ek-card"],
                        opacity=0 if animations_on() else 1, margin_bottom=RISE_FROM)
         head = Gtk.Box(spacing=12)
-        head.append(self.mark_icon(icon))
+        head.append(tiles.mark(icon))
         head.append(Gtk.Label(label=name, xalign=0, hexpand=True, wrap=True, max_width_chars=CARD_CHARS,
                               css_classes=["heading"]))
         head.append(Gtk.Image(icon_name="go-next-symbolic"))
@@ -326,7 +310,8 @@ class Home:
         self.window.on_home_button(self.action)
 
     def show(self, s):
-        """Fill in what the state read says: the hero, its chips, and the Updates and Disk cards."""
+        """Fill in what the state read says: the hero, its chips, the Updates and Disk cards, and setup's row."""
+        self.tile.set_visible(not s["setup_done"])
         hero = hero_words(s)
         self.label.set_label(hero.label.upper())
         self.label.set_visible(bool(hero.label))

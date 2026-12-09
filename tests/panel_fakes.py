@@ -84,3 +84,41 @@ def network(name="Cafe", kind=net.WIFI, device="wlan0", zone="", secured=True):
     found = net.Network(f"uuid-{name}", name, kind, device)
     found.zone, found.secured = zone, secured
     return found
+
+
+def window(panel, **attributes):
+    """A Wheelhouse window made without opening anything, with only the attributes the test gives it."""
+    made = object.__new__(panel.Window)
+    made.__dict__.update(attributes)
+    return made
+
+
+class Program:
+    """Gio.Subprocess: starting one is noted, and how it ends is what the test set."""
+
+    def __init__(self, out="", exited=True, rc=0, finish_error=False, start_error=False):
+        self.out, self.exited, self.rc, self.finish_error, self.start_error = out, exited, rc, finish_error, start_error
+        self.started, self.text, self.callback = [], None, None
+
+    def new(self, argv, flags):
+        self.started.append((argv, flags))
+        if self.start_error:
+            raise ToolkitError
+        return self
+
+    def communicate_utf8_async(self, text, _cancel, callback):
+        self.text, self.callback = text, callback
+
+    def communicate_utf8_finish(self, _result):
+        if self.finish_error:
+            raise ToolkitError
+        return True, self.out, ""
+
+    def get_if_exited(self):
+        return self.exited
+
+    def get_exit_status(self):
+        return self.rc
+
+    def finish(self):
+        self.callback(self, "result")

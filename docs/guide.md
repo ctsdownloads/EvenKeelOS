@@ -36,6 +36,7 @@ The start menu, windows, the menu at the end of the bar, notifications, screensh
 1. With the Windows-style layout: click the sailboat button at the bottom left, then Wheelhouse.
 2. With the standard layout: click the logo at the top left, then Wheelhouse.
 3. It opens on Home: how the computer is doing, and a card for each part. Click a card to open it.
+4. Some cards open a page inside their tab. The button at the top of that page goes back to the tab.
 
 ### Change the layout
 
@@ -211,7 +212,7 @@ Wi-Fi, how safe each network is, and Bluetooth.
 
 ### Let an app or game in
 
-1. Open Wheelhouse, Network safety. Under Apps and ports let in, pick the place.
+1. Open Wheelhouse, Network safety, Apps and ports let in, and pick the place.
 2. Click Let an app in, type its name, like Minecraft or Jellyfin, and click it.
 3. Not in the list? Click Open a port and type the number the app's own instructions give.
 4. On a Public place it asks first, because strangers could reach it too. The bin next to it closes it again.
@@ -248,7 +249,7 @@ Automatic updates, undoing an update and firmware.
 
 1. Every day at 4 am, or at the next start, the system, your apps and app boxes update.
 2. A new system version is used from the next restart. Keep working, and restart when it suits you.
-3. To update now: open Wheelhouse, Updates and disk, System Update.
+3. To update now: open Wheelhouse, Updates and disk, and click Update now.
 
 ### Turn automatic updates off or on
 
@@ -351,7 +352,7 @@ Freeing space, the disk password, boot options and BIOS settings.
 
 ### Fix screen flicker or a drive that freezes
 
-1. Open Wheelhouse, Updates and disk. Under Common fixes, turn on the one that matches the problem.
+1. Open Wheelhouse, Updates and disk, Boot options. Under Common fixes, turn on the one that matches the problem.
 2. Click Apply and type your password. Saving takes about a minute: don't restart until it says Done.
 3. When it says Done, click Restart now. The fix starts at the restart.
 4. Didn't help? Turn it off, click Apply, and restart when it says Done.

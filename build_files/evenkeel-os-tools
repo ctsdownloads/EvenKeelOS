@@ -61,14 +61,13 @@ PAUSE = Path(health.PAUSE)
 # "update|test|boot-options|settings-test|settings-failed <time>", written by greenboot (90-evenkeel-os-rolled-back.sh)
 ROLLED_BACK = Path("/var/lib/evenkeel-os/rolled-back")
 ROLLED_BACK_WHY = Path("/var/lib/evenkeel-os/rolled-back-why")   # what the trial check found broken, for this note
-STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "evenkeel-os"
-SETUP_SHOWN = STATE / "setup-shown"      # the setup checklist has opened at login once
-CODECS_ASKED = STATE / "codecs-asked"    # the setup checklist's codecs step was answered
-GUIDE_HIDDEN = STATE / "guide-hidden"     # "Don't show this again" ticked in New to EvenKeelOS?
-ROLLED_BACK_SHOWN = STATE / "rolled-back-shown"     # the automatic rollback note this user has seen
+SETUP_SHOWN = jobs.STATE / "setup-shown"      # the setup checklist has opened at login once
+CODECS_ASKED = jobs.STATE / "codecs-asked"    # the setup checklist's codecs step was answered
+GUIDE_HIDDEN = jobs.STATE / "guide-hidden"     # "Don't show this again" ticked in New to EvenKeelOS?
+ROLLED_BACK_SHOWN = jobs.STATE / "rolled-back-shown"     # the automatic rollback note this user has seen
 # "repair|test <time> <saved time>", then the paths put back; written by evenkeel-os-settings in greenboot's red.d
 SETTINGS_REPAIRED = Path("/var/lib/evenkeel-os/settings-repaired")
-SETTINGS_SHOWN = STATE / "settings-repaired-shown"   # the settings repair note this user has seen
+SETTINGS_SHOWN = jobs.STATE / "settings-repaired-shown"   # the settings repair note this user has seen
 FWUPD_NOTHING_TO_DO = 2
 FWUPD_REFRESH = ["fwupdmgr", "refresh", "--force", "--no-remote-check", "--no-metadata-check", "--no-unreported-check"]
 LISTED_PATHS = 10
@@ -773,7 +772,7 @@ def codecs_step(w):
              "window explains the choices.\n\nRecommended: Next. Or Skip: they're in Wheelhouse, Apps, Media "
              "codecs, any time."), ok=_("Next"), cancel=_("Skip"), title=w) != "ok":
         return
-    STATE.mkdir(parents=True, exist_ok=True)
+    jobs.STATE.mkdir(parents=True, exist_ok=True)
     CODECS_ASKED.touch()
     # --no-restart: the codecs window doesn't offer its own restart; the checklist offers it at its end.
     subprocess.run(["/usr/bin/evenkeel-os-codecs", "gui", "--no-restart"], check=False)
@@ -862,7 +861,7 @@ def setup_checklist(first_login=False):
               "show again: it's in Wheelhouse any time."),
             ok=_("Start"), cancel=_("Later"), extra=_("Don't show again") if first_login else None, title=w)
     if first_login and a in ("ok", "extra"):
-        STATE.mkdir(parents=True, exist_ok=True)
+        jobs.STATE.mkdir(parents=True, exist_ok=True)
         SETUP_SHOWN.touch()
     if a != "ok":
         return 1
@@ -880,6 +879,7 @@ def setup_checklist(first_login=False):
         later.append(_("A system update is also waiting for a restart."))
     if disk_now:
         later.append(_("From your next restart, the disk unlocks by itself."))
+    jobs.setup_done()
     text = _("Setup is done.") + " " + " ".join(later) + ("\n\n" if later else "") + \
         _("It's in Wheelhouse if you want it again.")
     if waiting:
@@ -1123,7 +1123,7 @@ def settings_note():
                      "apps aren't touched.\n\nPut back: {what}.\n\nIf it happens again, tell your helper. Save "
                      "problem details in Wheelhouse makes a file to send them.",
                      len(paths)).format(n=len(paths), saved=saved, what=what), "warning", title=w)
-    STATE.mkdir(parents=True, exist_ok=True)
+    jobs.STATE.mkdir(parents=True, exist_ok=True)
     SETTINGS_SHOWN.write_text(stamp)
     return 0
 
@@ -1199,7 +1199,7 @@ def rolled_back_note():
         say(why + (f"\n\n{pause}" if pause else "") +
             "\n\n" + _("If it happens again, tell your helper. Save problem details in Wheelhouse makes a file to "
                        "send them."), "warning", title=w)
-    STATE.mkdir(parents=True, exist_ok=True)
+    jobs.STATE.mkdir(parents=True, exist_ok=True)
     ROLLED_BACK_SHOWN.write_text(stamp)
     return 0
 

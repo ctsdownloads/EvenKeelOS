@@ -19,13 +19,20 @@ The seven tabs, left to right:
 |-----|---------------|
 | Home | How the computer is doing, Finish setting up, a card for each part, and Quick fixes (below, Home) |
 | Apps | Getting, adding and removing apps, codecs, a VPN, Webcam Control and Zoom |
-| Updates and disk | Updates, then Disk and startup with Boot options, then Safety nets (below, each under its own heading) |
+| Updates and disk | Updates, then Disk and startup, then Advanced, with Boot options (below, each under its own heading) |
 | Network safety | Home, Work or Public place for each network, and what each lets in |
 | Shared folders | Folders other computers on a Home network can open |
 | Look and feel | Desktop layout, colors, light and dark, the wallpaper slideshow, and fonts and text size |
 | Help | The EvenKeelOS guide, problem details and every tool's command |
 
-Wheelhouse opens on Home. The tab of the page shown is lit; the guide's pages light Help, and search results light
+Every tab starts with a colored banner (its icon, the part of the ship it is, its title and a line about it), then its
+tools as cards under their headings, three or four in a row. A card's name and line open its tool; a card with a
+switch, like Webcam Control, works from the switch too. In a narrow window the cards go one under another. Some cards
+open a page inside the tab, with a button at the top back to the tab: Boot options (Updates and disk), Apps and ports
+let in (Network safety), Webcam Control (Apps), Light and dark, Wallpaper slideshow and Fonts and text size (Look and
+feel), and Prefer the terminal? (Help).
+
+Wheelhouse opens on Home. The tab of the page shown is lit, also on a page inside it; the guide's pages light Help, and search results light
 none. In a window narrower than about 900 pixels (more with bigger text) the tabs scroll sideways, an arrow at the
 end of the row moves them along (and back to the start from the end), and the top bar shows the wheel without the
 word Wheelhouse, leaving room for the search box.
@@ -44,7 +51,8 @@ The top of Home is a picture of the sea at dawn, with a dial at the right that f
 |------|--------------|
 | Top of Home | Says **All good** and **Your computer is in good shape** with **Update now**, or that a new version is ready with **Restart now**, or that automatic updates are paused until a day with **Resume now**, or that automatic updates are off with **Turn on**. The paused and off warnings show before **The startup partition is nearly full** (with **Details**). A warning turns it amber and puts an exclamation mark in the dial |
 | Chips | Under the title: automatic updates on, paused or off, or a new version ready; how much disk space is free; and whether this computer is on a Home or Work network, in a Public place, on another firewall setting, or not connected. In a narrow window they go one under another; narrower still, the dial goes |
-| Finish setting up | **Continue** opens the setup checklist: codecs, disk unlock, apps and Webcam Control. See [First login](install.md#first-login) |
+| Finish setting up | **Continue** opens the setup checklist: codecs, disk unlock, apps and Webcam Control. It shows until the checklist gets to its end (**Setup is done**); Later or stopping partway keeps it. See [First login](install.md#first-login) |
+| Setup checklist | Under Quick fixes once setup is done, to go through it again |
 | Your computer | Six cards: Updates, Disk (with **Free up space**), Network safety (the place and the network's name), Apps (with **Get apps**), Shared folders (what its tab's banner says) and Look and feel (the desktop layout). A card's name opens its tab. The cards rise in one after another the first time Home shows |
 | Undo the last update | Goes back to the version before the last update |
 | Free up disk space | Removes unused app parts, old update files and container images. Your files aren't touched |
@@ -55,22 +63,26 @@ there from the start.
 
 ### Updates
 
-The first part of the Updates and disk tab.
+The first part of the Updates and disk tab. Its banner says what automatic updates are doing (on, paused, off, or a
+new version ready), amber when they need you, and its **Update now** button runs System Update.
 
 | Item | What it does |
 |------|--------------|
-| System Update | Updates now |
+| Update now | On the banner: System Update, which updates now |
 | Automatic updates | Turns daily updates on or off. On is recommended. Shows On, Paused or Off. After an undo it shows the pause, with **Resume now** |
 | Update firmware | Installs BIOS and device firmware updates. Keep it plugged in. When a Secure Boot security update doesn't fit in the computer's firmware storage, it says how to make room. See below |
+| Undo the last update | Goes back to the version before the last update |
 
 While automatic updates are on, VPNs, codecs and apps added to the system are checked every day too.
 
 ### Apps
 
+Three headings: **Add apps**, **Apps you added** and **Extras**.
+
 | Item | What it does |
 |------|--------------|
-| Drop zone | Drop an .rpm or .deb to install it, or an .exe or .msi to get its Linux version |
-| Get apps | Opens Bazaar |
+| Drop a file here | The first card, with a dashed edge. Drop an .rpm or .deb to install it, or an .exe or .msi to get its Linux version |
+| Get apps | Opens Bazaar. The navy card |
 | Install a package file | Installs an .rpm or .deb. See [Apps](apps.md) |
 | Remove apps | Removes apps you added from package files |
 | Start apps at login | Switches apps on or off at login |
@@ -80,11 +92,11 @@ While automatic updates are on, VPNs, codecs and apps added to the system are ch
 | Get a VPN | Mullvad, Proton, IVPN or NordVPN, kept up to date. See below |
 | Windows programs | Pick an .exe or .msi to get its Linux version |
 | Zoom meetings | If you chose your usual browser for Zoom, this lets you be asked about Chrome again. See [Zoom meetings](zoom.md) |
-| Webcam Control | A switch, off until you turn it on. See [Webcam Control](#webcam-control) below |
+| Webcam Control | A card with a switch, off until you turn it on; the card opens its own page. See [Webcam Control](#webcam-control) below |
 
 ### Webcam Control
 
-**Webcam Control** at the end of Wheelhouse, Apps adds a browser extension to
+**Webcam Control** (Wheelhouse, Apps, Extras, and its own page from that card) adds a browser extension to
 Brave and Chrome (from Flathub) for meetings in the browser: your camera's size,
 frame rate, light, color and framing. It's off until you turn it on, here or in
 the setup checklist, and turning it on or off asks for an administrator
@@ -159,10 +171,10 @@ Never asked:
 | Item | What it does |
 |------|--------------|
 | Banner | Says which network you're on and what it lets in. Its color follows the place: teal for Home, navy for Work, dark amber for a Public place. If the firewall isn't running, or new networks aren't a Public place, it turns amber and says so |
-| Your networks | Lists every saved Wi-Fi and wired network with a **Home** / **Work** / **Public place** picker for each (open Wi-Fi just shows Public place). A change takes effect at once for a connected network, or the next time it connects if that can't be done at once |
-| Log in from another computer (SSH) | Under **Also let in, on Home**. Off to start. On starts the SSH server and lets it in on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password. If the change fails, it says why |
-| Share my printer | Under **Also let in, on Home**. Off to start. On shares printers plugged into this computer and lets them be reached on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password. If the change fails, it says why |
-| Apps and ports let in | Pick a place (it starts on the place of the network you're on) to see what it lets in beyond its own settings. **Let an app in** and **Open a port** add to it, and each entry's bin closes it again. Each change asks for the administrator password |
+| Your networks | A card for every saved Wi-Fi and wired network, the connected one outlined, with **Home**, **Work** and **Public place** buttons (open Wi-Fi just says it is a Public place). The picked one is teal for Home, navy for Work and dark amber for a Public place. A change takes effect at once for a connected network, or the next time it connects if that can't be done at once |
+| Log in from another computer (SSH) | A card with a switch, under **Also let in, on Home**. Off to start. On starts the SSH server and lets it in on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password. If the change fails, it says why |
+| Share my printer | A card with a switch, under **Also let in, on Home**. Off to start. On shares printers plugged into this computer and lets them be reached on Home, never on Work or a Public place. Shows on only when both are true. Asks for the administrator password. If the change fails, it says why |
+| Apps and ports let in | The third card under **Also let in, on Home**; it opens its own page. Pick a place (it starts on the place of the network you're on) to see what it lets in beyond its own settings. **Let an app in** and **Open a port** add to it, and each entry's bin closes it again. Each change asks for the administrator password |
 
 Changing a network's place doesn't ask for a password for an administrator user (Fedora's NetworkManager rule for
 the wheel group). Other users are asked by NetworkManager.
@@ -223,10 +235,10 @@ folder that point outside it don't open.
 | Item | What it does |
 |------|--------------|
 | Banner | Says whether sharing is off, on (**Sharing on NETWORK**, and the name other computers see), waiting (**Sharing waits for a Home network**, on a Work network, a Public place or not connected), or **Nothing is shared yet** (no folder, or no sharing password). It turns amber for **Sharing didn't start**, for sharing over a wired Home network, and for **Shared folders can't start**, when `/etc/samba/smb.conf` was changed on the computer so it no longer includes the shared folders list (the switch can still turn sharing off) |
-| Share folders on Home networks | A switch in the **Sharing** group. Turns sharing on or off. On a Work network or a Public place it shows off and greyed out, with **Off here:** and the network's name: sharing never runs there. If you turned it on, it comes back on by itself on a Home network; change it from a Home network |
-| Sharing password | A row in the **Sharing** group with a **Set** or **Change** button |
-| Add a folder | In the **Folders** group. Pick a folder in your home folder to share |
-| Each shared folder | A row with its name, its place in the home folder, a **Read only** / **Read and write** choice, and a trash button to stop sharing it. A folder that was moved or deleted says **Folder not found** |
+| Share folders on Home networks | A card with a switch, under **Sharing**. Turns sharing on or off. On a Work network or a Public place it shows off and greyed out, with **Off here:** and the network's name: sharing never runs there. If you turned it on, it comes back on by itself on a Home network; change it from a Home network |
+| Sharing password | A card under **Sharing** with a **Set** or **Change** button |
+| Add a folder | The dashed card under **Sharing**. Pick a folder in your home folder to share |
+| Each shared folder | A card under **Folders** with its name, its place in the home folder, **Read only** and **Read and write** buttons, and a trash button to stop sharing it. A folder that was moved or deleted gets an amber edge and a warning icon, says **Folder not found**, and has only **Stop sharing it** |
 
 GNOME's own Settings, Sharing, File Sharing (the Public folder, WebDAV) is a separate thing and is left as it is.
 
@@ -246,12 +258,11 @@ On the Updates and disk tab, after Updates.
 
 | Item | What it does |
 |------|--------------|
-| Disk space | Shows how much is free, with a bar, and updates after Free up disk space |
-| Free up disk space | Removes unused app parts, old update files and container images. Your files aren't touched |
+| Disk space | A wide card: how much is free and how much is used, with a bar, updated after Free up space |
+| Free up space | The disk card's button: Free up disk space, which removes unused app parts, old update files and container images. Your files aren't touched |
 | Unlock disk automatically | Lets the security chip (TPM) unlock an encrypted disk at startup. Shows On or Off |
-| Restart into BIOS settings | Restarts straight into the BIOS screen |
 
-Below that are three more groups: **Boot options**, **Common fixes** and **Your own settings**. See [Boot options](#boot-options).
+Boot options and Restart into BIOS settings are under [Advanced](#advanced). See [Boot options](#boot-options).
 
 ### Boot options
 
@@ -281,7 +292,8 @@ waiting version, so dropping the update drops the change with it.
 A setting the computer already had (like `quiet`) isn't counted as added, so taking out your settings never takes out
 the system's own.
 
-**The page.** **Disk and startup**, after **Starting the computer**, shows three groups:
+**The page.** **Boot options** is a card under **Advanced** on the Updates and disk tab; it opens its own page, with
+**Updates and disk** at the top to go back, and three groups:
 
 | Item | What it does |
 |------|--------------|
@@ -348,9 +360,14 @@ doesn't warn about risky settings. Only Wheelhouse does.
 
 ### Look and feel
 
+The tab shows the two desktop layouts as cards with a little picture of each, then cards for Dark style (with
+**Off**, **Sunset to sunrise** and **Custom times** buttons), Accent color and wallpaper, and Wallpaper slideshow (with
+its switch), then a wide Fonts and text card with **A-** and **A+** for the text size, **Change fonts** and **Back to
+the original**. Dark style, Wallpaper slideshow and Change fonts open their own pages with everything below.
+
 | Item | What it does |
 |------|--------------|
-| Desktop layout | Pick Standard (the top bar) or Windows-style (the bottom bar and start menu, which opens on the desktop at login). It takes effect after you log out and back in |
+| Desktop layout | Pick Standard (the top bar) or Windows-style (the bottom bar and start menu, which opens on the desktop at login); the one in use says **In use**, and one picked now says **From your next login**. It takes effect after you log out and back in |
 | Accent color and wallpaper | Opens Settings, Appearance. Folder icons follow the accent color |
 | Light and dark | **Dark style**: Off, Sunset to sunrise, or Custom times (Dark from, Light from). Sunset and sunrise are worked out each day for your time zone's city, with no location service. It switches only at the change, so if you switch it yourself it stays that way until the next change. Night Light in Settings only warms the colors; this switches the whole style |
 | Wallpaper slideshow | Pick a folder of your pictures (JPEG, PNG or WebP). The wallpaper changes to the next one, in name order, every hour, every day or at each login. Turn **Slideshow** off to keep the picture you have |
@@ -360,18 +377,19 @@ doesn't warn about risky settings. Only Wheelhouse does.
 
 | Item | What it does |
 |------|--------------|
-| EvenKeelOS guide | How to do things, step by step. It opens on a list of topics: **New to EvenKeelOS?**, **The desktop**, **Files**, **Apps**, **Internet and networks**, **Printing**, **Updates and safety**, **Making it yours**, **Disk and startup** and **Getting help**, each also listed on Help. A topic is a page of numbered steps. **Show me** next to a step opens the Wheelhouse page, Settings page or topic it names, and the back arrow at the top left goes back one page at a time, to the guide. The same text is in [EvenKeelOS guide](guide.md). At login, **New to EvenKeelOS?** opens after the setup checklist, until **Don't show this again at login** at its end is ticked, and never after **I already use Linux** in the installer |
+| EvenKeelOS guide | How to do things, step by step. It opens on a list of topics: **New to EvenKeelOS?**, **The desktop**, **Files**, **Apps**, **Internet and networks**, **Printing**, **Updates and safety**, **Making it yours**, **Disk and startup** and **Getting help**, each also a card on Help. A topic is a page of numbered steps. **Show me** next to a step opens the Wheelhouse page, Settings page or topic it names, and the back arrow at the top left goes back one page at a time, to the guide. The same text is in [EvenKeelOS guide](guide.md). At login, **New to EvenKeelOS?** opens after the setup checklist, until **Don't show this again at login** at its end is ticked, and never after **I already use Linux** in the installer |
 | Undo the last update | Goes back to the version before the last update |
 | Save problem details | Saves recent errors to one file to email your helper |
-| Prefer the terminal? | Shows every tool's command, each with a copy button |
+| Prefer the terminal? | A card under **When something goes wrong** that opens a page with every tool's command, each with a copy button |
 
-### Safety nets
+### Advanced
 
-The last part of the Updates and disk tab.
+The last part of the Updates and disk tab, as smaller cards: Boot options (above), Restart into BIOS settings, and
+the two tests.
 
 | Item | What it does |
 |------|--------------|
-| Undo the last update | Goes back to the version before the last update |
+| Restart into BIOS settings | Restarts straight into the BIOS screen |
 | Test automatic rollback | Checks that the computer goes back by itself when a new version doesn't start, and that important settings are put back when they're deleted. See below |
 | Test warning messages | Measures this computer now and shows the readings, then whether the real warning would show; when it would, the warning's text follows, filled in with the readings (without its buttons). **Firmware storage full**: free room in the firmware storage, then a check for updates (as Update firmware does) and whether fwupd holds one back for room, with fwupd's own numbers. **Startup partition nearly full**: `/boot`'s size and free room (counting the room ext4 keeps for root, which updates use) and what this kernel and its startup files take, to one decimal. **Automatic disk unlock stopped working**: whether unlock is on and this start's log shows the disk password was needed. If the firmware gives no number or `/boot` isn't mounted, it says so instead. Nothing changes. Also `evenkeel-os-tools test-messages` |
 
