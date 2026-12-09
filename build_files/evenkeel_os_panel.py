@@ -43,26 +43,20 @@ DISK_SIDE_WIDTH = 300               # Unlock disk automatically, beside the wide
 BOTH_WAYS = GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE
 CARD_LOOKS = ("small", "navy")      # the looks with a style of their own
 WIDE_COLUMNS = 4                    # cards in a row on Apps, and of small cards anywhere
-SCREEN_HEIGHT, BAR_HEIGHT = 120, 12             # the little desktops of the layout picker
-SCREEN_WINDOW = (170, 48)
-START_BUTTON, START_MARGIN = 8, 10
+LAYOUT_PICTURE = "/usr/share/evenkeel-os/layout-{}.png"      # a screenshot of each desktop layout
 WINDOWS_TYPES = (".exe", ".msi")
 CSS = b"""
 .ek-layout { border-radius: 18px; padding: 16px; }
 .ek-layout:checked { box-shadow: inset 0 0 0 2px #12355b; background: none; }
 .ek-in-use { color: @accent_color; font-weight: bold; font-size: 0.9em; }
-.ek-screen { background: #a3b8cf; border-radius: 12px; }
-.ek-screen-bar { background: #1e1e1e; border-radius: 12px 12px 0 0; }
-.ek-screen > .ek-screen-bar:last-child { background: #12355b; border-radius: 0 0 12px 12px; }
-.ek-screen-start { background: #2bb3a3; border-radius: 2px; }
-.ek-screen-window { background: #f4f1ea; border-radius: 6px; }
 .ek-top { background: #12355b; color: #f4f1ea; box-shadow: none; }
 .ek-top .ek-brand image { color: #2bb3a3; }
 .ek-top entry { background: #ffffff; color: #1e1e1e; border-radius: 12px; min-height: 40px; }
 .ek-top button.ek-tab { background: none; color: #c9d4e2; border-radius: 999px; min-height: 40px; padding: 0 14px; }
 .ek-top button.ek-tab:hover { background: alpha(#f4f1ea, 0.12); }
 .ek-top button.ek-tab:checked { background: #f4f1ea; color: #12355b; font-weight: bold; }
-.ek-tabs { padding: 0 12px 10px; }
+.ek-top.ek-search { padding-top: 10px; padding-bottom: 10px; }
+.ek-tabs { padding: 4px 12px 10px; }
 """
 
 TAB = "Wheelhouse tab"        # the translators' context for the tab names (NC_ needs it written out to find it)
@@ -296,7 +290,7 @@ class Window(Adw.ApplicationWindow):
         self.search = Gtk.SearchEntry(placeholder_text=_("Search tools"), hexpand=True)
         self.search.connect("search-changed", self.on_search)
         top = Adw.HeaderBar(title_widget=Adw.Clamp(child=self.search, maximum_size=560, hexpand=True),
-                            css_classes=["ek-top"])
+                            css_classes=["ek-top", "ek-search"])
         top.pack_start(self.back)
         top.pack_start(brand)
         content = Adw.ToolbarView(content=self.stack)
@@ -529,7 +523,7 @@ class Window(Adw.ApplicationWindow):
             b = Gtk.ToggleButton(css_classes=["card", "ek-layout"], active=key == now,
                                  group=self.layout_buttons[0] if self.layout_buttons else None)
             inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            inner.append(self.layout_picture(key))
+            inner.append(tiles.Screenshot(LAYOUT_PICTURE.format(key)))
             head = Gtk.Box(spacing=8)
             head.append(Gtk.Label(label=name, xalign=0, hexpand=True, css_classes=["heading"]))
             in_use = Gtk.Label(label=_("In use"), visible=key == now, css_classes=["ek-in-use"])
@@ -545,25 +539,6 @@ class Window(Adw.ApplicationWindow):
             self.layout_buttons.append(b)
             cards.append(b)
         return tiles.section(_("Desktop layout"), tiles.grid(cards, len(cards)))
-
-    @staticmethod
-    def layout_picture(key):
-        """A little desktop: the top bar along the top, or a bar with a start button along the bottom."""
-        screen = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["ek-screen"],
-                         height_request=SCREEN_HEIGHT)
-        bar = Gtk.Box(css_classes=["ek-screen-bar"], height_request=BAR_HEIGHT)
-        window = Gtk.Box(css_classes=["ek-screen-window"], width_request=SCREEN_WINDOW[0],
-                         height_request=SCREEN_WINDOW[1], halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER,
-                         vexpand=True)
-        if key == "windows":
-            bar.append(Gtk.Box(css_classes=["ek-screen-start"], width_request=START_BUTTON, margin_start=START_MARGIN,
-                               valign=Gtk.Align.CENTER, height_request=START_BUTTON))
-            screen.append(window)
-            screen.append(bar)
-        else:
-            screen.append(bar)
-            screen.append(window)
-        return screen
 
     def help_start(self, page):
         page.add(tiles.Banner("help-about-symbolic", tiles.WHEELHOUSE, _("Help"),

@@ -360,10 +360,11 @@ doesn't warn about risky settings. Only Wheelhouse does.
 
 ### Look and feel
 
-The tab shows the two desktop layouts as cards with a little picture of each, then cards for Dark style (with
-**Off**, **Sunset to sunrise** and **Custom times** buttons), Accent color and wallpaper, and Wallpaper slideshow (with
-its switch), then a wide Fonts and text card with **A-** and **A+** for the text size, **Change fonts** and **Back to
-the original**. Dark style, Wallpaper slideshow and Change fonts open their own pages with everything below.
+The tab shows the two desktop layouts as cards with a screenshot of each (the installer's layout step shows the same
+two), then cards for Dark style (with **Off**, **Sunset to sunrise** and **Custom times** buttons), Accent color and
+wallpaper, and Wallpaper slideshow (with its switch), then a wide Fonts and text card with **A-** and **A+** for the
+text size, **Change fonts** and **Back to the original**. Dark style, Wallpaper slideshow and Change fonts open their
+own pages with everything below.
 
 | Item | What it does |
 |------|--------------|

@@ -69,6 +69,8 @@ for f in sorted(Path("/usr/lib/evenkeel-os").glob("*.py")):
         for name in sorted(set(re.findall(r"\bself\.t\.(\w+)", f.read_text())))
         if not hasattr(tools_module, name)
     )
+pictures = [panel.LAYOUT_PICTURE.format(k) for k in ("current", "windows")]
+problems.extend(f"{p} is not in this image" for p in pictures if not Path(p).exists())
 problems.extend(
     f"the window has no {special} row" for special in ("windows", "zoom") if not any(t.action == special for t in tools)
 )

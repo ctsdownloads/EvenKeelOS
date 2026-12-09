@@ -1,14 +1,11 @@
 """The installer's screen building blocks and what the person chose."""
 import datetime
-import os
 
 from gi.repository import Gtk
 
 import data
 from i18n import N_
 from widgets import ChoiceList, PasswordPair
-
-HERE = os.path.dirname(os.path.realpath(__file__))     # the installer's folder, with its pictures
 
 
 class Choices:
