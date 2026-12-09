@@ -32,8 +32,7 @@ dnf install -y python3-gobject gtk4 libadwaita python3-langtable python3-pwquali
     dosfstools xfsprogs cryptsetup mdadm
 install -d /usr/lib/evenkeel-os-installer
 install -m755 /src/evenkeel-os-installer/evenkeel-os-installer /usr/lib/evenkeel-os-installer/
-install -m644 /src/evenkeel-os-installer/*.py /src/evenkeel-os-installer/*.css /src/evenkeel-os-installer/*.png \
-    /usr/lib/evenkeel-os-installer/
+install -m644 /src/evenkeel-os-installer/*.py /src/evenkeel-os-installer/*.css /usr/lib/evenkeel-os-installer/
 ln -sf ../lib/evenkeel-os-installer/evenkeel-os-installer /usr/bin/evenkeel-os-installer
 install -Dm755 /src/evenkeel-os-install-engine /usr/libexec/evenkeel-os-install-engine
 install -Dm644 /src/io.github.ctsdownloads.evenkeel-os.install.policy \
@@ -109,7 +108,7 @@ for fs in xfs ext4 vfat; do
   modinfo -k "$kernel" "$fs" >/dev/null 2>&1 || fail "kernel $kernel has no $fs, which the installer needs"
 done
 for k in current windows; do
-  [ -s "/usr/lib/evenkeel-os-installer/layout-$k.png" ] || fail "the installer's $k layout picture is missing"
+  [ -s "/usr/share/evenkeel-os/layout-$k.png" ] || fail "the $k layout picture is missing; build the ISO from an image made after it was added"
 done
 # The extensions the installer turns on for the Windows layout are installed.
 windows=$(python3 -I -c 'import runpy; print(*runpy.run_path("/usr/libexec/evenkeel-os-install-engine")["layout_extensions"]("", "windows"))')

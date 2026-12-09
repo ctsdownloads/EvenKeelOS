@@ -102,7 +102,7 @@ python3 -I -c 'import sys, pkgutil, importlib; sys.path.insert(0, "/usr/lib/even
 install -Dm755 /ctx/evenkeel-os-box-run /usr/libexec/evenkeel-os-box-run
 install -Dm644 /ctx/io.github.ctsdownloads.evenkeel-os.hwrules.policy /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.hwrules.policy
 # Get a VPN: Mullvad, Proton, IVPN and NordVPN from their companies' own download sources, signed by pinned keys.
-install -Dm644 /ctx/vpns.json /usr/share/evenkeel-os/vpns.json
+install -Dm644 -t /usr/share/evenkeel-os /ctx/vpns.json /ctx/branding/layout-{current,windows}.png
 install -Dm644 -t /usr/share/evenkeel-os/vpn-keys /ctx/vpn-keys/*.asc
 install -Dm644 /ctx/io.github.ctsdownloads.evenkeel-os.vpn.policy \
   /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.vpn.policy

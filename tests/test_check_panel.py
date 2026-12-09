@@ -12,14 +12,17 @@ CHECK = "build_files/check-panel.py"
 REAL_EXISTS, REAL_RGLOB = Path.exists, Path.rglob
 
 
-def run_check(monkeypatch, extra_tool=None):
-    """The build check on this code, as in a built image: every icon, program and Settings page is there."""
+IN_IMAGE = ("/usr/share/applications/gnome-", "/usr/share/evenkeel-os/layout-")
+
+
+def run_check(monkeypatch, extra_tool=None, missing=None):
+    """The build check on this code, as in a built image: every icon, program, picture and Settings page is there."""
     install_toolkit(monkeypatch)
     monkeypatch.setattr(shutil, "which", lambda name: name)
     monkeypatch.setattr(Path, "rglob", lambda folder, pattern: iter([folder / pattern]) if str(folder).startswith(
         "/usr/share/icons") else REAL_RGLOB(folder, pattern))
-    monkeypatch.setattr(Path, "exists", lambda path: str(path).startswith("/usr/share/applications/gnome-") or
-                        REAL_EXISTS(path))
+    monkeypatch.setattr(Path, "exists", lambda path: str(path) != missing and (str(path).startswith(IN_IMAGE) or
+                                                                               REAL_EXISTS(path)))
     monkeypatch.delitem(sys.modules, "evenkeel_os_panel", raising=False)
     panel = importlib.import_module("evenkeel_os_panel")
     if extra_tool:
@@ -52,3 +55,10 @@ def test_a_tool_on_a_part_no_tab_shows_fails_the_check(monkeypatch, capsys):
                                                          "zoom"))
     assert stopped.value.code == 1
     assert "Lost tool is on a part of the window no tab shows: nowhere" in capsys.readouterr().out
+
+
+def test_a_missing_layout_picture_fails_the_check(monkeypatch, capsys):
+    with pytest.raises(SystemExit) as stopped:
+        run_check(monkeypatch, missing="/usr/share/evenkeel-os/layout-windows.png")
+    assert stopped.value.code == 1
+    assert "/usr/share/evenkeel-os/layout-windows.png is not in this image" in capsys.readouterr().out

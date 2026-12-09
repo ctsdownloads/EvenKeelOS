@@ -1,4 +1,5 @@
 import sys
+import types
 
 import evenkeel_os_ui
 import pytest
@@ -137,3 +138,14 @@ def test_back_goes_back_to_its_tab(tiles):
     assert [w.kwargs.get("label") for (w,) in inner.told("append")] == [None, "Apps"]
     clicked(b)
     assert went == [True]
+
+
+@pytest.mark.parametrize(("art", "width", "height"),
+                         [((640, 427), 480, 320), ((640, 427), 0, 0), ((640, 427), -1, 427), (None, 480, 0)])
+def test_a_screenshot_is_as_tall_as_its_width_needs_and_never_pushes_cards_apart(tiles, art, width, height):
+    shot = tiles.Screenshot("/somewhere/layout.png")
+    shot.get_paintable = lambda: art and types.SimpleNamespace(get_intrinsic_width=lambda: art[0],
+                                                              get_intrinsic_height=lambda: art[1])
+    assert shot.kwargs["file"].args == ("/somewhere/layout.png",)
+    assert shot.do_measure(tiles.Gtk.Orientation.HORIZONTAL, -1) == (0, 0, -1, -1)
+    assert shot.do_measure(tiles.Gtk.Orientation.VERTICAL, width) == (height, height, -1, -1)

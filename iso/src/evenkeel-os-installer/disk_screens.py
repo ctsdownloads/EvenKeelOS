@@ -14,6 +14,7 @@ from i18n import _, N_
 
 
 LAYOUT_PREVIEW_WIDTH, LAYOUT_PREVIEW_HEIGHT = 320, 213
+LAYOUT_PICTURE = "/usr/share/evenkeel-os/layout-{}.png"     # from the system image, shared with Wheelhouse
 
 
 def disk_name(disk):
@@ -338,7 +339,7 @@ class LayoutScreen(screens.Screen):
         self.cards, self.names, self.abouts = {}, {}, {}
         for key, _name, _about in self.CHOICES:
             card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_top=6, margin_bottom=6)
-            picture = Gtk.Picture.new_for_filename(os.path.join(screens.HERE, f"layout-{key}.png"))
+            picture = Gtk.Picture.new_for_filename(LAYOUT_PICTURE.format(key))
             picture.set_size_request(LAYOUT_PREVIEW_WIDTH, LAYOUT_PREVIEW_HEIGHT)
             card.append(picture)
             self.names[key] = Gtk.Label(css_classes=["title-4"])

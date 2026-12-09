@@ -551,7 +551,7 @@ def test_the_top_bar_holds_the_back_arrow_the_name_the_search_box_and_the_tabs(p
     assert view.kwargs["content"] is content
     assert opened.told("set_content") == [(opened.toasts,)]
     (top,), (tabs,), (waiting,) = view.told("add_top_bar")
-    assert top.kwargs["css_classes"] == ["ek-top"]
+    assert top.kwargs["css_classes"] == ["ek-top", "ek-search"]
     assert top.kwargs["title_widget"].kwargs == {"child": opened.search, "maximum_size": 560, "hexpand": True}
     (back,), (brand,) = top.told("pack_start")
     assert back is opened.back
@@ -915,3 +915,13 @@ def test_a_layout_picked_now_is_in_use_from_the_next_login(panel, commands):
     assert (standard.kwargs["visible"], windows.kwargs["visible"]) == (True, False)
     assert standard.told("set_label") == [("In use",)]
     assert windows.told("set_label") == [("From your next login",)]
+
+
+def test_each_layout_card_shows_a_screenshot_of_that_layout(panel, commands):
+    commands.answer(LAYOUT, stdout="current\n")
+    shown = window(panel)
+    shown.layout_picker()
+    pictures = [b.told("set_child")[0][0].told("append")[0][0] for b in shown.layout_buttons]
+    assert [type(p).__name__ for p in pictures] == ["Screenshot", "Screenshot"]
+    assert [p.kwargs["file"].args for p in pictures] == [("/usr/share/evenkeel-os/layout-current.png",),
+                                                         ("/usr/share/evenkeel-os/layout-windows.png",)]

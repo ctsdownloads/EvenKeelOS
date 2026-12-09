@@ -3,7 +3,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk  # noqa: E402
+from gi.repository import Adw, Gio, Gtk  # noqa: E402
 from evenkeel_os_ui import N_, _  # noqa: E402
 
 PAGE_WIDTH = 960
@@ -18,6 +18,7 @@ ENGINE_ROOM = N_("Engine room")
 # Translators: the lookout post at the top of a ship's mast, shown in capitals over Network safety and Shared folders.
 CROWS_NEST = N_("Crow's nest")
 CSS = b"""
+.ek-screen { border-radius: 12px; }
 .ek-banner { background: #12355b; color: #f4f1ea; border-radius: 20px; }
 .ek-banner > box { padding: 24px 28px; }
 .ek-banner .ek-banner-mark { min-width: 64px; min-height: 64px; border-radius: 18px;
@@ -93,6 +94,22 @@ class Banner:
             self.root.remove_css_class(name)
         for name in names:
             self.root.add_css_class(name)
+
+
+class Screenshot(Gtk.Picture):
+    """A screenshot shown whole with rounded corners, as wide as its card and as tall as that width needs."""
+
+    def __init__(self, path):
+        super().__init__(file=Gio.File.new_for_path(path), can_shrink=True, overflow=Gtk.Overflow.HIDDEN,
+                         css_classes=["ek-screen"])
+
+    def do_measure(self, orientation, for_size):
+        art = self.get_paintable()
+        wide, high = (art.get_intrinsic_width(), art.get_intrinsic_height()) if art else (0, 0)
+        if orientation == Gtk.Orientation.HORIZONTAL:
+            return 0, 0, -1, -1                 # takes the card's width, so it never pushes cards apart
+        size = round(for_size * high / wide) if for_size >= 0 and wide else high
+        return size, size, -1, -1
 
 
 def mark(icon):
