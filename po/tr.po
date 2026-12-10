@@ -9332,3 +9332,42 @@ msgid ""
 msgstr ""
 "Eski Boot%s girdisinin kaldırılması tamamlanmadı. Boot%s, %s girdisidir. "
 "Bunları efibootmgr ile denetleyin."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Yeni bir girdi oluşturuldu ancak önyükleme girdileri okunamadı. Bunları "
+"efibootmgr ile denetleyin."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi konumunda EFI bölümü bulunamadı."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI bölümünün ayrıntıları okunamadı."
+
+msgid "Could not read the boot entries."
+msgstr "Önyükleme girdileri okunamadı."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Bu sistem için önyükleme girdisi bulunamadı. Yapılacak bir şey yok."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Önyükleme girdileri arasında yeni bir girdi görünmüyor. Eski girdiye "
+"dokunulmadı."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI modunda önyüklenmedi. Yapılacak bir şey yok."
+
+msgid "Run with sudo."
+msgstr "sudo ile çalıştırın."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Otomatik güncelleme zaten çalışıyor. Bitene kadar izleniyor."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Yeni girdi oluşturulmadı. Eski girdiye dokunulmadı."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr yüklü değil."

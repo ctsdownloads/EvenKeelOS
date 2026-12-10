@@ -9561,3 +9561,43 @@ msgid ""
 msgstr ""
 "பழைய உள்ளீடு Boot%s ஐ அகற்றுவது முடியவில்லை. Boot%s என்பது %s உள்ளீடு. efibootmgr "
 "மூலம் அவற்றைச் சரிபார்க்கவும்."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"புதிய உள்ளீடு உருவாக்கப்பட்டது, ஆனால் பூட் உள்ளீடுகளைப் படிக்க முடியவில்லை. efibootmgr "
+"மூலம் அவற்றைச் சரிபார்க்கவும்."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi இல் EFI பகிர்வு கிடைக்கவில்லை."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI பகிர்வின் விவரங்களைப் படிக்க முடியவில்லை."
+
+msgid "Could not read the boot entries."
+msgstr "பூட் உள்ளீடுகளைப் படிக்க முடியவில்லை."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "இந்தக் கணினிக்கான பூட் உள்ளீடு எதுவும் கிடைக்கவில்லை. செய்ய எதுவும் இல்லை."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"பூட் உள்ளீடுகளில் புதிய உள்ளீடு எதுவும் காணப்படவில்லை. பழையது அப்படியே விடப்பட்டது."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI பயன்முறையில் பூட் செய்யப்படவில்லை. செய்ய எதுவும் இல்லை."
+
+msgid "Run with sudo."
+msgstr "sudo மூலம் இயக்கவும்."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"தானியங்கிப் புதுப்பிப்பு ஏற்கனவே இயங்கிக்கொண்டிருக்கிறது. அது முடியும் வரை அதைப் "
+"பின்தொடர்கிறது."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "புதிய உள்ளீடு உருவாக்கப்படவில்லை. பழையது அப்படியே விடப்பட்டது."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr நிறுவப்படவில்லை."

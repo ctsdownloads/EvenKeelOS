@@ -63,7 +63,6 @@ ROLLED_BACK = Path("/var/lib/evenkeel-os/rolled-back")
 ROLLED_BACK_WHY = Path("/var/lib/evenkeel-os/rolled-back-why")   # what the trial check found broken, for this note
 SETUP_SHOWN = jobs.STATE / "setup-shown"      # the setup checklist has opened at login once
 CODECS_ASKED = jobs.STATE / "codecs-asked"    # the setup checklist's codecs step was answered
-GUIDE_HIDDEN = jobs.STATE / "guide-hidden"     # "Don't show this again" ticked in New to EvenKeelOS?
 ROLLED_BACK_SHOWN = jobs.STATE / "rolled-back-shown"     # the automatic rollback note this user has seen
 # "repair|test <time> <saved time>", then the paths put back; written by evenkeel-os-settings in greenboot's red.d
 SETTINGS_REPAIRED = Path("/var/lib/evenkeel-os/settings-repaired")
@@ -544,7 +543,7 @@ def when(d, other=None):
         return _("an earlier date")
     o = built(other) if other is not None else None
     same_day = o is not None and t[:3] == o[:3]
-    return ui.date_text(t, with_time=same_day)
+    return ui.date_time_text(t) if same_day else ui.date_text(t)
 
 
 def undo_update():
@@ -598,8 +597,7 @@ def drop_waiting_update(staged, booted, later, w):
            later + "\n\n" + _("Or Keep it."),
            ok=_("Don't use it"), cancel=_("Keep it"), title=w) != "ok":
         return 1
-    rc = run_with_progress(N_("Removing the waiting update."), ["rpm-ostree", "cleanup", "-p"], title=w)
-    if rc != 0:
+    if run_with_progress(N_("Removing the waiting update."), ["rpm-ostree", "cleanup", "-p"], title=w) != 0:
         not_changed(w)
         return 1
     note = pause_updates(w)
@@ -772,8 +770,7 @@ def codecs_step(w):
              "window explains the choices.\n\nRecommended: Next. Or Skip: they're in Wheelhouse, Apps, Media "
              "codecs, any time."), ok=_("Next"), cancel=_("Skip"), title=w) != "ok":
         return
-    jobs.STATE.mkdir(parents=True, exist_ok=True)
-    CODECS_ASKED.touch()
+    jobs.remember(CODECS_ASKED)
     # --no-restart: the codecs window doesn't offer its own restart; the checklist offers it at its end.
     subprocess.run(["/usr/bin/evenkeel-os-codecs", "gui", "--no-restart"], check=False)
 
@@ -849,21 +846,32 @@ def install_browser(which):
     return flathub.install(*webcam.BROWSERS[which])
 
 
-def setup_checklist(first_login=False):
-    w = _("Setup checklist")
+def ask_to_set_up(extra=None):
+    return ask(_("Welcome. A few things to set up, one at a time.\n\n"
+                 "1. Media codecs, for web video\n2. Skip the disk password at startup\n3. How to get apps\n"
+                 "4. Webcam Control, for meetings in the browser\n\n"
+                 "Each can be skipped.\n\nRecommended: Start. Or Later: this opens again at the next login. Or Don't "
+                 "show again: it's in Wheelhouse any time."),
+               ok=_("Start"), cancel=_("Later"), extra=extra, title=_("Setup checklist"))
+
+
+def setup_checklist_at_first_login():
     # Once per user, at first login; not for users set up before the checklist existed.
-    if first_login and (not GUI or SETUP_SHOWN.exists() or CODECS_ASKED.exists()):
+    if not GUI or SETUP_SHOWN.exists() or CODECS_ASKED.exists():
         return 0
-    a = ask(_("Welcome. A few things to set up, one at a time.\n\n"
-              "1. Media codecs, for web video\n2. Skip the disk password at startup\n3. How to get apps\n"
-              "4. Webcam Control, for meetings in the browser\n\n"
-              "Each can be skipped.\n\nRecommended: Start. Or Later: this opens again at the next login. Or Don't "
-              "show again: it's in Wheelhouse any time."),
-            ok=_("Start"), cancel=_("Later"), extra=_("Don't show again") if first_login else None, title=w)
-    if first_login and a in ("ok", "extra"):
-        jobs.STATE.mkdir(parents=True, exist_ok=True)
-        SETUP_SHOWN.touch()
-    if a != "ok":
+    a = ask_to_set_up(_("Don't show again"))
+    if a in ("ok", "extra"):
+        jobs.remember(SETUP_SHOWN)
+    return setup_steps(a)
+
+
+def setup_checklist():
+    return setup_steps(ask_to_set_up())
+
+
+def setup_steps(answer):
+    w = _("Setup checklist")
+    if answer != "ok":
         return 1
     disk_before = DISK_UNLOCK_ON.exists()
     waiting_before = any(d.get("staged") for d in (health.deployments() or []))
@@ -1092,7 +1100,7 @@ def settings_note():
     try:
         lines = SETTINGS_REPAIRED.read_text().splitlines()
         kind, stamp, saved = lines[0].split()
-        saved = ui.date_text(time.localtime(int(saved)), with_time=True)
+        saved = ui.date_time_text(time.localtime(int(saved)))
     except (OSError, ValueError, IndexError):
         return 0
     # Only soon after: an account made later doesn't get an old message.
@@ -1123,8 +1131,7 @@ def settings_note():
                      "apps aren't touched.\n\nPut back: {what}.\n\nIf it happens again, tell your helper. Save "
                      "problem details in Wheelhouse makes a file to send them.",
                      len(paths)).format(n=len(paths), saved=saved, what=what), "warning", title=w)
-    jobs.STATE.mkdir(parents=True, exist_ok=True)
-    SETTINGS_SHOWN.write_text(stamp)
+    jobs.remember(SETTINGS_SHOWN, stamp)
     return 0
 
 
@@ -1199,8 +1206,7 @@ def rolled_back_note():
         say(why + (f"\n\n{pause}" if pause else "") +
             "\n\n" + _("If it happens again, tell your helper. Save problem details in Wheelhouse makes a file to "
                        "send them."), "warning", title=w)
-    jobs.STATE.mkdir(parents=True, exist_ok=True)
-    ROLLED_BACK_SHOWN.write_text(stamp)
+    jobs.remember(ROLLED_BACK_SHOWN, stamp)
     return 0
 
 
@@ -1359,13 +1365,13 @@ def checklist_open():
 
 def guide_at_login():
     """New to EvenKeelOS? in Wheelhouse, after the setup checklist, until "Don't show this again" is ticked."""
-    if not GUI or GUIDE_HIDDEN.exists():
+    if not GUI or jobs.GUIDE_HIDDEN.exists():
         return 0
     time.sleep(5)               # the checklist starts a few seconds earlier
     while checklist_open():
         time.sleep(5)
     import evenkeel_os_panel  # noqa: PLC0415  # GTK loads only when a window opens
-    return evenkeel_os_panel.open_window(sys.modules[__name__], "guide", first_login=True)
+    return evenkeel_os_panel.open_window(sys.modules[__name__], evenkeel_os_panel.LOGIN_WELCOME)
 
 
 def main(argv):
@@ -1384,7 +1390,7 @@ def run_command(args):
     """Do what a command line asks for; the usage text and 2 when it isn't one of the commands."""
     match args:
         case ["setup", "--first-login"]:
-            return setup_checklist(first_login=True)
+            return setup_checklist_at_first_login()
         case ["guide", "--first-login"]:
             return guide_at_login()
         case ["rolled-back", "--at-login"]:

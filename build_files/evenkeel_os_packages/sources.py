@@ -75,7 +75,7 @@ def add_source(pkg, info, title):
     """Put the package that adds the source in its box; None when it worked, else the exit code."""
     box = common.BOXES[pkg.kind]
     have = next((r for r in app_list.load() if r["where"] == box["name"] and r["package"] == pkg.name), None)
-    if not have and targets.box_install(pkg, info, title, quiet=True) != 0:
+    if not have and targets.box_install_quietly(pkg, info, title) != 0:
         return windows.failed(_("Adding the download source {name}").format(name=pkg.name))
     if pkg.kind == "deb" and not windows.run_steps(_("Getting the list of apps from the new download source."),
                                                    [boxes.in_box(box["name"], "sudo", "apt-get", "update")]):

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-10 11:59+0000\n"
+"POT-Creation-Date: 2026-12-10 21:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -195,6 +195,11 @@ msgstr ""
 msgid ""
 "A network is only needed for automatic time and time zone. To use Wi-Fi, "
 "click a network. Or click Next to go on without it."
+msgstr ""
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
 msgstr ""
 
 msgid "A new system is ready."
@@ -1174,6 +1179,15 @@ msgstr ""
 
 #, python-brace-format
 msgid "Could not connect to {network}. Check the password."
+msgstr ""
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr ""
+
+msgid "Could not read the EFI partition details."
+msgstr ""
+
+msgid "Could not read the boot entries."
 msgstr ""
 
 msgid ""
@@ -2690,6 +2704,9 @@ msgstr ""
 msgid "No answer in 2 minutes: it restarts by itself."
 msgstr ""
 
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+
 msgid "No boot options added"
 msgstr ""
 
@@ -2729,6 +2746,9 @@ msgstr ""
 msgid "No networking"
 msgstr ""
 
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+
 msgid "No ports of its own"
 msgstr ""
 
@@ -2752,6 +2772,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Not a rule file name: {name}"
+msgstr ""
+
+msgid "Not booted in UEFI mode. Nothing to do."
 msgstr ""
 
 msgid "Not chosen"
@@ -3749,6 +3772,9 @@ msgstr ""
 msgid "Root password"
 msgstr ""
 
+msgid "Run with sudo."
+msgstr ""
+
 msgid "SELinux security"
 msgstr ""
 
@@ -4472,6 +4498,9 @@ msgid ""
 "it's done. You can keep working."
 msgstr ""
 
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+
 msgid ""
 "The battery is at %s%% and the computer isn't plugged in. If the battery "
 "runs out during the update, the update is lost and has to start again."
@@ -4778,6 +4807,9 @@ msgstr ""
 msgid ""
 "The menu that opens has Wi-Fi, Bluetooth, the sound volume, the screen "
 "brightness, the power mode, dark style and night light."
+msgstr ""
+
+msgid "The new entry was not created. The old one was left alone."
 msgstr ""
 
 msgid "The new files could not be labelled."
@@ -6538,6 +6570,9 @@ msgid "editing video files"
 msgstr ""
 
 msgid "editing videos"
+msgstr ""
+
+msgid "efibootmgr is not installed."
 msgstr ""
 
 msgid "email"

@@ -147,13 +147,10 @@ if flips > MAX_FLIPS_PER_DAY:
 # A damaged settings file: defaults, never a crash.
 for text in ("null", "[]", '{"schedule": "x", "every": 3, "dark_from": "25:99", "slide": "2", "slideshow": 7}'):
     a.STATE.write_text(text)
-    try:
-        d = a.load()
-        a.apply(d, at("2026-11-25T22:00"))
-        if (d["schedule"], d["every"], d["dark_from"], d["slideshow"]) != ("off", "day", "20:00", ""):
-            problems.append(f"settings file {text!r} gives {d}")
-    except Exception as e:  # noqa: BLE001  # any crash on a bad settings file is the finding
-        problems.append(f"settings file {text!r} crashes: {e!r}")
+    d = a.load()
+    a.apply(d, at("2026-11-25T22:00"))
+    if (d["schedule"], d["every"], d["dark_from"], d["slideshow"]) != ("off", "day", "20:00", ""):
+        problems.append(f"settings file {text!r} gives {d}")
 if problems:
     sys.exit("ERROR: Look and feel, light and dark and slideshow:\n  " + "\n  ".join(problems))
 print("Look and feel: sunset and sunrise right in 4 places, every time zone (old names too) has a city, polar nights "

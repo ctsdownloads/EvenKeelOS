@@ -9282,3 +9282,41 @@ msgid ""
 msgstr ""
 "ਪੁਰਾਣੀ ਐਂਟਰੀ Boot%s ਨੂੰ ਹਟਾਉਣਾ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ। Boot%s, %s ਦੀ ਐਂਟਰੀ ਹੈ। ਇਹਨਾਂ ਨੂੰ "
 "efibootmgr ਨਾਲ ਜਾਂਚੋ।"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"ਇੱਕ ਨਵੀਂ ਐਂਟਰੀ ਬਣਾਈ ਗਈ, ਪਰ ਬੂਟ ਐਂਟਰੀਆਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਇਹਨਾਂ ਨੂੰ efibootmgr ਨਾਲ "
+"ਜਾਂਚੋ।"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi ਉੱਤੇ EFI ਪਾਰਟੀਸ਼ਨ ਨਹੀਂ ਮਿਲਿਆ।"
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI ਪਾਰਟੀਸ਼ਨ ਦਾ ਵੇਰਵਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+
+msgid "Could not read the boot entries."
+msgstr "ਬੂਟ ਐਂਟਰੀਆਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "ਇਸ ਸਿਸਟਮ ਲਈ ਕੋਈ ਬੂਟ ਐਂਟਰੀ ਨਹੀਂ ਮਿਲੀ। ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ।"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"ਬੂਟ ਐਂਟਰੀਆਂ ਵਿੱਚ ਕੋਈ ਨਵੀਂ ਐਂਟਰੀ ਨਹੀਂ ਦਿਸ ਰਹੀ। ਪੁਰਾਣੀ ਐਂਟਰੀ ਨੂੰ ਜਿਵੇਂ ਸੀ ਉਵੇਂ ਹੀ ਰੱਖਿਆ ਗਿਆ।"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI ਮੋਡ ਵਿੱਚ ਬੂਟ ਨਹੀਂ ਹੋਇਆ। ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ।"
+
+msgid "Run with sudo."
+msgstr "sudo ਨਾਲ ਚਲਾਓ।"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "ਆਟੋਮੈਟਿਕ ਅੱਪਡੇਟ ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਿਹਾ ਹੈ। ਇਸ ਦੇ ਮੁਕੰਮਲ ਹੋਣ ਤੱਕ ਇਸ ਨੂੰ ਵੇਖਿਆ ਜਾ ਰਿਹਾ ਹੈ।"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "ਨਵੀਂ ਐਂਟਰੀ ਨਹੀਂ ਬਣਾਈ ਗਈ। ਪੁਰਾਣੀ ਐਂਟਰੀ ਨੂੰ ਜਿਵੇਂ ਸੀ ਉਵੇਂ ਹੀ ਰੱਖਿਆ ਗਿਆ।"
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ।"

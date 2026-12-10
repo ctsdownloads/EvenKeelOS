@@ -152,20 +152,30 @@ def install_steps(kind, title, target, doing=INSTALLING, verbs=common.PLAIN_INST
                           "-y", *verbs.apt, target))]
 
 
-def ensure_helpers(kind, quiet=False):
-    """Make sure the box has the desktop helpers. Done once per box; remembered after that."""
+def ensure_helpers(kind, run_steps):
+    """Make sure the box has the desktop helpers (run_steps: windows.run_steps or run_steps_quietly), once per box."""
     box = common.BOXES[kind]["name"]
     if helpers_mark(kind).exists() or not box_exists(box):
         return True
     if subprocess.run(in_box(box, "sh", "-c", HELPER_CHECK), capture_output=True, check=False).returncode != 0 \
-            and not windows.run_steps(_("Preparing the {label}.").format(label=_(common.BOXES[kind]["label"])),
-                                      helper_steps(kind), quiet=quiet):
+            and not run_steps(_("Preparing the {label}.").format(label=_(common.BOXES[kind]["label"])),
+                              helper_steps(kind)):
         return False
     helpers_added(kind)
     return True
 
 
-def setup_box(kind, size=None, again=False):
+def setup_box(kind, size=None):
+    """Make the box for the first time."""
+    return build_box(kind, size, _("Setting up the {label}. This happens only once."))
+
+
+def setup_box_again(kind, size):
+    """Make the box again, when it is being repaired."""
+    return build_box(kind, size, _("Setting up the {label} again."))
+
+
+def build_box(kind, size, heading):
     """Make the box, with plain steps and a Cancel button. Cancel or failure leaves no half-made box."""
     label = _(common.BOXES[kind]["label"])
     box = common.BOXES[kind]
@@ -179,17 +189,15 @@ def setup_box(kind, size=None, again=False):
                in_box(box["name"], "true"))]
     steps += helper_steps(kind)
     helpers_mark(kind).unlink(missing_ok=True)
-    if again:
-        heading = _("Setting up the {label} again.").format(label=label)
-    else:
-        heading = _("Setting up the {label}. This happens only once.").format(label=label)
+    heading = heading.format(label=label)
     # also as a notification, so it is seen even if the progress window opens behind another window
     notify(_("{heading} It takes a few minutes; a progress window shows each step.").format(heading=heading))
-    if windows.run_steps(heading, steps, cancel=True):
+    ended = windows.run_steps_or_stop(heading, steps)
+    if ended == windows.DONE:
         helpers_added(kind)
         return True
     subprocess.run(["distrobox", "rm", "--force", box["name"]], capture_output=True, check=False)
-    if windows.CANCELLED:
+    if ended == windows.STOPPED:
         say(_("Setting up the {label} was stopped. Nothing was installed.").format(label=label))
     else:
         windows.failed(_("Setting up the {label}").format(label=label))
@@ -227,7 +235,7 @@ def put_back(r, box):
     except (OSError, ValueError, tarfile.TarError, EOFError):
         app_list.forget(r)
         return False
-    if targets.box_install(pkg, reading.classify(pkg), r["title"], quiet=True) == 0:
+    if targets.box_install_quietly(pkg, reading.classify(pkg), r["title"]) == 0:
         if r.get("rules"):          # its hardware rule is still on the system
             entry = next(x for x in app_list.load() if x["package"] == r["package"] and x["where"] == box)
             app_list.remember({**entry, "rules": True})
@@ -246,18 +254,34 @@ def repaired_text(label, back, missing):
     return text
 
 
-def repair(kind, why="", confirm=True):
+def box_apps(kind):
+    """The apps installed in the box."""
+    box = common.BOXES[kind]["name"]
+    return [r for r in app_list.load() if r["where"] == box]
+
+
+def repair(kind, why=""):
+    """Ask, then make a broken box again and put back its apps."""
+    inside = box_apps(kind)
+    size = image_size(common.BOXES[kind]["image"])
+    if ask(repair_question(kind, why, inside, size), ok=_("Repair")) != "ok":
+        return 1
+    return rebuild(kind, inside, size)
+
+
+def repair_without_asking(kind):
+    """Make a broken box again and put back its apps, with no question."""
+    return rebuild(kind, box_apps(kind), image_size(common.BOXES[kind]["image"]))
+
+
+def rebuild(kind, inside, size):
     """Make a broken box again from scratch and put back the apps that were installed in it."""
     label = _(common.BOXES[kind]["label"])
     box = common.BOXES[kind]["name"]
-    inside = [r for r in app_list.load() if r["where"] == box]
-    size = image_size(common.BOXES[kind]["image"])
-    if confirm and ask(repair_question(kind, why, inside, size), ok=_("Repair")) != "ok":
-        return 1
     for r in inside:
         launchers.unexport(r)
     subprocess.run(["distrobox", "rm", "--force", box], capture_output=True, check=False)
-    if not setup_box(kind, size, again=True):
+    if not setup_box_again(kind, size):
         return 1
     back, missing = [], []
     for r in inside:
@@ -267,20 +291,17 @@ def repair(kind, why="", confirm=True):
     return 0
 
 
-def repair_command(only_broken=False):
-    """Repair an app box; only_broken (from System Update) repairs only one that doesn't work."""
+def boxes_in_use():
+    """The kinds of app box that exist or hold apps; says so when there are none."""
     used = {r["where"] for r in app_list.load()}
     kinds = [k for k, b in common.BOXES.items() if box_exists(b["name"]) or b["name"] in used]
     if not kinds:
         say(_("There are no app boxes to repair."))
-        return 0
-    if only_broken:
-        broken = [k for k in kinds if not (box_exists(common.BOXES[k]["name"]) and box_works(common.BOXES[k]["name"]))]
-        if not broken:
-            say(_("Your app boxes are working. The box that did not update was made outside Install Package File, "
-                  "so Repair cannot fix it."))
-            return 0
-        kinds = broken
+    return kinds
+
+
+def repair_one_of(kinds):
+    """Repair the only box in the list, or the one the person picks."""
     if len(kinds) == 1:
         i = 0
     else:
@@ -291,3 +312,22 @@ def repair_command(only_broken=False):
     label = _(common.BOXES[kinds[i]]["label"])
     return repair(kinds[i], why=_("Repair the {label}? Use this if apps in it no longer open or update.")
                   .format(label=label))
+
+
+def repair_command():
+    """Repair an app box."""
+    kinds = boxes_in_use()
+    return repair_one_of(kinds) if kinds else 0
+
+
+def repair_broken_command():
+    """Repair an app box that doesn't work (from System Update)."""
+    kinds = boxes_in_use()
+    if not kinds:
+        return 0
+    broken = [k for k in kinds if not (box_exists(common.BOXES[k]["name"]) and box_works(common.BOXES[k]["name"]))]
+    if not broken:
+        say(_("Your app boxes are working. The box that did not update was made outside Install Package File, "
+              "so Repair cannot fix it."))
+        return 0
+    return repair_one_of(broken)

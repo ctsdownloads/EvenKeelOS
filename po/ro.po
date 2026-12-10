@@ -9375,3 +9375,44 @@ msgid ""
 msgstr ""
 "Eliminarea intrării vechi Boot%s nu s-a finalizat. Boot%s este intrarea %s. "
 "Verifică-le cu efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"A fost creată o intrare nouă, dar intrările de pornire nu au putut fi "
+"citite. Verifică-le cu efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Nu s-a putut găsi partiția EFI la /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Nu s-au putut citi detaliile partiției EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Nu s-au putut citi intrările de pornire."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Nu a fost găsită nicio intrare de pornire pentru acest sistem. Nu e nimic de "
+"făcut."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Nicio intrare nouă nu apare printre intrările de pornire. Cea veche a fost "
+"lăsată neschimbată."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Pornirea nu s-a făcut în modul UEFI. Nu e nimic de făcut."
+
+msgid "Run with sudo."
+msgstr "Rulează cu sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Actualizarea automată rulează deja. Este urmărită până se termină."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Intrarea nouă nu a fost creată. Cea veche a fost lăsată neschimbată."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr nu este instalat."

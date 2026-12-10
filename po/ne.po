@@ -9303,3 +9303,41 @@ msgid ""
 msgstr ""
 "पुरानो प्रविष्टि Boot%s हटाउने काम सकिएन। Boot%s %s को प्रविष्टि हो। तिनीहरूलाई "
 "efibootmgr बाट जाँच गर्नुहोस्।"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"नयाँ प्रविष्टि बनाइयो, तर बुट प्रविष्टिहरू पढ्न सकिएन। तिनीहरूलाई efibootmgr बाट जाँच "
+"गर्नुहोस्।"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi मा EFI पार्टिसन फेला परेन।"
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI पार्टिसनको विवरण पढ्न सकिएन।"
+
+msgid "Could not read the boot entries."
+msgstr "बुट प्रविष्टिहरू पढ्न सकिएन।"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "यो सिस्टमका लागि कुनै बुट प्रविष्टि फेला परेन। गर्नुपर्ने केही छैन।"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"बुट प्रविष्टिहरूमा कुनै नयाँ प्रविष्टि देखिँदैन। पुरानो प्रविष्टिलाई जस्ताको तस्तै छोडियो।"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI मोडमा बुट गरिएको छैन। गर्नुपर्ने केही छैन।"
+
+msgid "Run with sudo."
+msgstr "sudo सँग चलाउनुहोस्।"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "स्वचालित अपडेट पहिले नै चलिरहेको छ। यो सकिँदासम्म यसलाई पछ्याइँदै छ।"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "नयाँ प्रविष्टि बनाइएन। पुरानो प्रविष्टिलाई जस्ताको तस्तै छोडियो।"
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr इन्स्टल गरिएको छैन।"

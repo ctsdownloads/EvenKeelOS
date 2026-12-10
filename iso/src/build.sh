@@ -121,10 +121,9 @@ linux_choice="the installer's Linux choice wouldn't stop New to EvenKeelOS? at l
 env -u XDG_STATE_HOME HOME=/h python3 -I - <<'PY' || fail "$linux_choice"
 import runpy, sys
 sys.path.insert(0, "/usr/lib/evenkeel-os")
-from evenkeel_os_ui import load_program
-tools = load_program("/usr/bin/evenkeel-os-tools", "tools")
+import evenkeel_os_jobs as jobs
 engine = runpy.run_path("/usr/libexec/evenkeel-os-install-engine")["GUIDE_HIDDEN"]
-sys.exit(str(tools.GUIDE_HIDDEN) != "/h/" + engine)
+sys.exit(str(jobs.GUIDE_HIDDEN) != "/h/" + engine)
 PY
 # The installer lists only languages EvenKeelOS is translated into (the system image's build checks each is there).
 mo=(/usr/share/locale/*/LC_MESSAGES/evenkeel-os.mo)

@@ -149,3 +149,17 @@ def test_a_screenshot_is_as_tall_as_its_width_needs_and_never_pushes_cards_apart
     assert shot.kwargs["file"].args == ("/somewhere/layout.png",)
     assert shot.do_measure(tiles.Gtk.Orientation.HORIZONTAL, -1) == (0, 0, -1, -1)
     assert shot.do_measure(tiles.Gtk.Orientation.VERTICAL, width) == (height, height, -1, -1)
+
+
+def test_an_icon_button_is_flat_names_itself_to_a_screen_reader_and_calls_what_it_was_given(tiles):
+    calls = []
+    button = tiles.icon_button("edit-copy-symbolic", "Copy it", "Copy the command", lambda: calls.append("copied"),
+                               sensitive=False)
+    assert button.kwargs["icon_name"] == "edit-copy-symbolic"
+    assert button.kwargs["tooltip_text"] == "Copy it"
+    assert button.kwargs["css_classes"] == ["flat"]
+    assert button.kwargs["sensitive"] is False
+    (_properties, (label,)) = button.told("update_property")[0]
+    assert label == "Copy the command"
+    clicked(button, "extra", "args")
+    assert calls == ["copied"]

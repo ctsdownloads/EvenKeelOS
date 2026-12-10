@@ -63,7 +63,7 @@ mkdir -p "${log%/*}"
 
 trap 'stop_key "$key"; exit 0' TERM INT HUP
 # Record the process ID, then become the app with its output going to the log.
-# shellcheck disable=SC2016
+# shellcheck disable=SC2016  # $EVENKEEL_PID, $EVENKEEL_LOG and $@ belong to the inner shell
 env -u TEXTDOMAIN distrobox-enter -n "$box" -- env EVENKEEL_PID="$pidf" EVENKEEL_LOG="$log" \
   sh -c 'echo $$ > "$EVENKEEL_PID"; exec "$@" </dev/null >>"$EVENKEEL_LOG" 2>&1' sh "$@" </dev/null >/dev/null 2>&1 &
 wait $!

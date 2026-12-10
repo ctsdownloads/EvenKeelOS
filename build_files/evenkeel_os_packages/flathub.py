@@ -102,15 +102,21 @@ def flathub_match(pkg, info):
     return same_name(hits, want) or verified_like(hits, loose)
 
 
-def install(app_id, name, announce=True):
-    """Install an app from Flathub and list it in Remove Apps; announce says so in a window when done."""
+def install_without_summary(app_id, name):
+    """Install an app from Flathub and list it in Remove Apps."""
     if not windows.run_steps(_("Installing {name} from Flathub.").format(name=name),
                              [["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", app_id]]):
         windows.failed(_("Installing {name}").format(name=name))
         return 1
     app_list.remember({"title": name, "package": app_id, "where": "flathub"})
     notify(_("{title} is installed.").format(title=name))
-    if announce:
-        say(_("{title} is installed. Find it in Show Apps.").format(title=name) + "\n\n" +
-            _(update_notes.UPDATES_FLATHUB))
+    return 0
+
+
+def install(app_id, name):
+    """Install an app from Flathub and list it in Remove Apps, and say so in a window when done."""
+    if install_without_summary(app_id, name) != 0:
+        return 1
+    say(_("{title} is installed. Find it in Show Apps.").format(title=name) + "\n\n" +
+        _(update_notes.UPDATES_FLATHUB))
     return 0

@@ -1,3 +1,4 @@
+import inspect
 import signal
 import subprocess
 
@@ -59,8 +60,8 @@ class Machine:
     def sleep(self, seconds):
         self.now += self.tick
 
-    def progress(self, text, pulsate=True, cancel=False, title=None):
-        self.windows_made.append((text, pulsate, cancel))
+    def progress(self, text, options=(ui.PULSATE, ui.NO_CANCEL), title=None):
+        self.windows_made.append((text, ui.PULSATE in options, ui.NO_CANCEL not in options))
         return self.window
 
     def feed(self, bar, *lines):
@@ -92,7 +93,7 @@ def steps(*words):
 def test_quiet_steps_run_one_after_another_without_any_window(commands):
     commands.answer("cmd", "a")
     commands.answer("cmd", "b")
-    assert windows.run_steps("Text", steps("a", "b"), quiet=True) is True
+    assert windows.run_steps_quietly("Text", steps("a", "b")) is True
     assert commands.ran == [["cmd", "a"], ["cmd", "b"]]
     assert not windows.BUSY.exists()
 
@@ -100,7 +101,7 @@ def test_quiet_steps_run_one_after_another_without_any_window(commands):
 def test_quiet_steps_stop_at_the_first_one_that_fails(commands):
     commands.answer("cmd", "a", returncode=1)
     commands.answer("cmd", "b")
-    assert windows.run_steps("Text", steps("a", "b"), quiet=True) is False
+    assert windows.run_steps_quietly("Text", steps("a", "b")) is False
     assert commands.ran == [["cmd", "a"]]
 
 
@@ -172,7 +173,7 @@ def test_one_step_shows_a_pulsing_window_and_several_show_percentages(machine, m
     assert machine.windows_made == [("One <b>.", True, False)]
     assert machine.window.fed == ["# Only &amp; step"]
     machine.window, machine.windows_made = Window(), []
-    windows.run_steps("Two.", steps("a", "b"), cancel=True)
+    assert windows.run_steps_or_stop("Two.", steps("a", "b")) == windows.DONE
     assert machine.windows_made == [("Two.", False, True)]
     assert machine.window.fed == ["0", "# Step a", "50", "# Step b"]
     assert machine.window.finished is True
@@ -220,7 +221,6 @@ def test_a_closed_window_that_cannot_cancel_lets_the_run_go_on_printing(machine,
     assert machine.started == [["cmd", "a"], ["cmd", "b"]]
     assert capsys.readouterr().out == "  Step b\n"
     assert machine.window.finished is False
-    assert windows.CANCELLED is False
 
 
 @pytest.mark.parametrize(("checks", "killed"), [(5, [(PID, signal.SIGTERM)]), (1, [])])
@@ -228,16 +228,17 @@ def test_a_closed_window_that_can_cancel_stops_the_step_and_the_run(machine, mon
     monkeypatch.setattr(windows, "GUI", True)
     machine.window = Window(closed_after=0)
     machine.processes["a"] = Process(checks=checks)
-    assert windows.run_steps("Doing it.", steps("a", "b"), cancel=True) is False
-    assert windows.CANCELLED is True
+    assert windows.run_steps_or_stop("Doing it.", steps("a", "b")) == windows.STOPPED
     assert machine.started == [["cmd", "a"]]
     assert machine.killed == killed
 
 
-def test_a_run_starts_with_the_cancel_mark_cleared(machine):
-    windows.CANCELLED = True
-    assert windows.run_steps("Doing it.", steps("a")) is True
-    assert windows.CANCELLED is False
+def test_a_failed_step_in_a_run_with_cancel_ends_it_as_failed_not_stopped(machine, monkeypatch):
+    monkeypatch.setattr(windows, "GUI", True)
+    machine.window = Window()
+    machine.processes["a"] = Process(code=1)
+    assert windows.run_steps_or_stop("Doing it.", steps("a", "b")) == windows.FAILED
+    assert machine.started == [["cmd", "a"]]
 
 
 @pytest.fixture
@@ -299,3 +300,8 @@ def test_an_unknown_reason_gives_nothing(fedora, log):
 ])
 def test_the_first_reason_in_the_order_wins(fedora, log, first):
     assert windows.explain(log).startswith(first)
+
+
+def test_the_stand_in_progress_window_takes_what_the_real_one_takes():
+    stand_in = inspect.signature(Machine.progress).parameters.keys() - {"self"}
+    assert stand_in == inspect.signature(ui.progress).parameters.keys()

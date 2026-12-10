@@ -29,8 +29,8 @@ class World(Runs):
                 (self.folder / kind / name).write_text("file")
         return super().run_steps(text, steps, **options)
 
-    def box_install(self, pkg, info, title, **options):
-        self.box_installs.append((title, options))
+    def box_install_quietly(self, pkg, info, title):
+        self.box_installs.append(title)
         return self.box_install_code
 
     def setup_box(self, kind, size):
@@ -44,7 +44,7 @@ def world(monkeypatch, tmp_path):
     monkeypatch.setattr(sources, "FROM_SOURCE", tmp_path / "from-source")
     state = World(tmp_path)
     stub(monkeypatch, windows, run_steps=state.run_steps, failed=state.failed)
-    stub(monkeypatch, targets, box_install=state.box_install)
+    stub(monkeypatch, targets, box_install_quietly=state.box_install_quietly)
     stub(monkeypatch, boxes, box_exists=lambda name: not state.new_box, first_time=("First time text.", SETUP_MB),
          room_for=lambda need: state.room and need, setup_need=lambda size: size, setup_box=state.setup_box)
     stub(monkeypatch, sources, source_packages=lambda kind, box, found: state.apps)
@@ -114,7 +114,7 @@ def test_an_existing_box_is_not_set_up_again(world, tmp_path):
 
 def test_the_source_package_is_installed_quietly_in_the_box_with_a_title_naming_it(world, tmp_path):
     install_with(world, tmp_path)
-    assert world.box_installs == [("repo-pkg (download source)", {"quiet": True})]
+    assert world.box_installs == ["repo-pkg (download source)"]
 
 
 def test_a_source_package_already_in_the_box_is_not_installed_again(world, tmp_path):

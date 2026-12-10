@@ -9259,3 +9259,42 @@ msgid ""
 msgstr ""
 "পুরোনো এন্ট্রি Boot%s সরানো শেষ হয়নি। Boot%s হলো %s এন্ট্রি। efibootmgr দিয়ে এগুলো "
 "পরীক্ষা করুন।"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"একটি নতুন এন্ট্রি তৈরি হয়েছে, কিন্তু বুট এন্ট্রিগুলো পড়া যায়নি। efibootmgr দিয়ে সেগুলো "
+"পরীক্ষা করুন।"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi-এ EFI পার্টিশন খুঁজে পাওয়া যায়নি।"
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI পার্টিশনের তথ্য পড়া যায়নি।"
+
+msgid "Could not read the boot entries."
+msgstr "বুট এন্ট্রিগুলো পড়া যায়নি।"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "এই সিস্টেমের জন্য কোনো বুট এন্ট্রি পাওয়া যায়নি। কিছু করার নেই।"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"বুট এন্ট্রিগুলোর মধ্যে কোনো নতুন এন্ট্রি দেখা যাচ্ছে না। পুরোনোটি যেমন ছিল তেমনই রাখা "
+"হয়েছে।"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI মোডে বুট করা হয়নি। কিছু করার নেই।"
+
+msgid "Run with sudo."
+msgstr "sudo দিয়ে চালান।"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "স্বয়ংক্রিয় আপডেট আগে থেকেই চলছে। শেষ না হওয়া পর্যন্ত এটি অনুসরণ করা হচ্ছে।"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "নতুন এন্ট্রি তৈরি হয়নি। পুরোনোটি যেমন ছিল তেমনই রাখা হয়েছে।"
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr ইনস্টল করা নেই।"

@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from evenkeel_os_packages import after_restart, boxes, installed, launchers, login_apps, printers, targets, vpn
+from evenkeel_os_packages import after_restart, boxes, installed, launchers, login_apps, printers, targets, vpn, windows
 from package_fakes import move_files, stub, watch
 
 
@@ -55,7 +55,8 @@ def test_nothing_pending_gives_no_messages_and_leaves_no_file(login):
 
 def test_boxes_made_before_the_helpers_existed_get_them_quietly(login, monkeypatch):
     stub(monkeypatch, after_restart, boxes_missing_helpers=["rpm", "deb"])
-    stub(monkeypatch, boxes, ensure_helpers=lambda kind, quiet=False: login.calls.append(("helpers", kind, quiet)))
+    stub(monkeypatch, boxes,
+         ensure_helpers=lambda kind, runner: login.calls.append(("helpers", kind, runner is windows.run_steps_quietly)))
     after_restart.after_restart()
     assert login.calls == [("helpers", "rpm", True), ("helpers", "deb", True), ("login files",)]
 

@@ -8501,3 +8501,38 @@ msgid ""
 "them with efibootmgr."
 msgstr ""
 "删除旧启动项 Boot%s 未完成。Boot%s 是 %s 启动项。请用 efibootmgr 检查它们。"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr "已创建新启动项，但无法读取启动项。请用 efibootmgr 检查它们。"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "在 /boot/efi 找不到 EFI 分区。"
+
+msgid "Could not read the EFI partition details."
+msgstr "无法读取 EFI 分区的详细信息。"
+
+msgid "Could not read the boot entries."
+msgstr "无法读取启动项。"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "未找到此系统的启动项。无需操作。"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "启动项中没有出现新的启动项。旧启动项保持不变。"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "未以 UEFI 模式启动。无需操作。"
+
+msgid "Run with sudo."
+msgstr "请使用 sudo 运行。"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "自动更新已在运行。将持续跟踪，直到完成。"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "未创建新启动项。旧启动项保持不变。"
+
+msgid "efibootmgr is not installed."
+msgstr "未安装 efibootmgr。"

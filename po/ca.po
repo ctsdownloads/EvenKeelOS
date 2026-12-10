@@ -9403,3 +9403,46 @@ msgid ""
 msgstr ""
 "L'eliminació de l'entrada antiga Boot%s no s'ha completat. Boot%s és "
 "l'entrada de %s. Comproveu-les amb efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"S'ha creat una entrada nova, però no s'han pogut llegir les entrades "
+"d'arrencada. Comproveu-les amb efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "No s'ha trobat la partició EFI a /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "No s'han pogut llegir els detalls de la partició EFI."
+
+msgid "Could not read the boot entries."
+msgstr "No s'han pogut llegir les entrades d'arrencada."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"No s'ha trobat cap entrada d'arrencada per a aquest sistema. No hi ha res a "
+"fer."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"No apareix cap entrada nova a les entrades d'arrencada. L'antiga s'ha deixat "
+"tal com estava."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "No s'ha arrencat en mode UEFI. No hi ha res a fer."
+
+msgid "Run with sudo."
+msgstr "Executeu-ho amb sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"L'actualització automàtica ja s'està executant. Se'n fa el seguiment fins "
+"que acabi."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "No s'ha creat l'entrada nova. L'antiga s'ha deixat tal com estava."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr no està instal·lat."

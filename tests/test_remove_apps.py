@@ -143,7 +143,7 @@ def test_a_system_package_is_uninstalled_and_needs_a_restart(world):
 
 def test_a_system_package_is_tried_again_by_its_full_name_when_the_short_name_fails(world, monkeypatch):
     answers = iter([False, True])
-    stub(monkeypatch, windows, run_steps=lambda text, steps, **_o: world.runs.append(steps) or next(answers))
+    stub(monkeypatch, windows, run_steps=lambda text, steps: world.runs.append(steps) or next(answers))
     listed({"where": "system", "package": "foo", "title": "Foo", "nevra": "foo-1.0.x86_64"})
     assert remove_first(world) == 0
     assert world.runs == [[["rpm-ostree", "uninstall", "foo"]], [["rpm-ostree", "uninstall", "foo-1.0.x86_64"]]]
@@ -204,7 +204,7 @@ def test_an_fedora_box_app_is_never_purged(world):
 def test_the_exports_are_removed_before_the_package(world, monkeypatch):
     order = []
     stub(monkeypatch, launchers, unexport=lambda entry: order.append("unexport"))
-    stub(monkeypatch, windows, run_steps=lambda text, steps, **_o: order.append("run") or True)
+    stub(monkeypatch, windows, run_steps=lambda text, steps: order.append("run") or True)
     listed({"where": RPM_BOX, "package": "foo", "title": "Foo"}, {"where": RPM_BOX, "package": "bar", "title": "Bar"})
     remove_first(world)
     assert order == ["unexport", "run"]

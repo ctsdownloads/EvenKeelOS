@@ -9425,3 +9425,42 @@ msgid ""
 msgstr ""
 "Usuwanie starej pozycji Boot%s nie zostało ukończone. Boot%s to pozycja %s. "
 "Sprawdź je za pomocą efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Utworzono nową pozycję, ale nie udało się odczytać pozycji rozruchu. Sprawdź "
+"je za pomocą efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Nie udało się znaleźć partycji EFI w /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Nie udało się odczytać szczegółów partycji EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Nie udało się odczytać pozycji rozruchu."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Nie znaleziono pozycji rozruchu dla tego systemu. Nie ma nic do zrobienia."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Wśród pozycji rozruchu nie widać nowej pozycji. Starą pozostawiono bez zmian."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "System nie został uruchomiony w trybie UEFI. Nie ma nic do zrobienia."
+
+msgid "Run with sudo."
+msgstr "Uruchom z sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Automatyczna aktualizacja już trwa. Jest śledzona do zakończenia."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Nowa pozycja nie została utworzona. Starą pozostawiono bez zmian."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr nie jest zainstalowany."

@@ -9251,3 +9251,43 @@ msgid ""
 msgstr ""
 "Odstranění staré položky Boot%s nebylo dokončeno. Boot%s je položka %s. "
 "Zkontrolujte je pomocí efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Nová položka byla vytvořena, ale položky spouštění se nepodařilo přečíst. "
+"Zkontrolujte je pomocí efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Oddíl EFI se na /boot/efi nepodařilo najít."
+
+msgid "Could not read the EFI partition details."
+msgstr "Podrobnosti o oddílu EFI se nepodařilo přečíst."
+
+msgid "Could not read the boot entries."
+msgstr "Položky spouštění se nepodařilo přečíst."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Pro tento systém nebyla nalezena žádná položka spouštění. Není co dělat."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Mezi položkami spouštění se nová položka nezobrazuje. Stará položka zůstala "
+"beze změny."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Počítač nebyl spuštěn v režimu UEFI. Není co dělat."
+
+msgid "Run with sudo."
+msgstr "Spusťte s sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Automatická aktualizace už běží. Sleduje se, dokud neskončí."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Nová položka nebyla vytvořena. Stará položka zůstala beze změny."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr není nainstalován."

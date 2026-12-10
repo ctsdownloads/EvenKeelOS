@@ -9344,3 +9344,45 @@ msgid ""
 msgstr ""
 "La rimozione della vecchia voce Boot%s non è stata completata. Boot%s è la "
 "voce di %s. Controllarle con efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"È stata creata una nuova voce, ma non è stato possibile leggere le voci di "
+"avvio. Controllarle con efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Impossibile trovare la partizione EFI in /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Impossibile leggere i dettagli della partizione EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Impossibile leggere le voci di avvio."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Nessuna voce di avvio trovata per questo sistema. Niente da fare."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Nessuna nuova voce compare tra le voci di avvio. Quella vecchia è stata "
+"lasciata com'è."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Avvio non eseguito in modalità UEFI. Niente da fare."
+
+msgid "Run with sudo."
+msgstr "Eseguire con sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"L'aggiornamento automatico è già in esecuzione. Viene seguito fino al "
+"termine."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr ""
+"La nuova voce non è stata creata. Quella vecchia è stata lasciata com'è."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr non è installato."

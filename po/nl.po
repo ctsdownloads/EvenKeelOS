@@ -9382,3 +9382,43 @@ msgid ""
 msgstr ""
 "Het verwijderen van de oude vermelding Boot%s is niet voltooid. Boot%s is de "
 "vermelding voor %s. Controleer ze met efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Er is een nieuwe vermelding gemaakt, maar de opstartvermeldingen konden niet "
+"worden gelezen. Controleer ze met efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Kan de EFI-partitie op /boot/efi niet vinden."
+
+msgid "Could not read the EFI partition details."
+msgstr "Kan de details van de EFI-partitie niet lezen."
+
+msgid "Could not read the boot entries."
+msgstr "Kan de opstartvermeldingen niet lezen."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Er is geen opstartvermelding voor dit systeem gevonden. Er is niets te doen."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"In de opstartvermeldingen verschijnt geen nieuwe vermelding. De oude is met "
+"rust gelaten."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Niet opgestart in UEFI-modus. Er is niets te doen."
+
+msgid "Run with sudo."
+msgstr "Voer uit met sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "De automatische update draait al. Hij wordt gevolgd tot hij klaar is."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "De nieuwe vermelding is niet gemaakt. De oude is met rust gelaten."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr is niet geïnstalleerd."

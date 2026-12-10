@@ -9542,3 +9542,46 @@ msgid ""
 msgstr ""
 "Das Entfernen des alten Eintrags Boot%s wurde nicht abgeschlossen. Boot%s "
 "ist der Eintrag für %s. Prüfen Sie beide mit efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Ein neuer Eintrag wurde erstellt, aber die Starteinträge konnten nicht "
+"gelesen werden. Prüfen Sie sie mit efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Die EFI-Partition unter /boot/efi wurde nicht gefunden."
+
+msgid "Could not read the EFI partition details."
+msgstr "Die Details der EFI-Partition konnten nicht gelesen werden."
+
+msgid "Could not read the boot entries."
+msgstr "Die Starteinträge konnten nicht gelesen werden."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Für dieses System wurde kein Starteintrag gefunden. Es gibt nichts zu tun."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"In den Starteinträgen erscheint kein neuer Eintrag. Der alte wurde nicht "
+"angetastet."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Nicht im UEFI-Modus gestartet. Es gibt nichts zu tun."
+
+msgid "Run with sudo."
+msgstr "Mit sudo ausführen."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Die automatische Aktualisierung läuft bereits. Sie wird verfolgt, bis sie "
+"fertig ist."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr ""
+"Der neue Eintrag wurde nicht erstellt. Der alte wurde nicht angetastet."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr ist nicht installiert."

@@ -84,7 +84,7 @@ def use_installed_copy(pkg, info):
     if not go_on:
         return code
     if mode == "system-update":
-        return targets.install_system(pkg, title, reading.NEEDS["printer"] in info["blocking"], update=True)
+        return targets.update_system(pkg, title)
     if mode != "install":
         return targets.box_install(pkg, info, title, mode=mode)
     return None

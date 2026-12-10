@@ -9251,3 +9251,45 @@ msgid ""
 msgstr ""
 "Fjernelsen af den gamle indgang Boot%s blev ikke færdig. Boot%s er indgangen "
 "%s. Tjek dem med efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Der blev oprettet en ny indgang, men opstartsindgangene kunne ikke læses. "
+"Tjek dem med efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Kunne ikke finde EFI-partitionen på /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Kunne ikke læse oplysningerne om EFI-partitionen."
+
+msgid "Could not read the boot entries."
+msgstr "Kunne ikke læse opstartsindgangene."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Der blev ikke fundet nogen opstartsindgang til dette system. Der er intet at "
+"gøre."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Der vises ingen ny indgang blandt opstartsindgangene. Den gamle blev ladt "
+"være."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Ikke startet i UEFI-tilstand. Der er intet at gøre."
+
+msgid "Run with sudo."
+msgstr "Kør med sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Den automatiske opdatering kører allerede. Den følges, indtil den er færdig."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Den nye indgang blev ikke oprettet. Den gamle blev ladt være."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr er ikke installeret."

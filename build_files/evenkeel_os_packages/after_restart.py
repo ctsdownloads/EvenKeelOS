@@ -4,7 +4,7 @@ import subprocess
 
 from evenkeel_os_ui import _, ask, notify, offer_restart, say
 from evenkeel_os_packages import (boxes, common, installed, launchers, login_apps, printers, targets, update_notes,
-                                  vpn)
+                                  vpn, windows)
 
 
 PENDING = common.STATE.with_name("pending.json")
@@ -60,7 +60,7 @@ def boxes_missing_helpers():
 def fix_old_setups():
     """Give boxes and launchers made by an older Install Package File what they now need."""
     for k in boxes_missing_helpers():
-        boxes.ensure_helpers(k, quiet=True)
+        boxes.ensure_helpers(k, windows.run_steps_quietly)
     for f, box in launchers.launchers_to_fix():      # app grid entries made by an older Install Package File
         launchers.fix_launcher(f, box)
     login_apps.fix_app_login_files()

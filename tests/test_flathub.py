@@ -1,5 +1,6 @@
 import pytest
-from evenkeel_os_packages import flathub, reading
+from evenkeel_os_packages import app_list, flathub, reading, windows
+from package_fakes import FAILED_EXIT, Runs, move_files, stub, watch
 
 APP_ID_LIMIT = 4
 SEARCH_HIT_LIMIT = 10
@@ -145,3 +146,38 @@ def test_an_exact_name_wins_over_an_earlier_verified_loose_one(web):
 def test_a_hit_without_an_id_or_name_matches_nothing(web):
     web.hits = {"Foo": {"hits": [{"name": ""}, {}]}, "foo": {"hits": []}}
     assert flathub.flathub_match(package("foo"), {"title": "Foo"}) is None
+
+
+@pytest.fixture
+def installs(monkeypatch, tmp_path):
+    """Installing from Flathub: the progress runs are noted, and a run works unless it is told to fail."""
+    move_files(monkeypatch, tmp_path)
+    state = Runs()
+    stub(monkeypatch, windows, run_steps=state.run_steps, failed=state.failed)
+    state.screen = watch(monkeypatch, flathub)
+    return state
+
+
+def test_an_app_is_installed_from_flathub_and_listed_with_a_note_of_how_it_updates(installs):
+    assert flathub.install("org.x.Foo", "Foo") == 0
+    assert installs.runs == [("Installing Foo from Flathub.",
+                              [["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", "org.x.Foo"]])]
+    assert app_list.load() == [{"title": "Foo", "package": "org.x.Foo", "where": "flathub"}]
+    assert installs.screen.notified == ["Foo is installed."]
+    assert installs.screen.texts()[0].startswith("Foo is installed. Find it in Show Apps.\n\n")
+
+
+def test_an_app_installed_without_a_summary_is_listed_and_noted_but_not_announced_in_a_window(installs):
+    assert flathub.install_without_summary("org.x.Foo", "Foo") == 0
+    assert app_list.load() == [{"title": "Foo", "package": "org.x.Foo", "where": "flathub"}]
+    assert installs.screen.notified == ["Foo is installed."]
+    assert not installs.screen.said
+
+
+@pytest.mark.parametrize("install", [flathub.install, flathub.install_without_summary])
+def test_an_install_that_fails_says_what_failed_and_lists_nothing(installs, install):
+    installs.run_results = [False]
+    assert install("org.x.Foo", "Foo") == FAILED_EXIT
+    assert installs.failed_names() == ["Installing Foo"]
+    assert not app_list.load()
+    assert not installs.screen.said

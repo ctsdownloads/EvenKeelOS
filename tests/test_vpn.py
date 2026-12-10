@@ -129,7 +129,7 @@ def test_turn_on_stops_when_the_group_cannot_be_joined(system, commands, monkeyp
 def remove_setup(system, commands, monkeypatch, next_start=("testvpn",)):
     commands.answer(SYSTEMCTL)
     commands.answer("rpm-ostree", "uninstall")
-    monkeypatch.setattr(vpn, "requested", lambda booted=True: list(next_start))
+    monkeypatch.setattr(vpn, "requested_next_start", lambda: list(next_start))
     return app(system, group="vpngroup", folders=[{"path": "/var/lib/testvpn", "group": "x", "mode": "755"}])
 
 
@@ -205,3 +205,63 @@ def test_a_folder_that_cannot_be_deleted_stays_on_the_list(system, monkeypatch, 
 def test_main_runs_only_as_root(monkeypatch, refused):
     monkeypatch.setattr(evenkeel_os_ui.os, "geteuid", lambda: 1000)
     assert refused(vpn.main, ["evenkeel-os-vpn", "remove", "mullvad"]) == "This helper runs as root, through polkit."
+
+
+def states(monkeypatch, answer):
+    """Stands in for rpm-ostree's list of system versions; the flags it was asked with are noted."""
+    asked = []
+    monkeypatch.setattr(vpn.health, "deployments", lambda *flags: asked.append(flags) or answer)
+    return asked
+
+
+def test_the_running_system_is_asked_about_its_added_packages(monkeypatch):
+    asked = states(monkeypatch, [{"requested-packages": ["testvpn"]}])
+    assert vpn.requested_now() == {"testvpn"}
+    assert asked == [("--booted",)]
+
+
+def test_the_version_that_starts_next_is_asked_about_without_the_booted_flag(monkeypatch):
+    asked = states(monkeypatch, [{"requested-packages": ["later"]}, {"requested-packages": ["older"]}])
+    assert vpn.requested_next_start() == {"later"}
+    assert asked == [()]
+
+
+def test_a_system_state_that_cannot_be_read_stops_the_helper(monkeypatch, refused):
+    states(monkeypatch, None)
+    assert refused(vpn.requested_now) == "Couldn't read the system's state."
+    assert refused(vpn.requested_next_start) == "Couldn't read the system's state."
+
+
+def test_a_noted_item_can_be_taken_off_the_list_again(system):
+    vpn.note_added("groups", "vpngroup")
+    vpn.note_added("groups", "other")
+    vpn.note_removed("groups", "vpngroup")
+    assert json.loads(vpn.ADDED.read_text())["groups"] == ["other"]
+
+
+def test_a_group_the_helper_made_is_deleted_and_taken_off_the_list(system, commands, capsys):
+    commands.answer("/usr/sbin/groupdel")
+    vpn.note_added("groups", "vpngroup")
+    vpn.remove_group("vpngroup")
+    assert commands.ran == [["/usr/sbin/groupdel", "vpngroup"]]
+    assert json.loads(vpn.ADDED.read_text())["groups"] == []
+    assert capsys.readouterr().out == "Removed the vpngroup group\n"
+
+
+def test_services_are_turned_on_only_for_a_package_added_to_the_system(system, commands, monkeypatch, refused):
+    monkeypatch.setattr(vpn, "requested_now", set)
+    commands.answer("rpm", "-ql", stdout=f"{system.path}/units/testvpn.service\n")
+    commands.answer("rpm", "-q", "--scripts")
+    assert refused(vpn.services, "testvpn") == "testvpn wasn't added to the system."
+
+
+def test_the_services_a_packages_script_turns_on_are_enabled_and_started(system, commands, monkeypatch):
+    monkeypatch.setattr(vpn, "requested_now", lambda: {"testvpn"})
+    commands.answer("rpm", "-q", "testvpn")
+    commands.answer("rpm", "-ql", stdout=f"{system.path}/units/testvpn.service\n")
+    script = "systemctl enable testvpn.service\nsystemctl start testvpn.service\n"
+    commands.answer("rpm", "-q", "--scripts", stdout=script)
+    commands.answer(SYSTEMCTL)
+    vpn.services("testvpn")
+    assert [SYSTEMCTL, "enable", "testvpn.service"] in commands.ran
+    assert [SYSTEMCTL, "start", "testvpn.service"] in commands.ran

@@ -9400,3 +9400,44 @@ msgid ""
 msgstr ""
 "A régi Boot%s bejegyzés eltávolítása nem fejeződött be. A Boot%s a(z) %s "
 "bejegyzés. Ellenőrizze őket az efibootmgr segítségével."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Új bejegyzés jött létre, de a rendszerindítási bejegyzéseket nem sikerült "
+"beolvasni. Ellenőrizze őket az efibootmgr segítségével."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Nem található az EFI partíció a /boot/efi helyen."
+
+msgid "Could not read the EFI partition details."
+msgstr "Nem sikerült beolvasni az EFI partíció adatait."
+
+msgid "Could not read the boot entries."
+msgstr "Nem sikerült beolvasni a rendszerindítási bejegyzéseket."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Ehhez a rendszerhez nem található rendszerindítási bejegyzés. Nincs teendő."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"A rendszerindítási bejegyzések között nem látszik új bejegyzés. A régit "
+"érintetlenül hagytuk."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Nem UEFI módban indult el a rendszer. Nincs teendő."
+
+msgid "Run with sudo."
+msgstr "Futtassa sudo-val."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Az automatikus frissítés már fut. Addig követjük, amíg be nem fejeződik."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Az új bejegyzés nem jött létre. A régit érintetlenül hagytuk."
+
+msgid "efibootmgr is not installed."
+msgstr "Az efibootmgr nincs telepítve."

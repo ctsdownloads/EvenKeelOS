@@ -43,7 +43,7 @@ def run_box_steps(pkg, title, target, mode):
 
 def repair_then_install(pkg, info, title):
     """Rebuild the box, then install the file again; the exit code."""
-    if boxes.repair(pkg.kind, confirm=False) != 0:
+    if boxes.repair_without_asking(pkg.kind) != 0:
         return 1
     return box_install(pkg, info, title)
 
@@ -107,17 +107,27 @@ def say_installed(pkg, title, entry, mode, extra):
     say(done + " " + where + extra + "\n\n" + how)
 
 
-def box_install(pkg, info, title, quiet=False, mode="install"):
-    """Install into the existing box; mode is install, reinstall, update or older."""
+def install_in_box(pkg, info, title, mode, run_helper_steps):
+    """Put the package in the existing box and list it; its record, or None when the steps failed."""
     box = common.BOXES[pkg.kind]["name"]
     f = str(staged_copy(pkg))
-    boxes.ensure_helpers(pkg.kind, quiet=quiet)      # boxes made before the helpers were part of the setup
+    boxes.ensure_helpers(pkg.kind, run_helper_steps)      # boxes made before the helpers were part of the setup
     before = box_before(box, pkg.kind)
     if not run_box_steps(pkg, title, f, mode):
-        return 1 if quiet else box_failed(pkg, info, title)
-    entry = record_install(pkg, info, title, f, before)
-    if quiet:
-        return 0
+        return None
+    return record_install(pkg, info, title, f, before)
+
+
+def box_install_quietly(pkg, info, title):
+    """Install into the existing box with no messages after it, as a repair does; the exit code."""
+    return 0 if install_in_box(pkg, info, title, "install", windows.run_steps_quietly) else 1
+
+
+def box_install(pkg, info, title, mode="install"):
+    """Install into the existing box; mode is install, reinstall, update or older."""
+    entry = install_in_box(pkg, info, title, mode, windows.run_steps)
+    if entry is None:
+        return box_failed(pkg, info, title)
     extra = add_device_rule(pkg, info, entry) if info["safe_rules"] else ""
     if info["notes"]:
         extra += "\n\n" + _("In the box, these won't work:") + "\n" + common.plain_list(info["notes"])
@@ -169,8 +179,19 @@ def install_from_fedora(pkg, title, printer, version, services=False):
     return 0
 
 
-def install_system(pkg, title, printer=False, update=False, services=False):
-    if not update and pkg.kind == "rpm":
+def layer_file(pkg, title, cmd, texts):
+    """Run the rpm-ostree command in a progress window and list the package; the exit code."""
+    what, started, failure = texts
+    notify(started)
+    if not windows.run_steps(what, [cmd]):
+        windows.failed(failure)
+        return 1
+    app_list.remember({"title": title, "package": pkg.name, "nevra": pkg.nevra, "where": "system", "version": pkg.evr})
+    return 0
+
+
+def install_system(pkg, title, printer=False, services=False):
+    if pkg.kind == "rpm":
         version = fedora_package_version(pkg.name)
         if version:
             newer = "\n\n" + _("Your file is newer than Fedora's. Use the file only if you need that newer version "
@@ -183,27 +204,29 @@ def install_system(pkg, title, printer=False, update=False, services=False):
             if answer != "extra":
                 return 1
     f = str(staged_copy(pkg))
-    if update:      # the layered file is swapped for the newer one in one step
-        old = next((r for r in app_list.load() if r["where"] == "system" and r["package"] == pkg.name), {})
-        cmd = ["rpm-ostree", "uninstall", old.get("nevra") or pkg.name, "--install", f]
-        what = _("Updating {title} on the system. This can take a few minutes.").format(title=title)
-        started = _("Updating {title} on the system. A progress window shows it.").format(title=title)
-    else:
-        cmd = ["rpm-ostree", "install", "--idempotent", f]
-        what = _("Adding {title} to the system. This can take a few minutes.").format(title=title)
-        started = _("Adding {title} to the system. A progress window shows it.").format(title=title)
-    notify(started)
-    if not windows.run_steps(what, [cmd]):
-        windows.failed((_("Updating {title} on the system") if update else _("Adding {title} to the system"))
-                       .format(title=title))
+    texts = (_("Adding {title} to the system. This can take a few minutes.").format(title=title),
+             _("Adding {title} to the system. A progress window shows it.").format(title=title),
+             _("Adding {title} to the system").format(title=title))
+    if layer_file(pkg, title, ["rpm-ostree", "install", "--idempotent", f], texts) != 0:
         return 1
-    app_list.remember({"title": title, "package": pkg.name, "nevra": pkg.nevra, "where": "system", "version": pkg.evr})
     # this system ignores an install script turning on a service, so it is done after the restart
-    after_restart.add_pending({"title": title, "package": pkg.name, "printer": printer and not update,
-                               "version": pkg.evr, "services": services and not update})
-    if update:
-        notify(_("{title} is updated. Restart to use the new version.").format(title=title))
-        offer_restart(_("{title} is updated. Restart to use the new version.").format(title=title))
-    else:
-        after_restart.offer(title, ready_note(printer, update_notes.UPDATES_SYSTEM))
+    after_restart.add_pending({"title": title, "package": pkg.name, "printer": printer, "version": pkg.evr,
+                               "services": services})
+    after_restart.offer(title, ready_note(printer, update_notes.UPDATES_SYSTEM))
+    return 0
+
+
+def update_system(pkg, title):
+    """Swap the layered file for the newer one in one step."""
+    f = str(staged_copy(pkg))
+    old = next((r for r in app_list.load() if r["where"] == "system" and r["package"] == pkg.name), {})
+    texts = (_("Updating {title} on the system. This can take a few minutes.").format(title=title),
+             _("Updating {title} on the system. A progress window shows it.").format(title=title),
+             _("Updating {title} on the system").format(title=title))
+    if layer_file(pkg, title, ["rpm-ostree", "uninstall", old.get("nevra") or pkg.name, "--install", f], texts) != 0:
+        return 1
+    after_restart.add_pending({"title": title, "package": pkg.name, "printer": False, "version": pkg.evr,
+                               "services": False})
+    notify(_("{title} is updated. Restart to use the new version.").format(title=title))
+    offer_restart(_("{title} is updated. Restart to use the new version.").format(title=title))
     return 0

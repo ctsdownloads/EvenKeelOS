@@ -65,12 +65,21 @@ def ours(path, name):
     return first_line(path) == marker(name)
 
 
-def requested(booted=True):
-    """Package names added to the running system (or, booted=False, to the version that starts next)."""
-    ds = health.deployments(*(["--booted"] if booted else []))
+def requested_in(*deployment_args):
+    ds = health.deployments(*deployment_args)
     if not ds:
         fail(_("Couldn't read the system's state."))
     return health.requested(ds[0])
+
+
+def requested_now():
+    """Package names added to the running system."""
+    return requested_in("--booted")
+
+
+def requested_next_start():
+    """Package names added to the version that starts next."""
+    return requested_in()
 
 
 def installed(package):
@@ -88,9 +97,15 @@ def added():
         return {"groups": [], "folders": []}
 
 
-def note_added(kind, item, keep=True):
+def note_added(kind, item):
     a = added()
-    a[kind] = sorted(set(a.get(kind, [])) - {item} | ({item} if keep else set()))
+    a[kind] = sorted(set(a.get(kind, [])) | {item})
+    save_json(ADDED, a)
+
+
+def note_removed(kind, item):
+    a = added()
+    a[kind] = sorted(set(a.get(kind, [])) - {item})
     save_json(ADDED, a)
 
 
@@ -192,7 +207,7 @@ def remove(name, v):
             (UNITS / unit).unlink()
     systemctl("daemon-reload")
     # the version that starts next: an app installed and removed before a restart is only there
-    next_start = requested(booted=False)
+    next_start = requested_next_start()
     layered = [p for p in v["packages"] if p in next_start]
     if layered and subprocess.run(["rpm-ostree", "uninstall", *layered], check=False).returncode != 0:
         fail(_("{title} was not removed.").format(title=v["title"]))
@@ -214,7 +229,7 @@ def remove_added_folders(folders):
             except OSError as e:
                 print(f"{d['path']} was not removed: {e}")
                 continue
-            note_added("folders", d["path"], keep=False)
+            note_removed("folders", d["path"])
 
 
 def remove_group(group):
@@ -231,7 +246,7 @@ def remove_group(group):
     if subprocess.run(["/usr/sbin/groupdel", group], check=False).returncode != 0:
         print(f"The {group} group was not removed.")
         return
-    note_added("groups", group, keep=False)
+    note_removed("groups", group)
     print(f"Removed the {group} group")
 
 
@@ -257,7 +272,7 @@ def asked_for(script, units):
 def services(package):
     listed = subprocess.run(["rpm", "-ql", package], capture_output=True, text=True, check=False)
     scripts = subprocess.run(["rpm", "-q", "--scripts", package], capture_output=True, text=True, check=False)
-    if package not in requested() or not installed(package) or listed.returncode or scripts.returncode:
+    if package not in requested_now() or not installed(package) or listed.returncode or scripts.returncode:
         fail(_("{package} wasn't added to the system.").format(package=package))
     units = [os.path.basename(f) for f in listed.stdout.split()
              if f.startswith(UNIT_DIRS) and UNIT.match(os.path.basename(f))]

@@ -159,7 +159,7 @@ def test_a_failed_remove_exits_with_failure_and_does_not_say_removed(codecs):
 @pytest.mark.parametrize("args", [[], ["web", "full"], ["remove"], ["everything"]])
 def test_the_setup_helper_wants_exactly_one_of_web_full_or_skip(codecs, args):
     done = codecs.setup(*args)
-    assert (done.returncode, done.stdout) == (2, "usage: evenkeel-os-codecs-setup web|full|skip\n")
+    assert (done.returncode, done.stdout) == (2, "usage: evenkeel-os-codecs-setup web|full|skip|--open\n")
 
 
 def test_the_first_boot_opens_the_setup_window_once(codecs):

@@ -9267,3 +9267,43 @@ msgid ""
 msgstr ""
 "Việc xóa mục cũ Boot%s chưa hoàn tất. Boot%s là mục %s. Hãy kiểm tra chúng "
 "bằng efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Đã tạo một mục mới, nhưng không thể đọc các mục khởi động. Hãy kiểm tra "
+"chúng bằng efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Không tìm thấy phân vùng EFI tại /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Không thể đọc chi tiết phân vùng EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Không thể đọc các mục khởi động."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Không tìm thấy mục khởi động nào cho hệ thống này. Không có gì để làm."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Không có mục mới nào xuất hiện trong các mục khởi động. Mục cũ được giữ "
+"nguyên."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Không khởi động ở chế độ UEFI. Không có gì để làm."
+
+msgid "Run with sudo."
+msgstr "Hãy chạy với sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Bản cập nhật tự động đang chạy rồi. Đang theo dõi cho đến khi hoàn tất."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Mục mới chưa được tạo. Mục cũ được giữ nguyên."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr chưa được cài đặt."

@@ -9310,3 +9310,42 @@ msgid ""
 msgstr ""
 "Uklanjanje stare stavke Boot%s nije dovršeno. Boot%s je stavka za %s. "
 "Provjerite ih pomoću efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Nova je stavka stvorena, ali se stavke pokretanja nisu mogle pročitati. "
+"Provjerite ih pomoću efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Nije moguće pronaći EFI particiju na /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Nije moguće pročitati detalje EFI particije."
+
+msgid "Could not read the boot entries."
+msgstr "Nije moguće pročitati stavke pokretanja."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Nije pronađena stavka pokretanja za ovaj sustav. Nema ništa za učiniti."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Među stavkama pokretanja nema nove stavke. Stara je ostavljena netaknuta."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Sustav nije pokrenut u UEFI načinu. Nema ništa za učiniti."
+
+msgid "Run with sudo."
+msgstr "Pokrenite pomoću sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Automatsko ažuriranje već je u tijeku. Prati se dok se ne završi."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Nova stavka nije stvorena. Stara je ostavljena netaknuta."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr nije instaliran."

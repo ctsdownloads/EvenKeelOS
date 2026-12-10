@@ -1,5 +1,6 @@
 import pytest
-from evenkeel_os_packages import app_list, boxes, common, hwrules, launchers, targets, update_notes, windows
+from evenkeel_os_packages import (after_restart, app_list, boxes, common, hwrules, installed, launchers, targets,
+                                  update_notes, windows)
 from package_fakes import FAILED_EXIT, Pkg, Runs, move_files, stub, watch
 
 RPM_BOX = common.BOXES["rpm"]["name"]
@@ -17,8 +18,8 @@ class World(Runs):
         self.repos, self.repo_calls = [["old"], ["old"]], 0
         self.exported = (["foo.desktop"], ["foo"])
 
-    def repair(self, kind, **options):
-        self.calls.append(("repair", kind, options))
+    def repair_without_asking(self, kind):
+        self.calls.append(("repair", kind))
         return self.repair_code
 
     def box_repos(self, box, kind):
@@ -31,8 +32,8 @@ def world(monkeypatch, tmp_path):
     move_files(monkeypatch, tmp_path)
     state = World()
     stub(monkeypatch, windows, run_steps=state.run_steps, failed=state.failed)
-    stub(monkeypatch, boxes, box_works=lambda name: state.works, repair=state.repair,
-         ensure_helpers=lambda kind, quiet=False: state.calls.append(("helpers", kind, quiet)))
+    stub(monkeypatch, boxes, box_works=lambda name: state.works, repair_without_asking=state.repair_without_asking,
+         ensure_helpers=lambda kind, runner: state.calls.append(("helpers", kind, runner is windows.run_steps_quietly)))
     stub(monkeypatch, hwrules, box_rules={"rule-a"},
          new_box_rules=lambda box, before, info: state.calls.append(("rules", box, before)))
     stub(monkeypatch, update_notes, box_repos=state.box_repos, adds_source=False, where_to_find="WHERE",
@@ -43,12 +44,22 @@ def world(monkeypatch, tmp_path):
     return state
 
 
-def install(world, kind="rpm", info=None, **options):
+def staged_package(world, kind, info):
     info = {"safe_rules": {}, "notes": [], **(info or {})}
     path = world.tmp_path / "downloads" / f"foo.{kind}"
     path.parent.mkdir(exist_ok=True)
     path.write_text("package")
-    return targets.box_install(Pkg(kind, evr="1:2.0-1", path=path), info, "Foo", **options)
+    return Pkg(kind, evr="1:2.0-1", path=path), info
+
+
+def install(world, kind="rpm", info=None, **options):
+    pkg, info = staged_package(world, kind, info)
+    return targets.box_install(pkg, info, "Foo", **options)
+
+
+def install_quietly(world, kind="rpm", info=None):
+    pkg, info = staged_package(world, kind, info)
+    return targets.box_install_quietly(pkg, info, "Foo")
 
 
 def test_the_file_is_copied_into_the_cache_and_installed_from_there(world):
@@ -60,7 +71,7 @@ def test_the_file_is_copied_into_the_cache_and_installed_from_there(world):
 
 
 def test_helpers_are_added_to_an_older_box_before_the_install(world):
-    install(world, quiet=True)
+    install_quietly(world)
     assert world.calls[0] == ("helpers", "rpm", True)
     install(world)
     assert ("helpers", "rpm", False) in world.calls
@@ -96,7 +107,7 @@ def test_each_mode_runs_its_own_ubuntu_command(world, mode, extra):
 
 
 def test_a_quiet_install_says_nothing_and_asks_nothing(world):
-    assert install(world, quiet=True) == 0
+    assert install_quietly(world) == 0
     assert not world.screen.said
     assert not world.screen.notified
     assert [entry["package"] for entry in app_list.load()] == ["foo"]
@@ -104,7 +115,7 @@ def test_a_quiet_install_says_nothing_and_asks_nothing(world):
 
 def test_a_quiet_install_that_fails_is_only_a_failure(world):
     world.run_results = [False]
-    assert install(world, quiet=True) == FAILED_EXIT
+    assert install_quietly(world) == FAILED_EXIT
     assert not world.failures
     assert not app_list.load()
 
@@ -129,7 +140,7 @@ def test_a_failed_install_in_a_broken_box_offers_to_repair_it(world):
 def test_repairing_the_box_then_installs_again(world):
     world.run_results, world.works, world.press_offer = [False, True], False, True
     assert install(world) == 0
-    assert ("repair", "rpm", {"confirm": False}) in world.calls
+    assert ("repair", "rpm") in world.calls
     assert [text for text, _steps in world.runs] == ["Installing Foo in the Fedora box."] * 2
     assert [entry["package"] for entry in app_list.load()] == ["foo"]
 
@@ -241,3 +252,115 @@ def test_rule_and_notes_come_before_the_update_line_in_that_order(world):
     install(world, info={"safe_rules": {"/r.rules": "t"}, "notes": notes})
     text = world.screen.said[0][1]
     assert text.index("Unplug") < text.index("In the box, these won't work:") < text.index(NO_UPDATES)
+
+
+@pytest.fixture
+def system(world, monkeypatch):
+    """Adding to the system: Fedora has no copy of the package unless told; what waits for the restart is noted."""
+    world.fedora = ""
+    world.pending, world.offers = [], []
+    stub(monkeypatch, targets, fedora_package_version=lambda name: world.fedora)
+    stub(monkeypatch, after_restart, add_pending=world.pending.append,
+         offer=lambda title, note: world.offers.append((title, note)))
+    return world
+
+
+def add_to_system(world, kind="rpm", **options):
+    pkg, _info = staged_package(world, kind, None)
+    return targets.install_system(pkg, "Foo", **options)
+
+
+def test_a_file_is_layered_on_the_system_and_listed(system):
+    assert add_to_system(system) == 0
+    text, steps = system.runs[0]
+    assert text == "Adding Foo to the system. This can take a few minutes."
+    assert steps == [["rpm-ostree", "install", "--idempotent", str(system.tmp_path / "cache" / "foo.rpm")]]
+    assert system.screen.notified == ["Adding Foo to the system. A progress window shows it."]
+    assert app_list.load() == [{"title": "Foo", "package": "foo", "nevra": "foo-1:2.0-1.x86_64", "where": "system",
+                                "version": "1:2.0-1"}]
+
+
+def test_what_is_to_happen_after_the_restart_is_queued_with_the_printer_and_services(system):
+    add_to_system(system, printer=True, services=True)
+    assert system.pending == [{"title": "Foo", "package": "foo", "printer": True, "version": "1:2.0-1",
+                               "services": True}]
+    assert system.offers[0][0] == "Foo"
+
+
+def test_a_file_that_cannot_be_layered_says_so_and_is_not_listed(system):
+    system.run_results = [False]
+    assert add_to_system(system) == FAILED_EXIT
+    assert system.failed_names() == ["Adding Foo to the system"]
+    assert not app_list.load()
+    assert not system.pending
+
+
+def test_a_deb_goes_straight_to_the_system_without_asking_fedora(system, monkeypatch):
+    stub(monkeypatch, targets, fedora_package_version=lambda name: pytest.fail("Fedora was asked"))
+    assert add_to_system(system, "deb") == 0
+    assert not system.screen.asked
+
+
+def test_when_fedora_has_the_package_the_person_can_install_it_from_there(system, monkeypatch):
+    system.fedora = "3.0-1"
+    system.screen.answers = ["ok"]
+    stub(monkeypatch, installed, compare=0)
+    stub(monkeypatch, targets, install_from_fedora=lambda *args: ("fedora", args))
+    pkg, _info = staged_package(system, "rpm", None)
+    assert targets.install_system(pkg, "Foo", True, True) == ("fedora", (pkg, "Foo", True, "3.0-1", True))
+    assert not system.runs
+
+
+def test_the_files_own_version_is_used_when_the_person_prefers_it(system, monkeypatch):
+    system.fedora = "3.0-1"
+    system.screen.answers = ["extra"]
+    stub(monkeypatch, installed, compare=1)
+    assert add_to_system(system) == 0
+    assert "Your file is newer than Fedora's." in system.screen.asked[0][0]
+    assert system.runs[0][1][0][:2] == ["rpm-ostree", "install"]
+
+
+def test_cancelling_the_question_about_fedora_installs_nothing(system, monkeypatch):
+    system.fedora = "3.0-1"
+    system.screen.answers = [None]
+    stub(monkeypatch, installed, compare=-1)
+    assert add_to_system(system) == FAILED_EXIT
+    assert not system.runs
+
+
+def update_on_system(world):
+    pkg, _info = staged_package(world, "rpm", None)
+    return targets.update_system(pkg, "Foo")
+
+
+def test_a_newer_file_swaps_out_the_layered_one_in_one_step(system):
+    app_list.save([{"where": "system", "package": "foo", "title": "Foo", "nevra": "foo-1.0-1.x86_64"}])
+    assert update_on_system(system) == 0
+    text, steps = system.runs[0]
+    staged = str(system.tmp_path / "cache" / "foo.rpm")
+    assert text == "Updating Foo on the system. This can take a few minutes."
+    assert steps == [["rpm-ostree", "uninstall", "foo-1.0-1.x86_64", "--install", staged]]
+    assert system.screen.notified == ["Updating Foo on the system. A progress window shows it.",
+                                      "Foo is updated. Restart to use the new version."]
+    assert system.screen.restarts == [("Foo is updated. Restart to use the new version.", "")]
+    assert app_list.load()[0]["version"] == "1:2.0-1"
+
+
+def test_an_update_nothing_is_queued_for_a_printer_or_services(system):
+    update_on_system(system)
+    assert system.pending == [{"title": "Foo", "package": "foo", "printer": False, "version": "1:2.0-1",
+                               "services": False}]
+    assert not system.offers
+
+
+def test_an_update_of_a_package_not_listed_names_the_package(system):
+    update_on_system(system)
+    assert system.runs[0][1][0][:3] == ["rpm-ostree", "uninstall", "foo"]
+
+
+def test_an_update_that_fails_says_so_and_changes_nothing(system):
+    system.run_results = [False]
+    assert update_on_system(system) == FAILED_EXIT
+    assert system.failed_names() == ["Updating Foo on the system"]
+    assert not app_list.load()
+    assert not system.pending

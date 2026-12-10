@@ -5,6 +5,8 @@ import pytest
 import evenkeel_os_health as health
 
 MAKER_AND_ID = "8086:1234"
+COMPARISONS_SKIPPED = 2
+USAGE_EXIT = 2
 
 
 def put(computer, path, text=""):
@@ -185,3 +187,111 @@ def test_disk_unlock_failed_only_when_the_journal_says_so(monkeypatch, answer, f
     monkeypatch.setattr(health, "command_output", lambda cmd: asked.append(cmd) or answer)
     assert health.disk_unlock_failed() is failed
     assert asked == [["journalctl", "-b", "-o", "cat", "--no-pager", "-t", "systemd-cryptsetup"]]
+
+
+@pytest.fixture
+def compared(monkeypatch):
+    """A saved list from this computer with one item, and what has stopped working now (set in `gone`)."""
+    gone = []
+    monkeypatch.setattr(health, "load", lambda path=None: {"machine": "this", "items": {"a": {}}})
+    monkeypatch.setattr(health, "machine", lambda: "this")
+    monkeypatch.setattr(health, "lost", lambda record: gone)
+    monkeypatch.setattr(health, "WAIT", 0)
+    return gone
+
+
+def test_compare_passes_when_everything_still_works_and_clears_an_old_note(compared, computer, capsys):
+    health.write(health.LOST, "1\nSound\n")
+    assert health.broken_now(0) == []
+    assert "still works" in capsys.readouterr().out
+    assert not health.host_path(health.LOST).exists()
+
+
+def test_compare_fails_and_names_what_stopped_working_but_leaves_no_note(compared, computer, capsys):
+    compared.append(("sound:x", "Sound"))
+    assert health.broken_now(0) == ["Sound"]
+    assert "Stopped working: Sound [sound:x]" in capsys.readouterr().out
+    assert not health.host_path(health.LOST).exists()
+
+
+def test_compare_has_nothing_to_compare_without_a_list_from_this_computer(monkeypatch, capsys):
+    monkeypatch.setattr(health, "load", lambda path=None: None)
+    assert health.broken_now(0) == []
+    monkeypatch.setattr(health, "load", lambda path=None: {"machine": "other", "items": {}})
+    monkeypatch.setattr(health, "machine", lambda: "this")
+    assert health.broken_now(0) == []
+    assert capsys.readouterr().out.count("nothing to compare") == COMPARISONS_SKIPPED
+
+
+def test_compare_does_not_count_its_own_failure_against_the_start(compared, monkeypatch, capsys):
+    def broken(record):
+        raise RuntimeError("made-up")
+    monkeypatch.setattr(health, "lost", broken)
+    assert health.broken_now(0) == []
+    assert "The comparison itself failed" in capsys.readouterr().out
+
+
+def test_broken_now_gives_the_names_of_what_stopped_working(compared, computer):
+    compared.extend([("sound:x", "Sound"), ("wifi:y", "Wi-Fi")])
+    assert health.broken_now(0) == ["Sound", "Wi-Fi"]
+
+
+def test_broken_now_gives_nothing_when_everything_still_works(compared, computer):
+    assert health.broken_now(0) == []
+
+
+def on_trial_with_nobody_on_the_screen(monkeypatch, boot_settings):
+    """The boot menu's saved settings are given; asking who is on the screen finds nobody."""
+    monkeypatch.setattr(health, "command_output", lambda cmd: (
+        (0, boot_settings) if cmd[0] == "grub2-editenv" else (1, "")))
+
+
+def test_a_trial_start_where_everything_still_works_passes_without_asking(compared, computer, monkeypatch, capsys):
+    on_trial_with_nobody_on_the_screen(monkeypatch, "greenboot_next_deployment_id=1")
+    assert health.main(["evenkeel-os-health", "trial"]) == 0
+    out = capsys.readouterr().out
+    assert "still works" in out
+    assert "Nobody is on the screen" not in out
+
+
+def test_a_trial_start_that_lost_something_leaves_the_note_and_restarts_when_nobody_can_be_asked(
+        compared, computer, monkeypatch, capsys):
+    on_trial_with_nobody_on_the_screen(monkeypatch, "greenboot_next_deployment_id=1")
+    compared.append(("sound:x", "Sound"))
+    assert health.main(["evenkeel-os-health", "trial"]) == 1
+    assert "Nobody is on the screen to ask, so it restarts now." in capsys.readouterr().out
+    assert health.host_path(health.LOST).read_text().splitlines()[1:] == ["Sound"]
+
+
+def test_the_trial_note_starts_with_the_time_it_was_written(compared, computer, monkeypatch):
+    on_trial_with_nobody_on_the_screen(monkeypatch, "greenboot_next_deployment_id=1")
+    compared.extend([("sound:x", "Sound"), ("wifi:y", "Wi-Fi")])
+    monkeypatch.setattr(health.time, "time", lambda: 1234.5)
+    health.main(["evenkeel-os-health", "trial"])
+    assert health.host_path(health.LOST).read_text() == "1234\nSound\nWi-Fi\n"
+
+
+def test_a_start_that_is_not_a_new_version_on_trial_compares_nothing(compared, computer, monkeypatch, capsys):
+    on_trial_with_nobody_on_the_screen(monkeypatch, "boot_counter=-1")
+    compared.append(("sound:x", "Sound"))
+    assert health.main(["evenkeel-os-health", "trial"]) == 0
+    assert "nothing to compare" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("words", "asked"), [
+    ([], (None, health.RECORD)), (["--no-wait"], (0, health.RECORD)), (["--record=/x.json"], (None, "/x.json")),
+    (["--record=/x.json", "--no-wait"], (0, "/x.json"))])
+def test_compare_by_hand_takes_its_options_and_exits_1_only_when_something_is_lost(monkeypatch, words, asked):
+    calls = []
+    monkeypatch.setattr(health, "broken_now", lambda wait, path: calls.append((wait, path)) or ["Sound"])
+    assert health.main(["evenkeel-os-health", "compare", *words]) == 1
+    monkeypatch.setattr(health, "broken_now", lambda wait, path: [])
+    assert health.main(["evenkeel-os-health", "compare", *words]) == 0
+    assert calls == [asked]
+
+
+@pytest.mark.parametrize("words", [["--now"], ["--no-wait", "--no-wait", "--no-wait"], ["--record"]])
+def test_compare_with_an_option_it_does_not_have_prints_the_usage(monkeypatch, capsys, words):
+    monkeypatch.setattr(health, "broken_now", lambda wait, path: pytest.fail("compared"))
+    assert health.main(["evenkeel-os-health", "compare", *words]) == USAGE_EXIT
+    assert capsys.readouterr().out == health.USAGE + "\n"

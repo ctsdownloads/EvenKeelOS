@@ -9386,3 +9386,40 @@ msgid ""
 msgstr ""
 "Seno įrašo „Boot%s“ pašalinimas nebaigtas. „Boot%s“ yra %s įrašas. "
 "Patikrinkite juos naudodami efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Sukurtas naujas įrašas, bet įkrovos įrašų nepavyko perskaityti. Patikrinkite "
+"juos naudodami efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Nepavyko rasti EFI skaidinio ties /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Nepavyko perskaityti EFI skaidinio duomenų."
+
+msgid "Could not read the boot entries."
+msgstr "Nepavyko perskaityti įkrovos įrašų."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Šiai sistemai įkrovos įrašo nerasta. Nieko daryti nereikia."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "Įkrovos įrašuose naujo įrašo nėra. Senas įrašas paliktas nepakeistas."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Sistema nebuvo paleista UEFI režimu. Nieko daryti nereikia."
+
+msgid "Run with sudo."
+msgstr "Paleiskite su sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Automatinis naujinimas jau vykdomas. Jis stebimas, kol baigsis."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Naujas įrašas nesukurtas. Senas įrašas paliktas nepakeistas."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr neįdiegtas."

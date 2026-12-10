@@ -11,20 +11,23 @@ from evenkeel_os_ui import GUI, _, N_, ask, notify, say
 from evenkeel_os_packages import common
 
 
-CANCELLED = False      # set by run_steps when the person pressed Cancel
 BUSY = common.CACHE / ".busy"   # what this run is doing, for a second window that has to wait for it
 LOG_LIMIT = 2_000_000
 LOG_KEPT = 500_000
 
 
+DONE, FAILED, STOPPED = "done", "failed", "stopped"     # how a run of steps ended; stopped: the person pressed Cancel
+
+
 class Progress:
     """The progress window for a run of steps; with no window (none shown, or closed), steps print instead."""
 
-    def __init__(self, text, count, cancel):
+    def __init__(self, text, count, options):
         self.count = count
         self.bar = None
+        self.cancels = ui.NO_CANCEL not in options      # closing the window stops the run, instead of hiding it
         if GUI:
-            self.bar = ui.progress(text, pulsate=count == 1, cancel=cancel)
+            self.bar = ui.progress(text, ((ui.PULSATE,) if count == 1 else ()) + options)
         else:
             print(text)
 
@@ -56,28 +59,27 @@ def trim_log():
         common.LOG.write_bytes(common.LOG.read_bytes()[-LOG_KEPT:])
 
 
-def wait_for(proc, label, window, cancel):
-    """Wait for a step to end, saying every minute that it still runs; Cancel stops it."""
-    global CANCELLED  # noqa: PLW0603  # other modules read windows.CANCELLED
+def wait_for(proc, label, window):
+    """Wait for a step to end, saying every minute that it still runs; True if the person stopped it with Cancel."""
     began, shown = time.time(), 0
     while proc.poll() is None:
         time.sleep(1)
         if window.closed():
-            if cancel:
-                CANCELLED = True
+            if window.cancels:
                 if proc.poll() is None:
                     os.killpg(proc.pid, signal.SIGTERM)
                 proc.wait()
-                break
+                return True
             window.drop_bar()
         mins = int(time.time() - began) // 60
         if mins > shown:
             shown = mins
             window.show("# " + html.escape(_("{label}  ({mins} min so far)").format(label=label, mins=mins)))
+    return False
 
 
-def run_step(label, cmd, log, window, cancel):
-    """Run one step and write it to the log; True if it worked."""
+def run_step(label, cmd, log, window):
+    """Run one step and write it to the log; DONE, FAILED or STOPPED."""
     log.write("$ " + " ".join(cmd) + "\n")
     log.flush()
     try:
@@ -86,32 +88,50 @@ def run_step(label, cmd, log, window, cancel):
                                 start_new_session=True, env={**os.environ, "LC_ALL": "C.UTF-8"})
     except OSError as e:
         log.write(f"{e}\n")
-        return False
-    wait_for(proc, label, window, cancel)
-    return not CANCELLED and proc.returncode == 0
+        return FAILED
+    if wait_for(proc, label, window):
+        return STOPPED
+    return DONE if proc.returncode == 0 else FAILED
 
 
-def run_steps(text, steps, cancel=False, quiet=False):
-    """Run (label, command) steps with a progress window (quiet: none, as a login task does); True if all worked."""
-    steps = [st if isinstance(st, tuple) else (text, st) for st in steps]
-    if quiet:
-        return all(subprocess.run(cmd, capture_output=True, check=False).returncode == 0 for _label, cmd in steps)
-    global CANCELLED  # noqa: PLW0603  # other modules read windows.CANCELLED
-    CANCELLED = False
+def labelled(text, steps):
+    """The steps as (label, command) pairs: a plain command takes the run's text as its label."""
+    return [st if isinstance(st, tuple) else (text, st) for st in steps]
+
+
+def run_steps_quietly(text, steps):
+    """Run (label, command) steps with no window, as a login task does; True if all worked."""
+    commands = [cmd for _label, cmd in labelled(text, steps)]
+    return all(subprocess.run(cmd, capture_output=True, check=False).returncode == 0 for cmd in commands)
+
+
+def run_steps(text, steps):
+    """Run (label, command) steps with a progress window; True if all worked."""
+    return run_in_window(text, steps, (ui.NO_CANCEL,)) == DONE
+
+
+def run_steps_or_stop(text, steps):
+    """Run steps with a progress window that has a Cancel button; DONE, FAILED or STOPPED."""
+    return run_in_window(text, steps, ())
+
+
+def run_in_window(text, steps, options):
+    """Run the steps one after another in a progress window with these options, until one doesn't end DONE."""
+    steps = labelled(text, steps)
     common.CACHE.mkdir(parents=True, exist_ok=True)
     trim_log()
-    ok = True
+    ended = DONE
     with open(common.LOG, "a") as log:
         log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {text}\n")
         BUSY.write_text(text)
-        window = Progress(text, len(steps), cancel)
+        window = Progress(text, len(steps), options)
         for i, (label, cmd) in enumerate(steps):
             window.announce(i, label)
-            ok = run_step(label, cmd, log, window, cancel)
-            if not ok:
+            ended = run_step(label, cmd, log, window)
+            if ended != DONE:
                 break
     window.finish()
-    return ok
+    return ended
 
 
 def log_tail(n=4000):

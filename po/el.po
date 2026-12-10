@@ -9577,3 +9577,45 @@ msgid ""
 msgstr ""
 "Η αφαίρεση της παλιάς καταχώρισης Boot%s δεν ολοκληρώθηκε. Το Boot%s είναι η "
 "καταχώριση του %s. Ελέγξτε τα με το efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Δημιουργήθηκε μια νέα καταχώριση, αλλά δεν ήταν δυνατή η ανάγνωση των "
+"καταχωρίσεων εκκίνησης. Ελέγξτε τις με το efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Δεν βρέθηκε το διαμέρισμα EFI στο /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των στοιχείων του διαμερίσματος EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Δεν ήταν δυνατή η ανάγνωση των καταχωρίσεων εκκίνησης."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Δεν βρέθηκε καταχώριση εκκίνησης για αυτό το σύστημα. Δεν υπάρχει τίποτα να "
+"γίνει."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Καμία νέα καταχώριση δεν εμφανίζεται στις καταχωρίσεις εκκίνησης. Η παλιά "
+"αφέθηκε ως έχει."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Η εκκίνηση δεν έγινε σε λειτουργία UEFI. Δεν υπάρχει τίποτα να γίνει."
+
+msgid "Run with sudo."
+msgstr "Εκτελέστε με sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Η αυτόματη ενημέρωση εκτελείται ήδη. Παρακολουθείται μέχρι να ολοκληρωθεί."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Η νέα καταχώριση δεν δημιουργήθηκε. Η παλιά αφέθηκε ως έχει."
+
+msgid "efibootmgr is not installed."
+msgstr "Το efibootmgr δεν είναι εγκατεστημένο."

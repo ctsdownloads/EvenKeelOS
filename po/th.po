@@ -9124,3 +9124,38 @@ msgid ""
 "them with efibootmgr."
 msgstr ""
 "การลบรายการเก่า Boot%s ยังไม่เสร็จสิ้น Boot%s คือรายการ %s ตรวจสอบได้ด้วย efibootmgr"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr "สร้างรายการใหม่แล้ว แต่ไม่สามารถอ่านรายการบูตได้ ตรวจสอบได้ด้วย efibootmgr"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "ไม่พบพาร์ติชัน EFI ที่ /boot/efi"
+
+msgid "Could not read the EFI partition details."
+msgstr "ไม่สามารถอ่านรายละเอียดพาร์ติชัน EFI ได้"
+
+msgid "Could not read the boot entries."
+msgstr "ไม่สามารถอ่านรายการบูตได้"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "ไม่พบรายการบูตสำหรับระบบนี้ ไม่มีอะไรต้องทำ"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "ไม่มีรายการใหม่ปรากฏในรายการบูต รายการเก่าถูกปล่อยไว้ตามเดิม"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "ไม่ได้บูตในโหมด UEFI ไม่มีอะไรต้องทำ"
+
+msgid "Run with sudo."
+msgstr "เรียกใช้ด้วย sudo"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "การอัปเดตอัตโนมัติกำลังทำงานอยู่แล้ว กำลังติดตามจนกว่าจะเสร็จ"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "ไม่ได้สร้างรายการใหม่ รายการเก่าถูกปล่อยไว้ตามเดิม"
+
+msgid "efibootmgr is not installed."
+msgstr "ไม่ได้ติดตั้ง efibootmgr"

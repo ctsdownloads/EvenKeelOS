@@ -23,7 +23,7 @@ TARGET = "/run/evenkeel-os-install/target"
 NETWORKS = "etc/NetworkManager/system-connections"   # NetworkManager's saved networks
 OPENED = []                  # the encrypted volume this install opened, to close again at the end
 PRIVATE = []                 # what was typed (names), kept out of the log
-# In the new user's home: New to EvenKeelOS? stays closed at login (evenkeel-os-tools' GUIDE_HIDDEN).
+# In the new user's home: New to EvenKeelOS? stays closed at login (evenkeel_os_jobs' GUIDE_HIDDEN).
 GUIDE_HIDDEN = ".local/state/evenkeel-os/guide-hidden"
 NEW_PARTITIONS = 3
 CMDLINE = "/proc/cmdline"
@@ -50,14 +50,20 @@ def log(text):
         f.write(f"{datetime.datetime.now():%H:%M:%S} {text.rstrip()}\n")
 
 
-def run_logged(*args, feed=None, secret=None, check=True, problem=None):
-    """Run and log a command; feed is logged, secret is not. problem is the StopError to raise if it fails."""
+def try_logged(*args, feed=None, secret=None):
+    """Run and log a command, whatever comes of it; feed is logged, secret is not."""
     log(f"$ {shlex.join(args)}" + ("   (with a password on standard input)" if secret is not None else "")
         + (f"   <<<\n{feed}" if feed is not None else ""))
     r = subprocess.run(args, input=secret if secret is not None else feed, capture_output=True, text=True, check=False)
     if r.stdout.strip() or r.stderr.strip():
         log((r.stdout + r.stderr).rstrip())
-    if check and r.returncode != 0:
+    return r
+
+
+def run_logged(*args, feed=None, secret=None, problem=None):
+    """Run and log a command that has to work; problem is the StopError to raise if it fails."""
+    r = try_logged(*args, feed=feed, secret=secret)
+    if r.returncode != 0:
         said = (r.stderr or r.stdout).strip().splitlines()
         if problem:
             raise problem
@@ -350,7 +356,7 @@ def create_account(c, deploy, stateroot):
                    problem=StopError(N_("The new files could not be labelled.")))
     finally:
         for _how, _src, dst in reversed(mounts):
-            run_logged("umount", "--recursive", "--lazy", f"{deploy}/{dst}", check=False)
+            try_logged("umount", "--recursive", "--lazy", f"{deploy}/{dst}")
 
 
 def configure(c, keymap):
@@ -424,9 +430,9 @@ def set_clock(c):
 
 
 def unmount():
-    run_logged("umount", "--recursive", TARGET, check=False)
+    try_logged("umount", "--recursive", TARGET)
     for name in OPENED:
-        run_logged("cryptsetup", "close", name, check=False)
+        try_logged("cryptsetup", "close", name)
 
 
 def main():

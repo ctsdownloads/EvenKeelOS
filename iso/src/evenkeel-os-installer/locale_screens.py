@@ -64,7 +64,7 @@ class LanguageScreen(screens.ListScreen):
                 if not self.c.locale.startswith(self.lang + "_"):
                     self.c.locale = options[0][0]
                 i18n.use(self.c.locale)
-                self.redraw_list(to_chosen=True)
+                self.redraw_sublist()
                 return
         else:
             self.c.locale = data.locales(self.lang)[i][0]
@@ -199,8 +199,7 @@ class NetworkScreen(screens.ListScreen):
         return [(w["ssid"], (_("Signal {percent}%, password needed") if w["secured"] else
                              _("Signal {percent}%")).format(percent=w["signal"]), False) for w in self.wifi]
 
-    def refresh(self, to_chosen=True):
-        super().refresh(to_chosen)
+    def sync_widgets(self):
         asking = bool(self.chosen and self.chosen["secured"])
         self.list.set_visible(not asking)
         self.password_box.set_visible(asking)
@@ -318,14 +317,14 @@ class TimeZoneScreen(screens.ListScreen):
             self.c.timezone = None
         else:
             self.region = self.regions[i - 1]
-            self.redraw_list(to_chosen=True)
+            self.redraw_sublist()
             return
         self.redraw_list()
 
     def go_back(self):
         if self.region:
             self.region = None
-            self.redraw_list(to_chosen=True)
+            self.redraw_sublist()
             return True
         return False
 
@@ -395,8 +394,7 @@ class DateTimeScreen(screens.ListScreen):
             out += [(_(self.FIELD_NAMES[f]), _(now[f]) if f == "month" else now[f], False) for f in self.FIELDS]
         return out
 
-    def refresh(self, to_chosen=True):
-        super().refresh(to_chosen)
+    def sync_widgets(self):
         self.server_box.set_visible(self.stage == "servers")
 
     def pick(self, i):
@@ -420,7 +418,10 @@ class DateTimeScreen(screens.ListScreen):
             self.c.time_automatic = i == 0
         else:
             self.stage = self.FIELDS[i - CLOCK_MODE_ROWS]
-        self.redraw_list(to_chosen=self.stage != "main")
+        if self.stage == "main":
+            self.redraw_list()
+        else:
+            self.redraw_sublist()
 
     def actions(self):
         if self.stage == "servers":
@@ -431,7 +432,7 @@ class DateTimeScreen(screens.ListScreen):
 
     def open_servers(self):
         self.stage = "servers"
-        self.redraw_list(to_chosen=True)
+        self.redraw_sublist()
         self.server.grab_focus()
 
     def add_server(self):

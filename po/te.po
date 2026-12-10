@@ -9395,3 +9395,38 @@ msgid ""
 msgstr ""
 "పాత ఎంట్రీ Boot%s తొలగింపు పూర్తికాలేదు. Boot%s అనేది %s ఎంట్రీ. వాటిని efibootmgr తో తనిఖీ "
 "చేయండి."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr "కొత్త ఎంట్రీని సృష్టించాం, కానీ బూట్ ఎంట్రీలను చదవలేకపోయాం. వాటిని efibootmgr తో తనిఖీ చేయండి."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi వద్ద EFI పార్టిషన్ కనుగొనలేకపోయాం."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI పార్టిషన్ వివరాలను చదవలేకపోయాం."
+
+msgid "Could not read the boot entries."
+msgstr "బూట్ ఎంట్రీలను చదవలేకపోయాం."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "ఈ సిస్టమ్‌కు బూట్ ఎంట్రీ ఏదీ కనుగొనబడలేదు. చేయాల్సిందేమీ లేదు."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "బూట్ ఎంట్రీలలో కొత్త ఎంట్రీ కనిపించడం లేదు. పాతదాన్ని అలాగే ఉంచాం."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI మోడ్‌లో బూట్ కాలేదు. చేయాల్సిందేమీ లేదు."
+
+msgid "Run with sudo."
+msgstr "sudo తో రన్ చేయండి."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "ఆటోమేటిక్ అప్‌డేట్ ఇప్పటికే నడుస్తోంది. అది పూర్తయ్యే వరకు దాన్ని అనుసరిస్తున్నాం."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "కొత్త ఎంట్రీని సృష్టించలేదు. పాతదాన్ని అలాగే ఉంచాం."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr ఇన్‌స్టాల్ చేయలేదు."

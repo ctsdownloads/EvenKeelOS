@@ -8602,3 +8602,45 @@ msgid ""
 msgstr ""
 "古いブートエントリー Boot%s の削除が完了しませんでした。Boot%s は %s のブート"
 "エントリーです。efibootmgr で確認してください。"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"新しいエントリーを作成しましたが、ブートエントリーを読み取れませんでした。"
+"efibootmgr で確認してください。"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi に EFI パーティションが見つかりませんでした。"
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI パーティションの詳細を読み取れませんでした。"
+
+msgid "Could not read the boot entries."
+msgstr "ブートエントリーを読み取れませんでした。"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"このシステムのブートエントリーが見つかりませんでした。何もすることはありませ"
+"ん。"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"ブートエントリーに新しいエントリーが表示されていません。古いエントリーはその"
+"ままにしました。"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI モードで起動していません。何もすることはありません。"
+
+msgid "Run with sudo."
+msgstr "sudo で実行してください。"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "自動更新はすでに実行中です。完了するまで経過を表示します。"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr ""
+"新しいエントリーを作成できませんでした。古いエントリーはそのままにしました。"
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr がインストールされていません。"

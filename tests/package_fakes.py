@@ -35,14 +35,18 @@ def move_files(monkeypatch, tmp_path):
 
 
 class Runs:
-    """windows.run_steps and windows.failed: every call is noted; a run works unless run_results says it fails."""
+    """windows' step runners and failed, noted; run_results gives each run's result, else the run works."""
 
     def __init__(self):
         self.runs, self.failures, self.run_results, self.press_offer = [], [], [], False
 
-    def run_steps(self, text, steps, **_options):
+    def run_steps(self, text, steps):
         self.runs.append((text, steps))
         return self.run_results.pop(0) if self.run_results else True
+
+    def run_steps_or_stop(self, text, steps):
+        self.runs.append((text, steps))
+        return self.run_results.pop(0) if self.run_results else windows.DONE
 
     def failed(self, what, offer=None, reason=""):
         self.failures.append((what, offer and offer[0], reason))
