@@ -21,7 +21,7 @@ min-similarity-lines = 4
 
 [tool.vulture]
 min_confidence = 60
-ignore_names = ["__getattr__", "do_activate", "set_data"]
+ignore_names = ["__getattr__", "do_activate", "set_data", "pytest_plugins"]
 
 [tool.house-rules]
 unclear-names = [
@@ -34,12 +34,9 @@ filler-openings = [
     "the following", "as you can see", "obviously"
 ]
 no-tests = [
-    "build_files/evenkeel-os-network-ask", "build_files/evenkeel_os_dialogs.py", "build_files/evenkeel_os_letin_page.py",
-    "build_files/evenkeel_os_yours.py", "iso/src/evenkeel-os-installer/disk_screens.py",
+    "build_files/evenkeel_os_dialogs.py", "build_files/evenkeel_os_letin_page.py", "build_files/evenkeel_os_yours.py",
     "iso/src/evenkeel-os-installer/evenkeel-os-installer",
-    "iso/src/evenkeel-os-installer/finish_screens.py", "iso/src/evenkeel-os-installer/locale_screens.py",
-    "iso/src/evenkeel-os-installer/screens.py", "iso/src/evenkeel-os-installer/widgets.py",
-    "iso/src/evenkeel-os-live-welcome",
+    "iso/src/evenkeel-os-installer/screens.py",
 ]
 
 [tool.design-limits]

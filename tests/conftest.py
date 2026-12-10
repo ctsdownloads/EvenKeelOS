@@ -6,8 +6,11 @@ import tempfile
 from pathlib import Path
 
 import pytest
+import shell_stand_ins
+from shell_stand_ins import BUILD_FILES
 
-BUILD_FILES = Path(__file__).resolve().parent.parent / "build_files"
+pytest_plugins = ["installer_fakes"]     # the installer tests' installer and make fixtures
+
 ISO_SRC = BUILD_FILES.parent / "iso" / "src"
 sys.path.insert(0, str(BUILD_FILES))
 
@@ -59,6 +62,14 @@ def commands(monkeypatch):
     monkeypatch.setattr(subprocess, "run", fake)
     monkeypatch.setattr(subprocess, "Popen", fake)
     return fake
+
+
+@pytest.fixture
+def box(tmp_path, monkeypatch):
+    """A shell Sandbox in the test's own folder; its programs need the real subprocess functions back."""
+    monkeypatch.setattr(subprocess, "run", shell_stand_ins.REAL)
+    monkeypatch.setattr(subprocess, "Popen", shell_stand_ins.REAL_POPEN)
+    return shell_stand_ins.Sandbox(tmp_path)
 
 
 @pytest.fixture

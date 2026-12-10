@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-10 03:07+0000\n"
+"POT-Creation-Date: 2026-12-10 11:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1166,6 +1166,10 @@ msgid "Copying EvenKeelOS to the disk"
 msgstr ""
 
 msgid "Copying EvenKeelOS to the disk failed."
+msgstr ""
+
+msgid ""
+"Could not change the boot order. Boot%s and Boot%s are both still there."
 msgstr ""
 
 #, python-brace-format
@@ -3583,6 +3587,11 @@ msgid "Removing old command-line tool downloads."
 msgstr ""
 
 msgid "Removing old system update files and unused app parts."
+msgstr ""
+
+msgid ""
+"Removing the old entry Boot%s did not finish. Boot%s is the %s entry. Check "
+"them with efibootmgr."
 msgstr ""
 
 msgid "Removing the test marker."

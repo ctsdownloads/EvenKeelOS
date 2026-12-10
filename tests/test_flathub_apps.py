@@ -1,12 +1,11 @@
 """The default Flathub apps: evenkeel-os-flathub-apps, run with a stand-in flatpak that keeps its apps in a file."""
 import os
 import subprocess
-from pathlib import Path
 
 import pytest
+from shell_stand_ins import BUILD_FILES, REAL, REAL_POPEN
 
-REAL, REAL_POPEN = subprocess.run, subprocess.Popen  # taken before any test: conftest replaces both
-SCRIPT = Path(__file__).resolve().parent.parent / "build_files" / "evenkeel-os-flathub-apps"
+SCRIPT = BUILD_FILES / "evenkeel-os-flathub-apps"
 # flatpak as the script uses it: info answers from the installed file, install and uninstall change it
 STAND_IN = """#!/usr/bin/bash
 echo "$*" >> "$FAKE/calls"
@@ -20,7 +19,7 @@ CHANGES = "# changes\n-de.haeckerfelix.Shortwave\n-org.gnome.Podcasts\n+org.only
 
 
 @pytest.fixture
-def box(tmp_path, monkeypatch):
+def lists(tmp_path, monkeypatch):
     """The app lists, the folder that remembers, and the stand-in flatpak, each in its own folder."""
     monkeypatch.setattr(subprocess, "run", REAL)
     monkeypatch.setattr(subprocess, "Popen", REAL_POPEN)
@@ -36,83 +35,83 @@ def box(tmp_path, monkeypatch):
     return tmp_path
 
 
-def run_script(box):
+def run_script(lists):
     """Runs the script once; its exit code."""
-    env = {**os.environ, "PATH": f"{box / 'bin'}:{os.environ['PATH']}", "FAKE": str(box / "fake")}
-    done = REAL(["bash", str(SCRIPT), str(box / "share"), str(box / "state")], env=env, capture_output=True,
+    env = {**os.environ, "PATH": f"{lists / 'bin'}:{os.environ['PATH']}", "FAKE": str(lists / "fake")}
+    done = REAL(["bash", str(SCRIPT), str(lists / "share"), str(lists / "state")], env=env, capture_output=True,
                 text=True, check=False)
     return done.returncode
 
 
-def calls(box):
+def calls(lists):
     """What was asked of flatpak, then forgotten."""
-    log = box / "fake" / "calls"
+    log = lists / "fake" / "calls"
     asked = log.read_text().splitlines() if log.exists() else []
     log.unlink(missing_ok=True)
     return asked
 
 
-def test_a_new_computer_gets_the_list_and_counts_every_change_as_made(box):
-    assert run_script(box) == 0
-    assert calls(box) == ["install --system --noninteractive -y flathub io.github.mrvladus.List "
-                          "org.onlyoffice.desktopeditors"]
-    assert (box / "state" / "flathub-app-changes-done").read_text() == "".join(CHANGES.splitlines(True)[1:])
-    assert run_script(box) == 0
-    assert calls(box) == []
+def test_a_new_computer_gets_the_list_and_counts_every_change_as_made(lists):
+    assert run_script(lists) == 0
+    assert calls(lists) == ["install --system --noninteractive -y flathub io.github.mrvladus.List "
+                            "org.onlyoffice.desktopeditors"]
+    assert (lists / "state" / "flathub-app-changes-done").read_text() == "".join(CHANGES.splitlines(True)[1:])
+    assert run_script(lists) == 0
+    assert calls(lists) == []
 
 
-def test_a_computer_installed_earlier_makes_each_change_once(box):
-    (box / "state" / "flathub-apps-installed").touch()
-    (box / "fake" / "installed").write_text("de.haeckerfelix.Shortwave\nio.github.mrvladus.List\n")
-    assert run_script(box) == 0
-    assert calls(box) == [
+def test_a_computer_installed_earlier_makes_each_change_once(lists):
+    (lists / "state" / "flathub-apps-installed").touch()
+    (lists / "fake" / "installed").write_text("de.haeckerfelix.Shortwave\nio.github.mrvladus.List\n")
+    assert run_script(lists) == 0
+    assert calls(lists) == [
         "info --system de.haeckerfelix.Shortwave", "uninstall --system --noninteractive -y de.haeckerfelix.Shortwave",
         "info --system org.gnome.Podcasts",
         "info --system org.onlyoffice.desktopeditors",
         "install --system --noninteractive -y flathub org.onlyoffice.desktopeditors"]
-    assert (box / "fake" / "installed").read_text() == "io.github.mrvladus.List\norg.onlyoffice.desktopeditors\n"
-    assert run_script(box) == 0
-    assert calls(box) == []
+    assert (lists / "fake" / "installed").read_text() == "io.github.mrvladus.List\norg.onlyoffice.desktopeditors\n"
+    assert run_script(lists) == 0
+    assert calls(lists) == []
 
 
-def test_an_app_already_there_is_not_installed_again(box):
-    (box / "state" / "flathub-apps-installed").touch()
-    (box / "state" / "flathub-app-changes-done").write_text("-de.haeckerfelix.Shortwave\n-org.gnome.Podcasts\n")
-    (box / "fake" / "installed").write_text("org.onlyoffice.desktopeditors\n")
-    assert run_script(box) == 0
-    assert calls(box) == ["info --system org.onlyoffice.desktopeditors"]
+def test_an_app_already_there_is_not_installed_again(lists):
+    (lists / "state" / "flathub-apps-installed").touch()
+    (lists / "state" / "flathub-app-changes-done").write_text("-de.haeckerfelix.Shortwave\n-org.gnome.Podcasts\n")
+    (lists / "fake" / "installed").write_text("org.onlyoffice.desktopeditors\n")
+    assert run_script(lists) == 0
+    assert calls(lists) == ["info --system org.onlyoffice.desktopeditors"]
 
 
-def test_an_app_taken_out_by_its_owner_stays_out_after_its_change(box):
-    (box / "state" / "flathub-apps-installed").touch()
-    (box / "state" / "flathub-app-changes-done").write_text(CHANGES)
-    assert run_script(box) == 0
-    assert calls(box) == []
+def test_an_app_taken_out_by_its_owner_stays_out_after_its_change(lists):
+    (lists / "state" / "flathub-apps-installed").touch()
+    (lists / "state" / "flathub-app-changes-done").write_text(CHANGES)
+    assert run_script(lists) == 0
+    assert calls(lists) == []
 
 
-def test_a_failed_install_is_tried_again_at_the_next_run(box):
-    (box / "state" / "flathub-apps-installed").touch()
-    (box / "fake" / "offline").touch()
-    assert run_script(box) != 0
-    made = (box / "state" / "flathub-app-changes-done").read_text()
+def test_a_failed_install_is_tried_again_at_the_next_run(lists):
+    (lists / "state" / "flathub-apps-installed").touch()
+    (lists / "fake" / "offline").touch()
+    assert run_script(lists) != 0
+    made = (lists / "state" / "flathub-app-changes-done").read_text()
     assert made == "-de.haeckerfelix.Shortwave\n-org.gnome.Podcasts\n"
-    calls(box)
-    (box / "fake" / "offline").unlink()
-    assert run_script(box) == 0
-    assert calls(box)[-1] == "install --system --noninteractive -y flathub org.onlyoffice.desktopeditors"
+    calls(lists)
+    (lists / "fake" / "offline").unlink()
+    assert run_script(lists) == 0
+    assert calls(lists)[-1] == "install --system --noninteractive -y flathub org.onlyoffice.desktopeditors"
 
 
-def test_a_line_that_is_not_a_change_stops_it(box):
-    (box / "state" / "flathub-apps-installed").touch()
-    (box / "share" / "flathub-app-changes.txt").write_text("org.gnome.Podcasts\n")
-    assert run_script(box) != 0
-    assert calls(box) == []
+def test_a_line_that_is_not_a_change_stops_it(lists):
+    (lists / "state" / "flathub-apps-installed").touch()
+    (lists / "share" / "flathub-app-changes.txt").write_text("org.gnome.Podcasts\n")
+    assert run_script(lists) != 0
+    assert calls(lists) == []
 
 
-def test_a_new_computer_with_no_internet_tries_again(box):
-    (box / "fake" / "offline").touch()
-    assert run_script(box) != 0
-    assert not (box / "state" / "flathub-apps-installed").exists()
+def test_a_new_computer_with_no_internet_tries_again(lists):
+    (lists / "fake" / "offline").touch()
+    assert run_script(lists) != 0
+    assert not (lists / "state" / "flathub-apps-installed").exists()
 
 
 def test_the_shipped_changes_match_the_shipped_list():

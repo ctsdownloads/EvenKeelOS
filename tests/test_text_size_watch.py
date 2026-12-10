@@ -3,12 +3,11 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
+from shell_stand_ins import BUILD_FILES, REAL, REAL_POPEN
 
-REAL, REAL_POPEN = subprocess.run, subprocess.Popen  # taken before any test: conftest replaces both
-WATCH = Path(__file__).resolve().parent.parent / "build_files" / "evenkeel-os-text-size"
+WATCH = BUILD_FILES / "evenkeel-os-text-size"
 ARC, LOGO = "org.gnome.shell.extensions.arcmenu", "org.gnome.shell.extensions.logo-menu"
 FOLDERS = {"/org/gnome/shell/extensions/arcmenu/": ARC, "/org/gnome/shell/extensions/Logo-menu/": LOGO}
 KEYS = {ARC: ["menu-button-icon-size", "icon-size-apps", "icon-size-shortcuts", "icon-size-buttons",

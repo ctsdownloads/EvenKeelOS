@@ -8,11 +8,10 @@ import sys
 import zipfile
 from pathlib import Path
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
+from shell_stand_ins import REAL, REAL_POPEN
 
-REAL, REAL_POPEN = subprocess.run, subprocess.Popen  # taken before any test: conftest replaces both
 COMMIT_TIME = 1764590400  # 2025-12-01 12:00 UTC
 SHIPPED_ID = "khikbgmfilohijbdfaiekgkfifhalmip"
 LENGTH_DELIMITED = 2
