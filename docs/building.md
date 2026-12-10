@@ -311,8 +311,11 @@ well.
   requests (at the computer or connected from elsewhere, an admin or not) and
   checks the answer polkit gets, with Node's built-in test runner.
 - **Tests:** the tests in `tests/` run with pytest, and every line of Python a
-  pull request changes must be run by a test. Code that draws windows or
-  partitions disks can't be run by a test; those files are listed under
+  pull request changes must be run by a test. Every program, startup check and
+  installer screen has at least one test of its own (the design check fails a
+  new one without), run against stand-in commands and a stand-in window
+  toolkit, so nothing needs root, a disk or a screen. Files whose changed lines
+  can't all be run by a test yet are listed under
   `no-tests` in `pyproject.toml`. A file added to that list counts only after
   the change that adds it is merged, so it's always its own pull request.
 - **House rules** (`check-rules.py`): comments are one line, say why, and don't

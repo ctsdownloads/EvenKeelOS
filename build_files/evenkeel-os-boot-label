@@ -11,12 +11,11 @@ APPLY=0; [ "${1:-}" = "--apply" ] && APPLY=1
 command -v efibootmgr >/dev/null || { gettext "efibootmgr is not installed."; echo; exit 1; }
 
 esp=$(findmnt -no SOURCE /boot/efi) || { gettext "Could not find the EFI partition at /boot/efi."; echo; exit 1; }
-disk="/dev/$(lsblk -no PKNAME "$esp" | head -1)"
-part=$(cat "/sys/class/block/$(basename "$esp")/partition")
-uuid=$(blkid -s PARTUUID -o value "$esp" | tr 'A-F' 'a-f')
-[ -n "$uuid" ] && [ -n "$part" ] || { gettext "Could not read the EFI partition details."; echo; exit 1; }
+disk=/dev/$(lsblk -no PKNAME "$esp" | head -1) && [ "$disk" != /dev/ ] && part=$(cat "/sys/class/block/$(basename "$esp")/partition") &&
+  uuid=$(blkid -s PARTUUID -o value "$esp" | tr 'A-F' 'a-f') && [ -n "$uuid" ] && [ -n "$part" ] ||
+  { gettext "Could not read the EFI partition details."; echo; exit 1; }
 
-list=$(efibootmgr -v)
+list=$(efibootmgr -v) || { gettext "Could not read the boot entries."; echo; exit 1; }
 # entries on this EFI partition that point at the shim
 loader_slashes=$(printf '%s' "${LOADER//\\//}" | LC_ALL=C tr '[:upper:]' '[:lower:]')   # awk -v would mangle backslashes
 mapfile -t old < <(printf '%s\n' "$list" | awk -v u="$uuid" -v l="$loader_slashes" '
@@ -26,8 +25,8 @@ mapfile -t old < <(printf '%s\n' "$list" | awk -v u="$uuid" -v l="$loader_slashe
   }')
 
 [ "${#old[@]}" -gt 0 ] || { gettext "No boot entry for this system was found. Nothing to do."; echo; exit 0; }
-todo=()
-for e in "${old[@]}"; do [ "${e#*|}" = "$LABEL" ] || todo+=("$e"); done
+named=""; todo=()
+for e in "${old[@]}"; do if [ "${e#*|}" = "$LABEL" ]; then named=${named:-${e%%|*}}; else todo+=("$e"); fi; done
 [ "${#todo[@]}" -gt 0 ] || { printf "$(gettext "The boot entry is already named %s. Nothing to do.")\n" "$LABEL"; exit 0; }
 
 printf "$(gettext "This system's EFI partition: %s (disk %s, partition %s)")\n" "$esp" "$disk" "$part"
@@ -35,15 +34,37 @@ printf "$(gettext "Boot entries that will be renamed to \"%s\":")\n" "$LABEL"
 for e in "${todo[@]}"; do echo "   Boot${e%%|*}  \"${e#*|}\""; done
 [ "$APPLY" -eq 1 ] || { echo; printf "$(gettext "Dry run only. To make the change run:  sudo %s --apply")\n" "$0"; exit 0; }
 
+numbers() { sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\).*/\1/p' <<<"$1"; }
+# one EvenKeelOS entry in the end: made for the first old entry unless one is already there, then shared by the rest
 for e in "${todo[@]}"; do
   n=${e%%|*}
-  efibootmgr -c -d "$disk" -p "$part" -L "$LABEL" -l "$LOADER" >/dev/null
-  new=$(efibootmgr -v | awk -v u="$uuid" -v lab="$LABEL" '/^Boot[0-9A-Fa-f]{4}/ && index(tolower($0), u) && index($0, lab) {print substr($1,5,4)}' | grep -vx "$n" | tail -1)
-  [ -n "$new" ] || { gettext "The new entry was not created. The old one was left alone."; echo; exit 1; }
-  # keep the same position in the boot order, then remove the old entry
-  neworder=$(printf '%s\n' "$(efibootmgr | sed -n 's/^BootOrder: *//p')" | tr ',' '\n' | grep -vx "$new" | sed "s/^$n\$/$new/" | paste -sd,)
-  efibootmgr -o "$neworder" >/dev/null
-  efibootmgr -B -b "$n" >/dev/null
-  printf "$(gettext "Renamed Boot%s to Boot%s (\"%s\").")\n" "$n" "$new" "$LABEL"
+  after=$(efibootmgr) || { gettext "Could not read the boot entries."; echo; exit 1; }
+  if [ -z "$named" ]; then
+    efibootmgr -C -d "$disk" -p "$part" -L "$LABEL" -l "$LOADER" >/dev/null ||
+      { gettext "The new entry was not created. The old one was left alone."; echo; exit 1; }
+    before=$after
+    after=$(efibootmgr) ||
+      { gettext "A new entry was made, but the boot entries could not be read. Check them with efibootmgr."; echo; exit 1; }
+    # the new entry is the number that wasn't there before; the listing order says nothing about which is newest
+    named=$(awk 'NR == FNR {seen[$0]; next} !($0 in seen)' <(numbers "$before") <(numbers "$after") | tail -1)
+    [ -n "$named" ] || { gettext "No new entry shows in the boot entries. The old one was left alone."; echo; exit 1; }
+  fi
+  # EvenKeelOS keeps the earlier of the two places; names may be lower case but BootOrder is printed in capitals
+  order=$(sed -n 's/^BootOrder: *//p' <<<"$after")
+  neworder=$(tr ',' '\n' <<<"$order" | awk -v to="$named" -v old="$n" -v have="$(numbers "$after" | paste -sd,)" '
+    BEGIN {to = toupper(to); old = toupper(old); split(toupper(have), list, ","); for (k in list) entry[list[k]]}
+    {line[NR] = $0; if (line[NR] == old && !at_old) at_old = NR; if (line[NR] == to && !at_to) at_to = NR}
+    END {
+      if (!at_old) { for (i = 1; i <= NR; i++) print line[i]; exit }
+      first = (at_to && at_to < at_old) ? at_to : at_old
+      for (i = 1; i <= NR; i++) if (i == first) print to; else if (line[i] != old && line[i] != to && line[i] in entry) print line[i]
+    }' | paste -sd,)
+  [ "$neworder" = "$order" ] || efibootmgr -o "$neworder" >/dev/null ||
+    { printf "$(gettext "Could not change the boot order. Boot%s and Boot%s are both still there.")\n" \
+      "$n" "$named"; exit 1; }
+  efibootmgr -B -b "$n" >/dev/null ||
+    { printf "$(gettext "Removing the old entry Boot%s did not finish. Boot%s is the %s entry. Check them with efibootmgr.")\n" \
+      "$n" "$named" "$LABEL"; exit 1; }
+  printf "$(gettext "Renamed Boot%s to Boot%s (\"%s\").")\n" "$n" "$named" "$LABEL"
 done
-echo; efibootmgr
+echo; efibootmgr || { gettext "Could not read the boot entries."; echo; exit 1; }
