@@ -2481,9 +2481,6 @@ msgstr "Proba-kopia egiten."
 msgid "March"
 msgstr "Martxoa"
 
-msgid "Matching tools"
-msgstr "Bat datozen tresnak"
-
 msgid "May"
 msgstr "Maiatza"
 
@@ -2676,9 +2673,6 @@ msgstr "Ez dago soinurik"
 
 msgid "No sound found."
 msgstr "Ez da soinu-gailurik aurkitu."
-
-msgid "No tool matches. Try another word."
-msgstr "Ez dago bat datorren tresnarik. Saiatu beste hitz batekin."
 
 msgid "No touchpad found."
 msgstr "Ez da ukipen-panelik aurkitu."
@@ -3749,9 +3743,6 @@ msgstr "Pantailaren distira kontrolatzea"
 
 msgid "Search for the app, open it, and click Install."
 msgstr "Bilatu aplikazioa, ireki eta egin klik Instalatu botoian."
-
-msgid "Search tools"
-msgstr "Bilatu tresnak"
 
 msgid "Secure Boot"
 msgstr "Abio segurua"
@@ -6256,9 +6247,6 @@ msgstr ""
 "background pictures photos rotate change atzeko planoa irudiak argazkiak "
 "txandakatu aldatu"
 
-msgid "bazaar store flathub"
-msgstr "bazaar store flathub denda"
-
 msgid "before it"
 msgstr "horren aurretik"
 
@@ -6270,9 +6258,6 @@ msgstr "integratua"
 
 msgid "chrome"
 msgstr "chrome"
-
-msgid "clean storage"
-msgstr "clean storage garbitu biltegiratzea lekua"
 
 msgid "codecs;codec;ffmpeg;h264;video;audio;media;install;"
 msgstr ""
@@ -6295,11 +6280,6 @@ msgstr "distrobox;box;kutxa;repair;fix;konpondu;zuzendu;rpm;deb;"
 msgid "exe msi"
 msgstr "exe msi"
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
-msgstr ""
-"firewall wifi wi-fi wired zone home work public ssh printer ports suebakia "
-"hariduna gunea etxea lana publikoa inprimagailua atakak"
-
 msgid ""
 "firmware;bios;uefi;tpm;disk;unlock;space;clean;updates;update;upgrade;ujust;rollback;undo;logs;problem;report;rpm;deb;install;remove;apps;codecs;vpn;layout;control;panel;settings;system;tools;wheelhouse;evenkeelos;"
 msgstr ""
@@ -6310,11 +6290,6 @@ msgstr ""
 
 msgid "first start"
 msgstr "first start lehen abioa"
-
-msgid "font typeface bigger smaller text scaling large text"
-msgstr ""
-"font typeface bigger smaller text scaling large text letra-tipoa tipografia "
-"handiagoa txikiagoa testua eskalatzea testu handia"
 
 msgid "fwupd uefi"
 msgstr "fwupd uefi"
@@ -6361,9 +6336,6 @@ msgstr "saio-hasierako arauak"
 msgid "login setup"
 msgstr "saio-hasieraren konfigurazioa"
 
-msgid "logs report error"
-msgstr "logs report error egunkariak txostena errorea"
-
 msgid "mullvad proton ivpn nordvpn"
 msgstr "mullvad proton ivpn nordvpn"
 
@@ -6402,9 +6374,6 @@ msgid "port number tcp udp allow open firewall forward"
 msgstr ""
 "port number tcp udp allow open firewall forward ataka zenbakia baimendu ireki"
 " suebakia birbideratu"
-
-msgid "rollback revert"
-msgstr "rollback revert atzera-egitea leheneratu"
 
 msgid "rpm could not read it"
 msgstr "rpm-k ezin izan du irakurri"
@@ -6485,9 +6454,6 @@ msgstr "bertsio berria deskonprimitzen"
 
 msgid "update;upgrade;uupd;"
 msgstr "update;upgrade;uupd;eguneratu;bertsio-berritu;"
-
-msgid "upgrade uupd"
-msgstr "upgrade uupd bertsio-berritu"
 
 msgid "user accounts"
 msgstr "erabiltzaile-kontuak"
@@ -9347,3 +9313,85 @@ msgid "Wheelhouse: screenshots of each layout, and room around the search box"
 msgstr ""
 "Wheelhouse: diseinu bakoitzaren pantaila-argazkiak, eta toki gehiago "
 "bilaketa-koadroaren inguruan"
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
+msgstr "BAT-DATORRENIK ONENA"
+
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr "Gida: {topic}"
+
+msgid "Here's what can help"
+msgstr "Hau lagungarri izan daiteke"
+
+msgid "Not it? Try other words, or pick a tab above."
+msgstr "Ez da hori? Saiatu beste hitz batzuekin, edo aukeratu goiko fitxa bat."
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
+msgstr ""
+"Ez dakizu non dagoen zerbait? Idatzi nahi duzuna goiko koadroan, adibidez "
+"«nire diskoa beteta dago». Bat datorren onena lehenengo agertzen da; sakatu "
+"Enter irekitzeko."
+
+msgid "Nothing matches those words"
+msgstr "Ez dago hitz horiekin bat datorrenik"
+
+msgid "Search or ask, like “my disk is full”"
+msgstr "Bilatu edo galdetu, adibidez «nire diskoa beteta dago»"
+
+msgid "Try other words, or pick a tab above."
+msgstr "Saiatu beste hitz batzuekin, edo aukeratu goiko fitxa bat."
+
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+"bat eta edo baina nola non zergatik noiz zer nor ez dago ni nire nere zu "
+"zure bera hau hori hura da dira zen izan dut dugu du ditu behar nahi dezaket "
+"batzuk zerbait mesedez ere oso gabe buruz arte orain hemen"
+
+msgid "bazaar store flathub install download software programs"
+msgstr ""
+"bazaar store flathub denda instalatu deskargatu softwarea programak "
+"aplikazioak install download software programs"
+
+msgid "clean storage full space room cleanup"
+msgstr ""
+"clean storage garbitu biltegiratzea lekua beteta espazioa garbiketa full "
+"space room cleanup"
+
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
+msgstr ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports suebakia "
+"hariduna gunea etxea lana publikoa inprimagailua atakak internet segurua "
+"segurtasuna safe security"
+
+msgid "font typeface bigger smaller text scaling large hard read"
+msgstr ""
+"font typeface bigger smaller text scaling large letra-tipoa tipografia "
+"handiagoa txikiagoa testua eskalatzea testu handia zaila irakurri hard read"
+
+msgid "logs report error crash broke broken problem not working"
+msgstr ""
+"logs report error egunkariak txostena errorea kraskatu hondatu arazoa ez "
+"dabil crash broke broken problem not working"
+
+msgid "rollback revert broke broken went wrong previous version"
+msgstr ""
+"rollback revert atzera-egitea leheneratu hondatu gaizki joan aurreko "
+"bertsioa broke broken went wrong previous version"
+
+msgid "upgrade uupd new version latest"
+msgstr "upgrade uupd bertsio-berritu bertsio berria azkena new version latest"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr "Wheelhouse: bilatu edo galdetu, erantzun-pantaila batekin"

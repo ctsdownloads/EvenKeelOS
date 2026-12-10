@@ -2442,9 +2442,6 @@ msgstr "កំពុងបង្កើតច្បាប់ចម្លងសា
 msgid "March"
 msgstr "ខែមីនា"
 
-msgid "Matching tools"
-msgstr "ឧបករណ៍ដែលត្រូវគ្នា"
-
 msgid "May"
 msgstr "ខែឧសភា"
 
@@ -2631,9 +2628,6 @@ msgstr "គ្មានសំឡេង"
 
 msgid "No sound found."
 msgstr "រកមិនឃើញសំឡេងទេ។"
-
-msgid "No tool matches. Try another word."
-msgstr "រកមិនឃើញឧបករណ៍ដែលត្រូវគ្នាទេ។ សូមសាកល្បងពាក្យផ្សេងទៀត។"
 
 msgid "No touchpad found."
 msgstr "រកមិនឃើញបន្ទះប៉ះទេ។"
@@ -3677,9 +3671,6 @@ msgstr "ការគ្រប់គ្រងកម្រិតពន្លឺអ
 
 msgid "Search for the app, open it, and click Install."
 msgstr "ស្វែងរកកម្មវិធី បើកវា ហើយចុច «ដំឡើង»។"
-
-msgid "Search tools"
-msgstr "ឧបករណ៍ស្វែងរក"
 
 msgid "Secure Boot"
 msgstr "Secure Boot"
@@ -6128,9 +6119,6 @@ msgstr ""
 "background pictures photos rotate change ផ្ទៃខាងក្រោយ រូបភាព រូបថត បង្វិល "
 "ប្ដូរ"
 
-msgid "bazaar store flathub"
-msgstr "bazaar store flathub ហាង កម្មវិធី"
-
 msgid "before it"
 msgstr "មុនវា"
 
@@ -6142,9 +6130,6 @@ msgstr "មានភ្ជាប់មកជាមួយ"
 
 msgid "chrome"
 msgstr "Chrome"
-
-msgid "clean storage"
-msgstr "clean storage សម្អាត ទំហំផ្ទុក"
 
 msgid "codecs;codec;ffmpeg;h264;video;audio;media;install;"
 msgstr ""
@@ -6167,11 +6152,6 @@ msgstr "distrobox;box;repair;fix;rpm;deb;ប្រអប់;ជួសជុល;"
 msgid "exe msi"
 msgstr "exe msi"
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
-msgstr ""
-"firewall wifi wi-fi wired zone home work public ssh printer ports "
-"ជញ្ជាំងការពារ មានខ្សែ ផ្ទះ កន្លែងធ្វើការ សាធារណៈ ម៉ាស៊ីនបោះពុម្ព ច្រក"
-
 msgid ""
 "firmware;bios;uefi;tpm;disk;unlock;space;clean;updates;update;upgrade;ujust;rollback;undo;logs;problem;report;rpm;deb;install;remove;apps;codecs;vpn;layout;control;panel;settings;system;tools;wheelhouse;evenkeelos;"
 msgstr ""
@@ -6179,11 +6159,6 @@ msgstr ""
 
 msgid "first start"
 msgstr "first start ការចាប់ផ្ដើមលើកដំបូង"
-
-msgid "font typeface bigger smaller text scaling large text"
-msgstr ""
-"font typeface bigger smaller text scaling large text ពុម្ពអក្សរ ធំជាង តូចជាង "
-"អត្ថបទ មាត្រដ្ឋាន អត្ថបទធំ"
 
 msgid "fwupd uefi"
 msgstr "fwupd uefi"
@@ -6230,9 +6205,6 @@ msgstr "ច្បាប់ការចូល"
 msgid "login setup"
 msgstr "ការរៀបចំការចូល"
 
-msgid "logs report error"
-msgstr "logs report error កំណត់ហេតុ របាយការណ៍ កំហុស"
-
 msgid "mullvad proton ivpn nordvpn"
 msgstr "Mullvad Proton IVPN NordVPN"
 
@@ -6270,9 +6242,6 @@ msgid "port number tcp udp allow open firewall forward"
 msgstr ""
 "port number tcp udp allow open firewall forward លេខច្រក អនុញ្ញាត បើក "
 "ជញ្ជាំងការពារ បញ្ជូនបន្ត"
-
-msgid "rollback revert"
-msgstr "rollback revert ត្រឡប់ក្រោយ ត្រឡប់វិញ"
 
 msgid "rpm could not read it"
 msgstr "rpm មិនអាចអានវាបានទេ"
@@ -6354,9 +6323,6 @@ msgstr "កំពុងដោះខ្ចប់កំណែថ្មី"
 
 msgid "update;upgrade;uupd;"
 msgstr "update;upgrade;uupd;ធ្វើបច្ចុប្បន្នភាព;ដំឡើងកំណែ;"
-
-msgid "upgrade uupd"
-msgstr "upgrade uupd ដំឡើងកំណែ"
 
 msgid "user accounts"
 msgstr "គណនីអ្នកប្រើ"
@@ -9154,3 +9120,80 @@ msgstr "នៅពេលមានអ្វីមួយខុស"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: screenshots of each layout, and room around the search box"
 msgstr "Wheelhouse: រូបថតអេក្រង់នៃប្លង់នីមួយៗ និងកន្លែងទំនេរជុំវិញប្រអប់ស្វែងរក"
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
+msgstr "ត្រូវគ្នាបំផុត"
+
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr "មគ្គុទ្ទេសក៍: {topic}"
+
+msgid "Here's what can help"
+msgstr "អ្វីដែលអាចជួយបាន"
+
+msgid "Not it? Try other words, or pick a tab above."
+msgstr "មិនមែនទេ? សូមសាកល្បងពាក្យផ្សេង ឬជ្រើសរើសផ្ទាំងខាងលើ។"
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
+msgstr ""
+"មិនដឹងថាអ្វីមួយនៅឯណា? វាយអ្វីដែលអ្នកចង់បានក្នុងប្រអប់នៅខាងលើ ដូចជា «ថាសរបស់ខ្ញុំពេញ»។ "
+"លទ្ធផលដែលត្រូវគ្នាបំផុតមកមុន ចុច Enter ដើម្បីបើកវា។"
+
+msgid "Nothing matches those words"
+msgstr "គ្មានអ្វីត្រូវនឹងពាក្យទាំងនោះទេ"
+
+msgid "Search or ask, like “my disk is full”"
+msgstr "ស្វែងរក ឬសួរ ដូចជា «ថាសរបស់ខ្ញុំពេញ»"
+
+msgid "Try other words, or pick a tab above."
+msgstr "សូមសាកល្បងពាក្យផ្សេង ឬជ្រើសរើសផ្ទាំងខាងលើ។"
+
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+"និង ឬ ប៉ុន្តែ ថា ទេ មិន ខ្ញុំ របស់ អ្នក វា នេះ នោះ គឺ ជា មាន នៅ ក្នុង លើ ពី ទៅ ជាមួយ សម្រាប់ "
+"អ្វី ណា ហេតុអ្វី សូម ចង់ អាច ក៏ ទៀត"
+
+msgid "bazaar store flathub install download software programs"
+msgstr ""
+"bazaar store flathub ហាង កម្មវិធី ដំឡើង ទាញយក install download software programs"
+
+msgid "clean storage full space room cleanup"
+msgstr "clean storage សម្អាត ទំហំផ្ទុក ពេញ កន្លែង ទំនេរ full space room cleanup"
+
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
+msgstr ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports "
+"ជញ្ជាំងការពារ មានខ្សែ ផ្ទះ កន្លែងធ្វើការ សាធារណៈ ម៉ាស៊ីនបោះពុម្ព ច្រក អ៊ីនធឺណិត សុវត្ថិភាព "
+"internet safe security"
+
+msgid "font typeface bigger smaller text scaling large hard read"
+msgstr ""
+"font typeface bigger smaller text scaling large ពុម្ពអក្សរ ធំជាង តូចជាង អត្ថបទ "
+"មាត្រដ្ឋាន អត្ថបទធំ ពិបាក អាន hard read"
+
+msgid "logs report error crash broke broken problem not working"
+msgstr ""
+"logs report error កំណត់ហេតុ របាយការណ៍ កំហុស គាំង ខូច បញ្ហា មិនដំណើរការ crash broke "
+"broken problem not working"
+
+msgid "rollback revert broke broken went wrong previous version"
+msgstr ""
+"rollback revert ត្រឡប់ក្រោយ ត្រឡប់វិញ ខូច ខុស កំណែមុន broke broken went wrong previous "
+"version"
+
+msgid "upgrade uupd new version latest"
+msgstr "upgrade uupd ដំឡើងកំណែ កំណែថ្មី ចុងក្រោយ new version latest"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr "Wheelhouse: ស្វែងរក ឬសួរ ជាមួយអេក្រង់ចម្លើយ"

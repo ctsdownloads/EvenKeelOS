@@ -6,12 +6,16 @@
 
 **EvenKeelOS Wheelhouse** (just **Wheelhouse** under its icon) is one window with a navy bar at the top and a row
 of tabs under it. A ship is steered from its wheelhouse; this is where you steer your computer.
-The search box in the middle of the top bar finds any tool by its name, what it does, or its command; each result
-says which tab it is on. Show Apps has only Wheelhouse for these tools: Install Package File, Remove Apps,
-Start Apps at Login, Repair App Boxes, Install Media Codecs and System Update no longer have their own icons, because
-they are inside it. Double-clicking an .rpm, .deb, .exe or .msi file still opens the right tool. The Windows-style
-start menu's System Update entry opens Wheelhouse on its Updates and disk tab. With the standard layout, the logo menu at
-the top left has a Wheelhouse entry, under Extensions.
+The Search or ask box in the middle of the top bar takes a tool's name or a plain question, such as "my disk is full"
+or "something broke after an update". The answer screen shows the best match first, marked Best match, then up to five
+more tools and guide pages, each with an Open button; Enter opens the best match. It matches words on the computer,
+with no internet: small words such as "my" and "is" are skipped (each language has its own list), a word in a tool's
+name counts double, and a word of four letters or more also finds longer words it starts, so "update" finds "updates".
+Tools also carry everyday words, such as "broke" for Undo the last update. Show Apps has only Wheelhouse for these
+tools: Install Package File, Remove Apps, Start Apps at Login, Repair App Boxes, Install Media Codecs and System
+Update no longer have their own icons, because they are inside it. Double-clicking an .rpm, .deb, .exe or .msi file
+still opens the right tool. The Windows-style start menu's System Update entry opens Wheelhouse on its Updates and
+disk tab. With the standard layout, the logo menu at the top left has a Wheelhouse entry, under Extensions.
 
 The seven tabs, left to right:
 
@@ -32,7 +36,7 @@ open a page inside the tab, with a button at the top back to the tab: Boot optio
 let in (Network safety), Webcam Control (Apps), Light and dark, Wallpaper slideshow and Fonts and text size (Look and
 feel), and Prefer the terminal? (Help).
 
-Wheelhouse opens on Home. The tab of the page shown is lit, also on a page inside it; the guide's pages light Help, and search results light
+Wheelhouse opens on Home. The tab of the page shown is lit, also on a page inside it; the guide's pages light Help, and the answer screen lights
 none. In a window narrower than about 900 pixels (more with bigger text) the tabs scroll sideways, an arrow at the
 end of the row moves them along (and back to the start from the end), and the top bar shows the wheel without the
 word Wheelhouse, leaving room for the search box.

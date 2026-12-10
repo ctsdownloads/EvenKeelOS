@@ -2476,9 +2476,6 @@ msgstr "Test kopyası oluşturuluyor."
 msgid "March"
 msgstr "Mart"
 
-msgid "Matching tools"
-msgstr "Eşleşen araçlar"
-
 msgid "May"
 msgstr "Mayıs"
 
@@ -2667,9 +2664,6 @@ msgstr "Ses yok"
 
 msgid "No sound found."
 msgstr "Ses bulunamadı."
-
-msgid "No tool matches. Try another word."
-msgstr "Hiçbir araç eşleşmiyor. Başka bir kelime deneyin."
 
 msgid "No touchpad found."
 msgstr "Dokunmatik yüzey bulunamadı."
@@ -3719,9 +3713,6 @@ msgstr "Ekran parlaklığı ayarı"
 
 msgid "Search for the app, open it, and click Install."
 msgstr "Uygulamayı arayın, açın ve Kur'a tıklayın."
-
-msgid "Search tools"
-msgstr "Araçlarda ara"
 
 msgid "Secure Boot"
 msgstr "Güvenli Önyükleme"
@@ -6195,9 +6186,6 @@ msgstr ""
 "background pictures photos rotate change arka plan resimler fotoğraflar "
 "döndür değiştir"
 
-msgid "bazaar store flathub"
-msgstr "bazaar store flathub mağaza"
-
 msgid "before it"
 msgstr "daha eski bir tarih"
 
@@ -6209,9 +6197,6 @@ msgstr "yerleşik"
 
 msgid "chrome"
 msgstr "chrome"
-
-msgid "clean storage"
-msgstr "clean storage depolama temizle"
 
 msgid "codecs;codec;ffmpeg;h264;video;audio;media;install;"
 msgstr ""
@@ -6234,11 +6219,6 @@ msgstr "distrobox;box;repair;fix;rpm;deb;kutu;onar;düzelt;"
 msgid "exe msi"
 msgstr "exe msi"
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
-msgstr ""
-"firewall wifi wi-fi wired zone home work public ssh printer ports güvenlik "
-"duvarı kablolu bölge ev iş halka açık yazıcı bağlantı noktaları"
-
 msgid ""
 "firmware;bios;uefi;tpm;disk;unlock;space;clean;updates;update;upgrade;ujust;rollback;undo;logs;problem;report;rpm;deb;install;remove;apps;codecs;vpn;layout;control;panel;settings;system;tools;wheelhouse;evenkeelos;"
 msgstr ""
@@ -6249,11 +6229,6 @@ msgstr ""
 
 msgid "first start"
 msgstr "first start ilk başlatma"
-
-msgid "font typeface bigger smaller text scaling large text"
-msgstr ""
-"font typeface bigger smaller text scaling large text yazı tipi büyük küçük "
-"metin ölçekleme büyük yazı"
 
 msgid "fwupd uefi"
 msgstr "fwupd uefi"
@@ -6300,9 +6275,6 @@ msgstr "oturum açma kuralları"
 msgid "login setup"
 msgstr "oturum açma kurulumu"
 
-msgid "logs report error"
-msgstr "logs report error günlükler rapor hata"
-
 msgid "mullvad proton ivpn nordvpn"
 msgstr "mullvad proton ivpn nordvpn"
 
@@ -6338,9 +6310,6 @@ msgid "port number tcp udp allow open firewall forward"
 msgstr ""
 "port number tcp udp allow open firewall forward bağlantı noktası numara izin "
 "ver aç güvenlik duvarı yönlendir"
-
-msgid "rollback revert"
-msgstr "rollback revert geri alma geri döndür"
 
 msgid "rpm could not read it"
 msgstr "rpm bunu okuyamadı"
@@ -6422,9 +6391,6 @@ msgstr "yeni sürüm açılıyor"
 
 msgid "update;upgrade;uupd;"
 msgstr "update;upgrade;uupd;güncelle;yükselt;"
-
-msgid "upgrade uupd"
-msgstr "upgrade uupd yükselt"
 
 msgid "user accounts"
 msgstr "kullanıcı hesapları"
@@ -9274,3 +9240,84 @@ msgid "Wheelhouse: screenshots of each layout, and room around the search box"
 msgstr ""
 "Wheelhouse: her düzenin ekran görüntüleri ve arama kutusunun çevresinde "
 "boşluk"
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
+msgstr "EN İYİ EŞLEŞME"
+
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr "Kılavuz: {topic}"
+
+msgid "Here's what can help"
+msgstr "Bunlar yardımcı olabilir"
+
+msgid "Not it? Try other words, or pick a tab above."
+msgstr "Bu değil mi? Başka kelimeler deneyin ya da yukarıdan bir sekme seçin."
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
+msgstr ""
+"Bir şeyin nerede olduğunu bilmiyor musunuz? İstediğinizi en üstteki kutuya "
+"yazın, örneğin “diskim dolu”. En iyi eşleşme en başta gelir; açmak için "
+"Enter tuşuna basın."
+
+msgid "Nothing matches those words"
+msgstr "Bu kelimelerle eşleşen bir şey yok"
+
+msgid "Search or ask, like “my disk is full”"
+msgstr "Arayın veya sorun, örneğin “diskim dolu”"
+
+msgid "Try other words, or pick a tab above."
+msgstr "Başka kelimeler deneyin ya da yukarıdan bir sekme seçin."
+
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+"bir ve veya ama ki nasıl nerede neden ne zaman kim değil yok hayır ben benim "
+"bana sen siz o bu şu şey lütfen istiyorum için ile gibi kadar de da çok daha "
+"hala zaten sadece var mu mi mı"
+
+msgid "bazaar store flathub install download software programs"
+msgstr ""
+"bazaar store flathub mağaza kur yükle indir yazılım programlar uygulamalar "
+"install download software programs"
+
+msgid "clean storage full space room cleanup"
+msgstr ""
+"clean storage depolama temizle dolu alan yer temizlik full space room cleanup"
+
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
+msgstr ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports güvenlik "
+"duvarı kablolu bölge ev iş halka açık yazıcı bağlantı noktaları internet "
+"güvenli safe security"
+
+msgid "font typeface bigger smaller text scaling large hard read"
+msgstr ""
+"font typeface bigger smaller text scaling large yazı tipi büyük küçük metin "
+"ölçekleme zor okumak hard read"
+
+msgid "logs report error crash broke broken problem not working"
+msgstr ""
+"logs report error günlükler rapor hata çökme çöktü bozuk sorun çalışmıyor "
+"crash broke broken problem not working"
+
+msgid "rollback revert broke broken went wrong previous version"
+msgstr ""
+"rollback revert geri alma döndür bozuk yanlış gitti önceki sürüm broke "
+"broken went wrong previous version"
+
+msgid "upgrade uupd new version latest"
+msgstr "upgrade uupd yükselt yeni sürüm son new version latest"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr "Wheelhouse: arama veya soru, yanıt ekranıyla"

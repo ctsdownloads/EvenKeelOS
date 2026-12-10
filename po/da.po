@@ -2450,9 +2450,6 @@ msgstr "Opretter testkopien."
 msgid "March"
 msgstr "marts"
 
-msgid "Matching tools"
-msgstr "Matchende værktøjer"
-
 msgid "May"
 msgstr "maj"
 
@@ -2639,9 +2636,6 @@ msgstr "Ingen lyd"
 
 msgid "No sound found."
 msgstr "Der blev ikke fundet nogen lyd."
-
-msgid "No tool matches. Try another word."
-msgstr "Ingen værktøjer matcher. Prøv et andet ord."
 
 msgid "No touchpad found."
 msgstr "Der blev ikke fundet nogen pegeplade."
@@ -3679,9 +3673,6 @@ msgstr "Indstilling af skærmens lysstyrke"
 
 msgid "Search for the app, open it, and click Install."
 msgstr "Søg efter appen, åbn den, og klik på Installer."
-
-msgid "Search tools"
-msgstr "Søg efter værktøjer"
 
 msgid "Secure Boot"
 msgstr "Sikker opstart"
@@ -6146,9 +6137,6 @@ msgstr "autostart;startup;opstart;login;distrobox;box;boks;rpm;deb;"
 msgid "background pictures photos rotate change"
 msgstr "baggrundsbilleder fotos skift mellem billeder ændre"
 
-msgid "bazaar store flathub"
-msgstr "bazaar butik flathub"
-
 msgid "before it"
 msgstr "før det"
 
@@ -6160,9 +6148,6 @@ msgstr "indbygget"
 
 msgid "chrome"
 msgstr "Chrome"
-
-msgid "clean storage"
-msgstr "ryd op i lagerpladsen"
 
 msgid "codecs;codec;ffmpeg;h264;video;audio;media;install;"
 msgstr ""
@@ -6183,10 +6168,6 @@ msgstr "distrobox;box;boks;repair;reparation;reparer;fix;ret;rpm;deb;"
 msgid "exe msi"
 msgstr "exe msi"
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
-msgstr ""
-"firewall wifi wi-fi kablet zone hjem arbejde offentlig ssh printer porte"
-
 msgid ""
 "firmware;bios;uefi;tpm;disk;unlock;space;clean;updates;update;upgrade;ujust;rollback;undo;logs;problem;report;rpm;deb;install;remove;apps;codecs;vpn;layout;control;panel;settings;system;tools;wheelhouse;evenkeelos;"
 msgstr ""
@@ -6195,9 +6176,6 @@ msgstr ""
 
 msgid "first start"
 msgstr "første opstart"
-
-msgid "font typeface bigger smaller text scaling large text"
-msgstr "skrifttype skriftsnit større mindre tekstskalering stor tekst"
 
 msgid "fwupd uefi"
 msgstr "fwupd uefi"
@@ -6242,9 +6220,6 @@ msgstr "loginregler"
 msgid "login setup"
 msgstr "indstilling af login"
 
-msgid "logs report error"
-msgstr "logfiler rapport fejl"
-
 msgid "mullvad proton ivpn nordvpn"
 msgstr "Mullvad Proton IVPN NordVPN"
 
@@ -6279,9 +6254,6 @@ msgstr "pkexec mangler. Kør dette med sudo i stedet."
 
 msgid "port number tcp udp allow open firewall forward"
 msgstr "portnummer tcp udp tillad åbn firewall videresend"
-
-msgid "rollback revert"
-msgstr "tilbageførsel tilbagefør fortryd"
 
 msgid "rpm could not read it"
 msgstr "rpm kunne ikke læse den"
@@ -6358,9 +6330,6 @@ msgstr "udpakker den nye version"
 
 msgid "update;upgrade;uupd;"
 msgstr "update;opdater;upgrade;opgrader;uupd;"
-
-msgid "upgrade uupd"
-msgstr "opgrader uupd"
 
 msgid "user accounts"
 msgstr "brugerkonti"
@@ -9197,3 +9166,76 @@ msgstr "Når noget går galt"
 msgid "Wheelhouse: screenshots of each layout, and room around the search box"
 msgstr ""
 "Wheelhouse: skærmbilleder af hvert layout og mere plads omkring søgefeltet"
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
+msgstr "BEDSTE MATCH"
+
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr "Guide: {topic}"
+
+msgid "Here's what can help"
+msgstr "Det her kan hjælpe"
+
+msgid "Not it? Try other words, or pick a tab above."
+msgstr "Ikke det? Prøv andre ord, eller vælg en fane ovenfor."
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
+msgstr ""
+"Er du ikke sikker på, hvor noget er? Skriv, hvad du vil, i feltet øverst, "
+"for eksempel „min disk er fuld“. Det bedste match kommer først; tryk på "
+"Enter for at åbne det."
+
+msgid "Nothing matches those words"
+msgstr "Intet matcher de ord"
+
+msgid "Search or ask, like “my disk is full”"
+msgstr "Søg eller spørg, for eksempel „min disk er fuld“"
+
+msgid "Try other words, or pick a tab above."
+msgstr "Prøv andre ord, eller vælg en fane ovenfor."
+
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+"en et den det de og eller men at som hvor hvorfor hvordan hvad hvornår ikke "
+"ingen jeg mig min mit du han hun vi er var være har have kan vil skal i på "
+"af til fra med for om der her denne dette noget venligst gerne også så"
+
+msgid "bazaar store flathub install download software programs"
+msgstr "bazaar butik flathub installer download software programmer apps"
+
+msgid "clean storage full space room cleanup"
+msgstr "ryd op i lagerpladsen fuld plads"
+
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
+msgstr ""
+"firewall wifi wi-fi kablet zone hjem arbejde offentlig ssh printer porte "
+"internet sikker sikkerhed"
+
+msgid "font typeface bigger smaller text scaling large hard read"
+msgstr ""
+"skrifttype skriftsnit større mindre tekstskalering stor tekst svær læse"
+
+msgid "logs report error crash broke broken problem not working"
+msgstr "logfiler rapport fejl nedbrud gået i stykker problem virker ikke"
+
+msgid "rollback revert broke broken went wrong previous version"
+msgstr ""
+"tilbageførsel tilbagefør fortryd gået i stykker gik galt forrige version"
+
+msgid "upgrade uupd new version latest"
+msgstr "opgrader uupd ny version seneste"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr "Wheelhouse: søg eller spørg, med en svarskærm"
