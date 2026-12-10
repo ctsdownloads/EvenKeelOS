@@ -2481,9 +2481,6 @@ msgstr "Створення тестової копії."
 msgid "March"
 msgstr "Березень"
 
-msgid "Matching tools"
-msgstr "Відповідні інструменти"
-
 msgid "May"
 msgstr "Травень"
 
@@ -2675,9 +2672,6 @@ msgstr "Немає звуку"
 
 msgid "No sound found."
 msgstr "Звук не знайдено."
-
-msgid "No tool matches. Try another word."
-msgstr "Немає інструментів, що відповідають запиту. Спробуйте інше слово."
 
 msgid "No touchpad found."
 msgstr "Сенсорну панель не знайдено."
@@ -3737,9 +3731,6 @@ msgstr "Регулювання яскравості екрана"
 
 msgid "Search for the app, open it, and click Install."
 msgstr "Знайдіть програму, відкрийте її та натисніть «Встановити»."
-
-msgid "Search tools"
-msgstr "Інструменти пошуку"
 
 msgid "Secure Boot"
 msgstr "Secure Boot"
@@ -6236,9 +6227,6 @@ msgstr "autostart;startup;login;distrobox;box;rpm;deb;автозапуск;за�
 msgid "background pictures photos rotate change"
 msgstr "фонові зображення фотографії чергування зміна"
 
-msgid "bazaar store flathub"
-msgstr "bazaar магазин flathub"
-
 msgid "before it"
 msgstr "моменту перед ним"
 
@@ -6250,9 +6238,6 @@ msgstr "вбудовано"
 
 msgid "chrome"
 msgstr "Chrome"
-
-msgid "clean storage"
-msgstr "очистити сховище"
 
 msgid "codecs;codec;ffmpeg;h264;video;audio;media;install;"
 msgstr ""
@@ -6273,10 +6258,6 @@ msgstr "distrobox;box;repair;fix;rpm;deb;відновити;виправити;�
 msgid "exe msi"
 msgstr "exe msi"
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
-msgstr ""
-"брандмауер wifi wi-fi дротова зона дім робота громадське ssh принтер порти"
-
 msgid ""
 "firmware;bios;uefi;tpm;disk;unlock;space;clean;updates;update;upgrade;ujust;rollback;undo;logs;problem;report;rpm;deb;install;remove;apps;codecs;vpn;layout;control;panel;settings;system;tools;wheelhouse;evenkeelos;"
 msgstr ""
@@ -6284,9 +6265,6 @@ msgstr ""
 
 msgid "first start"
 msgstr "перший запуск"
-
-msgid "font typeface bigger smaller text scaling large text"
-msgstr "шрифт гарнітура більший менший масштабування тексту великий текст"
 
 msgid "fwupd uefi"
 msgstr "fwupd uefi"
@@ -6333,9 +6311,6 @@ msgstr "правила входу"
 msgid "login setup"
 msgstr "налаштування входу"
 
-msgid "logs report error"
-msgstr "журнали звіт помилка"
-
 msgid "mullvad proton ivpn nordvpn"
 msgstr "Mullvad Proton IVPN NordVPN"
 
@@ -6370,9 +6345,6 @@ msgstr "Відсутній pkexec. Натомість запустіть це ч
 
 msgid "port number tcp udp allow open firewall forward"
 msgstr "номер порту tcp udp дозволити відкрити брандмауер перенаправлення"
-
-msgid "rollback revert"
-msgstr "повернення відкат"
 
 msgid "rpm could not read it"
 msgstr "rpm не зміг це прочитати"
@@ -6453,9 +6425,6 @@ msgstr "розпакування нової версії"
 
 msgid "update;upgrade;uupd;"
 msgstr "update;upgrade;uupd;оновлення;оновити;"
-
-msgid "upgrade uupd"
-msgstr "оновлення uupd"
 
 msgid "user accounts"
 msgstr "облікові записи користувачів"
@@ -9308,3 +9277,77 @@ msgstr "Коли щось пішло не так"
 msgid "Wheelhouse: screenshots of each layout, and room around the search box"
 msgstr ""
 "Wheelhouse: знімки екрана кожного макета і більше місця навколо поля пошуку"
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
+msgstr "НАЙКРАЩИЙ ЗБІГ"
+
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr "Посібник: {topic}"
+
+msgid "Here's what can help"
+msgstr "Що може допомогти"
+
+msgid "Not it? Try other words, or pick a tab above."
+msgstr "Не те? Спробуйте інші слова або виберіть вкладку вище."
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
+msgstr ""
+"Не знаєте, де що знаходиться? Введіть, що вам потрібно, у поле вгорі, "
+"наприклад «мій диск заповнений». Найкращий збіг стоїть першим; натисніть "
+"Enter, щоб відкрити його."
+
+msgid "Nothing matches those words"
+msgstr "Нічого не збігається з цими словами"
+
+msgid "Search or ask, like “my disk is full”"
+msgstr "Шукайте або запитуйте, наприклад «мій диск заповнений»"
+
+msgid "Try other words, or pick a tab above."
+msgstr "Спробуйте інші слова або виберіть вкладку вище."
+
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+"і та а але або що як де чому коли хто не немає ні я мені мій моя мої ти він "
+"вона воно це цей ця є був бути можу хочу в у на з із від до для по за при "
+"про без щось будь ласка теж ще вже тільки дуже"
+
+msgid "bazaar store flathub install download software programs"
+msgstr ""
+"bazaar магазин flathub встановити завантажити програма програми застосунки"
+
+msgid "clean storage full space room cleanup"
+msgstr "очистити сховище повний заповнений місце очищення"
+
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
+msgstr ""
+"брандмауер wifi wi-fi дротова зона дім робота громадське ssh принтер порти "
+"інтернет безпечно безпека"
+
+msgid "font typeface bigger smaller text scaling large hard read"
+msgstr ""
+"шрифт гарнітура більший менший масштабування тексту великий текст важко "
+"читати"
+
+msgid "logs report error crash broke broken problem not working"
+msgstr "журнали звіт помилка збій вилітає зламалося проблема не працює"
+
+msgid "rollback revert broke broken went wrong previous version"
+msgstr "повернення відкат зламалося пішло не так попередня версія"
+
+msgid "upgrade uupd new version latest"
+msgstr "оновлення uupd нова версія остання"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr "Wheelhouse: пошук або запитання, з екраном відповіді"

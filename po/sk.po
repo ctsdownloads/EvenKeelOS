@@ -2447,9 +2447,6 @@ msgstr "Vytvára sa testovacia kópia."
 msgid "March"
 msgstr "marec"
 
-msgid "Matching tools"
-msgstr "Zodpovedajúce nástroje"
-
 msgid "May"
 msgstr "máj"
 
@@ -2641,9 +2638,6 @@ msgstr "Žiadny zvuk"
 
 msgid "No sound found."
 msgstr "Nenašlo sa žiadne zvukové zariadenie."
-
-msgid "No tool matches. Try another word."
-msgstr "Žiadny nástroj sa nezhoduje. Skúste iné slovo."
 
 msgid "No touchpad found."
 msgstr "Nenašiel sa žiadny touchpad."
@@ -3689,9 +3683,6 @@ msgstr "Ovládanie jasu obrazovky"
 
 msgid "Search for the app, open it, and click Install."
 msgstr "Vyhľadajte aplikáciu, otvorte ju a kliknite na Nainštalovať."
-
-msgid "Search tools"
-msgstr "Hľadať nástroje"
 
 msgid "Secure Boot"
 msgstr "Bezpečné spustenie"
@@ -6181,9 +6172,6 @@ msgstr ""
 "background pictures photos rotate change pozadie obrázky fotky striedanie "
 "zmena"
 
-msgid "bazaar store flathub"
-msgstr "bazaar store flathub obchod"
-
 msgid "before it"
 msgstr "obdobia pred ňou"
 
@@ -6195,9 +6183,6 @@ msgstr "zabudované"
 
 msgid "chrome"
 msgstr "chrome"
-
-msgid "clean storage"
-msgstr "clean storage vyčistiť úložisko miesto"
 
 msgid "codecs;codec;ffmpeg;h264;video;audio;media;install;"
 msgstr ""
@@ -6220,11 +6205,6 @@ msgstr "distrobox;box;repair;fix;rpm;deb;kontajner;oprava;opraviť;"
 msgid "exe msi"
 msgstr "exe msi"
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
-msgstr ""
-"firewall wifi wi-fi wired zone home work public ssh printer ports káblová "
-"zóna domov práca verejné miesto tlačiareň porty"
-
 msgid ""
 "firmware;bios;uefi;tpm;disk;unlock;space;clean;updates;update;upgrade;ujust;rollback;undo;logs;problem;report;rpm;deb;install;remove;apps;codecs;vpn;layout;control;panel;settings;system;tools;wheelhouse;evenkeelos;"
 msgstr ""
@@ -6232,11 +6212,6 @@ msgstr ""
 
 msgid "first start"
 msgstr "first start prvé spustenie"
-
-msgid "font typeface bigger smaller text scaling large text"
-msgstr ""
-"font typeface bigger smaller text scaling large text písmo väčšie menšie text"
-" mierka veľký text"
 
 msgid "fwupd uefi"
 msgstr "fwupd uefi firmvér"
@@ -6283,9 +6258,6 @@ msgstr "pravidlá prihlásenia"
 msgid "login setup"
 msgstr "nastavenie prihlásenia"
 
-msgid "logs report error"
-msgstr "logs report error protokoly hlásenie chyba"
-
 msgid "mullvad proton ivpn nordvpn"
 msgstr "mullvad proton ivpn nordvpn"
 
@@ -6322,9 +6294,6 @@ msgid "port number tcp udp allow open firewall forward"
 msgstr ""
 "port number tcp udp allow open firewall forward číslo portu povoliť otvoriť "
 "presmerovať"
-
-msgid "rollback revert"
-msgstr "rollback revert návrat vrátiť späť"
 
 msgid "rpm could not read it"
 msgstr "rpm ho nedokázal prečítať"
@@ -6406,9 +6375,6 @@ msgstr "rozbaľovanie novej verzie"
 
 msgid "update;upgrade;uupd;"
 msgstr "update;upgrade;uupd;aktualizovať;aktualizácia;"
-
-msgid "upgrade uupd"
-msgstr "upgrade uupd aktualizovať aktualizácia"
 
 msgid "user accounts"
 msgstr "používateľské účty"
@@ -9261,3 +9227,86 @@ msgid "Wheelhouse: screenshots of each layout, and room around the search box"
 msgstr ""
 "Wheelhouse: snímky obrazovky každého rozloženia a viac miesta okolo "
 "vyhľadávacieho poľa"
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
+msgstr "NAJLEPŠIA ZHODA"
+
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr "Sprievodca: {topic}"
+
+msgid "Here's what can help"
+msgstr "Toto môže pomôcť"
+
+msgid "Not it? Try other words, or pick a tab above."
+msgstr "Nie je to ono? Skúste iné slová alebo vyberte záložku hore."
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
+msgstr ""
+"Neviete, kde niečo nájsť? Napíšte, čo chcete, do poľa hore, napríklad „môj "
+"disk je plný“. Najlepšia zhoda je prvá; otvoríte ju stlačením klávesu Enter."
+
+msgid "Nothing matches those words"
+msgstr "Týmto slovám nič nezodpovedá"
+
+msgid "Search or ask, like “my disk is full”"
+msgstr "Hľadajte alebo sa pýtajte, napríklad „môj disk je plný“"
+
+msgid "Try other words, or pick a tab above."
+msgstr "Skúste iné slová alebo vyberte záložku hore."
+
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+"a i alebo ale že ako kde prečo kedy čo kto nie je nemám ja mňa mi môj moja "
+"moje ty on ona ono to tento táto sú som byť v vo na z zo do od pre s so o po "
+"pri k ku niečo prosím chcem môžem už len tiež veľmi sa si"
+
+msgid "bazaar store flathub install download software programs"
+msgstr ""
+"bazaar store flathub obchod inštalovať nainštalovať stiahnuť softvér "
+"programy aplikácie install download software programs"
+
+msgid "clean storage full space room cleanup"
+msgstr ""
+"clean storage vyčistiť úložisko miesto plný plné upratovanie full space room "
+"cleanup"
+
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
+msgstr ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports káblová "
+"zóna domov práca verejné miesto tlačiareň porty internet bezpečné bezpečnosť "
+"safe security"
+
+msgid "font typeface bigger smaller text scaling large hard read"
+msgstr ""
+"font typeface bigger smaller text scaling large písmo väčšie menšie mierka "
+"veľký ťažko čítať hard read"
+
+msgid "logs report error crash broke broken problem not working"
+msgstr ""
+"logs report error protokoly hlásenie chyba pád zrútenie pokazené problém "
+"nefunguje crash broke broken problem not working"
+
+msgid "rollback revert broke broken went wrong previous version"
+msgstr ""
+"rollback revert návrat vrátiť späť pokazené nesprávne predchádzajúca verzia "
+"broke broken went wrong previous version"
+
+msgid "upgrade uupd new version latest"
+msgstr ""
+"upgrade uupd aktualizovať aktualizácia nová verzia najnovšia new version "
+"latest"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr "Wheelhouse: vyhľadávanie alebo otázka s obrazovkou odpovedí"

@@ -37,6 +37,7 @@ The start menu, windows, the menu at the end of the bar, notifications, screensh
 2. With the standard layout: click the logo at the top left, then Wheelhouse.
 3. It opens on Home: how the computer is doing, and a card for each part. Click a card to open it.
 4. Some cards open a page inside their tab. The button at the top of that page goes back to the tab.
+5. Not sure where something is? Type what you want in the box at the top, like “my disk is full”. The best match comes first; press Enter to open it.
 
 ### Change the layout
 

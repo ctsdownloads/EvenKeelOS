@@ -44,6 +44,8 @@ TOPICS = [
               "page:home"),
              (N_("Some cards open a page inside their tab. The button at the top of that page goes back to the tab."),
               ""),
+             (N_("Not sure where something is? Type what you want in the box at the top, like “my disk is full”. "
+                 "The best match comes first; press Enter to open it."), ""),
          ]),
          (N_("Change the layout"), [
              (N_("Open Wheelhouse, Look and feel."), "page:look"),

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-09 11:15+0000\n"
+"POT-Creation-Date: 2026-12-10 03:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -703,6 +703,10 @@ msgstr ""
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
+msgstr ""
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
 msgstr ""
 
 msgid "BIOS settings"
@@ -1858,6 +1862,10 @@ msgstr ""
 msgid "Graphics driver blocked"
 msgstr ""
 
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr ""
+
 msgid "Hardware rule"
 msgstr ""
 
@@ -1866,6 +1874,9 @@ msgstr ""
 
 msgctxt "Wheelhouse tab"
 msgid "Help"
+msgstr ""
+
+msgid "Here's what can help"
 msgstr ""
 
 msgid "Hidden folders hold settings and keys. They can't be shared."
@@ -2518,9 +2529,6 @@ msgstr ""
 msgid "March"
 msgstr ""
 
-msgid "Matching tools"
-msgstr ""
-
 msgid "May"
 msgstr ""
 
@@ -2732,9 +2740,6 @@ msgstr ""
 msgid "No sound found."
 msgstr ""
 
-msgid "No tool matches. Try another word."
-msgstr ""
-
 msgid "No touchpad found."
 msgstr ""
 
@@ -2772,6 +2777,9 @@ msgid ""
 "instructions give."
 msgstr ""
 
+msgid "Not it? Try other words, or pick a tab above."
+msgstr ""
+
 msgid "Not now"
 msgstr ""
 
@@ -2793,6 +2801,11 @@ msgid "Not set yet."
 msgstr ""
 
 msgid "Not sure what to get? The Curated tab has apps picked for EvenKeelOS."
+msgstr ""
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
 msgstr ""
 
 msgid "Not yet"
@@ -2837,6 +2850,9 @@ msgid "Nothing is shared yet"
 msgstr ""
 
 msgid "Nothing matches"
+msgstr ""
+
+msgid "Nothing matches those words"
 msgstr ""
 
 msgid ""
@@ -3817,7 +3833,7 @@ msgstr ""
 msgid "Search for the app, open it, and click Install."
 msgstr ""
 
-msgid "Search tools"
+msgid "Search or ask, like “my disk is full”"
 msgstr ""
 
 msgid "Secure Boot"
@@ -5351,6 +5367,9 @@ msgstr ""
 msgid "Try it first"
 msgstr ""
 
+msgid "Try other words, or pick a tab above."
+msgstr ""
+
 msgid "Turn automatic updates off or on"
 msgstr ""
 
@@ -6232,6 +6251,14 @@ msgstr ""
 msgid "a Work network"
 msgstr ""
 
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+
 msgid "a background service for your account (in a box it does not start)"
 msgstr ""
 
@@ -6307,7 +6334,7 @@ msgstr ""
 msgid "backups"
 msgstr ""
 
-msgid "bazaar store flathub"
+msgid "bazaar store flathub install download software programs"
 msgstr ""
 
 msgid "before it"
@@ -6366,7 +6393,7 @@ msgstr ""
 msgid "chrome"
 msgstr ""
 
-msgid "clean storage"
+msgid "clean storage full space room cleanup"
 msgstr ""
 
 msgid "cleaning junk files"
@@ -6528,7 +6555,9 @@ msgstr ""
 msgid "finding files fast"
 msgstr ""
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
 msgstr ""
 
 msgid "firmware efivarfs nvram secure boot boot partition tpm"
@@ -6543,7 +6572,7 @@ msgstr ""
 msgid "first start"
 msgstr ""
 
-msgid "font typeface bigger smaller text scaling large text"
+msgid "font typeface bigger smaller text scaling large hard read"
 msgstr ""
 
 #. Translators: Webcam Control, in the browser. After the smoothness buttons, when the camera's top speed isn't known.
@@ -6633,7 +6662,7 @@ msgstr ""
 msgid "login setup"
 msgstr ""
 
-msgid "logs report error"
+msgid "logs report error crash broke broken problem not working"
 msgstr ""
 
 msgid "looking up words"
@@ -6876,7 +6905,7 @@ msgstr ""
 msgid "ripping dvds and blu-rays"
 msgstr ""
 
-msgid "rollback revert"
+msgid "rollback revert broke broken went wrong previous version"
 msgstr ""
 
 msgid "rpm could not read it"
@@ -7054,7 +7083,7 @@ msgstr ""
 msgid "update;upgrade;uupd;"
 msgstr ""
 
-msgid "upgrade uupd"
+msgid "upgrade uupd new version latest"
 msgstr ""
 
 msgid "user accounts"
@@ -8273,4 +8302,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: screenshots of each layout, and room around the search box"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr ""

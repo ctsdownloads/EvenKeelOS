@@ -24,13 +24,11 @@ def test_a_tool_has_no_command_or_keywords_unless_given(panel):
     assert (row.command, row.keywords) == ("", "")
 
 
-def test_a_tool_matches_words_in_its_title_about_command_and_keywords_only(panel):
+def test_a_tool_scores_two_for_a_word_in_its_title_and_one_in_its_about_command_or_keywords(panel):
     row = panel.Tool("p", "Hidden group", "Free space", "Remove things", "i", ["x"], "evenkeel-os-tools free-space",
                      "clean")
-    assert [row.matches([word]) for word in ("free", "things", "evenkeel-os-tools", "clean")] == [True] * 4
-    assert row.matches(["free", "clean"])
-    assert not row.matches(["free", "nothing"])
-    assert not row.matches(["hidden"])
+    assert [row.score([word]) for word in ("free", "things", "evenkeel-os-tools", "clean")] == [2, 1, 1, 1]
+    assert [row.score(words) for words in (["free", "clean"], ["free", "nothing"], ["hidden"])] == [3, 2, 0]
 
 
 def test_two_tools_with_the_same_words_are_still_two_tools(panel):
@@ -219,7 +217,8 @@ def test_a_page_lights_its_own_tab_the_guide_lights_help_and_search_results_none
 
 
 def test_emptying_the_search_box_goes_back_to_the_last_tab_only_from_the_results(panel):
-    shown, _calls = tabbed(panel, last_tab="updates")
+    shown, _calls = tabbed(panel, last_tab="updates", answers=Widget())
+    shown.answers.first = print
     shown.search.get_text = lambda: " "
     shown.stack.get_visible_child_name = lambda: "help"
     shown.on_search(shown.search)
@@ -227,21 +226,40 @@ def test_emptying_the_search_box_goes_back_to_the_last_tab_only_from_the_results
     shown.stack.get_visible_child_name = lambda: "search"
     shown.on_search(shown.search)
     assert shown.stack.told("set_visible_child_name") == [("updates",)]
+    assert shown.answers.first is None          # so Enter in the empty box opens nothing
 
 
-def test_search_results_name_the_tab_each_tool_is_on(panel):
-    page = Widget()
-    shown, calls = tabbed(panel, tools=panel.tool_list(), results=Widget())
-    shown.stack.get_child_by_name = lambda _name: page
-    shown.search.get_text = lambda: "LUKS"
-    rows = []
-    shown.row = lambda row_tool, where: rows.append((row_tool.title, where))
+def answers_to(panel, monkeypatch, typed):
+    """What the answer screen shows for words typed, and the window showing it."""
+    shown, calls = tabbed(panel, tools=panel.tool_list(), answers=Widget())
+    shown.search.get_text = lambda: typed
     shown.on_search(shown.search)
-    assert rows == [("Unlock disk automatically", "Updates and disk: Skip the disk password at startup. Uses the "
-                                                  "computer's security chip.")]
+    ((found,),) = shown.answers.told("show")
+    monkeypatch.setattr(shown, "activate_tool", lambda tool: calls.append(("activate", tool.title)))
+    return shown, calls, found
+
+
+def test_a_plain_question_shows_the_answer_screen_with_the_best_match_first(panel, monkeypatch):
+    shown, calls, found = answers_to(panel, monkeypatch, "Something broke after an update")
+    assert [title for _icon, title, _line, _opened in found][:2] == ["Undo the last update", "System Update"]
+    assert "Guide: Updates and safety" in [title for _icon, title, _line, _opened in found]
+    assert found[0][:3] == ("edit-undo-symbolic", "Undo the last update",
+                            "Go back to the version from before the last update")
+    found[0][3]()
+    assert ("activate", "Undo the last update") in calls
     assert shown.stack.told("set_visible_child_name") == [("search",)]
     assert lit(shown) == {key: False for key in shown.tabs}
     assert ("show_waiting", (), {}) in calls
+
+
+def test_a_tool_on_two_tabs_is_one_answer_and_words_that_match_nothing_show_none(panel, monkeypatch):
+    _shown, _calls, found = answers_to(panel, monkeypatch, "revert")
+    assert [title for _icon, title, _line, _opened in found] == ["Undo the last update"]
+    _shown, _calls, found = answers_to(panel, monkeypatch, "unused")       # only the Disk tab's copy says it
+    assert [(title, line) for _icon, title, line, _opened in found] == [
+        ("Free up disk space", "Remove old system versions and unused app parts")]
+    _shown, _calls, found = answers_to(panel, monkeypatch, "zzzz")
+    assert found == []
 
 
 @pytest.mark.parametrize(("at", "end", "to"), [(0, 600, 300), (450, 600, 600), (600, 600, 0)])
@@ -537,7 +555,12 @@ def test_the_window_builds_its_pages_tabs_and_handlers_in_order(panel, monkeypat
         assert tab.kwargs["css_classes"] == ["ek-tab"]
         assert tab.kwargs["child"].kwargs["label"] == panel.page_names()[key]
     assert ("close-request", opened.on_close, ()) in opened.handlers
-    assert opened.search.handlers == [("search-changed", opened.on_search, ())]
+    (changed, (signal, enter, _args)) = opened.search.handlers
+    assert changed == ("search-changed", opened.on_search, ())
+    pressed = []
+    opened.answers.first = lambda: pressed.append("best match")
+    enter(opened.search)
+    assert (signal, pressed) == ("activate", ["best match"])
     assert [step for step in JOURNAL if step in INIT_STEPS] == INIT_STEPS[:-1] + [INIT_STEPS[-1]] * len(threads)
     assert threads == [opened.read_state, opened.read_webcam, opened.read_network, opened.read_boot]
     assert (opened.before, opened.last_tab, opened.trail) == ("home", "home", [])
@@ -679,7 +702,7 @@ def test_reading_the_state_happens_off_screen_and_is_shown_after(panel, monkeypa
 
 def test_the_webcam_tool_found_by_search_opens_its_page(panel, monkeypatch):
     (found,) = [t for t in panel.tool_list() if t.action == "webcam"]
-    assert found.matches(["webcam", "brave"])
+    assert found.score(["webcam", "brave"])
     assert activations(panel, monkeypatch, "webcam") == [("go", ("webcam",), {})]
 
 
@@ -802,7 +825,7 @@ def test_the_window_style_holds_homes_too(panel, monkeypatch):
     provider = Widget()
     monkeypatch.setattr(panel.Gtk, "CssProvider", lambda: provider)
     panel.open_window(types.SimpleNamespace())
-    assert provider.told("load_from_data") == [(panel.CSS + panel.home_page.CSS + panel.tiles.CSS,)]
+    assert provider.told("load_from_data") == [(panel.CSS + panel.home_page.CSS + panel.tiles.CSS + panel.answers.CSS,)]
 
 
 def test_dont_show_the_guide_again_is_saved_in_the_shared_state_folder(panel, monkeypatch, tmp_path):

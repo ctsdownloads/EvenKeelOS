@@ -2534,9 +2534,6 @@ msgstr "சோதனை நகலை உருவாக்குகிறது.
 msgid "March"
 msgstr "மார்ச்"
 
-msgid "Matching tools"
-msgstr "பொருந்தும் கருவிகள்"
-
 msgid "May"
 msgstr "மே"
 
@@ -2734,9 +2731,6 @@ msgstr "ஒலி இல்லை"
 
 msgid "No sound found."
 msgstr "ஒலி வன்பொருள் எதுவும் கண்டறியப்படவில்லை."
-
-msgid "No tool matches. Try another word."
-msgstr "பொருந்தும் கருவி எதுவும் இல்லை. வேறு வார்த்தையை முயற்சிக்கவும்."
 
 msgid "No touchpad found."
 msgstr "டச்பேட் எதுவும் கிடைக்கவில்லை."
@@ -3841,9 +3835,6 @@ msgstr "திரை வெளிச்சக் கட்டுப்பாட�
 
 msgid "Search for the app, open it, and click Install."
 msgstr "ஆப்பைத் தேடி, அதைத் திறந்து, \"நிறுவு\" என்பதைக் கிளிக் செய்யவும்."
-
-msgid "Search tools"
-msgstr "தேடல் கருவிகள்"
 
 msgid "Secure Boot"
 msgstr "Secure Boot"
@@ -6391,9 +6382,6 @@ msgstr ""
 "background pictures photos rotate change பின்னணி படங்கள் புகைப்படங்கள் "
 "சுழற்று மாற்று"
 
-msgid "bazaar store flathub"
-msgstr "bazaar store flathub ஸ்டோர் ஆப் கடை"
-
 msgid "before it"
 msgstr "அதற்கு முன்பு"
 
@@ -6405,9 +6393,6 @@ msgstr "உள்ளமைந்தது"
 
 msgid "chrome"
 msgstr "chrome குரோம்"
-
-msgid "clean storage"
-msgstr "clean storage சுத்தம் சேமிப்பிடம்"
 
 msgid "codecs;codec;ffmpeg;h264;video;audio;media;install;"
 msgstr ""
@@ -6430,11 +6415,6 @@ msgstr "distrobox;box;repair;fix;rpm;deb;பெட்டி;சரிசெய�
 msgid "exe msi"
 msgstr "exe msi"
 
-msgid "firewall wifi wi-fi wired zone home work public ssh printer ports"
-msgstr ""
-"firewall wifi wi-fi wired zone home work public ssh printer ports ஃபயர்வால் "
-"கம்பி இணைப்பு மண்டலம் வீடு பணியிடம் பொது இடம் பிரிண்டர் போர்ட்கள்"
-
 msgid ""
 "firmware;bios;uefi;tpm;disk;unlock;space;clean;updates;update;upgrade;ujust;rollback;undo;logs;problem;report;rpm;deb;install;remove;apps;codecs;vpn;layout;control;panel;settings;system;tools;wheelhouse;evenkeelos;"
 msgstr ""
@@ -6445,11 +6425,6 @@ msgstr ""
 
 msgid "first start"
 msgstr "first start முதல் தொடக்கம்"
-
-msgid "font typeface bigger smaller text scaling large text"
-msgstr ""
-"font typeface bigger smaller text scaling large text எழுத்துரு பெரிதாக்கு "
-"சிறிதாக்கு உரை அளவு பெரிய உரை"
 
 msgid "fwupd uefi"
 msgstr "fwupd uefi"
@@ -6496,9 +6471,6 @@ msgstr "உள்நுழைவு விதிகள்"
 msgid "login setup"
 msgstr "உள்நுழைவு அமைப்பு"
 
-msgid "logs report error"
-msgstr "logs report error பதிவுகள் அறிக்கை பிழை"
-
 msgid "mullvad proton ivpn nordvpn"
 msgstr "mullvad proton ivpn nordvpn"
 
@@ -6535,9 +6507,6 @@ msgid "port number tcp udp allow open firewall forward"
 msgstr ""
 "port number tcp udp allow open firewall forward போர்ட் எண் அனுமதி திற "
 "ஃபயர்வால்"
-
-msgid "rollback revert"
-msgstr "rollback revert ரோல்பேக் பழைய பதிப்பு திரும்பு"
 
 msgid "rpm could not read it"
 msgstr "rpm-ஆல் அதை வாசிக்க முடியவில்லை"
@@ -6620,9 +6589,6 @@ msgstr "புதிய பதிப்பைப் பிரித்தெட�
 
 msgid "update;upgrade;uupd;"
 msgstr "update;upgrade;uupd;புதுப்பி;மேம்படுத்து;"
-
-msgid "upgrade uupd"
-msgstr "upgrade uupd மேம்படுத்து புதுப்பி"
 
 msgid "user accounts"
 msgstr "பயனர் கணக்குகள்"
@@ -9502,3 +9468,85 @@ msgstr "ஏதேனும் தவறாகும்போது"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: screenshots of each layout, and room around the search box"
 msgstr "Wheelhouse: ஒவ்வொரு தளவமைப்பின் திரைப்பிடிப்புகள், தேடல் பெட்டியைச் சுற்றி இடம்"
+
+#. Translators: in capitals, a small label over the answer that best matches what was typed.
+msgid "BEST MATCH"
+msgstr "மிகப் பொருத்தமானது"
+
+#, python-brace-format
+msgid "Guide: {topic}"
+msgstr "வழிகாட்டி: {topic}"
+
+msgid "Here's what can help"
+msgstr "இது உதவலாம்"
+
+msgid "Not it? Try other words, or pick a tab above."
+msgstr ""
+"இது இல்லையா? வேறு வார்த்தைகளை முயற்சிக்கவும், அல்லது மேலே உள்ள ஒரு தாவலைத் "
+"தேர்ந்தெடுக்கவும்."
+
+msgid ""
+"Not sure where something is? Type what you want in the box at the top, like "
+"“my disk is full”. The best match comes first; press Enter to open it."
+msgstr ""
+"ஏதாவது எங்கே இருக்கிறது என்று தெரியவில்லையா? மேலே உள்ள பெட்டியில் உங்களுக்கு என்ன "
+"வேண்டும் என்று தட்டச்சு செய்யுங்கள், எடுத்துக்காட்டாக “என் வட்டு நிரம்பிவிட்டது”. மிகப் "
+"பொருத்தமானது முதலில் வரும்; அதைத் திறக்க Enter ஐ அழுத்தவும்."
+
+msgid "Nothing matches those words"
+msgstr "இந்த வார்த்தைகளுக்கு எதுவும் பொருந்தவில்லை"
+
+msgid "Search or ask, like “my disk is full”"
+msgstr "தேடுங்கள் அல்லது கேளுங்கள், எடுத்துக்காட்டாக “என் வட்டு நிரம்பிவிட்டது”"
+
+msgid "Try other words, or pick a tab above."
+msgstr "வேறு வார்த்தைகளை முயற்சிக்கவும், அல்லது மேலே உள்ள ஒரு தாவலைத் தேர்ந்தெடுக்கவும்."
+
+#. Translators: your language's own small words for the search box to skip, with spaces between them; not word for word.
+msgid ""
+"a an and are after at be but can cant can't do does doesnt doesn't dont "
+"don't for from get got how i im i'm in is isnt isn't it its it's me my not "
+"of on or please so some something the there this to too want was wont won't "
+"what when where why with"
+msgstr ""
+"ஒரு மற்றும் அல்லது ஆனால் எப்படி எங்கே ஏன் எப்போது என்ன யார் இல்லை அல்ல நான் என் எனக்கு நீ "
+"நீங்கள் அவர் அது இது அந்த இந்த உள்ளது இருக்கிறது இருந்தது ஆக இருந்து உடன் இல்லாமல் ஏதாவது "
+"தயவுசெய்து வேண்டும் முடியும் மேலும் இன்னும் மட்டும் மிகவும்"
+
+msgid "bazaar store flathub install download software programs"
+msgstr ""
+"bazaar store flathub ஸ்டோர் ஆப் கடை நிறுவு பதிவிறக்கம் மென்பொருள் நிரல் install "
+"download software programs"
+
+msgid "clean storage full space room cleanup"
+msgstr "clean storage சுத்தம் சேமிப்பிடம் நிரம்பிய இடம் காலி full space room cleanup"
+
+msgid ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports internet "
+"safe security"
+msgstr ""
+"firewall wifi wi-fi wired zone home work public ssh printer ports ஃபயர்வால் "
+"கம்பி இணைப்பு மண்டலம் வீடு பணியிடம் பொது இடம் பிரிண்டர் போர்ட்கள் இணையம் பாதுகாப்பு "
+"internet safe security"
+
+msgid "font typeface bigger smaller text scaling large hard read"
+msgstr ""
+"font typeface bigger smaller text scaling large எழுத்துரு பெரிதாக்கு சிறிதாக்கு "
+"உரை அளவு பெரிய கடினம் படிக்க hard read"
+
+msgid "logs report error crash broke broken problem not working"
+msgstr ""
+"logs report error பதிவுகள் அறிக்கை பிழை செயலிழப்பு உடைந்தது சிக்கல் வேலை செய்யவில்லை "
+"crash broke broken problem not working"
+
+msgid "rollback revert broke broken went wrong previous version"
+msgstr ""
+"rollback revert ரோல்பேக் பழைய பதிப்பு திரும்பு உடைந்தது தவறு முந்தைய broke broken "
+"went wrong previous version"
+
+msgid "upgrade uupd new version latest"
+msgstr "upgrade uupd மேம்படுத்து புதுப்பி புதிய பதிப்பு சமீபத்திய new version latest"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr "Wheelhouse: தேடுதல் அல்லது கேள்வி, பதில் திரையுடன்"

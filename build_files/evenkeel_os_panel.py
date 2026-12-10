@@ -10,6 +10,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
+import evenkeel_os_answers as answers  # noqa: E402
 import evenkeel_os_boot_page as boot_page  # noqa: E402
 import evenkeel_os_bootopts as bootopts  # noqa: E402
 import evenkeel_os_bootspace as bootspace  # noqa: E402
@@ -72,9 +73,21 @@ TABS = [("home", NC_("Wheelhouse tab", "Home"), "go-home-symbolic", ("home",)),
 TAB_OF = {part: key for key, _name, _icon, parts in TABS for part in parts}
 
 
+# Everyday words that find the tools on two tabs
+UNDO_WORDS = N_("rollback revert broke broken went wrong previous version")
+DETAILS_WORDS = N_("logs report error crash broke broken problem not working")
+SPACE_WORDS = N_("clean storage full space room cleanup")
+
+
 def tr(text):
     """Text written with N_() in its own language, for the screen; nothing stays nothing."""
     return _(text) if text else ""
+
+
+def answer_title(tool):
+    """A tool's name on the answer screen; a guide page says it's the guide's."""
+    topic = isinstance(tool.action, str) and tool.action.startswith("guide-")
+    return _("Guide: {topic}").format(topic=tr(tool.title)) if topic else tr(tool.title)
 
 
 def page_names():
@@ -114,10 +127,9 @@ class Tool:
     key: str = ""         # for a row whose text shows the current state
     look: str = ""        # its card: small, navy, or own (its tab shows it its own way)
 
-    def matches(self, words):
-        text = " ".join([tr(self.title), self.title, tr(self.about), self.about, self.command,
-                         tr(self.keywords), self.keywords]).lower()
-        return all(w in text for w in words)
+    def score(self, words):
+        rest = " ".join([tr(self.about), self.about, self.command, tr(self.keywords), self.keywords])
+        return answers.score(words, f"{tr(self.title)} {self.title}", rest)
 
 
 def tool_list():
@@ -125,26 +137,26 @@ def tool_list():
     p = [PACKAGES]
     return [
         Tool("home", N_("Quick fixes"), *jobs.JOBS["undo-update"], "edit-undo-symbolic", t + ["undo-update"],
-             "evenkeel-os-tools undo-update", N_("rollback revert")),
+             "evenkeel-os-tools undo-update", UNDO_WORDS),
         Tool("home", N_("Quick fixes"), *jobs.JOBS["free-space"], "user-trash-symbolic", t + ["free-space"],
-             "evenkeel-os-tools free-space", N_("clean storage")),
+             "evenkeel-os-tools free-space", SPACE_WORDS),
         Tool("home", N_("Quick fixes"), *jobs.JOBS["problem-details"], "document-save-symbolic",
-             t + ["problem-details"], "evenkeel-os-tools problem-details", N_("logs report error")),
+             t + ["problem-details"], "evenkeel-os-tools problem-details", DETAILS_WORDS),
         Tool("home", N_("Quick fixes"), *jobs.JOBS["setup"], "checkbox-checked-symbolic", t + ["setup"],
              "evenkeel-os-tools setup", N_("first start")),
         Tool("updates", N_("Updates"), N_("System Update"), N_("Update the system, apps, app boxes and Homebrew now"),
              "software-update-available-symbolic", ["/usr/bin/evenkeel-os-update"], "evenkeel-os-update",
-             N_("upgrade uupd"), look="own"),
+             N_("upgrade uupd new version latest"), look="own"),
         Tool("updates", N_("Updates"), *jobs.JOBS["updates"], "alarm-symbolic", t + ["updates"],
              "evenkeel-os-tools updates", N_("pause resume"), key="updates"),
         Tool("updates", N_("Updates"), *jobs.JOBS["firmware"], "preferences-system-symbolic", t + ["firmware"],
              "evenkeel-os-tools firmware", N_("fwupd uefi")),
         Tool("updates", N_("Updates"), N_("Undo the last update"),
              N_("Go back to the version from before the last update. Automatic updates then pause for 3 days."),
-             "edit-undo-symbolic", t + ["undo-update"], "evenkeel-os-tools undo-update", N_("rollback revert")),
+             "edit-undo-symbolic", t + ["undo-update"], "evenkeel-os-tools undo-update", UNDO_WORDS),
         Tool("apps", N_("Add apps"), N_("Get apps"), N_("Browse and install apps in Bazaar. They update on their own."),
              "system-software-install-symbolic", ["gtk-launch", "io.github.kolunmi.Bazaar"], "",
-             N_("bazaar store flathub"), look="navy"),
+             N_("bazaar store flathub install download software programs"), look="navy"),
         Tool("apps", N_("Add apps"), N_("Install a package file"),
              N_("Pick an .rpm or .deb file from Downloads"),
              "package-x-generic-symbolic", p + ["install"], "evenkeel-os-packages install", N_("rpm deb")),
@@ -178,7 +190,7 @@ def tool_list():
              N_("Home, Work or Public place, and what each lets in"),
              "security-high-symbolic", "network",
              "nmcli connection modify NETWORK connection.zone evenkeel-home (or evenkeel-work, evenkeel-public)",
-             N_("firewall wifi wi-fi wired zone home work public ssh printer ports")),
+             N_("firewall wifi wi-fi wired zone home work public ssh printer ports internet safe security")),
         Tool("network", N_("This network"), N_("Let an app in"),
              N_("Pick an app or game so other computers can reach it"),
              "network-transmit-receive-symbolic", "ports",
@@ -194,7 +206,7 @@ def tool_list():
              "pkexec /usr/libexec/evenkeel-os-tools-admin sharing add FOLDER ro (or rw)",
              N_("samba smb share sharing windows mac network folder files nas")),
         Tool("disk", N_("Disk space"), N_("Free up disk space"), N_("Remove old system versions and unused app parts"),
-             "user-trash-symbolic", t + ["free-space"], "evenkeel-os-tools free-space", N_("clean storage")),
+             "user-trash-symbolic", t + ["free-space"], "evenkeel-os-tools free-space", SPACE_WORDS),
         Tool("disk", N_("Starting the computer"), *jobs.JOBS["disk-unlock"], "channel-secure-symbolic",
              t + ["disk-unlock"], "evenkeel-os-tools disk-unlock", N_("tpm luks encryption"), key="disk-unlock"),
         Tool("safety", N_("Advanced"), N_("Boot options"),
@@ -218,7 +230,7 @@ def tool_list():
              "image-x-generic-symbolic", "slides", "", N_("background pictures photos rotate change")),
         Tool("look", N_("Fonts and text"), N_("Fonts and text size"),
              N_("Pick the fonts for menus, documents and code"),
-             "font-x-generic-symbolic", "fonts", "", N_("font typeface bigger smaller text scaling large text")),
+             "font-x-generic-symbolic", "fonts", "", N_("font typeface bigger smaller text scaling large hard read")),
         Tool("help", N_("EvenKeelOS guide"), N_("EvenKeelOS guide"),
              N_("How to do things, step by step: the desktop, files, apps and more"), "help-about-symbolic",
              "guide", "evenkeel-os-tools --page=guide", N_("guide manual help how to tutorial windows beginner"),
@@ -228,10 +240,10 @@ def tool_list():
           for key, title, icon, about, articles in guide.TOPICS],
         Tool("help", N_("When something goes wrong"), N_("Save problem details"),
              N_("Makes one file of recent errors. Email it to your helper."), "document-save-symbolic",
-             t + ["problem-details"], "evenkeel-os-tools problem-details", N_("logs report error")),
+             t + ["problem-details"], "evenkeel-os-tools problem-details", DETAILS_WORDS),
         Tool("help", N_("When something goes wrong"), N_("Undo the last update"),
              N_("If it started after an update, go back to the version from before it"), "edit-undo-symbolic",
-             t + ["undo-update"], "evenkeel-os-tools undo-update", N_("rollback revert")),
+             t + ["undo-update"], "evenkeel-os-tools undo-update", UNDO_WORDS),
         Tool("safety", N_("Advanced"), *jobs.JOBS["test-rollback"], "view-refresh-symbolic",
              t + ["test-rollback"], "evenkeel-os-tools test-rollback", N_("greenboot repair settings"), look="small"),
         Tool("safety", N_("Advanced"), *jobs.JOBS["test-messages"], "dialog-warning-symbolic",
@@ -265,10 +277,8 @@ class Window(Adw.ApplicationWindow):
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         for key, _name, _icon, _parts in TABS:
             self.stack.add_named(self.page(key), key)
-        self.results = Adw.PreferencesGroup()
-        search_page = Adw.PreferencesPage()
-        search_page.add(self.results)
-        self.stack.add_named(search_page, "search")
+        self.answers = answers.Answers()
+        self.stack.add_named(self.answers.page, "search")
         self.stack.add_named(self.dialogs.widget, "tool")
         self.trail = []              # pages the back arrow returns to, newest last
         self.last_tab = "home"       # the page an emptied search box goes back to
@@ -287,8 +297,9 @@ class Window(Adw.ApplicationWindow):
         brand.append(Gtk.Image(icon_name="evenkeel-os-ships-wheel-symbolic", pixel_size=22))
         self.brand_name = Gtk.Label(label=_("Wheelhouse"), css_classes=["heading"])
         brand.append(self.brand_name)
-        self.search = Gtk.SearchEntry(placeholder_text=_("Search tools"), hexpand=True)
+        self.search = Gtk.SearchEntry(placeholder_text=_("Search or ask, like “my disk is full”"), hexpand=True)
         self.search.connect("search-changed", self.on_search)
+        self.search.connect("activate", lambda *_args: self.answers.open_first())
         top = Adw.HeaderBar(title_widget=Adw.Clamp(child=self.search, maximum_size=560, hexpand=True),
                             css_classes=["ek-top", "ek-search"])
         top.pack_start(self.back)
@@ -396,14 +407,14 @@ class Window(Adw.ApplicationWindow):
         if key == "home":
             self.home.footer(page)
 
-    def row(self, tool, where=""):
-        r = Adw.ActionRow(title=tr(tool.title), subtitle=where or tr(tool.about), activatable=True)
+    def row(self, tool):
+        r = Adw.ActionRow(title=tr(tool.title), subtitle=tr(tool.about), activatable=True)
         r.add_prefix(Gtk.Image.new_from_icon_name(tool.icon))
         r.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
         r.connect("activated", lambda *_args: self.activate_tool(tool))
-        if tool.key and not where:
+        if tool.key:
             self.subtitles.setdefault(tool.key, []).append(r)
-        if tool.title == home_page.SETUP and not where:
+        if tool.title == home_page.SETUP:
             self.setup_row = r
             r.set_visible(False)        # until setup is done: Home's Finish setting up has it till then
         return r
@@ -1188,23 +1199,14 @@ class Window(Adw.ApplicationWindow):
         self.show_waiting()
 
     def on_search(self, entry):
-        words = entry.get_text().lower().split()
-        if not words:
+        if not entry.get_text().strip():
+            self.answers.first = None       # Enter in an empty box opens nothing
             if self.stack.get_visible_child_name() == "search":
                 self.open_tab(self.last_tab)
             return
-        page = self.stack.get_child_by_name("search")
-        page.remove(self.results)
-        self.results = Adw.PreferencesGroup(title=_("Matching tools"))
-        names = page_names()
-        shown = set()
-        for tool in self.tools:
-            if tool.matches(words) and tool.title not in shown:
-                shown.add(tool.title)
-                self.results.add(self.row(tool, where=f"{names[TAB_OF[tool.page]]}: {tr(tool.about)}".rstrip(": ")))
-        if not shown:
-            self.results.set_description(_("No tool matches. Try another word."))
-        page.add(self.results)
+        words = answers.typed_words(entry.get_text())
+        found = answers.best([(t.score(words), t) for t in self.tools], lambda t: t.title)    # a tool on two tabs once
+        self.answers.show([(t.icon, answer_title(t), tr(t.about), lambda t=t: self.activate_tool(t)) for t in found])
         self.back.set_visible(False)
         self.show_page("search")
         self.show_waiting()
@@ -1274,7 +1276,7 @@ def open_window(tools_module, page="home", first_login=False):
     """Open the window, or bring it to the front on the page asked for; first_login shows the guide."""
     app = Adw.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     provider = Gtk.CssProvider()
-    provider.load_from_data(CSS + home_page.CSS + tiles.CSS)
+    provider.load_from_data(CSS + home_page.CSS + tiles.CSS + answers.CSS)
 
     def command_line(a, cl):
         args = cl.get_arguments()[1:]
