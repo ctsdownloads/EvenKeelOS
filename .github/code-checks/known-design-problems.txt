@@ -19,8 +19,6 @@ repeated-path | /etc/group | in several programs
 repeated-path | /etc/yum.repos.d | in several programs
 repeated-path | /run/user | in several programs
 repeated-path | /usr/bin | in several programs
-repeated-path | /usr/bin/bash | in several programs
-repeated-path | /usr/bin/python3 | in several programs
 repeated-path | /usr/bin/rpm-ostree | in several programs
 repeated-path | /usr/bin/systemctl | in several programs
 repeated-path | /usr/lib/evenkeel-os | in several programs
@@ -46,7 +44,6 @@ repeated-text | {title} is updated to version {version}. | in several programs
 switched-off-warning | boot_test/boot-check | shellcheck disable=SC2329
 switched-off-warning | boot_test/boot-check-root | shellcheck disable=SC2329
 switched-off-warning | boot_test/run-rollback-tests.sh | shellcheck disable=SC2016
-switched-off-warning | build_files/check-rules.py | noqa
 switched-off-warning | build_files/evenkeel-os-box-run | shellcheck disable=SC2016
 switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
@@ -60,12 +57,3 @@ switched-off-warning | build_files/greenboot/evenkeel-os-boot-menu-repair | shel
 switched-off-warning | iso/src/evenkeel-os-install-engine | noqa: BLE001
 switched-off-warning | iso/src/evenkeel-os-live-welcome | noqa: BLE001
 switched-off-warning | iso/verify-image.sh | shellcheck disable=SC2016
-switched-off-warning | tests/test_check_design.py | noqa
-switched-off-warning | tests/test_check_design.py | noqa
-switched-off-warning | tests/test_check_design.py | noqa
-switched-off-warning | tests/test_check_design.py | noqa
-switched-off-warning | tests/test_check_design.py | noqa: C901
-switched-off-warning | tests/test_check_design.py | noqa: C901
-switched-off-warning | tests/test_check_design.py | noqa: C901
-switched-off-warning | tests/test_check_design.py | shellcheck disable=SC2016
-switched-off-warning | tests/test_check_design.py | shellcheck disable=SC2016
