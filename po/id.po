@@ -9275,3 +9275,42 @@ msgid ""
 msgstr ""
 "Penghapusan entri lama Boot%s belum selesai. Boot%s adalah entri %s. Periksa "
 "keduanya dengan efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Entri baru telah dibuat, tetapi entri boot tidak dapat dibaca. Periksa "
+"dengan efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Tidak dapat menemukan partisi EFI di /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Tidak dapat membaca detail partisi EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Tidak dapat membaca entri boot."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Tidak ditemukan entri boot untuk sistem ini. Tidak ada yang perlu dilakukan."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Tidak ada entri baru di daftar entri boot. Entri lama dibiarkan apa adanya."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Tidak di-boot dalam mode UEFI. Tidak ada yang perlu dilakukan."
+
+msgid "Run with sudo."
+msgstr "Jalankan dengan sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Pembaruan otomatis sudah berjalan. Prosesnya diikuti sampai selesai."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Entri baru tidak dibuat. Entri lama dibiarkan apa adanya."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr belum terpasang."

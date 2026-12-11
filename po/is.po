@@ -9193,3 +9193,42 @@ msgid ""
 msgstr ""
 "Ekki tókst að ljúka við að fjarlægja gömlu færsluna Boot%s. Boot%s er "
 "færslan fyrir %s. Athugaðu þær með efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Ný færsla var búin til en ekki tókst að lesa ræsifærslurnar. Athugaðu þær "
+"með efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Fann ekki EFI-disksneiðina á /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Ekki tókst að lesa upplýsingar um EFI-disksneiðina."
+
+msgid "Could not read the boot entries."
+msgstr "Ekki tókst að lesa ræsifærslurnar."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Engin ræsifærsla fannst fyrir þetta kerfi. Ekkert að gera."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Engin ný færsla birtist í ræsifærslunum. Gamla færslan var látin í friði."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Ekki ræst í UEFI-ham. Ekkert að gera."
+
+msgid "Run with sudo."
+msgstr "Keyrðu með sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Sjálfvirka uppfærslan er þegar í gangi. Henni er fylgt þar til hún klárast."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Nýja færslan var ekki búin til. Gamla færslan var látin í friði."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr er ekki uppsett."

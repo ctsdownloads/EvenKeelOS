@@ -51,18 +51,20 @@ class Computer:
         for k, v in files.items():
             self.file(f"{path}/{k}", v)
 
-    def driver(self, path, bus, name, builtin=False):
+    def built_in_driver(self, path, bus, name):
         self.link(f"{path}/driver", f"sys/bus/{bus}/drivers/{name}")
         self.link(f"sys/bus/{bus}/drivers/{name}/module", f"sys/module/{name}")
-        if not builtin:
-            self.file(f"sys/module/{name}/initstate", "live")
 
-    def pci(self, addr, vendor, dev, drv, builtin=False):
+    def driver(self, path, bus, name):
+        self.built_in_driver(path, bus, name)
+        self.file(f"sys/module/{name}/initstate", "live")
+
+    def pci(self, addr, vendor, dev, drv):
         path = f"{PCI}/{addr}"
         self.device(path, "pci", vendor=vendor, device=dev)
         self.link(f"sys/bus/pci/devices/{addr}", path)
         if drv:
-            self.driver(path, "pci", drv, builtin)
+            self.driver(path, "pci", drv)
         return path
 
     def usb(self, name, vid, pid, removable, drv):
@@ -371,15 +373,14 @@ def check_keep_answers(asking):
 
 def check_screen_cases(asking):
     """Boot options, and the sessions that open no window: no Wayland display, X11, nobody on the screen."""
-    computer = asking.computer
     asking.status["deployments"][1]["checksum"] = "new"
     asking.window(0)
     if asking.trial(1, "Boot options")[0][0][-2] != "boot-options":
         die("asking first: the same system with other boot options isn't Boot options")
-    computer.remove("run/user/0/wayland-0")
+    asking.computer.remove("run/user/0/wayland-0")
     if asking.trial(1, "no Wayland display"):
         die("asking first: a session with no Wayland display still opens a window")
-    computer.file("run/user/0/wayland-0", "")
+    asking.computer.file("run/user/0/wayland-0", "")
     asking.session = SESSION.replace("Type=wayland", "Type=x11")
     if asking.trial(1, "an X11 session"):
         die("asking first: an X11 session still opens a window")
@@ -441,11 +442,11 @@ def check_record(record):
 
 
 def check_compare(c):
-    """compare and the trial: exit codes, the note's file, and the cases where there's nothing to compare."""
-    if health.compare(0) != 0 or (c.root / "var/lib/evenkeel-os/health-lost").exists():
+    """broken_now and the trial: what is lost, the note's file, and the cases where there's nothing to compare."""
+    if health.broken_now(0) or (c.root / "var/lib/evenkeel-os/health-lost").exists():
         die("an unchanged computer fails compare, or leaves a note")
     c.remove("sys/class/sound/card0")
-    if health.compare(0) != 1 or (c.root / "var/lib/evenkeel-os/health-lost").exists():
+    if not health.broken_now(0) or (c.root / "var/lib/evenkeel-os/health-lost").exists():
         die("lost sound doesn't fail a check by hand, or that leaves a list for the note")
     c.answers["grub2-editenv"] = (0, "boot_success=0\n")
     if health.main(["", "trial"]) != 0:
@@ -459,10 +460,10 @@ def check_compare(c):
     if health.main(["", "trial"]) != 1 or "Sound" not in (c.root / "var/lib/evenkeel-os/health-lost").read_text():
         die("lost sound doesn't fail the trial, or isn't in the note")
     ask_first(c)
-    if health.compare(0, "/var/lib/evenkeel-os/none.json") != 0:
+    if health.broken_now(0, "/var/lib/evenkeel-os/none.json"):
         die("no saved list fails compare")
     c.file("sys/class/dmi/id/product_uuid", "other-computer")
-    if health.compare(0) != 0:
+    if health.broken_now(0):
         die("a list from another computer fails compare")
     shutil.rmtree(c.root)
 
@@ -667,7 +668,7 @@ def own_mistake():
     def broken(cmd, timeout=30):
         raise RuntimeError("made-up mistake")
     health.command_output = broken
-    if health.compare(0) != 0:
+    if health.broken_now(0):
         die("a mistake in the check fails the start")
     shutil.rmtree(c.root)
 
@@ -711,7 +712,7 @@ def test_args():
     c.device(simple, "platform")
     c.link("sys/class/drm/card0", f"{simple}/drm/card0")
     c.link(f"{simple}/drm/card0/device", simple)
-    c.driver(simple, "platform", "simpledrm", builtin=True)
+    c.built_in_driver(simple, "platform", "simpledrm")
     health.record(0)
     if health.test_args("graphics") != ["module_blacklist=nouveau,i915"]:
         die(f"a startup screen stops the graphics test: {health.test_args('graphics')}")

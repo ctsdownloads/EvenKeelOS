@@ -63,18 +63,19 @@ def clock_24h():
     return not r or r.stdout.strip() != "'12h'"
 
 
-def date_text(t, with_time=False):
-    """A date (a time.struct_time) in the person's language and order, with the time if asked."""
-    if not with_time:
-        # Translators: a date: month and day ("November 26"). Uses strftime codes.
-        fmt = _dates("%B %-d")
-    elif clock_24h() or not HAS_AM_PM:     # a region with no AM/PM words writes times as 24-hour
+def date_text(t):
+    """A date (a time.struct_time) in the person's language and order."""
+    # Translators: a date: month and day ("November 26"). Uses strftime codes.
+    return time.strftime(_dates("%B %-d"), t)
+
+
+def date_time_text(t):
+    """A date and the time of day (a time.struct_time) in the person's language and order."""
+    if clock_24h() or not HAS_AM_PM:     # a region with no AM/PM words writes times as 24-hour
         # Translators: a date and a 24-hour time ("November 26, 19:02"). Uses strftime codes.
-        fmt = _dates("%B %-d, %H:%M")
-    else:
-        # Translators: a date and a 12-hour time ("November 26, 7:02 PM"). Uses strftime codes.
-        fmt = _dates("%B %-d, %-I:%M %p")
-    return time.strftime(fmt, t)
+        return time.strftime(_dates("%B %-d, %H:%M"), t)
+    # Translators: a date and a 12-hour time ("November 26, 7:02 PM"). Uses strftime codes.
+    return time.strftime(_dates("%B %-d, %-I:%M %p"), t)
 
 
 def time_format():
@@ -150,17 +151,19 @@ def grown(width, height, gdk=None):
             max(height, min(round(height * scale), room_height)))
 
 
+PULSATE, NO_CANCEL = "--pulsate", "--no-cancel"        # progress window options: no percentage, no Cancel button
+
+
 def zenity(*args, stdin=None, title=None, width=DIALOG_WIDTH):
     width = grown(width, 0)[0]
     return subprocess.run([DIALOGS, f"--title={title or TITLE}", f"--width={width}", *args], input=stdin,
                           capture_output=True, text=True, check=False)
 
 
-def progress(text, pulsate=True, cancel=False, title=None):
-    """A progress window to feed() and finish(); pulsate when there is no percentage to show."""
+def progress(text, options=(PULSATE, NO_CANCEL), title=None):
+    """A progress window to feed() and finish(); options are the dialog's own, PULSATE when there is no percentage."""
     return subprocess.Popen([DIALOGS, f"--title={title or TITLE}", f"--width={grown(DIALOG_WIDTH, 0)[0]}", "--progress",
-                             "--auto-close", *(["--pulsate"] if pulsate else []), *([] if cancel else ["--no-cancel"]),
-                             f"--text={html.escape(text)}"], stdin=subprocess.PIPE, text=True,
+                             "--auto-close", *options, f"--text={html.escape(text)}"], stdin=subprocess.PIPE, text=True,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -271,16 +274,6 @@ def user_folder(kind):
     """A person's own folder under the name their language gives it: "DOWNLOAD" is ~/Téléchargements in French."""
     r = answer(["xdg-user-dir", kind])
     return Path(r.stdout.strip() if r and r.stdout.strip() else Path.home())
-
-
-def icon_button(icon, tooltip, label, clicked, sensitive=True):
-    """A small flat button showing only an icon; label says what it does to a screen reader."""
-    from gi.repository import Gtk      # noqa: PLC0415  # only Wheelhouse's window, which loaded GTK 4 already, uses it
-    b = Gtk.Button(icon_name=icon, tooltip_text=tooltip, valign=Gtk.Align.CENTER, css_classes=["flat"],
-                   sensitive=sensitive)
-    b.update_property([Gtk.AccessibleProperty.LABEL], [label])
-    b.connect("clicked", lambda *_args: clicked())
-    return b
 
 
 def short_home(path):

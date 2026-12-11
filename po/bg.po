@@ -9384,3 +9384,44 @@ msgid ""
 msgstr ""
 "Премахването на стария запис Boot%s не завърши. Boot%s е записът за %s. "
 "Проверете ги с efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Беше създаден нов запис, но записите за зареждане не можаха да бъдат "
+"прочетени. Проверете ги с efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Дялът EFI не беше намерен в /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Данните за дяла EFI не можаха да бъдат прочетени."
+
+msgid "Could not read the boot entries."
+msgstr "Записите за зареждане не можаха да бъдат прочетени."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Не е намерен запис за зареждане на тази система. Няма какво да се прави."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"В записите за зареждане не се вижда нов запис. Старият запис е оставен "
+"непроменен."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Системата не е заредена в режим UEFI. Няма какво да се прави."
+
+msgid "Run with sudo."
+msgstr "Изпълнете с sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Автоматичната актуализация вече се изпълнява. Следи се, докато приключи."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Новият запис не беше създаден. Старият запис е оставен непроменен."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr не е инсталиран."

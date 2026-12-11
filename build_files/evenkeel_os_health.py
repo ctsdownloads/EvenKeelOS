@@ -688,15 +688,15 @@ def record(settle=240):
     return len(rec["items"])
 
 
-def compare(wait=None, path=RECORD, note=False):
-    """Exit code 1 when something that worked at the last good start is broken now (after waiting for it)."""
+def broken_now(wait=None, path=RECORD):
+    """The names of things that worked at the last good start and are still broken after waiting for them."""
     rec = load(path)
     if rec is None:
         print("No list of what works has been saved yet, so there's nothing to compare.")
-        return 0
+        return []
     if rec.get("machine") != machine():
         print("The saved list is from another computer, so there's nothing to compare.")
-        return 0
+        return []
     end = time.monotonic() + (WAIT if wait is None else wait)
     try:
         while True:
@@ -706,19 +706,17 @@ def compare(wait=None, path=RECORD, note=False):
             time.sleep(5)
     except Exception as e:     # noqa: BLE001  # a mistake here must never roll a good version back
         print(f"The comparison itself failed ({e!r}), so it doesn't count against this start.")
-        return 0
+        return []
     if not gone:
         host_path(LOST).unlink(missing_ok=True)
         print(f"Everything that worked at the last good start ({len(rec['items'])} things) still works.")
-        return 0
     for key, name in gone:
         print(f"Stopped working: {name} [{key}]")
-    if note:                               # the trial's list, for the rollback note
-        write(LOST, f"{int(time.time())}\n" + "".join(f"{name}\n" for _key, name in gone))
-    return 1
+    return [name for _key, name in gone]
 
 
 USAGE = "Usage: evenkeel-os-health trial | record [--now] | compare [--no-wait] [--record=FILE]"
+COMPARE_OPTIONS = 2     # --no-wait and --record=FILE
 
 
 def grubenv():
@@ -865,18 +863,18 @@ def main(argv):
             if not on_trial():
                 print("This start isn't a new version on trial, so there's nothing to compare.")
                 return 0
-            return compare(note=True) and ask_first()
+            if gone := broken_now():
+                write(LOST, f"{int(time.time())}\n" + "".join(f"{name}\n" for name in gone))
+                return ask_first()
+            return 0
         case ["record"] | ["record", "--now"]:
             print(f"Saved {record(0 if '--now' in argv else 240)} things that work.")
             return 0
-        case ["compare"] | ["compare", _] | ["compare", _, _]:
-            args = argv[2:]
+        case ["compare", *args] if len(args) <= COMPARE_OPTIONS and all(
+                a == "--no-wait" or a.startswith("--record=") for a in args):
             wait = 0 if "--no-wait" in args else None
             path = next((a.split("=", 1)[1] for a in args if a.startswith("--record=")), RECORD)
-            if any(a != "--no-wait" and not a.startswith("--record=") for a in args):
-                print(USAGE)
-                return 2
-            return compare(wait, path)
+            return 1 if broken_now(wait, path) else 0
         case _:
             print(USAGE)
             return 2

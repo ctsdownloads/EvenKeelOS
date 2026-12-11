@@ -78,13 +78,10 @@ with tempfile.TemporaryDirectory() as d:
     vpn_helper.ADDED, vpn_helper.UNITS, vpn_helper.REPOS = Path(d, "added.json"), Path(d), Path(d)
     vpn_helper.note_added("folders", str(folder))
     vpn_helper.systemctl = lambda *args: True
-    vpn_helper.requested = lambda booted=True: set()
+    vpn_helper.requested_next_start = set
     vpn_helper.remove_group = lambda group: None
     v = {"title": "Test", "packages": ["test"], "enable": [], "group": "g", "folders": [{"path": str(folder)}]}
-    try:
-        vpn_helper.remove("test", v)
-    except Exception as e:  # noqa: BLE001  # any crash here is the finding
-        problems.append(f"removing a VPN with a folder of its own fails: {e!r}")
+    vpn_helper.remove("test", v)
     if folder.exists() or vpn_helper.added()["folders"]:
         problems.append("removing a VPN leaves the folder it made")
 

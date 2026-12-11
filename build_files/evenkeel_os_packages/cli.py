@@ -45,18 +45,16 @@ def try_lock(lock):
         return False
 
 
-def take_lock(lock, quiet=False):
+def take_lock(lock):
     """One install, removal or repair at a time: wait for another (with Cancel). True to go on."""
     if try_lock(lock):
         return True
-    if quiet:           # the login task: leave it for the next login rather than wait in the background
-        return False
     if not GUI:
         print(_("Waiting for the other install or removal to finish ({doing}).").format(doing=doing_now()))
         fcntl.flock(lock, fcntl.LOCK_EX)
         return True
     text = waiting_text(doing_now())
-    bar = ui.progress(text, cancel=True)
+    bar = ui.progress(text, (ui.PULSATE,))
     shown = None
     while True:
         got = try_lock(lock)
@@ -124,38 +122,39 @@ def vpn_command(args):
     return 2
 
 
-def run_command(argv):  # noqa: PLR0911  # one flat case per command, nothing nested
+# The commands that hold the lock, each given the words after its name; any other name is Remove Apps.
+LOCKED_COMMANDS = {
+    "after-restart": lambda _words: after_restart_command(),
+    "repair": lambda words: boxes.repair_broken_command() if "--if-broken" in words else boxes.repair_command(),
+    "install": lambda words: install_file.install(words[0] if words else None),
+    "login": lambda _words: login_apps.login(),
+    "windows": lambda words: windows_file.open_file(words[0]),
+    "vpn": vpn_command,
+}
+
+
+def run_command(argv):
     """Run one of the commands that hold the lock; with no other name, Remove Apps."""
-    match argv[1]:
-        case "after-restart":
-            return after_restart_command()
-        case "repair":
-            return boxes.repair_command(only_broken="--if-broken" in argv)
-        case "install":
-            return install_file.install(argv[2] if argv[2:] else None)
-        case "login":
-            return login_apps.login()
-        case "windows":
-            return windows_file.open_file(argv[2])
-        case "vpn":
-            return vpn_command(argv[2:])
-        case _:
-            return remove_apps.remove()
+    command = LOCKED_COMMANDS.get(argv[1])
+    return command(argv[2:]) if command else remove_apps.remove()
 
 
 def run_locked(argv):
     """The commands that open windows: one install, removal or repair at a time."""
     common.CACHE.mkdir(parents=True, exist_ok=True)
-    lock = open(common.CACHE / ".lock", "w")  # noqa: SIM115  # held open for the whole run: it keeps the lock
-    if argv[1] == "zoom":       # a meeting opens at once; Chrome is offered only while no other tool is installing
-        ui.TITLE = "Zoom"
-        return zoom.open_link(argv[2], may_install=try_lock(lock))
-    if argv[1] in TITLES:      # each window carries the name of what it is part of
-        ui.TITLE = _(TITLES[argv[1]])
-    if not take_lock(lock, quiet=argv[1] == "after-restart"):
-        return 1
-    windows.BUSY.write_text(_(BUSY_TEXTS.get(argv[1], N_("Starting"))))
-    return run_command(argv)
+    with open(common.CACHE / ".lock", "w") as lock:     # open for the whole run: that keeps the lock
+        if argv[1] == "zoom":   # a meeting opens at once; Chrome is offered only while no other tool is installing
+            ui.TITLE = "Zoom"
+            open_link = zoom.open_link if try_lock(lock) else zoom.open_link_without_offer
+            return open_link(argv[2])
+        if argv[1] in TITLES:      # each window carries the name of what it is part of
+            ui.TITLE = _(TITLES[argv[1]])
+        # the login task leaves it for the next login rather than wait in the background
+        got = try_lock(lock) if argv[1] == "after-restart" else take_lock(lock)
+        if not got:
+            return 1
+        windows.BUSY.write_text(_(BUSY_TEXTS.get(argv[1], N_("Starting"))))
+        return run_command(argv)
 
 
 def main(argv):

@@ -4,10 +4,11 @@ from pathlib import Path
 
 import pytest
 import yaml
+from shell_stand_ins import BUILD_FILES
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTENT = ROOT / "build_files" / "bazaar-content.yaml"
-BUILD = (ROOT / "build_files" / "build.sh").read_text(encoding="utf-8")
+CONTENT = BUILD_FILES / "bazaar-content.yaml"
+BUILD = (BUILD_FILES / "build.sh").read_text(encoding="utf-8")
 LANGUAGES = set((ROOT / "po" / "LINGUAS").read_text(encoding="utf-8").split())
 ROWS = yaml.safe_load(CONTENT.read_text(encoding="utf-8"))["rows"]
 SECTIONS = [row["section"] for row in ROWS if "section" in row]
@@ -59,7 +60,7 @@ def test_the_list_goes_where_this_bazaar_reads_it():
 def test_each_banner_picture_is_in_the_repo_and_the_build_installs_it_where_the_list_points(style):
     image = BANNERS[0]["image"]
     shown = image[f"{style}-uri"].removeprefix("file://")
-    picture = ROOT / "build_files" / "branding" / f"bazaar-banner-{style}.png"
+    picture = BUILD_FILES / "branding" / f"bazaar-banner-{style}.png"
     assert picture.read_bytes().startswith(b"\x89PNG")
     assert f"install -Dm644 /ctx/branding/{picture.name} {shown}" in BUILD
     assert image["alt"]

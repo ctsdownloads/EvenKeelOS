@@ -572,7 +572,7 @@ def delete_crash_reports():
     print("deleted")
 
 
-def main(argv):  # noqa: C901, PLR0912  # one flat case per command, nothing nested
+def main(argv):
     require_root()
     match argv[1:]:
         case [("updates" | "webcam-control") as switch, ("on" | "off") as state]:
@@ -589,14 +589,23 @@ def main(argv):  # noqa: C901, PLR0912  # one flat case per command, nothing nes
             keep_update()
         case ["crash-reports", "delete"]:
             delete_crash_reports()
+        case ["firewall" | "sharing" | "let-in", *_rest]:
+            network_command(argv[1:])
+        case _:
+            fail(__doc__, 2)
+
+
+def network_command(args):
+    """The firewall, sharing and let-in commands; the usage text and 2 when their words are wrong."""
+    match args:
         case ["firewall", service, ("on" | "off") as state] if service in FIREWALL_SERVICES:
             firewall(service, state)
         case ["firewall", "default"]:
             firewall_default()
-        case ["sharing", *args] if sharing_arguments_ok(args):
-            sharing_command(args)
-        case ["let-in", *args] if let_in_arguments_ok(args):
-            let_in_command(args)
+        case ["sharing", *rest] if sharing_arguments_ok(rest):
+            sharing_command(rest)
+        case ["let-in", *rest] if let_in_arguments_ok(rest):
+            let_in_command(rest)
         case _:
             fail(__doc__, 2)
 

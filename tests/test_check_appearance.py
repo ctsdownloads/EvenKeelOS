@@ -22,3 +22,19 @@ def test_a_look_and_feel_that_breaks_fails_the_build(monkeypatch):
     with pytest.raises(SystemExit) as stopped:
         runpy.run_path("build_files/check-appearance.py", run_name="__main__")
     assert stopped.value.code == "ERROR: Look and feel, light and dark and slideshow:\n  the polar night has a sunrise"
+
+
+def test_a_damaged_settings_file_that_is_not_put_right_fails_the_build(monkeypatch):
+    real = appearance.load
+
+    def load():
+        settings = real()
+        settings["every"] = "week"
+        return settings
+
+    monkeypatch.setattr(appearance, "load", load)
+    monkeypatch.setattr(sys, "argv", ["check-appearance.py", "build_files"])
+    with pytest.raises(SystemExit) as stopped:
+        runpy.run_path("build_files/check-appearance.py", run_name="__main__")
+    assert stopped.value.code.startswith(
+        "ERROR: Look and feel, light and dark and slideshow:\n  settings file 'null' gives")

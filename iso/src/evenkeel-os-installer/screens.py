@@ -102,19 +102,33 @@ class ListScreen(Screen):
     def items(self):
         return []
 
-    def refresh(self, to_chosen=True):
-        self.list.show_lines(self.items(), to_chosen)
+    def refresh(self):
+        self.show_list(self.list.show_lines_at_chosen)
+
+    def show_list(self, show_lines):
+        show_lines(self.items())
+        self.sync_widgets()
+
+    def sync_widgets(self):
+        pass                    # a screen with more than the list shows or hides it here, after the list is drawn
 
     def go_back(self):
         if self.first_stage is None or self.stage == self.first_stage:
             return False
         self.stage = self.first_stage
-        self.redraw_list(to_chosen=True)
+        self.redraw_sublist()
         return True
 
-    def redraw_list(self, to_chosen=False):
-        """After a pick the list stays where it is; to_chosen when it shows a different list (a sub-list)."""
-        self.refresh(to_chosen)
+    def redraw_list(self):
+        """After a pick the list stays where it is."""
+        self.redraw(self.list.show_lines_in_place)
+
+    def redraw_sublist(self):
+        """After a pick that shows a different list: scroll to the chosen line."""
+        self.redraw(self.list.show_lines_at_chosen)
+
+    def redraw(self, show_lines):
+        self.show_list(show_lines)
         self.changed()
 
 
@@ -142,12 +156,11 @@ class PasswordChoiceScreen(ListScreen):
     def wants_password(self):
         return False
 
-    def refresh(self, to_chosen=True):
-        super().refresh(to_chosen)
+    def sync_widgets(self):
         self.pair.set_visible(self.wants_password())
 
-    def redraw_list(self, to_chosen=False):
-        super().redraw_list(to_chosen)
+    def redraw(self, show_lines):
+        super().redraw(show_lines)
         if self.wants_password():
             self.pair.focus()
 

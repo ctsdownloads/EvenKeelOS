@@ -85,6 +85,18 @@ def stage_calls(monkeypatch, engine, results):
     return calls
 
 
+def test_a_command_that_may_fail_is_logged_with_its_answer_and_given_back(engine, commands):
+    commands.answer("umount", returncode=32, stderr="not mounted\n")
+    assert engine.try_logged("umount", "/x").returncode == commands.answers[-1][1].returncode
+    assert logged(engine) == ["$ umount /x", "not mounted"]
+
+
+def test_a_command_that_has_to_work_stops_the_install_with_its_last_line_of_complaint(engine, commands):
+    commands.answer("umount", returncode=32, stderr="first\nnot mounted\n")
+    with pytest.raises(engine.StopError, match="umount did not finish: not mounted"):
+        engine.run_logged("umount", "/x")
+
+
 def test_the_file_systems_are_loaded_first_in_order(engine, commands):
     commands.answer("modprobe")
     engine.load_file_systems()
@@ -604,3 +616,19 @@ def test_an_administrator_gets_the_wheel_group_before_the_account_is_made(engine
     engine.configure({**CHOICES, "admin": True}, KEYMAP)
     assert [name for name, _args, _kwargs in calls[-3:]] == ["write_dconf", "add_group", "create_account"]
     assert calls[-2] == ("add_group", ("/target/deploy", "wheel"), {})
+
+
+def test_the_end_of_an_install_unmounts_the_target_and_closes_the_encrypted_volumes_it_opened(
+        engine, commands, monkeypatch):
+    commands.answer("umount")
+    commands.answer("cryptsetup")
+    monkeypatch.setattr(engine, "OPENED", [OPENED_NAME, "luks-other"])
+    engine.unmount()
+    assert commands.ran == [["umount", "--recursive", engine.TARGET], ["cryptsetup", "close", OPENED_NAME],
+                            ["cryptsetup", "close", "luks-other"]]
+
+
+def test_the_end_of_an_install_that_opened_no_encrypted_volume_only_unmounts(engine, commands):
+    commands.answer("umount")
+    engine.unmount()
+    assert commands.ran == [["umount", "--recursive", engine.TARGET]]

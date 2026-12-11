@@ -8657,3 +8657,40 @@ msgid ""
 msgstr ""
 "이전 항목 Boot%s 제거가 끝나지 않았습니다. Boot%s은(는) %s 항목입니다. "
 "efibootmgr로 확인하십시오."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"새 항목을 만들었지만 부팅 항목을 읽지 못했습니다. efibootmgr로 확인하십시오."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi에서 EFI 파티션을 찾지 못했습니다."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI 파티션 정보를 읽지 못했습니다."
+
+msgid "Could not read the boot entries."
+msgstr "부팅 항목을 읽지 못했습니다."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "이 시스템의 부팅 항목을 찾지 못했습니다. 할 일이 없습니다."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"부팅 항목에 새 항목이 나타나지 않습니다. 이전 항목은 그대로 두었습니다."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI 모드로 부팅하지 않았습니다. 할 일이 없습니다."
+
+msgid "Run with sudo."
+msgstr "sudo로 실행하십시오."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "자동 업데이트가 이미 실행 중입니다. 끝날 때까지 지켜봅니다."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "새 항목을 만들지 못했습니다. 이전 항목은 그대로 두었습니다."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr이(가) 설치되어 있지 않습니다."

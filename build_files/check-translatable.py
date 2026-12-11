@@ -12,6 +12,7 @@ METHODS = {"set_label", "set_title", "set_subtitle", "set_text", "set_markup", "
            "set_placeholder_text", "set_description", "set_heading", "set_body", "set_button_label",
            "say", "ask", "notify", "offer_restart", "pick_from_list", "add_toast", "add_response", "Toast", "toast"}
 WORDS = re.compile(r"[A-Za-z]{2,}[ .,:?!'…]")      # a word followed by a space or punctuation: a sentence
+UNSEEN = re.compile(r"(?:[{]|\bthen|\belse|\bdo)\s+gettext\s")   # xgettext skips gettext right after these
 SHELL = re.compile(r"""(notify-send|zenity|evenkeel-os-dialog|--text=|--title=)[^#\n]*?["'][A-Z][a-z]+[ .,]""")
 
 
@@ -70,9 +71,14 @@ def python(path):
 
 
 def shell(path):
-    return [f"{path.relative_to(ROOT)}:{n}: text on screen without _() or gettext"
-            for n, line in enumerate(path.read_text().splitlines(), 1)
-            if SHELL.search(line) and "gettext" not in line]
+    found = []
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        if SHELL.search(line) and "gettext" not in line:
+            found.append(f"{path.relative_to(ROOT)}:{n}: text on screen without _() or gettext")
+        if UNSEEN.search(line):
+            found.append(f"{path.relative_to(ROOT)}:{n}: the translators never see this gettext; "
+                         "write printf '%s\\n' \"$(gettext \"...\")\" instead")
+    return found
 
 
 def main():

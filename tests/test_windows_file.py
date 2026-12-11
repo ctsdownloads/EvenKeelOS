@@ -1,3 +1,5 @@
+import types
+
 import pytest
 from evenkeel_os_packages import artcraft, boxes, common, flathub, installed, repo_apps, vpn, windows_file, zoom
 from package_fakes import recorder, stub, watch
@@ -193,3 +195,28 @@ def test_the_chosen_install_is_the_one_for_where_the_app_comes_from(offer, progr
     offer.screen.answers = ["ok"]
     assert windows_file.open_file("app.exe") == INSTALL_CODES[code]
     assert offer.installs == [(code, args, {})]
+
+
+def test_an_exe_gives_the_name_maker_and_words_its_version_block_carries(monkeypatch):
+    entries = {b"ProductName": b" Zoom ", b"CompanyName": b"Zoom Video", b"FileDescription": b"Meetings",
+               b"Comments": b"Chat\xff"}
+
+    closed = []
+
+    class FakePE:
+        FileInfo = [[types.SimpleNamespace(StringTable=[types.SimpleNamespace(entries=entries)]),
+                     types.SimpleNamespace()]]
+
+        def __init__(self, path, fast_load):
+            assert (path, fast_load) == ("/tmp/zoom.exe", True)
+
+        def parse_data_directories(self, directories):
+            assert directories == [windows_file.pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_RESOURCE"]]
+
+        def close(self):
+            closed.append(True)
+
+    monkeypatch.setattr(windows_file.pefile, "PE", FakePE)
+    assert windows_file.read_exe("/tmp/zoom.exe") == {"name": "Zoom", "maker": "Zoom Video", "code": "",
+                                                      "about": "Meetings Chat"}
+    assert closed == [True]

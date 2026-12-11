@@ -1,5 +1,4 @@
 """Stand-ins the installer screen tests share: a toolkit with working text boxes, and the installer's modules on it."""
-import contextlib
 import enum
 import html
 import importlib
@@ -210,21 +209,6 @@ def language_stub():
     return stub
 
 
-@contextlib.contextmanager
-def fresh_modules(names):
-    """Import these modules afresh inside the block; afterwards put back the ones that were loaded before."""
-    before = {name: sys.modules.get(name) for name in names}
-    for name in names:
-        sys.modules.pop(name, None)
-    try:
-        yield
-    finally:
-        for name in names:
-            sys.modules.pop(name, None)
-            if before[name] is not None:
-                sys.modules[name] = before[name]
-
-
 class Installer(types.SimpleNamespace):
     """The installer's modules loaded on the stand-in toolkit, and the stand-ins to steer them."""
 
@@ -251,7 +235,7 @@ def load(monkeypatch):
     monkeypatch.setitem(sys.modules, "langtable", language_stub())
     monkeypatch.setitem(sys.modules, "pwquality", quality)
     monkeypatch.syspath_prepend(str(INSTALLER))
-    with fresh_modules(MODULES):
+    with panel_fakes.fresh_modules(MODULES):
         yield Installer(toolkit=toolkit, scheduled=scheduled, launcher=launcher, pwquality=quality, browser=browser,
                         **{name: importlib.import_module(name) for name in MODULES})
 

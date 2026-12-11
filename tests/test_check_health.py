@@ -27,6 +27,7 @@ LOST_SOUND_NOTE = "1\nSound\n"
 CLOSED = 1
 KEPT = 3
 RESTART = 0
+WORKS, LOST_SOUND = [], ["Sound"]        # what health.broken_now gives
 GAVE_UP_AFTER_SECONDS = check.LOGOUT_GIVE_UP_SECONDS + 1
 SHORT_TIMEOUT = 7
 DEFAULT_TIMEOUT = 30
@@ -34,9 +35,9 @@ NOT_ROOT = 1000
 
 
 @pytest.fixture
-def computer(monkeypatch, tmp_path):
+def machine(monkeypatch, tmp_path):
     """The made-up computer, recorded while working, with the health code looking at it."""
-    for name in ("ROOT", "command_output", "question", "WAIT", "ask_first", "compare", "main"):
+    for name in ("ROOT", "command_output", "question", "WAIT", "ask_first", "broken_now", "main"):
         monkeypatch.setattr(health, name, getattr(health, name))
     root = tmp_path / "computer"
     root.mkdir()
@@ -47,9 +48,9 @@ def computer(monkeypatch, tmp_path):
 
 
 @pytest.fixture
-def recorded(computer):
+def recorded(machine):
     health.record(0)
-    return computer
+    return machine
 
 
 @pytest.mark.parametrize("path", [
@@ -62,25 +63,25 @@ def recorded(computer):
     "etc/samba/evenkeel-shares.conf", "var/lib/evenkeel-os/disk-unlock-on", "var/lib/evenkeel-os/boot-options.json",
     "etc/evenkeel-os/shared-folders.json",
 ])
-def test_the_made_up_computer_has_each_part_in_place(computer, path):
-    assert (computer.root / path).exists()
+def test_the_made_up_computer_has_each_part_in_place(machine, path):
+    assert (machine.root / path).exists()
 
 
-def test_the_made_up_computer_marks_its_usb_ports_and_boot_line(computer):
-    ports = {name: (computer.root / f"sys/bus/usb/devices/{name}/removable").read_text()
+def test_the_made_up_computer_marks_its_usb_ports_and_boot_line(machine):
+    ports = {name: (machine.root / f"sys/bus/usb/devices/{name}/removable").read_text()
              for name in ("3-10", "3-1", "3-2.1")}
     assert ports == {"3-10": "fixed", "3-1": "removable", "3-2.1": "unknown"}
-    assert computer.cmdline == "root=x rhgb quiet rd.luks.uuid=luks-0000 amdgpu.abmlevel=0"
-    assert (computer.root / "proc/cmdline").read_text() == computer.cmdline
+    assert machine.cmdline == "root=x rhgb quiet rd.luks.uuid=luks-0000 amdgpu.abmlevel=0"
+    assert (machine.root / "proc/cmdline").read_text() == machine.cmdline
 
 
-def test_the_made_up_computers_programs_answer_with_what_is_working(computer):
-    assert sorted(computer.answers) == sorted([
+def test_the_made_up_computers_programs_answer_with_what_is_working(machine):
+    assert sorted(machine.answers) == sorted([
         "lpstat -r", "power", "uupd", "rpm-ostree", "flatpak", "fwupd", "firewall-cmd --state",
         "firewall-cmd --get-zones", "chronyd", "resolvectl", "smb.service", "testparm", "cryptsetup log", "kernel log",
         "fprint", "running", "failed", "disabled", "udevadm /sys/class/input/input3",
         "udevadm /sys/class/input/input5"])
-    assert computer.answers["disabled"] == set()
+    assert machine.answers["disabled"] == set()
 
 
 @pytest.mark.parametrize(("cmd", "answer"), [
@@ -98,29 +99,29 @@ def test_the_made_up_computers_programs_answer_with_what_is_working(computer):
     (["firewall-cmd", "--get-zones"], "firewall-cmd --get-zones"),
     (["uupd", "--version"], "uupd"),
 ])
-def test_a_program_gets_the_answer_made_up_for_it(computer, cmd, answer):
-    assert computer.command_output(cmd) == computer.answers[answer]
+def test_a_program_gets_the_answer_made_up_for_it(machine, cmd, answer):
+    assert machine.command_output(cmd) == machine.answers[answer]
 
 
-def test_an_input_device_gets_the_properties_made_up_for_its_path(computer):
-    answer = computer.command_output(["udevadm", "info", "--path=/sys/class/input/input3"])
-    assert answer == (0, computer.answers["udevadm /sys/class/input/input3"])
+def test_an_input_device_gets_the_properties_made_up_for_its_path(machine):
+    answer = machine.command_output(["udevadm", "info", "--path=/sys/class/input/input3"])
+    assert answer == (0, machine.answers["udevadm /sys/class/input/input3"])
 
 
-def test_an_unknown_input_device_has_no_properties(computer):
-    assert computer.command_output(["udevadm", "info", "--path=/sys/class/input/input9"]) == (0, "")
+def test_an_unknown_input_device_has_no_properties(machine):
+    assert machine.command_output(["udevadm", "info", "--path=/sys/class/input/input9"]) == (0, "")
 
 
-def test_a_service_is_enabled_unless_it_is_in_the_disabled_set(computer):
-    computer.answers["disabled"].add("cups.service")
-    assert computer.command_output(["systemctl", "is-enabled", "cups.service"]) == (1, "disabled\n")
-    assert computer.command_output(["systemctl", "is-enabled", "chronyd.service"]) == (0, "enabled\n")
+def test_a_service_is_enabled_unless_it_is_in_the_disabled_set(machine):
+    machine.answers["disabled"].add("cups.service")
+    assert machine.command_output(["systemctl", "is-enabled", "cups.service"]) == (1, "disabled\n")
+    assert machine.command_output(["systemctl", "is-enabled", "chronyd.service"]) == (0, "enabled\n")
 
 
 @pytest.mark.parametrize("cmd", [["systemctl", "stop", "x.service"], ["unknown-program"]])
-def test_a_program_with_no_answer_made_up_is_a_mistake(computer, cmd):
+def test_a_program_with_no_answer_made_up_is_a_mistake(machine, cmd):
     with pytest.raises(KeyError):
-        computer.command_output(cmd)
+        machine.command_output(cmd)
 
 
 def test_a_working_made_up_computer_is_recorded_in_full(recorded):
@@ -161,72 +162,72 @@ class Answers:
         return self.answers.pop(0)
 
 
-def compare_helpers(monkeypatch, computer, **given):
-    """health.compare and health.main as listed (compares, mains); the last main call leaves the note (note)."""
-    options = {"compares": (RESTART, CLOSED, RESTART, RESTART), "mains": (RESTART, RESTART, CLOSED),
+def compare_helpers(monkeypatch, machine, **given):
+    """health.broken_now and health.main as listed (compares, mains); the last main call leaves the note (note)."""
+    options = {"compares": (WORKS, LOST_SOUND, WORKS, WORKS), "mains": (RESTART, RESTART, CLOSED),
                "note": LOST_SOUND_NOTE, "on_compare": None} | given
 
     def leave_note(call):
         if call == len(options["mains"]):
-            computer.file(HEALTH_LOST, options["note"])
-    monkeypatch.setattr(health, "compare", Answers(*options["compares"], doing=options["on_compare"]))
+            machine.file(HEALTH_LOST, options["note"])
+    monkeypatch.setattr(health, "broken_now", Answers(*options["compares"], doing=options["on_compare"]))
     monkeypatch.setattr(health, "main", Answers(*options["mains"], doing=leave_note))
     monkeypatch.setattr(check, "ask_first", Answers(None))
 
 
-def test_compare_and_the_trial_give_the_exit_codes_and_notes_they_should(monkeypatch, computer):
-    compare_helpers(monkeypatch, computer)
-    check.check_compare(computer)
-    assert health.compare.asked == [(0,), (0,), (0, "/var/lib/evenkeel-os/none.json"), (0,)]
+def test_compare_and_the_trial_give_the_exit_codes_and_notes_they_should(monkeypatch, machine):
+    compare_helpers(monkeypatch, machine)
+    check.check_compare(machine)
+    assert health.broken_now.asked == [(0,), (0,), (0, "/var/lib/evenkeel-os/none.json"), (0,)]
     assert health.main.asked == [(["", "trial"],)] * 3
-    assert check.ask_first.asked == [(computer,)]
+    assert check.ask_first.asked == [(machine,)]
     assert health.WAIT == 0
-    assert computer.answers["grub2-editenv"] == (0, "greenboot_next_deployment_id=abc\nboot_counter=0\n")
-    assert computer.answers["loginctl"] == (1, "")
-    assert not computer.root.exists()
+    assert machine.answers["grub2-editenv"] == (0, "greenboot_next_deployment_id=abc\nboot_counter=0\n")
+    assert machine.answers["loginctl"] == (1, "")
+    assert not machine.root.exists()
 
 
-def test_the_computer_loses_its_sound_and_then_is_another_computer_during_compare(monkeypatch, computer):
+def test_the_computer_loses_its_sound_and_then_is_another_computer_during_compare(monkeypatch, machine):
     states = []
-    compare_helpers(monkeypatch, computer, on_compare=lambda call: states.append(
-        ((computer.root / "sys/class/dmi/id/product_uuid").read_text(),
-         (computer.root / "sys/class/sound/card0").exists())))
-    check.check_compare(computer)
+    compare_helpers(monkeypatch, machine, on_compare=lambda call: states.append(
+        ((machine.root / "sys/class/dmi/id/product_uuid").read_text(),
+         (machine.root / "sys/class/sound/card0").exists())))
+    check.check_compare(machine)
     assert states == [("abc-123", True), ("abc-123", False), ("abc-123", False), ("other-computer", False)]
 
 
 @pytest.mark.parametrize(("compares", "mains", "message"), [
-    ((CLOSED, CLOSED, RESTART, RESTART), (RESTART, RESTART, CLOSED),
+    ((LOST_SOUND, LOST_SOUND, WORKS, WORKS), (RESTART, RESTART, CLOSED),
      "an unchanged computer fails compare, or leaves a note"),
-    ((RESTART, RESTART, RESTART, RESTART), (RESTART, RESTART, CLOSED),
+    ((WORKS, WORKS, WORKS, WORKS), (RESTART, RESTART, CLOSED),
      "lost sound doesn't fail a check by hand, or that leaves a list for the note"),
-    ((RESTART, CLOSED, RESTART, RESTART), (CLOSED, RESTART, CLOSED), "a start that isn't on trial is compared"),
-    ((RESTART, CLOSED, RESTART, RESTART), (RESTART, CLOSED, CLOSED), "a fallback to the previous version is compared"),
-    ((RESTART, CLOSED, RESTART, RESTART), (RESTART, RESTART, RESTART),
+    ((WORKS, LOST_SOUND, WORKS, WORKS), (CLOSED, RESTART, CLOSED), "a start that isn't on trial is compared"),
+    ((WORKS, LOST_SOUND, WORKS, WORKS), (RESTART, CLOSED, CLOSED), "a fallback to the previous version is compared"),
+    ((WORKS, LOST_SOUND, WORKS, WORKS), (RESTART, RESTART, RESTART),
      "lost sound doesn't fail the trial, or isn't in the note"),
-    ((RESTART, CLOSED, CLOSED, RESTART), (RESTART, RESTART, CLOSED), "no saved list fails compare"),
-    ((RESTART, CLOSED, RESTART, CLOSED), (RESTART, RESTART, CLOSED), "a list from another computer fails compare"),
+    ((WORKS, LOST_SOUND, LOST_SOUND, WORKS), (RESTART, RESTART, CLOSED), "no saved list fails compare"),
+    ((WORKS, LOST_SOUND, WORKS, LOST_SOUND), (RESTART, RESTART, CLOSED), "a list from another computer fails compare"),
 ], ids=["compare fails", "lost sound passes compare", "not on trial compared", "fallback compared", "trial passes",
         "no saved list", "other computer"])
-def test_an_exit_code_that_is_wrong_fails_the_check_with_what_was_wrong(monkeypatch, computer, compares, mains,
+def test_an_exit_code_that_is_wrong_fails_the_check_with_what_was_wrong(monkeypatch, machine, compares, mains,
                                                                         message):
-    compare_helpers(monkeypatch, computer, compares=compares, mains=mains)
-    assert dies(check.check_compare, computer) == f"{FAILED}{message}"
+    compare_helpers(monkeypatch, machine, compares=compares, mains=mains)
+    assert dies(check.check_compare, machine) == f"{FAILED}{message}"
 
 
 @pytest.mark.parametrize(("call", "message"), [
     (1, "an unchanged computer fails compare, or leaves a note"),
     (2, "lost sound doesn't fail a check by hand, or that leaves a list for the note"),
 ])
-def test_a_note_left_by_compare_fails_the_check(monkeypatch, computer, call, message):
-    compare_helpers(monkeypatch, computer,
-                    on_compare=lambda number: computer.file(HEALTH_LOST, LOST_SOUND_NOTE) if number == call else None)
-    assert dies(check.check_compare, computer) == f"{FAILED}{message}"
+def test_a_note_left_by_compare_fails_the_check(monkeypatch, machine, call, message):
+    compare_helpers(monkeypatch, machine,
+                    on_compare=lambda number: machine.file(HEALTH_LOST, LOST_SOUND_NOTE) if number == call else None)
+    assert dies(check.check_compare, machine) == f"{FAILED}{message}"
 
 
-def test_a_trial_note_that_does_not_mention_sound_fails_the_check(monkeypatch, computer):
-    compare_helpers(monkeypatch, computer, note="1\nWi-Fi\n")
-    assert dies(check.check_compare, computer) == f"{FAILED}lost sound doesn't fail the trial, or isn't in the note"
+def test_a_trial_note_that_does_not_mention_sound_fails_the_check(monkeypatch, machine):
+    compare_helpers(monkeypatch, machine, note="1\nWi-Fi\n")
+    assert dies(check.check_compare, machine) == f"{FAILED}lost sound doesn't fail the trial, or isn't in the note"
 
 
 @dataclasses.dataclass
@@ -243,22 +244,22 @@ class Call:
 class AskScript:
     """health.ask_first as scripted: each call opens its windows, clears the answer, returns what it was told."""
 
-    def __init__(self, computer, *calls, on_call=None):
-        self.computer, self.calls, self.on_call = computer, list(calls), on_call
+    def __init__(self, machine, *calls, on_call=None):
+        self.machine, self.calls, self.on_call = machine, list(calls), on_call
 
     def __call__(self):
         if self.on_call:
             self.on_call()
         call = self.calls.pop(0)
         for cmd, cap in call.windows:
-            self.computer.file(RESTART_QUESTION, call.question)
+            self.machine.file(RESTART_QUESTION, call.question)
             health.question(cmd, "root", cap)
-            (self.computer.root / RESTART_QUESTION).unlink()
-        (self.computer.root / RESTART_KEEP).unlink(missing_ok=True)
+            (self.machine.root / RESTART_QUESTION).unlink()
+        (self.machine.root / RESTART_KEEP).unlink(missing_ok=True)
         if call.removes_list:
-            (self.computer.root / HEALTH_LOST).unlink()
+            (self.machine.root / HEALTH_LOST).unlink()
         for path in call.leaves:
-            self.computer.file(path, "")
+            self.machine.file(path, "")
         return call.returns
 
 
@@ -268,10 +269,10 @@ def window(kind="sound", when="last", extra=()):
 
 
 @pytest.fixture
-def asking(computer):
+def asking(machine):
     """Asking first as the check sets it up: a Wayland session for root, and a window that restarts."""
-    computer.file("run/user/0/wayland-0", "")
-    made = check.Asking(computer)
+    machine.file("run/user/0/wayland-0", "")
+    made = check.Asking(machine)
     made.window(RESTART)
     return made
 
@@ -560,14 +561,14 @@ def test_asking_first_passes_for_a_computer_that_lost_its_sound(monkeypatch, rec
     assert (recorded.root / "run/evenkeel-os/restart-question").exists() is False
 
 
-def test_the_checks_of_the_trial_run_in_order_and_the_summary_counts_what_was_recorded(monkeypatch, computer, capsys):
+def test_the_checks_of_the_trial_run_in_order_and_the_summary_counts_what_was_recorded(monkeypatch, machine, capsys):
     steps = []
-    monkeypatch.setattr(check, "setup", lambda: computer)
-    monkeypatch.setattr(check, "cmdline", lambda made: steps.append(("cmdline", made is computer)))
+    monkeypatch.setattr(check, "setup", lambda: machine)
+    monkeypatch.setattr(check, "cmdline", lambda made: steps.append(("cmdline", made is machine)))
     monkeypatch.setattr(health, "record", lambda code: steps.append(("record", code)))
     monkeypatch.setattr(health, "load", lambda: "the record")
     monkeypatch.setattr(check, "check_record", lambda record: steps.append(("record checked", record)))
-    monkeypatch.setattr(check, "check_compare", lambda made: steps.append(("compare", made is computer)))
+    monkeypatch.setattr(check, "check_compare", lambda made: steps.append(("compare", made is machine)))
     monkeypatch.setattr(check, "case", lambda *args: steps.append(("case", args[0])))
     for name in ("crash_seen_before", "own_mistake", "service_name", "test_args"):
         monkeypatch.setattr(check, name, lambda name=name: steps.append(name))
@@ -579,3 +580,49 @@ def test_the_checks_of_the_trial_run_in_order_and_the_summary_counts_what_was_re
     assert capsys.readouterr().out == (
         f"Trial check: {len(check.RECORDED)} kinds of things recorded; {len(cases)} changes, each counted or not as it "
         "should be; test copies get the right driver blocks\n")
+
+
+@pytest.fixture
+def fresh_computers(monkeypatch, tmp_path):
+    """Every made-up computer the check sets up gets its own folder."""
+    made = []
+
+    def new_folder():
+        folder = tmp_path / f"computer{len(made)}"
+        folder.mkdir()
+        made.append(folder)
+        return str(folder)
+
+    monkeypatch.setattr(check.tempfile, "mkdtemp", new_folder)
+    for name in ("ROOT", "command_output", "test_args"):
+        monkeypatch.setattr(health, name, getattr(health, name))
+    return made
+
+
+def test_test_copies_block_only_the_real_driver_when_a_basic_startup_screen_sits_next_to_it(fresh_computers):
+    assert check.test_args() is None
+    assert len(fresh_computers) == 1
+
+
+def test_a_mistake_in_the_health_code_does_not_count_as_something_lost(monkeypatch, fresh_computers):
+    monkeypatch.setattr(health, "WAIT", 0)
+    assert check.own_mistake() is None
+    assert not fresh_computers[0].exists()
+
+
+def test_a_mistake_counted_as_something_lost_fails_the_check(monkeypatch, fresh_computers):
+    monkeypatch.setattr(health, "broken_now", lambda wait: ["Sound"])
+    assert dies(check.own_mistake) == f"{FAILED}a mistake in the check fails the start"
+
+
+def test_a_startup_screen_that_stops_the_graphics_test_fails_the_check(monkeypatch, fresh_computers):
+    real = health.test_args
+
+    def test_args(kind):
+        if kind == "graphics" and (health.ROOT / "sys/bus/platform/drivers/simpledrm/module").is_symlink():
+            return health.BUILT_IN_DRIVERS
+        return real(kind)
+
+    monkeypatch.setattr(health, "test_args", test_args)
+    message = dies(check.test_args)
+    assert message.startswith(f"{FAILED}a startup screen stops the graphics test: ")

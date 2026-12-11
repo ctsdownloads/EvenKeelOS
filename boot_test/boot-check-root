@@ -63,4 +63,4 @@ else
   indent <<<"$out"
 fi
 systemctl stop evenkeel-os-boot-test-ns.service
-exit "$failed"
+finish

@@ -1,11 +1,11 @@
 import shutil
 import subprocess
-from pathlib import Path
 
 import pytest
+from shell_stand_ins import BUILD_FILES
 
 REAL = (subprocess.run, subprocess.Popen)  # taken before any test: conftest replaces both while a test runs
-SCRIPT = Path(__file__).resolve().parent.parent / "build_files" / "run-code-checks.sh"
+SCRIPT = BUILD_FILES / "run-code-checks.sh"
 REFUSED = 1
 
 

@@ -5,6 +5,7 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
+import pefile
 from evenkeel_os_ui import _, ask, launch, say
 from evenkeel_os_packages import app_list, artcraft, boxes, common, flathub, installed, repo_apps, vpn, zoom
 
@@ -67,7 +68,6 @@ def read_msi(path):
 
 
 def read_exe(path):
-    import pefile  # noqa: PLC0415  # only .exe files need it
     pe = pefile.PE(path, fast_load=True)
     pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_RESOURCE"]])
     info = {}

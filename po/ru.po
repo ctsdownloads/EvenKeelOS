@@ -9396,3 +9396,43 @@ msgid ""
 msgstr ""
 "Удаление старой записи Boot%s не завершено. Boot%s — это запись %s. "
 "Проверьте их с помощью efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Новая запись создана, но записи загрузки не удалось прочитать. Проверьте их "
+"с помощью efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Не удалось найти раздел EFI в /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Не удалось прочитать сведения о разделе EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Не удалось прочитать записи загрузки."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Запись загрузки для этой системы не найдена. Делать ничего не нужно."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Новая запись не появилась среди записей загрузки. Старая запись не тронута."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Система загружена не в режиме UEFI. Делать ничего не нужно."
+
+msgid "Run with sudo."
+msgstr "Запустите с sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Автоматическое обновление уже выполняется. Идёт слежение за ним до "
+"завершения."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Новая запись не создана. Старая запись не тронута."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr не установлен."

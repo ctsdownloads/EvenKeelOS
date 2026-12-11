@@ -9278,3 +9278,40 @@ msgid ""
 msgstr ""
 "පැරණි ඇතුළත් කිරීම Boot%s ඉවත් කිරීම අවසන් නොවීය. Boot%s යනු %s ඇතුළත් කිරීමයි. ඒවා "
 "efibootmgr මගින් පරීක්ෂා කරන්න."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"නව ඇතුළත් කිරීමක් සාදන ලදී, නමුත් බූට් ඇතුළත් කිරීම් කියවිය නොහැකි විය. ඒවා efibootmgr මගින් "
+"පරීක්ෂා කරන්න."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi හි EFI කොටස සොයා ගත නොහැකි විය."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI කොටසේ විස්තර කියවිය නොහැකි විය."
+
+msgid "Could not read the boot entries."
+msgstr "බූට් ඇතුළත් කිරීම් කියවිය නොහැකි විය."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "මෙම පද්ධතිය සඳහා බූට් ඇතුළත් කිරීමක් හමු නොවීය. කළ යුතු දෙයක් නැත."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "බූට් ඇතුළත් කිරීම් අතර නව ඇතුළත් කිරීමක් නොපෙනේ. පැරණි එක එලෙසම තබන ලදී."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI ආකාරයෙන් බූට් වී නැත. කළ යුතු දෙයක් නැත."
+
+msgid "Run with sudo."
+msgstr "sudo සමඟ ධාවනය කරන්න."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "ස්වයංක්‍රීය යාවත්කාලීනය දැනටමත් ධාවනය වේ. එය අවසන් වන තුරු එය අනුගමනය කෙරේ."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "නව ඇතුළත් කිරීම සාදන ලද්දේ නැත. පැරණි එක එලෙසම තබන ලදී."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr ස්ථාපනය කර නැත."

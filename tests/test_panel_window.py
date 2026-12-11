@@ -1,3 +1,4 @@
+import sys
 import types
 
 import evenkeel_os_guide as guide
@@ -11,6 +12,7 @@ TWO_TOOLS = 2
 LAYOUT = "/usr/bin/evenkeel-os-layout"
 TOOLS = "/usr/bin/evenkeel-os-tools"
 FAILED = 1
+WELCOME_PAGE = "login-welcome"
 
 
 def tool(panel, action, title="Odd tool"):
@@ -40,8 +42,7 @@ def activations(panel, monkeypatch, action, spawned=True):
     """The calls the window makes when a tool with this action is picked."""
     calls = []
     shown = window(panel, tabs={key: Widget() for key, _name, _icon, _parts in panel.TABS})
-    for name in ("pick_windows_file", "zoom_choice", "show", "open_guide", "go", "remove_codecs", "run_tool",
-                 "toast"):
+    for name in ("pick_windows_file", "zoom_choice", "show", "go", "remove_codecs", "run_tool", "toast"):
         setattr(shown, name, recorder(calls, name))
     monkeypatch.setattr(panel, "spawn", lambda argv: calls.append(("spawn", (argv,), {})) or spawned)
     shown.activate_tool(tool(panel, action, "Odd tool"))
@@ -53,7 +54,7 @@ def activations(panel, monkeypatch, action, spawned=True):
     ("layout", [("show", ("look",), {})]), ("network", [("show", ("network",), {})]),
     ("sharing", [("show", ("sharing",), {})]), ("bootopts", [("go", ("boot",), {})]),
     ("webcam", [("go", ("webcam",), {})]), ("ports", [("go", ("ports",), {})]), ("dark", [("go", ("dark",), {})]),
-    ("slides", [("go", ("slides",), {})]), ("fonts", [("go", ("fonts",), {})]), ("guide", [("open_guide", (), {})]),
+    ("slides", [("go", ("slides",), {})]), ("fonts", [("go", ("fonts",), {})]), ("guide", [("show", ("guide",), {})]),
     ("guide-welcome", [("go", ("guide-welcome",), {})]), ("codecs-remove", [("remove_codecs", (), {})])])
 def test_a_tool_named_by_a_word_opens_what_the_word_names(panel, monkeypatch, action, expected):
     assert activations(panel, monkeypatch, action) == expected
@@ -828,14 +829,58 @@ def test_the_window_style_holds_homes_too(panel, monkeypatch):
     assert provider.told("load_from_data") == [(panel.CSS + panel.home_page.CSS + panel.tiles.CSS + panel.answers.CSS,)]
 
 
-def test_dont_show_the_guide_again_is_saved_in_the_shared_state_folder(panel, monkeypatch, tmp_path):
+def test_the_guide_opens_with_no_box_to_hide_it_and_the_welcome_page_at_login_has_one(panel):
+    opened = []
+    shown = window(panel, guide_hide=Widget(), go=opened.append, present=lambda: opened.append("up"))
+    shown.show("guide")
+    assert shown.guide_hide.told("set_visible") == []
+    shown.show(panel.LOGIN_WELCOME)
+    assert opened == ["guide", "up", f"guide-{guide.WELCOME}", "up"]
+    assert shown.guide_hide.told("set_visible") == [(True,)]
+
+
+def test_showing_a_tab_opens_it_and_an_unknown_page_opens_home(panel):
+    calls = []
+    shown = window(panel, tabs={"home": Widget(), "look": Widget()}, open_tab=calls.append, present=lambda: None,
+                   go=lambda page: calls.append(f"go {page}"))
+    shown.show("look")
+    for page in ("nowhere", "guides", f"guide-{guide.WELCOME}"):
+        shown.show(page)
+    assert calls == ["look", "home", "home", "home"]
+    assert shown.tabs["look"].told("grab_focus") == [()]
+
+
+@pytest.mark.parametrize(("page", "words", "opens"), [
+    ("guide", [], ["guide"]),
+    (WELCOME_PAGE, [f"--page={WELCOME_PAGE}"], [WELCOME_PAGE]),
+    (WELCOME_PAGE, ["--page=look"], ["look"]),
+])
+def test_the_command_line_opens_the_page_asked_for(panel, monkeypatch, page, words, opens):
+    assert panel.LOGIN_WELCOME == WELCOME_PAGE
+    app = Widget()
+    opened = []
+    app.get_active_window = lambda: types.SimpleNamespace(show=opened.append)
+    monkeypatch.setattr(panel.Adw, "Application", lambda **_kwargs: app)
+    panel.open_window(types.SimpleNamespace(), page)
+    assert app.told("run") == [([panel.TOOLS, f"--page={page}"],)]
+    [(_name, handler, _rest)] = app.handlers
+    assert handler(app, types.SimpleNamespace(get_arguments=lambda: ["wheelhouse", *words])) == 0
+    assert opened == opens
+
+
+def test_dont_show_the_guide_again_is_saved_in_the_shared_state_folder_and_unticking_clears_it(
+        panel, monkeypatch, tmp_path):
     monkeypatch.setattr(panel.jobs, "STATE", tmp_path / "state")
     hidden = tmp_path / "state" / "guide-hidden"
-    shown = window(panel, t=types.SimpleNamespace(GUIDE_HIDDEN=hidden))
+    monkeypatch.setattr(panel.jobs, "GUIDE_HIDDEN", hidden)
+    shown = window(panel)
     ticked = Widget()
     ticked.get_active = lambda: True
     shown.on_guide_hide(ticked)
     assert hidden.exists()
+    ticked.get_active = lambda: False
+    shown.on_guide_hide(ticked)
+    assert not hidden.exists()
 
 
 @pytest.mark.parametrize("works", [True, False])
@@ -948,3 +993,8 @@ def test_each_layout_card_shows_a_screenshot_of_that_layout(panel, commands):
     assert [type(p).__name__ for p in pictures] == ["Screenshot", "Screenshot"]
     assert [p.kwargs["file"].args for p in pictures] == [("/usr/share/evenkeel-os/layout-current.png",),
                                                          ("/usr/share/evenkeel-os/layout-windows.png",)]
+
+
+def test_wheelhouse_tests_load_programs_from_the_repository_not_the_installed_system(panel):
+    loaded = sys.modules["evenkeel_os_packages.reading"]
+    assert loaded.load_program.__name__ == "repo_program"

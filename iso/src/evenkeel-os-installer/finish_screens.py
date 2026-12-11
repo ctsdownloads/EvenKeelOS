@@ -33,7 +33,7 @@ class InstallingScreen(screens.Screen):
     def progress(self, fraction, what):
         self.stop_pulse()
         self.bar.set_fraction(fraction)
-        # xgettext:no-python-format  # noqa: ERA001  # a translation tool note, not code
+        # xgettext: no-python-format, the percent sign is just a sign
         self.done = _("{percent}% done. {step}...").format(percent=f"{fraction * 100:.0f}", step=what)
         if getattr(self.win, "current", None) is self:      # so the screen shows the latest step
             self.changed()
@@ -120,8 +120,7 @@ class LogScreen(screens.ListScreen):
         self.stage, self.saved = "main", ""
         super().enter()
 
-    def refresh(self, to_chosen=True):
-        super().refresh(to_chosen)
+    def sync_widgets(self):
         self.list.set_visible(self.stage == "sticks")
 
     def items(self):
@@ -133,7 +132,7 @@ class LogScreen(screens.ListScreen):
     def find_sticks(self):
         self.stage, self.found = "sticks", data.sticks()
         self.saved = "" if self.found else _("No USB stick found. Plug one in, then try again.")
-        self.redraw_list(to_chosen=True)
+        self.redraw_sublist()
 
     def pick(self, i):
         stick = self.found[i]
@@ -142,7 +141,7 @@ class LogScreen(screens.ListScreen):
         self.saved = (_("Saved on {stick} as {name}. You can take the stick out now.").format(
             stick=stick["name"], name=name) if not problem else _("Not saved: {problem}").format(problem=problem))
         self.stage = "main" if not problem else "sticks"
-        self.redraw_list(to_chosen=True)
+        self.redraw_sublist()
 
     def status(self):
         return self.saved
@@ -199,8 +198,7 @@ class ErrorScreen(LogScreen):
                  "helper; no account is needed. Show a QR code sends a report from your phone, and Report on "
                  "GitHub sends it from Firefox; both need a free GitHub account. Or click Restart.")
 
-    def refresh(self, to_chosen=True):
-        super().refresh(to_chosen)
+    def sync_widgets(self):
         self.code.set_visible(self.stage == "code")
 
     def actions(self):
@@ -219,7 +217,7 @@ class ErrorScreen(LogScreen):
         else:
             self.code.set_paintable(Gdk.Texture.new_from_bytes(GLib.Bytes.new(made.stdout)))
             self.stage, self.saved = "code", ""
-        self.redraw_list(to_chosen=True)
+        self.redraw_sublist()
 
     def issue_url(self, url_max=None):
         """New-issue link with the error and as much of the log's end as fits."""

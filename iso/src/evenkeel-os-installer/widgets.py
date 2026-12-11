@@ -24,9 +24,20 @@ class ChoiceList(Gtk.ScrolledWindow):
         self.picked = i
         self.on_pick(i)
 
-    def show_lines(self, lines, to_chosen=True):
-        """Show (title, subtitle, chosen) lines, updating in place."""
-        kept = self.get_vadjustment().get_value()
+    def show_lines_at_chosen(self, lines):
+        """Show (title, subtitle, chosen) lines and scroll to the first chosen one."""
+        first = self._fill(lines)
+        if first:
+            GLib.idle_add(self._scroll_to, first)
+
+    def show_lines_in_place(self, lines):
+        """Show the lines and stay where the list was, unless the line just picked is off screen."""
+        kept, picked = self.get_vadjustment().get_value(), self.picked
+        self._fill(lines)
+        GLib.idle_add(self._keep, kept, picked)
+
+    def _fill(self, lines):
+        """Update the rows in place (or start over for new titles); the first chosen row, if any."""
         titles = [title for title, _s, _c in lines]
         if titles != self.titles:
             self.box.remove_all()
@@ -44,11 +55,8 @@ class ChoiceList(Gtk.ScrolledWindow):
             mark.set_visible(chosen)
             (row.add_css_class if chosen else row.remove_css_class)("chosen")
             first = first or (row if chosen else None)
-        if to_chosen and first:
-            GLib.idle_add(self._scroll_to, first)
-        elif not to_chosen:
-            GLib.idle_add(self._keep, kept, self.picked)
         self.picked = None
+        return first
 
     def _keep(self, kept, picked):
         """Stay where the list was, unless the line just picked is off screen."""

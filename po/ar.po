@@ -9159,3 +9159,40 @@ msgid ""
 msgstr ""
 "لم تكتمل إزالة الإدخال القديم Boot%s. الإدخال Boot%s هو إدخال %s. تحقق منهما "
 "باستخدام efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"تم إنشاء إدخال جديد، لكن تعذّرت قراءة إدخالات بدء التشغيل. تحقق منها باستخدام "
+"efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "تعذّر العثور على قسم EFI في /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "تعذّرت قراءة تفاصيل قسم EFI."
+
+msgid "Could not read the boot entries."
+msgstr "تعذّرت قراءة إدخالات بدء التشغيل."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "لم يتم العثور على إدخال بدء تشغيل لهذا النظام. لا يوجد ما يجب فعله."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "لا يظهر إدخال جديد ضمن إدخالات بدء التشغيل. تُرك الإدخال القديم كما هو."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "لم يتم التشغيل في وضع UEFI. لا يوجد ما يجب فعله."
+
+msgid "Run with sudo."
+msgstr "شغّل الأمر باستخدام sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "التحديث التلقائي قيد التشغيل بالفعل. تتم متابعته حتى ينتهي."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "لم يتم إنشاء الإدخال الجديد. تُرك الإدخال القديم كما هو."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr غير مثبّت."

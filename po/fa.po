@@ -9163,3 +9163,40 @@ msgid ""
 msgstr ""
 "حذف ورودی قدیمی Boot%s کامل نشد. Boot%s ورودی %s است. آن‌ها را با efibootmgr "
 "بررسی کنید."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"یک ورودی جدید ساخته شد، اما ورودی‌های بوت خوانده نشدند. آن‌ها را با efibootmgr "
+"بررسی کنید."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "پارتیشن EFI در /boot/efi پیدا نشد."
+
+msgid "Could not read the EFI partition details."
+msgstr "جزئیات پارتیشن EFI خوانده نشد."
+
+msgid "Could not read the boot entries."
+msgstr "ورودی‌های بوت خوانده نشدند."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "ورودی بوتی برای این سامانه پیدا نشد. کاری برای انجام دادن نیست."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "ورودی جدیدی در ورودی‌های بوت دیده نمی‌شود. ورودی قدیمی دست‌نخورده ماند."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "در حالت UEFI بوت نشده است. کاری برای انجام دادن نیست."
+
+msgid "Run with sudo."
+msgstr "با sudo اجرا کنید."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "به‌روزرسانی خودکار از قبل در حال اجراست. تا پایان آن دنبال می‌شود."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "ورودی جدید ساخته نشد. ورودی قدیمی دست‌نخورده ماند."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr نصب نشده است."

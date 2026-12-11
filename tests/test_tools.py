@@ -9,6 +9,7 @@ import pytest
 import evenkeel_os_health as health
 import evenkeel_os_jobs
 import evenkeel_os_ui
+from evenkeel_os_packages import flathub
 from fake_screen import Screen
 
 tools = evenkeel_os_ui.load_program("/usr/bin/evenkeel-os-tools", "tools")
@@ -813,7 +814,7 @@ def commands_line(monkeypatch):
     called = []
     monkeypatch.setattr(tools, "GUI", False)
     monkeypatch.setattr(tools.ui, "TITLE", "Wheelhouse")
-    for name in ("setup_checklist", "guide_at_login", "rolled_back_note", "settings_note", "unlock_note",
+    for name in ("setup_checklist_at_first_login", "guide_at_login", "rolled_back_note", "settings_note", "unlock_note",
                  "restart_question"):
         monkeypatch.setattr(tools, name, lambda *args, job=name, **kw: called.append((job, args, kw)) or job)
     monkeypatch.setattr(tools, "TOOLS", [("alpha", "Alpha tool", "Does alpha", lambda: "alpha ran"),
@@ -822,8 +823,8 @@ def commands_line(monkeypatch):
 
 
 def test_run_command_starts_the_setup_checklist_at_first_login(commands_line):
-    assert tools.run_command(["setup", "--first-login"]) == "setup_checklist"
-    assert commands_line == [("setup_checklist", (), {"first_login": True})]
+    assert tools.run_command(["setup", "--first-login"]) == "setup_checklist_at_first_login"
+    assert commands_line == [("setup_checklist_at_first_login", (), {})]
 
 
 def test_run_command_installs_brave_for_webcam_control_though_it_is_not_in_the_tool_list(commands_line, monkeypatch):
@@ -940,7 +941,6 @@ def test_with_neither_browser_it_offers_brave_or_chrome_and_installs_only_the_on
 @pytest.mark.parametrize(("which", "installed"), [("brave", ("com.brave.Browser", "Brave")),
                                                   ("chrome", ("com.google.Chrome", "Google Chrome"))])
 def test_each_browser_installs_through_the_flathub_install_every_app_uses(monkeypatch, which, installed):
-    from evenkeel_os_packages import flathub  # noqa: PLC0415  # the module the tool loads when it's used
     monkeypatch.setattr(flathub, "install", lambda app, name: (app, name))
     assert tools.install_browser(which) == installed
 
@@ -1253,6 +1253,19 @@ def test_a_rollback_after_a_boot_options_change_says_where_to_see_them(monkeypat
     assert (tmp_path / "state" / "rolled-back-shown").read_text() == "1765000000"
 
 
+def test_the_guide_at_login_opens_wheelhouse_on_the_welcome_page(monkeypatch):
+    opened = []
+    monkeypatch.setattr(tools, "GUI", True)
+    monkeypatch.setattr(tools.jobs, "GUIDE_HIDDEN", types.SimpleNamespace(exists=lambda: False))
+    monkeypatch.setattr(tools.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(tools, "checklist_open", lambda: False)
+    monkeypatch.setitem(sys.modules, "tools", tools)
+    monkeypatch.setitem(sys.modules, "evenkeel_os_panel", types.SimpleNamespace(
+        LOGIN_WELCOME="welcome page", open_window=lambda module, page: opened.append((module, page)) or 0))
+    assert tools.guide_at_login() == 0
+    assert opened == [(tools, "welcome page")]
+
+
 def test_main_with_a_page_or_nothing_opens_wheelhouse_on_that_page_or_home(monkeypatch):
     opened = []
     monkeypatch.setattr(tools, "GUI", True)
@@ -1282,8 +1295,52 @@ def test_dont_show_again_at_first_login_notes_it_and_stops(monkeypatch, screen, 
     for name in ("SETUP_SHOWN", "CODECS_ASKED"):
         monkeypatch.setattr(tools, name, tmp_path / "state" / name.lower())
     screen.answers = ["extra"]
-    assert tools.setup_checklist(first_login=True) == 1
+    assert tools.setup_checklist_at_first_login() == 1
     assert (tmp_path / "state" / "setup_shown").exists()
+
+
+def test_the_checklist_at_first_login_is_not_asked_again_once_shown_or_when_there_is_no_screen(monkeypatch, screen,
+                                                                                               tmp_path):
+    monkeypatch.setattr(tools, "GUI", True)
+    shown = tmp_path / "setup_shown"
+    monkeypatch.setattr(tools, "SETUP_SHOWN", shown)
+    monkeypatch.setattr(tools, "CODECS_ASKED", tmp_path / "codecs_asked")
+    shown.touch()
+    assert tools.setup_checklist_at_first_login() == 0
+    shown.unlink()
+    monkeypatch.setattr(tools, "GUI", False)
+    assert tools.setup_checklist_at_first_login() == 0
+    assert screen.asked == []
+
+
+def test_start_at_first_login_notes_it_and_runs_the_steps(monkeypatch, screen, tmp_path):
+    ran = []
+    monkeypatch.setattr(tools, "GUI", True)
+    monkeypatch.setattr(tools, "setup_steps", lambda answer: ran.append(answer) or 0)
+    monkeypatch.setattr(tools.jobs, "STATE", tmp_path / "state")
+    for name in ("SETUP_SHOWN", "CODECS_ASKED"):
+        monkeypatch.setattr(tools, name, tmp_path / "state" / name.lower())
+    screen.answers = ["ok"]
+    assert tools.setup_checklist_at_first_login() == 0
+    assert (tmp_path / "state" / "setup_shown").exists()
+    assert ran == ["ok"]
+    assert screen.asked[0][3] == "Don't show again"
+
+
+def test_later_at_first_login_asks_again_next_time(monkeypatch, screen, tmp_path):
+    monkeypatch.setattr(tools, "GUI", True)
+    monkeypatch.setattr(tools.jobs, "STATE", tmp_path / "state")
+    for name in ("SETUP_SHOWN", "CODECS_ASKED"):
+        monkeypatch.setattr(tools, name, tmp_path / "state" / name.lower())
+    screen.answers = ["cancel"]
+    assert tools.setup_checklist_at_first_login() == 1
+    assert not (tmp_path / "state" / "setup_shown").exists()
+
+
+def test_the_checklist_from_wheelhouse_has_no_dont_show_again_button(monkeypatch, screen):
+    screen.answers = ["cancel"]
+    tools.setup_checklist()
+    assert screen.asked[0][3] is None
 
 
 def test_the_settings_note_is_said_once_for_each_repair(monkeypatch, screen, commands, tmp_path):
@@ -1300,3 +1357,12 @@ def test_the_settings_note_is_said_once_for_each_repair(monkeypatch, screen, com
     assert screen.notified == ["Your computer put back missing system settings."]
     assert tools.settings_note() == 0
     assert len(screen.said) == 1
+
+
+def test_a_versions_date_gets_its_time_only_when_the_other_one_is_from_the_same_day(monkeypatch):
+    monkeypatch.setattr(tools.ui, "date_text", lambda t: "date")
+    monkeypatch.setattr(tools.ui, "date_time_text", lambda t: "date and time")
+    first, same_day, other_day = ({"timestamp": stamp} for stamp in (1_700_000_000, 1_700_000_600, 1_700_200_000))
+    assert tools.when(first) == "date"
+    assert tools.when(first, same_day) == "date and time"
+    assert tools.when(first, other_day) == "date"

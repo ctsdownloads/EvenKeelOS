@@ -1,4 +1,5 @@
 """Windows grow with the text size set in Settings or Wheelhouse, but stay on the screen."""
+import time
 import types
 
 import pytest
@@ -70,3 +71,31 @@ def test_zenity_windows_grow_with_the_text(text, commands, monkeypatch):
     assert "--width=780" in window
     assert "--height=630" in window
     assert "--width=780" in bar
+
+
+def test_a_progress_window_pulses_without_cancel_unless_it_is_told_otherwise(text, commands, monkeypatch):
+    text("1.0\n")
+    commands.answer(ui.DIALOGS)
+    ui.progress("Working")
+    ui.progress("Waiting", ())
+    ui.progress("Copying", (ui.PULSATE,), title="Copy")
+    [plain, cancelable, copying] = [cmd for cmd in commands.ran if cmd[0] == ui.DIALOGS]
+    assert ("--pulsate" in plain, "--no-cancel" in plain) == (True, True)
+    assert ("--pulsate" in cancelable, "--no-cancel" in cancelable) == (False, False)
+    assert ("--pulsate" in copying, "--no-cancel" in copying, "--title=Copy" in copying) == (True, False, True)
+
+
+EVENING_NOV_26 = time.struct_time((2026, 11, 26, 19, 2, 0, 3, 330, -1))
+
+
+@pytest.mark.parametrize(("clock", "am_pm", "written"), [("'24h'", True, "November 26, 19:02"),
+                                                         ("'12h'", True, "November 26, 7:02 PM"),
+                                                         ("'12h'", False, "November 26, 19:02")])
+def test_a_date_with_its_time_follows_the_clock_setting(commands, monkeypatch, clock, am_pm, written):
+    commands.answer("gsettings", "get", "org.gnome.desktop.interface", "clock-format", stdout=clock + "\n")
+    monkeypatch.setattr(ui, "HAS_AM_PM", am_pm)
+    assert ui.date_time_text(EVENING_NOV_26) == written
+
+
+def test_a_date_alone_has_no_time():
+    assert ui.date_text(EVENING_NOV_26) == "November 26"

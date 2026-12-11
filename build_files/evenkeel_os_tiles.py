@@ -112,6 +112,15 @@ class Screenshot(Gtk.Picture):
         return size, size, -1, -1
 
 
+def icon_button(icon, tooltip, label, clicked, sensitive=True):
+    """A small flat button showing only an icon; label says what it does to a screen reader."""
+    b = Gtk.Button(icon_name=icon, tooltip_text=tooltip, valign=Gtk.Align.CENTER, css_classes=["flat"],
+                   sensitive=sensitive)
+    b.update_property([Gtk.AccessibleProperty.LABEL], [label])
+    b.connect("clicked", lambda *_args: clicked())
+    return b
+
+
 def mark(icon):
     return Gtk.Image(icon_name=icon, pixel_size=24, halign=Gtk.Align.START, valign=Gtk.Align.CENTER,
                      css_classes=["ek-mark"])

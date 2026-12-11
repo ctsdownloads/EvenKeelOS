@@ -8511,3 +8511,38 @@ msgid ""
 "them with efibootmgr."
 msgstr ""
 "移除舊啟動項目 Boot%s 未能完成。Boot%s 是 %s 啟動項目。請用 efibootmgr 檢查。"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr "已建立新啟動項目，但未能讀取啟動項目。請用 efibootmgr 檢查。"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "在 /boot/efi 找不到 EFI 分割區。"
+
+msgid "Could not read the EFI partition details."
+msgstr "未能讀取 EFI 分割區的詳細資料。"
+
+msgid "Could not read the boot entries."
+msgstr "未能讀取啟動項目。"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "找不到此系統的啟動項目。無需操作。"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "啟動項目中沒有出現新項目。舊項目保持不變。"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "並非以 UEFI 模式啟動。無需操作。"
+
+msgid "Run with sudo."
+msgstr "請用 sudo 執行。"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "自動更新已在執行中。會持續跟進直至完成。"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "未建立新啟動項目。舊項目保持不變。"
+
+msgid "efibootmgr is not installed."
+msgstr "未安裝 efibootmgr。"

@@ -7,8 +7,7 @@ from pathlib import Path
 import evenkeel_os_ui
 import pytest
 from conftest import ISO_SRC
-from installer_fakes import fresh_modules
-from panel_fakes import Program, Widget, install_toolkit
+from panel_fakes import Program, Widget, fresh_modules, install_toolkit
 from recorder import recording
 
 LEVELS = ["good", "limited", "bad"]

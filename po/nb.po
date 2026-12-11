@@ -9241,3 +9241,43 @@ msgid ""
 msgstr ""
 "Fjerningen av den gamle oppføringen Boot%s ble ikke fullført. Boot%s er "
 "oppføringen %s. Sjekk dem med efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"En ny oppføring ble opprettet, men oppstartsoppføringene kunne ikke leses. "
+"Sjekk dem med efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Fant ikke EFI-partisjonen på /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Kunne ikke lese detaljene for EFI-partisjonen."
+
+msgid "Could not read the boot entries."
+msgstr "Kunne ikke lese oppstartsoppføringene."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Fant ingen oppstartsoppføring for dette systemet. Ingenting å gjøre."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Ingen ny oppføring vises blant oppstartsoppføringene. Den gamle ble latt "
+"være."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Ikke startet i UEFI-modus. Ingenting å gjøre."
+
+msgid "Run with sudo."
+msgstr "Kjør med sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Den automatiske oppdateringen kjører allerede. Den følges til den er ferdig."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Den nye oppføringen ble ikke opprettet. Den gamle ble latt være."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr er ikke installert."

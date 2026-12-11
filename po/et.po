@@ -9244,3 +9244,40 @@ msgid ""
 msgstr ""
 "Vana kirje Boot%s eemaldamine jäi pooleli. Boot%s on kirje %s jaoks. "
 "Kontrolli neid käsuga efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Uus kirje loodi, kuid käivituskirjeid ei õnnestunud lugeda. Kontrolli neid "
+"käsuga efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "EFI partitsiooni asukohas /boot/efi ei leitud."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI partitsiooni andmeid ei õnnestunud lugeda."
+
+msgid "Could not read the boot entries."
+msgstr "Käivituskirjeid ei õnnestunud lugeda."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Selle süsteemi käivituskirjet ei leitud. Midagi pole teha."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "Käivituskirjete hulgas ei ole uut kirjet. Vana jäeti puutumata."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI režiimis ei käivitatud. Midagi pole teha."
+
+msgid "Run with sudo."
+msgstr "Käivita sudo-ga."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Automaatne uuendamine juba käib. Seda jälgitakse, kuni see on valmis."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Uut kirjet ei loodud. Vana jäeti puutumata."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr pole paigaldatud."

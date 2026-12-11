@@ -9,7 +9,7 @@ from package_fakes import Pkg, move_files, recorder, stub, watch
 
 NEEDS = reading.NEEDS
 EXIT_STOPPED = 1
-CODES = {"vpn": 41, "source": 42, "system": 43, "box": 44, "flathub": 45}
+CODES = {"vpn": 41, "source": 42, "system": 43, "box": 44, "flathub": 45, "system update": 46}
 SMALL_FILE_BYTES = 5_000_000
 SMALL_FILE_MB = 5
 DEVICE_ONLY_RULE = {"/r.rules": "text"}
@@ -47,6 +47,7 @@ def world(monkeypatch, tmp_path):
     stub(monkeypatch, installed, already_installed=lambda pkg, info, title: state.already,
          flatpak_installed=lambda app_id: state.flatpak_installed, from_bazaar=lambda *args: state.bazaar)
     stub(monkeypatch, targets, install_system=recorder(state.calls, "system", CODES),
+         update_system=recorder(state.calls, "system update", CODES),
          box_install=recorder(state.calls, "box", CODES))
     stub(monkeypatch, flathub, flathub_match=lambda pkg, info: state.match,
          install=recorder(state.calls, "flathub", CODES))
@@ -169,20 +170,13 @@ def test_the_root_check_comes_before_the_source_install(world):
 def test_an_app_that_needs_nothing_more_gives_its_exit_code(world, already):
     world.already = already
     assert go(world) == already[2]
-    assert not [call for call in world.calls if call[0] in ("box", "system")]
+    assert not [call for call in world.calls if call[0] in ("box", "system", "system update")]
 
 
 def test_a_newer_file_for_a_system_package_is_installed_as_an_update(world):
     world.already = (True, "system-update", 0)
-    world.info["blocking"] = [NEEDS["printer"]]
-    assert go(world) == CODES["system"]
-    assert world.calls[-1] == ("system", (world.pkg, "Foo", True), {"update": True})
-
-
-def test_an_update_of_a_system_package_without_a_printer_says_so(world):
-    world.already = (True, "system-update", 0)
-    go(world)
-    assert world.calls[-1] == ("system", (world.pkg, "Foo", False), {"update": True})
+    assert go(world) == CODES["system update"]
+    assert world.calls[-1] == ("system update", (world.pkg, "Foo"), {})
 
 
 @pytest.mark.parametrize("mode", ["update", "reinstall", "older"])

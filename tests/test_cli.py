@@ -13,7 +13,7 @@ from package_fakes import move_files, recorder, stub
 USAGE_SHOWN = 2
 LOCK_BUSY = 1
 CODES = {"check": 11, "check-windows": 12, "update": 13, "repair": 14, "install": 15, "login": 16, "windows": 17,
-         "vpn pick": 18, "vpn install": 19, "remove": 20, "zoom": 21}
+         "vpn pick": 18, "vpn install": 19, "remove": 20, "zoom": 21, "zoom without offer": 22, "repair broken": 23}
 
 
 class Calls:
@@ -46,8 +46,10 @@ def calls(monkeypatch, tmp_path):
     stub(monkeypatch, launchers, launchers_to_fix=[])
     stub(monkeypatch, login_apps, app_login_files_to_fix=[], login=recorder(noted.seen, "login", CODES))
     stub(monkeypatch, artcraft, update_due=False, update=recorder(noted.seen, "update", CODES))
-    stub(monkeypatch, zoom, open_link=recorder(noted.seen, "zoom", CODES))
-    stub(monkeypatch, boxes, repair_command=recorder(noted.seen, "repair", CODES))
+    stub(monkeypatch, zoom, open_link=recorder(noted.seen, "zoom", CODES),
+         open_link_without_offer=recorder(noted.seen, "zoom without offer", CODES))
+    stub(monkeypatch, boxes, repair_command=recorder(noted.seen, "repair", CODES),
+         repair_broken_command=recorder(noted.seen, "repair broken", CODES))
     stub(monkeypatch, install_file, install=recorder(noted.seen, "install", CODES))
     stub(monkeypatch, remove_apps, remove=recorder(noted.seen, "remove", CODES))
     stub(monkeypatch, vpn, pick=recorder(noted.seen, "vpn pick", CODES),
@@ -144,10 +146,10 @@ def test_install_with_a_file_gives_it_over(calls):
     assert calls.seen == [("install", ("x.rpm",), {})]
 
 
-def test_repair_passes_on_whether_only_a_broken_box_is_wanted(calls):
-    invoke("repair")
-    invoke("repair", "--if-broken")
-    assert [call[2] for call in calls.seen] == [{"only_broken": False}, {"only_broken": True}]
+def test_repair_repairs_any_box_and_with_if_broken_only_one_that_doesnt_work(calls):
+    assert invoke("repair") == CODES["repair"]
+    assert invoke("repair", "--if-broken") == CODES["repair broken"]
+    assert [call[0] for call in calls.seen] == ["repair", "repair broken"]
 
 
 def test_windows_opens_the_file_it_was_given(calls):
@@ -177,7 +179,7 @@ def test_a_vpn_with_an_unknown_name_shows_the_usage(calls, capsys):
 def test_a_zoom_link_opens_at_once_and_may_offer_chrome_when_nothing_else_runs(calls):
     assert invoke("zoom", "zoommtg://x") == CODES["zoom"]
     assert ui.TITLE == "Zoom"
-    assert calls.seen == [("zoom", ("zoommtg://x",), {"may_install": True})]
+    assert calls.seen == [("zoom", ("zoommtg://x",), {})]
     assert busy() is None
 
 
@@ -185,11 +187,40 @@ def test_a_zoom_link_does_not_offer_chrome_while_another_install_runs(calls):
     common.CACHE.mkdir(parents=True, exist_ok=True)
     with open(common.CACHE / ".lock", "w") as other:
         fcntl.flock(other, fcntl.LOCK_EX)
-        assert invoke("zoom", "zoommtg://x") == CODES["zoom"]
-    assert calls.seen == [("zoom", ("zoommtg://x",), {"may_install": False})]
+        assert invoke("zoom", "zoommtg://x") == CODES["zoom without offer"]
+    assert calls.seen == [("zoom without offer", ("zoommtg://x",), {})]
 
 
 def test_the_cache_folder_and_lock_file_are_made_for_the_locked_commands(calls):
     shutil.rmtree(common.CACHE)
     invoke("remove")
     assert (common.CACHE / ".lock").exists()
+
+
+class ClosedWindow:
+    """A progress window the person closed with Cancel at once."""
+
+    def __init__(self, command, **_):
+        self.command = command
+        self.stdin = None
+
+    def poll(self):
+        return 1
+
+    def wait(self):
+        return 1
+
+
+def test_waiting_for_another_install_shows_a_pulsing_window_with_a_cancel_button_that_gives_up(monkeypatch, tmp_path):
+    move_files(monkeypatch, tmp_path)
+    monkeypatch.setattr(cli, "GUI", True)
+    windows_shown = []
+    monkeypatch.setattr(ui.subprocess, "Popen", lambda command, **kwargs: (
+        windows_shown.append(command), ClosedWindow(command))[1])
+    with open(tmp_path / "lock", "w") as other, open(tmp_path / "lock", "w") as lock:
+        fcntl.flock(other, fcntl.LOCK_EX)
+        assert cli.take_lock(lock) is False
+    [command] = windows_shown
+    assert "--pulsate" in command
+    assert "--no-cancel" not in command
+    assert any(word.startswith("--text=Another install or removal is running") for word in command)

@@ -88,7 +88,8 @@ install -Dm755 /ctx/evenkeel-os-update /usr/bin/evenkeel-os-update
 install -Dm755 /ctx/evenkeel-os-update-helper /usr/libexec/evenkeel-os-update-helper
 /usr/libexec/evenkeel-os-update-helper failed-parts </dev/null || fail "the System Update helper does not run"
 install -Dm644 /ctx/evenkeel-os-update.desktop /usr/share/applications/evenkeel-os-update.desktop
-# Install Package File: .rpm and .deb apps go into Fedora and Ubuntu boxes.
+# Install Package File: .rpm and .deb apps go into Fedora and Ubuntu boxes; reading Windows programs needs pefile.
+dnf5 -y install msitools python3-pefile
 install -Dm755 /ctx/evenkeel-os-packages /usr/bin/evenkeel-os-packages
 install -d /usr/lib/evenkeel-os/evenkeel_os_packages
 install -m644 /ctx/evenkeel_os_packages/*.py /usr/lib/evenkeel-os/evenkeel_os_packages/
@@ -260,8 +261,7 @@ opens_in evenkeel-os-zoom-link.desktop x-scheme-handler/zoommtg x-scheme-handler
 python3 -I /ctx/check-zoom-links.py || fail 'Zoom links do not turn into the right web addresses'
 for c in distrobox podman flatpak rpm2archive pkexec zenity dnf5; do command -v "$c" >/dev/null || fail "$c is missing: Install Package File needs it"; done
 # distrobox 1.8.2.5 wrote "ro:rslave", which podman rejects; 1.8.2.6 fixed it, so fail if it comes back.
-# shellcheck disable=SC2016
-if grep -qF ':ro${rslave}' /usr/bin/distrobox-create; then
+if grep -qF ":ro\${rslave}" /usr/bin/distrobox-create; then
   fail 'distrobox-create writes "ro:rslave" again, which podman rejects'
 fi
 mkdir -p /tmp/pkgtest && (cd /tmp/pkgtest && dnf5 -q download gnome-mines openvpn solaar-udev fedora-repos-archive)
@@ -271,7 +271,6 @@ python3 -I /ctx/check-flatpak-places.py /usr/lib/evenkeel-os/evenkeel_os_package
   || fail 'a flatpak install or uninstall does not say where it goes'
 rm -rf /tmp/pkgtest
 # Windows Program: an .exe or .msi offers a Linux replacement, from a list made fresh each build.
-dnf5 -y install msitools python3-pefile
 mkdir -p /tmp/winlist /usr/share/evenkeel-os
 # ArtCraft apps install only when signed by ArtCraft's release key, pinned here by its fingerprint.
 gpg_home gpg --batch --quiet --dearmor -o /usr/share/evenkeel-os/artcraft-keyring.gpg /ctx/artcraft-release-key.asc

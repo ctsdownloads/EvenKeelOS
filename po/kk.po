@@ -9323,3 +9323,42 @@ msgid ""
 msgstr ""
 "Ескі Boot%s жазбасын жою аяқталмады. Boot%s — %s жазбасы. Оларды efibootmgr "
 "арқылы тексеріңіз."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Жаңа жазба жасалды, бірақ жүктеу жазбаларын оқу мүмкін болмады. Оларды "
+"efibootmgr арқылы тексеріңіз."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "/boot/efi жолынан EFI бөлімі табылмады."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI бөлімінің мәліметтерін оқу мүмкін болмады."
+
+msgid "Could not read the boot entries."
+msgstr "Жүктеу жазбаларын оқу мүмкін болмады."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Бұл жүйе үшін жүктеу жазбасы табылмады. Ештеңе істеудің қажеті жоқ."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Жүктеу жазбаларында жаңа жазба көрінбейді. Ескісі өзгеріссіз қалдырылды."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "UEFI режимінде жүктелмеген. Ештеңе істеудің қажеті жоқ."
+
+msgid "Run with sudo."
+msgstr "sudo арқылы іске қосыңыз."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"Автоматты жаңарту қазірдің өзінде жұмыс істеп тұр. Ол аяқталғанша бақыланады."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Жаңа жазба жасалмады. Ескісі өзгеріссіз қалдырылды."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr орнатылмаған."

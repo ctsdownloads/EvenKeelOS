@@ -9208,3 +9208,39 @@ msgid ""
 msgstr ""
 "ការលុបធាតុចាស់ Boot%s មិនទាន់បានបញ្ចប់ទេ។ Boot%s គឺជាធាតុ %s។ សូមពិនិត្យពួកវាដោយប្រើ "
 "efibootmgr។"
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"បានបង្កើតធាតុថ្មី ប៉ុន្តែមិនអាចអានធាតុចាប់ផ្ដើមបានទេ។ សូមពិនិត្យពួកវាដោយប្រើ efibootmgr។"
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "រកមិនឃើញភាគថាស EFI នៅ /boot/efi ទេ។"
+
+msgid "Could not read the EFI partition details."
+msgstr "មិនអាចអានព័ត៌មានលម្អិតរបស់ភាគថាស EFI បានទេ។"
+
+msgid "Could not read the boot entries."
+msgstr "មិនអាចអានធាតុចាប់ផ្ដើមបានទេ។"
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "រកមិនឃើញធាតុចាប់ផ្ដើមសម្រាប់ប្រព័ន្ធនេះទេ។ គ្មានអ្វីត្រូវធ្វើទេ។"
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "មិនមានធាតុថ្មីបង្ហាញក្នុងធាតុចាប់ផ្ដើមទេ។ ធាតុចាស់ត្រូវបានទុកចោលដដែល។"
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "មិនបានចាប់ផ្ដើមក្នុងមុខងារ UEFI ទេ។ គ្មានអ្វីត្រូវធ្វើទេ។"
+
+msgid "Run with sudo."
+msgstr "សូមដំណើរការដោយប្រើ sudo។"
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "ការធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិកំពុងដំណើរការរួចហើយ។ កំពុងតាមដានវារហូតដល់បញ្ចប់។"
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "មិនបានបង្កើតធាតុថ្មីទេ។ ធាតុចាស់ត្រូវបានទុកចោលដដែល។"
+
+msgid "efibootmgr is not installed."
+msgstr "មិនទាន់បានដំឡើង efibootmgr ទេ។"

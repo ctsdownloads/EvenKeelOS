@@ -27,11 +27,12 @@ import evenkeel_os_tiles as tiles  # noqa: E402
 import evenkeel_os_webcam as webcam  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs, open_file  # noqa: E402
-from evenkeel_os_ui import N_, NC_, _, grown, human, icon_button, ngettext, pgettext, short_home  # noqa: E402
+from evenkeel_os_ui import N_, NC_, _, grown, human, ngettext, pgettext, short_home  # noqa: E402
 from evenkeel_os_packages import zoom  # noqa: E402
 
 APP_ID = "io.github.ctsdownloads.evenkeel-os.Tools"
 TOOLS = "/usr/bin/evenkeel-os-tools"
+LOGIN_WELCOME = "login-welcome"     # the guide's welcome page as shown at login, with "Don't show this again"
 ADMIN = ["pkexec", "/usr/libexec/evenkeel-os-tools-admin"]
 PACKAGES = "/usr/bin/evenkeel-os-packages"
 LAYOUT = "/usr/bin/evenkeel-os-layout"
@@ -642,19 +643,12 @@ class Window(Adw.ApplicationWindow):
         self.mark_tab(name if name in self.tabs else panel_words.DETAIL_TAB.get(name) or
                       ("help" if name.startswith("guide") else None))
 
-    def open_guide(self, at_login=False):
-        if at_login:
-            self.guide_hide.set_visible(True)
-        self.go(f"guide-{guide.WELCOME}" if at_login else "guide")
-        self.present()
-
     def on_guide_hide(self, button):
         try:
             if button.get_active():
-                jobs.STATE.mkdir(parents=True, exist_ok=True)
-                self.t.GUIDE_HIDDEN.touch()
+                jobs.remember(jobs.GUIDE_HIDDEN)
             else:
-                self.t.GUIDE_HIDDEN.unlink(missing_ok=True)
+                jobs.GUIDE_HIDDEN.unlink(missing_ok=True)
         except OSError:
             self.toast(_("That couldn't be saved."))
 
@@ -835,7 +829,7 @@ class Window(Adw.ApplicationWindow):
             card.button(stop[0], stop[2], ("pill",))
             return card
         card = tiles.Tile("folder-symbolic", folder["name"], where)
-        card.corner(icon_button("user-trash-symbolic", *stop))
+        card.corner(tiles.icon_button("user-trash-symbolic", *stop))
         row, _buttons = tiles.choices([_(m) for m in sharing.MODES.values()],
                                       list(sharing.MODES).index(folder["mode"]),
                                       lambda i: self.on_share_mode(i, folder))
@@ -1004,9 +998,9 @@ class Window(Adw.ApplicationWindow):
                 seen.add(tool.command)
                 r = Adw.ActionRow(title=tool.command, subtitle=tr(tool.title), css_classes=["property"])
                 r.set_subtitle_selectable(True)
-                r.add_suffix(icon_button("edit-copy-symbolic", _("Copy the command"),
-                                         _("Copy {command}").format(command=tool.command),
-                                         lambda c=tool.command: self.copy_command(c)))
+                r.add_suffix(tiles.icon_button("edit-copy-symbolic", _("Copy the command"),
+                                               _("Copy {command}").format(command=tool.command),
+                                               lambda c=tool.command: self.copy_command(c)))
                 g.add(r)
         return g
 
@@ -1080,7 +1074,7 @@ class Window(Adw.ApplicationWindow):
         elif where := panel_words.section_page(tool.action):
             self.show(where) if where in self.tabs else self.go(where)
         elif tool.action == "guide":
-            self.open_guide()
+            self.show("guide")
         elif isinstance(tool.action, str) and tool.action.startswith("guide-"):
             self.go(tool.action)
         elif tool.action == "codecs-remove":
@@ -1262,18 +1256,22 @@ class Window(Adw.ApplicationWindow):
     def toast(self, text):
         self.toasts.add_toast(Adw.Toast(title=text, timeout=6, use_markup=False))
 
-    def show(self, page, at_login=False):
-        if page == "guide":
-            self.open_guide(at_login)
-            return
-        key = page if page in self.tabs else "home"
-        self.open_tab(key)
+    def show(self, page):
+        """Bring the window forward on a tab, the guide, or LOGIN_WELCOME; any other page opens Home."""
+        if page == LOGIN_WELCOME:
+            self.guide_hide.set_visible(True)
+            self.go(f"guide-{guide.WELCOME}")
+        elif page == "guide":
+            self.go("guide")
+        else:
+            key = page if page in self.tabs else "home"
+            self.open_tab(key)
+            self.tabs[key].grab_focus()      # not the search box, so its hint stays readable
         self.present()
-        self.tabs[key].grab_focus()      # not the search box, so its hint stays readable
 
 
-def open_window(tools_module, page="home", first_login=False):
-    """Open the window, or bring it to the front on the page asked for; first_login shows the guide."""
+def open_window(tools_module, page="home"):
+    """Open the window, or bring it to the front on the page asked for (LOGIN_WELCOME: the guide as shown at login)."""
     app = Adw.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     provider = Gtk.CssProvider()
     provider.load_from_data(CSS + home_page.CSS + tiles.CSS + answers.CSS)
@@ -1281,13 +1279,12 @@ def open_window(tools_module, page="home", first_login=False):
     def command_line(a, cl):
         args = cl.get_arguments()[1:]
         want = next((x.split("=", 1)[1] for x in args if x.startswith("--page=")), page)
-        at_login = "--first-login" in args
         win = a.get_active_window()
         if win is None:
             Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
                                                       Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
             win = Window(a, tools_module)
-        win.show(want, at_login)
+        win.show(want)
         return 0
     app.connect("command-line", command_line)
-    return app.run([TOOLS, f"--page={page}"] + (["--first-login"] if first_login else []))
+    return app.run([TOOLS, f"--page={page}"])

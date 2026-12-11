@@ -9273,3 +9273,43 @@ msgid ""
 msgstr ""
 "ძველი ჩანაწერის Boot%s წაშლა არ დასრულდა. Boot%s არის %s-ის ჩანაწერი. "
 "შეამოწმეთ ისინი efibootmgr-ით."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"ახალი ჩანაწერი შეიქმნა, მაგრამ ჩატვირთვის ჩანაწერების წაკითხვა ვერ მოხერხდა. "
+"შეამოწმეთ ისინი efibootmgr-ით."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "EFI დანაყოფი /boot/efi-ზე ვერ მოიძებნა."
+
+msgid "Could not read the EFI partition details."
+msgstr "EFI დანაყოფის დეტალების წაკითხვა ვერ მოხერხდა."
+
+msgid "Could not read the boot entries."
+msgstr "ჩატვირთვის ჩანაწერების წაკითხვა ვერ მოხერხდა."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"ამ სისტემისთვის ჩატვირთვის ჩანაწერი ვერ მოიძებნა. გასაკეთებელი არაფერია."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"ჩატვირთვის ჩანაწერებში ახალი ჩანაწერი არ ჩანს. ძველი ხელუხლებელი დარჩა."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "სისტემა UEFI რეჟიმში არ ჩაიტვირთა. გასაკეთებელი არაფერია."
+
+msgid "Run with sudo."
+msgstr "გაუშვით sudo-ით."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr ""
+"ავტომატური განახლება უკვე მიმდინარეობს. მას თვალყურს ვადევნებთ დასრულებამდე."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "ახალი ჩანაწერი არ შექმნილა. ძველი ხელუხლებელი დარჩა."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr დაყენებული არ არის."

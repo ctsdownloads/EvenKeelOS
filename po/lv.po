@@ -9334,3 +9334,43 @@ msgid ""
 msgstr ""
 "Vecā ieraksta Boot%s noņemšana netika pabeigta. Boot%s ir %s ieraksts. "
 "Pārbaudiet tos ar efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Jauns ieraksts tika izveidots, bet sāknēšanas ierakstus neizdevās nolasīt. "
+"Pārbaudiet tos ar efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Neizdevās atrast EFI nodalījumu vietā /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Neizdevās nolasīt EFI nodalījuma datus."
+
+msgid "Could not read the boot entries."
+msgstr "Neizdevās nolasīt sāknēšanas ierakstus."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Šai sistēmai netika atrasts sāknēšanas ieraksts. Nav ko darīt."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Sāknēšanas ierakstos jauns ieraksts neparādās. Vecais ieraksts tika atstāts "
+"nemainīts."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Sāknēšana nav notikusi UEFI režīmā. Nav ko darīt."
+
+msgid "Run with sudo."
+msgstr "Palaidiet ar sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Automātiskā atjaunināšana jau darbojas. Tai seko, līdz tā beidzas."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr ""
+"Jaunais ieraksts netika izveidots. Vecais ieraksts tika atstāts nemainīts."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr nav instalēts."

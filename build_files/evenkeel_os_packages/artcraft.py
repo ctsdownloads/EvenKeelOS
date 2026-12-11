@@ -43,7 +43,7 @@ def signed_by_artcraft(signature, path):
     return r.returncode == 0 and re.search(rf"^\[GNUPG:\] VALIDSIG .* {FINGERPRINT}$", r.stdout, re.M) is not None
 
 
-def fetch_and_install(app, version, quiet=False):
+def fetch_and_install(app, version, run_steps):
     """Download one release, check ArtCraft's signature, then install it: 'ok', 'unsigned' or 'failed'."""
     title = APPS[app]
     folder = common.CACHE / "artcraft"
@@ -56,7 +56,7 @@ def fetch_and_install(app, version, quiet=False):
                      ["curl", "-fsSL", "--retry", "3", "-o", str(bundle), url]),
                     (_("Downloading its signature"),
                      ["curl", "-fsSL", "--retry", "3", "-o", str(signature), f"{url}.asc"])]
-        if not windows.run_steps(_("Downloading {title} from ArtCraft.").format(title=title), download, quiet=quiet):
+        if not run_steps(_("Downloading {title} from ArtCraft.").format(title=title), download):
             return "failed"
         if not signed_by_artcraft(signature, bundle):
             return "unsigned"
@@ -74,7 +74,7 @@ def fetch_and_install(app, version, quiet=False):
             # ArtCraft's apps ask to run programs outside their sandbox (talking to org.freedesktop.Flatpak)
             (_("Keeping it in its sandbox"),
              ["flatpak", "override", "--user", "--no-talk-name=org.freedesktop.Flatpak", app_id(app)])]
-        if not windows.run_steps(_("Installing {title}.").format(title=title), install, quiet=quiet):
+        if not run_steps(_("Installing {title}.").format(title=title), install):
             return "failed"
     finally:
         bundle.unlink(missing_ok=True)
@@ -92,7 +92,7 @@ def install(app):
         return 1
     if not boxes.room_for(1000):
         return 1
-    result = fetch_and_install(app, version)
+    result = fetch_and_install(app, version, windows.run_steps)
     if result == "unsigned":
         say(_("The {title} download isn't signed by ArtCraft, so it was not installed.").format(title=title), "error")
         return 1
@@ -119,7 +119,7 @@ def update(ours):
         version = latest(app) if app in APPS else ""
         reached = reached and bool(version)
         if version and version_key(version) > version_key(r.get("version") or "0") and \
-                fetch_and_install(app, version, quiet=True) == "ok":
+                fetch_and_install(app, version, windows.run_steps_quietly) == "ok":
             notify(_("{title} is updated to version {version}.").format(title=r["title"], version=version))
     if reached:     # when GitHub couldn't be reached, the next login tries again
         CHECKED.parent.mkdir(parents=True, exist_ok=True)

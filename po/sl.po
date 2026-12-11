@@ -9332,3 +9332,43 @@ msgid ""
 msgstr ""
 "Odstranjevanje starega vnosa Boot%s ni bilo dokončano. Boot%s je vnos %s. "
 "Preverite ju z efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Ustvarjen je bil nov vnos, vendar zagonskih vnosov ni bilo mogoče prebrati. "
+"Preverite jih z efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Particije EFI na /boot/efi ni bilo mogoče najti."
+
+msgid "Could not read the EFI partition details."
+msgstr "Podrobnosti particije EFI ni bilo mogoče prebrati."
+
+msgid "Could not read the boot entries."
+msgstr "Zagonskih vnosov ni bilo mogoče prebrati."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Za ta sistem ni bil najden noben zagonski vnos. Ni ničesar za narediti."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Med zagonskimi vnosi se nov vnos ne prikaže. Stari vnos je ostal "
+"nespremenjen."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Sistem ni bil zagnan v načinu UEFI. Ni ničesar za narediti."
+
+msgid "Run with sudo."
+msgstr "Zaženite s sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Samodejna posodobitev že poteka. Spremlja se, dokler se ne konča."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Novi vnos ni bil ustvarjen. Stari vnos je ostal nespremenjen."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr ni nameščen."

@@ -69,9 +69,9 @@ def opens(link, situation):
         zoom.ZOOM_APP = [app]
         zoom.chrome_command = lambda: situation.chrome
         zoom.ask = lambda *a, **k: asked.append(a) or situation.answer
-        zoom.flathub = types.SimpleNamespace(install=lambda *a, **k: 1)
+        zoom.flathub = types.SimpleNamespace(install_without_summary=lambda *a: 1)
         zoom.launch = ran.append
-        zoom.open_link(link, situation.may_install)
+        (zoom.open_link if situation.may_install else zoom.open_link_without_offer)(link)
         remembered = zoom.CHOICE.read_text() if zoom.CHOICE.exists() else ""
         command = [("ZOOMAPP" if w == str(app) else w) for w in ran[0]] if ran else None
     return command, bool(asked), remembered

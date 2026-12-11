@@ -363,7 +363,8 @@ pack Webcam Control, whose translations `msgfmt` builds), add
 `.github/code-checks/node_modules/.bin` to your `PATH`, commit your changes, and run
 `build_files/run-code-checks.sh`. It refuses to run while anything isn't
 committed, because the checks find files and changed lines through git and would
-miss that work without saying so.
+miss that work without saying so. The tests run in the `C.UTF-8` locale
+whatever your own language is, so they give the same result on any computer.
 
 ## Locked versions
 
@@ -519,7 +520,9 @@ menu names and password prompts) goes through gettext, in one domain,
 `po/evenkeel-os.pot`, including what each Windows program does from
 `windows-replacements.json`. [A GitHub check](../.github/workflows/translations.yml)
 fails a change when that file is out of date, or when `check-translatable.py`
-finds screen text that skips `_()` or `gettext`.
+finds screen text that skips `_()` or `gettext`. In shell, `xgettext` never
+collects a `gettext` that comes right after `{`, `then`, `else` or `do`, so the
+check fails that too; write `printf '%s\n' "$(gettext "...")"` instead.
 
 Each language is one file, `po/<language>.po`, and `po/LINGUAS` lists them (68
 today). The build (`build_files/build.sh`) turns each file into

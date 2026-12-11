@@ -9254,3 +9254,40 @@ msgid ""
 msgstr ""
 "Borttagningen av den gamla posten Boot%s slutfördes inte. Boot%s är posten "
 "%s. Kontrollera dem med efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"En ny post skapades, men startposterna kunde inte läsas. Kontrollera dem med "
+"efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Det gick inte att hitta EFI-partitionen på /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Det gick inte att läsa uppgifterna om EFI-partitionen."
+
+msgid "Could not read the boot entries."
+msgstr "Det gick inte att läsa startposterna."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "Ingen startpost hittades för det här systemet. Inget att göra."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "Ingen ny post syns bland startposterna. Den gamla lämnades orörd."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Inte startat i UEFI-läge. Inget att göra."
+
+msgid "Run with sudo."
+msgstr "Kör med sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "Den automatiska uppdateringen körs redan. Den följs tills den är klar."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "Den nya posten skapades inte. Den gamla lämnades orörd."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr är inte installerat."

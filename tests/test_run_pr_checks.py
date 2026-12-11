@@ -2,13 +2,12 @@ import datetime
 import json
 import runpy
 import sys
-from pathlib import Path
-
-import pytest
 
 import evenkeel_os_ui
+import pytest
+from shell_stand_ins import BUILD_FILES
 
-SCRIPT = Path(__file__).resolve().parent.parent / "build_files" / "run-pr-checks.py"
+SCRIPT = BUILD_FILES / "run-pr-checks.py"
 checks = evenkeel_os_ui.load_program(SCRIPT, "run_pr_checks")
 SHA = "abc123"
 BRANCH = "update-locked-versions"

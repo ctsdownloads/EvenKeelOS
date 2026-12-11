@@ -46,7 +46,7 @@ def test_a_link_that_becomes_the_wrong_web_address_fails_the_check_and_names_the
 
 
 def test_a_situation_that_opens_nothing_fails_the_check_and_names_the_situation(load_check, monkeypatch):
-    monkeypatch.setattr(zoom, "open_link", lambda link, may_install: None)
+    monkeypatch.setattr(zoom, "open_link", lambda link: None)
     with pytest.raises(SystemExit) as stopped:
         load_check()
     assert f"Chrome installed: gave (None, False, ''), want ({CHROME + [PAGE]}, False, '')" in stopped.value.code

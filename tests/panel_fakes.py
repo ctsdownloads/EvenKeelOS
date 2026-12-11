@@ -1,4 +1,5 @@
 """Stand-ins the Wheelhouse tests share: GTK 4 and libadwaita that note every call, and saved networks."""
+import contextlib
 import enum
 import sys
 import types
@@ -64,6 +65,21 @@ class Toolkit(types.ModuleType):
         made = WidgetKind(name, (Widget,), {})
         setattr(self, name, made)
         return made
+
+
+@contextlib.contextmanager
+def fresh_modules(names):
+    """Import these modules afresh inside the block; afterwards put back the ones that were loaded before."""
+    before = {name: sys.modules.get(name) for name in names}
+    for name in names:
+        sys.modules.pop(name, None)
+    try:
+        yield
+    finally:
+        for name in names:
+            sys.modules.pop(name, None)
+            if before[name] is not None:
+                sys.modules[name] = before[name]
 
 
 def install_toolkit(monkeypatch):

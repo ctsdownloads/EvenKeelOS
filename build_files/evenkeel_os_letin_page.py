@@ -6,7 +6,8 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gtk  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
-from evenkeel_os_ui import _, N_, grown, icon_button  # noqa: E402
+from evenkeel_os_tiles import icon_button  # noqa: E402
+from evenkeel_os_ui import _, N_, grown  # noqa: E402
 
 KEYS = {net.HOME: "home", net.WORK: "work", net.PUBLIC: "public"}
 LINE = N_("On top of what the place itself lets in. Each change asks for your password.")

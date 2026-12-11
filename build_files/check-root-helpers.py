@@ -116,14 +116,15 @@ with tempfile.TemporaryDirectory() as d:
     src = Path(d, "src")
     src.mkdir()
 
-    def add(name, text=None, link=None, fifo=False):
+    def write(text):
+        return lambda f: f.write_text(text)
+
+    def link_to(target):
+        return lambda f: f.symlink_to(target)
+
+    def add(name, make):
         f = src / name
-        if link:
-            f.symlink_to(link)
-        elif fifo:
-            os.mkfifo(f)
-        else:
-            f.write_text(text)
+        make(f)
         try:
             hw.add("test-pkg", [str(f)])
             return True
@@ -133,37 +134,36 @@ with tempfile.TemporaryDirectory() as d:
             f.unlink()
 
     must_refuse = {
-        "a shortcut to a private file": ("link.rules", None, "/etc/shadow", False),
-        "a shortcut to a rule file": ("link2.rules", None, "/usr/lib/udev/rules.d/50-udev-default.rules", False),
-        "a pipe instead of a file": ("pipe.rules", None, None, True),
-        "a name that isn't a rule file": ("evil.sh", 'SUBSYSTEM=="usb", MODE="0666"\n', None, False),
-        "a rule that runs a program": ("run.rules", 'SUBSYSTEM=="usb", RUN+="/bin/sh -c id"\n', None, False),
-        "a program split over lines": ("run2.rules", 'SUBSYSTEM=="usb", \\\nRUN+="/x"\n', None, False),
-        "a disk opened to everyone": ("disk.rules", 'KERNEL=="sd*", MODE="0666"\n', None, False),
-        "a disk given to a group": ("disk2.rules", 'SUBSYSTEM=="block", GROUP="users"\n', None, False),
-        "a disk handed to the logged-in user": ("disk3.rules", 'SUBSYSTEM=="block", TAG+="uaccess"\n', None, False),
-        "storage hidden among USB": ("disk4.rules", 'SUBSYSTEM=="usb|block", MODE="0666"\n', None, False),
-        "every device at once": ("all.rules", 'MODE="0666"\n', None, False),
-        "an owner change with no device kind": ("own.rules", 'KERNEL=="nvme0n1", OWNER="nobody"\n', None, False),
-        "a guard for a disallowed kind": ("guard.rules", 'SUBSYSTEM!="block", GOTO="end"\nMODE="0666"\nLABEL="end"\n',
-                                          None, False),
-        "every USB disk, matched by its USB parent": ("usbdisk.rules", 'SUBSYSTEMS=="usb", MODE="0666"\n', None, False),
-        "any device with a given product name": ("prod.rules", 'ATTRS{product}=="*Flash*", MODE="0666"\n', None, False),
-        "the disk-mapper control": ("dm.rules", 'SUBSYSTEM=="misc", KERNEL=="device-mapper", MODE="0666"\n', None,
-                                    False),
-        "every keyboard, read raw": ("keys.rules", 'SUBSYSTEM=="hidraw", TAG+="uaccess"\n', None, False),
-        "every keyboard and mouse": ("input.rules", 'SUBSYSTEM=="input", MODE="0666"\n', None, False),
-        "every input device, by name": ("event.rules", 'KERNEL=="event*", GROUP="users", MODE="0660"\n', None, False),
-        "every USB device behind a guard": ("allusb.rules", 'SUBSYSTEM!="usb", GOTO="e"\nMODE="0666"\nLABEL="e"\n',
-                                            None, False),
-        "a flag that isn't tied to one maker": ("flag.rules", 'SUBSYSTEM=="hidraw", ENV{k}="1"\n'
-                                                'ENV{k}=="1", TAG+="uaccess"\n', None, False),
-        "every misc device": ("misc.rules", 'SUBSYSTEM=="misc", TAG+="uaccess"\n', None, False),
-        "access after the guard ends": ("guard2.rules", 'SUBSYSTEM!="usb", GOTO="end"\nLABEL="end"\n'
-                                        'KERNEL=="sd*", MODE="0666"\n', None, False),
+        "a shortcut to a private file": ("link.rules", link_to("/etc/shadow")),
+        "a shortcut to a rule file": ("link2.rules", link_to("/usr/lib/udev/rules.d/50-udev-default.rules")),
+        "a pipe instead of a file": ("pipe.rules", os.mkfifo),
+        "a name that isn't a rule file": ("evil.sh", write('SUBSYSTEM=="usb", MODE="0666"\n')),
+        "a rule that runs a program": ("run.rules", write('SUBSYSTEM=="usb", RUN+="/bin/sh -c id"\n')),
+        "a program split over lines": ("run2.rules", write('SUBSYSTEM=="usb", \\\nRUN+="/x"\n')),
+        "a disk opened to everyone": ("disk.rules", write('KERNEL=="sd*", MODE="0666"\n')),
+        "a disk given to a group": ("disk2.rules", write('SUBSYSTEM=="block", GROUP="users"\n')),
+        "a disk handed to the logged-in user": ("disk3.rules", write('SUBSYSTEM=="block", TAG+="uaccess"\n')),
+        "storage hidden among USB": ("disk4.rules", write('SUBSYSTEM=="usb|block", MODE="0666"\n')),
+        "every device at once": ("all.rules", write('MODE="0666"\n')),
+        "an owner change with no device kind": ("own.rules", write('KERNEL=="nvme0n1", OWNER="nobody"\n')),
+        "a guard for a disallowed kind": ("guard.rules",
+                                          write('SUBSYSTEM!="block", GOTO="end"\nMODE="0666"\nLABEL="end"\n')),
+        "every USB disk, matched by its USB parent": ("usbdisk.rules", write('SUBSYSTEMS=="usb", MODE="0666"\n')),
+        "any device with a given product name": ("prod.rules", write('ATTRS{product}=="*Flash*", MODE="0666"\n')),
+        "the disk-mapper control": ("dm.rules", write('SUBSYSTEM=="misc", KERNEL=="device-mapper", MODE="0666"\n')),
+        "every keyboard, read raw": ("keys.rules", write('SUBSYSTEM=="hidraw", TAG+="uaccess"\n')),
+        "every keyboard and mouse": ("input.rules", write('SUBSYSTEM=="input", MODE="0666"\n')),
+        "every input device, by name": ("event.rules", write('KERNEL=="event*", GROUP="users", MODE="0660"\n')),
+        "every USB device behind a guard": ("allusb.rules",
+                                            write('SUBSYSTEM!="usb", GOTO="e"\nMODE="0666"\nLABEL="e"\n')),
+        "a flag that isn't tied to one maker": ("flag.rules", write('SUBSYSTEM=="hidraw", ENV{k}="1"\n'
+                                                      'ENV{k}=="1", TAG+="uaccess"\n')),
+        "every misc device": ("misc.rules", write('SUBSYSTEM=="misc", TAG+="uaccess"\n')),
+        "access after the guard ends": ("guard2.rules", write('SUBSYSTEM!="usb", GOTO="end"\nLABEL="end"\n'
+                                              'KERNEL=="sd*", MODE="0666"\n')),
     }
-    for why, (name, text, link, fifo) in must_refuse.items():
-        if add(name, text, link, fifo):
+    for why, (name, make) in must_refuse.items():
+        if add(name, make):
             problems.append(f"the hardware-rules helper added {why}")
     must_take = {
         "a USB device for its users": ('SUBSYSTEM=="usb", ATTR{idVendor}=="1234", MODE="0666"\n'),
@@ -181,7 +181,7 @@ with tempfile.TemporaryDirectory() as d:
         "a match-only rule": ('SUBSYSTEM=="usb", ATTR{idVendor}=="1234", ENV{ID_TEST}="1"\n'),
     }
     for i, (why, text) in enumerate(must_take.items()):
-        if not add(f"ok{i}.rules", text):
+        if not add(f"ok{i}.rules", write(text)):
             problems.append(f"the hardware-rules helper refused {why}")
     if any(p.is_symlink() for p in hw.RULES.glob("*")) or not all(
             p.read_text().startswith("# evenkeel-os-package: test-pkg\n") for p in hw.RULES.glob("*.rules")):

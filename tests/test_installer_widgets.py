@@ -27,13 +27,13 @@ def test_clicking_a_line_picks_it_and_says_which(picks):
 
 
 def test_lines_show_their_title_and_subtitle_with_markup_escaped(picks):
-    picks.show_lines([("Fish & Chips", "<b>one</b>", False), ("Plain", "", False)])
+    picks.show_lines_at_chosen([("Fish & Chips", "<b>one</b>", False), ("Plain", "", False)])
     assert row_titles(picks) == ["Fish &amp; Chips", "Plain"]
     assert [row.told("set_subtitle") for row, _mark in picks.rows] == [[("&lt;b&gt;one&lt;/b&gt;",)], [("",)]]
 
 
 def test_the_chosen_line_gets_a_mark_and_the_chosen_style(picks):
-    picks.show_lines([("A", "", False), ("B", "", True)])
+    picks.show_lines_at_chosen([("A", "", False), ("B", "", True)])
     (first, first_mark), (second, second_mark) = picks.rows
     assert (first_mark.told("set_visible"), second_mark.told("set_visible")) == ([(False,)], [(True,)])
     assert (first.told("remove_css_class"), first.told("add_css_class")) == ([("chosen",)], [])
@@ -41,31 +41,31 @@ def test_the_chosen_line_gets_a_mark_and_the_chosen_style(picks):
 
 
 def test_the_same_titles_are_updated_in_place_and_new_titles_start_over(picks):
-    picks.show_lines([("A", "x", False), ("B", "y", False)])
+    picks.show_lines_at_chosen([("A", "x", False), ("B", "y", False)])
     kept = picks.rows[:]
-    picks.show_lines([("A", "x2", True), ("B", "y2", False)])
+    picks.show_lines_at_chosen([("A", "x2", True), ("B", "y2", False)])
     assert picks.rows == kept
     assert kept[0][0].told("set_subtitle")[-1] == ("x2",)
-    picks.show_lines([("C", "", False)])
+    picks.show_lines_at_chosen([("C", "", False)])
     assert picks.box.told("remove_all") == [(), ()]
     assert row_titles(picks) == ["C"]
 
 
 def test_a_new_list_scrolls_to_the_first_chosen_line(picks, installer):
-    picks.show_lines([("A", "", False), ("B", "", True), ("C", "", True)])
+    picks.show_lines_at_chosen([("A", "", False), ("B", "", True), ("C", "", True)])
     (scroll, args), = installer.scheduled
     assert (scroll, args) == (picks._scroll_to, (picks.rows[1][0],))
 
 
 def test_a_list_with_nothing_chosen_does_not_scroll(picks, installer):
-    picks.show_lines([("A", "", False)])
+    picks.show_lines_at_chosen([("A", "", False)])
     assert installer.scheduled == []
 
 
 def test_a_list_that_stays_put_remembers_where_it_was_and_what_was_picked(picks, installer):
     picks.adjustment.value = 120
     picks.select(1)
-    picks.show_lines([("A", "", False), ("B", "", True)], to_chosen=False)
+    picks.show_lines_in_place([("A", "", False), ("B", "", True)])
     assert installer.scheduled == [(picks._keep, (120, 1))]
     assert picks.picked is None
 
@@ -198,7 +198,7 @@ def test_focus_goes_to_the_first_box(pair):
 
 def test_changing_the_language_retitles_the_boxes(pair, installer):
     words = {"Disk password": "Mot de passe", "{password}, again": "{password}, encore"}
-    installer.i18n._now.gettext = words.get
+    installer.i18n.IN_USE.words.gettext = words.get
     pair.refresh()
     assert pair.first.told("set_title")[-1] == ("Mot de passe",)
     assert pair.second.told("set_title")[-1] == ("Mot de passe, encore",)

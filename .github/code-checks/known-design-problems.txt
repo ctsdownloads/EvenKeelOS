@@ -1,43 +1,17 @@
-big-class | build_files/evenkeel_os_panel.py | Window | 1018
+big-class | build_files/evenkeel_os_panel.py | Window | 1015
 big-file | build_files/build.sh | lines of code | 657
 big-file | build_files/check-health.py | lines of code | 643
 big-file | build_files/evenkeel-os-tools | lines of code | 1206
-big-file | build_files/evenkeel_os_health.py | lines of code | 696
-big-file | build_files/evenkeel_os_panel.py | lines of code | 1171
+big-file | build_files/evenkeel_os_health.py | lines of code | 694
+big-file | build_files/evenkeel_os_panel.py | lines of code | 1169
 dialog-option | build_files/evenkeel-os-tools | --timeout
-flag-argument | build_files/check-health.py | driver(builtin)
-flag-argument | build_files/check-root-helpers.py | add(fifo)
-flag-argument | build_files/evenkeel-os-tools | setup_checklist(first_login)
-flag-argument | build_files/evenkeel-os-vpn | note_added(keep)
-flag-argument | build_files/evenkeel-os-vpn | requested(booted)
-flag-argument | build_files/evenkeel_os_health.py | compare(note)
-flag-argument | build_files/evenkeel_os_packages/artcraft.py | fetch_and_install(quiet)
-flag-argument | build_files/evenkeel_os_packages/boxes.py | ensure_helpers(quiet)
-flag-argument | build_files/evenkeel_os_packages/boxes.py | repair(confirm)
-flag-argument | build_files/evenkeel_os_packages/boxes.py | repair_command(only_broken)
-flag-argument | build_files/evenkeel_os_packages/boxes.py | setup_box(again)
-flag-argument | build_files/evenkeel_os_packages/cli.py | take_lock(quiet)
-flag-argument | build_files/evenkeel_os_packages/flathub.py | install(announce)
-flag-argument | build_files/evenkeel_os_packages/targets.py | box_install(quiet)
-flag-argument | build_files/evenkeel_os_packages/targets.py | install_system(update)
-flag-argument | build_files/evenkeel_os_packages/windows.py | run_steps(quiet)
-flag-argument | build_files/evenkeel_os_packages/zoom.py | open_page(may_install)
-flag-argument | build_files/evenkeel_os_panel.py | open_guide(at_login)
-flag-argument | build_files/evenkeel_os_panel.py | open_window(first_login)
-flag-argument | build_files/evenkeel_os_ui.py | date_text(with_time)
-flag-argument | build_files/evenkeel_os_ui.py | progress(cancel)
-flag-argument | build_files/evenkeel_os_ui.py | progress(pulsate)
-flag-argument | iso/src/evenkeel-os-install-engine | run_logged(check)
-flag-argument | iso/src/evenkeel-os-installer/widgets.py | show_lines(to_chosen)
 python-in-shell | boot_test/run-rollback-tests.sh | lines of Python | 6
 python-in-shell | build_files/build.sh | lines of Python | 31
 python-in-shell | build_files/evenkeel-os-codecs-lib.sh | lines of Python | 1
 python-in-shell | build_files/initramfs.sh | lines of Python | 13
 python-in-shell | build_files/install-app-translations.sh | lines of Python | 1
-python-in-shell | iso/src/build.sh | lines of Python | 25
+python-in-shell | iso/src/build.sh | lines of Python | 24
 reaches-into-tools | build_files/evenkeel_os_panel.py | DISK_UNLOCK_ON
-reaches-into-tools | build_files/evenkeel_os_panel.py | GUIDE_HIDDEN
-reaches-into-tools | build_files/evenkeel_os_panel.py | GUIDE_HIDDEN
 reaches-into-tools | build_files/evenkeel_os_panel.py | paused_until
 reaches-into-tools | build_files/evenkeel_os_panel.py | updates_on
 reaches-into-tools | build_files/evenkeel_os_panel.py | when
@@ -74,32 +48,19 @@ repeated-text | {path} already exists and belongs to something else. | in severa
 repeated-text | {title} is updated to version {version}. | in several programs
 switched-off-warning | boot_test/boot-check | shellcheck disable=SC2329
 switched-off-warning | boot_test/boot-check-root | shellcheck disable=SC2329
-switched-off-warning | boot_test/check-lib.sh | shellcheck disable=SC2034
 switched-off-warning | boot_test/run-rollback-tests.sh | shellcheck disable=SC2016
-switched-off-warning | build_files/build.sh | shellcheck disable=SC2016
-switched-off-warning | build_files/check-appearance.py | noqa: BLE001
 switched-off-warning | build_files/check-rules.py | noqa
-switched-off-warning | build_files/check-vpns.py | noqa: BLE001
 switched-off-warning | build_files/evenkeel-os-box-run | shellcheck disable=SC2016
 switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
-switched-off-warning | build_files/evenkeel-os-tools-admin | noqa: C901, PLR0912
 switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001
 switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001
-switched-off-warning | build_files/evenkeel_os_packages/cli.py | noqa: PLR0911
-switched-off-warning | build_files/evenkeel_os_packages/cli.py | noqa: SIM115
-switched-off-warning | build_files/evenkeel_os_packages/windows.py | noqa: PLW0603
-switched-off-warning | build_files/evenkeel_os_packages/windows.py | noqa: PLW0603
 switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: BLE001
-switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: PLC0415
-switched-off-warning | build_files/evenkeel_os_ui.py | noqa: PLC0415
 switched-off-warning | build_files/greenboot/evenkeel-os-boot-menu-repair | shellcheck disable=SC2016
 switched-off-warning | iso/src/evenkeel-os-install-engine | noqa: BLE001
-switched-off-warning | iso/src/evenkeel-os-installer/finish_screens.py | noqa: ERA001
-switched-off-warning | iso/src/evenkeel-os-installer/i18n.py | noqa: PLW0603
 switched-off-warning | iso/src/evenkeel-os-live-welcome | noqa: BLE001
 switched-off-warning | iso/verify-image.sh | shellcheck disable=SC2016
 switched-off-warning | tests/test_check_design.py | noqa
@@ -111,4 +72,3 @@ switched-off-warning | tests/test_check_design.py | noqa: C901
 switched-off-warning | tests/test_check_design.py | noqa: C901
 switched-off-warning | tests/test_check_design.py | shellcheck disable=SC2016
 switched-off-warning | tests/test_check_design.py | shellcheck disable=SC2016
-switched-off-warning | tests/test_tools.py | noqa: PLC0415

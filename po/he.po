@@ -8953,3 +8953,40 @@ msgid ""
 msgstr ""
 "הסרת הרשומה הישנה Boot%s לא הסתיימה. Boot%s היא הרשומה של %s. יש לבדוק אותן "
 "באמצעות efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"נוצרה רשומה חדשה, אך לא ניתן היה לקרוא את רשומות האתחול. יש לבדוק אותן "
+"באמצעות efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "לא ניתן היה למצוא את מחיצת EFI ב-/boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "לא ניתן היה לקרוא את פרטי מחיצת EFI."
+
+msgid "Could not read the boot entries."
+msgstr "לא ניתן היה לקרוא את רשומות האתחול."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr "לא נמצאה רשומת אתחול עבור מערכת זו. אין מה לעשות."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr "לא מופיעה רשומה חדשה ברשומות האתחול. הרשומה הישנה לא שונתה."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "האתחול לא בוצע במצב UEFI. אין מה לעשות."
+
+msgid "Run with sudo."
+msgstr "יש להפעיל עם sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "העדכון האוטומטי כבר פועל. הוא נלווה עד שיסתיים."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr "הרשומה החדשה לא נוצרה. הרשומה הישנה לא שונתה."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr אינו מותקן."

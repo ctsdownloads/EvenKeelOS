@@ -6,11 +6,17 @@ from evenkeel_os_ui import N_
 
 STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "evenkeel-os"
 SETUP_DONE = STATE / "setup-done"       # the setup checklist got to its end, so Home stops offering it
+GUIDE_HIDDEN = STATE / "guide-hidden"     # "Don't show this again" ticked in New to EvenKeelOS?
+
+
+def remember(path, text=""):
+    """Save a mark or note for this user in the state folder, making the folder the first time."""
+    STATE.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
 
 
 def setup_done():
-    STATE.mkdir(parents=True, exist_ok=True)
-    SETUP_DONE.touch()
+    remember(SETUP_DONE)
 
 JOBS = {
     "firmware": (N_("Update firmware"), N_("Updates for the computer's own parts, like the BIOS")),

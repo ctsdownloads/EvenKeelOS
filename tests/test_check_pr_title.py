@@ -1,12 +1,12 @@
 import os
 import shutil
 import subprocess
-from pathlib import Path
 
 import pytest
+from shell_stand_ins import BUILD_FILES
 
 REAL = (subprocess.run, subprocess.Popen)  # taken before any test: conftest replaces both while a test runs
-SCRIPT = Path(__file__).resolve().parent.parent / "build_files" / "check-pr-title.sh"
+SCRIPT = BUILD_FILES / "check-pr-title.sh"
 LOCAL = {k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"}  # as on a computer, even on GitHub
 REFUSED = 1
 

@@ -72,15 +72,15 @@ battery=""; auto_running || battery=$("$HELPER" low-battery)
 if ! command -v zenity >/dev/null 2>&1 || [ -z "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then
   [ -n "$battery" ] && printf '%s\n' "$(printf "$(gettext "The battery is at %s%%. Plug the computer in: if it runs out during the update, the update is lost.")" "$battery")"
   gettext "Updating the system, apps and containers. This can take a while."; echo
-  auto_running && { gettext "The automatic update is already running. Following it until it is done."; echo; }
+  auto_running && printf '%s\n' "$(gettext "The automatic update is already running. Following it until it is done.")"
   run_update "$start"; rc=$?
   failed=$(failed_parts "$start")
   if [ "$rc" -ne 0 ] && [ -n "$failed" ]; then printf '%s\n' "$(printf "$(gettext "Updated, except: %s")" "$failed")"
   elif [ "$rc" -ne 0 ]; then
     # Translators: %s is a systemd service name
     printf '%s\n' "$(printf "$(gettext "The update did not finish. Details: journalctl -u %s")" "$SERVICE")"; exit 1
-  else gettext "Done."; echo; fi
-  staged && { gettext "A new system is ready. Restart to use it."; echo; }
+  else printf '%s\n' "$(gettext "Done.")"; fi
+  staged && printf '%s\n' "$(gettext "A new system is ready. Restart to use it.")"
   exit 0
 fi
 

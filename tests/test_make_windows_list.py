@@ -1,9 +1,10 @@
 """Matching a Windows program to the same program's Linux app (build_files/make-windows-list.py)."""
 import importlib.util
-from pathlib import Path
+
+from shell_stand_ins import BUILD_FILES
 
 SPEC = importlib.util.spec_from_file_location(
-    "make_windows_list", Path(__file__).resolve().parent.parent / "build_files" / "make-windows-list.py")
+    "make_windows_list", BUILD_FILES / "make-windows-list.py")
 make_windows_list = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(make_windows_list)
 

@@ -21,7 +21,7 @@ def install(kind, name, title):
             return 1
     elif not boxes.room_for(1000):
         return 1
-    boxes.ensure_helpers(kind)
+    boxes.ensure_helpers(kind, windows.run_steps)
     if not windows.run_steps(_("Installing {title} in the {label}.").format(title=title, label=label),
                              boxes.install_steps(kind, title, name)):
         windows.failed(_("Installing {title}").format(title=title))

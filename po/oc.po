@@ -9390,3 +9390,46 @@ msgid ""
 msgstr ""
 "La supression de l’entrada anciana Boot%s s’es pas acabada. Boot%s es "
 "l’entrada de %s. Contrarolatz-las amb efibootmgr."
+
+msgid ""
+"A new entry was made, but the boot entries could not be read. Check them "
+"with efibootmgr."
+msgstr ""
+"Una entrada novèla es estada creada, mas las entradas d’aviada an pas pogut "
+"èsser legidas. Contrarolatz-las amb efibootmgr."
+
+msgid "Could not find the EFI partition at /boot/efi."
+msgstr "Impossible de trobar la particion EFI dins /boot/efi."
+
+msgid "Could not read the EFI partition details."
+msgstr "Impossible de legir los detalhs de la particion EFI."
+
+msgid "Could not read the boot entries."
+msgstr "Impossible de legir las entradas d’aviada."
+
+msgid "No boot entry for this system was found. Nothing to do."
+msgstr ""
+"Cap d’entrada d’aviada es pas estada trobada per aqueste sistèma. I a pas "
+"res a far."
+
+msgid "No new entry shows in the boot entries. The old one was left alone."
+msgstr ""
+"Cap d’entrada novèla apareis pas dins las entradas d’aviada. L’anciana es "
+"estada daissada talaquala."
+
+msgid "Not booted in UEFI mode. Nothing to do."
+msgstr "Pas aviat en mòde UEFI. I a pas res a far."
+
+msgid "Run with sudo."
+msgstr "Executatz amb sudo."
+
+msgid "The automatic update is already running. Following it until it is done."
+msgstr "La mesa a jorn automatica ja es en cors. Es seguida fins a la fin."
+
+msgid "The new entry was not created. The old one was left alone."
+msgstr ""
+"L’entrada novèla es pas estada creada. L’anciana es estada daissada "
+"talaquala."
+
+msgid "efibootmgr is not installed."
+msgstr "efibootmgr es pas installat."
