@@ -41,8 +41,11 @@ class Window:
     def activate_tool(self, tool):
         self.calls.append(("activate_tool", tool.title))
 
-    def on_home_button(self, action):
-        self.calls.append(("on_home_button", action))
+    def run_tool(self, title, argv):
+        self.calls.append(("run_tool", title, argv))
+
+    def toast(self, text):
+        self.calls.append(("toast", text))
 
 
 def built(home):
@@ -208,11 +211,34 @@ def test_the_cards_with_fixed_words_have_them(home):
     assert made.look_card[1].told("set_label") == [("Layout, dark style, wallpaper and text size",)]
 
 
-def test_the_heros_button_asks_the_window_to_do_what_is_shown(home):
+@pytest.mark.parametrize(("action", "opens"), [
+    ("boot-space", ("run_tool", "Startup partition", ["/usr/bin/evenkeel-os-tools", "boot-space"])),
+    ("updates", ("run_tool", "Automatic updates", ["/usr/bin/evenkeel-os-tools", "updates"]))])
+def test_the_heros_button_opens_the_tool_home_is_showing(home, action, opens):
+    made, _page = built(home)
+    made.action = action
+    clicked(made.button)
+    assert made.window.calls == [opens]
+
+
+def test_the_heros_button_otherwise_starts_system_update(home):
+    made, _page = built(home)
+    made.window.tools.insert(0, types.SimpleNamespace(title="System Update", command="evenkeel-os-update"))
+    made.action = "update"
+    clicked(made.button)
+    assert made.window.calls == [("activate_tool", "System Update")]
+
+
+@pytest.mark.parametrize("works", [True, False])
+def test_restart_now_on_home_restarts_the_way_the_top_bar_does_or_says_it_didnt(home, monkeypatch, works):
+    restarted = []
+    monkeypatch.setattr(home.boot_page, "restart_now", lambda: restarted.append(True) or works)
     made, _page = built(home)
     made.action = "restart"
     clicked(made.button)
-    assert made.window.calls == [("on_home_button", "restart")]
+    assert restarted == [True]
+    assert made.window.calls == ([] if works else [
+        ("toast", "The restart didn't start. Use the menu at the top right.")])
 
 
 def test_narrow_windows_stack_the_chips_then_drop_the_dial_and_both_hide_the_brands_name(home):

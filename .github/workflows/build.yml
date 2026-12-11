@@ -148,12 +148,11 @@ jobs:
         with:
           cosign-release: 'v3.1.2'
 
-      # Nothing is built on Fedora's image unless it carries Fedora's signature (the key Universal Blue checks too).
+      # Nothing is built on the base image unless it carries its makers' signature (the key Universal Blue checks too).
       - name: Check Fedora's signature on the base image
-        env:
-          FEDORA_KEY: https://gitlab.com/fedora/ostree/ci-test/-/raw/main/quay.io-fedora-ostree-desktops.pub?ref_type=heads
         run: |
-          build_files/verify-signed-image "$(sed -n 's/^ARG BASE_IMAGE=//p' Containerfile)" "$FEDORA_KEY" BASE_IMAGE
+          build_files/verify-signed-image "$(sed -n 's/^ARG BASE_IMAGE=//p' Containerfile)" \
+            quay.io-fedora-ostree-desktops.pub BASE_IMAGE
 
       # The live USB build's check, run early; only a warning, so a newer build can replace an unsigned image.
       - name: Check the published image's signature
@@ -221,6 +220,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Every tag but the one computers update from; that one moves only once the image is signed.
       - name: Push To GHCR
         if: env.PUBLISH == 'true'
         id: push-image
@@ -229,7 +229,9 @@ jobs:
         run: |
           set -euox pipefail
           for tag in ${ALIAS_TAGS}; do
-            podman push --digestfile=/tmp/digestfile "${IMAGE_NAME}:${tag}" "${IMAGE_REGISTRY}/${IMAGE_NAME}:${tag}"
+            if [ "$tag" != "$DEFAULT_TAG" ]; then
+              podman push --digestfile=/tmp/digestfile "${IMAGE_NAME}:${tag}" "${IMAGE_REGISTRY}/${IMAGE_NAME}:${tag}"
+            fi
           done
           echo "digest=$(< /tmp/digestfile)" >> "$GITHUB_OUTPUT"
 
@@ -239,9 +241,30 @@ jobs:
           COSIGN_PRIVATE_KEY: ${{ secrets.SIGNING_SECRET }}
           DIGEST: ${{ steps.push-image.outputs.digest }}
         run: |
-          # old bundle format: rpm-ostree can't read the new one (container-libs#388, rpm-ostree#5509)
-          cosign sign -y --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY \
-            "${IMAGE_REGISTRY}/${IMAGE_NAME}@${DIGEST}"
+          for attempt in 1 2 3 4 5; do     # Sigstore's public log sometimes fails for a moment: a minute apart
+            # old bundle format: rpm-ostree can't read the new one (container-libs#388, rpm-ostree#5509)
+            cosign sign -y --new-bundle-format=false --use-signing-config=false --key env://COSIGN_PRIVATE_KEY \
+              "${IMAGE_REGISTRY}/${IMAGE_NAME}@${DIGEST}" && exit 0
+            if [ "$attempt" -lt 5 ]; then
+              echo "::warning::Signing failed (attempt $attempt of 5); trying again in a minute"
+              sleep 60
+            fi
+          done
+          echo "::error::Signing failed 5 times; computers stay on the last signed image"
+          exit 1
+
+      # Runs only after signing worked; copies the signed image's own manifest, so the tag is that exact image.
+      - name: Point the update tag at the signed image
+        if: env.PUBLISH == 'true'
+        env:
+          DIGEST: ${{ steps.push-image.outputs.digest }}
+        run: |
+          set -euox pipefail
+          skopeo copy --retry-times 3 --preserve-digests "docker://${IMAGE_REGISTRY}/${IMAGE_NAME}@${DIGEST}" \
+            "docker://${IMAGE_REGISTRY}/${IMAGE_NAME}:${DEFAULT_TAG}"
+          now=$(skopeo inspect --retry-times 3 --format '{{.Digest}}' \
+            "docker://${IMAGE_REGISTRY}/${IMAGE_NAME}:${DEFAULT_TAG}")
+          [ "$now" = "$DIGEST" ] || { echo "::error::The ${DEFAULT_TAG} tag isn't the signed image"; exit 1; }
 
   # A failed main or daily build opens an issue assigned to the owner; the next good build closes it.
   alert:

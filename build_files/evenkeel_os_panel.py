@@ -1,55 +1,37 @@
 """The EvenKeelOS Wheelhouse window: every EvenKeelOS tool, on pages in one window."""
-import os
-import shutil
-import subprocess
 import threading
-from dataclasses import dataclass
-from pathlib import Path
 
-import gi
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
-import evenkeel_os_answers as answers  # noqa: E402
-import evenkeel_os_boot_page as boot_page  # noqa: E402
-import evenkeel_os_bootopts as bootopts  # noqa: E402
-import evenkeel_os_bootspace as bootspace  # noqa: E402
-import evenkeel_os_guide as guide  # noqa: E402
-import evenkeel_os_guide_page as guide_page  # noqa: E402
-import evenkeel_os_health as health  # noqa: E402
-import evenkeel_os_home as home_page  # noqa: E402
-import evenkeel_os_jobs as jobs  # noqa: E402
-import evenkeel_os_letin as letin  # noqa: E402
-import evenkeel_os_letin_page as letin_page  # noqa: E402
-import evenkeel_os_network as net  # noqa: E402
-import evenkeel_os_network_page as network_page  # noqa: E402
-import evenkeel_os_panel_words as panel_words  # noqa: E402
-import evenkeel_os_sharing as sharing  # noqa: E402
-import evenkeel_os_sharing_page as sharing_page  # noqa: E402
-import evenkeel_os_tiles as tiles  # noqa: E402
-import evenkeel_os_webcam as webcam  # noqa: E402
-import evenkeel_os_webcam_page as webcam_page  # noqa: E402
-import evenkeel_os_yours as yours  # noqa: E402
-from evenkeel_os_dialogs import Dialogs, open_file  # noqa: E402
-from evenkeel_os_ui import N_, NC_, _, grown, human, pgettext  # noqa: E402
-from evenkeel_os_packages import zoom  # noqa: E402
-from evenkeel_os_paths import ADMIN_PROGRAM, LAYOUT_PROGRAM, PACKAGES_PROGRAM, TOOLS_PROGRAM  # noqa: E402
+from evenkeel_os_gtk import Adw, Gdk, Gio, GLib, Gtk
+import evenkeel_os_answers as answers
+import evenkeel_os_apps_page as apps_page
+import evenkeel_os_guide as guide
+import evenkeel_os_guide_page as guide_page
+import evenkeel_os_help_page as help_page
+import evenkeel_os_home as home_page
+import evenkeel_os_look_page as look_page
+import evenkeel_os_network_page as network_page
+import evenkeel_os_panel_words as panel_words
+import evenkeel_os_sharing_page as sharing_page
+import evenkeel_os_window_state as state_reader
+import evenkeel_os_tiles as tiles
+import evenkeel_os_window_cards as tool_cards
+import evenkeel_os_window_top as top_bar
+import evenkeel_os_updates_page as updates_page
+import evenkeel_os_webcam_page as webcam_page
+import evenkeel_os_yours as yours
+from evenkeel_os_dialogs import Dialogs
+from evenkeel_os_window_tools import TABS, page_names, tool_list, tr
+from evenkeel_os_ui import _, grown
+from evenkeel_os_paths import ADMIN_PROGRAM, CODECS_PROGRAM, PACKAGES_PROGRAM, TOOLS_PROGRAM
 
 APP_ID = "io.github.ctsdownloads.evenkeel-os.Tools"
 LOGIN_WELCOME = "login-welcome"     # the guide's welcome page as shown at login, with "Don't show this again"
 ADMIN = ["pkexec", ADMIN_PROGRAM]
 # Their windows show here.
-OURS = (TOOLS_PROGRAM, PACKAGES_PROGRAM, "/usr/bin/evenkeel-os-update", "/usr/bin/evenkeel-os-codecs")
-PACKAGE_TYPES = (".rpm", ".deb")
+OURS = (TOOLS_PROGRAM, PACKAGES_PROGRAM, "/usr/bin/evenkeel-os-update", CODECS_PROGRAM)
 WINDOW_WIDTH = 1040
 WINDOW_HEIGHT = 760
 SMALLEST = 360                      # the narrowest and shortest the window goes
-DISK_SIDE_WIDTH = 300               # Unlock disk automatically, beside the wider disk card
-BOTH_WAYS = GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE
-CARD_LOOKS = ("small", "navy")      # the looks with a style of their own
-WIDE_COLUMNS = 4                    # cards in a row on Apps, and of small cards anywhere
-LAYOUT_PICTURE = "/usr/share/evenkeel-os/layout-{}.png"      # a screenshot of each desktop layout
-WINDOWS_TYPES = (".exe", ".msi")
 CSS = b"""
 .ek-layout { border-radius: 18px; padding: 16px; }
 .ek-layout:checked { box-shadow: inset 0 0 0 2px #12355b; background: none; }
@@ -63,39 +45,6 @@ CSS = b"""
 .ek-top.ek-search { padding-top: 10px; padding-bottom: 10px; }
 .ek-tabs { padding: 4px 12px 10px; }
 """
-
-TAB = "Wheelhouse tab"        # the translators' context for the tab names (NC_ needs it written out to find it)
-# The tabs: name, icon, and the parts of the window shown on each, in order (the tools' page names).
-TABS = [("home", NC_("Wheelhouse tab", "Home"), "go-home-symbolic", ("home",)),
-        ("apps", NC_("Wheelhouse tab", "Apps"), "view-app-grid-symbolic", ("apps",)),
-        ("updates", NC_("Wheelhouse tab", "Updates and disk"), "software-update-available-symbolic",
-         ("updates", "disk", "safety")),
-        ("network", NC_("Wheelhouse tab", "Network safety"), "network-wireless-symbolic", ("network",)),
-        ("sharing", NC_("Wheelhouse tab", "Shared folders"), "folder-remote-symbolic", ("sharing",)),
-        ("look", NC_("Wheelhouse tab", "Look and feel"), "applications-graphics-symbolic", ("look",)),
-        ("help", NC_("Wheelhouse tab", "Help"), "help-about-symbolic", ("help",))]
-TAB_OF = {part: key for key, _name, _icon, parts in TABS for part in parts}
-
-
-# Everyday words that find the tools on two tabs
-UNDO_WORDS = N_("rollback revert broke broken went wrong previous version")
-DETAILS_WORDS = N_("logs report error crash broke broken problem not working")
-SPACE_WORDS = N_("clean storage full space room cleanup")
-
-
-def tr(text):
-    """Text written with N_() in its own language, for the screen; nothing stays nothing."""
-    return _(text) if text else ""
-
-
-def answer_title(tool):
-    """A tool's name on the answer screen; a guide page says it's the guide's."""
-    topic = isinstance(tool.action, str) and tool.action.startswith("guide-")
-    return _("Guide: {topic}").format(topic=tr(tool.title)) if topic else tr(tool.title)
-
-
-def page_names():
-    return {k: pgettext(TAB, n) for k, n, _icon, _parts in TABS}
 
 
 def spawn(argv, done=None, panel=None):
@@ -112,150 +61,6 @@ def spawn(argv, done=None, panel=None):
     return True
 
 
-def current_layout():
-    return subprocess.run([LAYOUT_PROGRAM], capture_output=True, text=True, check=False).stdout.strip()
-
-
-@dataclass(eq=False)
-class Tool:
-    """One row: where it lives, what it says, and what it runs (a command line, or a function of the window)."""
-
-    page: str
-    group: str
-    title: str
-    about: str
-    icon: str
-    action: str | list
-    command: str = ""
-    keywords: str = ""
-    key: str = ""         # for a row whose text shows the current state
-    look: str = ""        # its card: small, navy, or own (its tab shows it its own way)
-
-    def score(self, words):
-        rest = " ".join([tr(self.about), self.about, self.command, tr(self.keywords), self.keywords])
-        return answers.score(words, f"{tr(self.title)} {self.title}", rest)
-
-
-def tool_list():
-    t = [TOOLS_PROGRAM]
-    p = [PACKAGES_PROGRAM]
-    return [
-        Tool("home", N_("Quick fixes"), *jobs.JOBS["undo-update"], "edit-undo-symbolic", t + ["undo-update"],
-             "evenkeel-os-tools undo-update", UNDO_WORDS),
-        Tool("home", N_("Quick fixes"), *jobs.JOBS["free-space"], "user-trash-symbolic", t + ["free-space"],
-             "evenkeel-os-tools free-space", SPACE_WORDS),
-        Tool("home", N_("Quick fixes"), *jobs.JOBS["problem-details"], "document-save-symbolic",
-             t + ["problem-details"], "evenkeel-os-tools problem-details", DETAILS_WORDS),
-        Tool("home", N_("Quick fixes"), *jobs.JOBS["setup"], "checkbox-checked-symbolic", t + ["setup"],
-             "evenkeel-os-tools setup", N_("first start")),
-        Tool("updates", N_("Updates"), N_("System Update"), N_("Update the system, apps, app boxes and Homebrew now"),
-             "software-update-available-symbolic", ["/usr/bin/evenkeel-os-update"], "evenkeel-os-update",
-             N_("upgrade uupd new version latest"), look="own"),
-        Tool("updates", N_("Updates"), *jobs.JOBS["updates"], "alarm-symbolic", t + ["updates"],
-             "evenkeel-os-tools updates", N_("pause resume"), key="updates"),
-        Tool("updates", N_("Updates"), *jobs.JOBS["firmware"], "preferences-system-symbolic", t + ["firmware"],
-             "evenkeel-os-tools firmware", N_("fwupd uefi")),
-        Tool("updates", N_("Updates"), N_("Undo the last update"),
-             N_("Go back to the version from before the last update. Automatic updates then pause for 3 days."),
-             "edit-undo-symbolic", t + ["undo-update"], "evenkeel-os-tools undo-update", UNDO_WORDS),
-        Tool("apps", N_("Add apps"), N_("Get apps"), N_("Browse and install apps in Bazaar. They update on their own."),
-             "system-software-install-symbolic", ["gtk-launch", "io.github.kolunmi.Bazaar"], "",
-             N_("bazaar store flathub install download software programs"), look="navy"),
-        Tool("apps", N_("Add apps"), N_("Install a package file"),
-             N_("Pick an .rpm or .deb file from Downloads"),
-             "package-x-generic-symbolic", p + ["install"], "evenkeel-os-packages install", N_("rpm deb")),
-        Tool("apps", N_("Apps you added"), N_("Remove apps"),
-             N_("Apps you added from files, Get a VPN or Windows programs"),
-             "user-trash-symbolic", p + ["remove"], "evenkeel-os-packages remove", N_("uninstall delete")),
-        Tool("apps", N_("Apps you added"), N_("Start apps at login"),
-             N_("Pick which ones open when you log in"),
-             "media-playback-start-symbolic", p + ["login"], "evenkeel-os-packages login", N_("autostart")),
-        Tool("apps", N_("Apps you added"), N_("Repair app boxes"),
-             N_("Set a broken box up again. Your files aren't touched."),
-             "applications-engineering-symbolic", p + ["repair"], "evenkeel-os-packages repair", N_("distrobox fix")),
-        Tool("apps", N_("Extras"), N_("Media codecs"), N_("Optional formats left out for legal reasons"),
-             "applications-multimedia-symbolic", ["/usr/bin/evenkeel-os-codecs", "gui"], "evenkeel-os-codecs gui",
-             N_("h264 video audio")),
-        Tool("apps", N_("Extras"), N_("Remove media codecs"), N_("Take the extra formats out again"),
-             "edit-delete-symbolic", "codecs-remove", "evenkeel-os-codecs remove", N_("uninstall h264")),
-        Tool("apps", N_("Extras"), *jobs.JOBS["vpn"], "network-vpn-symbolic", p + ["vpn"],
-             "evenkeel-os-packages vpn", N_("mullvad proton ivpn nordvpn")),
-        Tool("apps", N_("Add apps"), N_("Windows programs"),
-             N_("Pick an .exe or .msi to get its Linux version"),
-             "application-x-executable-symbolic", "windows", "evenkeel-os-packages windows FILE", N_("exe msi")),
-        Tool("apps", N_("Extras"), N_("Zoom meetings"), "", "camera-video-symbolic", "zoom", "",
-             N_("chrome"), key="zoom"),
-        Tool("apps", N_("Extras"), N_("Webcam Control"),
-             N_("Your camera's size, frame rate, light, color and framing, in Brave and Chrome"),
-             "camera-video-symbolic", "webcam",
-             f"pkexec {ADMIN_PROGRAM} webcam-control on (or off)",
-             N_("camera webcam brave chrome resolution frame rate fps meet teams extension")),
-        Tool("network", N_("This network"), N_("Network safety"),
-             N_("Home, Work or Public place, and what each lets in"),
-             "security-high-symbolic", "network",
-             "nmcli connection modify NETWORK connection.zone evenkeel-home (or evenkeel-work, evenkeel-public)",
-             N_("firewall wifi wi-fi wired zone home work public ssh printer ports internet safe security")),
-        Tool("network", N_("This network"), N_("Let an app in"),
-             N_("Pick an app or game so other computers can reach it"),
-             "network-transmit-receive-symbolic", "ports",
-             f"pkexec {ADMIN_PROGRAM} let-in home app SERVICE (or work, public)",
-             N_("allow open firewall game server steam minecraft jellyfin plex syncthing localsend")),
-        Tool("network", N_("This network"), N_("Open a port"), N_("Let in a port by its number, with a name for it"),
-             "list-add-symbolic", "ports",
-             f"pkexec {ADMIN_PROGRAM} let-in home ports NAME 8080/tcp (or work, public)",
-             N_("port number tcp udp allow open firewall forward")),
-        Tool("sharing", N_("Shared folders"), N_("Shared folders"),
-             N_("Let computers on your Home network open folders you pick, with a password"),
-             "folder-remote-symbolic", "sharing",
-             f"pkexec {ADMIN_PROGRAM} sharing add FOLDER ro (or rw)",
-             N_("samba smb share sharing windows mac network folder files nas")),
-        Tool("disk", N_("Disk space"), N_("Free up disk space"), N_("Remove old system versions and unused app parts"),
-             "user-trash-symbolic", t + ["free-space"], "evenkeel-os-tools free-space", SPACE_WORDS),
-        Tool("disk", N_("Starting the computer"), *jobs.JOBS["disk-unlock"], "channel-secure-symbolic",
-             t + ["disk-unlock"], "evenkeel-os-tools disk-unlock", N_("tpm luks encryption"), key="disk-unlock"),
-        Tool("safety", N_("Advanced"), N_("Boot options"),
-             N_("Fixes for screen flicker and drive freezes, or your own kernel settings"),
-             "preferences-other-symbolic",
-             "bootopts", "pkexec /usr/libexec/evenkeel-os-boot-options set SETTING... (the full list)",
-             N_("kernel arguments karg kargs grub flicker psr panel replay amdgpu i915 xe nvme freeze"), look="small"),
-        Tool("safety", N_("Advanced"), *jobs.JOBS["bios"], "system-reboot-symbolic", t + ["bios"],
-             "evenkeel-os-tools bios", N_("uefi firmware setup"), look="small"),
-        Tool("look", N_("Desktop layout"), *jobs.JOBS["layout"], "view-grid-symbolic", "layout",
-             "evenkeel-os-layout windows (or current)", N_("taskbar start menu windows-style dock top bar")),
-        Tool("look", N_("Colors and wallpaper"), N_("Accent color and wallpaper"),
-             N_("Teal to start. Folder icons follow whatever color you pick."), "applications-graphics-symbolic",
-             ["gnome-control-center", "background"], "", N_("theme folder appearance background"), look="own"),
-        Tool("look", N_("Light and dark"), N_("Light and dark"),
-             N_("Switch to the dark style at sunset, or at times you pick"),
-             "weather-clear-night-symbolic", "dark", "",
-             N_("dark mode light mode schedule night sunset sunrise theme")),
-        Tool("look", N_("Wallpaper slideshow"), N_("Wallpaper slideshow"),
-             N_("Change the wallpaper to the next picture in a folder"),
-             "image-x-generic-symbolic", "slides", "", N_("background pictures photos rotate change")),
-        Tool("look", N_("Fonts and text"), N_("Fonts and text size"),
-             N_("Pick the fonts for menus, documents and code"),
-             "font-x-generic-symbolic", "fonts", "", N_("font typeface bigger smaller text scaling large hard read")),
-        Tool("help", N_("EvenKeelOS guide"), N_("EvenKeelOS guide"),
-             N_("How to do things, step by step: the desktop, files, apps and more"), "help-about-symbolic",
-             "guide", "evenkeel-os-tools --page=guide", N_("guide manual help how to tutorial windows beginner"),
-             look="small"),
-        *[Tool("help", N_("EvenKeelOS guide"), title, about, icon, f"guide-{key}", "",
-               "guide how to " + " ".join(f"{h} {_(h)}" for h, _steps in articles), look="small")
-          for key, title, icon, about, articles in guide.TOPICS],
-        Tool("help", N_("When something goes wrong"), N_("Save problem details"),
-             N_("Makes one file of recent errors. Email it to your helper."), "document-save-symbolic",
-             t + ["problem-details"], "evenkeel-os-tools problem-details", DETAILS_WORDS),
-        Tool("help", N_("When something goes wrong"), N_("Undo the last update"),
-             N_("If it started after an update, go back to the version from before it"), "edit-undo-symbolic",
-             t + ["undo-update"], "evenkeel-os-tools undo-update", UNDO_WORDS),
-        Tool("safety", N_("Advanced"), *jobs.JOBS["test-rollback"], "view-refresh-symbolic",
-             t + ["test-rollback"], "evenkeel-os-tools test-rollback", N_("greenboot repair settings"), look="small"),
-        Tool("safety", N_("Advanced"), *jobs.JOBS["test-messages"], "dialog-warning-symbolic",
-             t + ["test-messages"], "evenkeel-os-tools test-messages",
-             N_("firmware efivarfs nvram secure boot boot partition tpm"), look="small"),
-    ]
-
-
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, tools_module):
         width, height = grown(WINDOW_WIDTH, WINDOW_HEIGHT, Gdk)
@@ -266,304 +71,45 @@ class Window(Adw.ApplicationWindow):
         self.text_size.connect("changed::text-scaling-factor", lambda *_args: self.fit_to_text())
         self.tools = tool_list()
         self.toasts = Adw.ToastOverlay()
-        self.subtitles = {}          # a Tool's key -> its rows, for rows whose text shows the current state
         self.current = None          # the tool running now: one at a time, its windows on the "tool" page
         self.current_argv = None
         self.before = "home"         # the page to go back to from the tool page
         self.dialogs = Dialogs(self, self.on_dialogs)
         self.home = home_page.Home(self)
         self.yours = yours.Yours(self)
-        self.setup_row = None        # Setup checklist under Quick fixes, shown once setup is done
         self.first_cards, self.last_cards = {}, {}     # a part's cards before and after its tools' own
         self.narrow_rows = []        # cards side by side that go one under another in a narrow window
         self.narrowest_rows = []     # banners with a button, which put it under their words only when narrower
-        self.usual = False           # Zoom meetings open in the usual browser; read with the rest of the state
+        self.cards = tool_cards.ToolCards(self)
+        self.apps = apps_page.AppsPage(self)
+        self.updates = updates_page.UpdatesPage(self)
+        self.look = look_page.LookPage(self)
+        self.help = help_page.HelpPage(self)
         self.network = network_page.NetworkPage(self)
         self.sharing = sharing_page.SharingPage(self)
         self.webcam = webcam_page.WebcamPage(self)
         self.guide = guide_page.GuidePages(self, page_names(), spawn)
+        self.reader = state_reader.StateReader(self)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         for key, _name, _icon, _parts in TABS:
-            self.stack.add_named(self.page(key), key)
+            self.stack.add_named(self.cards.page(key), key)
         self.answers = answers.Answers()
         self.stack.add_named(self.answers.page, "search")
         self.stack.add_named(self.dialogs.widget, "tool")
         self.trail = []              # pages the back arrow returns to, newest last
         self.last_tab = "home"       # the page an emptied search box goes back to
         self.guide.add_to(self.stack)
-        self.detail_pages()
-        self.toasts.set_child(self.build_content())
+        self.cards.detail_pages()
+        self.top = top_bar.TopBar(self)
+        self.toasts.set_child(self.top.build(self.stack))
         self.set_content(self.toasts)
         self.connect("close-request", self.on_close)
         self.refresh()
-
-    def build_content(self):
-        """The navy top bar and its tabs, the pages under them, and the bar for a tool left open."""
-        self.back = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text=_("Back"), visible=False)
-        self.back.connect("clicked", lambda *_args: self.go_back())
-        brand = Gtk.Box(spacing=8, css_classes=["ek-brand"])
-        brand.append(Gtk.Image(icon_name="evenkeel-os-ships-wheel-symbolic", pixel_size=22))
-        self.brand_name = Gtk.Label(label=_("Wheelhouse"), css_classes=["heading"])
-        brand.append(self.brand_name)
-        self.search = Gtk.SearchEntry(placeholder_text=_("Search or ask, like “my disk is full”"), hexpand=True)
-        self.search.connect("search-changed", self.on_search)
-        self.search.connect("activate", lambda *_args: self.answers.open_first())
-        top = Adw.HeaderBar(title_widget=Adw.Clamp(child=self.search, maximum_size=560, hexpand=True),
-                            css_classes=["ek-top", "ek-search"])
-        top.pack_start(self.back)
-        top.pack_start(brand)
-        content = Adw.ToolbarView(content=self.stack)
-        content.add_top_bar(top)
-        content.add_top_bar(self.build_tabs())
-        self.waiting = Adw.Banner(button_label=_("Show"))     # a tool is open while another page is shown
-        self.waiting.connect("button-clicked", lambda *_args: self.show_tool())
-        content.add_top_bar(self.waiting)
-        # A narrow window: the name leaves room for the search box.
-        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 900sp"))
-        narrow.add_setter(self.brand_name, "visible", False)
-        self.add_breakpoint(narrow)
-        chips, least = self.home.narrow(self.brand_name)
-        for bp, rows in ((chips, self.narrow_rows), (least, self.narrow_rows + self.narrowest_rows)):
-            for row in rows:
-                bp.add_setter(row, "orientation", Gtk.Orientation.VERTICAL)
-            self.add_breakpoint(bp)
-        return content
-
-    def build_tabs(self):
-        """A tab for each page, in a row that scrolls sideways when the window is too narrow for all of them."""
-        row = Gtk.Box(spacing=4, halign=Gtk.Align.CENTER)
-        self.tabs = {}
-        for key, _name, icon, _parts in TABS:
-            tab = Gtk.ToggleButton(child=Adw.ButtonContent(icon_name=icon, label=page_names()[key]),
-                                   css_classes=["ek-tab"])
-            tab.connect("clicked", self.on_tab, key)
-            self.tabs[key] = tab
-            row.append(tab)
-        self.tab_scroll = Gtk.ScrolledWindow(child=row, hexpand=True, vscrollbar_policy=Gtk.PolicyType.NEVER,
-                                             propagate_natural_height=True)
-        self.more = Gtk.Button(icon_name="go-next-symbolic", tooltip_text=_("More pages"), visible=False,
-                               valign=Gtk.Align.CENTER, css_classes=["circular"])
-        self.more.connect("clicked", self.on_more)
-        self.tab_scroll.get_hadjustment().connect("changed", self.on_tabs_resized)
-        bar = Gtk.Box(spacing=6, css_classes=["ek-top", "ek-tabs"])
-        bar.append(self.tab_scroll)
-        bar.append(self.more)
-        return bar
-
-    def on_more(self, _button):
-        """Scroll the tabs one width along, and back to the start from the end."""
-        adj = self.tab_scroll.get_hadjustment()
-        end = adj.get_upper() - adj.get_page_size()
-        adj.set_value(0 if adj.get_value() >= end else min(end, adj.get_value() + adj.get_page_size()))
-
-    def on_tabs_resized(self, adj):
-        """The arrow shows only while some tabs don't fit."""
-        self.more.set_visible(adj.get_upper() > adj.get_page_size() + 1)
-
-    def mark_tab(self, key):
-        """Light the tab of the page shown (none for the search results); the others go dark."""
-        for k, tab in self.tabs.items():
-            tab.set_active(k == key)
 
     def fit_to_text(self):
         """Resize at once when the text size changes, to the size the window would open at now."""
         if not (self.is_maximized() or self.is_fullscreen()):
             self.set_default_size(*grown(WINDOW_WIDTH, WINDOW_HEIGHT, Gdk))
-
-    def page(self, key):
-        """A tab's page: each of its parts in turn, with its sections and cards."""
-        page = tiles.Page()
-        for part in next(parts for k, _name, _icon, parts in TABS if k == key):
-            self.page_start(part, page)
-            self.tool_groups(part, page)
-            self.page_end(part, page)
-        return page
-
-    def page_start(self, key, page):
-        """The sections a page has above its cards."""
-        starts = {"home": self.home_start, "apps": self.apps_start, "updates": self.updates_start,
-                  "disk": self.disk_start, "network": self.network.fill, "sharing": self.sharing.fill,
-                  "look": self.look_start, "help": self.help_start}
-        if key in starts:
-            starts[key](page)
-
-    def tool_groups(self, key, page):
-        """The page's tools, a heading for each group: rows on Home, cards on the other tabs."""
-        groups = {}
-        for tool in self.tools:
-            if tool.page == key and self.has_card(tool):
-                groups.setdefault(tool.group, []).append(tool)
-        for n, (group, tools) in enumerate(groups.items(), 1):
-            if key == "home":
-                g = Adw.PreferencesGroup(title=_(group))
-                for tool in tools:
-                    g.add(self.row(tool))
-                page.add(g)
-                continue
-            cards = (self.first_cards.get(key, []) if n == 1 else []) + [self.tile(t) for t in tools] + (
-                self.last_cards.get(key, []) if n == len(groups) else [])
-            wide = key == "apps" or any(t.look == "small" for t in tools)
-            page.add(tiles.section(_(group), tiles.grid(cards, WIDE_COLUMNS if wide else tiles.COLUMNS)))
-
-    def has_card(self, tool):
-        """Whether a tool gets a card or row of its own: not the ones a page shows its own way."""
-        return tool.page != "disk" and tool.look != "own" and (
-            not panel_words.section_page(tool.action) or tool.action in panel_words.DETAIL_CARDS)
-
-    def page_end(self, key, page):
-        """The sections a page has below its cards."""
-        if key == "home":
-            self.home.footer(page)
-
-    def row(self, tool):
-        r = Adw.ActionRow(title=tr(tool.title), subtitle=tr(tool.about), activatable=True)
-        r.add_prefix(Gtk.Image.new_from_icon_name(tool.icon))
-        r.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
-        r.connect("activated", lambda *_args: self.activate_tool(tool))
-        if tool.key:
-            self.subtitles.setdefault(tool.key, []).append(r)
-        if tool.title == home_page.SETUP:
-            self.setup_row = r
-            r.set_visible(False)        # until setup is done: Home's Finish setting up has it till then
-        return r
-
-    def tile(self, tool):
-        """A tool's card: its icon, name and line; pressing it starts the tool."""
-        topic = isinstance(tool.action, str) and tool.action.startswith("guide")     # the guide's: names only
-        card = tiles.Tile(tool.icon, tr(tool.title), "" if topic else tr(tool.about), lambda: self.activate_tool(tool),
-                          (f"ek-{tool.look}",) if tool.look in CARD_LOOKS else ())
-        if tool.key:
-            self.subtitles.setdefault(tool.key, []).append(card)
-        if tool.action == "webcam":
-            self.webcam.card = card
-            switch = card.corner(Gtk.Switch(sensitive=False))
-            switch.update_property([Gtk.AccessibleProperty.LABEL], [tr(tool.title)])
-            for name in ("active", "sensitive"):
-                self.webcam.switch.bind_property(name, switch, name, BOTH_WAYS)
-        return card
-
-    def tool(self, title):
-        return next(t for t in self.tools if t.title == title)
-
-    def detail_page(self, name, banner, parts):
-        """A page inside a tab: back to the tab at the top, its banner, then its parts."""
-        page = tiles.Page()
-        tab = panel_words.DETAIL_TAB[name]
-        page.add(tiles.back(page_names()[tab], lambda: self.open_tab(tab)))
-        page.add(banner.root)
-        for part in parts:
-            page.add(part)
-        self.stack.add_named(page, name)
-
-    def detail_pages(self):
-        boot = boot_page.BootOptions(self)
-        self.show_boot = boot.show_boot
-        self.detail_page("boot", tiles.Banner("preferences-other-symbolic", tiles.ENGINE_ROOM, _("Boot options"),
-                                              _(boot_page.LINE)), boot.groups)
-        self.detail_page("ports", tiles.Banner("security-high-symbolic", tiles.CROWS_NEST, _("Apps and ports let in"),
-                                               _(letin_page.LINE)), [self.network.let_in.group])
-        self.detail_page("webcam", tiles.Banner(
-            "camera-video-symbolic", tiles.WHEELHOUSE, _("Webcam Control"),
-            _("Your camera's size, frame rate, light, color and framing, in Brave and Chrome")), [self.webcam.group])
-        for name, (group, line) in zip(("dark", "slides", "fonts"), self.yours.pages, strict=True):
-            t = next(t for t in self.tools if t.action == name)
-            self.detail_page(name, tiles.Banner(t.icon, tiles.WHEELHOUSE, tr(t.title), line or tr(t.about)), [group])
-        self.detail_page("terminal", tiles.Banner(
-            "utilities-terminal-symbolic", tiles.WHEELHOUSE, _("Prefer the terminal?"),
-            _("Every tool here has a command. The copy button puts it on the clipboard, to paste in a terminal.")),
-            [self.terminal_list()])
-
-    def home_start(self, page):
-        self.home.fill(page)
-        self.home.show_layout(current_layout())
-
-    def apps_start(self, page):
-        page.add(tiles.Banner("view-app-grid-symbolic", tiles.WHEELHOUSE, _("Apps"),
-                              _("Get new apps, manage the ones you have, and add extras.")).root)
-        self.first_cards["apps"] = [self.drop_zone()]
-
-    def drop_zone(self):
-        card = tiles.Tile("document-send-symbolic", _("Drop a file here"),
-                          _("An .rpm or .deb installs the app. An .exe or .msi gets its Linux version."),
-                          style=("ek-dashed",))
-        target = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
-        target.connect("enter", lambda *_args: card.add_css_class("ek-over") or Gdk.DragAction.COPY)
-        target.connect("leave", lambda *_args: card.remove_css_class("ek-over"))
-        target.connect("drop", self.on_drop, card)
-        card.add_controller(target)
-        return card
-
-    def updates_start(self, page):
-        """The Updates and disk banner: what automatic updates are doing, and Update now."""
-        self.updates_banner = tiles.Banner("software-update-available-symbolic", tiles.ENGINE_ROOM,
-                                           _("Reading the updates"), _("While automatic updates are on, VPNs, codecs "
-                                                                       "and added apps are checked every day too."))
-        go = Gtk.Button(label=_("Update now"), halign=Gtk.Align.START, valign=Gtk.Align.CENTER, css_classes=["pill"])
-        go.connect("clicked", lambda *_args: self.activate_tool(self.tool(N_("System Update"))))
-        self.updates_banner.words.append(go)
-        self.narrowest_rows.append(self.updates_banner.words)
-        page.add(self.updates_banner.root)
-
-    def disk_start(self, page):
-        """Disk and startup: how full the disk is with Free up space, and Unlock disk automatically."""
-        self.disk_row = tiles.Tile("drive-harddisk-symbolic", _("Reading the disk"))
-        self.disk_bar = Gtk.LevelBar(min_value=0, max_value=1, margin_start=18, margin_end=18)
-        self.disk_row.insert_child_after(self.disk_bar, self.disk_row.top)
-        self.disk_row.button(_("Free up space"), lambda: self.activate_tool(self.tool(N_("Free up disk space"))))
-        self.disk_row.set_hexpand(True)
-        unlock = self.tile(self.tool(jobs.JOBS["disk-unlock"][0]))
-        row = Gtk.Box(spacing=14, homogeneous=False)
-        row.append(self.disk_row)
-        unlock.set_size_request(DISK_SIDE_WIDTH, -1)
-        row.append(unlock)
-        self.narrow_rows.append(row)
-        page.add(tiles.section(_("Disk and startup"), row))
-
-    def look_start(self, page):
-        page.add(tiles.Banner("applications-graphics-symbolic", tiles.WHEELHOUSE, _("Look and feel"),
-                              _("Make it look the way you like. Nothing here touches your files.")).root)
-        page.add(self.layout_picker())
-        accent = self.tile(self.tool(N_("Accent color and wallpaper")))
-        page.add(tiles.grid([self.yours.dark_tile(lambda: self.go("dark")), accent,
-                             self.yours.slides_tile(lambda: self.go("slides"))]))
-        fonts = self.yours.fonts_tile(lambda: self.go("fonts"))
-        self.narrow_rows += [fonts, fonts.row, fonts.buttons]
-        page.add(fonts)
-
-    def layout_picker(self):
-        """The two desktop layouts as cards, with a little picture of each; the one in use is marked."""
-        now = current_layout() or "current"
-        self.layout_buttons = []
-        cards = []
-        for key, name, about in (("current", _("Standard"), _("The top bar. Changes after you log out and back in")),
-                                 ("windows", _("Windows-style"),
-                                  _("Bottom bar and start menu. Changes after you log out and back in"))):
-            b = Gtk.ToggleButton(css_classes=["card", "ek-layout"], active=key == now,
-                                 group=self.layout_buttons[0] if self.layout_buttons else None)
-            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            inner.append(tiles.Screenshot(LAYOUT_PICTURE.format(key)))
-            head = Gtk.Box(spacing=8)
-            head.append(Gtk.Label(label=name, xalign=0, hexpand=True, css_classes=["heading"]))
-            in_use = Gtk.Label(label=_("In use"), visible=key == now, css_classes=["ek-in-use"])
-            # Picked now, it's in use only from the next login.
-            b.connect("toggled", lambda btn, i=in_use, k=key: (i.set_visible(btn.get_active()), i.set_label(
-                _("In use") if k == now else _("From your next login"))))
-            head.append(in_use)
-            inner.append(head)
-            inner.append(Gtk.Label(label=about, xalign=0, wrap=True, max_width_chars=tiles.CARD_CHARS,
-                                   css_classes=["dim-label"]))
-            b.set_child(inner)
-            b.connect("toggled", self.on_layout, key)
-            self.layout_buttons.append(b)
-            cards.append(b)
-        return tiles.section(_("Desktop layout"), tiles.grid(cards, len(cards)))
-
-    def help_start(self, page):
-        page.add(tiles.Banner("help-about-symbolic", tiles.WHEELHOUSE, _("Help"),
-                              _("Step-by-step guides. Show me buttons open the right page for you.")).root)
-        self.last_cards["help"] = [tiles.Tile(
-            "utilities-terminal-symbolic", _("Prefer the terminal?"), _("Every tool's command, with a copy button"),
-            lambda: self.go("terminal"))]
 
     def go(self, name):
         """Open a page from inside another; the back arrow returns, one page at a time."""
@@ -571,16 +117,16 @@ class Window(Adw.ApplicationWindow):
         if here != name:
             self.trail.append(self.before if here == "tool" else here)
         self.show_page(name)
-        self.back.set_visible(True)
+        self.top.back.set_visible(True)
         self.show_waiting()
 
     def show_page(self, name):
         """Show a page and light its tab: the guide's pages are under Help, search results under none."""
         self.stack.set_visible_child_name(name)
-        if name in self.tabs:
+        if name in self.top.tabs:
             self.last_tab = name
-        self.mark_tab(name if name in self.tabs else panel_words.DETAIL_TAB.get(name) or
-                      ("help" if name.startswith("guide") else None))
+        self.top.mark_tab(name if name in self.top.tabs else panel_words.DETAIL_TAB.get(name) or
+                          ("help" if name.startswith("guide") else None))
 
     def admin_reply(self, args, done_text, text=None, after=None, after_any=None):
         """A change as administrator (Shared folders, Let an app in); the helper's own words when it refuses."""
@@ -622,96 +168,24 @@ class Window(Adw.ApplicationWindow):
             GLib.timeout_add_seconds(4, self.refresh)        # Samba starts in the background: look again
         proc.communicate_utf8_async(text, None, finished)
 
-    def terminal_list(self):
-        g = Adw.PreferencesGroup(title=_("Prefer the terminal?"), description=_(
-            "Every tool here has a command. The copy button puts it on the clipboard, to paste in a terminal."))
-        seen = set()
-        for tool in self.tools:
-            if tool.command and tool.command not in seen:
-                seen.add(tool.command)
-                r = Adw.ActionRow(title=tool.command, subtitle=tr(tool.title), css_classes=["property"])
-                r.set_subtitle_selectable(True)
-                r.add_suffix(tiles.icon_button("edit-copy-symbolic", _("Copy the command"),
-                                               _("Copy {command}").format(command=tool.command),
-                                               lambda c=tool.command: self.copy_command(c)))
-                g.add(r)
-        return g
-
-    def copy_command(self, command):
-        self.get_clipboard().set(command)
-        self.toast(_("Copied: {command}").format(command=command))
-
     def refresh(self, *_args):
-        threading.Thread(target=self.read_state, daemon=True).start()
-        threading.Thread(target=self.read_webcam, daemon=True).start()
-        threading.Thread(target=self.read_network, daemon=True).start()
-        threading.Thread(target=self.read_boot, daemon=True).start()
+        for read in self.reader.readers():
+            threading.Thread(target=read, daemon=True).start()
         return False
-
-    def read_network(self):
-        services = net.let_in(net.HOME)
-        if services is not None:      # a switch is on only when the service runs and the firewall lets it in
-            services = {s for s in self.network.switches if s in services and net.running(s)}
-        nets = net.networks()
-        GLib.idle_add(self.network.show, nets, net.default_zone(), services, letin.load())
-        GLib.idle_add(self.sharing.show, sharing.load(), nets, sharing.set_up(), sharing.running())
-
-    def read_webcam(self):
-        GLib.idle_add(self.webcam.show, webcam.state(), webcam.browsers_installed())
-
-    def read_boot(self):
-        GLib.idle_add(self.show_boot, bootopts.next_start(), bootopts.running())
-
-    def read_state(self):
-        on = self.t.updates_on()
-        state = {"on": on, "paused": on and self.t.paused_until(), "unlock": self.t.DISK_UNLOCK_ON.exists(),
-                 "disk": shutil.disk_usage("/var/home" if os.path.isdir("/var/home") else str(Path.home())),
-                 "chrome": bool(zoom.chrome_command()), "usual": zoom.uses_usual_browser()}
-        ds = health.deployments() or []
-        state["staged"] = next((d for d in ds if d.get("staged")), None)
-        booted = next((d for d in ds if d.get("booted")), None)
-        state["since"] = self.t.when(booted) if booted else ""
-        state["boot_low"] = bool(bootspace.boot_low())
-        state["setup_done"] = jobs.SETUP_DONE.exists()
-        GLib.idle_add(self.show_state, state)
-
-    def show_state(self, s):
-        self.home.show(s)
-        d, mb = s["disk"], 1_000_000
-        self.disk_row.name.set_label(_("{size} free").format(size=human(d.free // mb)))
-        self.disk_row.set_subtitle(_("{used} of {total} used").format(used=human(d.used // mb),
-                                                                      total=human(d.total // mb)))
-        self.disk_bar.set_value(d.used / d.total if d.total else 0)
-        self.updates_banner.title.set_label(home_page.updates_words(s))
-        self.updates_banner.colour(*(("ek-warn",) if s["paused"] or not s["on"] else ()))
-        self.setup_row.set_visible(s["setup_done"])
-        self.show_status("updates", _("On. Turn them on or off.") if s["on"] and not s["paused"] else
-                         _("Paused. Turn them on or off.") if s["paused"] else _("Off. Turn them on or off."))
-        self.show_status("disk-unlock", _("On. Skip the disk password at startup.") if s["unlock"]
-                         else _("Off. Skip the disk password at startup."))
-        self.usual = s["usual"]
-        self.show_status("zoom", _("They open in Chrome.") if s["chrome"] else
-                         _("They open in your usual browser. Choose to be asked about Chrome again.") if s["usual"]
-                         else _("The first meeting asks whether to install Chrome or use your usual browser."))
-        return False
-
-    def show_status(self, key, text):
-        for r in self.subtitles.get(key, []):
-            r.set_subtitle(text)
 
     def activate_tool(self, tool):
         if tool.action == "windows":
-            self.pick_windows_file()
+            self.apps.pick_windows_file()
         elif tool.action == "zoom":
-            self.zoom_choice()
+            self.apps.zoom_choice()
         elif where := panel_words.section_page(tool.action):
-            self.show(where) if where in self.tabs else self.go(where)
+            self.show(where) if where in self.top.tabs else self.go(where)
         elif tool.action == "guide":
             self.show("guide")
         elif isinstance(tool.action, str) and tool.action.startswith("guide-"):
             self.go(tool.action)
         elif tool.action == "codecs-remove":
-            self.remove_codecs()
+            self.apps.remove_codecs()
         elif tool.action[0] in OURS:
             self.run_tool(tool.title, tool.action)
         elif not spawn(tool.action):
@@ -749,8 +223,8 @@ class Window(Adw.ApplicationWindow):
             self.before = self.stack.get_visible_child_name()
         self.dialogs.show(self.busy())
         self.stack.set_visible_child_name("tool")
-        self.back.set_visible(True)
-        self.waiting.set_revealed(False)
+        self.top.back.set_visible(True)
+        self.top.waiting.set_revealed(False)
 
     def on_dialogs(self):
         """A tool asked something: show it. Nothing left open and no tool running: back to the page."""
@@ -765,16 +239,16 @@ class Window(Adw.ApplicationWindow):
         """On another page while a tool is open: a bar at the top says so, with a button back to it."""
         busy = self.busy()
         if busy:
-            self.waiting.set_title(_("{name} is waiting for an answer.").format(name=busy) if self.dialogs.open
-                                   else _("{name} is still working.").format(name=busy))
-        self.waiting.set_revealed(bool(busy))
+            self.top.waiting.set_title(_("{name} is waiting for an answer.").format(name=busy) if self.dialogs.open
+                                       else _("{name} is still working.").format(name=busy))
+        self.top.waiting.set_revealed(bool(busy))
 
     def go_back(self):
         """Back one page. From the tool page, a tool that is open stays open, behind the bar at the top."""
         name = self.before if self.stack.get_visible_child_name() == "tool" else \
             self.trail.pop() if self.trail else self.before
         self.show_page(name)
-        self.back.set_visible(bool(self.trail))
+        self.top.back.set_visible(bool(self.trail))
         self.show_waiting()
 
     def on_close(self, _window):
@@ -786,105 +260,13 @@ class Window(Adw.ApplicationWindow):
         self.dialogs.close()
         return False
 
-    def remove_codecs(self):
-        d = Adw.AlertDialog(heading=_("Remove the media codecs?"),
-                            body=_("Video and audio that need them stop playing. Needs your password and a "
-                                   "restart."))
-        d.add_response("cancel", _("Cancel"))
-        d.add_response("remove", _("Remove"))
-        d.set_response_appearance("remove", Adw.ResponseAppearance.DESTRUCTIVE)
-
-        def answered(dialog, response):
-            if response == "remove":
-                self.run_tool(N_("Remove media codecs"), ["/usr/bin/evenkeel-os-codecs", "remove"],
-                              lambda rc: self.toast(_("The codecs are removed. Restart to finish.") if rc == 0 else
-                                                    _("The codecs weren't removed.")))
-        d.connect("response", answered)
-        d.present(self)
-
-    def on_home_button(self, action):
-        """The button on the top of Home: what it does depends on what Home is showing."""
-        if action == "restart":
-            if not boot_page.restart_now():
-                self.toast(_(boot_page.RESTART_FAILED))
-        elif action == "updates":
-            self.run_tool(N_("Automatic updates"), [TOOLS_PROGRAM, "updates"])
-        elif action == "boot-space":
-            self.run_tool(N_("Startup partition"), [TOOLS_PROGRAM, "boot-space"])
-        else:
-            self.activate_tool(next(t for t in self.tools if t.command == "evenkeel-os-update"))
-
-    def on_tab(self, _button, key):
-        self.open_tab(key)
-
     def open_tab(self, key):
         """A tab's page, fresh: no search words, nothing to go back to."""
-        self.search.set_text("")
+        self.top.search.set_text("")
         self.trail.clear()
-        self.back.set_visible(False)
+        self.top.back.set_visible(False)
         self.show_page(key)
         self.show_waiting()
-
-    def on_search(self, entry):
-        if not entry.get_text().strip():
-            self.answers.first = None       # Enter in an empty box opens nothing
-            if self.stack.get_visible_child_name() == "search":
-                self.open_tab(self.last_tab)
-            return
-        words = answers.typed_words(entry.get_text())
-        found = answers.best([(t.score(words), t) for t in self.tools], lambda t: t.title)    # a tool on two tabs once
-        self.answers.show([(t.icon, answer_title(t), tr(t.about), lambda t=t: self.activate_tool(t)) for t in found])
-        self.back.set_visible(False)
-        self.show_page("search")
-        self.show_waiting()
-
-    def on_drop(self, _target, value, _x, _y, box):
-        box.remove_css_class("ek-over")
-        files = [f.get_path() for f in value.get_files() if f.get_path()]
-        if not files:
-            self.toast(_("Save the file to your computer first, then drop it here."))
-            return False
-        if len(files) > 1:
-            self.toast(_("One file at a time: the first one is opening."))
-        for f in files[:1]:
-            low = f.lower()
-            if low.endswith(PACKAGE_TYPES):
-                self.run_tool(N_("Install a package file"), [PACKAGES_PROGRAM, "install", f])
-            elif low.endswith(WINDOWS_TYPES):
-                self.run_tool(N_("Windows programs"), [PACKAGES_PROGRAM, "windows", f])
-            else:
-                self.toast(_("Drop an .rpm, .deb, .exe or .msi file."))
-                return False
-        return bool(files)
-
-    def pick_windows_file(self):
-        def picked(path):
-            if path is not None:
-                self.run_tool(N_("Windows programs"), [PACKAGES_PROGRAM, "windows", path])
-        open_file(self, _("Pick a Windows program"),
-                  (_("Windows programs (.exe, .msi)"), ["*.exe", "*.msi", "*.EXE", "*.MSI"]), picked)
-
-    def zoom_choice(self):
-        if not self.usual:
-            self.toast(_("Nothing to change: Zoom meetings open in Chrome, or the first one asks."))
-            return
-        zoom.CHOICE.unlink(missing_ok=True)
-        self.toast(_("Done. The next Zoom meeting asks about Chrome again."))
-        self.refresh()
-
-    def on_layout(self, button, key):
-        if not button.get_active():
-            return
-        if current_layout() == key:
-            return
-        if subprocess.run([LAYOUT_PROGRAM, key], capture_output=True, check=False).returncode == 0:
-            self.home.show_layout(key)
-            self.toast(_("Log out and back in to see the new layout."))
-            return
-        self.toast(_("The layout didn't change."))
-        for b in self.layout_buttons:
-            if b is not button:
-                b.set_active(True)
 
     def toast(self, text):
         self.toasts.add_toast(Adw.Toast(title=text, timeout=6, use_markup=False))
@@ -897,9 +279,9 @@ class Window(Adw.ApplicationWindow):
         elif page == "guide":
             self.go("guide")
         else:
-            key = page if page in self.tabs else "home"
+            key = page if page in self.top.tabs else "home"
             self.open_tab(key)
-            self.tabs[key].grab_focus()      # not the search box, so its hint stays readable
+            self.top.tabs[key].grab_focus()      # not the search box, so its hint stays readable
         self.present()
 
 

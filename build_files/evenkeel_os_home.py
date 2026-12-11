@@ -7,8 +7,10 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, GLib, Graphene, Gsk, Gtk  # noqa: E402
+import evenkeel_os_boot_page as boot_page  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
 import evenkeel_os_tiles as tiles  # noqa: E402
+from evenkeel_os_paths import TOOLS_PROGRAM  # noqa: E402
 from evenkeel_os_ui import N_, _, day_text, human  # noqa: E402
 
 SETUP = "Setup checklist"        # the tool shown as Finish setting up until setup is done
@@ -307,7 +309,17 @@ class Home:
         self.window.activate_tool(next(tool for tool in self.window.tools if tool.title == title))
 
     def on_button(self, _button):
-        self.window.on_home_button(self.action)
+        """The button on the top of Home: what it does depends on what Home is showing."""
+        w = self.window
+        if self.action == "restart":
+            if not boot_page.restart_now():
+                w.toast(_(boot_page.RESTART_FAILED))
+        elif self.action == "updates":
+            w.run_tool(N_("Automatic updates"), [TOOLS_PROGRAM, "updates"])
+        elif self.action == "boot-space":
+            w.run_tool(N_("Startup partition"), [TOOLS_PROGRAM, "boot-space"])
+        else:
+            w.activate_tool(next(t for t in w.tools if t.command == "evenkeel-os-update"))
 
     def show(self, s):
         """Fill in what the state read says: the hero, its chips, the Updates and Disk cards, and setup's row."""

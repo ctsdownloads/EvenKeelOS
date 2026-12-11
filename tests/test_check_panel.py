@@ -24,10 +24,11 @@ def run_check(monkeypatch, extra_tool=None, missing=None):
     monkeypatch.setattr(Path, "exists", lambda path: str(path) != missing and (str(path).startswith(IN_IMAGE) or
                                                                                REAL_EXISTS(path)))
     monkeypatch.delitem(sys.modules, "evenkeel_os_panel", raising=False)
-    panel = importlib.import_module("evenkeel_os_panel")
+    importlib.import_module("evenkeel_os_panel")        # the whole window loads, as the check makes sure
+    listed = sys.modules["evenkeel_os_window_tools"]
     if extra_tool:
-        tools = panel.tool_list()
-        monkeypatch.setattr(panel, "tool_list", lambda: [*tools, extra_tool(panel)])
+        tools = listed.tool_list()
+        monkeypatch.setattr(listed, "tool_list", lambda: [*tools, extra_tool(listed)])
     runpy.run_path(CHECK, run_name="__main__")
 
 
@@ -51,8 +52,8 @@ def test_a_guide_link_to_a_page_that_is_no_tab_fails_the_check(monkeypatch, caps
 
 def test_a_tool_on_a_part_no_tab_shows_fails_the_check(monkeypatch, capsys):
     with pytest.raises(SystemExit) as stopped:
-        run_check(monkeypatch, lambda panel: panel.Tool("nowhere", "Group", "Lost tool", "", "go-next-symbolic",
-                                                         "zoom"))
+        run_check(monkeypatch, lambda listed: listed.Tool("nowhere", "Group", "Lost tool", "", "go-next-symbolic",
+                                                           "zoom"))
     assert stopped.value.code == 1
     assert "Lost tool is on a part of the window no tab shows: nowhere" in capsys.readouterr().out
 

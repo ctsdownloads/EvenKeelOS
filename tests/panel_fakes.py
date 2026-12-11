@@ -180,3 +180,15 @@ def reply_window(panel, monkeypatch, program):
     shown.refresh = recorder(calls, "refresh")
     shown.calls = calls
     return shown
+
+
+def lit(shown):
+    """Which of the window's tabs are lit, of those told either way."""
+    return {key: tab.told("set_active")[-1][0] for key, tab in shown.top.tabs.items() if tab.told("set_active")}
+
+
+def state_read(**changes):
+    """The state Wheelhouse reads, with updates on, 1 GB of 2 GB used and nothing else to say."""
+    disk = types.SimpleNamespace(free=10 ** 9, used=10 ** 9, total=2 * 10 ** 9)
+    return {"staged": None, "paused": None, "on": True, "boot_low": False, "since": "", "disk": disk,
+            "unlock": False, "usual": False, "chrome": False, "setup_done": False, **changes}
