@@ -72,11 +72,11 @@ command -v ujust >/dev/null || fail 'ujust is missing'
 # The shell tools show their words through gettext, in the person's language (domain evenkeel-os).
 dnf5 -y install /usr/bin/gettext /usr/bin/msgfmt
 command -v gettext >/dev/null || fail "gettext is missing: the shell tools can't show their words"
-# Shared modules: windows and notices, network places, what works on this computer, and room for starting it.
+# Shared modules: windows and notices, network places, what works, room for starting it, and where our programs are.
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py \
-  /ctx/evenkeel_os_bootspace.py /ctx/evenkeel_os_jobs.py
+  /ctx/evenkeel_os_bootspace.py /ctx/evenkeel_os_jobs.py /ctx/evenkeel_os_paths.py
 python3 -I -c 'import sys; sys.path.insert(0, "/usr/lib/evenkeel-os")
-import evenkeel_os_ui, evenkeel_os_health, evenkeel_os_bootspace' \
+import evenkeel_os_ui, evenkeel_os_health, evenkeel_os_bootspace, evenkeel_os_paths' \
   || fail "the shared modules do not load"
 # Started from Wheelhouse, a tool's windows show inside it through evenkeel-os-dialog.
 install -Dm755 /ctx/evenkeel-os-dialog /usr/libexec/evenkeel-os-dialog

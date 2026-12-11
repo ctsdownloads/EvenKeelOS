@@ -11,6 +11,7 @@ REFRESH_AFTER = 4
 TWO_TOOLS = 2
 LAYOUT = "/usr/bin/evenkeel-os-layout"
 TOOLS = "/usr/bin/evenkeel-os-tools"
+PACKAGES = "/usr/bin/evenkeel-os-packages"
 FAILED = 1
 WELCOME_PAGE = "login-welcome"
 
@@ -764,11 +765,24 @@ def test_the_startup_partition_room_is_read_with_the_state(panel, monkeypatch, t
     assert sent[-1]["boot_low"] is True
 
 
-def test_homes_details_button_opens_the_startup_partition_warning(panel):
+@pytest.mark.parametrize(("action", "opens"), [("boot-space", ("Startup partition", [TOOLS, "boot-space"])),
+                                               ("updates", ("Automatic updates", [TOOLS, "updates"]))])
+def test_homes_details_button_opens_the_tool_home_is_showing(panel, action, opens):
     calls = []
     shown = window(panel, run_tool=lambda *args: calls.append(args))
-    shown.on_home_button("boot-space")
-    assert calls == [("Startup partition", [TOOLS, "boot-space"])]
+    shown.on_home_button(action)
+    assert calls == [opens]
+
+
+@pytest.mark.parametrize(("dropped", "opens"), [
+    ("/home/a/app.rpm", ("Install a package file", [PACKAGES, "install", "/home/a/app.rpm"])),
+    ("/home/a/setup.EXE", ("Windows programs", [PACKAGES, "windows", "/home/a/setup.EXE"]))])
+def test_a_file_dropped_on_wheelhouse_opens_the_tool_for_its_kind(panel, dropped, opens):
+    calls = []
+    shown = window(panel, run_tool=lambda *args: calls.append(args))
+    files = types.SimpleNamespace(get_files=lambda: [types.SimpleNamespace(get_path=lambda: dropped)])
+    shown.on_drop(None, files, 0, 0, Widget())
+    assert calls == [opens]
 
 
 @pytest.mark.parametrize(("maximized", "resized"), [(False, [(1508, 1102)]), (True, [])])
@@ -795,8 +809,8 @@ def test_picking_a_windows_program_opens_a_file_window_for_exe_and_msi_and_runs_
     picked(None)
     assert calls == []
     picked("/home/a/Downloads/setup.exe")
-    assert calls == [("run_tool", ("Windows programs", [panel.PACKAGES, "windows", "/home/a/Downloads/setup.exe"]),
-                      {})]
+    assert calls == [("run_tool", ("Windows programs",
+                                   [panel.PACKAGES_PROGRAM, "windows", "/home/a/Downloads/setup.exe"]), {})]
 
 
 
@@ -862,7 +876,7 @@ def test_the_command_line_opens_the_page_asked_for(panel, monkeypatch, page, wor
     app.get_active_window = lambda: types.SimpleNamespace(show=opened.append)
     monkeypatch.setattr(panel.Adw, "Application", lambda **_kwargs: app)
     panel.open_window(types.SimpleNamespace(), page)
-    assert app.told("run") == [([panel.TOOLS, f"--page={page}"],)]
+    assert app.told("run") == [([panel.TOOLS_PROGRAM, f"--page={page}"],)]
     [(_name, handler, _rest)] = app.handlers
     assert handler(app, types.SimpleNamespace(get_arguments=lambda: ["wheelhouse", *words])) == 0
     assert opened == opens

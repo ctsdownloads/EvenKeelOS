@@ -101,7 +101,7 @@ class ProgramLoader(importlib.machinery.SourceFileLoader):
 
 
 def load_program(path, name):
-    """A program file (like /usr/bin/evenkeel-os-tools), loaded as a module."""
+    """A program file with no .py ending (like evenkeel-os-tools), loaded as a module."""
     loader = ProgramLoader(name, str(path))
     module = importlib.util.module_from_spec(importlib.util.spec_from_loader(name, loader))
     loader.exec_module(module)

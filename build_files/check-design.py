@@ -4,12 +4,14 @@ import argparse
 import ast
 import collections
 import glob
+import io
 import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+import tokenize
 import tomllib
 from pathlib import Path
 
@@ -24,6 +26,12 @@ GETTEXT = {"_", "N_"}
 LOOKUPS = {"get", "pop", "setdefault"}
 SYSTEM_PATH = re.compile(r"(?<![\w/.$-])/(?:usr|etc|var|run)/[\w.@-]+(?:/[\w.@-]+)*")
 PYTHON_CALL = re.compile(r"(?:\bpython[\d.]*|\$\{?\w*PY\w*\}?)\b[^#\n]*?(?:\s-c\s|<<-?\s*['\"]?(\w+))")
+COMMENT = re.compile(r"(?:#|//).*")
+JS_COMMENT = re.compile(r"//.*|/\*[\s\S]*?\*/")
+QUOTE_JOIN = re.compile(r"""["']\s*[+\\]?\s*["']""")   # two quoted pieces meeting: side by side, +, or \ newline
+CAT_TEXT = re.compile(r"(?:\$\(|`)\s*cat\s+<<-?\s*['\"]?(\w+)\b")
+OPTION_NAMES = {"options", "opts", "flags", "modes"}     # names a set of on/off options goes by
+SHORT_TEXT_LINES = 5        # longer text for another shell (like iso/verify-image.sh's checks) is a real here-document
 SHELL_TEXT = re.compile(r"\bgettext \"([^\"$]+)\"")
 DIALOG_NAMES = re.compile(r"\bzenity\b|\bDIALOGS\b")
 OPTION = re.compile(r"(?<![\w-])--([a-z][a-z-]*)")
@@ -125,12 +133,33 @@ def yes_no_args(fn):
     return by_default | {p.arg for p in plain + a.kwonlyargs if getattr(p.annotation, "id", "") == "bool"}
 
 
+def is_option(node):
+    """A fixed option's name, like NO_CANCEL or ui.NO_CANCEL."""
+    name = getattr(node, "attr", getattr(node, "id", ""))
+    return name.isupper()
+
+
+def asked_only_what_is_in(fn):
+    """Options handed over only to be asked whether a fixed option is in them: a yes/no switch in disguise."""
+    a = fn.args
+    names = {p.arg for p in [*a.posonlyargs, *a.args, *a.kwonlyargs] if p.arg in OPTION_NAMES}
+    names |= {p.arg for p in (a.vararg, a.kwarg) if p}
+    uses = collections.defaultdict(set)
+    for n in ast.walk(fn):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id in names:
+            uses[n.id].add(id(n))
+    asked = {id(c.comparators[0]) for c in ast.walk(fn) if isinstance(c, ast.Compare) and len(c.ops) == 1
+             and isinstance(c.ops[0], (ast.In, ast.NotIn)) and isinstance(c.comparators[0], ast.Name)
+             and is_option(c.left)}
+    return {name for name, found in uses.items() if found <= asked}
+
+
 def flag_params(path, tree):
     """A yes/no argument that switches what a function does: two functions, each with one job, instead."""
     for fn in functions(tree):
         tests = {n.id for s in ast.walk(fn) if isinstance(s, (ast.If, ast.IfExp, ast.While))
                  for n in ast.walk(s.test) if isinstance(n, ast.Name)}
-        for name in sorted(yes_no_args(fn) & tests):
+        for name in sorted(yes_no_args(fn) & tests | asked_only_what_is_in(fn)):
             yield "flag-argument", path, f"{fn.name}({name})"
 
 
@@ -175,21 +204,64 @@ def shell_problems(paths):
             yield "python-in-shell", path, "lines of Python", n
 
 
+def comments(path, text):
+    """The comments in a file: Python's comment tokens (text in strings is none), JavaScript's // and /* */."""
+    if path.endswith(".js"):
+        return [line for m in JS_COMMENT.finditer(text) for line in m.group(0).split("\n")]
+    if not is_python(path, text):
+        return [m.group(0) for m in COMMENT.finditer(text)]
+    return [t.string for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
+
+
 def suppressions(paths, rules):
-    """Each switched-off warning, once per line, by file and the warnings it switches off."""
+    """Each switched-off warning, by file and the warnings it switches off; one comment may hold several."""
     marker = re.compile("(?:" + "|".join(map(re.escape, rules["markers"])) + r")[:= ]*[\w,\- ]*")
     for path in paths:
-        for line in Path(path).read_text(encoding="utf-8").split("\n"):
-            if (m := marker.search(line)) and m.group(0).strip() not in rules["allowed"]:
-                yield "switched-off-warning", path, m.group(0).strip()
+        for comment in comments(path, Path(path).read_text(encoding="utf-8")):
+            for m in marker.finditer(comment):
+                if m.group(0).strip() not in rules["allowed"]:
+                    yield "switched-off-warning", path, m.group(0).strip()
+
+
+def pieced_markers(paths, rules):
+    """A switched-off warning's marker put together from pieces, so the comment scan above never sees it."""
+    for path in paths:
+        text = Path(path).read_text(encoding="utf-8")
+        joined = QUOTE_JOIN.sub("", text)
+        for marker in rules["markers"]:
+            if joined.count(marker) > text.count(marker):
+                yield "pieced-warning-off", path, marker
+
+
+def short_shell_text(lines, end):
+    """Whether a here-document ends within SHORT_TEXT_LINES lines that aren't blank and has a $ in it, as code does."""
+    filled, dollar = 0, False
+    for line in lines:
+        if line.strip() == end:
+            return dollar
+        filled += bool(line.strip())
+        dollar = dollar or "$" in line
+        if filled > SHORT_TEXT_LINES:
+            return False
+    return False
+
+
+def hidden_shell_text(paths):
+    """A few lines read back through $(cat <<EOF): ShellCheck skips them, where a quoted string would be checked."""
+    for path in paths:
+        lines = Path(path).read_text(encoding="utf-8").split("\n")
+        for i, line in enumerate(lines):
+            if (m := CAT_TEXT.search(line)) and short_shell_text(lines[i + 1:], m.group(1)):
+                yield "hidden-from-shellcheck", path, "$(cat <<EOF)"
 
 
 def repeated_paths(paths, min_files):
     """System paths written out in several programs: say them once, in a shared file."""
     where = collections.defaultdict(set)
     for path in paths:
-        for found in SYSTEM_PATH.findall(Path(path).read_text(encoding="utf-8")):
-            where[found].add(path)
+        text = Path(path).read_text(encoding="utf-8")
+        for found in SYSTEM_PATH.findall(text.split("\n", 1)[1] if text.startswith("#!") else text):
+            where[found].add(path)      # the #! line names the interpreter, not a path the program uses
     for found, files in sorted(where.items()):
         if len(files) >= min_files:
             yield "repeated-path", found, "in several programs"
@@ -324,6 +396,8 @@ def problems(limit, rules):
     yield from python_problems(python, limit)
     yield from shell_problems(shell)
     yield from suppressions(python + shell + code["js"] + tests, limit["switched-off"])
+    yield from pieced_markers(python + shell + code["js"] + tests, limit["switched-off"])
+    yield from hidden_shell_text(shell)
     yield from repeated_paths([p for p in programs if p not in BUILD_SCRIPTS], limit["repeated-path-files"])
     yield from repeated_texts(programs, limit["repeated-text-words"])
     yield from untested_programs(list(BUILD_SCRIPTS), tests)

@@ -16,6 +16,7 @@ LIMITS = {"python-file-lines": 3, "shell-file-lines": 2, "class-lines": 6, "clas
           "repeated-text-words": 3, "repeated-path-files": 2,
           "switched-off": {"markers": ["noqa", "shellcheck disable"], "allowed": ["noqa: E402"]}}
 RULES = "/main/check-rules.py"
+SAMPLES = Path(__file__).with_name("design-samples")    # texts with markers in them, kept out of the scanned code
 FAILED = 1
 PASSED = 0
 KNOWN_NOW = "big-file | a.py | lines of code | 700\ntext-key | a.py | show\ntext-key | a.py | show\n"
@@ -91,6 +92,45 @@ def size(width=False):
                      ("flag-argument", "x.py", "wait(verbose)")]
 
 
+def test_a_switch_handed_over_as_options_is_found_but_a_real_list_a_lookup_or_a_plain_question_is_not():
+    code = '''
+def wait(proc, options):
+    cancels = ui.NO_CANCEL not in options
+    return cancels
+
+def plain(text, options=()):
+    if PULSATE in options:
+        return 1
+    return 2
+
+def show(text, options):
+    return ui.progress(text, *options) if NO_CANCEL in options else None
+
+def wanted(hits, names):
+    return [h for h in hits if h in names]
+
+def kinds(found):
+    return "service" in found
+
+def starred(text, *options):
+    return 1 if NO_CANCEL in options else 2
+
+def keyword(text, **opts):
+    cancels: bool = NO_CANCEL not in opts
+    return cancels
+
+def can_admin(caps):
+    ok = CAP_SYS_ADMIN in caps
+    return ok
+
+def missing(installed):
+    return FLATPAK not in installed
+'''
+    found = list(design.flag_params("x.py", ast.parse(code)))
+    assert found == [("flag-argument", "x.py", "wait(options)"), ("flag-argument", "x.py", "plain(options)"),
+                     ("flag-argument", "x.py", "starred(options)"), ("flag-argument", "x.py", "keyword(opts)")]
+
+
 def test_any_use_of_the_tools_script_is_found():
     code = "def a(self):\n    self.t.updates_on()\n    t = self.t\n    self.other.when\n    self.t = tools\n"
     found = sorted(design.tools_reach("x.py", ast.parse(code)))
@@ -125,6 +165,85 @@ def test_each_switched_off_warning_counts_once_except_the_allowed_import_after_t
                      ("switched-off-warning", path, "noqa: C901")]
 
 
+def sample(tmp_path, name, as_name):
+    return write(tmp_path, as_name, (SAMPLES / name).read_text())
+
+
+def last_comment(path):
+    return Path(path).read_text().rsplit("# ", 1)[1].strip()
+
+
+def test_python_text_in_strings_is_no_switched_off_warning_and_a_shell_comment_is(tmp_path):
+    python = sample(tmp_path, "strings-and-a-comment.py.txt", "a.py")
+    shell = sample(tmp_path, "a-comment.sh.txt", "b.sh")
+    found = list(design.suppressions([python, shell], LIMITS["switched-off"]))
+    assert found == [("switched-off-warning", python, last_comment(python)),
+                     ("switched-off-warning", shell, last_comment(shell))]
+
+
+def test_block_comments_in_javascript_are_comments_too(tmp_path):
+    path = sample(tmp_path, "js-comments.js.txt", "a.js")
+    expected = (SAMPLES / "js-comments.expected.txt").read_text().splitlines()
+    rules = {"markers": [expected[0], LIMITS["switched-off"]["markers"][1]], "allowed": []}
+    assert [marker for *_, marker in design.suppressions([path], rules)] == expected
+
+
+@pytest.mark.parametrize(("name", "marker"), [("pieces-side-by-side.txt", 0), ("pieces-added.txt", 0),
+                                              ("pieces-over-two-lines.txt", 0),
+                                              ("pieces-in-shell.txt", 1)])
+def test_a_switched_off_warning_put_together_from_pieces_is_found(tmp_path, name, marker):
+    path = sample(tmp_path, name, "a")
+    marker = LIMITS["switched-off"]["markers"][marker]
+    assert list(design.pieced_markers([path], LIMITS["switched-off"])) == [("pieced-warning-off", path, marker)]
+
+
+def test_every_marker_in_one_comment_counts_even_after_an_allowed_one(tmp_path):
+    path = sample(tmp_path, "two-markers.py.txt", "a.py")
+    assert list(design.suppressions([path], LIMITS["switched-off"])) == [
+        ("switched-off-warning", path, last_comment(path))]
+
+
+def test_a_marker_written_whole_or_words_that_only_look_alike_are_no_pieced_marker(tmp_path):
+    whole = sample(tmp_path, "whole-marker.py.txt", "a.py")
+    assert list(design.pieced_markers([whole], LIMITS["switched-off"])) == []
+
+
+@pytest.mark.parametrize(("lines", "found"), [(1, True), (2, True), (design.SHORT_TEXT_LINES, True),
+                                              (design.SHORT_TEXT_LINES + 1, False)])
+def test_a_few_lines_read_back_through_cat_are_found_and_a_long_block_is_not(tmp_path, lines, found):
+    body = "".join(f"echo '$x{n}'\n" for n in range(lines))
+    path = write(tmp_path, "a.sh", f"run=$(cat <<'EOF'\n{body}EOF\n)\nbash -c \"$run\"\n")
+    expected = [("hidden-from-shellcheck", path, "$(cat <<EOF)")] if found else []
+    assert list(design.hidden_shell_text([path])) == expected
+
+
+@pytest.mark.parametrize("start", ["$(cat <<-EOF", '$(cat <<"EOF"', "$(cat << 'EOF'"])
+def test_short_text_through_cat_is_found_however_the_end_word_is_written_and_blank_lines_do_not_count(tmp_path, start):
+    path = write(tmp_path, "a.sh", f"run={start}\necho '$x'\n" + "\n" * (design.SHORT_TEXT_LINES + 3) + "EOF\n)\n")
+    assert list(design.hidden_shell_text([path])) == [("hidden-from-shellcheck", path, "$(cat <<EOF)")]
+
+
+@pytest.mark.parametrize("start", ["run=`cat <<'EOF'", "run=$(cat <<'EOF' | tr a-z A-Z", "run=$(cat <<EOF  # a note"])
+def test_short_text_through_cat_is_found_in_backticks_or_with_more_after_the_end_word(tmp_path, start):
+    path = write(tmp_path, "a.sh", f"{start}\necho '$x'\nEOF\n)\n")
+    assert list(design.hidden_shell_text([path])) == [("hidden-from-shellcheck", path, "$(cat <<EOF)")]
+
+
+def test_a_short_message_through_cat_with_no_shell_in_it_is_not_hidden_text(tmp_path):
+    path = write(tmp_path, "a.sh", "msg=$(cat <<EOF\nYour disk is full.\nFree some space.\nEOF\n)\n")
+    assert list(design.hidden_shell_text([path])) == []
+
+
+def test_text_through_cat_that_never_ends_is_not_counted_as_short(tmp_path):
+    path = write(tmp_path, "a.sh", "run=$(cat <<'EOF'\necho '$x'\n")
+    assert list(design.hidden_shell_text([path])) == []
+
+
+def test_a_heredoc_that_is_not_read_back_through_cat_is_not_hidden_text(tmp_path):
+    path = write(tmp_path, "a.sh", "cat >file <<'EOF'\nx\nEOF\nwhile read -r a; do :; done <<EOF\ny\nEOF\n")
+    assert list(design.hidden_shell_text([path])) == []
+
+
 def test_a_system_path_in_enough_programs_is_found_once(tmp_path):
     a = write(tmp_path, "a.py", 'X = "/usr/libexec/evenkeel-os-tools-admin"\nY = "/etc/os-release"\n')
     b = write(tmp_path, "b.sh", "/usr/libexec/evenkeel-os-tools-admin on\ncat /etc/os-release\n")
@@ -132,6 +251,14 @@ def test_a_system_path_in_enough_programs_is_found_once(tmp_path):
     found = list(design.repeated_paths([a, b, c], 2))
     assert found == [("repeated-path", "/etc/os-release", "in several programs"),
                      ("repeated-path", "/usr/libexec/evenkeel-os-tools-admin", "in several programs")]
+
+
+def test_the_interpreter_on_the_first_line_is_no_repeated_path(tmp_path):
+    a = write(tmp_path, "a", "#!/usr/bin/bash\necho a\n")
+    b = write(tmp_path, "b", "#!/usr/bin/bash\nexec /usr/bin/bash -c b\n")
+    c = write(tmp_path, "c", "#!/usr/bin/bash\nexec /usr/bin/bash -c c\n")
+    assert list(design.repeated_paths([a, b], 2)) == []
+    assert list(design.repeated_paths([a, b, c], 2)) == [("repeated-path", "/usr/bin/bash", "in several programs")]
 
 
 def test_a_long_sentence_written_in_two_programs_is_found_in_python_or_shell(tmp_path):
@@ -223,8 +350,9 @@ def test_every_kind_of_problem_is_looked_for_in_the_right_files(monkeypatch):
              "js": ["c.js"]}
     asked = collections.defaultdict(list)
     monkeypatch.setattr(design, "listed", lambda kind, rules: lists[kind] if rules == RULES else [])
-    for name in ("big_files", "python_problems", "shell_problems", "suppressions", "repeated_paths",
-                 "repeated_texts", "untested_programs", "unsupported_dialog_options", "copies"):
+    for name in ("big_files", "python_problems", "shell_problems", "suppressions", "pieced_markers",
+                 "hidden_shell_text", "repeated_paths", "repeated_texts", "untested_programs",
+                 "unsupported_dialog_options", "copies"):
         monkeypatch.setattr(design, name, lambda *args, name=name: asked[name].append(args) or iter([(name,)]))
     found = list(design.problems(LIMITS, RULES))
     assert len(found) == len(asked) + 1     # big_files is asked twice
@@ -235,6 +363,8 @@ def test_every_kind_of_problem_is_looked_for_in_the_right_files(monkeypatch):
     assert asked["unsupported_dialog_options"] == [(["a.py", "build_files/build.sh", "b"],)]
     assert asked["suppressions"] == [(["a.py", "build_files/check-a.py", "build_files/build.sh", "b", "c.js",
                                        "tests/test_a.py"], LIMITS["switched-off"])]
+    assert asked["pieced_markers"] == asked["suppressions"]
+    assert asked["hidden_shell_text"] == [(["build_files/build.sh", "b"],)]
     assert asked["copies"] == [({"python": ["a.py", "build_files/check-a.py"], "shell": ["build_files/build.sh", "b"],
                                  "js": ["c.js"]}, 30)]
 

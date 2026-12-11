@@ -29,14 +29,13 @@ import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs, open_file  # noqa: E402
 from evenkeel_os_ui import N_, NC_, _, grown, human, ngettext, pgettext, short_home  # noqa: E402
 from evenkeel_os_packages import zoom  # noqa: E402
+from evenkeel_os_paths import ADMIN_PROGRAM, LAYOUT_PROGRAM, PACKAGES_PROGRAM, TOOLS_PROGRAM  # noqa: E402
 
 APP_ID = "io.github.ctsdownloads.evenkeel-os.Tools"
-TOOLS = "/usr/bin/evenkeel-os-tools"
 LOGIN_WELCOME = "login-welcome"     # the guide's welcome page as shown at login, with "Don't show this again"
-ADMIN = ["pkexec", "/usr/libexec/evenkeel-os-tools-admin"]
-PACKAGES = "/usr/bin/evenkeel-os-packages"
-LAYOUT = "/usr/bin/evenkeel-os-layout"
-OURS = (TOOLS, PACKAGES, "/usr/bin/evenkeel-os-update", "/usr/bin/evenkeel-os-codecs")   # their windows show here
+ADMIN = ["pkexec", ADMIN_PROGRAM]
+# Their windows show here.
+OURS = (TOOLS_PROGRAM, PACKAGES_PROGRAM, "/usr/bin/evenkeel-os-update", "/usr/bin/evenkeel-os-codecs")
 PACKAGE_TYPES = (".rpm", ".deb")
 WINDOW_WIDTH = 1040
 WINDOW_HEIGHT = 760
@@ -110,7 +109,7 @@ def spawn(argv, done=None, panel=None):
 
 
 def current_layout():
-    return subprocess.run([LAYOUT], capture_output=True, text=True, check=False).stdout.strip()
+    return subprocess.run([LAYOUT_PROGRAM], capture_output=True, text=True, check=False).stdout.strip()
 
 
 @dataclass(eq=False)
@@ -134,8 +133,8 @@ class Tool:
 
 
 def tool_list():
-    t = [TOOLS]
-    p = [PACKAGES]
+    t = [TOOLS_PROGRAM]
+    p = [PACKAGES_PROGRAM]
     return [
         Tool("home", N_("Quick fixes"), *jobs.JOBS["undo-update"], "edit-undo-symbolic", t + ["undo-update"],
              "evenkeel-os-tools undo-update", UNDO_WORDS),
@@ -185,7 +184,7 @@ def tool_list():
         Tool("apps", N_("Extras"), N_("Webcam Control"),
              N_("Your camera's size, frame rate, light, color and framing, in Brave and Chrome"),
              "camera-video-symbolic", "webcam",
-             "pkexec /usr/libexec/evenkeel-os-tools-admin webcam-control on (or off)",
+             f"pkexec {ADMIN_PROGRAM} webcam-control on (or off)",
              N_("camera webcam brave chrome resolution frame rate fps meet teams extension")),
         Tool("network", N_("This network"), N_("Network safety"),
              N_("Home, Work or Public place, and what each lets in"),
@@ -195,16 +194,16 @@ def tool_list():
         Tool("network", N_("This network"), N_("Let an app in"),
              N_("Pick an app or game so other computers can reach it"),
              "network-transmit-receive-symbolic", "ports",
-             "pkexec /usr/libexec/evenkeel-os-tools-admin let-in home app SERVICE (or work, public)",
+             f"pkexec {ADMIN_PROGRAM} let-in home app SERVICE (or work, public)",
              N_("allow open firewall game server steam minecraft jellyfin plex syncthing localsend")),
         Tool("network", N_("This network"), N_("Open a port"), N_("Let in a port by its number, with a name for it"),
              "list-add-symbolic", "ports",
-             "pkexec /usr/libexec/evenkeel-os-tools-admin let-in home ports NAME 8080/tcp (or work, public)",
+             f"pkexec {ADMIN_PROGRAM} let-in home ports NAME 8080/tcp (or work, public)",
              N_("port number tcp udp allow open firewall forward")),
         Tool("sharing", N_("Shared folders"), N_("Shared folders"),
              N_("Let computers on your Home network open folders you pick, with a password"),
              "folder-remote-symbolic", "sharing",
-             "pkexec /usr/libexec/evenkeel-os-tools-admin sharing add FOLDER ro (or rw)",
+             f"pkexec {ADMIN_PROGRAM} sharing add FOLDER ro (or rw)",
              N_("samba smb share sharing windows mac network folder files nas")),
         Tool("disk", N_("Disk space"), N_("Free up disk space"), N_("Remove old system versions and unused app parts"),
              "user-trash-symbolic", t + ["free-space"], "evenkeel-os-tools free-space", SPACE_WORDS),
@@ -952,9 +951,9 @@ class Window(Adw.ApplicationWindow):
         self.webcam_switch.add_prefix(Gtk.Image.new_from_icon_name("camera-video-symbolic"))
         self.webcam_switch.connect("notify::active", self.on_webcam_switch)
         self.webcam_installs = []
-        for which, label in (("brave", _("Install Brave")), ("chrome", _("Install Chrome"))):
+        for command, label in (("install-brave", _("Install Brave")), ("install-chrome", _("Install Chrome"))):
             b = Gtk.Button(label=label, valign=Gtk.Align.CENTER, visible=False)
-            b.connect("clicked", lambda *_args, w=which: self.run_tool(N_("Webcam Control"), [TOOLS, f"install-{w}"]))
+            b.connect("clicked", lambda *_args, c=command: self.run_tool(N_("Webcam Control"), [TOOLS_PROGRAM, c]))
             self.webcam_switch.add_suffix(b)
             self.webcam_installs.append(b)
         g.add(self.webcam_switch)
@@ -1175,9 +1174,9 @@ class Window(Adw.ApplicationWindow):
             if not boot_page.restart_now():
                 self.toast(_(boot_page.RESTART_FAILED))
         elif action == "updates":
-            self.run_tool(N_("Automatic updates"), [TOOLS, "updates"])
+            self.run_tool(N_("Automatic updates"), [TOOLS_PROGRAM, "updates"])
         elif action == "boot-space":
-            self.run_tool(N_("Startup partition"), [TOOLS, "boot-space"])
+            self.run_tool(N_("Startup partition"), [TOOLS_PROGRAM, "boot-space"])
         else:
             self.activate_tool(next(t for t in self.tools if t.command == "evenkeel-os-update"))
 
@@ -1216,9 +1215,9 @@ class Window(Adw.ApplicationWindow):
         for f in files[:1]:
             low = f.lower()
             if low.endswith(PACKAGE_TYPES):
-                self.run_tool(N_("Install a package file"), [PACKAGES, "install", f])
+                self.run_tool(N_("Install a package file"), [PACKAGES_PROGRAM, "install", f])
             elif low.endswith(WINDOWS_TYPES):
-                self.run_tool(N_("Windows programs"), [PACKAGES, "windows", f])
+                self.run_tool(N_("Windows programs"), [PACKAGES_PROGRAM, "windows", f])
             else:
                 self.toast(_("Drop an .rpm, .deb, .exe or .msi file."))
                 return False
@@ -1227,7 +1226,7 @@ class Window(Adw.ApplicationWindow):
     def pick_windows_file(self):
         def picked(path):
             if path is not None:
-                self.run_tool(N_("Windows programs"), [PACKAGES, "windows", path])
+                self.run_tool(N_("Windows programs"), [PACKAGES_PROGRAM, "windows", path])
         open_file(self, _("Pick a Windows program"),
                   (_("Windows programs (.exe, .msi)"), ["*.exe", "*.msi", "*.EXE", "*.MSI"]), picked)
 
@@ -1244,7 +1243,7 @@ class Window(Adw.ApplicationWindow):
             return
         if current_layout() == key:
             return
-        if subprocess.run([LAYOUT, key], capture_output=True, check=False).returncode == 0:
+        if subprocess.run([LAYOUT_PROGRAM, key], capture_output=True, check=False).returncode == 0:
             self.home.show_layout(key)
             self.toast(_("Log out and back in to see the new layout."))
             return
@@ -1287,4 +1286,4 @@ def open_window(tools_module, page="home"):
         win.show(want)
         return 0
     app.connect("command-line", command_line)
-    return app.run([TOOLS, f"--page={page}"])
+    return app.run([TOOLS_PROGRAM, f"--page={page}"])

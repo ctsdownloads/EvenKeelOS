@@ -1,0 +1,5 @@
+"""Where EvenKeelOS's own programs are installed, written once for every program that starts another."""
+TOOLS_PROGRAM = "/usr/bin/evenkeel-os-tools"
+PACKAGES_PROGRAM = "/usr/bin/evenkeel-os-packages"
+LAYOUT_PROGRAM = "/usr/bin/evenkeel-os-layout"
+ADMIN_PROGRAM = "/usr/libexec/evenkeel-os-tools-admin"
