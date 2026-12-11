@@ -16,10 +16,10 @@ def boot_page(panel):
 
 def boot_window(panel, monkeypatch, added=()):
     """Boot options made on the noting toolkit, in a window that notes its toasts and helpers, `added` added before."""
-    monkeypatch.setattr(panel.bootopts, "added", lambda: list(added))
+    monkeypatch.setattr(sys.modules["evenkeel_os_bootopts"], "added", lambda: list(added))
     calls = []
-    shown = panel.boot_page.BootOptions(window(panel, calls=calls, toast=recorder(calls, "toast"),
-                                               helper_reply=recorder(calls, "helper_reply")))
+    shown = sys.modules["evenkeel_os_boot_page"].BootOptions(window(
+        panel, calls=calls, toast=recorder(calls, "toast"), helper_reply=recorder(calls, "helper_reply")))
     shown.calls = calls
     return shown
 
@@ -37,7 +37,7 @@ def test_the_section_starts_checking_with_every_switch_greyed_out_and_nothing_to
     assert shown.boot_status.kwargs == {"title": "Checking…"}
     assert shown.boot_pending.kwargs["visible"] is False
     assert [b.kwargs["label"] for (b,) in shown.boot_pending.told("add_suffix")] == ["Cancel", "Apply"]
-    assert len(shown.boot_switches) == len(panel.bootopts.COMMON)
+    assert len(shown.boot_switches) == len(sys.modules["evenkeel_os_bootopts"].COMMON)
     assert all(row.kwargs["sensitive"] is False for row, _s, _a in shown.boot_switches)
     assert shown.boot_spinner.kwargs == {"visible": False}
 

@@ -8,17 +8,19 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_dialogs as dialogs  # noqa: E402
 import evenkeel_os_guide as guide  # noqa: E402
+import evenkeel_os_look_page as look_page  # noqa: E402
 import evenkeel_os_panel as panel  # noqa: E402
+import evenkeel_os_window_tools as listed  # noqa: E402
 from evenkeel_os_ui import load_program  # noqa: E402
 
 ICONS = [Path("/usr/share/icons/Adwaita"), Path("/usr/share/icons/hicolor")]
 problems = []
-tools = panel.tool_list()
-tabs = {k for k, _, _, _ in panel.TABS}
+tools = listed.tool_list()
+tabs = {k for k, _, _, _ in listed.TABS}
 SHOWN = {"object-select-symbolic", "emblem-important-symbolic", "go-next-symbolic", "document-send-symbolic",
          "view-refresh-symbolic", "edit-copy-symbolic", "go-previous-symbolic", "help-about-symbolic",
          "evenkeel-os-ships-wheel-symbolic"}
-icons = {t.icon for t in tools} | {i for _, _, i, _ in panel.TABS} | set(dialogs.ICONS.values()) | SHOWN
+icons = {t.icon for t in tools} | {i for _, _, i, _ in listed.TABS} | set(dialogs.ICONS.values()) | SHOWN
 problems.extend(
     f"icon {i} is not in this image" for i in sorted(icons) if not any(next(d.rglob(f"{i}.svg"), None) for d in ICONS)
 )
@@ -41,7 +43,7 @@ for _key, title, _icon, _about, articles in guide.TOPICS:
             if show and not is_there(show)
         )
 for t in tools:
-    if t.page not in panel.TAB_OF:
+    if t.page not in listed.TAB_OF:
         problems.append(f"{t.title} is on a part of the window no tab shows: {t.page}")
     if isinstance(t.action, list) and not shutil.which(t.action[0]):
         problems.append(f"{t.title} runs {t.action[0]}, which isn't in this image")
@@ -69,7 +71,7 @@ for f in sorted(Path("/usr/lib/evenkeel-os").glob("*.py")):
         for name in sorted(set(re.findall(r"\bself\.t\.(\w+)", f.read_text())))
         if not hasattr(tools_module, name)
     )
-pictures = [panel.LAYOUT_PICTURE.format(k) for k in ("current", "windows")]
+pictures = [look_page.LAYOUT_PICTURE.format(k) for k in ("current", "windows")]
 problems.extend(f"{p} is not in this image" for p in pictures if not Path(p).exists())
 problems.extend(
     f"the window has no {special} row" for special in ("windows", "zoom") if not any(t.action == special for t in tools)

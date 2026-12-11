@@ -1,9 +1,7 @@
-big-class | build_files/evenkeel_os_panel.py | Window | 645
 big-file | build_files/build.sh | lines of code | 657
 big-file | build_files/check-health.py | lines of code | 643
 big-file | build_files/evenkeel-os-tools | lines of code | 1206
 big-file | build_files/evenkeel_os_health.py | lines of code | 694
-big-file | build_files/evenkeel_os_panel.py | lines of code | 831
 dialog-option | build_files/evenkeel-os-tools | --timeout
 python-in-shell | boot_test/run-rollback-tests.sh | lines of Python | 6
 python-in-shell | build_files/build.sh | lines of Python | 31
@@ -11,10 +9,10 @@ python-in-shell | build_files/evenkeel-os-codecs-lib.sh | lines of Python | 1
 python-in-shell | build_files/initramfs.sh | lines of Python | 13
 python-in-shell | build_files/install-app-translations.sh | lines of Python | 1
 python-in-shell | iso/src/build.sh | lines of Python | 24
-reaches-into-tools | build_files/evenkeel_os_panel.py | DISK_UNLOCK_ON
-reaches-into-tools | build_files/evenkeel_os_panel.py | paused_until
-reaches-into-tools | build_files/evenkeel_os_panel.py | updates_on
-reaches-into-tools | build_files/evenkeel_os_panel.py | when
+reaches-into-tools | build_files/evenkeel_os_window_state.py | DISK_UNLOCK_ON
+reaches-into-tools | build_files/evenkeel_os_window_state.py | paused_until
+reaches-into-tools | build_files/evenkeel_os_window_state.py | updates_on
+reaches-into-tools | build_files/evenkeel_os_window_state.py | when
 repeated-path | /etc/group | in several programs
 repeated-path | /etc/yum.repos.d | in several programs
 repeated-path | /run/user | in several programs

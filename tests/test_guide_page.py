@@ -5,6 +5,11 @@ import pytest
 from panel_fakes import Widget, page_of, recorder, window
 
 
+def jobs_module():
+    """The shared state file names, as the window loaded them."""
+    return sys.modules["evenkeel_os_jobs"]
+
+
 def page_module():
     """The guide page's module, as the window loaded it."""
     return sys.modules["evenkeel_os_guide_page"]
@@ -35,6 +40,8 @@ def test_only_the_welcome_page_holds_the_box_to_hide_it_at_login(panel, monkeypa
     shown.add_to(Widget())
     assert len([g for g in groups if (shown.hide,) in g.told("add")]) == 1
     assert shown.hide.kwargs["visible"] is False
+    assert shown.hide.kwargs["label"] == "Don't show this again at login"
+    assert shown.hide.handlers == [("toggled", shown.on_hide, ())]
 
 
 def test_a_topic_row_and_the_full_guide_row_open_their_pages(panel, monkeypatch):
@@ -99,9 +106,9 @@ def test_settings_that_did_not_open_say_so(panel):
 
 def test_dont_show_the_guide_again_is_saved_in_the_shared_state_folder_and_unticking_clears_it(
         panel, monkeypatch, tmp_path):
-    monkeypatch.setattr(panel.jobs, "STATE", tmp_path / "state")
+    monkeypatch.setattr(jobs_module(), "STATE", tmp_path / "state")
     hidden = tmp_path / "state" / "guide-hidden"
-    monkeypatch.setattr(panel.jobs, "GUIDE_HIDDEN", hidden)
+    monkeypatch.setattr(jobs_module(), "GUIDE_HIDDEN", hidden)
     shown = page_of(page_module().GuidePages, window(panel))
     ticked = Widget()
     ticked.get_active = lambda: True
@@ -114,8 +121,8 @@ def test_dont_show_the_guide_again_is_saved_in_the_shared_state_folder_and_untic
 
 def test_a_mark_that_cannot_be_saved_says_so(panel, monkeypatch, tmp_path):
     (tmp_path / "file").write_text("")
-    monkeypatch.setattr(panel.jobs, "STATE", tmp_path / "file" / "state")      # a file where a folder must go
-    monkeypatch.setattr(panel.jobs, "GUIDE_HIDDEN", tmp_path / "file" / "state" / "guide-hidden")
+    monkeypatch.setattr(jobs_module(), "STATE", tmp_path / "file" / "state")      # a file where a folder must go
+    monkeypatch.setattr(jobs_module(), "GUIDE_HIDDEN", tmp_path / "file" / "state" / "guide-hidden")
     shown = page_of(page_module().GuidePages, window(panel, toast=recorder(calls := [], "toast")))
     ticked = Widget()
     ticked.get_active = lambda: True

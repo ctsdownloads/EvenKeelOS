@@ -42,7 +42,8 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `build_files/evenkeel-os-update`, `evenkeel-os-update-helper` | **System Update**, and its Python helper for progress text and what's new |
 | `build_files/evenkeel-os-packages`, `evenkeel_os_packages/`, `evenkeel-os-box-run`, `evenkeel-os-hwrules` | **Install Package File**, **Remove Apps**, **Repair App Boxes**, **Start Apps at Login**, and their helpers |
 | `build_files/evenkeel-os-tools`, `-admin`, `-safe`, `evenkeel_os_panel.py`, `evenkeel_os_panel_words.py`, `check-panel.py` | **Wheelhouse**: the window, the words its Network safety and Shared folders banners and rows work out from their state (in `evenkeel_os_panel_words.py`, with no window, so tests run them), every job, its two root helpers, and the build check that every tool has a row |
-| `build_files/evenkeel_os_network_page.py`, `evenkeel_os_sharing_page.py`, `evenkeel_os_webcam_page.py`, `evenkeel_os_guide_page.py`, `evenkeel_os_boot_page.py`, `evenkeel_os_letin_page.py`, `evenkeel_os_gtk.py` | **Wheelhouse's pages**, each in its own file: Network, Shared folders, Webcam Control, the EvenKeelOS guide, Boot options, and Apps and ports let in. The window holds them and lends them its toasts and its admin helper; `evenkeel_os_gtk.py` picks the GTK 4 and libadwaita versions once for all of them. The build installs every `evenkeel_os_*_page.py` |
+| `build_files/evenkeel_os_apps_page.py`, `evenkeel_os_updates_page.py`, `evenkeel_os_network_page.py`, `evenkeel_os_sharing_page.py`, `evenkeel_os_look_page.py`, `evenkeel_os_help_page.py`, `evenkeel_os_webcam_page.py`, `evenkeel_os_guide_page.py`, `evenkeel_os_boot_page.py`, `evenkeel_os_letin_page.py`, `evenkeel_os_gtk.py` | **Wheelhouse's pages**, each in its own file: Apps, Updates and disk, Network, Shared folders, Look and feel, Help, Webcam Control, the EvenKeelOS guide, Boot options, and Apps and ports let in. The window holds them and lends them its toasts and its admin helper; `evenkeel_os_gtk.py` picks the GTK 4 and libadwaita versions once for all of them. The build installs every `evenkeel_os_*_page.py` |
+| `build_files/evenkeel_os_window_tools.py`, `evenkeel_os_window_cards.py`, `evenkeel_os_window_top.py`, `evenkeel_os_window_state.py` | **Wheelhouse's window parts**: the tabs and the tools list (names, words search finds, what each runs), each tab built from its tools' cards and rows, the top bar with the tabs and search, and reading the state off screen. `evenkeel_os_panel.py` keeps the window itself: moving between pages, running one tool at a time, and the admin helper. The build installs every `evenkeel_os_window_*.py` |
 | `build_files/evenkeel_os_dialogs.py`, `evenkeel-os-dialog`, `check-dialogs.py` | A tool's questions, lists, password box and progress inside the Wheelhouse window: the window's side, the program tools started from it use in place of zenity (same options and answers), and the build check that no tool runs zenity itself and that the answers match |
 | `build_files/evenkeel-os-updates-pause-check`, `50-evenkeel-os-pause.conf` | Skips automatic updates during the pause after an undo |
 | `build_files/greenboot/`, `evenkeel-os-rolled-back.desktop` | Automatic rollback: greenboot's start-up checks (login screen, networking, a working desktop after a login), the retry counter (2 bad starts) started as soon as an update is installed, a one-time repair of boot menus where greenboot's file ran into the next one (it and the retry-counter step unlock `/boot` only in their own private mount namespace, so an update writing to `/boot` isn't affected), the rollback tests (each breaks one real thing, only with its kernel argument; `check-rollback-tests.py` checks each listed test reaches its piece), the note and update pause after a rollback, and the settings repair (`build_files/greenboot/evenkeel-os-settings` saves, checks and repairs and does the test's delete step; `build_files/greenboot/evenkeel-os-settings-test` is the test, with its own polkit action in the Wheelhouse policy and the admin password every time; the greenboot steps `05-evenkeel-os-settings.sh` (start-up check), `50-evenkeel-os-settings-repair.sh` (after a failed start) and `95-evenkeel-os-settings-save.sh` (after a good start, last); `build_files/check-settings-repair.py` runs the check and repair on a made-up `/etc`, including systemd's generic copies; `build_files/50-evenkeel-os-firstboot.conf` makes the first-start setup ask no questions, so a start without `machine-id` isn't held up before the checks) |
@@ -65,6 +66,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
+| `quay.io-fedora-ostree-desktops.pub` | The Fedora Atomic Desktops team's public key, for checking the base image's signature before building |
 | `build_files/verify-signed-image` | Checks an image's signature before anything is built on it (see [Signatures checked before building](#signatures-checked-before-building)) |
 | `build_files/webcam-control/`, `pack-webcam-control.py`, `webcam-control-public.pem`, `evenkeel-os-webcam-control.service` | [Webcam Control](#webcam-control), its packing and signing, and the copy job that puts it where the browsers read it |
 | `tests/`, `build_files/check-tests.py` | The tests, and the check that every changed line of Python is run by one (see [Code checks](#code-checks)) |
@@ -102,15 +104,19 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 A separate docs check fails when the README's contents table or a link is out of
 date.
 
-A failed signing step leaves an unsigned image that a signed rebase rejects.
+The signing step tries 5 times, a minute apart, because Sigstore's public log sometimes fails for a moment.
+The `latest` tag, the one computers update from, moves only after the image is signed, so a signing step that still fails leaves `latest` on the last signed image.
 
 ### Signatures checked before building
 
 - **Fedora's base image.** Before building, GitHub checks Fedora's signature on
-  `quay.io/fedora-ostree-desktops/silverblue:45` against Fedora's key (from
-  Fedora's own `gitlab.com/fedora/ostree/ci-test` repository, the key Universal
-  Blue checks too), then builds on exactly that copy, by its digest. A copy
-  without Fedora's signature stops the build.
+  `quay.io/fedora-ostree-desktops/silverblue:45` against the Fedora Atomic
+  Desktops team's signing key for those images, kept in this repository as
+  `quay.io-fedora-ostree-desktops.pub` (the same key Universal Blue and
+  secureblue keep), then builds on exactly that copy, by its digest. A copy
+  without that signature stops the build. The key is kept here because Fedora
+  removed it from the repository it was downloaded from when it deprecated
+  these images.
 - **The published EvenKeelOS image.** Every build also checks the signature on
   `ghcr.io/ctsdownloads/evenkeel-os:latest` against `cosign.pub` (a warning
   only, so a newer build can still replace an unsigned image), and the live

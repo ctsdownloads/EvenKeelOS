@@ -2,4 +2,5 @@
 TOOLS_PROGRAM = "/usr/bin/evenkeel-os-tools"
 PACKAGES_PROGRAM = "/usr/bin/evenkeel-os-packages"
 LAYOUT_PROGRAM = "/usr/bin/evenkeel-os-layout"
+CODECS_PROGRAM = "/usr/bin/evenkeel-os-codecs"
 ADMIN_PROGRAM = "/usr/libexec/evenkeel-os-tools-admin"

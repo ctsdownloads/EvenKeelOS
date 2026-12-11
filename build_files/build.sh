@@ -638,7 +638,7 @@ done
 # Tools for experts stay installed, opened by their command in a terminal, but out of Show Apps and its search.
 sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true' \
   /usr/share/applications/{firewall-config,htop,nvtop,input-remapper-gtk,org.gnome.tweaks}.desktop
-install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_dialogs.py /ctx/evenkeel_os_panel.py /ctx/evenkeel_os_panel_words.py \
+install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_dialogs.py /ctx/evenkeel_os_panel*.py /ctx/evenkeel_os_window_*.py \
   /ctx/evenkeel_os_home.py /ctx/evenkeel_os_tiles.py /ctx/evenkeel_os_answers.py /ctx/evenkeel_os_gtk.py /ctx/evenkeel_os_*_page.py
 # The EvenKeelOS guide in Wheelhouse, Help; New to EvenKeelOS? at login after the setup checklist until ticked.
 install -Dm644 /ctx/evenkeel_os_guide.py /usr/lib/evenkeel-os/evenkeel_os_guide.py
