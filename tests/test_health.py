@@ -1,8 +1,7 @@
 import os
 
-import pytest
-
 import evenkeel_os_health as health
+import pytest
 
 MAKER_AND_ID = "8086:1234"
 COMPARISONS_SKIPPED = 2

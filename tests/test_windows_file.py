@@ -2,7 +2,8 @@ import types
 
 import pytest
 from evenkeel_os_packages import artcraft, boxes, common, flathub, installed, repo_apps, vpn, windows_file, zoom
-from package_fakes import recorder, stub, watch
+from package_fakes import stub, watch
+from panel_fakes import recorder
 
 RPM_BOX = common.BOXES["rpm"]["name"]
 CLOSED_EXIT = 1

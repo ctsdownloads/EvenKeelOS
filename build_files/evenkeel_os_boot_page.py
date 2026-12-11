@@ -1,12 +1,8 @@
 """Boot options in Wheelhouse: common fixes as switches and your own settings, saved together with Apply."""
-import gi
-
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-from gi.repository import Adw, GLib, Gtk  # noqa: E402
-import evenkeel_os_bootopts as bootopts  # noqa: E402
-from evenkeel_os_tiles import icon_button  # noqa: E402
-from evenkeel_os_ui import N_, _  # noqa: E402
+from evenkeel_os_gtk import Adw, GLib, Gtk
+import evenkeel_os_bootopts as bootopts
+from evenkeel_os_tiles import icon_button
+from evenkeel_os_ui import N_, _
 
 BOOT_OPTIONS = ["pkexec", "/usr/libexec/evenkeel-os-boot-options"]
 RESTART_FAILED = N_("The restart didn't start. Use the menu at the top right.")

@@ -5,10 +5,22 @@ import types
 import evenkeel_os_ui as ui
 import pytest
 from evenkeel_os_packages import (
-    after_restart, artcraft, boxes, cli, common, install_file, launchers, login_apps, remove_apps, vpn, windows,
-    windows_file, zoom,
+    after_restart,
+    artcraft,
+    boxes,
+    cli,
+    common,
+    install_file,
+    launchers,
+    login_apps,
+    remove_apps,
+    vpn,
+    windows,
+    windows_file,
+    zoom,
 )
-from package_fakes import move_files, recorder, stub
+from package_fakes import move_files, stub
+from panel_fakes import recorder
 
 USAGE_SHOWN = 2
 LOCK_BUSY = 1

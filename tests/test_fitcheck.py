@@ -1,7 +1,6 @@
 import sys
-from pathlib import Path
 import types
-
+from pathlib import Path
 
 from conftest import ISO_SRC
 

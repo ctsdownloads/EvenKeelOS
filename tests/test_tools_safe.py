@@ -1,7 +1,6 @@
 import evenkeel_os_health as health
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 safe = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-tools-safe", "tools_safe")
 NOW = 1_800_000_000

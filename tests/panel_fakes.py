@@ -6,7 +6,6 @@ import types
 
 import evenkeel_os_network as net
 
-
 JOURNAL = []        # every widget made and every call made, across all widgets, in the order they happened
 
 
@@ -138,3 +137,46 @@ class Program:
 
     def finish(self):
         self.callback(self, "result")
+
+
+def recorder(calls, name, codes=None):
+    """A function that notes each call as (name, args, kwargs) in calls and answers codes[name]."""
+    def call(*args, **kwargs):
+        calls.append((name, args, kwargs))
+        return (codes or {}).get(name)
+    return call
+
+
+def page_of(kind, made_window, **attributes):
+    """A Wheelhouse page made without building it: in made_window, with only the attributes the test gives it."""
+    made = object.__new__(kind)
+    made.__dict__.update(attributes, window=made_window)
+    return made
+
+
+def words_of(card):
+    return card.name.kwargs["label"], card.line.told("set_label")[-1][0] if card.line.told("set_label") else \
+        card.line.kwargs["label"]
+
+
+def choices_on(card):
+    """The names of a card's choice buttons, and which is picked."""
+    (row,) = [w for (w,) in card.told("append") if "ek-seg" in w.kwargs.get("css_classes", [])]
+    buttons = [b for (b,) in row.told("append")]
+    return [b.kwargs["label"] for b in buttons], [b.kwargs["active"] for b in buttons].index(True) if any(
+        b.kwargs["active"] for b in buttons) else None, buttons
+
+
+STARTED_FLAGS = SubprocessFlags.STDOUT_PIPE | SubprocessFlags.STDERR_SILENCE
+
+
+def reply_window(panel, monkeypatch, program):
+    """A window whose program starts are noted in program, and whose toasts, refreshes and callbacks are noted."""
+    calls = []
+    monkeypatch.setattr(panel.Gio, "Subprocess", types.SimpleNamespace(new=program.new))
+    monkeypatch.setattr(panel.GLib, "timeout_add_seconds", lambda *args: calls.append(("timeout", args, {})))
+    shown = window(panel)
+    shown.toast = recorder(calls, "toast")
+    shown.refresh = recorder(calls, "refresh")
+    shown.calls = calls
+    return shown

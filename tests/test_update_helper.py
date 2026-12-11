@@ -1,9 +1,8 @@
 import json
 import sys
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 update_helper = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-update-helper", "update_helper")
 START = 1000.0

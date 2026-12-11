@@ -198,7 +198,7 @@ install -Dm644 /ctx/evenkeel-os-packages-after-restart.desktop /etc/xdg/autostar
 for z in home work public; do install -Dm644 "/ctx/firewall/evenkeel-$z.xml" "/usr/lib/firewalld/zones/evenkeel-$z.xml"; done
 firewall-offline-cmd --set-default-zone=evenkeel-public
 # Let an app in, Open a port: what each place lets in beyond its own settings, and the list of apps to pick from.
-install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_letin.py /ctx/evenkeel_os_letin_page.py
+install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_letin.py
 python3 -I /ctx/make-let-in-apps.py /usr/lib/evenkeel-os /ctx/let-in-checked.txt
 # Once, on computers installed earlier: Work lets nothing in, like a Public place.
 install -Dm644 /ctx/evenkeel-os-work-update.service /usr/lib/systemd/system/evenkeel-os-work-update.service
@@ -639,7 +639,7 @@ done
 sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true' \
   /usr/share/applications/{firewall-config,htop,nvtop,input-remapper-gtk,org.gnome.tweaks}.desktop
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_dialogs.py /ctx/evenkeel_os_panel.py /ctx/evenkeel_os_panel_words.py \
-  /ctx/evenkeel_os_home.py /ctx/evenkeel_os_tiles.py /ctx/evenkeel_os_boot_page.py /ctx/evenkeel_os_answers.py
+  /ctx/evenkeel_os_home.py /ctx/evenkeel_os_tiles.py /ctx/evenkeel_os_answers.py /ctx/evenkeel_os_gtk.py /ctx/evenkeel_os_*_page.py
 # The EvenKeelOS guide in Wheelhouse, Help; New to EvenKeelOS? at login after the setup checklist until ticked.
 install -Dm644 /ctx/evenkeel_os_guide.py /usr/lib/evenkeel-os/evenkeel_os_guide.py
 install -Dm644 /ctx/evenkeel-os-guide.desktop /etc/xdg/autostart/evenkeel-os-guide.desktop

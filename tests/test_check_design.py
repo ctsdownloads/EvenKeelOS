@@ -6,9 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 design = evenkeel_os_ui.load_program("build_files/check-design.py", "check_design")
 

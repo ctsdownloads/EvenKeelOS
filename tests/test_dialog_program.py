@@ -2,9 +2,8 @@ import importlib
 import sys
 import types
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 from panel_fakes import ToolkitError, Widget, install_toolkit
 
 dialog = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-dialog", "dialog_program")

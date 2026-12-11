@@ -1,9 +1,8 @@
 import types
 from pathlib import Path
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 from build_check_fakes import dies
 
 check = evenkeel_os_ui.load_program("build_files/check-rollback-tests.py", "check_rollback_tests")

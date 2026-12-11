@@ -55,6 +55,14 @@ def test_a_banner_takes_one_colour_at_a_time(tiles):
     assert banner.root.told("add_css_class") == [("ek-home",)]
 
 
+def test_a_row_of_choices_sits_along_the_bottom_of_its_card_inside_its_edges(tiles):
+    card = tiles.Tile("folder-symbolic", "Here")
+    row = Widget()
+    card.add_choices(row)
+    assert [row.told(side) for side in ("set_margin_start", "set_margin_end", "set_margin_bottom")] == [[(18,)]] * 3
+    assert card.told("append")[-1] == (row,)
+
+
 def test_a_card_that_is_pressed_runs_what_it_was_given(tiles):
     pressed = []
     card = tiles.Tile("icon-name", "Name", "Its line", lambda: pressed.append(True), ("ek-small",))

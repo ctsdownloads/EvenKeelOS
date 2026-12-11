@@ -1,13 +1,9 @@
 """Network safety in Wheelhouse: the apps and ports each place lets in, with Let an app in and Open a port."""
-import gi
-
-gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gtk  # noqa: E402
-import evenkeel_os_letin as letin  # noqa: E402
-import evenkeel_os_network as net  # noqa: E402
-from evenkeel_os_tiles import icon_button  # noqa: E402
-from evenkeel_os_ui import _, N_, grown  # noqa: E402
+from evenkeel_os_gtk import Adw, Gdk, Gtk
+import evenkeel_os_letin as letin
+import evenkeel_os_network as net
+from evenkeel_os_tiles import icon_button
+from evenkeel_os_ui import _, N_, grown
 
 KEYS = {net.HOME: "home", net.WORK: "work", net.PUBLIC: "public"}
 LINE = N_("On top of what the place itself lets in. Each change asks for your password.")

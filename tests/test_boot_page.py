@@ -2,8 +2,7 @@ import sys
 import types
 
 import pytest
-from package_fakes import recorder
-from panel_fakes import Program, Widget, window
+from panel_fakes import Program, Widget, recorder, window
 
 PSR = ("i915.enable_psr=0",)
 ABM = "amdgpu.abmlevel=0"

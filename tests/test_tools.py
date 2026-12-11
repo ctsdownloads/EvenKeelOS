@@ -4,11 +4,10 @@ import sys
 import time
 import types
 
-import pytest
-
 import evenkeel_os_health as health
 import evenkeel_os_jobs
 import evenkeel_os_ui
+import pytest
 from evenkeel_os_packages import flathub
 from fake_screen import Screen
 

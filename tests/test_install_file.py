@@ -3,9 +3,21 @@ import tarfile
 
 import pytest
 from evenkeel_os_packages import (
-    app_list, boxes, common, flathub, install_file, installed, printers, reading, sources, targets, update_notes, vpn,
+    app_list,
+    boxes,
+    common,
+    flathub,
+    install_file,
+    installed,
+    printers,
+    reading,
+    sources,
+    targets,
+    update_notes,
+    vpn,
 )
-from package_fakes import Pkg, move_files, recorder, stub, watch
+from package_fakes import Pkg, move_files, stub, watch
+from panel_fakes import recorder
 
 NEEDS = reading.NEEDS
 EXIT_STOPPED = 1

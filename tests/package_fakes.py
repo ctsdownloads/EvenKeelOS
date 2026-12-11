@@ -1,6 +1,6 @@
 """Stand-ins the package tests share: what the person sees and answers, replaced functions, and where files go."""
-from fake_screen import Screen
 from evenkeel_os_packages import after_restart, common, windows
+from fake_screen import Screen
 
 FAILED_EXIT = 1
 SCREEN_FUNCTIONS = ("say", "ask", "notify", "offer_restart", "pick_from_list", "launch")
@@ -64,9 +64,3 @@ class Pkg:
         self.nevra = f"{name}-{evr}.{self.arch}"
 
 
-def recorder(calls, name, codes=None):
-    """A function that notes each call as (name, args, kwargs) in calls and answers codes[name]."""
-    def call(*args, **kwargs):
-        calls.append((name, args, kwargs))
-        return (codes or {}).get(name)
-    return call

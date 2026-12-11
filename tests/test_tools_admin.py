@@ -1,7 +1,7 @@
 import io
-import pytest
 
 import evenkeel_os_ui
+import pytest
 
 admin = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-tools-admin", "tools_admin")
 HANDLERS = ("updates", "disk_unlock_check", "disk_unlock", "test_rollback_clear", "test_rollback", "keep_update",

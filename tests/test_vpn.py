@@ -1,9 +1,8 @@
 import json
 import types
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 vpn = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-vpn", "vpn")
 SYSTEMCTL = "/usr/bin/systemctl"

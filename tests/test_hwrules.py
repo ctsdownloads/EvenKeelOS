@@ -1,8 +1,7 @@
 import os
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 hwrules = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-hwrules", "hwrules")
 MAKER = 'ATTRS{idVendor}=="1234"'

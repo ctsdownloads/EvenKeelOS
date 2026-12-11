@@ -3,9 +3,8 @@ import types
 from pathlib import Path
 from unittest import mock
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 from build_check_fakes import dies
 
 with mock.patch.object(sys, "argv", ["check-settings-repair.py"]):

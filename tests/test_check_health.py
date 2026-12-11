@@ -4,10 +4,9 @@ import sys
 import types
 from unittest import mock
 
-import pytest
-
 import evenkeel_os_health as health
 import evenkeel_os_ui
+import pytest
 from build_check_fakes import dies
 
 with mock.patch.object(sys, "argv", ["check-health.py"]):

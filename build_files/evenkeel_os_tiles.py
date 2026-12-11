@@ -153,6 +153,13 @@ class Tile(Gtk.Box):
         self.line.set_label(text)
         self.line.set_visible(bool(text))
 
+    def add_choices(self, row):
+        """A row of choices along the bottom of the card, inside its edges."""
+        row.set_margin_start(18)
+        row.set_margin_end(18)
+        row.set_margin_bottom(18)
+        self.append(row)
+
     def corner(self, widget):
         """A switch or a button in the top right corner, on its own: pressing it doesn't press the card."""
         widget.set_halign(Gtk.Align.END)

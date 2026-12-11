@@ -15,19 +15,23 @@ import evenkeel_os_boot_page as boot_page  # noqa: E402
 import evenkeel_os_bootopts as bootopts  # noqa: E402
 import evenkeel_os_bootspace as bootspace  # noqa: E402
 import evenkeel_os_guide as guide  # noqa: E402
+import evenkeel_os_guide_page as guide_page  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
 import evenkeel_os_home as home_page  # noqa: E402
 import evenkeel_os_jobs as jobs  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_letin_page as letin_page  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
+import evenkeel_os_network_page as network_page  # noqa: E402
 import evenkeel_os_panel_words as panel_words  # noqa: E402
 import evenkeel_os_sharing as sharing  # noqa: E402
+import evenkeel_os_sharing_page as sharing_page  # noqa: E402
 import evenkeel_os_tiles as tiles  # noqa: E402
 import evenkeel_os_webcam as webcam  # noqa: E402
+import evenkeel_os_webcam_page as webcam_page  # noqa: E402
 import evenkeel_os_yours as yours  # noqa: E402
 from evenkeel_os_dialogs import Dialogs, open_file  # noqa: E402
-from evenkeel_os_ui import N_, NC_, _, grown, human, ngettext, pgettext, short_home  # noqa: E402
+from evenkeel_os_ui import N_, NC_, _, grown, human, pgettext  # noqa: E402
 from evenkeel_os_packages import zoom  # noqa: E402
 from evenkeel_os_paths import ADMIN_PROGRAM, LAYOUT_PROGRAM, PACKAGES_PROGRAM, TOOLS_PROGRAM  # noqa: E402
 
@@ -274,6 +278,10 @@ class Window(Adw.ApplicationWindow):
         self.narrow_rows = []        # cards side by side that go one under another in a narrow window
         self.narrowest_rows = []     # banners with a button, which put it under their words only when narrower
         self.usual = False           # Zoom meetings open in the usual browser; read with the rest of the state
+        self.network = network_page.NetworkPage(self)
+        self.sharing = sharing_page.SharingPage(self)
+        self.webcam = webcam_page.WebcamPage(self)
+        self.guide = guide_page.GuidePages(self, page_names(), spawn)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         for key, _name, _icon, _parts in TABS:
             self.stack.add_named(self.page(key), key)
@@ -282,7 +290,7 @@ class Window(Adw.ApplicationWindow):
         self.stack.add_named(self.dialogs.widget, "tool")
         self.trail = []              # pages the back arrow returns to, newest last
         self.last_tab = "home"       # the page an emptied search box goes back to
-        self.guide_pages()
+        self.guide.add_to(self.stack)
         self.detail_pages()
         self.toasts.set_child(self.build_content())
         self.set_content(self.toasts)
@@ -374,7 +382,7 @@ class Window(Adw.ApplicationWindow):
     def page_start(self, key, page):
         """The sections a page has above its cards."""
         starts = {"home": self.home_start, "apps": self.apps_start, "updates": self.updates_start,
-                  "disk": self.disk_start, "network": self.network_page, "sharing": self.sharing_page,
+                  "disk": self.disk_start, "network": self.network.fill, "sharing": self.sharing.fill,
                   "look": self.look_start, "help": self.help_start}
         if key in starts:
             starts[key](page)
@@ -427,11 +435,11 @@ class Window(Adw.ApplicationWindow):
         if tool.key:
             self.subtitles.setdefault(tool.key, []).append(card)
         if tool.action == "webcam":
-            self.webcam_card = card
+            self.webcam.card = card
             switch = card.corner(Gtk.Switch(sensitive=False))
             switch.update_property([Gtk.AccessibleProperty.LABEL], [tr(tool.title)])
             for name in ("active", "sensitive"):
-                self.webcam_switch.bind_property(name, switch, name, BOTH_WAYS)
+                self.webcam.switch.bind_property(name, switch, name, BOTH_WAYS)
         return card
 
     def tool(self, title):
@@ -453,10 +461,10 @@ class Window(Adw.ApplicationWindow):
         self.detail_page("boot", tiles.Banner("preferences-other-symbolic", tiles.ENGINE_ROOM, _("Boot options"),
                                               _(boot_page.LINE)), boot.groups)
         self.detail_page("ports", tiles.Banner("security-high-symbolic", tiles.CROWS_NEST, _("Apps and ports let in"),
-                                               _(letin_page.LINE)), [self.let_in.group])
+                                               _(letin_page.LINE)), [self.network.let_in.group])
         self.detail_page("webcam", tiles.Banner(
             "camera-video-symbolic", tiles.WHEELHOUSE, _("Webcam Control"),
-            _("Your camera's size, frame rate, light, color and framing, in Brave and Chrome")), [self.webcam_group])
+            _("Your camera's size, frame rate, light, color and framing, in Brave and Chrome")), [self.webcam.group])
         for name, (group, line) in zip(("dark", "slides", "fonts"), self.yours.pages, strict=True):
             t = next(t for t in self.tools if t.action == name)
             self.detail_page(name, tiles.Banner(t.icon, tiles.WHEELHOUSE, tr(t.title), line or tr(t.about)), [group])
@@ -473,7 +481,6 @@ class Window(Adw.ApplicationWindow):
         page.add(tiles.Banner("view-app-grid-symbolic", tiles.WHEELHOUSE, _("Apps"),
                               _("Get new apps, manage the ones you have, and add extras.")).root)
         self.first_cards["apps"] = [self.drop_zone()]
-        self.webcam_section()
 
     def drop_zone(self):
         card = tiles.Tile("document-send-symbolic", _("Drop a file here"),
@@ -558,73 +565,6 @@ class Window(Adw.ApplicationWindow):
             "utilities-terminal-symbolic", _("Prefer the terminal?"), _("Every tool's command, with a copy button"),
             lambda: self.go("terminal"))]
 
-    def guide_pages(self):
-        """The guide: a list of topics, and a page of numbered steps for each. Show me opens what a step names."""
-        home = Adw.PreferencesPage()
-        home.add(self.guide_banner(_(guide.TITLE), _(guide.INTRO)))
-        g = Adw.PreferencesGroup()
-        for key, title, icon, about, _articles in guide.TOPICS:
-            row = Adw.ActionRow(title=_(title), subtitle=_(about), activatable=True)
-            row.add_prefix(Gtk.Image.new_from_icon_name(icon))
-            row.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
-            row.connect("activated", lambda *_, k=key: self.go(f"guide-{k}"))
-            g.add(row)
-        home.add(g)
-        self.stack.add_named(home, "guide")
-        for key, title, _icon, about, articles in guide.TOPICS:
-            page = Adw.PreferencesPage()
-            # Translators: adds the final full stop to a short description of a guide topic.
-            page.add(self.guide_banner(_(title), _("{summary}.").format(summary=_(about))))
-            for heading, steps in articles:
-                g = Adw.PreferencesGroup(title=_(heading))
-                for n, (text, show) in enumerate(steps, 1):
-                    row = Adw.ActionRow(title=_(text), title_lines=0)
-                    row.add_prefix(Gtk.Label(label=f"{n}", width_chars=2, css_classes=["heading", "dim-label"]))
-                    if show:
-                        b = Gtk.Button(label=_("Show me"), valign=Gtk.Align.CENTER)
-                        b.update_property([Gtk.AccessibleProperty.LABEL],
-                                          [_("Show me: {target}").format(target=self.guide_target(show))])
-                        b.connect("clicked", lambda *_, s=show: self.on_show_me(s))
-                        row.add_suffix(b)
-                    g.add(row)
-                page.add(g)
-            if key == guide.WELCOME:
-                g = Adw.PreferencesGroup()
-                more = Adw.ActionRow(title=_("The full guide"), subtitle=_("How to do things, step by step"),
-                                     activatable=True)
-                more.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
-                more.connect("activated", lambda *_args: self.go("guide"))
-                g.add(more)
-                self.guide_hide = Gtk.CheckButton(label=_("Don't show this again at login"), visible=False,
-                                                  margin_top=12)
-                self.guide_hide.connect("toggled", self.on_guide_hide)
-                g.add(self.guide_hide)
-                page.add(g)
-            self.stack.add_named(page, f"guide-{key}")
-
-    @staticmethod
-    def guide_banner(title, text):
-        g = Adw.PreferencesGroup()
-        g.add(tiles.Banner("help-about-symbolic", tiles.WHEELHOUSE, title, text).root)
-        return g
-
-    @staticmethod
-    def guide_target(show):
-        kind, _sep, key = show.partition(":")
-        if kind == "page":
-            return page_names()[panel_words.DETAIL_TAB.get(key, key)]
-        if kind == "topic":
-            return _(guide.topic(key)[1])
-        return _("Settings")
-
-    def on_show_me(self, show):
-        kind, _sep, key = show.partition(":")
-        if kind == "settings":
-            if not spawn(["gnome-control-center", key]):
-                self.toast(_("Settings didn't open."))
-        else:
-            self.go(key if kind == "page" else f"guide-{key}")
-
     def go(self, name):
         """Open a page from inside another; the back arrow returns, one page at a time."""
         here = self.stack.get_visible_child_name()
@@ -642,271 +582,9 @@ class Window(Adw.ApplicationWindow):
         self.mark_tab(name if name in self.tabs else panel_words.DETAIL_TAB.get(name) or
                       ("help" if name.startswith("guide") else None))
 
-    def on_guide_hide(self, button):
-        try:
-            if button.get_active():
-                jobs.remember(jobs.GUIDE_HIDDEN)
-            else:
-                jobs.GUIDE_HIDDEN.unlink(missing_ok=True)
-        except OSError:
-            self.toast(_("That couldn't be saved."))
-
-    def network_page(self, page):
-        """Which place the network you're on is, every saved network's place, and what Home also lets in."""
-        self.net_banner = tiles.Banner("security-high-symbolic", tiles.CROWS_NEST, _("Checking the network…"))
-        self.net_title, self.net_sub = self.net_banner.title, self.net_banner.line
-        self.net_fix = Gtk.Button(label=_("Fix"), halign=Gtk.Align.START, valign=Gtk.Align.CENTER, css_classes=["pill"],
-                                  visible=False)
-        self.net_fix.connect("clicked", lambda *_args: self.admin_reply(["firewall", "default"],
-                                                                        _("New networks are a Public place now.")))
-        self.net_banner.words.append(self.net_fix)
-        self.narrowest_rows.append(self.net_banner.words)
-        page.add(self.net_banner.root)
-        self.net_list = tiles.grid([])
-        page.add(tiles.section(_("Your networks"), self.net_list,
-                               line=_("Home lets in phones, file sharing and apps you run. Work and a Public place "
-                                      "let nothing in.")))
-        self.net_rows = []
-        self.net_switches = {}
-        cards = []
-        for service, icon, title, about in (
-                ("ssh", "utilities-terminal-symbolic", _("Log in from another computer (SSH)"),
-                 _("Off unless you need it")),
-                ("ipp", "printer-symbolic", _("Share my printer"),
-                 _("Other computers print to a printer plugged into this one"))):
-            card = tiles.Tile(icon, title, about)
-            switch = card.corner(Gtk.Switch(sensitive=False))
-            switch.update_property([Gtk.AccessibleProperty.LABEL], [title])
-            switch.connect("notify::active", self.on_net_switch, service, title)
-            self.net_switches[service] = switch
-            cards.append(card)
-        cards.append(tiles.Tile("security-high-symbolic", _("Apps and ports let in"),
-                                _("Let an app in, or open a port"), lambda: self.go("ports")))
-        page.add(tiles.section(_("Also let in, on Home"), tiles.grid(cards),
-                               line=_("Not on Work or a Public place. Each change asks for your password.")))
-        self.let_in = letin_page.LetIn(self)
-        self.net_updating = False
-
-    def show_network(self, nets, default, services, let_in):
-        self.net_updating = True
-        shown = panel_words.network_banner(nets, default)
-        self.net_title.set_label(shown.title)
-        self.net_sub.set_label(shown.line)
-        self.net_banner.colour(*shown.colours)
-        self.net_fix.set_visible(shown.can_fix)
-        self.fill_network_list(nets, default)
-        for service, switch in self.net_switches.items():
-            switch.set_sensitive(services is not None)
-            switch.set_active(bool(services) and service in services)
-        self.let_in.show(let_in, shown.here)
-        self.home.show_network(shown.here, next((n.name for n in nets if n.device), ""))
-        self.net_updating = False
-
-    def fill_network_list(self, nets, default):
-        """A card for each saved network, or one saying there are none."""
-        self.net_list.remove_all()
-        self.net_rows = [self.network_row(n, default) for n in nets] or [tiles.Tile(
-            "network-wireless-symbolic", _("No saved networks yet"))]
-        for card in self.net_rows:
-            self.net_list.append(card)
-            self.net_list.get_last_child().set_focusable(False)
-
-    def network_row(self, network, default):
-        """A saved network's card: Home, Work and Public place to pick from, or a fixed Public place for open Wi-Fi."""
-        zone = network.zone or default or net.PUBLIC
-        icon = "network-wired-symbolic" if network.kind == net.WIRED else "network-wireless-symbolic"
-        card = tiles.Tile(icon, network.name, panel_words.place_line(network), style=(
-            "ek-picked",) if network.device else ())
-        if network.fixed_public:
-            card.set_subtitle(panel_words.open_wifi_line(network, zone))
-            if zone != net.PUBLIC:      # set another way (a terminal); open Wi-Fi shouldn't let anything in
-                card.button(_("Make it a Public place"), lambda: self.save_place(network, net.PUBLIC), ())
-            return card
-        names, picked = panel_words.place_choices(zone)
-        if picked >= len(net.PLACES):       # a zone that is no place, set another way: none of the three is picked
-            card.set_subtitle(f"{panel_words.place_line(network)}. {names[picked]}")
-        row, buttons = tiles.choices(names[:len(net.PLACES)], picked, lambda i: self.on_place(i, network),
-                                     ("ek-places",))
-        for b, place in zip(buttons, net.PLACES, strict=True):
-            b.add_css_class(f"ek-{place}")
-        row.set_margin_start(18)
-        row.set_margin_end(18)
-        row.set_margin_bottom(18)
-        card.append(row)
-        return card
-
-    def on_place(self, picked, network):
-        if not self.net_updating:
-            self.save_place(network, list(net.PLACES)[picked])
-
-    def save_place(self, network, zone):
-        def save():
-            done = net.set_place(network, zone)
-            place = _(net.PLACES[zone])
-            GLib.idle_add(self.toast, {
-                # Translators: {place} is Home, Work or Public place.
-                "now": _("{name} is {place} now.").format(name=network.name, place=place),
-                # Translators: {place} is Home, Work or Public place.
-                "later": _("{name} is {place} from the next time it connects.").format(name=network.name,
-                                                                                       place=place),
-            }.get(done, _("{name} didn't change. Try again.").format(name=network.name)))
-            GLib.idle_add(self.refresh)
-        threading.Thread(target=save, daemon=True).start()
-
-    def on_net_switch(self, switch, _param, service, title):
-        if not self.net_updating:
-            self.admin_reply(["firewall", service, "on" if switch.get_active() else "off"],
-                             (_("{name}: on.") if switch.get_active() else _("{name}: off.")).format(name=title))
-
-    def sharing_page(self, page):
-        """Whether sharing is on and working here, the sharing password, and the folders shared."""
-        self.share_banner = tiles.Banner("folder-remote-symbolic", tiles.CROWS_NEST, _("Checking sharing…"))
-        self.share_title, self.share_sub = self.share_banner.title, self.share_banner.line
-        page.add(self.share_banner.root)
-        self.share_tile = tiles.Tile("folder-symbolic", _("Share folders on Home networks"))
-        self.share_switch = self.share_tile.corner(Gtk.Switch(sensitive=False))
-        self.share_switch.update_property([Gtk.AccessibleProperty.LABEL], [_("Share folders on Home networks")])
-        self.share_switch.connect("notify::active", self.on_share_switch)
-        self.share_pw = tiles.Tile("dialog-password-symbolic", _("Sharing password"))
-        self.share_pw_button = self.share_pw.button(_("Set"), lambda: self.ask_share_password(False),
-                                                    ("pill", "ek-outline"))
-        add = tiles.Tile("list-add-symbolic", _("Add a folder"), _("From your home folder"),
-                         self.pick_share_folder, ("ek-dashed",))
-        page.add(tiles.section(_("Sharing"), tiles.grid([self.share_tile, self.share_pw, add]), line=_(
-            "For everyone on this computer, on Home networks only, never on Work or a Public place. Changes ask for "
-            "an administrator password.")))
-        self.share_list = tiles.grid([])
-        page.add(tiles.section(_("Folders"), self.share_list,
-                               line=_("Other computers open these as you, so whatever they save belongs to you.")))
-        self.share_rows = []
-        self.share_state = sharing.load()
-        self.share_updating = False
-
-    def show_sharing(self, state, nets, ready, running):
-        self.share_updating = True
-        self.share_state = state
-        user = GLib.get_user_name()
-        has_pw = user in state["passwords"]
-        home = [n for n in nets if n.device and n.zone == net.HOME]
-        title, sub, warn = panel_words.sharing_banner(state, nets, ready, running, home)
-        self.home.show_sharing(title)
-        self.share_title.set_label(title)
-        self.share_sub.set_label(sub)
-        self.share_banner.colour(*(("ek-warn",) if warn else ()))
-        on = next((n for n in nets if n.device), None)
-        away = on is not None and not home
-        self.share_switch.set_sensitive(not away and (ready or state["on"]))   # off works where smb.conf was replaced
-        self.share_switch.set_active(state["on"] and not away)
-        self.share_tile.set_subtitle(
-            # Translators: {place} is a phrase such as "a Work network" or "a Public place".
-            _("Off here: {name} is {place}.").format(
-                name=on.name, place=panel_words.place_words(on.zone or net.PUBLIC)) + " " +
-            (_("It comes back on by itself on a Home network.") if state["on"] else
-             _("Turn it on from a Home network.")) if away else _("Never on Work or a Public place"))
-        self.share_pw.set_subtitle(
-            _("Other computers ask for your user name, {user}, and this password. It isn't your login "
-              "password.").format(user=user) + ("" if has_pw else " " + _("Not set yet.")))
-        self.share_pw_button.set_label(_("Change") if has_pw else _("Set"))
-        self.share_list.remove_all()
-        self.share_rows = [self.folder_card(f) for f in state["folders"] if f["owner"] == user] or [tiles.Tile(
-            "folder-symbolic", _("No folders shared yet"), _("Add a folder from your home folder."))]
-        for card in self.share_rows:
-            self.share_list.append(card)
-            self.share_list.get_last_child().set_focusable(False)
-        self.share_updating = False
-
-    def folder_card(self, folder):
-        """A shared folder: where it is, Read only or Read and write, and a button to stop sharing it."""
-        where = short_home(folder["path"])
-        stop = (_("Stop sharing it"), _("Stop sharing {name}").format(name=folder["name"]),
-                lambda: self.admin_reply(["sharing", "remove", folder["path"]],
-                                         _("{name} isn't shared now.").format(name=folder["name"])))
-        if not os.path.isdir(folder["path"]):       # moved or deleted: only stopping sharing it is left to do
-            card = tiles.Tile("dialog-warning-symbolic", folder["name"],
-                              _("{path}. Folder not found: it was moved or deleted.").format(path=where),
-                              style=("ek-missing",))
-            card.button(stop[0], stop[2], ("pill",))
-            return card
-        card = tiles.Tile("folder-symbolic", folder["name"], where)
-        card.corner(tiles.icon_button("user-trash-symbolic", *stop))
-        row, _buttons = tiles.choices([_(m) for m in sharing.MODES.values()],
-                                      list(sharing.MODES).index(folder["mode"]),
-                                      lambda i: self.on_share_mode(i, folder))
-        row.set_margin_start(18)
-        row.set_margin_end(18)
-        row.set_margin_bottom(18)
-        card.append(row)
-        return card
-
-    def on_share_switch(self, switch, _param):
-        if self.share_updating:
-            return
-        if switch.get_active() and GLib.get_user_name() not in self.share_state["passwords"]:
-            self.share_updating = True
-            switch.set_active(False)
-            self.share_updating = False
-            self.ask_share_password(True)
-            return
-        self.admin_reply(["sharing", "on" if switch.get_active() else "off"],
-                         _("Sharing is on.") if switch.get_active() else _("Sharing is off."))
-
-    def on_share_mode(self, picked, folder):
-        if self.share_updating:
-            return
-        mode = list(sharing.MODES)[picked]
-        self.admin_reply(["sharing", "mode", folder["path"], mode],
-                         _("{name}: {mode}.").format(name=folder["name"], mode=_(sharing.MODES[mode])))
-
-    def pick_share_folder(self):
-        dialog = Gtk.FileDialog(title=_("Pick a folder to share"), initial_folder=Gio.File.new_for_path(
-            GLib.get_home_dir()))
-
-        def picked(d, result):
-            try:
-                path = d.select_folder_finish(result).get_path()
-            except GLib.Error:
-                return
-            if path:
-                self.admin_reply(["sharing", "add", path, "ro"],
-                                 _("{name} is shared, read only. Change it in the list.").format(
-                                     name=os.path.basename(path)))
-        dialog.select_folder(self, None, picked)
-
-    def ask_share_password(self, then_on):
-        user = GLib.get_user_name()
-        d = Adw.AlertDialog(heading=_("Sharing password"), body=ngettext(
-            "Other computers ask for your user name, {user}, and this password. Use at least {n} character. Your "
-            "login password doesn't change.",
-            "Other computers ask for your user name, {user}, and this password. Use at least {n} characters. Your "
-            "login password doesn't change.", sharing.MIN_PASSWORD).format(user=user, n=sharing.MIN_PASSWORD))
-        rows = Gtk.ListBox(css_classes=["boxed-list"], selection_mode=Gtk.SelectionMode.NONE)
-        first, again = Adw.PasswordEntryRow(title=_("Password")), Adw.PasswordEntryRow(title=_("Type it again"))
-        rows.append(first)
-        rows.append(again)
-        d.set_extra_child(rows)
-        d.add_response("cancel", _("Cancel"))
-        d.add_response("save", _("Save"))
-        d.set_response_appearance("save", Adw.ResponseAppearance.SUGGESTED)
-        d.set_response_enabled("save", False)
-
-        def typed(*_args):
-            pw = first.get_text()
-            d.set_response_enabled("save", pw == again.get_text() and
-                                   sharing.MIN_PASSWORD <= len(pw) <= sharing.MAX_PASSWORD and sharing.clean(pw))
-        first.connect("changed", typed)
-        again.connect("changed", typed)
-
-        def answered(_dialog, response):
-            if response != "save":
-                return
-            after = (lambda: self.admin_reply(["sharing", "on"], _("Sharing is on."))) if then_on else None
-            self.admin_reply(["sharing", "password"], _("Sharing password saved."), first.get_text(), after)
-        d.connect("response", answered)
-        d.present(self)
-
-    def admin_reply(self, args, done_text, text=None, after=None):
+    def admin_reply(self, args, done_text, text=None, after=None, after_any=None):
         """A change as administrator (Shared folders, Let an app in); the helper's own words when it refuses."""
-        self.helper_reply(ADMIN + args, done_text, text, after)
+        self.helper_reply(ADMIN + args, done_text, text, after, after_any)
 
     def helper_reply(self, argv, done_text, text=None, after=None, after_any=None):
         """A program started for a change (it asks for the password); after_any runs however it ended."""
@@ -944,50 +622,6 @@ class Window(Adw.ApplicationWindow):
             GLib.timeout_add_seconds(4, self.refresh)        # Samba starts in the background: look again
         proc.communicate_utf8_async(text, None, finished)
 
-    def webcam_section(self):
-        """Webcam Control's switch, off until turned on, with Install Brave and Install Chrome when neither is there."""
-        g = Adw.PreferencesGroup()
-        self.webcam_switch = Adw.SwitchRow(title=_("Webcam Control"), sensitive=False, use_markup=False)
-        self.webcam_switch.add_prefix(Gtk.Image.new_from_icon_name("camera-video-symbolic"))
-        self.webcam_switch.connect("notify::active", self.on_webcam_switch)
-        self.webcam_installs = []
-        for command, label in (("install-brave", _("Install Brave")), ("install-chrome", _("Install Chrome"))):
-            b = Gtk.Button(label=label, valign=Gtk.Align.CENTER, visible=False)
-            b.connect("clicked", lambda *_args, c=command: self.run_tool(N_("Webcam Control"), [TOOLS_PROGRAM, c]))
-            self.webcam_switch.add_suffix(b)
-            self.webcam_installs.append(b)
-        g.add(self.webcam_switch)
-        self.webcam_group = g
-        self.webcam_updating = self.webcam_busy = False
-
-    def show_webcam(self, state, browsers):
-        """What was read; nothing while a change is waiting for its password, so the switch doesn't jump back."""
-        if self.webcam_busy:
-            return False
-        self.webcam_updating = True         # set_active below calls on_webcam_switch at once
-        self.webcam_switch.set_sensitive(True)
-        self.webcam_switch.set_active(state == "on")
-        self.webcam_switch.set_subtitle(panel_words.webcam_line(state, browsers))
-        self.webcam_card.set_subtitle(panel_words.webcam_line(state, browsers))
-        for b in self.webcam_installs:
-            b.set_visible(not browsers)
-        self.webcam_updating = False
-        return False
-
-    def on_webcam_switch(self, row, _param):
-        if self.webcam_updating:
-            return
-        on = row.get_active()
-        self.webcam_busy = True         # one change at a time
-        row.set_sensitive(False)
-
-        def done():
-            self.webcam_busy = False
-        self.helper_reply(ADMIN + ["webcam-control", "on" if on else "off"],
-                          _("Webcam Control is on. If Brave or Chrome is open, close it and open it again.") if on
-                          else _("Webcam Control is off. Brave and Chrome take it out by themselves."),
-                          after_any=done)
-
     def terminal_list(self):
         g = Adw.PreferencesGroup(title=_("Prefer the terminal?"), description=_(
             "Every tool here has a command. The copy button puts it on the clipboard, to paste in a terminal."))
@@ -1017,13 +651,13 @@ class Window(Adw.ApplicationWindow):
     def read_network(self):
         services = net.let_in(net.HOME)
         if services is not None:      # a switch is on only when the service runs and the firewall lets it in
-            services = {s for s in self.net_switches if s in services and net.running(s)}
+            services = {s for s in self.network.switches if s in services and net.running(s)}
         nets = net.networks()
-        GLib.idle_add(self.show_network, nets, net.default_zone(), services, letin.load())
-        GLib.idle_add(self.show_sharing, sharing.load(), nets, sharing.set_up(), sharing.running())
+        GLib.idle_add(self.network.show, nets, net.default_zone(), services, letin.load())
+        GLib.idle_add(self.sharing.show, sharing.load(), nets, sharing.set_up(), sharing.running())
 
     def read_webcam(self):
-        GLib.idle_add(self.show_webcam, webcam.state(), webcam.browsers_installed())
+        GLib.idle_add(self.webcam.show, webcam.state(), webcam.browsers_installed())
 
     def read_boot(self):
         GLib.idle_add(self.show_boot, bootopts.next_start(), bootopts.running())
@@ -1258,7 +892,7 @@ class Window(Adw.ApplicationWindow):
     def show(self, page):
         """Bring the window forward on a tab, the guide, or LOGIN_WELCOME; any other page opens Home."""
         if page == LOGIN_WELCOME:
-            self.guide_hide.set_visible(True)
+            self.guide.hide.set_visible(True)
             self.go(f"guide-{guide.WELCOME}")
         elif page == "guide":
             self.go("guide")
