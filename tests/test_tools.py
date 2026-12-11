@@ -17,6 +17,7 @@ TITLE = "Window title"
 USAGE_SHOWN = 2
 REOPENED_WINDOWS = 4
 ASKED_AGAIN_WINDOWS = 3
+VPN_EXIT = 3
 
 
 @pytest.fixture
@@ -495,8 +496,8 @@ def test_rollback_test_removes_the_marker_of_a_running_test_copy(screen, monkeyp
     screen.answers = ["ok"]
     assert tools.test_rollback() == 0
     assert "running a test copy (Freeze) as its normal version" in screen.asked[0][0]
-    assert screen.jobs == [("Removing the test marker.", ["pkexec", tools.ADMIN, "test-rollback", "clear"], None,
-                            "Test automatic rollback")]
+    assert screen.jobs == [("Removing the test marker.", ["pkexec", tools.ADMIN_PROGRAM, "test-rollback", "clear"],
+                            None, "Test automatic rollback")]
     assert screen.restarts == [("The test marker is removed. The version without it starts at your next restart.",
                                 "")]
 
@@ -546,7 +547,8 @@ def test_a_test_before_login_warns_that_it_restarts_without_asking(screen):
     asked = screen.asked[0][0]
     assert asked.startswith("Quick test: A start-up check fails on purpose.\n\nWhen it comes back")
     assert "it restarts without asking and ends by itself." in asked
-    assert screen.jobs == [("Making the test copy.", ["pkexec", tools.ADMIN, "test-rollback", "quick"], None, "w")]
+    assert screen.jobs == [("Making the test copy.", ["pkexec", tools.ADMIN_PROGRAM, "test-rollback", "quick"], None,
+                            "w")]
     assert screen.restarts == [("The test copy (Quick test) is ready. It starts at your next restart.",
                                 "A start-up check fails on purpose.")]
 
@@ -678,7 +680,7 @@ def test_not_yet_waits_for_restart_now_without_a_countdown(window):
 
 def test_keeping_the_update_with_the_password_answers_keep(window, commands):
     window.codes = [tools.ZENITY_CANCEL_CODE]
-    commands.answer("pkexec", tools.ADMIN, "keep-update")
+    commands.answer("pkexec", tools.ADMIN_PROGRAM, "keep-update")
     assert tools.ask_before_restart("Text", "A", "B", True, False) == health.KEEP_ANSWER
 
 
@@ -687,7 +689,7 @@ def test_keeping_the_update_without_the_password_asks_again(window, commands):
     commands.answer("pkexec", returncode=126)
     assert tools.ask_before_restart("Text", "A", "B", True, False) == 0
     assert len(window.calls) == ASKED_AGAIN_WINDOWS
-    assert [call[:2] for call in commands.ran] == [["pkexec", tools.ADMIN]] * 2
+    assert [call[:2] for call in commands.ran] == [["pkexec", tools.ADMIN_PROGRAM]] * 2
 
 
 def test_the_password_window_ending_the_countdown_restarts(commands, monkeypatch):
@@ -698,9 +700,9 @@ def test_the_password_window_ending_the_countdown_restarts(commands, monkeypatch
 
 def test_the_password_given_means_keep_and_not_given_means_ask_again(commands, monkeypatch):
     monkeypatch.setattr(tools.time, "monotonic", Clock())
-    commands.answer("pkexec", tools.ADMIN, "keep-update")
+    commands.answer("pkexec", tools.ADMIN_PROGRAM, "keep-update")
     assert tools.ask_administrator_to_keep(1100.0) == health.KEEP_ANSWER
-    commands.answer("pkexec", tools.ADMIN, "keep-update", returncode=126)
+    commands.answer("pkexec", tools.ADMIN_PROGRAM, "keep-update", returncode=126)
     assert tools.ask_administrator_to_keep(1100.0) is None
 
 
@@ -881,7 +883,7 @@ def test_main_without_arguments_picks_a_tool(commands_line, screen):
 
 # Webcam Control in the setup checklist
 
-ADD_WEBCAM = ["pkexec", tools.ADMIN, "webcam-control", "on"]
+ADD_WEBCAM = ["pkexec", tools.ADMIN_PROGRAM, "webcam-control", "on"]
 NOT_ALLOWED = 126      # pkexec: the password window was closed
 
 
@@ -980,7 +982,7 @@ def test_later_leaves_setup_to_finish(monkeypatch, screen, tmp_path):
 FULL = ('{"Devices": [{"Name": "UEFI dbx", '
         '"UpdateError": "Not enough efivarfs space, requested 30.7 kB and got 8.6 kB"}]}')
 REPORT = "dump-type0-1-1-1700000000-C-cfc8fc79-be2e-4ddc-97f0-9f98bfe298a0"
-DELETE = ["pkexec", tools.ADMIN, "crash-reports", "delete"]
+DELETE = ["pkexec", tools.ADMIN_PROGRAM, "crash-reports", "delete"]
 
 
 @pytest.mark.parametrize(("answer", "blocked"), [
@@ -1366,3 +1368,45 @@ def test_a_versions_date_gets_its_time_only_when_the_other_one_is_from_the_same_
     assert tools.when(first) == "date"
     assert tools.when(first, same_day) == "date and time"
     assert tools.when(first, other_day) == "date"
+
+
+# the programs the tools start, from evenkeel_os_paths
+
+def test_turning_automatic_updates_off_runs_the_admin_helper(screen, monkeypatch):
+    monkeypatch.setattr(tools, "updates_on", lambda: True)
+    monkeypatch.setattr(tools, "paused_until", lambda: None)
+    screen.answers = ["ok"]
+    assert tools.updates() == 0
+    assert screen.jobs == [("Turning off automatic updates.", ["pkexec", tools.ADMIN_PROGRAM, "updates", "off"], None,
+                            "Automatic updates")]
+
+
+def test_switching_the_layout_asks_the_layout_program_then_runs_it(screen, commands):
+    commands.answer(tools.LAYOUT_PROGRAM, stdout="current\n")
+    screen.answers = ["ok"]
+    assert tools.layout() == 0
+    assert screen.jobs == [("Switching the desktop layout.", [tools.LAYOUT_PROGRAM, "windows"], None, "Desktop layout")]
+
+
+def test_get_a_vpn_runs_install_package_file_and_passes_on_its_exit_code(commands):
+    commands.answer(tools.PACKAGES_PROGRAM, "vpn", returncode=VPN_EXIT)
+    assert tools.get_vpn() == VPN_EXIT
+
+
+def test_the_checklist_opens_install_package_file_then_asks_again(screen, commands):
+    commands.answer(tools.PACKAGES_PROGRAM, "install")
+    screen.answers = ["extra", "cancel"]
+    tools.apps_step("w")
+    assert commands.ran == [[tools.PACKAGES_PROGRAM, "install"]]
+    assert screen.asked[1][0].startswith("Install Package File is open. Cancel it when you're done looking.")
+
+
+@pytest.mark.parametrize(("cmdline", "is_open"), [(f"{tools.TOOLS_PROGRAM}\0setup\0--first-login\0", True),
+                                                   (f"{tools.TOOLS_PROGRAM}\0setup\0", False)])
+def test_the_checklist_from_login_is_open_while_a_program_of_this_user_runs_it(monkeypatch, tmp_path, cmdline,
+                                                                               is_open):
+    (tmp_path / "self").mkdir()
+    (tmp_path / "42").mkdir()
+    (tmp_path / "42" / "cmdline").write_bytes(cmdline.encode())
+    monkeypatch.setattr(tools, "Path", lambda path: tmp_path if path == "/proc" else pytest.fail(path))
+    assert tools.checklist_open() is is_open

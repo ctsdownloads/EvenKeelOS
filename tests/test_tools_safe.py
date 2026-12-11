@@ -1,3 +1,4 @@
+import evenkeel_os_health as health
 import pytest
 
 import evenkeel_os_ui
@@ -26,10 +27,10 @@ def test_main_needs_root(monkeypatch, capsys):
 def test_updates_on_lifts_the_pause_and_turns_them_on(as_root, commands):
     as_root.parent.mkdir()
     as_root.write_text("1\n")
-    commands.answer(safe.ADMIN, "updates", "on", returncode=UPDATES_FAILED)
+    commands.answer(safe.ADMIN_PROGRAM, "updates", "on", returncode=UPDATES_FAILED)
     assert safe.main(["evenkeel-os-tools-safe", "updates", "on"]) == UPDATES_FAILED
     assert not as_root.exists()
-    assert commands.ran == [[safe.ADMIN, "updates", "on"]]
+    assert commands.ran == [[safe.ADMIN_PROGRAM, "updates", "on"]]
 
 
 def test_updates_pause_lasts_three_days(as_root):
@@ -66,3 +67,15 @@ def test_free_space_cleans_the_system_and_reports_the_first_failure(as_root, com
 def test_anything_else_prints_the_usage_text(as_root, capsys, argv):
     assert safe.main(["evenkeel-os-tools-safe", *argv]) == USAGE_SHOWN
     assert capsys.readouterr().out == safe.__doc__ + "\n"
+
+
+@pytest.mark.parametrize(("code", "noted"), [(health.WRONG_DISK_PASSWORD, True), (0, False)])
+def test_disk_unlock_notes_a_wrong_password_and_clears_the_notes_when_right(monkeypatch, tmp_path, commands, code,
+                                                                             noted):
+    monkeypatch.setattr(safe, "FAILURES", tmp_path / "state" / "wrong")
+    safe.FAILURES.parent.mkdir()
+    safe.FAILURES.write_text("")
+    commands.answer(safe.ADMIN_PROGRAM, "disk-unlock", "on", returncode=code)
+    assert safe.disk_unlock("on") == code
+    assert commands.ran == [[safe.ADMIN_PROGRAM, "disk-unlock", "on"]]
+    assert safe.FAILURES.exists() is noted

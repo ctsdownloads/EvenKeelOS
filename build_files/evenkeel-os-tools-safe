@@ -13,8 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health  # noqa: E402
+from evenkeel_os_paths import ADMIN_PROGRAM  # noqa: E402
 
-ADMIN = "/usr/libexec/evenkeel-os-tools-admin"
 FAILURES = Path("/var/lib/evenkeel-os/disk-password-wrong")    # the times of recent wrong disk passwords
 PAUSE = Path(health.PAUSE)
 PAUSE_DAYS = 3
@@ -35,7 +35,8 @@ def disk_unlock(state):
     if len(wrong) >= MAX_WRONG:
         print("Too many wrong disk passwords. Try again in an hour.")
         return health.DISK_PASSWORD_LOCKED
-    rc = subprocess.run([ADMIN, "disk-unlock", state], check=False).returncode    # the disk password goes in on stdin
+    # The disk password goes in on stdin.
+    rc = subprocess.run([ADMIN_PROGRAM, "disk-unlock", state], check=False).returncode
     if rc == health.WRONG_DISK_PASSWORD:             # wrong disk password
         FAILURES.parent.mkdir(parents=True, exist_ok=True)
         FAILURES.write_text(" ".join(str(t) for t in wrong + [time.time()]))
@@ -46,7 +47,7 @@ def disk_unlock(state):
 
 def turn_updates_on():
     PAUSE.unlink(missing_ok=True)
-    return subprocess.run([ADMIN, "updates", "on"], check=False).returncode
+    return subprocess.run([ADMIN_PROGRAM, "updates", "on"], check=False).returncode
 
 
 def pause_updates():

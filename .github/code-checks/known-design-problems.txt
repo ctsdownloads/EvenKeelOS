@@ -3,7 +3,7 @@ big-file | build_files/build.sh | lines of code | 657
 big-file | build_files/check-health.py | lines of code | 643
 big-file | build_files/evenkeel-os-tools | lines of code | 1206
 big-file | build_files/evenkeel_os_health.py | lines of code | 694
-big-file | build_files/evenkeel_os_panel.py | lines of code | 1169
+big-file | build_files/evenkeel_os_panel.py | lines of code | 1167
 dialog-option | build_files/evenkeel-os-tools | --timeout
 python-in-shell | boot_test/run-rollback-tests.sh | lines of Python | 6
 python-in-shell | build_files/build.sh | lines of Python | 31
@@ -20,9 +20,6 @@ repeated-path | /etc/yum.repos.d | in several programs
 repeated-path | /run/user | in several programs
 repeated-path | /usr/bin | in several programs
 repeated-path | /usr/bin/bash | in several programs
-repeated-path | /usr/bin/evenkeel-os-layout | in several programs
-repeated-path | /usr/bin/evenkeel-os-packages | in several programs
-repeated-path | /usr/bin/evenkeel-os-tools | in several programs
 repeated-path | /usr/bin/python3 | in several programs
 repeated-path | /usr/bin/rpm-ostree | in several programs
 repeated-path | /usr/bin/systemctl | in several programs

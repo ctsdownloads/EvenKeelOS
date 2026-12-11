@@ -38,6 +38,7 @@ sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_bootspace as bootspace
 import evenkeel_os_health as health
 import evenkeel_os_jobs as jobs
+from evenkeel_os_paths import ADMIN_PROGRAM, LAYOUT_PROGRAM, PACKAGES_PROGRAM, TOOLS_PROGRAM
 import evenkeel_os_ui as ui
 import evenkeel_os_webcam as webcam
 from evenkeel_os_ui import (GUI, N_, _, ask, ask_default_no, free_mb, human, ngettext, notify, offer_restart,
@@ -48,10 +49,8 @@ TEST_LIST_SIZE = {"width": 560, "height": 620}
 TOOL_LIST_SIZE = {"width": 900, "height": 500}
 ui.TITLE = _(TITLE)
 ui.ICON = "applications-system-symbolic"
-ADMIN = "/usr/libexec/evenkeel-os-tools-admin"
 SETTINGS_TEST = "/usr/libexec/evenkeel-os-settings-test"   # its own polkit action: the password every time
 SAFE = "/usr/libexec/evenkeel-os-tools-safe"
-LAYOUT = "/usr/bin/evenkeel-os-layout"
 LAYOUTS = {"current": N_("the standard layout: a top bar and the logo menu"),
            "windows": N_("the Windows-style layout: a bottom bar and a start menu")}
 CACHE = Path.home() / ".cache" / "evenkeel-os"
@@ -215,7 +214,7 @@ def firmware_storage_full(needed, free, w):
     reports = bootspace.crash_reports()
     if reports and ask(_("Your computer's firmware storage holds crash reports left by a Linux system. Deleting them "
                          "is safe and may make enough room. Needs your password."), ok=_("Delete"), title=w) == "ok":
-        rc = run_with_progress(N_("Deleting old crash reports."), ["pkexec", ADMIN, "crash-reports", "delete"],
+        rc = run_with_progress(N_("Deleting old crash reports."), ["pkexec", ADMIN_PROGRAM, "crash-reports", "delete"],
                                title=w)
         if rc == 0:
             say(_("Deleted. Restart the computer, then run Update firmware again: the firmware frees the room while "
@@ -492,7 +491,7 @@ def bios():
 
 def updates():
     w = _("Automatic updates")
-    off = (N_("Turning off automatic updates."), ["pkexec", ADMIN, "updates", "off"],
+    off = (N_("Turning off automatic updates."), ["pkexec", ADMIN_PROGRAM, "updates", "off"],
            _("Automatic updates are off. Run System Update yourself to update."))
     until = paused_until() if updates_on() else None
     if until:
@@ -802,7 +801,7 @@ def apps_step(w):
             ui.launch(["gtk-launch", "io.github.kolunmi.Bazaar"])
             opened = _("Bazaar is open. Close it when you're done looking.") + "\n\n"
         elif a == "extra":
-            p = subprocess.Popen(["/usr/bin/evenkeel-os-packages", "install"], stdout=subprocess.DEVNULL,
+            p = subprocess.Popen([PACKAGES_PROGRAM, "install"], stdout=subprocess.DEVNULL,
                                  stderr=subprocess.DEVNULL)
             opened = _("Install Package File is open. Cancel it when you're done looking.") + "\n\n"
             if ui.IN_PANEL:     # one tool on screen at a time: the checklist goes on once it's closed
@@ -824,8 +823,8 @@ def webcam_step(w):
 
 
 def webcam_on(w):
-    rc = run_with_progress(N_("Adding Webcam Control to Brave and Chrome."), ["pkexec", ADMIN, "webcam-control", "on"],
-                           title=w)
+    rc = run_with_progress(N_("Adding Webcam Control to Brave and Chrome."),
+                           ["pkexec", ADMIN_PROGRAM, "webcam-control", "on"], title=w)
     if rc != 0:
         say(_("Webcam Control wasn't added. Nothing changed."), "warning", title=w)
         return rc
@@ -899,14 +898,14 @@ def setup_steps(answer):
 
 def layout():
     w = _("Desktop layout")
-    now = subprocess.run([LAYOUT], capture_output=True, text=True, check=True).stdout.strip()
+    now = subprocess.run([LAYOUT_PROGRAM], capture_output=True, text=True, check=True).stdout.strip()
     new = "current" if now == "windows" else "windows"
     # Translators: {now} and {new} are phrases such as "the standard layout: a top bar and the logo menu".
     if ask(_("This desktop uses {now}.\n\nSwitch to {new}? It takes effect after you log out and back "
              "in.\n\nOr Keep it.").format(now=_(LAYOUTS[now]), new=_(LAYOUTS[new])),
            ok=_("Switch"), cancel=_("Keep it"), title=w) != "ok":
         return 1
-    if run_with_progress(N_("Switching the desktop layout."), [LAYOUT, new], title=w) != 0:
+    if run_with_progress(N_("Switching the desktop layout."), [LAYOUT_PROGRAM, new], title=w) != 0:
         not_changed(w)
         return 1
     say(_("Done. Log out and back in to see the new layout."), title=w)
@@ -1005,7 +1004,8 @@ def remove_test_marker(kind, w):
              "from it.\n\nRecommended: Remove the test marker. The version without it starts at your next "
              "restart. Needs your password.").format(name=name), ok=_("Remove the test marker"), title=w) != "ok":
         return 1
-    rc = run_with_progress(N_("Removing the test marker."), ["pkexec", ADMIN, "test-rollback", "clear"], title=w)
+    rc = run_with_progress(N_("Removing the test marker."), ["pkexec", ADMIN_PROGRAM, "test-rollback", "clear"],
+                           title=w)
     if rc != 0:
         not_changed(w, rc)
         return 1
@@ -1028,7 +1028,7 @@ def start_rollback_test(kind, name, see, w):
              "until the next update.").format(name=name, steps=see, save=first),
            ok=_("Start the test"), title=w) != "ok":
         return 1
-    rc = run_with_progress(N_("Making the test copy."), ["pkexec", ADMIN, "test-rollback", kind], title=w)
+    rc = run_with_progress(N_("Making the test copy."), ["pkexec", ADMIN_PROGRAM, "test-rollback", kind], title=w)
     problem = rollback_test_problems(name).get(rc)
     if problem:
         say(problem, "warning", title=w)
@@ -1328,7 +1328,7 @@ def ask_administrator_to_keep(end):
     """Ask for the password to keep the update: 0 when time ran out, the keep answer when given, else None."""
     # The password window gets what's left of the countdown, and at least a minute to type in.
     try:
-        rc = subprocess.run(["pkexec", ADMIN, "keep-update"], capture_output=True,
+        rc = subprocess.run(["pkexec", ADMIN_PROGRAM, "keep-update"], capture_output=True,
                             timeout=max(int(end - time.monotonic()), 60), check=False).returncode
     except subprocess.TimeoutExpired:
         return 0
@@ -1336,7 +1336,7 @@ def ask_administrator_to_keep(end):
 
 
 def get_vpn():
-    return subprocess.run(["/usr/bin/evenkeel-os-packages", "vpn"], check=False).returncode
+    return subprocess.run([PACKAGES_PROGRAM, "vpn"], check=False).returncode
 
 
 TOOLS = [(key, *jobs.JOBS[key], fn) for key, fn in (
@@ -1353,7 +1353,7 @@ UNLISTED_TOOLS = [(f"install-{which}", N_("Webcam Control"), "", lambda which=wh
 
 def checklist_open():
     """Whether this user's setup checklist from login is still open."""
-    want = b"/usr/bin/evenkeel-os-tools\0setup\0--first-login\0"
+    want = f"{TOOLS_PROGRAM}\0setup\0--first-login\0".encode()
     for d in Path("/proc").glob("[0-9]*"):
         try:
             if d.stat().st_uid == os.getuid() and want in (d / "cmdline").read_bytes():

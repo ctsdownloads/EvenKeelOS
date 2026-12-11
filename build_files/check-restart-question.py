@@ -6,12 +6,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-TOOLS = sys.argv[1] if len(sys.argv) > 1 else "/usr/bin/evenkeel-os-tools"
 LIB = sys.argv[2] if sys.argv[2:] else "/usr/lib/evenkeel-os"
 os.environ["WAYLAND_DISPLAY"] = "wayland-0"     # a desktop, so the window is shown (to the made-up zenity)
 sys.path.insert(0, LIB)
 import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_paths as paths  # noqa: E402
 from evenkeel_os_ui import load_program  # noqa: E402
+
+TOOLS = sys.argv[1] if len(sys.argv) > 1 else paths.TOOLS_PROGRAM
 
 PASSWORD_WAIT_MIN = 60
 EXPECTED_COUNTDOWN = 120
@@ -45,7 +47,7 @@ class Fake:
 
     def fake_subprocess_run(self, cmd, *args, **kw):
         if cmd[0] == "pkexec":
-            if cmd[1:] != [tools.ADMIN, "keep-update"]:
+            if cmd[1:] != [paths.ADMIN_PROGRAM, "keep-update"]:
                 die(f"Keep runs {cmd}")
             self.asked += 1
             if not PASSWORD_WAIT_MIN <= kw.get("timeout", 0) <= EXPECTED_COUNTDOWN:
