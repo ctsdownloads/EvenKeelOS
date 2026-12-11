@@ -1,6 +1,16 @@
 import pytest
-from evenkeel_os_packages import (after_restart, app_list, boxes, common, hwrules, installed, launchers, targets,
-                                  update_notes, windows)
+from evenkeel_os_packages import (
+    after_restart,
+    app_list,
+    boxes,
+    common,
+    hwrules,
+    installed,
+    launchers,
+    targets,
+    update_notes,
+    windows,
+)
 from package_fakes import FAILED_EXIT, Pkg, Runs, move_files, stub, watch
 
 RPM_BOX = common.BOXES["rpm"]["name"]

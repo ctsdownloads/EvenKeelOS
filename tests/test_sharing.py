@@ -1,10 +1,8 @@
 import os
 import types
 
-import pytest
-
 import evenkeel_os_sharing as sharing
-
+import pytest
 
 
 def test_clean():

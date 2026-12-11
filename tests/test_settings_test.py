@@ -1,6 +1,5 @@
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 settings_test = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-settings-test", "settings_test")
 

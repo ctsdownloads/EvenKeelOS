@@ -1,6 +1,5 @@
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 boot_options = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-boot-options", "boot_options_helper")
 NOW = ["root=UUID=x", "quiet"]

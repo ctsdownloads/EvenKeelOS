@@ -2,9 +2,8 @@ import sys
 import types
 
 import coverage
-import pytest
-
 import evenkeel_os_ui
+import pytest
 
 SCRIPT = "build_files/check-example.py"
 PYPROJECT = '[tool.house-rules]\nno-tests = []\n'

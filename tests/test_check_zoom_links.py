@@ -1,8 +1,7 @@
 import dataclasses
 
-import pytest
-
 import evenkeel_os_ui
+import pytest
 from evenkeel_os_packages import zoom
 
 PAGE = "https://zoom.us/wc/join/123456789?pwd=p"

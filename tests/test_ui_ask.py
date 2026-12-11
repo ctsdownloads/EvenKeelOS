@@ -1,8 +1,7 @@
 import subprocess
 
-import pytest
-
 import evenkeel_os_ui as ui
+import pytest
 
 
 class Opened(list):

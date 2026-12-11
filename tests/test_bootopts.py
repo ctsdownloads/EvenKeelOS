@@ -1,6 +1,5 @@
-import pytest
-
 import evenkeel_os_bootopts as bootopts
+import pytest
 
 
 @pytest.mark.parametrize(("setting", "why"), [

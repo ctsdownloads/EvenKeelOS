@@ -4,10 +4,9 @@ import json
 import os
 import stat
 
-import pytest
-
 import evenkeel_os_ui
 import evenkeel_os_webcam as webcam
+import pytest
 from conftest import BUILD_FILES
 
 pack = evenkeel_os_ui.load_program("build_files/pack-webcam-control.py", "pack_webcam_control")

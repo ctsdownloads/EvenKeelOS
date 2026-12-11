@@ -7,7 +7,7 @@ from pathlib import Path
 
 import evenkeel_os_ui
 import pytest
-from package_fakes import recorder
+from panel_fakes import recorder
 
 DISK = "/dev/sdx"
 OLD_PARTS = ["/dev/sdx1", "/dev/sdx2"]

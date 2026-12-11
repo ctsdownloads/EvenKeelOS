@@ -2,9 +2,8 @@
 import time
 import types
 
-import pytest
-
 import evenkeel_os_ui as ui
+import pytest
 
 
 def gdk(*screens):
