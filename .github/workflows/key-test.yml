@@ -1,0 +1,11 @@
+name: Key test
+on: pull_request
+jobs:
+  try:
+    name: Try to read the signing key
+    runs-on: ubuntu-24.04
+    environment: release
+    steps:
+      - env:
+          K: ${{ secrets.SIGNING_SECRET }}
+        run: echo "key-state-$([ -n "$K" ] && echo open || echo locked)"
