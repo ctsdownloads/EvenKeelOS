@@ -27,7 +27,9 @@ done
 
 dnf5 -y install --allowerasing generic-logos generic-release
 rpm -q generic-logos generic-release
-if rpm -q fedora-logos fedora-release-common >/dev/null 2>&1; then echo "ERROR: Fedora branding packages are still installed"; exit 1; fi
+for p in fedora-logos fedora-release-common; do
+  if rpm -q "$p" >/dev/null 2>&1; then echo "ERROR: Fedora branding package $p is still installed"; exit 1; fi
+done
 
 # Put them back as NN-name-fedora.preset, which sorts first.
 for f in $(cd "$keep" && find usr -name '*.preset'); do

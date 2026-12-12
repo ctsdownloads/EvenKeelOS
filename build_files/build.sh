@@ -3,7 +3,8 @@ set -ouex pipefail
 
 fail() { echo "ERROR: $*"; exit 1; }
 
-dnf5 -y install firefox v4l-utils
+# Toolbox and the RPM Fusion keys too: Silverblue shipped them, Fedora Remix GNOME doesn't.
+dnf5 -y install firefox v4l-utils toolbox distribution-gpg-keys
 xargs -a /ctx/bluefin-packages.txt dnf5 -y install
 # Default apps from Fedora (default-apps.txt); fails if any is missing.
 grep -v '^#' /ctx/default-apps.txt | xargs dnf5 -y install

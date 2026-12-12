@@ -1,5 +1,5 @@
-# Fedora's Silverblue; GitHub checks Fedora's signature on it first and passes the checked copy in by digest.
-ARG BASE_IMAGE=quay.io/fedora-ostree-desktops/silverblue:45
+# Fedora Remix GNOME (Silverblue without Fedora's branding); GitHub checks its signature, then builds on that copy by digest.
+ARG BASE_IMAGE=quay.io/fedora-remix-atomic-desktops-preview/gnome:45
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
 COPY build_files /

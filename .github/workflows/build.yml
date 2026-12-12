@@ -152,7 +152,7 @@ jobs:
       - name: Check Fedora's signature on the base image
         run: |
           build_files/verify-signed-image "$(sed -n 's/^ARG BASE_IMAGE=//p' Containerfile)" \
-            quay.io-fedora-ostree-desktops.pub BASE_IMAGE
+            quay.io-fedora-remix-atomic-desktops-preview.pub BASE_IMAGE
 
       # The live USB build's check, run early; only a warning, so a newer build can replace an unsigned image.
       - name: Check the published image's signature
