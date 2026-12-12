@@ -67,7 +67,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    # Main's builds open "release", which holds the signing key and only main may use (set in Settings); others get none.
+    # Main's builds open "release", which holds both keys and only main may use (set in Settings); others get none.
     environment:
       name: >-
         ${{ github.event_name != 'pull_request'
@@ -141,7 +141,7 @@ jobs:
           { echo "IMAGE_REGISTRY=${IMAGE_REGISTRY,,}"; echo "IMAGE_NAME=${IMAGE_NAME,,}"
             echo "DEFAULT_TAG=${DEFAULT_TAG}"; } >> "$GITHUB_ENV"
 
-      # Signed with Webcam Control's own key; a pull request given no secrets (Dependabot's) packs with a throwaway one.
+      # Signed with Webcam Control's own key from release; a pull request's build has none and packs with a throwaway.
       - name: Pack Webcam Control
         env:
           WEBCAM_CONTROL_KEY: ${{ secrets.WEBCAM_CONTROL_KEY }}

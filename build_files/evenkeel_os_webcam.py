@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-EXTENSION_ID = "khikbgmfilohijbdfaiekgkfifhalmip"
+EXTENSION_ID = "cpobopmjdmphjcjkkkejfhhkdeahlfnf"
 # Brave and Chrome from Flathub see the computer's /etc at /run/host/etc; the copy job keeps the extension there.
 UPDATE_URL = "file:///run/host/etc/evenkeel-os/webcam-control/update.xml"
 POLICY_NAME = "evenkeel-os-webcam-control.json"
@@ -80,7 +80,18 @@ def turn(on, folders=None):
         raise
 
 
+def refresh(folders=None):
+    """At every start, a policy file left from an older image is rewritten for this image's extension; none is added."""
+    for folder in folders or POLICY_FOLDERS:
+        if (folder / POLICY_NAME).exists() and not written(folder / POLICY_NAME):
+            write_policy(folder)
+
+
 def browsers_installed():
     """Brave and Chrome from Flathub, the ones installed."""
     return [app for app, _name in BROWSERS.values()
             if subprocess.run(["flatpak", "info", app], capture_output=True, check=False).returncode == 0]
+
+
+if __name__ == "__main__":
+    refresh()

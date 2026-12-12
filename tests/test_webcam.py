@@ -2,6 +2,7 @@ import base64
 import hashlib
 import json
 import os
+import runpy
 import stat
 
 import evenkeel_os_ui
@@ -111,3 +112,47 @@ def test_the_browsers_installed_are_the_flathub_ones_that_answer(commands, insta
     for (app, _name), code in zip(webcam.BROWSERS.values(), installed, strict=True):
         commands.answer("flatpak", "info", app, returncode=code)
     assert webcam.browsers_installed() == found
+
+
+OLD_POLICY = '{"ExtensionInstallForcelist": ["khikbgmfilohijbdfaiekgkfifhalmip;' + webcam.UPDATE_URL + '"]}\n'
+
+
+def test_at_start_a_policy_for_the_old_extension_is_moved_to_the_shipped_one_in_both_browsers(folders):
+    for folder in folders:
+        folder.mkdir(parents=True)
+        (folder / webcam.POLICY_NAME).write_text(OLD_POLICY)
+    webcam.refresh(folders)
+    assert webcam.state(folders) == "on"
+    assert all(webcam.EXTENSION_ID in (f / webcam.POLICY_NAME).read_text() for f in folders)
+
+
+def test_at_start_a_browser_without_the_policy_is_not_given_it(folders):
+    webcam.turn(True, folders)
+    (folders[1] / webcam.POLICY_NAME).unlink()
+    webcam.refresh(folders)
+    assert webcam.written(folders[0] / webcam.POLICY_NAME)
+    assert not (folders[1] / webcam.POLICY_NAME).exists()
+
+
+def test_at_start_off_stays_off_and_on_is_left_as_it_is(folders):
+    webcam.refresh(folders)
+    assert webcam.state(folders) == "off"
+    assert not any(f.exists() for f in folders)
+    webcam.turn(True, folders)
+    before = [(f / webcam.POLICY_NAME).stat().st_mtime_ns for f in folders]
+    webcam.refresh(folders)
+    assert [(f / webcam.POLICY_NAME).stat().st_mtime_ns for f in folders] == before
+
+
+def test_the_start_job_runs_the_refresh_with_the_image_s_own_copy():
+    service = (BUILD_FILES / "evenkeel-os-webcam-control.service").read_text()
+    assert "ExecStart=/usr/bin/python3 -I /usr/lib/evenkeel-os/evenkeel_os_webcam.py\n" in service
+    assert (BUILD_FILES / "evenkeel_os_webcam.py").read_text().endswith('if __name__ == "__main__":\n    refresh()\n')
+
+
+def test_run_as_a_program_it_refreshes_and_leaves_a_computer_without_the_policy_alone():
+    policies = [f / webcam.POLICY_NAME for f in webcam.POLICY_FOLDERS]
+    if any(p.exists() for p in policies):
+        pytest.skip("this computer has the browser policy; the test never touches the real one")
+    runpy.run_path(webcam.__file__, run_name="__main__")
+    assert not any(p.exists() for p in policies)

@@ -7,6 +7,8 @@ After=local-fs.target
 Type=oneshot
 ExecStart=/usr/bin/install -D -m 644 -t /etc/evenkeel-os/webcam-control \
   /usr/share/evenkeel-os/webcam-control/webcam-control.crx /usr/share/evenkeel-os/webcam-control/update.xml
+# When Webcam Control is on, its browser policy names the extension this image ships (a new key gives a new id).
+ExecStart=/usr/bin/python3 -I /usr/lib/evenkeel-os/evenkeel_os_webcam.py
 
 [Install]
 WantedBy=multi-user.target

@@ -13,7 +13,7 @@ import pytest
 from shell_stand_ins import REAL, REAL_POPEN
 
 COMMIT_TIME = 1764590400  # 2025-12-01 12:00 UTC
-SHIPPED_ID = "khikbgmfilohijbdfaiekgkfifhalmip"
+SHIPPED_ID = "cpobopmjdmphjcjkkkejfhhkdeahlfnf"
 LENGTH_DELIMITED = 2
 CRX_FORMAT = 3
 

@@ -178,7 +178,7 @@ other projects, under their own licenses, with their source available there:
   translated (the translation check). A person reviews every change. See
   [Code checks](docs/building.md#code-checks).
 - **Webcam Control** (for Brave and Chrome, off until turned on) is in this
-  repository and signed in GitHub with its own key, kept as a GitHub secret. It
+  repository and signed in GitHub with its own key, which only main's builds can use. It
   only runs on meeting sites, and its code checks refuse network calls. See
   [Webcam Control](docs/building.md#webcam-control).
 - **Boot files:** before making them, the build matches the zstd tool to its

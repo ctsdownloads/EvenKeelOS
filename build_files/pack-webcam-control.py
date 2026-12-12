@@ -112,7 +112,7 @@ def pack(out, key, commit_time):
 
 
 def main(args):
-    """pack-webcam-control.py OUT [KEY]: with no key (a pull request GitHub gives no secrets), a throwaway one."""
+    """pack-webcam-control.py OUT [KEY]: with no key (a pull request's build has none), a throwaway one."""
     out = Path(args[0])
     commit_time = int(subprocess.run(["git", "log", "-1", "--format=%ct"], capture_output=True, text=True,
                                      check=True).stdout)
