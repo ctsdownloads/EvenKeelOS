@@ -67,6 +67,12 @@ jobs:
       contents: read
       packages: write
       id-token: write
+    # Main's builds open "release", which holds the signing key and only main may use (set in Settings); others get none.
+    environment:
+      name: >-
+        ${{ github.event_name != 'pull_request'
+        && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        && 'release' || 'pull-request' }}
     env:
       # Only main publishes; pull requests never do.
       PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
@@ -77,6 +83,16 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 60     # the last changes' titles, for the list of changes below
+
+      # "set" or "empty" for each key, never the key itself: a pull request's build must show the signing key empty.
+      - name: Report which keys this run can read
+        env:
+          SIGNING_SECRET: ${{ secrets.SIGNING_SECRET }}
+          WEBCAM_CONTROL_KEY: ${{ secrets.WEBCAM_CONTROL_KEY }}
+        run: |
+          for name in SIGNING_SECRET WEBCAM_CONTROL_KEY; do
+            if [ -n "${!name}" ]; then echo "$name: set"; else echo "$name: empty"; fi
+          done
 
       - name: Maximize build space
         uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
