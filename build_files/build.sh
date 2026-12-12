@@ -477,8 +477,7 @@ install -Dm755 /ctx/evenkeel-os-codecs-setup /usr/libexec/evenkeel-os-codecs-set
 install -Dm755 /ctx/evenkeel-os-codecs-admin /usr/libexec/evenkeel-os-codecs-admin
 install -Dm644 /ctx/io.github.ctsdownloads.evenkeel-os.codecs.policy /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.codecs.policy
 # RPM Fusion for full codecs, copied in only when chosen; fail without its key.
-install -Dm644 /ctx/rpmfusion-free.repo /usr/share/evenkeel-os/rpmfusion-free.repo
-install -Dm644 /ctx/rpmfusion-free-updates.repo /usr/share/evenkeel-os/rpmfusion-free-updates.repo
+install -Dm644 -t /usr/share/evenkeel-os /ctx/rpmfusion-free.repo /ctx/rpmfusion-free-updates.repo
 [ -s "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-free-fedora-$(rpm -E %fedora)" ] || fail 'the RPM Fusion signing key is missing'
 # Test-run both codec swaps so a new Fedora can't ship them broken.
 # shellcheck source=build_files/evenkeel-os-codecs-lib.sh
@@ -773,3 +772,6 @@ python3 -I /ctx/check-locked-versions.py /ctx/locked-versions.txt \
 # Root helpers refuse hostile input, and no-password permissions stay with the person at the computer.
 python3 -I /ctx/check-root-helpers.py
 python3 -I /ctx/check-polkit.py
+
+# rpm-ostree's base package list matches the image, so the full codecs can remove packages installed here too.
+{ rm -rf /usr/lib/sysimage/rpm-ostree-base-db && cp -al /usr/share/rpm /usr/lib/sysimage/rpm-ostree-base-db && [ "$(rpm -qa --dbpath /usr/lib/sysimage/rpm-ostree-base-db | sort)" = "$(rpm -qa | sort)" ]; } || fail "rpm-ostree's base package list does not match the image"

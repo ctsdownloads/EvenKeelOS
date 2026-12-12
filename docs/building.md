@@ -518,6 +518,10 @@ same window any time, or in a terminal:
   `E9A4 91A3 DE24 7814 E7E0 67EA E06F 8ECD D651 FF2E`) from Fedora's
   `distribution-gpg-keys`. Updates take a little longer after.
 
+The build makes rpm-ostree's own list of the image's packages match the image,
+so swapping Fedora's ffmpeg for the full set keeps working through updates. The
+build stops if the two lists differ.
+
 ### Passwords
 
 Adding needs no password: one narrow polkit rule, for an admin at the computer,
