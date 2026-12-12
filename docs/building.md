@@ -109,6 +109,11 @@ date.
 The signing step tries 5 times, a minute apart, because Sigstore's public log sometimes fails for a moment.
 The `latest` tag, the one computers update from, moves only after the image is signed, so a signing step that still fails leaves `latest` on the last signed image.
 
+The signing key is kept in the GitHub environment `release` (Settings, Environments), which only `main` may use.
+Main's builds open it; every other build, a pull request's included, gets the empty `pull-request` environment, so a
+change can't reach the key before it's merged. Each build reports whether it can read each key ("set" or "empty",
+never the key itself).
+
 ### Signatures checked before building
 
 - **Fedora's base image.** Before building, GitHub checks the signature on
