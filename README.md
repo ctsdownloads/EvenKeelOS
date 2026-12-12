@@ -1,12 +1,13 @@
 # EvenKeelOS
 
 A desktop that just works. It is a derivative of **Fedora®**, built on Fedora
-Silverblue 45, with packages, the updater and Homebrew setup from
+Remix GNOME 45 (Fedora Silverblue without Fedora's branding), with packages, the
+updater and Homebrew setup from
 [Bluefin](https://projectbluefin.io/).
 
 [![Build](https://github.com/ctsdownloads/EvenKeelOS/actions/workflows/build.yml/badge.svg)](https://github.com/ctsdownloads/EvenKeelOS/actions/workflows/build.yml)
 [![Status](https://img.shields.io/badge/status-alpha-orange.svg)](#status)
-[![Base](https://img.shields.io/badge/base-Fedora%20Silverblue%2045-1f6feb.svg)](https://fedoraproject.org/atomic-desktops/silverblue/)
+[![Base](https://img.shields.io/badge/base-Fedora%20Remix%20GNOME%2045-1f6feb.svg)](https://forge.fedoraproject.org/atomic-desktops/remix-preview)
 [![Desktop](https://img.shields.io/badge/desktop-GNOME%20%7C%20Wayland-green.svg)](https://www.gnome.org/)
 [![Signed](https://img.shields.io/badge/images-signed%20with%20cosign-lightgrey.svg)](docs/install.md#checking-that-updates-are-real)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -58,8 +59,8 @@ can't change, so it stays working.
 
 | Part | Details |
 |------|---------|
-| Base | [Fedora Silverblue 45](https://fedoraproject.org/atomic-desktops/silverblue/), with Fedora's logos and release packages replaced by the generic ones |
-| Packages | firefox, v4l-utils, and the Bluefin packages (xdg-terminal-exec among them) in [`build_files/bluefin-packages.txt`](build_files/bluefin-packages.txt) |
+| Base | [Fedora Remix GNOME 45](https://forge.fedoraproject.org/atomic-desktops/remix-preview), Fedora Silverblue without Fedora's logos, from Fedora's Atomic Desktops team, with Fedora's release packages replaced by the generic ones |
+| Packages | firefox, v4l-utils, toolbox, distribution-gpg-keys (RPM Fusion's signing keys), and the Bluefin packages (xdg-terminal-exec among them) in [`build_files/bluefin-packages.txt`](build_files/bluefin-packages.txt) |
 | Updates | Automatic with `uupd`: system, Flatpaks, app boxes and Homebrew, paused for 3 days after an undo. Apps added to the system by name (VPNs, codecs) are also checked daily in their own download sources. See [Updating and rolling back](docs/install.md#updating-and-rolling-back) |
 | Automatic rollback | [greenboot](https://github.com/fedora-iot/greenboot-rs): a new version that fails 2 starts in a row (no login screen, no networking, stuck or frozen while starting, a login loop, or something that worked at the last good start now broken) goes back to the previous one by itself, and the next login names what broke. After a failed start it also puts back broken important settings from a copy of /etc saved after the last good start. New installs only. Each case can be tested for real in Wheelhouse. See [Updating and rolling back](docs/install.md#updating-and-rolling-back) |
 | Trusted certificate list | The list of certificates the computer trusts for secure websites and connections is rebuilt at every start from Fedora's current list plus any certificate files added to it, so certificates Fedora replaces or drops are replaced or dropped here too. Add certificates in `/etc/pki/ca-trust/source/anchors`; a link added by hand in `/etc/pki/tls/certs` is gone after a restart |
@@ -150,10 +151,10 @@ other projects, under their own licenses, with their source available there:
   Menu, Resources, Ghostty, Zig and the ISO build tool are locked to exact versions and
   checked daily for newer ones; Dash to Panel must carry Fedora's signature. See
   [Locked versions](docs/building.md#locked-versions).
-- **Signatures checked first:** every GitHub build checks Fedora's signature on the
-  Silverblue image before building on it, and the live USB build checks
-  EvenKeelOS's own signature before building on it. A daily check opens an issue
-  if the Silverblue image stops getting updates for more than 7 days. See
+- **Signatures checked first:** every GitHub build checks the Fedora Atomic Desktops
+  team's signature on the Fedora Remix GNOME image before building on it, and the
+  live USB build checks EvenKeelOS's own signature before building on it. A daily
+  check opens an issue if that image stops getting updates for more than 7 days. See
   [Signatures checked before building](docs/building.md#signatures-checked-before-building).
 - **Boot test:** every build starts in a virtual machine and must reach the desktop
   before it's published, with its disk made by
@@ -220,7 +221,9 @@ live-ISO build in `iso/`, based on Universal Blue's
 [titanoboa](https://github.com/ublue-os/titanoboa), is Apache-2.0 too, except the
 EvenKeelOS installer (`iso/src/evenkeel-os-installer/`,
 `iso/src/evenkeel-os-install-engine`, and their launcher and polkit action),
-which is GPL-3.0-or-later.
+which is GPL-3.0-or-later. The base image's public key,
+`quay.io-fedora-remix-atomic-desktops-preview.pub`, is Fedora's and is
+[CC0-1.0](LICENSES/CC0-1.0.txt).
 
 [`REUSE.toml`](REUSE.toml) lists the license of each file, and the texts are in
 [`LICENSES/`](LICENSES).

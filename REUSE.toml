@@ -10,6 +10,13 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Matt Hartley"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
+# The base image's public key, as published by Fedora's Atomic Desktops team.
+[[annotations]]
+path = "quay.io-fedora-remix-atomic-desktops-preview.pub"
+precedence = "override"
+SPDX-FileCopyrightText = "Fedora Atomic Desktops maintainers"
+SPDX-License-Identifier = "CC0-1.0"
+
 # Files from Universal Blue's image template stay Apache-2.0, with this project's changes.
 [[annotations]]
 path = [

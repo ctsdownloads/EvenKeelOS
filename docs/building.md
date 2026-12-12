@@ -6,11 +6,11 @@
 
 [GitHub Actions](../.github/workflows/build.yml) builds and signs the image on
 every push (except writing-only changes) and daily at 10:05 UTC, from the latest
-Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
+Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 
 | Path | Purpose |
 |------|---------|
-| `Containerfile`, `build_files/build.sh` | Start from `silverblue:45`, install everything, run the checks |
+| `Containerfile`, `build_files/build.sh` | Start from Fedora Remix GNOME 45, install everything, run the checks |
 | `build_files/bluefin-packages.txt` | Fedora packages carried over from Bluefin |
 | `build_files/default-apps.txt`, `flathub-apps.txt`, `flathub-app-changes.txt`, `evenkeel-os-flathub-apps`, `evenkeel-os-flatpak-apps.service`, `evenkeel-os-flathub.service`, `flathub.flatpakrepo` | Default apps, and the Flathub ones installed at the first start with internet. A later change to the Flathub list also goes in `flathub-app-changes.txt` (`+app` adds, `-app` removes): at each start, computers installed earlier make each change they haven't made yet, once, so they match a new install; a new install counts every change as made. Never edit a merged line |
 | `build_files/bazaar-content.yaml`, `build_files/branding/bazaar-banner-light.png`, `bazaar-banner-dark.png` (drawn from the `.svg` files next to them) | Bazaar's Curated tab: the EvenKeelOS banner and the picked apps, with section names in every language. `tests/test_bazaar_content.py` checks every language, the app IDs and the banner |
@@ -66,7 +66,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
-| `quay.io-fedora-ostree-desktops.pub` | The Fedora Atomic Desktops team's public key, for checking the base image's signature before building |
+| `quay.io-fedora-remix-atomic-desktops-preview.pub` | The Fedora Atomic Desktops team's public key for the Fedora Remix images, for checking the base image's signature before building |
 | `build_files/verify-signed-image` | Checks an image's signature before anything is built on it (see [Signatures checked before building](#signatures-checked-before-building)) |
 | `.github/workflows/base-age.yml` | The daily check that the base image still gets updates (see [Signatures checked before building](#signatures-checked-before-building)) |
 | `build_files/webcam-control/`, `pack-webcam-control.py`, `webcam-control-public.pem`, `evenkeel-os-webcam-control.service` | [Webcam Control](#webcam-control), its packing and signing, and the copy job that puts it where the browsers read it |
@@ -110,14 +110,18 @@ The `latest` tag, the one computers update from, moves only after the image is s
 
 ### Signatures checked before building
 
-- **Fedora's base image.** Before building, GitHub checks Fedora's signature on
-  `quay.io/fedora-ostree-desktops/silverblue:45` against the Fedora Atomic
-  Desktops team's signing key for those images, kept in this repository as
-  `quay.io-fedora-ostree-desktops.pub` (the same key Universal Blue and
-  secureblue keep), then builds on exactly that copy, by its digest. A copy
-  without that signature stops the build. The key is kept here because Fedora
-  removed it from the repository it was downloaded from when it deprecated
-  these images.
+- **Fedora's base image.** Before building, GitHub checks the signature on
+  `quay.io/fedora-remix-atomic-desktops-preview/gnome:45` against the Fedora
+  Atomic Desktops team's signing key for those images, kept in this repository
+  as `quay.io-fedora-remix-atomic-desktops-preview.pub` (copied from
+  [remix-preview](https://forge.fedoraproject.org/atomic-desktops/remix-preview)),
+  then builds on exactly that copy, by its digest. A copy without that signature
+  stops the build. Fedora Remix GNOME is Fedora Silverblue without Fedora's
+  logos, which Fedora's Atomic Desktops team builds for projects like this one;
+  it replaced `quay.io/fedora-ostree-desktops/silverblue`, which Fedora
+  deprecated on December 11, 2026. It is still labeled a preview, and Fedora
+  deletes each copy after one month: if Fedora stops publishing it, builds
+  stop, and the daily check below opens an issue a week before that.
 - **The base image still gets updates.**
   [`base-age.yml`](../.github/workflows/base-age.yml) runs every day before the
   build and opens an issue assigned to the owner when the base image is more than
@@ -479,7 +483,7 @@ nothing.
 
 ### Not locked
 
-- The Fedora base image (`quay.io/fedora-ostree-desktops/silverblue:45`) and
+- The Fedora base image (`quay.io/fedora-remix-atomic-desktops-preview/gnome:45`) and
   its packages, taken by the tag and rebuilt daily (its signature is checked
   first: see [Signatures checked before building](#signatures-checked-before-building)).
 - Titanoboa itself builds inside Fedora's own `quay.io/fedora/fedora:latest`
