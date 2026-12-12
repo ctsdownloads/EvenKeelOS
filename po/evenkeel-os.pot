@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-10 21:36+0000\n"
+"POT-Creation-Date: 2026-12-12 08:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1054,6 +1054,11 @@ msgid ""
 msgstr ""
 
 msgid "Click the meeting link you were sent."
+msgstr ""
+
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
 msgstr ""
 
 msgid "Click the network's name, type its password, and press Enter."
@@ -4390,6 +4395,9 @@ msgstr ""
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 
+msgid "Teams and Webex meetings"
+msgstr ""
+
 msgid "Test automatic rollback"
 msgstr ""
 
@@ -5111,6 +5119,11 @@ msgstr ""
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+
 msgid "There are no app boxes to repair."
 msgstr ""
 
@@ -5370,6 +5383,11 @@ msgstr ""
 msgid ""
 "To record a video instead, click the video camera icon in the same tool "
 "before you start. Recordings go to Videos, Screencasts."
+msgstr ""
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or web.webex."
+"com for Webex."
 msgstr ""
 
 msgid "To take it out of both browsers, turn the switch off."
@@ -7523,6 +7541,14 @@ msgid "{name} runs a program, so it is not added."
 msgstr ""
 
 #, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. "
+"Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+
+#, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
 msgstr ""
 
@@ -8350,4 +8376,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "Teams and Webex open in the browser, not as apps"
 msgstr ""

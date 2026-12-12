@@ -1039,6 +1039,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Dă clic pe linkul întâlnirii care ți-a fost trimis."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Dă clic pe linkul întâlnirii care ți-a fost trimis. Se deschide în browser. "
+"Pentru Teams, alege Continue on this browser, apoi Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Dă clic pe numele rețelei, introdu parola acesteia și apasă Enter."
 
@@ -4259,6 +4266,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Turcoaz la început. Pictogramele dosarelor urmează orice culoare alegi."
 
+msgid "Teams and Webex meetings"
+msgstr "Întâlniri Teams și Webex"
+
 msgid "Test automatic rollback"
 msgstr "Testează revenirea automată"
 
@@ -5024,6 +5034,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "Descărcarea {title} nu este semnată de ArtCraft, așa că nu a fost instalată."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Aplicațiile lor nu sunt instalate aici: deschiderea unui fișier .rpm sau .deb"
+" pentru Teams sau Webex oferă în schimb site-ul web."
+
 msgid "There are no app boxes to repair."
 msgstr "Nu există cutii de aplicații de reparat."
 
@@ -5313,6 +5330,13 @@ msgstr ""
 "Ca să înregistrezi în schimb un video, dă clic pe pictograma camerei video "
 "din același instrument înainte să începi. Înregistrările ajung în Video, "
 "Înregistrări de ecran."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Pentru a începe una sau a te conecta, mergi la teams.microsoft.com pentru "
+"Teams sau la web.webex.com pentru Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Ți-a spus cineva care te ajută să adaugi o setare? Scrie-o la Setările tale proprii, apoi dă clic pe Aplică. Cele riscante sunt explicate mai întâi."
@@ -6765,6 +6789,16 @@ msgstr "{name} nu este partajat acum."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} rulează un program, așa că nu este adăugat."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} rulează aici în browserul web, așa că acest fișier nu poate fi instalat. Linkurile întâlnirilor se deschid tot în browser.\n"
+"\n"
+"Nu s-a instalat nimic."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9362,6 +9396,9 @@ msgstr "upgrade uupd actualizare versiune nouă ultima new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: caută sau întreabă, cu un ecran de răspuns"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams și Webex se deschid în browser, nu ca aplicații"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

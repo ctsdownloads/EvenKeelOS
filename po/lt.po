@@ -1043,6 +1043,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Spustelėkite jums atsiųstą nuorodą į susitikimą."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Spustelėkite jums atsiųstą nuorodą į susitikimą. Jis atidaromas naršyklėje. "
+"Teams atveju pasirinkite Continue on this browser, tada Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "Spustelėkite tinklo pavadinimą, įveskite jo slaptažodį ir paspauskite Enter."
@@ -4277,6 +4284,9 @@ msgstr ""
 "Pradžiai – spalva „Žalsva“. Aplankų piktogramos bus tokios spalvos, kokią "
 "pasirinksite."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams ir Webex susitikimai"
+
 msgid "Test automatic rollback"
 msgstr "Išbandyti automatinį grąžinimą"
 
@@ -5042,6 +5052,13 @@ msgstr "{name} paslauga ({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "{title} atsisiuntimas nepasirašytas „ArtCraft“, todėl nebuvo įdiegtas."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Jų programos čia neįdiegtos: atidarius Teams arba Webex .rpm ar .deb failą, "
+"vietoj to pasiūlomas tinklalapis."
+
 msgid "There are no app boxes to repair."
 msgstr "Nėra programų konteinerių, kuriuos reikėtų taisyti."
 
@@ -5333,6 +5350,13 @@ msgstr ""
 "Jei vietoj to norite įrašyti vaizdo įrašą, prieš pradėdami tame pačiame "
 "įrankyje spustelėkite vaizdo kameros piktogramą. Įrašai išsaugomi aplanke "
 "„Video“, „Ekrano įrašai“."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Norėdami pradėti susitikimą arba prisijungti, eikite į teams.microsoft.com "
+"(Teams) arba web.webex.com (Webex)."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Pagalbininkas liepė pridėti nustatymą? Įveskite jį skiltyje „Jūsų nustatymai“, tada spustelėkite Taikyti. Rizikingi pirmiausia paaiškinami."
@@ -6782,6 +6806,16 @@ msgstr "{name} dabar nebendrinamas."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} paleidžia programą, todėl nepridedamas."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} čia veikia interneto naršyklėje, todėl šio failo įdiegti negalima. Nuorodos į susitikimus taip pat atidaromos naršyklėje.\n"
+"\n"
+"Nieko neįdiegta."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9375,6 +9409,9 @@ msgstr "atnaujinti uupd nauja versija naujausia"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: paieška ar klausimas su atsakymo ekranu"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams ir Webex atidaromi naršyklėje, o ne kaip programos"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

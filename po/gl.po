@@ -1038,6 +1038,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Prema na ligazón da reunión que lle enviaron."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Prema na ligazón da reunión que lle enviaron. Ábrese no navegador. En Teams, "
+"escolla Continue on this browser e despois Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Prema no nome da rede, escriba o seu contrasinal e prema Intro."
 
@@ -4244,6 +4251,9 @@ msgstr "Xestor de tarefas: Recursos. Atópeo no menú de inicio."
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "Turquesa ao comezo. As iconas dos cartafoles seguen a cor que escolla."
 
+msgid "Teams and Webex meetings"
+msgstr "Reunións de Teams e Webex"
+
 msgid "Test automatic rollback"
 msgstr "Probar a reversión automática"
 
@@ -5000,6 +5010,13 @@ msgstr ""
 "A descarga de {title} non está asinada por ArtCraft, polo que non se "
 "instalou."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"As súas aplicacións non están instaladas aquí: ao abrir un ficheiro .rpm ou "
+".deb de Teams ou Webex, ofrécese o sitio web no seu lugar."
+
 msgid "There are no app boxes to repair."
 msgstr "Non hai caixas de aplicacións para reparar."
 
@@ -5285,6 +5302,13 @@ msgstr ""
 "Para gravar un vídeo no seu lugar, prema a icona da cámara de vídeo na mesma "
 "ferramenta antes de comezar. As gravacións van a Vídeos, Capturas en vídeo da"
 " pantalla."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Para iniciar unha ou iniciar sesión, vaia a teams.microsoft.com para Teams ou"
+" a web.webex.com para Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "A persoa que lle axuda díxolle que engadise unha opción? Escríbaa en As súas propias opcións e prema Aplicar. As arriscadas explícanse primeiro."
@@ -6731,6 +6755,16 @@ msgstr "{name} non está compartido agora."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} executa un programa, polo que non se engade."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} funciona aquí no navegador web, así que este ficheiro non se pode instalar. As ligazóns de reunión tamén se abren no navegador.\n"
+"\n"
+"Non se instalou nada."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9280,6 +9314,9 @@ msgstr "actualizar upgrade uupd nova versión última new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: buscar ou preguntar, cunha pantalla de respostas"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams e Webex ábrense no navegador, non como aplicacións"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

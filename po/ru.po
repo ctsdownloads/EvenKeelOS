@@ -1049,6 +1049,14 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Нажмите на ссылку на встречу, которую вам прислали."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Нажмите на ссылку на встречу, которую вам прислали. Она откроется в браузере."
+" Для Teams выберите Продолжить в этом браузере, а затем Присоединиться "
+"сейчас."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Нажмите на название сети, введите её пароль и нажмите Enter."
 
@@ -4273,6 +4281,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Для начала бирюзовый. Значки папок принимают тот цвет, который вы выберете."
 
+msgid "Teams and Webex meetings"
+msgstr "Встречи в Teams и Webex"
+
 msgid "Test automatic rollback"
 msgstr "Проверить автоматический откат"
 
@@ -5039,6 +5050,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "Загруженный файл {title} не подписан ArtCraft, поэтому он не был установлен."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Их приложения здесь не установлены: при открытии файла .rpm или .deb для "
+"Teams или Webex вместо этого предлагается сайт."
+
 msgid "There are no app boxes to repair."
 msgstr "Нет контейнеров приложений для восстановления."
 
@@ -5331,6 +5349,13 @@ msgid ""
 msgstr ""
 "Чтобы вместо этого записать видео, перед началом нажмите значок видеокамеры в"
 " том же инструменте. Записи сохраняются в «Видео», «Записи экрана»."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Чтобы начать встречу или войти, перейдите на teams.microsoft.com для Teams "
+"или на web.webex.com для Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Помощник посоветовал добавить настройку? Введите её в разделе «Ваши собственные настройки», затем нажмите Применить. Рискованные сначала объясняются."
@@ -6787,6 +6812,16 @@ msgstr "{name} сейчас не открыто для общего доступ
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} запускает программу, поэтому не добавляется."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} работает здесь в веб-браузере, поэтому этот файл нельзя установить. Ссылки на встречи тоже открываются в браузере.\n"
+"\n"
+"Ничего не установлено."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9384,6 +9419,9 @@ msgstr "обновить uupd новая версия последняя"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: поиск или вопрос, с экраном ответа"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams и Webex открываются в браузере, а не как приложения"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

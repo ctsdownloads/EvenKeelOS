@@ -101,6 +101,17 @@ One OK button, nothing installed: a damaged download, a 32-bit file, a file for
 another kind of computer (ARM), an app that runs as root, or a .deb that needs
 the system (with where to look instead).
 
+Microsoft Teams and Webex run in the web browser here, so their .rpm and .deb
+files are never installed: Microsoft's own (`teams`, `teams-insiders`), the
+unofficial Portal for Teams (`teams-for-linux`) and Cisco's Webex (`webex`). The
+window offers **Open Microsoft Teams** (teams.microsoft.com) or **Open Webex**
+(web.webex.com), or **Close**. Bazaar doesn't show the unofficial Teams app
+(`com.github.IsmaelMartinez.teams_for_linux`), and Flathub has no Webex app
+(December 2026).
+These cover the usual ways in; one already installed stays, and the `flatpak`
+command, a box's terminal or an Install link on flathub.org can still install
+them.
+
 ### Download sources
 
 A file with only a download source (RPM Fusion's setup file,
@@ -183,6 +194,7 @@ wins:
 | What the file is | What's offered |
 | --- | --- |
 | Zoom | Opens Zoom's web version, in Chrome (see [Zoom meetings](zoom.md)) |
+| Microsoft Teams or Webex | Opens its website in the browser: teams.microsoft.com or web.webex.com |
 | Mullvad VPN, Proton VPN, IVPN or NordVPN | That VPN's Linux version, from the company's own source (see [VPNs](vpn.md)) |
 | A program whose maker has a Linux version | That version: from Flathub, or else from Fedora or Ubuntu into the Fedora box (or Ubuntu box) |
 | An Adobe program | The matching ArtCraft app (Photoshop: PhotoCraft, Illustrator: VectorCraft, Premiere: FilmCraft, Acrobat: PdfCraft, and so on) |

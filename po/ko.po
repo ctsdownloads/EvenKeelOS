@@ -914,6 +914,13 @@ msgstr "돋보기를 클릭하거나 Ctrl+F를 누른 다음, 텍스트를 입�
 msgid "Click the meeting link you were sent."
 msgstr "받으신 회의 링크를 클릭하십시오."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"받으신 회의 링크를 클릭하십시오. 브라우저에서 열립니다. Teams의 경우 이 브라우저에서 계속을(를) 선택한 다음 지금 참가을(를) "
+"선택하십시오."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "네트워크 이름을 클릭하고, 비밀번호를 입력한 다음 Enter 키를 누르십시오."
 
@@ -3839,6 +3846,9 @@ msgstr "작업 관리자: 리소스. 시작 메뉴에서 찾으십시오."
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "처음에는 청록색입니다. 폴더 아이콘은 고른 색을 따릅니다."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams 및 Webex 회의"
+
 msgid "Test automatic rollback"
 msgstr "자동 롤백 테스트"
 
@@ -4511,6 +4521,12 @@ msgstr "{name} 서비스({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "{title} 다운로드에 ArtCraft의 서명이 없어 설치하지 않았습니다."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"해당 앱은 여기에 설치되어 있지 않습니다. Teams 또는 Webex의 .rpm 또는 .deb 파일을 열면 대신 웹사이트를 안내합니다."
+
 msgid "There are no app boxes to repair."
 msgstr "복구할 앱 상자가 없습니다."
 
@@ -4761,6 +4777,12 @@ msgid ""
 msgstr ""
 "대신 동영상을 녹화하려면 시작하기 전에 같은 도구에서 비디오 카메라 아이콘을 클릭하십시오. 녹화된 파일은 '비디오' > '스크린캐스트'에 "
 "저장됩니다."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"회의를 시작하거나 로그인하려면 Teams는 teams.microsoft.com, Webex는 web.webex.com으로 이동하십시오."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "도우미가 설정을 추가하라고 했습니까? '내 설정' 아래에 입력한 다음 '적용'을(를) 클릭하십시오. 위험한 설정은 먼저 설명이 표시됩니다."
@@ -6117,6 +6139,16 @@ msgstr "{name}은(는) 지금 공유되지 않습니다."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name}은(는) 프로그램을 실행하므로 추가하지 않습니다."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"여기서는 {name}이(가) 웹 브라우저에서 실행되므로 이 파일을 설치할 수 없습니다. 회의 링크도 브라우저에서 열립니다.\n"
+"\n"
+"아무것도 설치되지 않았습니다."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -8644,6 +8676,9 @@ msgstr "upgrade uupd 업그레이드 새 버전 최신 new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: 검색 또는 질문, 답변 화면 추가"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams와 Webex는 앱이 아닌 브라우저에서 열립니다"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

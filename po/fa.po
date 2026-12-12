@@ -1025,6 +1025,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "روی پیوند جلسه‌ای که برای شما ارسال شده کلیک کنید."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"روی پیوند جلسه‌ای که برای شما ارسال شده کلیک کنید. در مرورگر باز می‌شود. برای"
+" Teams، Continue on this browser و سپس Join now را انتخاب کنید."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "روی نام شبکه کلیک کنید، گذرواژه‌اش را بنویسید و Enter را بزنید."
 
@@ -4170,6 +4177,9 @@ msgstr "Task Manager: «منابع» (Resources). آن را در منوی شرو
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "در آغاز سبزآبی. نقشک‌های پوشه از هر رنگی که انتخاب کنید پیروی می‌کنند."
 
+msgid "Teams and Webex meetings"
+msgstr "جلسه‌های Teams و Webex"
+
 msgid "Test automatic rollback"
 msgstr "آزمون بازگشت خودکار"
 
@@ -4892,6 +4902,13 @@ msgstr "خدمت {name} ({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "بارگیری {title} را ArtCraft امضا نکرده است، پس نصب نشد."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"برنامه‌های آن‌ها اینجا نصب نشده‌اند: با باز کردن پروندهٔ .rpm یا .deb مربوط "
+"به Teams یا Webex، به‌جای آن وب‌گاه پیشنهاد می‌شود."
+
 msgid "There are no app boxes to repair."
 msgstr "هیچ جعبهٔ برنامه‌ای برای تعمیر نیست."
 
@@ -5178,6 +5195,13 @@ msgid ""
 msgstr ""
 "برای ضبط ویدیو به‌جای آن، پیش از آغاز روی نقشک دوربین فیلم‌برداری در همان "
 "ابزار کلیک کنید. ضبط‌ها به «ویدیوها»، «ضبط‌های صفحه» می‌روند."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"برای شروع جلسه یا ورود، برای Teams به teams.microsoft.com و برای Webex به "
+"web.webex.com بروید."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "کمک‌کارتان گفته تنظیمی بیفزایید؟ آن را زیر «تنظیمات خودتان» بنویسید و سپس روی «اعمال» کلیک کنید. موارد پرخطر اول توضیح داده می‌شوند."
@@ -6611,6 +6635,16 @@ msgstr "{name} اکنون هم‌رسانی نمی‌شود."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} یک برنامه را اجرا می‌کند، پس افزوده نمی‌شود."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} اینجا در مرورگر وب اجرا می‌شود، بنابراین این پرونده نصب نمی‌شود. پیوندهای جلسه هم در مرورگر باز می‌شوند.\n"
+"\n"
+"چیزی نصب نشد."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9152,6 +9186,9 @@ msgstr "upgrade uupd ارتقا به‌روزرسانی نسخه جدید آخر
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: جست‌وجو یا پرسش، با صفحهٔ پاسخ"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams و Webex در مرورگر باز می‌شوند، نه به‌صورت برنامه"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

@@ -1027,6 +1027,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Klikk på møtelenken du har fått tilsendt."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Klikk på møtelenken du har fått tilsendt. Den åpnes i nettleseren. For Teams "
+"velger du Continue on this browser, og deretter Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Klikk på nettverkets navn, skriv inn passordet og trykk Enter."
 
@@ -4188,6 +4195,9 @@ msgstr "Oppgavebehandling: Ressurser. Du finner den i startmenyen."
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "Turkis til å begynne med. Mappeikonene følger den fargen du velger."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams- og Webex-møter"
+
 msgid "Test automatic rollback"
 msgstr "Test automatisk tilbakerulling"
 
@@ -4937,6 +4947,13 @@ msgstr ""
 "Nedlastingen av {title} er ikke signert av ArtCraft, så den ble ikke "
 "installert."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Appene deres er ikke installert her: Når du åpner en .rpm- eller .deb-fil for"
+" Teams eller Webex, tilbys nettstedet i stedet."
+
 msgid "There are no app boxes to repair."
 msgstr "Det er ingen appbokser å reparere."
 
@@ -5221,6 +5238,13 @@ msgid ""
 msgstr ""
 "Hvis du heller vil ta opp en video, klikker du på videokameraikonet i samme "
 "verktøy før du starter. Opptakene havner i Videoklipp, Skjermopptak."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"For å starte et møte eller logge på, gå til teams.microsoft.com for Teams "
+"eller web.webex.com for Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Har en hjelper bedt deg legge til en innstilling? Skriv den inn under Dine egne innstillinger, og klikk deretter Bruk. Risikable innstillinger blir forklart først."
@@ -6650,6 +6674,16 @@ msgstr "{name} deles ikke nå."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} kjører et program, så det blir ikke lagt til."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} kjører her i nettleseren, så denne filen kan ikke installeres. Møtelenker åpnes også i nettleseren.\n"
+"\n"
+"Ingenting ble installert."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9228,6 +9262,9 @@ msgstr "oppgrader uupd ny versjon nyeste"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: søk eller spør, med en svarskjerm"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams og Webex åpnes i nettleseren, ikke som apper"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

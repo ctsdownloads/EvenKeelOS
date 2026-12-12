@@ -1042,6 +1042,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Napsauta sinulle lähetettyä kokouslinkkiä."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Napsauta sinulle lähetettyä kokouslinkkiä. Se avautuu selaimessa. Teams: "
+"valitse Continue on this browser ja sen jälkeen Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Napsauta verkon nimeä, kirjoita sen salasana ja paina Enter."
 
@@ -4252,6 +4259,9 @@ msgstr "Tehtävienhallinta: Resurssit. Löydät sen Käynnistä-valikosta."
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "Aluksi sinivihreä. Kansiokuvakkeet seuraavat valitsemaasi väriä."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams- ja Webex-kokoukset"
+
 msgid "Test automatic rollback"
 msgstr "Testaa automaattinen palautus"
 
@@ -5006,6 +5016,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "ArtCraft ei ole allekirjoittanut {title}-latausta, joten sitä ei asennettu."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Niiden sovelluksia ei ole asennettu tänne: kun avaat Teamsin tai Webexin "
+".rpm- tai .deb-tiedoston, tarjolla on sen sijaan verkkosivusto."
+
 msgid "There are no app boxes to repair."
 msgstr "Korjattavia sovelluslaatikoita ei ole."
 
@@ -5296,6 +5313,13 @@ msgstr ""
 "Jos haluat sen sijaan tallentaa videon, napsauta samassa työkalussa olevaa "
 "videokamerakuvaketta ennen aloittamista. Tallenteet menevät kansioon Videot, "
 "Näyttötallennevideot."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Aloita kokous tai kirjaudu sisään osoitteessa teams.microsoft.com (Teams) tai"
+" web.webex.com (Webex)."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Pyysikö tukihenkilö lisäämään asetuksen? Kirjoita se kohtaan Omat asetuksesi ja napsauta sitten Käytä. Riskialttiit asetukset selitetään ensin."
@@ -6736,6 +6760,16 @@ msgstr "{name} ei ole nyt jaossa."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} suorittaa ohjelman, joten sitä ei lisätä."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} toimii täällä verkkoselaimessa, joten tätä tiedostoa ei voi asentaa. Kokouslinkit avautuvat myös selaimessa.\n"
+"\n"
+"Mitään ei asennettu."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9286,6 +9320,9 @@ msgstr "päivitä uupd uusi versio uusin"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: hae tai kysy, vastausnäkymällä"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams ja Webex avautuvat selaimessa, ei sovelluksina"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

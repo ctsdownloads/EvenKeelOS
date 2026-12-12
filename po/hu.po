@@ -1056,6 +1056,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Kattintson az értekezlet Önnek elküldött hivatkozására."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Kattintson az értekezlet Önnek elküldött hivatkozására. A böngészőben nyílik "
+"meg. Teams esetén válassza ki: Continue on this browser, majd Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "Kattintson a hálózat nevére, írja be a jelszavát, majd nyomja meg az Enter "
@@ -4314,6 +4321,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Kezdetben récezöld. A mappaikonok követik az Ön által választott színt."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams- és Webex-értekezletek"
+
 msgid "Test automatic rollback"
 msgstr "Automatikus visszaállítás tesztelése"
 
@@ -5077,6 +5087,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "A(z) {title} letöltést nem az ArtCraft írta alá, ezért nem lett telepítve."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Az alkalmazásaik nincsenek itt telepítve: a Teams vagy a Webex .rpm- vagy "
+".deb-fájljának megnyitásakor helyette a webhelyet ajánljuk fel."
+
 msgid "There are no app boxes to repair."
 msgstr "Nincsenek javítandó alkalmazásdobozok."
 
@@ -5375,6 +5392,13 @@ msgstr ""
 "Ha inkább videót szeretne rögzíteni, indítás előtt kattintson a videokamera "
 "ikonra ugyanabban az eszközben. A felvételek a Videók, Képernyőfelvételek "
 "mappába kerülnek."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Értekezlet indításához vagy a bejelentkezéshez nyissa meg a "
+"teams.microsoft.com címet a Teams, vagy a web.webex.com címet a Webex esetén."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Egy segítő azt mondta, hogy adjon hozzá egy beállítást? Írja be a Saját beállítások részbe, majd kattintson az „Alkalmaz” gombra. A kockázatosakat előbb elmagyarázza."
@@ -6819,6 +6843,16 @@ msgstr "A(z) {name} jelenleg nincs megosztva."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "A(z) {name} egy programot futtat, ezért nem lett hozzáadva."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"A(z) {name} itt a webböngészőben fut, ezért ez a fájl nem telepíthető. Az értekezletek hivatkozásai szintén a böngészőben nyílnak meg.\n"
+"\n"
+"Semmi sem lett telepítve."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9387,6 +9421,9 @@ msgstr "verziófrissítés uupd új verzió legújabb"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: keresés vagy kérdezés, válaszképernyővel"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "A Teams és a Webex a böngészőben nyílik meg, nem alkalmazásként"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

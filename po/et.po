@@ -1018,6 +1018,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Klõpsa sulle saadetud koosoleku lingil."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Klõpsa sulle saadetud koosoleku lingil. See avaneb brauseris. Teams: vali "
+"Continue on this browser, seejärel Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Klõpsa võrgu nimel, sisesta selle parool ja vajuta Enter."
 
@@ -4186,6 +4193,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Alguses on sinakasroheline. Kaustaikoonid võtavad üle sinu valitud värvi."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams- ja Webex-koosolekud"
+
 msgid "Test automatic rollback"
 msgstr "Testi automaatset tagasipööramist"
 
@@ -4929,6 +4939,13 @@ msgstr ""
 "{title} allalaaditud fail ei ole ArtCrafti allkirjastatud, seega seda ei "
 "paigaldatud."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Nende rakendusi pole siia paigaldatud: Teamsi või Webexi .rpm- või .deb-faili"
+" avamisel pakutakse selle asemel veebisaiti."
+
 msgid "There are no app boxes to repair."
 msgstr "Parandatavaid rakendusekaste pole."
 
@@ -5210,6 +5227,13 @@ msgstr ""
 "Kui soovid selle asemel videot salvestada, klõpsa enne alustamist samas "
 "tööriistas videokaamera ikoonil. Salvestised lähevad kausta Videod, "
 "Screencasts (ekraanisalvestised)."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Koosoleku alustamiseks või sisselogimiseks mine aadressile "
+"teams.microsoft.com (Teams) või web.webex.com (Webex)."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Kas abistaja palus sul mõne sätte lisada? Sisesta see jaotises „Sinu enda sätted“ ja klõpsa seejärel „Rakenda“. Riskantsed selgitatakse enne."
@@ -6642,6 +6666,16 @@ msgstr "{name} ei ole praegu jagatud."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} käivitab programmi, seega seda ei lisata."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} töötab siin veebibrauseris, seega ei saa seda faili paigaldada. Koosolekulingid avanevad samuti brauseris.\n"
+"\n"
+"Midagi ei paigaldatud."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9231,6 +9265,9 @@ msgstr "uuenda uupd upgrade uus versioon uusim new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: otsi või küsi, vastuseekraaniga"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams ja Webex avanevad brauseris, mitte rakendustena"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

@@ -1044,6 +1044,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Кликнете на врската за состанокот што ви беше испратена."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Кликнете на врската за состанокот што ви беше испратена. Се отвора во "
+"прелистувачот. За Teams изберете Continue on this browser, а потоа Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "Кликнете на името на мрежата, внесете ја нејзината лозинка и притиснете "
@@ -4281,6 +4288,9 @@ msgstr ""
 "„Teal“ (синозелена) за почеток. Иконите на папките ја следат бојата што ќе ја"
 " изберете."
 
+msgid "Teams and Webex meetings"
+msgstr "Состаноци на Teams и Webex"
+
 msgid "Test automatic rollback"
 msgstr "Тестирај го автоматското враќање"
 
@@ -5044,6 +5054,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "Преземањето на {title} не е потпишано од ArtCraft, па не е инсталирано."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Нивните апликации не се инсталирани овде: при отворање на .rpm или .deb "
+"датотека за Teams или Webex се нуди веб-локацијата."
+
 msgid "There are no app boxes to repair."
 msgstr "Нема кутии за апликации за поправка."
 
@@ -5340,6 +5357,13 @@ msgstr ""
 "Ако наместо тоа сакате да снимите видео, пред да започнете кликнете на "
 "иконата со видеокамера во истата алатка. Снимките се зачувуваат во „Видеа“, "
 "„Screencasts“."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"За да започнете или да се најавите, одете на teams.microsoft.com за Teams или"
+" на web.webex.com за Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Помошник ви рекол да додадете поставка? Внесете ја под „Ваши сопствени поставки“, па кликнете на Примени. Ризичните прво се објаснуваат."
@@ -6788,6 +6812,16 @@ msgstr "{name} сега не е споделено."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} извршува програма, затоа не се додава."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} тука работи во веб-прелистувачот, па оваа датотека не може да се инсталира. Врските за состаноци исто така се отвораат во прелистувачот.\n"
+"\n"
+"Ништо не беше инсталирано."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9381,6 +9415,9 @@ msgstr "надгради uupd нова верзија најнова"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: пребарување или прашање, со екран за одговор"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams и Webex се отвораат во прелистувачот, а не како апликации"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

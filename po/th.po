@@ -997,6 +997,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "คลิกลิงก์การประชุมที่คุณได้รับ"
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"คลิกลิงก์การประชุมที่คุณได้รับ ลิงก์จะเปิดในเบราว์เซอร์ สำหรับ Teams ให้เลือก"
+" Continue on this browser แล้วเลือก Join now"
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "คลิกชื่อเครือข่าย พิมพ์รหัสผ่าน แล้วกด Enter"
 
@@ -4127,6 +4134,9 @@ msgstr "Task Manager: Resources ค้นหาได้ในเมนูเร
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "เริ่มต้นเป็นสีน้ำเงินอมเขียว ไอคอนโฟลเดอร์จะเป็นสีตามที่คุณเลือก"
 
+msgid "Teams and Webex meetings"
+msgstr "การประชุม Teams และ Webex"
+
 msgid "Test automatic rollback"
 msgstr "ทดสอบการย้อนกลับอัตโนมัติ"
 
@@ -4849,6 +4859,13 @@ msgstr "บริการ {name} ({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "ไฟล์ดาวน์โหลด {title} ไม่ได้ลงนามโดย ArtCraft จึงไม่ได้ติดตั้ง"
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"แอปของทั้งสองไม่ได้ติดตั้งไว้ที่นี่ การเปิดไฟล์ .rpm หรือ .deb ของ Teams หรือ"
+" Webex จะแนะนำเว็บไซต์แทน"
+
 msgid "There are no app boxes to repair."
 msgstr "ไม่มีกล่องแอปให้ซ่อมแซม"
 
@@ -5134,6 +5151,13 @@ msgstr ""
 "หากต้องการบันทึกวิดีโอแทน "
 "ให้คลิกไอคอนกล้องวิดีโอในเครื่องมือเดียวกันก่อนเริ่ม ไฟล์บันทึกจะอยู่ใน "
 "วีดิทัศน์ > บันทึกหน้าจอ"
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"หากต้องการเริ่มการประชุมหรือลงชื่อเข้าใช้ ให้ไปที่ teams.microsoft.com สำหรับ"
+" Teams หรือ web.webex.com สำหรับ Webex"
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "ผู้ช่วยบอกให้เพิ่มการตั้งค่าใช่ไหม? พิมพ์ลงใต้ \"การตั้งค่าของคุณเอง\" แล้วคลิก \"เริ่มใช้\" รายการที่มีความเสี่ยงจะมีคำอธิบายก่อน"
@@ -6555,6 +6579,16 @@ msgstr "ตอนนี้ {name} ไม่ได้แชร์อยู่"
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} เรียกใช้โปรแกรม จึงไม่ได้เพิ่มไว้"
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"ที่นี่ {name} ทำงานในเว็บเบราว์เซอร์ จึงติดตั้งไฟล์นี้ไม่ได้ ลิงก์การประชุมก็เปิดในเบราว์เซอร์เช่นกัน\n"
+"\n"
+"ไม่มีอะไรถูกติดตั้ง"
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9114,6 +9148,9 @@ msgstr "upgrade uupd อัปเกรด เวอร์ชันใหม่ 
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: ค้นหาหรือถาม พร้อมหน้าจอคำตอบ"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams และ Webex เปิดในเบราว์เซอร์ ไม่ใช่เป็นแอป"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

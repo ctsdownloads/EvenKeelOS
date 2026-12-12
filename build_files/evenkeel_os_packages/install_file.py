@@ -3,7 +3,7 @@ import os
 import platform
 import tarfile
 
-from evenkeel_os_ui import GUI, _, ask, notify, pick_from_list, say, short_home, user_folder, zenity
+from evenkeel_os_ui import GUI, _, ask, launch, notify, pick_from_list, say, short_home, user_folder, zenity
 from evenkeel_os_packages import (
     app_list, boxes, common, flathub, installed, printers, reading, sources, targets, update_notes, vpn,
 )
@@ -38,6 +38,24 @@ def open_package(path):
         say(_("This file can't be installed. It may be damaged or not fully downloaded. Download it again and "
               "retry.\n\n(Details: {details})").format(details=e), "error")
         return None
+
+
+# Apps that run in the web browser here: their .rpm and .deb files are never installed. Package name: (name, site).
+TEAMS = ("Microsoft Teams", "https://teams.microsoft.com")
+WEB_ONLY = {"teams": TEAMS, "teams-insiders": TEAMS, "teams-for-linux": TEAMS, "webex": ("Webex", "https://web.webex.com")}
+
+
+def refuse_web_only(pkg, _info):
+    """Stop for an app that runs in the browser here, offering its website. None for any other app."""
+    if pkg.name.lower() not in WEB_ONLY:
+        return None
+    name, site = WEB_ONLY[pkg.name.lower()]
+    if ask(_("{name} runs in the web browser here, so this file can't be installed. Meeting links open in the "
+             "browser too.\n\nNothing was installed.").format(name=name),
+           ok=_("Open {name}").format(name=name), cancel=_("Close")) != "ok":
+        return 1
+    launch(["gio", "open", site])
+    return 0
 
 
 def refuse_other_computer(pkg, info):
@@ -229,8 +247,8 @@ def install_in_box(pkg, info):
 
 
 # Each step ends the install with an exit code, or gives None so the next one looks at the file.
-STEPS = (refuse_other_computer, offer_vpn, refuse_root, add_download_source, use_installed_copy, offer_flathub,
-         install_rules_only, add_to_system)
+STEPS = (refuse_web_only, refuse_other_computer, offer_vpn, refuse_root, add_download_source, use_installed_copy,
+         offer_flathub, install_rules_only, add_to_system)
 
 
 def install(path):

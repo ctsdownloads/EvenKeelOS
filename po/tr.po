@@ -1038,6 +1038,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Size gönderilen toplantı bağlantısına tıklayın."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Size gönderilen toplantı bağlantısına tıklayın. Tarayıcıda açılır. Teams için"
+" Continue on this browser öğesini, ardından Join now öğesini seçin."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Ağın adına tıklayın, parolasını yazın ve Enter tuşuna basın."
 
@@ -4241,6 +4248,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Başlangıçta Ördekbaşı. Klasör simgeleri hangi rengi seçerseniz onu izler."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams ve Webex toplantıları"
+
 msgid "Test automatic rollback"
 msgstr "Otomatik geri almayı test et"
 
@@ -4987,6 +4997,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "{title} indirmesi ArtCraft tarafından imzalanmamış, bu yüzden kurulmadı."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Uygulamaları burada kurulu değil: Teams veya Webex için bir .rpm ya da .deb "
+"dosyası açmak, bunun yerine web sitesini sunar."
+
 msgid "There are no app boxes to repair."
 msgstr "Onarılacak uygulama kutusu yok."
 
@@ -5276,6 +5293,13 @@ msgid ""
 msgstr ""
 "Bunun yerine video kaydetmek için başlamadan önce aynı araçtaki video kamera "
 "simgesine tıklayın. Kayıtlar Videolar > Ekran Kaydı klasörüne gider."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Toplantı başlatmak veya oturum açmak için Teams için teams.microsoft.com, "
+"Webex için web.webex.com adresine gidin."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Bir yardımcı size bir ayar eklemenizi mi söyledi? Onu Kendi ayarlarınız altına yazın, ardından \"Uygula\"ya tıklayın. Riskli olanlar önce açıklanır."
@@ -6723,6 +6747,16 @@ msgstr "{name} şu anda paylaşılmıyor."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} bir program çalıştırıyor, bu yüzden eklenmiyor."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} burada web tarayıcısında çalışır, bu nedenle bu dosya kurulamaz. Toplantı bağlantıları da tarayıcıda açılır.\n"
+"\n"
+"Hiçbir şey kurulmadı."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9321,6 +9355,9 @@ msgstr "upgrade uupd yükselt yeni sürüm son new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: arama veya soru, yanıt ekranıyla"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams ve Webex uygulama olarak değil, tarayıcıda açılır"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

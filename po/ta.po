@@ -1068,6 +1068,14 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "உங்களுக்கு அனுப்பப்பட்ட மீட்டிங் இணைப்பைக் கிளிக் செய்யவும்."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"உங்களுக்கு அனுப்பப்பட்ட மீட்டிங் இணைப்பைக் கிளிக் செய்யவும். இது உலாவியில் "
+"திறக்கும். Teams-க்கு Continue on this browser என்பதைத் தேர்ந்தெடுக்கவும், "
+"பிறகு Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "நெட்வொர்க்கின் பெயரைக் கிளிக் செய்து, அதன் கடவுச்சொல்லைத் தட்டச்சு செய்து, "
@@ -4376,6 +4384,9 @@ msgstr ""
 "தொடக்கத்தில் Teal (நீலப்பச்சை). நீங்கள் தேர்ந்தெடுக்கும் எந்த நிறத்தையும் "
 "கோப்புறை ஐகான்கள் பின்பற்றும்."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams மற்றும் Webex மீட்டிங்குகள்"
+
 msgid "Test automatic rollback"
 msgstr "தானியங்கு ரோல்பேக்கைச் சோதி"
 
@@ -5146,6 +5157,13 @@ msgstr ""
 "{title} பதிவிறக்கம் ArtCraft-ஆல் கையொப்பமிடப்படவில்லை, எனவே அது "
 "நிறுவப்படவில்லை."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"அவற்றின் ஆப்கள் இங்கே நிறுவப்படவில்லை: Teams அல்லது Webex-இன் .rpm அல்லது "
+".deb கோப்பைத் திறந்தால், அதற்குப் பதிலாக இணையதளம் வழங்கப்படும்."
+
 msgid "There are no app boxes to repair."
 msgstr "சரிசெய்ய வேண்டிய ஆப் பெட்டிகள் எதுவும் இல்லை."
 
@@ -5447,6 +5465,13 @@ msgstr ""
 "அதற்குப் பதிலாக வீடியோ பதிவுசெய்ய, தொடங்குவதற்கு முன் அதே கருவியில் உள்ள "
 "வீடியோ கேமரா ஐகானைக் கிளிக் செய்யுங்கள். பதிவுகள் வீடியோக்கள் > Screencasts "
 "கோப்புறைக்குச் செல்லும்."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"மீட்டிங்கைத் தொடங்க அல்லது உள்நுழைய, Teams-க்கு teams.microsoft.com "
+"தளத்திற்கும், Webex-க்கு web.webex.com தளத்திற்கும் செல்லுங்கள்."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "ஓர் அமைப்பைச் சேர்க்கும்படி உதவியாளர் சொன்னாரா? அதை \"உங்களுடைய சொந்த அமைப்புகள்\" என்பதன் கீழ் தட்டச்சு செய்யுங்கள், பிறகு செயல்படுத்து என்பதைக் கிளிக் செய்யுங்கள். ஆபத்தானவை முதலில் விளக்கப்படும்."
@@ -6929,6 +6954,16 @@ msgstr "{name} இப்போது பகிரப்படவில்லை.
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} ஒரு நிரலை இயக்குகிறது, எனவே அது சேர்க்கப்படவில்லை."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} இங்கே இணைய உலாவியில் இயங்குகிறது, எனவே இந்தக் கோப்பை நிறுவ முடியாது. மீட்டிங் இணைப்புகளும் உலாவியில் திறக்கும்.\n"
+"\n"
+"எதுவும் நிறுவப்படவில்லை."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9550,6 +9585,9 @@ msgstr "upgrade uupd மேம்படுத்து புதுப்பி 
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: தேடுதல் அல்லது கேள்வி, பதில் திரையுடன்"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams மற்றும் Webex ஆப்களாக அல்லாமல் உலாவியில் திறக்கும்"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

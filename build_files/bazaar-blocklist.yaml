@@ -1,0 +1,6 @@
+# Apps Bazaar never shows in search or browsing; already installed ones and the flatpak command are unaffected.
+blocklists:
+  - priority: 0
+    block:
+      # Microsoft Teams runs in the web browser here; Portal for Teams is an unofficial copy of its website in a window.
+      - com.github.IsmaelMartinez.teams_for_linux

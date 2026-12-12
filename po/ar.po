@@ -993,6 +993,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "انقر على رابط الاجتماع الذي تم إرساله إليك."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"انقر على رابط الاجتماع الذي تم إرساله إليك. يُفتح في المتصفح. بالنسبة إلى "
+"Teams، اختر Continue on this browser، ثم Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "انقر على اسم الشبكة، واكتب كلمة السر الخاصة بها، ثم اضغط على Enter."
 
@@ -4118,6 +4125,9 @@ msgstr "إدارة المهام: Resources (الموارد). تجده في قا�
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "الأزرق المخضرّ في البداية. تتبع أيقونات المجلدات أي لون تختاره."
 
+msgid "Teams and Webex meetings"
+msgstr "اجتماعات Teams وWebex"
+
 msgid "Test automatic rollback"
 msgstr "اختبار التراجع التلقائي"
 
@@ -4889,6 +4899,13 @@ msgstr "خدمة {name} ({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "تنزيل {title} غير موقّع من ArtCraft، لذا لم يُثبَّت."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"تطبيقاتهما غير مثبتة هنا: عند فتح ملف .rpm أو .deb خاص بـ Teams أو Webex "
+"يُعرض الموقع الإلكتروني بدلًا منه."
+
 msgid "There are no app boxes to repair."
 msgstr "لا توجد صناديق تطبيقات لإصلاحها."
 
@@ -5166,6 +5183,13 @@ msgid ""
 msgstr ""
 "لتسجيل فيديو بدلًا من ذلك، انقر على أيقونة كاميرا الفيديو في الأداة نفسها قبل"
 " أن تبدأ. تُحفظ التسجيلات في \"الفيديوهات\"، Screencasts (تسجيلات الشاشة)."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"لبدء اجتماع أو تسجيل الدخول، انتقل إلى teams.microsoft.com لـ Teams، أو "
+"web.webex.com لـ Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "هل طلب منك مساعدك إضافة إعداد؟ اكتبه تحت \"إعداداتك الخاصة\"، ثم انقر على \"طبّق\". تُشرح الإعدادات الخطرة أولاً."
@@ -6580,6 +6604,16 @@ msgstr "{name} غير مشترك حاليًا."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} يُشغّل برنامجًا، لذلك لم تتم إضافته."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"يعمل {name} في متصفح الويب هنا، لذا لا يمكن تثبيت هذا الملف. تُفتح روابط الاجتماعات في المتصفح أيضًا.\n"
+"\n"
+"لم يتم تثبيت أي شيء."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9148,6 +9182,9 @@ msgstr "ترقية uupd جديد إصدار أحدث"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: بحث أو سؤال، مع شاشة إجابة"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "يفتح Teams وWebex في المتصفح وليس كتطبيقات"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

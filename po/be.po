@@ -1039,6 +1039,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Націсніце спасылку на сустрэчу, якую вам даслалі."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Націсніце спасылку на сустрэчу, якую вам даслалі. Яна адкрываецца ў браўзеры."
+" Для Teams выберыце Continue on this browser, а потым Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Націсніце на назву сеткі, увядзіце яе пароль і націсніце Enter."
 
@@ -4227,6 +4234,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Спачатку сіне-зялёны. Значкі папак прымаюць той колер, які вы выбіраеце."
 
+msgid "Teams and Webex meetings"
+msgstr "Сустрэчы ў Teams і Webex"
+
 msgid "Test automatic rollback"
 msgstr "Праверыць аўтаматычны адкат"
 
@@ -4989,6 +4999,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "Спампаваны файл {title} не падпісаны ArtCraft, таму ён не быў усталяваны."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Іх праграмы тут не ўсталяваны: калі адкрыць файл .rpm або .deb для Teams ці "
+"Webex, замест гэтага будзе прапанаваны вэб-сайт."
+
 msgid "There are no app boxes to repair."
 msgstr "Няма скрынь праграм для выпраўлення."
 
@@ -5276,6 +5293,13 @@ msgid ""
 msgstr ""
 "Каб замест гэтага запісаць відэа, перад пачаткам націсніце значок відэакамеры"
 " ў тым жа інструменце. Запісы трапляюць у «Відэа», «Запісы экрана»."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Каб пачаць сустрэчу або ўвайсці, перайдзіце на teams.microsoft.com для Teams "
+"або на web.webex.com для Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Памочнік сказаў дадаць параметр? Увядзіце яго ў «Вашы ўласныя налады», потым націсніце «Ужыць». Рызыкоўныя спачатку тлумачацца."
@@ -6726,6 +6750,16 @@ msgstr "{name} цяпер не абагульваецца."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} запускае праграму, таму не дадаецца."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} працуе тут у вэб-браўзеры, таму гэты файл нельга ўсталяваць. Спасылкі на сустрэчы таксама адкрываюцца ў браўзеры.\n"
+"\n"
+"Нічога не ўсталявана."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9325,6 +9359,9 @@ msgstr ""
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: пошук або пытанне з экранам адказу"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams і Webex адкрываюцца ў браўзеры, а не як праграмы"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."
