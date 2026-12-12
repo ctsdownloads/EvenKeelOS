@@ -1,0 +1,53 @@
+---
+# Daily: opens an issue assigned to the owner when the base image hasn't been updated in a week; closes it once it is.
+name: Check the base image gets updates
+on:
+  schedule:
+    - cron: '45 9 * * *'  # before the daily build
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  age:
+    name: How old the base image is
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: The base image stopped getting updates
+      OWNER: ctsdownloads
+      DAYS: 7
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Open, update or close the issue
+        run: |
+          set -euo pipefail
+          image=$(sed -n 's/^ARG BASE_IMAGE=//p' Containerfile)
+          created=$(skopeo inspect --retry-times 3 "docker://$image" | jq -r .Created)
+          age=$(( ($(date +%s) - $(date -d "$created" +%s)) / 86400 ))
+          echo "$image was built $created, $age days ago"
+          issue=$(gh issue list --state open --search "in:title \"$TITLE\"" --limit 100 --json number,title \
+            -q "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ "$age" -gt "$DAYS" ]; then
+            body="@$OWNER $image was last updated $age days ago ($created), so it may no longer get security fixes. $RUN"
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body "Still not updated. $body"
+            else
+              gh issue create --title "$TITLE" --assignee "$OWNER" --body "$body"
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "The base image is getting updates again. $RUN"
+          fi
