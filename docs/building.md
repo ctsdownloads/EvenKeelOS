@@ -68,6 +68,7 @@ Fedora Silverblue 45, and publishes it to `ghcr.io/ctsdownloads/evenkeel-os`.
 | `cosign.pub` | Public key for verifying the image |
 | `quay.io-fedora-ostree-desktops.pub` | The Fedora Atomic Desktops team's public key, for checking the base image's signature before building |
 | `build_files/verify-signed-image` | Checks an image's signature before anything is built on it (see [Signatures checked before building](#signatures-checked-before-building)) |
+| `.github/workflows/base-age.yml` | The daily check that the base image still gets updates (see [Signatures checked before building](#signatures-checked-before-building)) |
 | `build_files/webcam-control/`, `pack-webcam-control.py`, `webcam-control-public.pem`, `evenkeel-os-webcam-control.service` | [Webcam Control](#webcam-control), its packing and signing, and the copy job that puts it where the browsers read it |
 | `tests/`, `build_files/check-tests.py` | The tests, and the check that every changed line of Python is run by one (see [Code checks](#code-checks)) |
 | `build_files/run-code-checks.sh`, `check-rules.py`, `check-design.py`, `.github/code-checks/`, `pyproject.toml`, `.shellcheckrc`, `.github/workflows/rules.yml` | The code checks on every pull request (see [Code checks](#code-checks)) |
@@ -117,6 +118,12 @@ The `latest` tag, the one computers update from, moves only after the image is s
   without that signature stops the build. The key is kept here because Fedora
   removed it from the repository it was downloaded from when it deprecated
   these images.
+- **The base image still gets updates.**
+  [`base-age.yml`](../.github/workflows/base-age.yml) runs every day before the
+  build and opens an issue assigned to the owner when the base image is more than
+  7 days old, so a base that stopped getting Fedora's fixes doesn't go unnoticed.
+  The next check that finds a newer base closes the issue. It runs on its own,
+  apart from the build, so it never stops one.
 - **The published EvenKeelOS image.** Every build also checks the signature on
   `ghcr.io/ctsdownloads/evenkeel-os:latest` against `cosign.pub` (a warning
   only, so a newer build can still replace an unsigned image), and the live

@@ -152,7 +152,8 @@ other projects, under their own licenses, with their source available there:
   [Locked versions](docs/building.md#locked-versions).
 - **Signatures checked first:** every GitHub build checks Fedora's signature on the
   Silverblue image before building on it, and the live USB build checks
-  EvenKeelOS's own signature before building on it. See
+  EvenKeelOS's own signature before building on it. A daily check opens an issue
+  if the Silverblue image stops getting updates for more than 7 days. See
   [Signatures checked before building](docs/building.md#signatures-checked-before-building).
 - **Boot test:** every build starts in a virtual machine and must reach the desktop
   before it's published, with its disk made by

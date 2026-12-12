@@ -217,7 +217,8 @@ Every update is signed. Your computer refuses any update without this project's
 signature. To check yourself:
 
 ```
-cosign verify --key cosign.pub ghcr.io/ctsdownloads/evenkeel-os:latest
+cosign verify --key https://raw.githubusercontent.com/ctsdownloads/EvenKeelOS/main/cosign.pub \
+  ghcr.io/ctsdownloads/evenkeel-os:latest
 ```
 
 ### First login
