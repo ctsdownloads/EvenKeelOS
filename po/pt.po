@@ -1044,6 +1044,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Clique no link da reunião que lhe foi enviado."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Clique no link da reunião que lhe foi enviado. Abre no navegador. No Teams, "
+"escolha Continuar neste navegador e, em seguida, Aderir agora."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Clique no nome da rede, escreva a palavra-passe e prima Enter."
 
@@ -4275,6 +4282,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Azul petróleo para começar. Os ícones das pastas seguem a cor que escolher."
 
+msgid "Teams and Webex meetings"
+msgstr "Reuniões do Teams e do Webex"
+
 msgid "Test automatic rollback"
 msgstr "Testar a reversão automática"
 
@@ -5044,6 +5054,13 @@ msgstr ""
 "A transferência de {title} não está assinada pela ArtCraft, por isso não foi "
 "instalada."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"As respetivas aplicações não estão instaladas aqui: ao abrir um ficheiro .rpm"
+" ou .deb do Teams ou do Webex, é oferecido o site Web em vez disso."
+
 msgid "There are no app boxes to repair."
 msgstr "Não há caixas de aplicações para reparar."
 
@@ -5338,6 +5355,13 @@ msgstr ""
 "Em vez disso, para gravar um vídeo, clique no ícone da câmara de vídeo na "
 "mesma ferramenta antes de começar. As gravações vão para Vídeos, Gravações de"
 " ecrã."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Para iniciar uma ou iniciar sessão, aceda a teams.microsoft.com para o Teams,"
+" ou a web.webex.com para o Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "O seu ajudante pediu-lhe para adicionar uma definição? Escreva-a em As suas próprias definições e clique em Aplicar. As arriscadas são explicadas primeiro."
@@ -6784,6 +6808,16 @@ msgstr "A pasta {name} já não está partilhada."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} executa um programa, por isso não é adicionado."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"O {name} funciona aqui no navegador Web, por isso este ficheiro não pode ser instalado. As ligações de reunião também abrem no navegador.\n"
+"\n"
+"Nada foi instalado."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9376,6 +9410,9 @@ msgstr "atualizar uupd nova versão última"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: pesquisar ou perguntar, com um ecrã de respostas"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "O Teams e o Webex abrem no navegador, não como aplicações"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

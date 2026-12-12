@@ -1027,6 +1027,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Klik op die vergaderingskakel wat aan u gestuur is."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Klik op die vergaderingskakel wat aan u gestuur is. Dit maak in die blaaier "
+"oop. Kies vir Teams Continue on this browser, en dan Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Klik op die naam van die netwerk, tik die wagwoord in, en druk Enter."
 
@@ -4206,6 +4213,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Teal (blougroen) om mee te begin. Gidsikone volg watter kleur u ook al kies."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams- en Webex-vergaderings"
+
 msgid "Test automatic rollback"
 msgstr "Toets outomatiese terugrol"
 
@@ -4968,6 +4978,13 @@ msgstr ""
 "Die {title}-aflaai is nie deur ArtCraft onderteken nie, daarom is dit nie "
 "geïnstalleer nie."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Hul toepassings is nie hier geïnstalleer nie: as u 'n .rpm- of .deb-lêer vir "
+"Teams of Webex oopmaak, word die webwerf in plaas daarvan aangebied."
+
 msgid "There are no app boxes to repair."
 msgstr "Daar is geen toepassingsbokse om te herstel nie."
 
@@ -5258,6 +5275,13 @@ msgid ""
 msgstr ""
 "Om eerder 'n video op te neem, klik op die videokamera-ikoon in dieselfde "
 "hulpmiddel voordat u begin. Opnames gaan na Video's, Screencasts."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Om een te begin of aan te meld, gaan na teams.microsoft.com vir Teams, of "
+"web.webex.com vir Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Het 'n helper u gesê om 'n instelling by te voeg? Tik dit in onder U eie instellings en klik dan op Pas toe. Die riskante word eers verduidelik."
@@ -6707,6 +6731,16 @@ msgstr "{name} word nou nie gedeel nie."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} laat 'n program loop, daarom word dit nie bygevoeg nie."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} loop hier in die webblaaier, daarom kan hierdie lêer nie geïnstalleer word nie. Vergaderingskakels maak ook in die blaaier oop.\n"
+"\n"
+"Niks is geïnstalleer nie."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9306,6 +9340,9 @@ msgstr "upgrade uupd opgradeer nuwe weergawe nuutste new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: soek of vra, met ’n antwoordskerm"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams en Webex maak in die blaaier oop, nie as toepassings nie"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

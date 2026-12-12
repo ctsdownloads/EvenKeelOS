@@ -979,6 +979,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "יש ללחוץ על קישור הפגישה שנשלח אליך."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"יש ללחוץ על קישור הפגישה שנשלח אליך. הוא נפתח בדפדפן. ב-Teams, יש לבחור "
+"Continue on this browser ואז Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "יש ללחוץ על שם הרשת, להקליד את הססמה שלה וללחוץ Enter."
 
@@ -4036,6 +4043,9 @@ msgstr "מנהל המשימות: „משאבים”. אפשר למצוא אות�
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "„ירוק־כחול” בהתחלה. סמלי התיקיות מקבלים כל צבע שבוחרים."
 
+msgid "Teams and Webex meetings"
+msgstr "פגישות Teams ו-Webex"
+
 msgid "Test automatic rollback"
 msgstr "בדיקת חזרה אוטומטית לאחור"
 
@@ -4752,6 +4762,13 @@ msgstr "השירות {name} ({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "ההורדה של {title} לא חתומה על ידי ArtCraft, ולכן היא לא הותקנה."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"היישומים שלהם אינם מותקנים כאן: פתיחת קובץ .rpm או .deb של Teams או Webex "
+"מציעה את אתר האינטרנט במקום זאת."
+
 msgid "There are no app boxes to repair."
 msgstr "אין תיבות יישומים לתיקון."
 
@@ -5022,6 +5039,13 @@ msgid ""
 msgstr ""
 "כדי להקליט סרטון במקום זאת, יש ללחוץ על סמל מצלמת הווידאו באותו כלי לפני "
 "ההתחלה. ההקלטות נשמרות ב„סרטונים”, „הקלטות מסך”."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"כדי להתחיל פגישה או להיכנס, יש לגשת אל teams.microsoft.com עבור Teams, או אל "
+"web.webex.com עבור Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "מי שעוזר לך ביקש להוסיף הגדרה? יש להקליד אותה תחת „ההגדרות שלך”, ואז ללחוץ על „החלה”. הגדרות מסוכנות מוסברות קודם."
@@ -6428,6 +6452,16 @@ msgstr "{name} לא משותפת עכשיו."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} מפעיל תכנית, ולכן הוא לא נוסף."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} פועל כאן בדפדפן, ולכן אי אפשר להתקין את הקובץ הזה. קישורי פגישה נפתחים גם הם בדפדפן.\n"
+"\n"
+"שום דבר לא הותקן."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -8942,6 +8976,9 @@ msgstr "upgrade uupd שדרוג גרסה חדשה אחרונה new version lates
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: חיפוש או שאלה, עם מסך תשובה"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams ו-Webex נפתחים בדפדפן, לא כיישומים"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

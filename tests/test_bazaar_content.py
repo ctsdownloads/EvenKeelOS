@@ -1,4 +1,4 @@
-"""Bazaar's Curated tab (build_files/bazaar-content.yaml): every language, app IDs, and the banner."""
+"""Bazaar's Curated tab (build_files/bazaar-content.yaml): every language, app IDs, and the banner; its hidden apps."""
 import re
 from pathlib import Path
 
@@ -52,8 +52,17 @@ def test_every_app_is_a_real_looking_app_id_and_listed_once():
     assert len(apps) == len(set(apps))
 
 
-def test_the_list_goes_where_this_bazaar_reads_it():
-    assert "install -Dm644 /ctx/bazaar-content.yaml /usr/share/ublue-os/bazaar/content.yaml" in BUILD
+def test_the_list_settings_and_hidden_apps_go_where_this_bazaar_reads_them():
+    assert ('for f in content main blocklist; do install -Dm644 "/ctx/bazaar-$f.yaml" '
+            '"/usr/share/ublue-os/bazaar/$f.yaml"; done') in BUILD
+    assert "/usr/share/ublue-os/bazaar/{content,main,blocklist}.yaml" in BUILD
+
+
+def test_bazaar_hides_the_unofficial_teams_app():
+    main = yaml.safe_load((BUILD_FILES / "bazaar-main.yaml").read_text())
+    assert main == {"yaml-blocklist-paths": ["/usr/share/ublue-os/bazaar/blocklist.yaml"]}
+    hidden = yaml.safe_load((BUILD_FILES / "bazaar-blocklist.yaml").read_text())
+    assert hidden == {"blocklists": [{"priority": 0, "block": ["com.github.IsmaelMartinez.teams_for_linux"]}]}
 
 
 @pytest.mark.parametrize("style", ["light", "dark"])

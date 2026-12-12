@@ -1042,6 +1042,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Натисніть посилання на зустріч, яке вам надіслали."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Натисніть посилання на зустріч, яке вам надіслали. Воно відкриється в "
+"браузері. Для Teams виберіть Continue on this browser, а потім Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Натисніть назву мережі, введіть її пароль і натисніть Enter."
 
@@ -4258,6 +4265,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Спочатку синьо-зелений. Значки тек набувають кольору, який ви виберете."
 
+msgid "Teams and Webex meetings"
+msgstr "Зустрічі в Teams і Webex"
+
 msgid "Test automatic rollback"
 msgstr "Перевірити автоматичне повернення до попередньої версії"
 
@@ -5025,6 +5035,13 @@ msgstr "Служба {name} ({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "Завантаження {title} не підписано ArtCraft, тому його не встановлено."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Їхніх програм тут не встановлено: під час відкриття файлу .rpm або .deb для "
+"Teams чи Webex натомість пропонується вебсайт."
+
 msgid "There are no app boxes to repair."
 msgstr "Немає контейнерів програм, які потрібно відновити."
 
@@ -5315,6 +5332,13 @@ msgstr ""
 "Щоб замість цього записати відео, перед початком натисніть значок відеокамери"
 " в тому самому інструменті. Записи зберігаються в «Відео», «Трансляції з "
 "екрана»."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Щоб почати зустріч або ввійти, перейдіть на teams.microsoft.com для Teams або"
+" на web.webex.com для Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Помічник порадив додати параметр? Введіть його в розділі «Ваші власні налаштування», потім натисніть «Застосувати». Ризиковані спочатку пояснюються."
@@ -6759,6 +6783,16 @@ msgstr "{name} зараз не є спільним."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} запускає програму, тому його не додано."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} працює тут у веббраузері, тому цей файл не можна встановити. Посилання на зустрічі також відкриваються в браузері.\n"
+"\n"
+"Нічого не встановлено."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9351,6 +9385,9 @@ msgstr "оновлення uupd нова версія остання"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: пошук або запитання, з екраном відповіді"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams і Webex відкриваються в браузері, а не як програми"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

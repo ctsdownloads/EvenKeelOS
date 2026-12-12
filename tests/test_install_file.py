@@ -476,3 +476,43 @@ def test_a_new_box_that_cannot_be_made_stops_the_install(world):
     world.screen.answers = ["ok"]
     assert go(world) == EXIT_STOPPED
     assert not [call for call in world.calls if call[0] == "box"]
+
+
+@pytest.mark.parametrize(("package", "name", "site"), [
+    ("teams", "Microsoft Teams", "https://teams.microsoft.com"),
+    ("teams-insiders", "Microsoft Teams", "https://teams.microsoft.com"),
+    ("teams-for-linux", "Microsoft Teams", "https://teams.microsoft.com"),
+    ("Webex", "Webex", "https://web.webex.com")])
+def test_teams_and_webex_files_are_never_installed_and_their_website_is_offered(world, monkeypatch, package, name,
+                                                                               site):
+    opened = []
+    monkeypatch.setattr(install_file, "launch", opened.append)
+    world.pkg.name = package
+    world.screen.answers = ["ok"]
+    assert go(world) == 0
+    assert world.screen.asked[0][:3] == (f"{name} runs in the web browser here, so this file can't be installed. "
+                                         "Meeting links open in the browser too.\n\nNothing was installed.",
+                                         f"Open {name}", "Close")
+    assert opened == [["gio", "open", site]]
+    assert not [call for call in world.calls if call[0] != "read"]
+
+
+def test_closing_the_teams_or_webex_window_installs_and_opens_nothing(world, monkeypatch):
+    opened = []
+    monkeypatch.setattr(install_file, "launch", opened.append)
+    world.pkg.name, world.match = "webex", ("org.foo.Foo", "Foo App")
+    world.screen.answers = [None]
+    assert go(world) == EXIT_STOPPED
+    assert opened == []
+    assert len(world.screen.asked) == 1
+    assert not [call for call in world.calls if call[0] != "read"]
+
+
+def test_teams_is_refused_before_the_other_checks(world, monkeypatch):
+    monkeypatch.setattr(install_file, "launch", lambda cmd: None)
+    world.pkg.name, world.company, world.machine, world.pkg.arch = "teams", "mullvad", "x86_64", "aarch64"
+    world.info.update(needs_root=True, source_only=True)
+    world.screen.answers = [None]
+    assert go(world) == EXIT_STOPPED
+    assert not world.screen.said
+    assert not [call for call in world.calls if call[0] != "read"]

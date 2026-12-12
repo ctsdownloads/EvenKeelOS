@@ -1035,6 +1035,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Klik tautan rapat yang dikirimkan kepada Anda."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Klik tautan rapat yang dikirimkan kepada Anda. Tautan itu dibuka di peramban."
+" Untuk Teams, pilih Continue on this browser, lalu Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Klik nama jaringan, ketik kata sandinya, lalu tekan Enter."
 
@@ -4231,6 +4238,9 @@ msgstr "Task Manager: Resources (Sumber Daya). Temukan di menu mulai."
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "Awalnya Teal. Ikon folder mengikuti warna apa pun yang Anda pilih."
 
+msgid "Teams and Webex meetings"
+msgstr "Rapat Teams dan Webex"
+
 msgid "Test automatic rollback"
 msgstr "Uji pemulihan otomatis"
 
@@ -4968,6 +4978,13 @@ msgstr ""
 "Unduhan {title} tidak ditandatangani oleh ArtCraft, jadi unduhan tersebut "
 "tidak diinstal."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Aplikasi keduanya tidak diinstal di sini: membuka file .rpm atau .deb Teams "
+"atau Webex akan menawarkan situs webnya sebagai gantinya."
+
 msgid "There are no app boxes to repair."
 msgstr "Tidak ada kotak aplikasi yang perlu diperbaiki."
 
@@ -5255,6 +5272,13 @@ msgid ""
 msgstr ""
 "Untuk merekam video, klik ikon kamera video di alat yang sama sebelum Anda "
 "mulai. Rekaman masuk ke Video, Screencast."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Untuk memulai rapat atau masuk, buka teams.microsoft.com untuk Teams, atau "
+"web.webex.com untuk Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Disuruh menambahkan pengaturan oleh orang yang membantu Anda? Ketik di bagian Pengaturan Anda sendiri, lalu klik Terapkan. Pengaturan yang berisiko dijelaskan lebih dulu."
@@ -6707,6 +6731,16 @@ msgstr "{name} tidak sedang dibagikan sekarang."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} menjalankan program, jadi tidak ditambahkan."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} berjalan di peramban web di sini, jadi file ini tidak dapat diinstal. Tautan rapat juga dibuka di peramban.\n"
+"\n"
+"Tidak ada yang diinstal."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9263,6 +9297,9 @@ msgstr ""
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: cari atau tanya, dengan layar jawaban"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams dan Webex dibuka di peramban, bukan sebagai aplikasi"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

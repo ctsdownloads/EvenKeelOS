@@ -1046,6 +1046,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Clicatz sul ligam de la reünion que vos es estat mandat."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Clicatz sul ligam de la reünion que vos es estat mandat. Se dobrís dins lo "
+"navigador. Per Teams, causissètz Continue on this browser, puèi Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Clicatz sul nom de la ret, picatz son senhal e quichatz Entrada."
 
@@ -4272,6 +4279,9 @@ msgstr ""
 "Sarcèla per començar. Las icònas de dorsièrs seguisson la color que "
 "causissètz."
 
+msgid "Teams and Webex meetings"
+msgstr "Reünions Teams e Webex"
+
 msgid "Test automatic rollback"
 msgstr "Testar lo retorn en arrièr automatic"
 
@@ -5041,6 +5051,13 @@ msgstr ""
 "Lo telecargament de {title} es pas signat per ArtCraft, doncas es pas estat "
 "installat."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Lors aplicacions son pas installadas aquí : dobrir un fichièr .rpm o .deb de "
+"Teams o Webex ofrís lo site web a la plaça."
+
 msgid "There are no app boxes to repair."
 msgstr "I a pas cap de bóstia d’aplicacions de reparar."
 
@@ -5331,6 +5348,13 @@ msgstr ""
 "Per enregistrar puslèu una vidèo, clicatz sus l’icòna de la camèra vidèo dins"
 " la meteissa aisina abans de començar. Los enregistraments van dins Videos "
 "(Vidèos), Capturas vidèo."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Per ne començar una o vos connectar, anatz a teams.microsoft.com per Teams, o"
+" a web.webex.com per Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Una persona que vos ajuda vos a dich d’apondre un paramètre? Picatz-lo jos Vòstres pròpris paramètres, puèi clicatz sus Aplicar. Los riscats son explicats d’en primièr."
@@ -6780,6 +6804,16 @@ msgstr "{name} es pas pus partejat."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} executa un programa, doncas es pas apondut."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} s’executa aquí dins lo navigador web, doncas aqueste fichièr pòt pas èsser installat. Los ligams de reünion se dobrisson tanben dins lo navigador.\n"
+"\n"
+"Res es pas estat installat."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9377,6 +9411,9 @@ msgstr "metre a jorn uupd version novèla darrièra"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: recercar o pausar una question, amb un ecran de responsa"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams e Webex se dobrisson dins lo navigador, pas coma aplicacions"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

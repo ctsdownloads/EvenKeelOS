@@ -895,6 +895,12 @@ msgstr "點擊放大鏡，或按 Ctrl+F，然後輸入文字，即可搜尋此�
 msgid "Click the meeting link you were sent."
 msgstr "點擊你收到的會議連結。"
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"點擊你收到的會議連結。 它會在瀏覽器中開啟。 使用 Teams 時，請選擇 Continue on this browser，然後選擇 Join now。"
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "點擊網絡名稱，輸入其密碼，然後按 Enter。"
 
@@ -3770,6 +3776,9 @@ msgstr "工作管理員：Resources（資源）。你可以在開始選單中找
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "一開始是藍綠色。資料夾圖示會跟隨你選擇的任何顏色。"
 
+msgid "Teams and Webex meetings"
+msgstr "Teams 和 Webex 會議"
+
 msgid "Test automatic rollback"
 msgstr "測試自動回滾"
 
@@ -4421,6 +4430,11 @@ msgstr "{name} 服務（{unit}）"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "{title} 的下載沒有 ArtCraft 的簽署，因此沒有安裝。"
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr "這裏沒有安裝它們的應用程式：開啟 Teams 或 Webex 的 .rpm 或 .deb 檔案時，會改為提供網站。"
+
 msgid "There are no app boxes to repair."
 msgstr "沒有需要修復的應用程式容器。"
 
@@ -4659,6 +4673,11 @@ msgid ""
 "To record a video instead, click the video camera icon in the same tool "
 "before you start. Recordings go to Videos, Screencasts."
 msgstr "如要改為錄製影片，請在開始前點擊同一工具中的攝影機圖示。錄影會儲存在「影片」、Screencasts 中。"
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr "要開始會議或登入，Teams 請前往 teams.microsoft.com，Webex 請前往 web.webex.com。"
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "協助者叫你新增設定？請在「你自己的設定」下輸入，然後點擊「套用」。有風險的設定會先加以解釋。"
@@ -5992,6 +6011,16 @@ msgstr "{name} 目前沒有分享。"
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} 會執行程式，因此不會新增。"
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"在這裏，{name} 會在網頁瀏覽器中運行，因此無法安裝此檔案。會議連結也會在瀏覽器中開啟。\n"
+"\n"
+"沒有安裝任何東西。"
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -8501,6 +8530,9 @@ msgstr "upgrade uupd 升級 新版本 最新 new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: 支援搜尋或提問，並提供答案畫面"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams 和 Webex 會在瀏覽器中開啟，而不是作為應用程式"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

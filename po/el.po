@@ -1072,6 +1072,14 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Κάντε κλικ στον σύνδεσμο της σύσκεψης που σας εστάλη."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Κάντε κλικ στον σύνδεσμο της σύσκεψης που σας εστάλη. Ανοίγει στο πρόγραμμα "
+"περιήγησης. Για το Teams, επιλέξτε Continue on this browser και μετά Join "
+"now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "Κάντε κλικ στο όνομα του δικτύου, πληκτρολογήστε τον κωδικό πρόσβασής του και"
@@ -4365,6 +4373,9 @@ msgstr ""
 "Γαλαζοπράσινο αρχικά. Τα εικονίδια των φακέλων ακολουθούν όποιο χρώμα κι αν "
 "διαλέξετε."
 
+msgid "Teams and Webex meetings"
+msgstr "Συσκέψεις Teams και Webex"
+
 msgid "Test automatic rollback"
 msgstr "Δοκιμή αυτόματης επαναφοράς"
 
@@ -5153,6 +5164,13 @@ msgstr ""
 "Το αρχείο λήψης {title} δεν φέρει υπογραφή από την ArtCraft, οπότε δεν "
 "εγκαταστάθηκε."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Οι εφαρμογές τους δεν είναι εγκατεστημένες εδώ: αν ανοίξετε ένα αρχείο .rpm ή"
+" .deb του Teams ή του Webex, προτείνεται ο ιστότοπος."
+
 msgid "There are no app boxes to repair."
 msgstr "Δεν υπάρχουν κουτιά εφαρμογών για επιδιόρθωση."
 
@@ -5451,6 +5469,13 @@ msgstr ""
 "Για να καταγράψετε βίντεο αντί γι' αυτό, κάντε κλικ στο εικονίδιο της "
 "βιντεοκάμερας στο ίδιο εργαλείο πριν ξεκινήσετε. Οι εγγραφές αποθηκεύονται "
 "στα Βίντεο, Βίντεο Οθόνης."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Για να ξεκινήσετε μία ή να συνδεθείτε, μεταβείτε στο teams.microsoft.com για "
+"το Teams ή στο web.webex.com για το Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Σας είπε το άτομο που σας βοηθά να προσθέσετε μια ρύθμιση; Πληκτρολογήστε τη στην ενότητα «Οι δικές σας ρυθμίσεις» και μετά κάντε κλικ στην «Εφαρμογή». Οι επικίνδυνες εξηγούνται πρώτα."
@@ -6936,6 +6961,16 @@ msgstr "Το {name} δεν είναι κοινόχρηστο αυτήν τη σ�
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "Το {name} εκτελεί ένα πρόγραμμα, οπότε δεν προστίθεται."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"Το {name} εκτελείται εδώ στο πρόγραμμα περιήγησης, επομένως αυτό το αρχείο δεν μπορεί να εγκατασταθεί. Οι σύνδεσμοι σύσκεψης ανοίγουν επίσης στο πρόγραμμα περιήγησης.\n"
+"\n"
+"Δεν εγκαταστάθηκε τίποτα."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9564,6 +9599,10 @@ msgstr "αναβάθμιση uupd upgrade νέα έκδοση τελευταία
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: αναζήτηση ή ερώτηση, με οθόνη απάντησης"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr ""
+"Το Teams και το Webex ανοίγουν στο πρόγραμμα περιήγησης, όχι ως εφαρμογές"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

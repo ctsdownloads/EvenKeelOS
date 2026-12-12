@@ -1026,6 +1026,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Kliknite na odkaz na schôdzu, ktorý ste dostali."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Kliknite na odkaz na schôdzu, ktorý ste dostali. Otvorí sa v prehliadači. V "
+"Teams vyberte Continue on this browser a potom Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Kliknite na názov siete, zadajte jej heslo a stlačte kláves Enter."
 
@@ -4213,6 +4220,9 @@ msgstr ""
 "Na začiatku je to Tmavá modrozelená. Ikony priečinkov sa prispôsobia "
 "akejkoľvek farbe, ktorú si vyberiete."
 
+msgid "Teams and Webex meetings"
+msgstr "Schôdze v Teams a Webex"
+
 msgid "Test automatic rollback"
 msgstr "Otestovať automatický návrat"
 
@@ -4969,6 +4979,13 @@ msgstr ""
 "Stiahnutý súbor {title} nie je podpísaný spoločnosťou ArtCraft, preto sa "
 "nenainštaloval."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Ich aplikácie tu nie sú nainštalované: po otvorení súboru .rpm alebo .deb pre"
+" Teams či Webex sa namiesto toho ponúkne webová stránka."
+
 msgid "There are no app boxes to repair."
 msgstr "Nie sú tu žiadne kontajnery aplikácií na opravu."
 
@@ -5260,6 +5277,13 @@ msgstr ""
 "Ak chcete namiesto toho nahrať video, pred začatím kliknite v tom istom "
 "nástroji na ikonu videokamery. Záznamy sa ukladajú do priečinka Video, "
 "Záznamy obrazovky."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Ak chcete nejakú začať alebo sa prihlásiť, prejdite na teams.microsoft.com "
+"pre Teams alebo na web.webex.com pre Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Pomocník vám povedal, aby ste pridali nastavenie? Zadajte ho v časti Vaše vlastné nastavenia a potom kliknite na Použiť. Riskantné nastavenia sa najprv vysvetlia."
@@ -6706,6 +6730,16 @@ msgstr "{name} teraz nie je zdieľané."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} spúšťa program, takže sa nepridáva."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} tu beží vo webovom prehliadači, takže tento súbor sa nedá nainštalovať. Odkazy na schôdze sa tiež otvárajú v prehliadači.\n"
+"\n"
+"Nič sa nenainštalovalo."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9310,6 +9344,9 @@ msgstr ""
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: vyhľadávanie alebo otázka s obrazovkou odpovedí"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams a Webex sa otvárajú v prehliadači, nie ako aplikácie"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

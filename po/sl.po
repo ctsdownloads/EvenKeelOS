@@ -1035,6 +1035,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Kliknite povezavo do sestanka, ki ste jo prejeli."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Kliknite povezavo do sestanka, ki ste jo prejeli. Odpre se v brskalniku. Za "
+"Teams izberite Continue on this browser, nato Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Kliknite ime omrežja, vnesite njegovo geslo in pritisnite Enter."
 
@@ -4231,6 +4238,9 @@ msgstr "Upravitelj opravil: Viri. Najdete ga v začetnem meniju."
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "Za začetek zelenomodra. Ikone map sledijo barvi, ki jo izberete."
 
+msgid "Teams and Webex meetings"
+msgstr "Sestanki v Teams in Webex"
+
 msgid "Test automatic rollback"
 msgstr "Preizkusi samodejno vrnitev na prejšnje stanje"
 
@@ -5005,6 +5015,13 @@ msgstr "Storitev {name} ({unit})"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "Prenosa {title} ni podpisal ArtCraft, zato ni bil nameščen."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Njuni aplikaciji tukaj nista nameščeni: ob odpiranju datoteke .rpm ali .deb "
+"za Teams ali Webex se namesto tega ponudi spletno mesto."
+
 msgid "There are no app boxes to repair."
 msgstr "Ni vsebnikov za aplikacije, ki bi jih bilo treba popraviti."
 
@@ -5293,6 +5310,13 @@ msgid ""
 msgstr ""
 "Če želite namesto tega posneti video, pred začetkom v istem orodju kliknite "
 "ikono videokamere. Posnetki se shranijo v Video, Zaslonski posnetek."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Če ga želite začeti ali se prijaviti, obiščite teams.microsoft.com za Teams "
+"ali web.webex.com za Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Vam je pomočnik naročil, da dodate nastavitev? Vnesite jo pod »Vaše lastne nastavitve« in nato kliknite »Uveljavi«. Tvegane so najprej pojasnjene."
@@ -6729,6 +6753,16 @@ msgstr "{name} trenutno ni v skupni rabi."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} izvaja program, zato ni dodan."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} tukaj deluje v spletnem brskalniku, zato te datoteke ni mogoče namestiti. Povezave do sestankov se prav tako odprejo v brskalniku.\n"
+"\n"
+"Nič ni bilo nameščeno."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9319,6 +9353,9 @@ msgstr "nadgradi uupd nova različica najnovejša"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: iskanje ali vprašanje z zaslonom odgovora"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams in Webex se odpreta v brskalniku, ne kot aplikaciji"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

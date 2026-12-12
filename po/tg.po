@@ -1044,6 +1044,14 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Пайванди вохӯриро, ки ба шумо фиристоданд, клик кунед."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Пайванди вохӯриро, ки ба шумо фиристоданд, клик кунед. Он дар браузер кушода "
+"мешавад. Барои Teams Continue on this browser ва баъд Join now-ро интихоб "
+"кунед."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "Номи шабакаро клик кунед, пароли онро ворид кунед ва тугмаи Enter-ро пахш "
@@ -4273,6 +4281,9 @@ msgstr ""
 "Дар аввал ранги фирӯзаӣ. Нишонаҳои ҷузвдонҳо ба ҳар ранге, ки интихоб кунед, "
 "пайравӣ мекунанд."
 
+msgid "Teams and Webex meetings"
+msgstr "Вохӯриҳои Teams ва Webex"
+
 msgid "Test automatic rollback"
 msgstr "Санҷиши бозгашти худкор"
 
@@ -5027,6 +5038,13 @@ msgstr ""
 "Файли боргиришудаи {title} аз ҷониби ArtCraft имзо нашудааст, бинобар ин насб"
 " карда нашуд."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Барномаҳои онҳо дар ин ҷо насб нашудаанд: ҳангоми кушодани файли .rpm ё "
+".deb-и Teams ё Webex ба ҷои он вебсайт пешниҳод мешавад."
+
 msgid "There are no app boxes to repair."
 msgstr "Ягон қуттии барномаҳо барои таъмир нест."
 
@@ -5319,6 +5337,13 @@ msgid ""
 msgstr ""
 "Барои ба ҷояш сабт кардани видео пеш аз оғоз нишонаи камераи видеоро дар "
 "ҳамон абзор клик кунед. Сабтҳо ба Videos, Screencasts гузошта мешаванд."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Барои оғоз кардани вохӯрӣ ё ворид шудан, барои Teams ба teams.microsoft.com "
+"ва барои Webex ба web.webex.com равед."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Ёвар гуфт, ки танзиме илова кунед? Онро дар зери «Танзимоти худи шумо» нависед ва сипас «Татбиқ кардан»-ро пахш кунед. Танзимоти хатарнок аввал шарҳ дода мешаванд."
@@ -6776,6 +6801,16 @@ msgstr "{name} дигар муштарак нест."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} барномаеро иҷро мекунад, бинобар ин илова карда намешавад."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} дар ин ҷо дар браузери веб кор мекунад, бинобар ин ин файлро насб кардан мумкин нест. Пайвандҳои вохӯрӣ низ дар браузер кушода мешаванд.\n"
+"\n"
+"Ҳеҷ чиз насб нашуд."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9374,6 +9409,9 @@ msgstr "upgrade uupd навсозӣ нусхаи нав охирин new version
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: ҷустуҷӯ ё пурсиш, бо экрани ҷавоб"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams ва Webex ҳамчун барнома не, балки дар браузер кушода мешаванд"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

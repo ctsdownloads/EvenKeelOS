@@ -1031,6 +1031,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "ඔබට එවන ලද රැස්වීම් සබැඳිය ක්ලික් කරන්න."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"ඔබට එවන ලද රැස්වීම් සබැඳිය ක්ලික් කරන්න. එය බ්‍රවුසරයේ විවෘත වේ. Teams සඳහා "
+"Continue on this browser තෝරන්න, ඉන්පසු Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "ජාලයේ නම ක්ලික් කර, එහි මුරපදය ටයිප් කර, Enter ඔබන්න."
 
@@ -4214,6 +4221,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "මුලින් teal (නිල්-කොළ) වර්ණය. ඔබ තෝරන ඕනෑම වර්ණයකට ෆෝල්ඩර අයිකන අනුගත වේ."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams සහ Webex රැස්වීම්"
+
 msgid "Test automatic rollback"
 msgstr "ස්වයංක්‍රීය ආපසු හැරවීම පරීක්ෂා කරන්න"
 
@@ -4957,6 +4967,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "{title} බාගැනීම ArtCraft විසින් අත්සන් කර නැති නිසා, එය ස්ථාපනය නොකෙරිණි."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"ඒවායේ යෙදුම් මෙහි ස්ථාපනය කර නැත: Teams හෝ Webex හි .rpm හෝ .deb ගොනුවක් "
+"විවෘත කළ විට, ඒ වෙනුවට වෙබ් අඩවිය පිරිනමයි."
+
 msgid "There are no app boxes to repair."
 msgstr "අලුත්වැඩියා කිරීමට යෙදුම් පෙට්ටි නැත."
 
@@ -5241,6 +5258,13 @@ msgid ""
 msgstr ""
 "ඒ වෙනුවට වීඩියෝවක් පටිගත කිරීමට, ආරම්භ කිරීමට පෙර එම මෙවලමේම ඇති වීඩියෝ කැමරා"
 " අයිකනය ක්ලික් කරන්න. පටිගත කිරීම් Videos, Screencasts වෙත යයි."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"රැස්වීමක් ආරම්භ කිරීමට හෝ පිවිසීමට, Teams සඳහා teams.microsoft.com වෙත හෝ "
+"Webex සඳහා web.webex.com වෙත යන්න."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "සහායකයෙකු සැකසුමක් එක් කිරීමට කීවාද? එය \"ඔබේම සැකසුම්\" යටතේ ටයිප් කර, පසුව යොදන්න ක්ලික් කරන්න. අවදානම් ඒවා මුලින්ම පැහැදිලි කෙරේ."
@@ -6685,6 +6709,16 @@ msgstr "{name} දැන් බෙදාගෙන නැත."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} වැඩසටහනක් ක්‍රියාත්මක කරන නිසා එය එකතු නොකෙරේ."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} මෙහි වෙබ් බ්‍රවුසරය තුළ ක්‍රියා කරයි, එබැවින් මෙම ගොනුව ස්ථාපනය කළ නොහැක. රැස්වීම් සබැඳි ද බ්‍රවුසරයේ විවෘත වේ.\n"
+"\n"
+"කිසිවක් ස්ථාපනය නොකෙරිණි."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9267,6 +9301,9 @@ msgstr "upgrade uupd යාවත්කාලීන නව අනුවාදය
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: සොයන්න හෝ අසන්න, පිළිතුරු තිරයක් සමඟ"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams සහ Webex යෙදුම් ලෙස නොව බ්‍රවුසරයේ විවෘත වේ"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

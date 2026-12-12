@@ -914,6 +914,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "送られてきたミーティングのリンクをクリックします。"
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"送られてきたミーティングのリンクをクリックします。ブラウザーで開きます。Teams の場合は、このブラウザーで続ける を選び、次に 今すぐ参加 "
+"を選びます。"
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "ネットワーク名をクリックし、パスワードを入力して、Enter キーを押します。"
 
@@ -3826,6 +3833,9 @@ msgstr "タスクマネージャー：リソース。スタートメニューか
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "最初は青緑です。フォルダーアイコンは、選んだ色に合わせて変わります。"
 
+msgid "Teams and Webex meetings"
+msgstr "Teams と Webex のミーティング"
+
 msgid "Test automatic rollback"
 msgstr "自動ロールバックをテスト"
 
@@ -4491,6 +4501,13 @@ msgstr "{name}サービス（{unit}）"
 msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr "{title}のダウンロードは ArtCraft によって署名されていないため、インストールされませんでした。"
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"これらのアプリはここにはインストールされていません。Teams または Webex の .rpm ファイルや .deb "
+"ファイルを開くと、代わりにウェブサイトが案内されます。"
+
 msgid "There are no app boxes to repair."
 msgstr "修復が必要なアプリボックスはありません。"
 
@@ -4741,6 +4758,13 @@ msgid ""
 "before you start. Recordings go to Videos, Screencasts."
 msgstr ""
 "動画を録画するには、開始する前に同じツールのビデオカメラのアイコンをクリックします。録画は「ビデオ」の「Screencasts」に保存されます。"
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"ミーティングを開始またはサインインするには、Teams は teams.microsoft.com、Webex は web.webex.com "
+"にアクセスします。"
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "サポートしてくれる人から設定の追加を頼まれましたか？「自分の設定」の下に入力して、「適用」をクリックします。リスクのあるものは先に説明が表示されます。"
@@ -6093,6 +6117,16 @@ msgstr "{name}は現在共有されていません。"
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} はプログラムを実行するため、追加されません。"
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"ここでは{name}はウェブブラウザーで動作するため、このファイルはインストールできません。ミーティングのリンクもブラウザーで開きます。\n"
+"\n"
+"何もインストールされませんでした。"
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -8590,6 +8624,9 @@ msgstr ""
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: 検索または質問ができ、答えを表示する画面を追加"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams と Webex はアプリではなくブラウザーで開きます"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

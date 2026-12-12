@@ -160,6 +160,12 @@ Getting apps, Windows programs, package files, removing apps, default apps, Zoom
 2. The first time, choose Install Chrome or Use the usual browser. The meeting opens in Zoom's web version.
 3. To be asked again: Wheelhouse, Apps, Zoom meetings.
 
+### Teams and Webex meetings
+
+1. Click the meeting link you were sent. It opens in the browser. For Teams, pick Continue on this browser, then Join now.
+2. To start one or sign in, go to teams.microsoft.com for Teams, or web.webex.com for Webex.
+3. Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file offers the website instead.
+
 ### Your camera in browser meetings
 
 1. Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome.

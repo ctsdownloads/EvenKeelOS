@@ -1017,6 +1017,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Nhấp vào liên kết cuộc họp mà bạn đã được gửi."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Nhấp vào liên kết cuộc họp mà bạn đã được gửi. Nó mở trong trình duyệt. Với "
+"Teams, chọn Continue on this browser, rồi Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Nhấp vào tên mạng, nhập mật khẩu của mạng đó, rồi nhấn Enter."
 
@@ -4193,6 +4200,9 @@ msgstr ""
 "Ban đầu là màu Xanh mòng két. Biểu tượng thư mục sẽ theo bất kỳ màu nào bạn "
 "chọn."
 
+msgid "Teams and Webex meetings"
+msgstr "Các cuộc họp Teams và Webex"
+
 msgid "Test automatic rollback"
 msgstr "Kiểm tra tự động khôi phục"
 
@@ -4935,6 +4945,13 @@ msgstr ""
 "Tệp tải xuống {title} không được ký bởi ArtCraft, vì vậy tệp này đã không "
 "được cài đặt."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Ứng dụng của chúng không được cài đặt ở đây: mở tệp .rpm hoặc .deb của Teams "
+"hoặc Webex sẽ đề xuất trang web thay thế."
+
 msgid "There are no app boxes to repair."
 msgstr "Không có hộp ứng dụng nào cần sửa."
 
@@ -5225,6 +5242,13 @@ msgstr ""
 "Nếu muốn quay video thay vì chụp ảnh, hãy nhấp vào biểu tượng máy quay trong "
 "cùng công cụ đó trước khi bắt đầu. Các bản ghi được lưu vào Ảnh động, Quay "
 "phim màn hình."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Để bắt đầu cuộc họp hoặc đăng nhập, hãy vào teams.microsoft.com cho Teams, "
+"hoặc web.webex.com cho Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Người hỗ trợ có yêu cầu bạn thêm một cài đặt không? Nhập vào mục Cài đặt của riêng bạn, rồi nhấp vào Áp dụng. Những cài đặt có rủi ro được giải thích trước tiên."
@@ -6673,6 +6697,16 @@ msgstr "{name} hiện không được chia sẻ."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} chạy một chương trình, nên nó không được thêm vào."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"Ở đây, {name} chạy trong trình duyệt web nên không thể cài đặt tệp này. Các liên kết cuộc họp cũng mở trong trình duyệt.\n"
+"\n"
+"Không có gì được cài đặt."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9256,6 +9290,9 @@ msgstr "upgrade uupd nâng cấp phiên bản mới nhất new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: tìm kiếm hoặc đặt câu hỏi, kèm màn hình câu trả lời"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams và Webex mở trong trình duyệt, không phải dưới dạng ứng dụng"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

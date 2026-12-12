@@ -169,6 +169,13 @@ TOPICS = [
                  "version."), ""),
              (N_("To be asked again: Wheelhouse, Apps, Zoom meetings."), "page:apps"),
          ]),
+         (N_("Teams and Webex meetings"), [
+             (N_("Click the meeting link you were sent. It opens in the browser. For Teams, pick Continue on this "
+                 "browser, then Join now."), ""),
+             (N_("To start one or sign in, go to teams.microsoft.com for Teams, or web.webex.com for Webex."), ""),
+             (N_("Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file offers the website "
+                 "instead."), ""),
+         ]),
          (N_("Your camera in browser meetings"), [
              (N_("Open Wheelhouse, Apps, and turn on Webcam Control. It works in Brave and Chrome."), "page:apps"),
              (N_("If Brave or Chrome is open, close it and open it again."), ""),

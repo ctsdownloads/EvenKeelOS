@@ -1023,6 +1023,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Smelltu á fundarhlekkinn sem þér var sendur."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Smelltu á fundarhlekkinn sem þér var sendur. Hann opnast í vafranum. Fyrir "
+"Teams skaltu velja Continue on this browser og síðan Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "Smelltu á nafn netsins, sláðu inn lykilorðið þess og ýttu á Enter."
 
@@ -4191,6 +4198,9 @@ msgstr "Task Manager: Resources. Finndu það í upphafsvalmyndinni."
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "Teal (blágrænt) í byrjun. Möpputákn fylgja þeim lit sem þú velur."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams- og Webex-fundir"
+
 msgid "Test automatic rollback"
 msgstr "Prófa sjálfvirka afturköllun"
 
@@ -4935,6 +4945,13 @@ msgstr ""
 "Niðurhalið á {title} er ekki undirritað af ArtCraft, svo það var ekki sett "
 "upp."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Forritin þeirra eru ekki uppsett hér: þegar .rpm eða .deb skrá fyrir Teams "
+"eða Webex er opnuð býðst vefsvæðið í staðinn."
+
 msgid "There are no app boxes to repair."
 msgstr "Engir forritakassar eru til að gera við."
 
@@ -5220,6 +5237,13 @@ msgid ""
 msgstr ""
 "Til að taka frekar upp myndskeið skaltu smella á myndbandsupptökutáknið í "
 "sama tóli áður en þú byrjar. Upptökur fara í Myndskeið, Skjámyndskeið."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Til að hefja fund eða skrá þig inn skaltu fara á teams.microsoft.com fyrir "
+"Teams eða web.webex.com fyrir Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "Sagði aðstoðarmaður þér að bæta við stillingu? Sláðu hana inn undir „Þínar eigin stillingar“ og smelltu svo á „Virkja“. Áhættusamar stillingar eru útskýrðar fyrst."
@@ -6641,6 +6665,16 @@ msgstr "{name} er ekki deilt núna."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} keyrir forrit, svo því er ekki bætt við."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} keyrir hér í vafranum, svo ekki er hægt að setja þessa skrá upp. Fundarhlekkir opnast líka í vafranum.\n"
+"\n"
+"Ekkert var sett upp."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9181,6 +9215,9 @@ msgstr "uppfæra uupd ný útgáfa nýjasta"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: leita eða spyrja, með svarskjá"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams og Webex opnast í vafranum, ekki sem forrit"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

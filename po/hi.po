@@ -1020,6 +1020,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "आपको भेजे गए मीटिंग लिंक पर क्लिक करें।"
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"आपको भेजे गए मीटिंग लिंक पर क्लिक करें। यह ब्राउज़र में खुलता है। Teams के "
+"लिए Continue on this browser चुनें, फिर Join now।"
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr "नेटवर्क के नाम पर क्लिक करें, उसका पासवर्ड टाइप करें और Enter दबाएँ।"
 
@@ -4203,6 +4210,9 @@ msgstr "टास्क मैनेजर: Resources। इसे स्टा�
 msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr "शुरुआत में टील। आप जो भी रंग चुनें, फ़ोल्डर आइकन वही रंग ले लेते हैं।"
 
+msgid "Teams and Webex meetings"
+msgstr "Teams और Webex मीटिंग"
+
 msgid "Test automatic rollback"
 msgstr "ऑटोमैटिक रोलबैक टेस्ट करें"
 
@@ -4957,6 +4967,13 @@ msgstr ""
 "{title} डाउनलोड ArtCraft द्वारा साइन नहीं किया गया है, इसलिए इसे इंस्टॉल नहीं"
 " किया गया।"
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"इनके ऐप यहाँ इंस्टॉल नहीं हैं: Teams या Webex की .rpm या .deb फ़ाइल खोलने पर "
+"इसके बजाय वेबसाइट सुझाई जाती है।"
+
 msgid "There are no app boxes to repair."
 msgstr "रिपेयर करने के लिए कोई ऐप बॉक्स नहीं है।"
 
@@ -5244,6 +5261,13 @@ msgstr ""
 "इसके बजाय वीडियो रिकॉर्ड करने के लिए, शुरू करने से पहले उसी टूल में वीडियो "
 "कैमरा आइकन पर क्लिक करें। रिकॉर्डिंग \"वीडियो\", \"स्क्रीनकॉस्ट\" में जाती "
 "हैं।"
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"मीटिंग शुरू करने या साइन इन करने के लिए, Teams के लिए teams.microsoft.com पर "
+"जाएँ, या Webex के लिए web.webex.com पर जाएँ।"
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "किसी हेल्पर ने कोई सेटिंग जोड़ने को कहा है? उसे \"आपकी अपनी सेटिंग\" में टाइप करें, फिर \"लागू करें\" पर क्लिक करें। जोखिम वाली सेटिंग पहले समझाई जाती हैं।"
@@ -6685,6 +6709,16 @@ msgstr "{name} अब शेयर नहीं है।"
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} एक प्रोग्राम चलाता है, इसलिए इसे नहीं जोड़ा गया।"
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} यहाँ वेब ब्राउज़र में चलता है, इसलिए यह फ़ाइल इंस्टॉल नहीं की जा सकती। मीटिंग लिंक भी ब्राउज़र में खुलते हैं।\n"
+"\n"
+"कुछ भी इंस्टॉल नहीं किया गया।"
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9222,6 +9256,9 @@ msgstr "अपग्रेड uupd नया वर्शन ताज़ा"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: खोजें या पूछें, जवाब वाली स्क्रीन के साथ"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams और Webex ऐप के रूप में नहीं, ब्राउज़र में खुलते हैं"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

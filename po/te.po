@@ -1048,6 +1048,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "మీకు పంపిన మీటింగ్ లింక్‌పై క్లిక్ చేయండి."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"మీకు పంపిన మీటింగ్ లింక్‌పై క్లిక్ చేయండి. ఇది బ్రౌజర్‌లో తెరుచుకుంటుంది. "
+"Teams కోసం Continue on this browser ఎంచుకోండి, ఆపై Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "నెట్‌వర్క్ పేరుపై క్లిక్ చేసి, దాని పాస్‌వర్డ్‌ను టైప్ చేసి, Enter నొక్కండి."
@@ -4284,6 +4291,9 @@ msgstr ""
 "మొదట టీల్ రంగు ఉంటుంది. మీరు ఏ రంగు ఎంచుకున్నా ఫోల్డర్ ఐకాన్‌లు దాన్ని "
 "అనుసరిస్తాయి."
 
+msgid "Teams and Webex meetings"
+msgstr "Teams మరియు Webex మీటింగ్‌లు"
+
 msgid "Test automatic rollback"
 msgstr "ఆటోమేటిక్ రోల్‌బ్యాక్‌ను పరీక్షించండి"
 
@@ -5048,6 +5058,13 @@ msgstr ""
 "{title} డౌన్‌లోడ్‌కు ArtCraft సంతకం చేయలేదు, కాబట్టి అది ఇన్‌స్టాల్ "
 "చేయబడలేదు."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"వాటి యాప్‌లు ఇక్కడ ఇన్‌స్టాల్ చేసి లేవు: Teams లేదా Webex యొక్క .rpm లేదా "
+".deb ఫైల్‌ను తెరిస్తే, దానికి బదులుగా వెబ్‌సైట్ అందించబడుతుంది."
+
 msgid "There are no app boxes to repair."
 msgstr "రిపేర్ చేయాల్సిన యాప్ బాక్స్‌లు ఏవీ లేవు."
 
@@ -5337,6 +5354,13 @@ msgstr ""
 "బదులుగా వీడియోను రికార్డ్ చేయాలంటే, మీరు ప్రారంభించే ముందు అదే సాధనంలోని "
 "వీడియో కెమెరా ఐకాన్‌పై క్లిక్ చేయండి. రికార్డింగ్‌లు \"వీడియోలు\", "
 "\"Screencasts\" ఫోల్డర్‌లోకి వెళ్తాయి."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"మీటింగ్ ప్రారంభించడానికి లేదా సైన్ ఇన్ చేయడానికి, Teams కోసం "
+"teams.microsoft.com కు లేదా Webex కోసం web.webex.com కు వెళ్లండి."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "సహాయకుడు ఒక సెట్టింగ్‌ను జోడించమని చెప్పారా? దాన్ని \"మీ సొంత సెట్టింగ్‌లు\" కింద టైప్ చేసి, ఆపై వర్తింపజేయండి క్లిక్ చేయండి. ప్రమాదకరమైనవి ముందుగా వివరించబడతాయి."
@@ -6799,6 +6823,16 @@ msgstr "{name} ఇప్పుడు షేర్ చేయబడలేదు."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "{name} ఒక ప్రోగ్రామ్‌ను నడుపుతోంది, కాబట్టి అది జోడించబడదు."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"{name} ఇక్కడ వెబ్ బ్రౌజర్‌లో నడుస్తుంది, కాబట్టి ఈ ఫైల్‌ను ఇన్‌స్టాల్ చేయలేరు. మీటింగ్ లింక్‌లు కూడా బ్రౌజర్‌లో తెరుచుకుంటాయి.\n"
+"\n"
+"ఏదీ ఇన్‌స్టాల్ చేయబడలేదు."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9384,6 +9418,9 @@ msgstr "upgrade uupd అప్‌గ్రేడ్ కొత్త వెర్
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: వెతకండి లేదా అడగండి, సమాధాన స్క్రీన్‌తో"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Teams మరియు Webex యాప్‌లుగా కాకుండా బ్రౌజర్‌లో తెరుచుకుంటాయి"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."

@@ -1055,6 +1055,13 @@ msgstr ""
 msgid "Click the meeting link you were sent."
 msgstr "Cliceáil ar an nasc cruinnithe a seoladh chugat."
 
+msgid ""
+"Click the meeting link you were sent. It opens in the browser. For Teams, "
+"pick Continue on this browser, then Join now."
+msgstr ""
+"Cliceáil ar an nasc cruinnithe a seoladh chugat. Osclaítear é sa bhrabhsálaí."
+" Do Teams, roghnaigh Continue on this browser, ansin Join now."
+
 msgid "Click the network's name, type its password, and press Enter."
 msgstr ""
 "Cliceáil ar ainm an líonra, clóscríobh a fhocal faire, agus brúigh Enter."
@@ -4302,6 +4309,9 @@ msgid "Teal to start. Folder icons follow whatever color you pick."
 msgstr ""
 "Gormghlas ar dtús. Leanann deilbhíní na bhfillteán cibé dath a roghnaíonn tú."
 
+msgid "Teams and Webex meetings"
+msgstr "Cruinnithe Teams agus Webex"
+
 msgid "Test automatic rollback"
 msgstr "Tástáil an rolladh siar uathoibríoch"
 
@@ -5093,6 +5103,13 @@ msgid "The {title} download isn't signed by ArtCraft, so it was not installed."
 msgstr ""
 "Níl an íoslódáil {title} sínithe ag ArtCraft, mar sin níor suiteáladh í."
 
+msgid ""
+"Their apps aren't installed here: opening a Teams or Webex .rpm or .deb file "
+"offers the website instead."
+msgstr ""
+"Níl a n-aipeanna suiteáilte anseo: nuair a osclaítear comhad .rpm nó .deb do "
+"Teams nó Webex, tairgtear an suíomh gréasáin ina ionad."
+
 msgid "There are no app boxes to repair."
 msgstr "Níl aon bhoscaí aipeanna ann le deisiú."
 
@@ -5386,6 +5403,13 @@ msgid ""
 msgstr ""
 "Chun físeán a thaifeadadh ina ionad, cliceáil deilbhín an fhíscheamara san "
 "uirlis chéanna sula dtosaíonn tú. Téann taifeadtaí go Físeáin, Screencasts."
+
+msgid ""
+"To start one or sign in, go to teams.microsoft.com for Teams, or "
+"web.webex.com for Webex."
+msgstr ""
+"Chun ceann a thosú nó chun logáil isteach, téigh go teams.microsoft.com do "
+"Teams, nó go web.webex.com do Webex."
 
 msgid "Told to add a setting by a helper? Type it under Your own settings, then click Apply. Risky ones are explained first."
 msgstr "An ndúirt cúntóir leat socrú a chur leis? Clóscríobh é faoi Do chuid socruithe féin, ansin cliceáil Cuir i bhfeidhm. Mínítear na cinn baolacha ar dtús."
@@ -6858,6 +6882,16 @@ msgstr "Níl {name} á roinnt anois."
 #, python-brace-format
 msgid "{name} runs a program, so it is not added."
 msgstr "Ritheann {name} clár, mar sin ní chuirtear leis é."
+
+#, python-brace-format
+msgid ""
+"{name} runs in the web browser here, so this file can't be installed. Meeting links open in the browser too.\n"
+"\n"
+"Nothing was installed."
+msgstr ""
+"Ritheann {name} sa bhrabhsálaí gréasáin anseo, mar sin ní féidir an comhad seo a shuiteáil. Osclaíonn naisc chruinnithe sa bhrabhsálaí freisin.\n"
+"\n"
+"Níor suiteáladh aon rud."
 
 #, python-brace-format
 msgid "{name} uses another firewall setting: {zone}"
@@ -9432,6 +9466,9 @@ msgstr "uasghrádaigh upgrade uupd leagan nua is déanaí new version latest"
 #. Translators: a change in an update, listed under What is new
 msgid "Wheelhouse: search or ask, with an answer screen"
 msgstr "Wheelhouse: cuardaigh nó fiafraigh, le scáileán freagra"
+
+msgid "Teams and Webex open in the browser, not as apps"
+msgstr "Osclaíonn Teams agus Webex sa bhrabhsálaí, ní mar aipeanna"
 
 msgid ""
 "Could not change the boot order. Boot%s and Boot%s are both still there."
