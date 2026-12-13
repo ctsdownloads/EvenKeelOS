@@ -549,3 +549,51 @@ def test_run_as_a_program_it_reads_its_arguments(monkeypatch):
     with pytest.raises(SystemExit) as stopped:
         runpy.run_path(design.__file__, run_name="__main__")
     assert stopped.value.code == PASSED
+
+
+LOCKED_JOB = """jobs:
+  build:
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'release' || 'pull-request' }}
+    steps:
+      - env: {KEY: "${{ secrets.SIGNING_SECRET }}", TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+  sign:
+    environment: release
+    steps:
+      - env: {ALL: "${{ toJSON(secrets) }}", DAY: 2024-01-01}
+  token:
+    steps:
+      - run: echo "${{ secrets.GITHUB_TOKEN }}"
+  call-own:
+    uses: ./.github/workflows/other.yml
+    secrets: inherit
+"""
+OPEN_JOBS = """env:
+  TOP: ${{ secrets.REPO_KEY }}
+jobs:
+  pack:
+    steps:
+      - env: {KEY: "${{ secrets['WEBCAM_CONTROL_KEY'] }}"}
+  other:
+    environment: prerelease
+    secrets: inherit
+  mixed:
+    environment: {name: "${{ github.ref == 'refs/heads/main' && 'release' || 'staging' }}"}
+    steps:
+      - env: {KEY: "${{ secrets.SIGNING_SECRET }}"}
+  call-outside:
+    uses: someone/flows/.github/workflows/sign.yml@v1
+    secrets: {KEY: "${{ secrets.SIGNING_SECRET }}"}
+"""
+
+
+def test_keys_are_read_only_in_the_locked_environment_and_github_s_own_token_needs_none(tmp_path):
+    locked, open_jobs = write(tmp_path, "locked.yml", LOCKED_JOB), write(tmp_path, "open.yml", OPEN_JOBS)
+    assert list(design.unlocked_keys([locked])) == []
+    assert list(design.unlocked_keys([open_jobs])) == [
+        ("key-outside-release", open_jobs, name) for name in ("env: for every job", "pack", "other", "mixed",
+                                                             "call-outside")]
+
+
+def test_a_workflow_with_no_jobs_has_no_keys(tmp_path):
+    assert list(design.unlocked_keys([write(tmp_path, "empty.yml", "name: nothing\n")])) == []

@@ -1,0 +1,69 @@
+---
+# Daily: tags the owner on each change from someone else once its checks are done, ready for review or failed.
+name: Review notice
+on:
+  schedule:
+    - cron: '17 17 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  OWNER: ctsdownloads
+  # The checks main's branch protection requires (Settings, Branches); a change is only judged once all have run.
+  REQUIRED: '["Code checks", "Check the README and the guides", "Check the translatable text", "Image build"]'
+
+jobs:
+  notice:
+    name: Tag the owner
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: write
+    steps:
+      # Reads each pull request's checks from GitHub; the change's own code is never fetched or run.
+      - name: Tag the owner on finished changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh pr list --state open --limit 200 \
+            --json number,author,isDraft,headRefOid,mergeable,statusCheckRollup > prs.json
+          jq -c --arg owner "$OWNER" '.[] | select(.author.login != $owner and (.isDraft | not))' prs.json |
+          while read -r pr; do
+            number=$(jq -r .number <<<"$pr")
+            checks=$(jq -c '[.statusCheckRollup[] | {name: (.name // .context), link: (.detailsUrl // .targetUrl),
+              done: ((.status // "COMPLETED") == "COMPLETED" and (.state // "DONE") != "PENDING"
+                     and (.state // "DONE") != "EXPECTED"),
+              good: (((.conclusion // .state) | ascii_upcase) as $c | $c == "SUCCESS" or $c == "SKIPPED" or $c == "NEUTRAL")}]' <<<"$pr")
+            if [ "$(jq -r .mergeable <<<"$pr")" = CONFLICTING ]; then
+              result=conflict
+              text="@$OWNER Failed: it conflicts with main, so its checks can't run until it's brought up to date."
+            elif [ "$(jq length <<<"$checks")" = 0 ]; then
+              result=waiting
+              text="@$OWNER Waiting for you: its checks haven't run. Approve them with \"Approve and run workflows\" below."
+            elif jq -e --argjson required "$REQUIRED" \
+                 'any(.[]; .done | not) or ($required - map(.name) | length > 0)' <<<"$checks" >/dev/null; then
+              continue
+            elif jq -e 'all(.[]; .good)' <<<"$checks" >/dev/null; then
+              result=ready
+              text="@$OWNER Ready for your review: every check passed."
+            else
+              result=failed
+              text="@$OWNER Failed: $(jq -r '[.[] | select(.good | not) | "[\(.name)](\(.link))"] | join(", ")' <<<"$checks")"
+            fi
+            # One comment per commit and result, counting only this workflow's own comments.
+            marker="<!-- review notice $(jq -r .headRefOid <<<"$pr") $result -->"
+            if gh pr view "$number" --json comments \
+                 -q '.comments[] | select(.author.login | startswith("github-actions")) | .body' | grep -qF "$marker"; then
+              continue
+            fi
+            gh pr comment "$number" --body "$text"$'\n\n'"$marker"
+          done

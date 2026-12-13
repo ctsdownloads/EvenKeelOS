@@ -172,14 +172,17 @@ other projects, under their own licenses, with their source available there:
   functions), the design checks (no new oversized files, copied code in any
   language, screen text used as a key, a yes/no argument that switches what a
   function does, a switched-off warning or one hidden from the checkers, a
-  program with no test and more; known
+  program with no test, a key a pull request's build could read and more; known
   problems may only go down), every
   changed line of Python must be run by a test, the JavaScript tests (including
   the password rules, run against made-up requests) must pass, and, unless
   it only changes writing, its image must build and pass the boot test, before it
   can be merged. Its title must be one System Update's "What is new" can show
-  translated (the translation check). A person reviews every change. See
-  [Code checks](docs/building.md#code-checks).
+  translated (the translation check). A change from anyone but the owner also
+  needs the owner's approval; once a day, the owner is tagged on each one whose
+  checks have finished, ready or failed.
+  See [Code checks](docs/building.md#code-checks) and
+  [Reviews](docs/building.md#reviews).
 - **Webcam Control** (for Brave and Chrome, off until turned on) is in this
   repository and signed in GitHub with its own key, which only main's builds can use. It
   only runs on meeting sites, and its code checks refuse network calls. See
