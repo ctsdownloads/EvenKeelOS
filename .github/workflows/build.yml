@@ -22,9 +22,10 @@ on:
 env:
   IMAGE_REGISTRY: "ghcr.io/${{ github.repository_owner }}"  # do not edit
 
+# A pull request's newer build stops its older one; on main the newer waits, so each merge ships in the next build.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # Writing-only pull requests build no image; docs.yml checks them.

@@ -15,6 +15,8 @@ import tokenize
 import tomllib
 from pathlib import Path
 
+import yaml
+
 KNOWN = ".github/code-checks/known-design-problems.txt"
 DIALOG = "build_files/evenkeel-os-dialog"
 DIALOG_SETS = ("KINDS", "FLAGS", "VALUES")
@@ -23,6 +25,9 @@ EXTENSIONS = {"python": ".py", "shell": ".sh", "js": ".js"}
 # Where each image build takes its files from: build.sh copies /ctx/ from build_files, the live USB /src/ from iso/src.
 BUILD_SCRIPTS = {"build_files/build.sh": ("/ctx/", "build_files/"), "iso/src/build.sh": ("/src/", "iso/src/")}
 GETTEXT = {"_", "N_"}
+SECRET = re.compile(r"\bsecrets\b(?!\.GITHUB_TOKEN\b)")         # any key but GitHub's own token for the run
+LOCKED = "release"          # the GitHub environment only main's builds may open (Settings, Environments)
+SAFE_ENVIRONMENTS = {LOCKED, "pull-request"}                    # the other one holds no keys
 LOOKUPS = {"get", "pop", "setdefault"}
 SYSTEM_PATH = re.compile(r"(?<![\w/.$-])/(?:usr|etc|var|run)/[\w.@-]+(?:/[\w.@-]+)*")
 PYTHON_CALL = re.compile(r"(?:\bpython[\d.]*|\$\{?\w*PY\w*\}?)\b[^#\n]*?(?:\s-c\s|<<-?\s*['\"]?(\w+))")
@@ -57,6 +62,26 @@ def limits(text):
 
 def code_lines(text):
     return sum(1 for line in text.split("\n") if line.strip() and not line.lstrip().startswith("#"))
+
+
+def environments(job):
+    """Every environment a job can open: a plain name, or each name its expression picks (after && or ||)."""
+    value = job.get("environment", "")
+    text = value.get("name", "") if isinstance(value, dict) else str(value)
+    return set(re.findall(r"(?:&&|\|\|)\s*'([^']+)'", text)) if "${{" in text else {text}
+
+
+def unlocked_keys(paths):
+    """A workflow reading a key outside the locked environment: a pull request's build could read it too."""
+    for path in paths:
+        flow = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        if SECRET.search(json.dumps(flow.get("env", {}), default=str)):
+            yield "key-outside-release", path, "env: for every job"
+        for name, job in (flow.get("jobs") or {}).items():
+            local_call = str(job.get("uses", "")).startswith("./")     # its own file is checked as well
+            uses_key = SECRET.search(json.dumps(job, default=str)) or job.get("secrets") == "inherit"
+            if uses_key and not local_call and not (LOCKED in environments(job) <= SAFE_ENVIRONMENTS):
+                yield "key-outside-release", path, name
 
 
 def big_files(paths, limit):
@@ -403,6 +428,7 @@ def problems(limit, rules):
     yield from untested_programs(list(BUILD_SCRIPTS), tests)
     yield from unsupported_dialog_options(programs)
     yield from copies(code, limit["copied-tokens"])
+    yield from unlocked_keys(sorted(glob.glob(".github/workflows/*.y*ml")))
 
 
 def key(problem):

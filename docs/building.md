@@ -350,8 +350,8 @@ policy but can't reach that address.
 A pull request can't be merged until **Code checks**, the README and guides
 check, the translatable text check and **Image build** all pass. Image build
 passes when the image built and passed its boot test, or when the pull request
-changes only writing (`.md` files and `docs/`). A person reviews every change as
-well.
+changes only writing (`.md` files and `docs/`). The owner reviews every change
+as well (see [Reviews](#reviews)).
 
 - **Python:** Ruff (errors, unclear code, unexplained numbers, unchecked
   programs), Pylint (copied code) and Vulture (unused code).
@@ -404,7 +404,10 @@ well.
   `evenkeel_os_paths.py`, and a test fails if any copy elsewhere points
   somewhere else); the same sentence people
   read written in two programs; a program or module the image installs that no
-  test names; and a dialog option the dialog inside Wheelhouse doesn't support.
+  test names; a dialog option the dialog inside Wheelhouse doesn't support; and
+  a workflow job that reads a key (any secret but GitHub's own token, or
+  `secrets: inherit`) without the `release` environment, which only main's
+  builds may open, so a pull request's build could read it.
   The known list holds the problems found when the check was added. It may only
   shrink: a pull request that adds a problem, or adds to the list, fails, and so
   does one that fixes a problem without taking it off the list. The limits in
@@ -434,6 +437,35 @@ pack Webcam Control, whose translations `msgfmt` builds), add
 committed, because the checks find files and changed lines through git and would
 miss that work without saying so. The tests run in the `C.UTF-8` locale
 whatever your own language is, so they give the same result on any computer.
+
+## Reviews
+
+A change from anyone but the owner (ctsdownloads) can't be merged until every
+check above passes and the owner approves it. `.github/CODEOWNERS` names the
+owner for every file, and the ruleset **Review by the owner** (Settings,
+Rules, Rulesets) asks for the code owner's approval on main, approved again
+after any new push. The owner's own changes skip the approval: the ruleset
+lets the repository admin merge, through `gh pr merge --admin`; the checks
+above still apply to them.
+
+On main, a newer build waits for the running one instead of stopping it, so
+every merge ships in the next build that finishes (if several wait, only the
+newest runs, and it has all of them); a pull request's newer build stops its
+older one.
+
+Once a day (`.github/workflows/review-notice.yml`), each open change from
+someone else whose checks have all finished gets one comment tagging the
+owner: **Ready for your review** when all four required checks have run and
+every check passed, **Failed:** with a link to each failed check (or because it
+conflicts with main, which stops its checks running), or **Waiting for you**
+when its checks haven't run (a first-time contributor's checks wait for the
+owner to approve running them). It reads the checks' results from GitHub and
+never fetches or runs the change's code. A new push, or a new result on the
+same push (say the checks run after the owner approves them), gets a new
+comment the next day; only the workflow's own comments count.
+
+The checks catch broken, untested or sloppy code, not a change that works but
+does something it shouldn't; that is what the owner's approval is for.
 
 ## Locked versions
 
