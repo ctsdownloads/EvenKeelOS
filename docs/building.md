@@ -109,7 +109,7 @@ date.
 The signing step tries 5 times, a minute apart, because Sigstore's public log sometimes fails for a moment.
 The `latest` tag, the one computers update from, moves only after the image is signed, so a signing step that still fails leaves `latest` on the last signed image.
 
-The signing key is kept in the GitHub environment `release` (Settings, Environments), which only `main` may use.
+The signing key and the Webcam Control key are kept in the GitHub environment `release` (Settings, Environments), which only `main` may use.
 Main's builds open it; every other build, a pull request's included, gets the empty `pull-request` environment, so a
 change can't reach the key before it's merged. Each build reports whether it can read each key ("set" or "empty",
 never the key itself).
@@ -279,12 +279,16 @@ owner.
 **How it's built.** The source is `build_files/webcam-control/`. Before the image
 build, `build_files/pack-webcam-control.py` zips it, gives it a version from the
 commit's time (always higher for a later commit, so browsers take it as an
-update), and signs it with the key in the GitHub secret `WEBCAM_CONTROL_KEY`.
+update), and signs it with the key `WEBCAM_CONTROL_KEY` in the `release` environment.
 The key never leaves GitHub's run; its public half is
 `build_files/webcam-control-public.pem`, and packing stops if the key doesn't
-match it. A local `just build` packs the current code with a throwaway key. The extension's id is `khikbgmfilohijbdfaiekgkfifhalmip`. A pull
-request GitHub gives no secrets (Dependabot's) packs with a throwaway key, and
-a published build without the secret fails.
+match it. A local `just build` packs the current code with a throwaway key. The extension's id is `cpobopmjdmphjcjkkkejfhhkdeahlfnf`. A pull
+request's build gets no keys, so it packs with a throwaway key, and a published
+build without the key fails. The key was replaced in December 2026 (the old
+id was `khikbgmfilohijbdfaiekgkfifhalmip`): at every start, a browser policy
+file naming the old id is rewritten for the new one (a browser without the file
+isn't given one), so the browsers swap the old extension for the new one, and
+its saved settings start fresh once.
 
 **How it reaches the browsers.** The image keeps the signed file and its update
 file in `/usr/share/evenkeel-os/webcam-control/`.
