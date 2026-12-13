@@ -268,7 +268,8 @@ TOPICS = [
              (N_("Every day at 4 am, or at the next start, the system, your apps and app boxes update."), ""),
              (N_("A new system version is used from the next restart. Keep working, and restart when it suits you."),
               ""),
-             (N_("To update now: open Wheelhouse, Updates and disk, and click Update now."), "page:updates"),
+             (N_("To update now: open Wheelhouse, Updates and disk, and click Update now. When a new version is "
+                 "ready, the same button says Restart now, as on Home."), "page:updates"),
          ]),
          (N_("Turn automatic updates off or on"), [
              (N_("Open Wheelhouse, Updates and disk, Automatic updates. On is recommended."), "page:updates"),

@@ -16,13 +16,15 @@ class UpdatesPage:
     window: Adw.ApplicationWindow
 
     def fill_updates(self, page):
-        """The Updates and disk banner: what automatic updates are doing, and Update now."""
+        """The Updates and disk banner: what automatic updates are doing, and the same next step as Home's."""
         self.banner = tiles.Banner("software-update-available-symbolic", tiles.ENGINE_ROOM,
                                    _("Reading the updates"), _("While automatic updates are on, VPNs, codecs "
                                                                "and added apps are checked every day too."))
-        go = Gtk.Button(label=_("Update now"), halign=Gtk.Align.START, valign=Gtk.Align.CENTER, css_classes=["pill"])
-        go.connect("clicked", lambda *_args: self.window.activate_tool(self.window.cards.find(N_("System Update"))))
-        self.banner.words.append(go)
+        self.action = "update"
+        self.go = Gtk.Button(label=_("Update now"), halign=Gtk.Align.START, valign=Gtk.Align.CENTER,
+                             css_classes=["pill"])
+        self.go.connect("clicked", lambda *_args: home_page.run_action(self.window, self.action))
+        self.banner.words.append(self.go)
         self.window.narrowest_rows.append(self.banner.words)
         page.add(self.banner.root)
 
@@ -51,4 +53,6 @@ class UpdatesPage:
                                                                       total=human(d.total // MB)))
         self.disk_bar.set_value(d.used / d.total if d.total else 0)
         self.banner.title.set_label(home_page.updates_words(s))
+        self.action, name = home_page.update_button(s)
+        self.go.set_label(_(name))
         self.banner.colour(*(("ek-warn",) if s["paused"] or not s["on"] else ()))
