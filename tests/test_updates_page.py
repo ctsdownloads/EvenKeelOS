@@ -1,6 +1,7 @@
 import sys
 import types
 
+from conftest import BUILD_FILES
 from panel_fakes import Widget, page_of, state_read, window
 
 
@@ -12,7 +13,7 @@ def page_module():
 def overview(panel):
     """The page with only what showing the state needs: the disk row, its bar and the updates banner."""
     shown = page_of(page_module().UpdatesPage, window(panel), **{name: Widget() for name in (
-        "disk_row", "disk_bar", "banner")})
+        "disk_row", "disk_bar", "banner", "go")})
     shown.disk_row.name, shown.banner.title = Widget(), Widget()
     return shown
 
@@ -78,3 +79,48 @@ def test_the_disk_section_has_its_room_free_up_space_and_unlock_beside_it(panel)
     button.handlers[0][1](button)
     assert [t.title for t in started] == ["Free up disk space"]
     assert len(page.told("add")) == 1
+
+
+SITUATIONS = {"a new version waiting": {"staged": {"staged": True}}, "updates paused": {"paused": 1_796_000_000},
+              "updates off": {"on": False}, "all normal": {}}
+
+
+def test_the_updates_tab_offers_the_same_next_step_as_home_in_every_situation(panel):
+    home = sys.modules["evenkeel_os_home"]
+    for situation, changes in SITUATIONS.items():
+        state = state_read(**changes)
+        shown = overview(panel)
+        shown.show(state)
+        action, name = home.hero_words(state).button
+        assert shown.go.told("set_label") == [(name,)], situation
+        assert shown.action == action, situation
+
+
+def test_both_tabs_buttons_do_the_same_thing(panel, monkeypatch):
+    home = sys.modules["evenkeel_os_home"]
+    done = []
+    monkeypatch.setattr(home, "run_action", lambda w, action: done.append((w, action)))
+    shown, _started = made_window(panel)
+    updates = page_module().UpdatesPage(shown)
+    updates.fill_updates(Widget())
+    updates.action = "restart"
+    updates.go.handlers[0][1](updates.go)
+    assert done == [(shown, "restart")]
+
+
+def test_with_a_new_version_waiting_the_updates_tab_restarts_as_home_does(panel, monkeypatch):
+    home = sys.modules["evenkeel_os_home"]
+    asked = []
+    monkeypatch.setattr(home.boot_page, "restart_now", lambda: asked.append("restart") or True)
+    shown, started = made_window(panel)
+    updates = page_module().UpdatesPage(shown)
+    updates.fill_updates(Widget())
+    updates.action = home.update_button(state_read(staged={"staged": True}))[0]
+    updates.go.handlers[0][1](updates.go)
+    assert asked == ["restart"] and started == []
+
+
+def test_there_is_one_rule_for_the_update_button():
+    source = (BUILD_FILES / "evenkeel_os_updates_page.py").read_text()
+    assert "home_page.update_button(s)" in source and "home_page.run_action(" in source
+    assert "Update now" not in source.replace('label=_("Update now")', "")

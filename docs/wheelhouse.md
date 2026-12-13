@@ -68,11 +68,11 @@ there from the start.
 ### Updates
 
 The first part of the Updates and disk tab. Its banner says what automatic updates are doing (on, paused, off, or a
-new version ready), amber when they need you, and its **Update now** button runs System Update.
+new version ready), amber when they need you, and its button is always the same update step as the top of Home's.
 
 | Item | What it does |
 |------|--------------|
-| Update now | On the banner: System Update, which updates now |
+| Update button | On the banner, the same update step as the top of Home: **Restart now** when a new version is ready (open apps are asked to close first), **Resume now** when updates are paused, **Turn on** when they're off, otherwise **Update now**, which runs System Update |
 | Automatic updates | Turns daily updates on or off. On is recommended. Shows On, Paused or Off. After an undo it shows the pause, with **Resume now** |
 | Update firmware | Installs BIOS and device firmware updates. Keep it plugged in. When a Secure Boot security update doesn't fit in the computer's firmware storage, it says how to make room. See below |
 | Undo the last update | Goes back to the version before the last update |

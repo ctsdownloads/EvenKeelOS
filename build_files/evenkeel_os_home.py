@@ -76,22 +76,46 @@ class Hero(NamedTuple):
     warn: bool
 
 
+def update_button(s):
+    """The next step for updates, the same on Home and on Updates and disk: (action, name)."""
+    if s["staged"]:
+        return ("restart", N_("Restart now"))
+    if s["paused"]:
+        return ("updates", N_("Resume now"))
+    if not s["on"]:
+        return ("updates", N_("Turn on"))
+    return ("update", N_("Update now"))
+
+
 def hero_words(s):
     """The most important thing about the computer now, from the state read: one at a time."""
     if s["staged"]:
         return Hero("", _("A new version is ready"), _("It starts when you restart the computer."),
-                    ("restart", N_("Restart now")), warn=False)
+                    update_button(s), warn=False)
     if s["paused"]:
         return Hero("", _("Automatic updates are paused until {day}").format(day=day_text(s["paused"])),
                     _("After an undo, so the same update doesn't come straight back. They turn back on by "
-                      "themselves."), ("updates", N_("Resume now")), warn=True)
+                      "themselves."), update_button(s), warn=True)
     if not s["on"]:
         return Hero("", _("Automatic updates are off"), _("Nothing updates until you run System Update."),
-                    ("updates", N_("Turn on")), warn=True)
+                    update_button(s), warn=True)
     if s["boot_low"]:
         return Hero("", _("The startup partition is nearly full"), _("It has less room than one new version needs."),
                     ("boot-space", N_("Details")), warn=True)
-    return Hero(_("All good"), _("Your computer is in good shape"), "", ("update", N_("Update now")), warn=False)
+    return Hero(_("All good"), _("Your computer is in good shape"), "", update_button(s), warn=False)
+
+
+def run_action(w, action):
+    """What a button named by update_button (or Home's Details) does; w is Wheelhouse's window."""
+    if action == "restart":
+        if not boot_page.restart_now():
+            w.toast(_(boot_page.RESTART_FAILED))
+    elif action == "updates":
+        w.run_tool(N_("Automatic updates"), [TOOLS_PROGRAM, "updates"])
+    elif action == "boot-space":
+        w.run_tool(N_("Startup partition"), [TOOLS_PROGRAM, "boot-space"])
+    else:
+        w.activate_tool(next(t for t in w.tools if t.command == "evenkeel-os-update"))
 
 
 def updates_words(s):
@@ -310,16 +334,7 @@ class Home:
 
     def on_button(self, _button):
         """The button on the top of Home: what it does depends on what Home is showing."""
-        w = self.window
-        if self.action == "restart":
-            if not boot_page.restart_now():
-                w.toast(_(boot_page.RESTART_FAILED))
-        elif self.action == "updates":
-            w.run_tool(N_("Automatic updates"), [TOOLS_PROGRAM, "updates"])
-        elif self.action == "boot-space":
-            w.run_tool(N_("Startup partition"), [TOOLS_PROGRAM, "boot-space"])
-        else:
-            w.activate_tool(next(t for t in w.tools if t.command == "evenkeel-os-update"))
+        run_action(self.window, self.action)
 
     def show(self, s):
         """Fill in what the state read says: the hero, its chips, the Updates and Disk cards, and setup's row."""

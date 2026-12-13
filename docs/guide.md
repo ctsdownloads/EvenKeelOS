@@ -256,7 +256,7 @@ Automatic updates, undoing an update and firmware.
 
 1. Every day at 4 am, or at the next start, the system, your apps and app boxes update.
 2. A new system version is used from the next restart. Keep working, and restart when it suits you.
-3. To update now: open Wheelhouse, Updates and disk, and click Update now.
+3. To update now: open Wheelhouse, Updates and disk, and click Update now. When a new version is ready, the same button says Restart now, as on Home.
 
 ### Turn automatic updates off or on
 
