@@ -32,57 +32,14 @@ trap 'sudo chown -R "$(id -u):$(id -g)" "$OUT" || echo "The results in $OUT coul
 
 failed=0
 why=""
+restart_failed() { why=$1; }
 fail() { say "FAIL: $1"; failed=1; }
 step() { on sudo -n "$STEP" "$@"; }
-boot_id() { on cat /proc/sys/kernel/random/boot_id; }
-# Exit 255 is SSH cut off by the restart itself; on failure $why says what went wrong.
-restart_by() {
-  local before end out rc now
-  before=$(boot_id) || { why="the computer didn't answer"; return 1; }
-  out=$(step "$@" 2>&1)
-  rc=$?
-  if [ "$rc" -ne 0 ] && [ "$rc" -ne 255 ]; then why="$1 was refused (exit $rc): $out"; return 1; fi
-  end=$((SECONDS + 900))
-  while [ "$SECONDS" -lt "$end" ]; do
-    sleep 15
-    keep_on
-    now=$(boot_id) && [ -n "$now" ] && [ "$now" != "$before" ] && return 0
-  done
-  why="the computer didn't restart within 15 minutes"
-  return 1
-}
 restart_after_wait() { sleep "$WAIT"; restart_by restart; }
 # The next start, after the wait (none for "now"): stops the run when it doesn't come up ready. $1: ready's "settled".
 next_start() {
   if [ "${1:-}" = now ]; then shift; restart_by restart; else restart_after_wait; fi || { fail "$why"; exit 1; }
   ready "$@" || { fail "the computer wasn't ready within 15 minutes of starting."; exit 1; }
-}
-# A person's part: turn it on after a crash, and reset it when it stops answering for 20 minutes.
-keep_on() {
-  if ! vm_running; then
-    say "  It was off after a crash; turning it on."
-    vm_start "$OUT/serial-$(date +%s).log" "${DEVICES[@]}"
-    seen=$SECONDS
-  elif on true; then
-    seen=$SECONDS
-  elif [ $((SECONDS - seen)) -gt 1200 ]; then
-    say "  No answer for 20 minutes; pressing reset."
-    vm_monitor system_reset
-    seen=$SECONDS
-  fi
-}
-# "settled" means saved by this start, so nothing else asks rpm-ostreed afterwards (the control watches its idle exit).
-ready() {
-  local end=$((SECONDS + 900)) rec=/var/lib/evenkeel-os/health-record.json saved
-  saved="test -s $rec"
-  [ "${1:-}" = settled ] && saved="[ \"\$(stat -c %Y $rec)\" -gt \"\$(date -d \"\$(uptime -s)\" +%s)\" ]"
-  while [ "$SECONDS" -lt "$end" ]; do
-    keep_on
-    on "! grep -q evenkeel_os.test_rollback= /proc/cmdline && systemctl -q is-active greenboot-healthcheck && $saved" &&
-      return 0
-    sleep 10
-  done
-  return 1
 }
 # [z] and [p] keep the pattern from matching the shell running pgrep.
 WINDOW='[z]enity --title=Automatic rollback --width=520 --question'

@@ -19,6 +19,7 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 | `build_files/make-pot.sh`, `po/`, `build_files/check-translatable.py`, `build_files/check-translations.sh`, `build_files/check-pr-title.sh` | [Translations](#translations): the list of words to translate, every language's file, and the checks that no screen text skips it, every language is complete and a PR's title is in "What is new" |
 | `build_files/check-rules.py`, `.github/workflows/rules.yml` | The code rules, checked on every change: comments and docstrings one line (shell, Python, YAML, polkit rules, config and list files), no Python `except` that does nothing and no `contextlib.suppress`. A program's help text, printed from its docstring, may be longer. Shell `2>/dev/null` isn't checked: it's often a fair yes/no test |
 | `boot_test/run-boot-test.sh`, `boot_test/boot-check`, `boot_test/boot-check-root`, `boot_test/check-lib.sh`, `boot_test/Containerfile` | The [boot test](#boot-test): starts each new build in a virtual machine before it's published |
+| `boot_test/run-update-test.sh`, `boot_test/update-step` | The [update test](#update-test): the full codecs on, then System Update twice, before each build is published |
 | `boot_test/run-rollback-tests.sh`, `boot_test/rollback-step` | The [rollback tests](#rollback-tests), when asked for |
 | `build_files/evenkeel_os_health.py`, `greenboot/evenkeel-os-health`, `greenboot/40-evenkeel-os-still-works.sh`, `greenboot/93-evenkeel-os-health-record.sh`, `greenboot/evenkeel-os-health-record.service` | The trial check: after each good start (4 minutes in) a list of what works is saved to `/var/lib/evenkeel-os/health-record.json`; while a new version is on trial, after a login, anything on that list that's broken now fails the start (it waits 2 minutes for slow devices first). Hardware counts only if it's still there (unplugged, switched off in the BIOS or by a privacy switch doesn't count); only USB devices in fixed ports are listed; things switched off by their owner aren't asked for; a start that only changed boot options checks programs only; a mistake in the check itself never fails a start. What broke goes to `/var/lib/evenkeel-os/health-lost`, and to `rolled-back-why` with the next rollback's note. `sudo /usr/libexec/evenkeel-os-health compare --no-wait` runs the comparison by hand |
 | `build_files/check-health.py` | Build check: the trial check against a made-up computer, with each of 58 changes counted as broken, or not, as it should be, and the driver each rollback test copy blocks; and who it asks before a restart, with what, and which answers keep the version |
@@ -155,7 +156,7 @@ Before anything is published, the build starts the new image in a virtual machin
   and printing stopped (`boot_test/boot-check-root`, which the test user may run with `sudo` in the test copy only).
 
 The virtual machine runs a test-only copy (`boot_test/Containerfile`): the new image plus the automatic test login,
-SSH for the checks, the check scripts and `sudo` for the two root test scripts,
+SSH for the checks, the check scripts and `sudo` for the three root test scripts,
 without the Flathub app downloads of a first start (so a slow Flathub can't
 fail the test). That copy is never published. Its disk is made with bootc-image-builder,
 locked to one version in `run-boot-test.sh`. The test user's key and password are made for each run, kept for the
@@ -173,6 +174,33 @@ build log has the details.
 
 The disk is made with the old `quay.io/centos-bootc/bootc-image-builder` container, which its makers keep as a
 stand-in for their newer `image-builder`. When they retire it, the boot test moves to `image-builder`.
+
+### Update test
+
+After the boot test, on every build, the same virtual machine tests System Update on a computer with the full codecs,
+as most computers in use have (`boot_test/run-update-test.sh`; its root steps are `boot_test/update-step`, which the
+test user may run with `sudo` in the test copy only). It runs on a layer over the boot test's disk, so the rollback
+tests still start from a clean disk. One line each:
+
+- the daily automatic update is turned off for the test, so it can't run at the same time as System Update, and
+  System Update is set to its system part only: Flathub and Homebrew aren't part of this test, so one of them being
+  down can't stop a build;
+- updates are pointed at a copy of this image kept on the virtual machine (the test's own release), so a newer
+  release can be made there with no registry;
+- the full codecs are turned on the way the setup window does (`evenkeel-os-codecs-setup full`), and after a
+  restart ffmpeg from RPM Fusion is in use instead of ffmpeg-free, and a short H.264 video is made and played back;
+- update 1: a newer release (this image plus one file) is made, System Update's own service (`uupd-manual.service`)
+  finishes without an error and stages it, and after a restart the newer release is running, the full codecs still
+  work and the boot test's desktop checks pass;
+- update 2, with no newer release: System Update finishes without an error, so does `rpm-ostree upgrade` (what uupd
+  runs on a computer with added packages), nothing is staged, and the full codecs still work;
+- rpm-ostree's list of the image's own packages has ffmpeg-free and libavdevice-free, the two the update failure
+  fixed in December 2026 was missing.
+
+Any FAIL stops the build: nothing is published, and everyone keeps the last good version. It needs RPM Fusion to be
+reachable; if it isn't, the test fails instead of skipping. Results are under **Artifacts** as **update-test**:
+`report.txt`, a screenshot after each restart, and each step's own output (uupd's log of each System Update in
+`uupd-update-1.txt` and `uupd-update-2.txt`).
 
 ### Rollback tests
 

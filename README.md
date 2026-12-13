@@ -160,7 +160,10 @@ other projects, under their own licenses, with their source available there:
 - **Boot test:** every build starts in a virtual machine and must reach the desktop
   before it's published, with its disk made by
   [bootc-image-builder](https://github.com/osbuild/image-builder), locked to
-  one version. See [Boot test](docs/building.md#boot-test). Every Test automatic
+  one version. See [Boot test](docs/building.md#boot-test). Then, in the same
+  virtual machine, the full codecs are turned on and System Update must work
+  twice (a newer version, then nothing new) before anything is published. See
+  [Update test](docs/building.md#update-test). Every Test automatic
   rollback test can also run for real in that virtual machine when a build is
   started by hand. See [Rollback tests](docs/building.md#rollback-tests).
 - **Code checks:** every pull request must pass standard code checkers (Ruff,
