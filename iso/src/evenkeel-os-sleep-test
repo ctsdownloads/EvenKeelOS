@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+# Live USB only: one sleep for the fit check, the normal way (systemctl suspend); a clock alarm wakes it 20 seconds on.
+set -euo pipefail
+stats=/sys/power/suspend_stats
+before=$(cat "$stats/success" "$stats/fail")
+rtcwake -m no -s 20 >/dev/null
+systemctl suspend --check-inhibitors=no
+for _ in $(seq 1 120); do
+  sleep 1
+  [ "$(cat "$stats/success" "$stats/fail")" = "$before" ] || exit 0
+done
+echo "The computer didn't sleep and wake within 2 minutes." >&2
+exit 1

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-13 01:46+0000\n"
+"POT-Creation-Date: 2026-12-13 22:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -125,7 +125,13 @@ msgid ""
 "the maker."
 msgstr ""
 
+msgid "A BIOS update from the maker may add it."
+msgstr ""
+
 msgid "A USB mouse works."
+msgstr ""
+
+msgid "A USB or headset mic works."
 msgstr ""
 
 msgid "A USB webcam works."
@@ -592,6 +598,9 @@ msgstr ""
 msgid "Authentication is required to install EvenKeelOS"
 msgstr ""
 
+msgid "Authentication is required to test sleep"
+msgstr ""
+
 #. Translators: Webcam Control, in the browser. Switch next to Exposure, White balance and Focus: the camera sets it by itself.
 msgid "Automatic"
 msgstr ""
@@ -705,6 +714,10 @@ msgstr ""
 msgid "Automatic updates, undoing an update and firmware"
 msgstr ""
 
+#, python-brace-format
+msgid "Awake again: testing everything after wake-up {n}..."
+msgstr ""
+
 msgid ""
 "Away from home, the switch shows off: sharing only runs on a Home network, "
 "and comes back by itself there."
@@ -727,6 +740,15 @@ msgid "Background: click a picture. To use your own photo, click Add Picture."
 msgstr ""
 
 msgid "Basic graphics only"
+msgstr ""
+
+msgid "Battery charging"
+msgstr ""
+
+msgid "Battery found. A charge limit can be set."
+msgstr ""
+
+msgid "Battery found. This laptop doesn't let a charge limit be set."
 msgstr ""
 
 msgid "Battery status"
@@ -767,6 +789,9 @@ msgid "Bluetooth driver blocked"
 msgstr ""
 
 msgid "Bluetooth found."
+msgstr ""
+
+msgid "Bluetooth search"
 msgstr ""
 
 msgid "Boot entries that will be renamed to \"%s\":"
@@ -820,6 +845,9 @@ msgid "Camera decides"
 msgstr ""
 
 msgid "Camera found."
+msgstr ""
+
+msgid "Camera picture"
 msgstr ""
 
 #. Translators: Webcam Control, in the browser. Shown as a setting's value when it's left to the camera.
@@ -878,6 +906,10 @@ msgid "Check that automatic rollback works"
 msgstr ""
 
 msgid ""
+"Check that its cover or privacy switch is open, then run the test again."
+msgstr ""
+
+msgid ""
 "Check that the computer goes back by itself when a new version won't start, "
 "and puts back deleted settings"
 msgstr ""
@@ -888,10 +920,16 @@ msgstr ""
 msgid "Check the boxes"
 msgstr ""
 
+msgid "Check the network has internet, then run the test again."
+msgstr ""
+
 msgid "Checked against its own docs"
 msgstr ""
 
 msgid "Checking for firmware updates."
+msgstr ""
+
+msgid "Checking power use..."
 msgstr ""
 
 msgid "Checking sharing…"
@@ -1130,7 +1168,13 @@ msgstr ""
 msgid "Connect a Bluetooth device"
 msgstr ""
 
+msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
+msgstr ""
+
 msgid "Connect to a network to see it here."
+msgstr ""
+
+msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr ""
 
 #, python-brace-format
@@ -1312,6 +1356,9 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
+msgid "Did you hear yourself?"
+msgstr ""
+
 msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
 msgstr ""
 
@@ -1397,6 +1444,9 @@ msgstr ""
 msgid "Down"
 msgstr ""
 
+msgid "Downloaded a small file over Wi-Fi."
+msgstr ""
+
 msgid "Downloading its signature"
 msgstr ""
 
@@ -1439,6 +1489,9 @@ msgid "Drop an .rpm, .deb, .exe or .msi file."
 msgstr ""
 
 msgid "Dry run only. To make the change run:  sudo %s --apply"
+msgstr ""
+
+msgid "Each time it reached the low-power state."
 msgstr ""
 
 msgid ""
@@ -1750,6 +1803,10 @@ msgid "Forget"
 msgstr ""
 
 msgid "Formatting"
+msgstr ""
+
+#, python-brace-format
+msgid "Found {count} Bluetooth devices nearby."
 msgstr ""
 
 #. Translators: Webcam Control, in the browser. Name of the smoothness buttons for screen readers.
@@ -2210,6 +2267,14 @@ msgstr ""
 msgid "It didn't change, so the firewall was left as it was: {reason}"
 msgstr ""
 
+msgid ""
+"It didn't reach the low-power state, so the battery drains while it sleeps."
+msgstr ""
+
+msgid ""
+"It didn't wake up by itself after 20 seconds, so it may not wake up properly."
+msgstr ""
+
 msgid "It didn't work"
 msgstr ""
 
@@ -2295,10 +2360,16 @@ msgid ""
 "a card to open it."
 msgstr ""
 
+msgid "It powers down when not in use."
+msgstr ""
+
 msgid "It says first whether the app keeps itself updated, then installs it."
 msgstr ""
 
 msgid "It starts when you restart the computer."
+msgstr ""
+
+msgid "It stays on when not in use, so the battery runs down faster."
 msgstr ""
 
 msgid ""
@@ -2328,6 +2399,18 @@ msgid ""
 msgstr ""
 
 msgid "It updates by itself."
+msgstr ""
+
+#, python-brace-format
+msgid "It was there before sleeping, but gone after wake-up {n}."
+msgstr ""
+
+#, python-brace-format
+msgid "It woke up by itself after {seconds} seconds instead of sleeping."
+msgstr ""
+
+#, python-brace-format
+msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr ""
 
 msgid ""
@@ -2664,6 +2747,14 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
+msgid ""
+"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
+"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
+"everything is tested again after each wake-up. A tone plays during the test. "
+"If the screen is still black 30 seconds after a sleep, this computer doesn't "
+"wake up properly."
+msgstr ""
+
 msgid "Night light"
 msgstr ""
 
@@ -2681,6 +2772,9 @@ msgid ""
 msgstr ""
 
 msgid "No Bluetooth"
+msgstr ""
+
+msgid "No Bluetooth devices nearby were found."
 msgstr ""
 
 msgid "No Bluetooth found."
@@ -2786,6 +2880,9 @@ msgid "Not chosen"
 msgstr ""
 
 msgid "Not connected"
+msgstr ""
+
+msgid "Not connected to Wi-Fi, so it wasn't tested."
 msgstr ""
 
 msgid "Not connected."
@@ -3447,6 +3544,9 @@ msgstr ""
 msgid "Problem"
 msgstr ""
 
+msgid "Processor power control"
+msgstr ""
+
 #. Translators: Webcam Control, in the browser. Label of the menu that picks a saved set of camera settings.
 msgid "Profile"
 msgstr ""
@@ -3777,6 +3877,9 @@ msgstr ""
 msgid "Root password"
 msgstr ""
 
+msgid "Run the thorough test (10 sleeps)"
+msgstr ""
+
 msgid "Run with sudo."
 msgstr ""
 
@@ -3874,6 +3977,9 @@ msgid "Search for the app, open it, and click Install."
 msgstr ""
 
 msgid "Search or ask, like “my disk is full”"
+msgstr ""
+
+msgid "Second graphics chip"
 msgstr ""
 
 msgid "Secure Boot"
@@ -4094,6 +4200,26 @@ msgstr ""
 msgid "Skip the disk password at startup. Uses the computer's security chip."
 msgstr ""
 
+msgid "Skip the test"
+msgstr ""
+
+msgid "Sleep"
+msgstr ""
+
+msgid "Sleep isn't tested in a virtual machine."
+msgstr ""
+
+msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
+msgstr ""
+
+#, python-brace-format
+msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
+msgstr ""
+
+#, python-brace-format
+msgid "Sleeps and wake-ups that worked: {times}."
+msgstr ""
+
 msgid "Slideshow"
 msgstr ""
 
@@ -4194,7 +4320,13 @@ msgstr ""
 msgid "Something unexpected went wrong: {error}"
 msgstr ""
 
+msgid "Something wakes it up, so it may not stay asleep in a bag."
+msgstr ""
+
 msgid "Sound"
+msgstr ""
+
+msgid "Sound and sleep test"
 msgstr ""
 
 msgid "Sound driver blocked"
@@ -4205,6 +4337,12 @@ msgstr ""
 
 #, python-brace-format
 msgid "Space used: {sizes}."
+msgstr ""
+
+msgid "Speak now for 5 seconds. Then it plays back."
+msgstr ""
+
+msgid "Speakers and mic"
 msgstr ""
 
 msgid "Standard"
@@ -4401,10 +4539,31 @@ msgstr ""
 msgid "Test automatic rollback"
 msgstr ""
 
+msgid "Test finished."
+msgstr ""
+
+msgid "Test skipped."
+msgstr ""
+
+msgid "Test sleep on this computer"
+msgstr ""
+
+msgid "Test sound"
+msgstr ""
+
+msgid "Test the mic"
+msgstr ""
+
 msgid "Test warning messages"
 msgstr ""
 
 msgid "Test: real readings from this computer. Nothing was changed."
+msgstr ""
+
+msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
+msgstr ""
+
+msgid "Testing. Don't close the lid or press the power button."
 msgstr ""
 
 msgid "Text size"
@@ -4453,6 +4612,11 @@ msgid "That's less, so Home shows this warning:"
 msgstr ""
 
 msgid ""
+"The AMD processor uses its older, slower power control because the BIOS "
+"doesn't offer the newer one, so the battery runs down faster."
+msgstr ""
+
+msgid ""
 "The BIOS screen uses the keyboard. When you're done, choose Save and Exit, "
 "or Exit."
 msgstr ""
@@ -4465,6 +4629,11 @@ msgid ""
 msgstr ""
 
 msgid "The Bluetooth driver is blocked, so there's no Bluetooth."
+msgstr ""
+
+msgid ""
+"The Intel sound processor can't start, so the speakers and built-in mic "
+"won't work."
 msgstr ""
 
 msgid ""
@@ -4550,6 +4719,15 @@ msgstr ""
 msgid "The camera ({device})"
 msgstr ""
 
+msgid "The camera didn't give a picture."
+msgstr ""
+
+msgid "The camera took a picture."
+msgstr ""
+
+msgid "The camera's picture is black."
+msgstr ""
+
 msgid "The change was not made, and nothing was left behind."
 msgstr ""
 
@@ -4577,6 +4755,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "The computer already starts with {setting}."
+msgstr ""
+
+msgid "The computer couldn't go to sleep."
 msgstr ""
 
 msgid "The computer didn't restart. Save your work and restart it yourself."
@@ -4809,12 +4990,40 @@ msgid ""
 "starts, and the third start is back on this version."
 msgstr ""
 
+msgid ""
+"The maker's own power modes aren't offered. Power Saver, Balanced and "
+"Performance set the processor instead."
+msgstr ""
+
+#, python-brace-format
+msgid "The maker's power modes: {modes}."
+msgstr ""
+
 msgid "The media codecs start working after a restart."
 msgstr ""
 
 msgid ""
 "The menu that opens has Wi-Fi, Bluetooth, the sound volume, the screen "
 "brightness, the power mode, dark style and night light."
+msgstr ""
+
+msgid "The mic couldn't record."
+msgstr ""
+
+msgid "The mic didn't hear the test tone."
+msgstr ""
+
+msgid ""
+"The mic didn't hear the test tone. This AMD laptop isn't on Linux's list for "
+"its built-in mic yet."
+msgstr ""
+
+msgid "The mic heard the test tone from the speakers."
+msgstr ""
+
+msgid ""
+"The mic heard the test tone, but the speaker amplifier has no setup made for "
+"this model, so the speakers may sound quiet."
 msgstr ""
 
 msgid "The new entry was not created. The old one was left alone."
@@ -4837,6 +5046,9 @@ msgid "The new system's desktop layouts could not be found."
 msgstr ""
 
 msgid "The new system's settings database could not be found."
+msgstr ""
+
+msgid "The newer kind of built-in camera can't be tested here."
 msgstr ""
 
 msgid "The next network you join starts as a Public place."
@@ -4881,6 +5093,9 @@ msgid ""
 msgstr ""
 
 msgid "The printing service fails to start."
+msgstr ""
+
+msgid "The processor's power control works."
 msgstr ""
 
 msgid "The restart didn't start"
@@ -4931,7 +5146,25 @@ msgstr ""
 msgid "The settings repair test worked."
 msgstr ""
 
+msgid ""
+"The sound chip reports no speakers, so they may need a part Linux doesn't "
+"have yet."
+msgstr ""
+
 msgid "The sound chip's driver is blocked, so there's no sound."
+msgstr ""
+
+msgid ""
+"The speaker amplifier has no setup made for this model, so the speakers may "
+"sound quiet."
+msgstr ""
+
+msgid ""
+"The speaker amplifier's setup for this model isn't available (it was made "
+"for Windows), so the speakers won't work."
+msgstr ""
+
+msgid "The speakers and mic couldn't be tested."
 msgstr ""
 
 msgid ""
@@ -4994,9 +5227,16 @@ msgstr ""
 msgid "The test copy ({name}) is ready. It starts at your next restart."
 msgstr ""
 
+msgid "The test couldn't finish."
+msgstr ""
+
 msgid ""
 "The test marker is removed. The version without it starts at your next "
 "restart."
+msgstr ""
+
+#, python-brace-format
+msgid "The test starts in: {seconds}"
 msgstr ""
 
 #, python-brace-format
@@ -5019,6 +5259,12 @@ msgstr[1] ""
 msgid ""
 "The test worked. Your computer went back by itself to the version from "
 "{since}, and the test copy is removed."
+msgstr ""
+
+msgid "The tone couldn't play."
+msgstr ""
+
+msgid "The tone played. Did you hear it from the speakers?"
 msgstr ""
 
 msgid "The top bar. Changes after you log out and back in"
@@ -5178,6 +5424,9 @@ msgstr ""
 msgid ""
 "This computer can't open its BIOS settings from here. Press the BIOS key "
 "while it starts (often F2, F10, F12 or Delete)."
+msgstr ""
+
+msgid "This computer doesn't report whether it reached its low-power state."
 msgstr ""
 
 msgid ""
@@ -5449,6 +5698,9 @@ msgid "Turn off"
 msgstr ""
 
 msgid "Turn on"
+msgstr ""
+
+msgid "Turn on a Bluetooth device nearby, then run the test again."
 msgstr ""
 
 msgid "Turn on anyway"
@@ -5782,6 +6034,9 @@ msgstr ""
 msgid "Use Open a port with its number."
 msgstr ""
 
+msgid "Use Test sound and Test the mic below to check yourself."
+msgstr ""
+
 msgid "Use a network cable, or a USB Wi-Fi adapter that works with Linux."
 msgstr ""
 
@@ -5999,6 +6254,9 @@ msgid "White balance"
 msgstr ""
 
 msgid "Wi-Fi"
+msgstr ""
+
+msgid "Wi-Fi download"
 msgstr ""
 
 msgid "Wi-Fi driver blocked"
@@ -8390,4 +8648,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "The Updates and disk tab offers the same next step as Home"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB tests sound and sleep before you install"
 msgstr ""

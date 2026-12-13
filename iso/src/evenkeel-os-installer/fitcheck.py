@@ -184,14 +184,18 @@ def sound(devices):
             words(N_("USB or Bluetooth headphones may still work.")))
 
 
+def newer_camera(devices):
+    """Whether there's an Intel camera of the newer laptop kind (IPU), which plain camera programs can't use."""
+    return any(d["vendor"] == "0x8086" and kind(d, "0480") and (not d["driver"] or "ipu" in d["driver"])
+               for d in devices)
+
+
 def camera(devices):
     uvc = [v for v in glob.glob(f"{SYS}/class/video4linux/*")
            if os.path.basename(os.path.realpath(f"{v}/device/driver")) == "uvcvideo"]
     if uvc:
         return (GOOD, words(N_("Camera")), words(N_("Camera found.")), "")
-    ipu = [d for d in devices if d["vendor"] == "0x8086" and kind(d, "0480")
-           and (not d["driver"] or "ipu" in d["driver"])]
-    if ipu:
+    if newer_camera(devices):
         return (LIMITED, words(N_("Camera")), words(N_("A built-in camera of the newer laptop kind was found.")),
                 words(N_("It may not work yet. When it does, it works in Firefox and the Camera app, not every app.")))
     return (LIMITED, words(N_("Camera")), words(N_("No camera found.")), words(N_("A USB webcam works.")))
