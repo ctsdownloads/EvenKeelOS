@@ -1,0 +1,40 @@
+#!/usr/bin/bash
+# Root steps of the update test (run-update-test.sh), allowed for the test user in the test copy only.
+set -euo pipefail
+exec 2>&1   # errors go to the step's saved output, not the lost SSH error stream
+# The test's own release: updates come from this computer's image storage, so no registry is needed.
+RELEASE=localhost/evenkeel-os-update-test
+case "${1:-}" in
+  # The daily automatic update off, and System Update to the system part only (Flathub and Homebrew are left out).
+  test-setup)
+    systemctl disable --now uupd.timer
+    systemctl stop uupd.service
+    settings=/etc/uupd/config.json      # uupd reads this one first, else the package's own in /usr/lib
+    [ -e "$settings" ] || { mkdir -p /etc/uupd; cp /usr/lib/uupd/config.json "$settings"; }
+    jq '.modules.brew.disable = true | .modules.distrobox.disable = true | .modules.flatpak.disable = true' \
+      "$settings" > "$settings.new"
+    mv "$settings.new" "$settings" ;;
+  # This image under the release's name, then updates from it, as a computer follows its registry.
+  local-release)
+    bootc image copy-to-storage
+    podman tag localhost/bootc "$RELEASE"
+    bootc switch --transport containers-storage "$RELEASE" ;;
+  # The full codecs, chosen the way the setup window does.
+  full-codecs) exec /usr/libexec/evenkeel-os-codecs-setup full ;;
+  # A newer release: the current one plus one file, under the same name.
+  newer-release)
+    dir=$(mktemp -d)
+    trap 'rm -rf "$dir"' EXIT
+    printf 'FROM %s\nRUN echo newer > /usr/share/evenkeel-os-boot-test/newer\n' "$RELEASE" > "$dir/Containerfile"
+    podman build -q -t "$RELEASE" "$dir" ;;
+  # What System Update starts (it waits for the update to finish).
+  system-update) exec systemctl start uupd-manual.service ;;
+  # After a failed System Update: no retry in the background, as uupd-manual.service retries on failure.
+  stop-system-update) exec systemctl stop uupd-manual.service ;;
+  # The command uupd runs on a computer with added packages.
+  rpm-ostree-upgrade) exec rpm-ostree upgrade ;;
+  restart) exec systemctl reboot ;;
+  *) echo "Usage: evenkeel-os-update-step test-setup | local-release | full-codecs | newer-release | system-update |"
+     echo "       stop-system-update | rpm-ostree-upgrade | restart"
+     exit 2 ;;
+esac

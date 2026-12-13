@@ -202,6 +202,20 @@ jobs:
           path: ${{ runner.temp }}/boot-test-results/
           if-no-files-found: ignore
 
+      # The full codecs on, then System Update twice; nothing is published unless both updates work.
+      - name: Update test
+        id: update-test
+        timeout-minutes: 120
+        run: boot_test/run-update-test.sh
+
+      - name: Save the update test results
+        if: always() && steps.update-test.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: update-test
+          path: ${{ runner.temp }}/update-test-results/
+          if-no-files-found: ignore
+
       # Asked for on a branch only, so they never hold up a published build.
       - name: Rollback tests
         id: rollback-tests
