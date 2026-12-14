@@ -4002,9 +4002,6 @@ msgstr ""
 "Yazıcı sürücüleri gibi bazı bileşenler sisteme eklenir: Bir sonraki yeniden "
 "başlatmadan sonra kullanıma hazır olurlar."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Burada bir şey çalışmayacak. Kurmadan önce okuyun."
-
 msgid "Something stopped working after an update"
 msgstr "Bir güncellemeden sonra bir şey çalışmayı bıraktı"
 
@@ -9428,9 +9425,6 @@ msgstr "USB veya kulaklık mikrofonu çalışıyor."
 msgid "Authentication is required to test sleep"
 msgstr "Uykuyu denemek için kimlik doğrulaması gerekir"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Yeniden uyandı: {n}. uyanmadan sonra her şey deneniyor..."
-
 msgid "Battery charging"
 msgstr "Pil şarj oluyor"
 
@@ -9446,23 +9440,6 @@ msgstr "Bluetooth araması"
 
 msgid "Camera picture"
 msgstr "Kamera görüntüsü"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Kapağının veya gizlilik anahtarının açık olduğunu kontrol edin, sonra testi "
-"yeniden çalıştırın."
-
-msgid "Check the network has internet, then run the test again."
-msgstr ""
-"Ağın internete bağlı olduğunu kontrol edin, sonra testi yeniden çalıştırın."
-
-msgid "Checking power use..."
-msgstr "Güç kullanımı denetleniyor..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr ""
-"Sağ üstteki menüden Wi-Fi'ye bağlanın, sonra testi yeniden çalıştırın."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Wi-Fi'ye bağlandı, ancak küçük bir indirme çalışmadı."
@@ -9498,19 +9475,6 @@ msgstr "Uyumak yerine {seconds} saniye sonra kendiliğinden uyandı."
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Uykudan önce çalışıyordu, ama {n}. uyanmadan sonra çalışmadı."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Sonra hoparlörler, mikrofon, kamera, Wi-Fi ve Bluetooth denenir. Ardından "
-"bilgisayar 20 saniye boyunca 3 kez uyur ve kendiliğinden uyanır, her "
-"uyanmadan sonra her şey yeniden denenir. Test sırasında bir ses çalar. "
-"Uykudan 30 saniye sonra ekran hâlâ siyahsa, bu bilgisayar düzgün uyanmıyor "
-"demektir."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Yakında hiç Bluetooth aygıtı bulunamadı."
 
@@ -9520,20 +9484,11 @@ msgstr "Wi-Fi'ye bağlı değil, bu yüzden denenmedi."
 msgid "Processor power control"
 msgstr "İşlemci güç denetimi"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Kapsamlı testi çalıştır (10 uyku)"
-
 msgid "Second graphics chip"
 msgstr "İkinci grafik yongası"
 
-msgid "Skip the test"
-msgstr "Testi atla"
-
 msgid "Sleep"
 msgstr "Uyku"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Uyku {n} / {rounds}: ekran 20 saniye kararır..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Çalışan uyku ve uyanmalar: {times}."
@@ -9550,26 +9505,8 @@ msgstr "Şimdi 5 saniye konuşun. Sonra geri çalınır."
 msgid "Speakers and mic"
 msgstr "Hoparlörler ve mikrofon"
 
-msgid "Test finished."
-msgstr "Test bitti."
-
-msgid "Test skipped."
-msgstr "Test atlandı."
-
 msgid "Test sleep on this computer"
 msgstr "Bu bilgisayarda uykuyu dene"
-
-msgid "Test sound"
-msgstr "Sesi dene"
-
-msgid "Test the mic"
-msgstr "Mikrofonu dene"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Hoparlörler, mikrofon, kamera, Wi-Fi ve Bluetooth deneniyor..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Deneniyor. Kapağı kapatmayın ve güç düğmesine basmayın."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9606,9 +9543,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Üreticinin güç kipleri: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Mikrofon kayıt yapamadı."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Mikrofon deneme sesini duymadı."
@@ -9663,9 +9597,6 @@ msgstr "Hoparlörler ve mikrofon denenemedi."
 msgid "The test couldn't finish."
 msgstr "Test tamamlanamadı."
 
-msgid "The test starts in: {seconds}"
-msgstr "Test şu kadar sonra başlıyor: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Ses çalınamadı."
 
@@ -9674,15 +9605,6 @@ msgstr "Ses çalındı. Hoparlörlerden duydunuz mu?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Bu bilgisayar düşük güç durumuna ulaşıp ulaşmadığını bildirmiyor."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr ""
-"Yakındaki bir Bluetooth aygıtını açın, sonra testi yeniden çalıştırın."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Kendiniz denemek için aşağıdaki Sesi dene ve Mikrofonu dene düğmelerini "
-"kullanın."
 
 msgid "Wi-Fi download"
 msgstr "Wi-Fi indirmesi"
@@ -9702,3 +9624,191 @@ msgstr "Uyku sanal makinede test edilmez."
 
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr "Uyku test edilmedi, çünkü bu bilgisayarın saati onu uyandıramaz."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Bir parça henüz yanıt vermedi. 15 saniye sonra yeniden test edilecek."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Uyku {n}/{rounds} sonrasında uyandı."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Uyandı. Wi-Fi'nin yeniden bağlanması bekleniyor."
+
+msgid "Back to the list"
+msgstr "Listeye dön"
+
+msgid "Battery and charging"
+msgstr "Pil ve şarj"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Kapağın veya gizlilik anahtarının açık olduğundan emin olun, sonra “Testi "
+"çalıştır” düğmesine tıklayın."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"Ağın internete bağlı olduğundan emin olun, sonra “Testi çalıştır” düğmesine "
+"tıklayın."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Grafik, işlemci ve pil denetleniyor."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Kendiniz denetlemek için üstteki “Deneme sesi çal” ve “Mikrofonu kaydet ve "
+"çal” düğmelerine tıklayın."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"“Testi çalıştır” düğmesine tıklayın, sonra açılan pencerede Wi-Fi ağınıza "
+"tıklayın."
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Kabloyla bağlı. Hiç Wi-Fi ağı bulunamadı, bu yüzden Wi-Fi test edilmeyecek."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Kabloyla bağlı. Wi-Fi'yi de test etmek için aşağıdaki bir ağa tıklayın."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "{network} ile bağlantı kuruldu. Wi-Fi test edilecek."
+
+msgid "Could not connect to {network}."
+msgstr "{network} ile bağlantı kurulamadı."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"{network} ile bağlantı kurulamadı. Parolayı denetleyin, sonra ağa yeniden "
+"tıklayın."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "{network} ile bağlantı kurulamadı. Yeniden denemek için ağa tıklayın."
+
+msgid "Disk and memory"
+msgstr "Disk ve bellek"
+
+msgid "Look for networks again"
+msgstr "Ağları yeniden ara"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Wi-Fi ağları aranıyor..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"İş veya okul hesabıyla oturum açmayı gerektirir. Ağa, ekranın sağ üstündeki "
+"menüden katılın."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Bağlı değil ve hiç Wi-Fi ağı bulunamadı, bu yüzden Wi-Fi test edilmeyecek."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Bağlı değil. Wi-Fi'nin de test edilebilmesi için aşağıdaki Wi-Fi ağınıza "
+"tıklayın."
+
+msgid "Other"
+msgstr "Diğer"
+
+msgid "Play a test sound"
+msgstr "Deneme sesi çal"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Bir ses çalınıyor. Mikrofon dinliyor."
+
+msgid "Processor"
+msgstr "İşlemci"
+
+msgid "Record and play back the microphone"
+msgstr "Mikrofonu kaydet ve çal"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Uzun testi çalıştır (10 uyku)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Ses ve uyku testi çalıştırılsın mı?"
+
+msgid "Run the test"
+msgstr "Testi çalıştır"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Uyku {n}/{rounds}. Ekran yaklaşık 20 saniye kapanır."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Burada bir şey çalışmayacak: {parts}. Kurmadan önce okuyun."
+
+msgid "Speakers and microphone"
+msgstr "Hoparlörler ve mikrofon"
+
+msgid "Start-up"
+msgstr "Önyükleme"
+
+msgid "Starting the test."
+msgstr "Test başlıyor."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Adım 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Adım 2: Neler olacak"
+
+msgid "Test finished. The results are below."
+msgstr "Test bitti. Sonuçlar aşağıda."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Kamera, Wi-Fi ve Bluetooth test ediliyor."
+
+msgid "The microphone couldn't record."
+msgstr "Mikrofon kayıt yapamadı."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Bu bilgisayar {network} ağına bağlı. “İleri” düğmesine tıklayın."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Bu yaklaşık 1 dakika sürer. Mikrofon dinlerken bir ses bir kez çalınır."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Bu yaklaşık {minutes} dakika sürer. Mikrofon dinlerken bir ses en az {tones}"
+" kez çalınır. Ekran yaklaşık 20 saniye boyunca {sleeps} kez kapanır ve "
+"kendiliğinden yeniden açılır. Test sırasında kapağı kapatmayın, hiçbir tuşa "
+"basmayın. Ekran 30 saniyeden uzun süre siyah kalırsa, bu bilgisayar "
+"kendiliğinden düzgün uyanmıyor demektir: uyandırmak için güç düğmesine "
+"basın."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Yakındaki bir Bluetooth cihazını açın, sonra “Testi çalıştır” düğmesine "
+"tıklayın."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "{network} için parolayı yazın, sonra “Bağlan” düğmesine tıklayın."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: {network} ile bağlantı kuruldu."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Canlı USB, testinden önce sorar; önce Wi-Fi ile başlar"

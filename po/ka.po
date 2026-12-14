@@ -3991,9 +3991,6 @@ msgstr ""
 "ზოგიერთი, მაგალითად პრინტერის დრაივერები, სისტემას ემატება: ისინი მომდევნო "
 "გადატვირთვის შემდეგ იქნება მზად."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "აქ რაღაც არ იმუშავებს. დაყენებამდე წაიკითხეთ."
-
 msgid "Something stopped working after an update"
 msgstr "განახლების შემდეგ რაღაცამ მუშაობა შეწყვიტა"
 
@@ -9371,9 +9368,6 @@ msgstr "USB მიკროფონი ან ყურსასმენის
 msgid "Authentication is required to test sleep"
 msgstr "ძილის დასატესტად საჭიროა ავტორიზაცია"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "ისევ გაღვიძებულია: გაღვიძების {n} შემდეგ ყველაფერი ტესტირდება..."
-
 msgid "Battery charging"
 msgstr "ბატარეა იტენება"
 
@@ -9388,21 +9382,6 @@ msgstr "Bluetooth-ის ძებნა"
 
 msgid "Camera picture"
 msgstr "კამერის გამოსახულება"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"დარწმუნდით, რომ მისი საფარი ან კონფიდენციალურობის გადამრთველი ღიაა და ტესტი "
-"ხელახლა გაუშვით."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "დარწმუნდით, რომ ქსელს ინტერნეტი აქვს და ტესტი ხელახლა გაუშვით."
-
-msgid "Checking power use..."
-msgstr "ენერგიის მოხმარება მოწმდება..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "დაუკავშირდით Wi-Fi-ს ზედა მარჯვენა მენიუდან და ტესტი ხელახლა გაუშვით."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Wi-Fi-თან დაკავშირებულია, მაგრამ პატარა ჩამოტვირთვა არ გამოვიდა."
@@ -9440,18 +9419,6 @@ msgstr "დაძინების ნაცვლად {seconds} წამი
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "ძილამდე მუშაობდა, მაგრამ გაღვიძების {n} შემდეგ აღარ მუშაობს."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"შემდეგ მოწმდება დინამიკები, მიკროფონი, კამერა, Wi-Fi და Bluetooth. ამის "
-"შემდეგ კომპიუტერი 3-ჯერ იძინებს 20 წამით და თავისით იღვიძებს, და ყოველი "
-"გაღვიძების შემდეგ ყველაფერი ისევ მოწმდება. ტესტის დროს ისმის ტონი. თუ "
-"ძილიდან 30 წამის შემდეგაც ეკრანი შავია, ეს კომპიუტერი სწორად არ იღვიძებს."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "ახლოს Bluetooth მოწყობილობა ვერ მოიძებნა."
 
@@ -9461,20 +9428,11 @@ msgstr "Wi-Fi-თან დაკავშირებული არ არი
 msgid "Processor power control"
 msgstr "პროცესორის ენერგიის მართვა"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "სრული ტესტის გაშვება (10 ძილი)"
-
 msgid "Second graphics chip"
 msgstr "მეორე გრაფიკული ჩიპი"
 
-msgid "Skip the test"
-msgstr "ტესტის გამოტოვება"
-
 msgid "Sleep"
 msgstr "ძილი"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "ძილი {n} {rounds}-დან: ეკრანი 20 წამით ბნელდება..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "წარმატებული ძილები და გაღვიძებები: {times}."
@@ -9491,26 +9449,8 @@ msgstr "ახლა ისაუბრეთ 5 წამის განმა�
 msgid "Speakers and mic"
 msgstr "დინამიკები და მიკროფონი"
 
-msgid "Test finished."
-msgstr "ტესტი დასრულდა."
-
-msgid "Test skipped."
-msgstr "ტესტი გამოტოვებულია."
-
 msgid "Test sleep on this computer"
 msgstr "ძილის დატესტვა ამ კომპიუტერზე"
-
-msgid "Test sound"
-msgstr "ხმის დატესტვა"
-
-msgid "Test the mic"
-msgstr "მიკროფონის დატესტვა"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "მოწმდება დინამიკები, მიკროფონი, კამერა, Wi-Fi და Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "მიმდინარეობს ტესტი. ეკრანს ნუ დახურავთ და ჩართვის ღილაკს ნუ დააჭერთ."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9547,9 +9487,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "მწარმოებლის კვების რეჟიმები: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "მიკროფონმა ჩაწერა ვერ შეძლო."
 
 msgid "The mic didn't hear the test tone."
 msgstr "მიკროფონმა ტესტის ტონი ვერ გაიგონა."
@@ -9604,9 +9541,6 @@ msgstr "დინამიკებისა და მიკროფონი�
 msgid "The test couldn't finish."
 msgstr "ტესტის დასრულება ვერ მოხერხდა."
 
-msgid "The test starts in: {seconds}"
-msgstr "ტესტი დაიწყება: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "ტონის დაკვრა ვერ მოხერხდა."
 
@@ -9617,14 +9551,6 @@ msgid "This computer doesn't report whether it reached its low-power state."
 msgstr ""
 "ეს კომპიუტერი არ იუწყება, მიაღწია თუ არა დაბალი ენერგომოხმარების "
 "მდგომარეობას."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "ახლოს ჩართეთ Bluetooth მოწყობილობა და ტესტი ხელახლა გაუშვით."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"თავად შესამოწმებლად ქვემოთ გამოიყენეთ ღილაკები ხმის დატესტვა და მიკროფონის "
-"დატესტვა."
 
 msgid "Wi-Fi download"
 msgstr "Wi-Fi ჩამოტვირთვა"
@@ -9645,3 +9571,195 @@ msgstr "ძილი ვირტუალურ მანქანაში ა
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "ძილი არ შემოწმებულა, რადგან ამ კომპიუტერის საათს მისი გაღვიძება არ შეუძლია."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "ერთი ნაწილი ჯერ არ დაბრუნებულა. ტესტი 15 წამში კვლავ გაეშვება."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "გაღვიძებულია ძილის {n}/{rounds} შემდეგ."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "გაღვიძებულია. ველოდებით Wi-Fi-ის ხელახლა დაკავშირებას."
+
+msgid "Back to the list"
+msgstr "სიაში დაბრუნება"
+
+msgid "Battery and charging"
+msgstr "ბატარეა და დატენვა"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"შეამოწმეთ, ღიაა თუ არა მისი ხუფი ან კონფიდენციალურობის გადამრთველი, შემდეგ "
+"დააწკაპუნეთ ღილაკზე „ტესტის დაწყება“."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"შეამოწმეთ, აქვს თუ არა ქსელს ინტერნეტი, შემდეგ დააწკაპუნეთ ღილაკზე „ტესტის "
+"დაწყება“."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "მოწმდება გრაფიკა, პროცესორი და ბატარეა."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"შესამოწმებლად დააწკაპუნეთ ზემოთ ღილაკებზე „სატესტო ხმის დაკვრა“ და "
+"„მიკროფონის ჩაწერა და დაკვრა“."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"დააწკაპუნეთ ღილაკზე „ტესტის დაწყება“, შემდეგ გახსნილ ფანჯარაში დააწკაპუნეთ "
+"თქვენს Wi-Fi ქსელზე."
+
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"დაკავშირებულია კაბელით. Wi-Fi ქსელები ვერ მოიძებნა, ამიტომ Wi-Fi არ "
+"ტესტირდება."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"დაკავშირებულია კაბელით. Wi-Fi-ის დასატესტადაც დააწკაპუნეთ ქსელზე ქვემოთ."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "დაკავშირებულია {network}-თან. Wi-Fi ტესტირდება."
+
+msgid "Could not connect to {network}."
+msgstr "{network}-თან დაკავშირება ვერ მოხერხდა."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"{network}-თან დაკავშირება ვერ მოხერხდა. შეამოწმეთ პაროლი, შემდეგ ისევ "
+"დააწკაპუნეთ მასზე."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"{network}-თან დაკავშირება ვერ მოხერხდა. ხელახლა საცდელად დააწკაპუნეთ მასზე."
+
+msgid "Disk and memory"
+msgstr "დისკი და მეხსიერება"
+
+msgid "Look for networks again"
+msgstr "ქსელების ხელახლა ძებნა"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "ვეძებთ Wi-Fi ქსელებს..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"საჭიროა სამსახურის ან სკოლის ანგარიშით შესვლა. შეუერთდით ეკრანის ზედა "
+"მარჯვენა მხარეს მდებარე მენიუდან."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"დაკავშირებული არ არის და Wi-Fi ქსელები ვერ მოიძებნა, ამიტომ Wi-Fi არ "
+"ტესტირდება."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"დაკავშირებული არ არის. დააწკაპუნეთ თქვენს Wi-Fi ქსელზე ქვემოთ, რომ Wi-Fi-იც "
+"დაიტესტოს."
+
+msgid "Other"
+msgstr "სხვა"
+
+msgid "Play a test sound"
+msgstr "სატესტო ხმის დაკვრა"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "ტონი უკრავს. მიკროფონი უსმენს."
+
+msgid "Processor"
+msgstr "პროცესორი"
+
+msgid "Record and play back the microphone"
+msgstr "მიკროფონის ჩაწერა და დაკვრა"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "გრძელი ტესტის დაწყება (10 ძილი)"
+
+msgid "Run the sound and sleep test?"
+msgstr "დაიწყოს ხმისა და ძილის ტესტი?"
+
+msgid "Run the test"
+msgstr "ტესტის დაწყება"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "ძილი {n}/{rounds}. ეკრანი დაახლოებით 20 წამით ითიშება."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "აქ რაღაც არ იმუშავებს: {parts}. წაიკითხეთ ეს ინსტალაციამდე."
+
+msgid "Speakers and microphone"
+msgstr "დინამიკები და მიკროფონი"
+
+msgid "Start-up"
+msgstr "გაშვება"
+
+msgid "Starting the test."
+msgstr "ტესტი იწყება."
+
+msgid "Step 1: Wi-Fi"
+msgstr "ნაბიჯი 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "ნაბიჯი 2: რა ხდება"
+
+msgid "Test finished. The results are below."
+msgstr "ტესტი დასრულდა. შედეგები ქვემოთაა."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "მოწმდება კამერა, Wi-Fi და Bluetooth."
+
+msgid "The microphone couldn't record."
+msgstr "მიკროფონმა ჩაწერა ვერ შეძლო."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr ""
+"ეს კომპიუტერი დაკავშირებულია {network}-თან. დააწკაპუნეთ ღილაკზე „შემდეგი“."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"ამას დაახლოებით 1 წუთი სჭირდება. ტონი ერთხელ უკრავს, სანამ მიკროფონი უსმენს."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"ამას დაახლოებით {minutes} წუთი სჭირდება. ტონი {tones}-ჯერ ან მეტჯერ უკრავს, "
+"სანამ მიკროფონი უსმენს. ეკრანი {sleeps}-ჯერ ითიშება დაახლოებით 20 წამით და "
+"თავისით ისევ ინთება. ტესტის დროს ნუ დახურავთ სახურავს და ნუ დააჭერთ არცერთ "
+"კლავიშს. თუ ეკრანი 30 წამზე მეტხანს შავი რჩება, ეს კომპიუტერი თავისით სწორად"
+" არ იღვიძებს: გასაღვიძებლად დააჭირეთ ჩართვის ღილაკს."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"ჩართეთ ახლომდებარე Bluetooth მოწყობილობა, შემდეგ დააწკაპუნეთ ღილაკზე „ტესტის"
+" დაწყება“."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr ""
+"აკრიფეთ {network}-ის პაროლი, შემდეგ დააწკაპუნეთ ღილაკზე „დაკავშირება“."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: დაკავშირებულია {network}-თან."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "ცოცხალი USB ტესტამდე კითხულობს, Wi-Fi-დან იწყებს"

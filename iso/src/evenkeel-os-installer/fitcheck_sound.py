@@ -150,7 +150,8 @@ def sound_test(devices, log, laptop):
                                                               "amplifier has no setup made for this model, so the "
                                                               "speakers may sound quiet.")), "")
         return (fitcheck.GOOD, part, fitcheck.words(N_("The mic heard the test tone from the speakers.")), "")
-    yourself = fitcheck.words(N_("Use Test sound and Test the mic below to check yourself."))
+    yourself = fitcheck.words(N_("Click Play a test sound and Record and play back the microphone at the top to "
+                                 "check yourself."))
     if laptop and not problems and no_speakers(log):
         problems.append((fitcheck.LIMITED, N_("The sound chip reports no speakers, so they may need a part Linux "
                                               "doesn't have yet.")))

@@ -420,7 +420,10 @@ as well (see [Reviews](#reviews)).
 
 The tool versions are listed in `.github/code-checks/requirements.in` and
 locked with checksums in `requirements.txt` next to it; Dependabot proposes
-updates. To change a version by hand, edit the `.in` file, then run
+updates, one pull request per tool each week. They only change these version
+files. Two of them often change the same lines, so merge one and Dependabot
+updates the other by itself, or put both in one pull request of your own and
+close Dependabot's. To change a version by hand, edit the `.in` file, then run
 `pip install uv` and the command at the top of `requirements.txt`. The
 JavaScript tools are in `.github/code-checks/package.json`, locked with
 checksums in `package-lock.json`; to change one, edit `package.json` and run

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-13 22:55+0000\n"
+"POT-Creation-Date: 2026-12-14 03:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -231,6 +231,9 @@ msgstr ""
 msgid ""
 "A note at the next login says so and names what broke, and automatic updates "
 "pause for 3 days."
+msgstr ""
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
 msgstr ""
 
 msgid ""
@@ -715,7 +718,10 @@ msgid "Automatic updates, undoing an update and firmware"
 msgstr ""
 
 #, python-brace-format
-msgid "Awake again: testing everything after wake-up {n}..."
+msgid "Awake after sleep {n} of {rounds}."
+msgstr ""
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
 msgstr ""
 
 msgid ""
@@ -733,6 +739,9 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+msgid "Back to the list"
+msgstr ""
+
 msgid "Back to the original"
 msgstr ""
 
@@ -740,6 +749,9 @@ msgid "Background: click a picture. To use your own photo, click Add Picture."
 msgstr ""
 
 msgid "Basic graphics only"
+msgstr ""
+
+msgid "Battery and charging"
 msgstr ""
 
 msgid "Battery charging"
@@ -906,7 +918,7 @@ msgid "Check that automatic rollback works"
 msgstr ""
 
 msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
+"Check that its cover or privacy switch is open, then click Run the test."
 msgstr ""
 
 msgid ""
@@ -920,7 +932,7 @@ msgstr ""
 msgid "Check the boxes"
 msgstr ""
 
-msgid "Check the network has internet, then run the test again."
+msgid "Check the network has internet, then click Run the test."
 msgstr ""
 
 msgid "Checked against its own docs"
@@ -929,10 +941,10 @@ msgstr ""
 msgid "Checking for firmware updates."
 msgstr ""
 
-msgid "Checking power use..."
+msgid "Checking sharing…"
 msgstr ""
 
-msgid "Checking sharing…"
+msgid "Checking the graphics, processor and battery."
 msgstr ""
 
 msgid "Checking the network…"
@@ -1032,8 +1044,17 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+
+msgid ""
 "Click Restart to start EvenKeelOS. Click Save the log to put the details of "
 "this install on a second USB stick."
+msgstr ""
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
 msgstr ""
 
 msgid ""
@@ -1168,10 +1189,17 @@ msgstr ""
 msgid "Connect a Bluetooth device"
 msgstr ""
 
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
+msgid "Connect to a network to see it here."
 msgstr ""
 
-msgid "Connect to a network to see it here."
+msgid "Connected"
+msgstr ""
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
 msgstr ""
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
@@ -1179,6 +1207,10 @@ msgstr ""
 
 #, python-brace-format
 msgid "Connected to {network}."
+msgstr ""
+
+#, python-brace-format
+msgid "Connected to {network}. Wi-Fi will be tested."
 msgstr ""
 
 #, python-brace-format
@@ -1227,6 +1259,10 @@ msgid ""
 msgstr ""
 
 #, python-brace-format
+msgid "Could not connect to {network}."
+msgstr ""
+
+#, python-brace-format
 msgid "Could not connect to {network}. Check the password."
 msgstr ""
 
@@ -1245,6 +1281,14 @@ msgid ""
 msgstr ""
 
 msgid "Couldn't check for firmware updates. Try again later."
+msgstr ""
+
+#, python-brace-format
+msgid "Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+
+#, python-brace-format
+msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
 
 msgid "Couldn't read the system's state."
@@ -1363,6 +1407,9 @@ msgid "Didn't help? Turn it off, click Apply, and restart when it says Done."
 msgstr ""
 
 msgid "Disk"
+msgstr ""
+
+msgid "Disk and memory"
 msgstr ""
 
 msgid "Disk and startup"
@@ -2608,6 +2655,12 @@ msgctxt "Wheelhouse tab"
 msgid "Look and feel"
 msgstr ""
 
+msgid "Look for networks again"
+msgstr ""
+
+msgid "Looking for Wi-Fi networks..."
+msgstr ""
+
 msgid "Looking up website names (DNS)"
 msgstr ""
 
@@ -2691,6 +2744,11 @@ msgstr ""
 msgid "Name, so you know what it's for"
 msgstr ""
 
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+
 msgid "Network"
 msgstr ""
 
@@ -2745,14 +2803,6 @@ msgid "New to EvenKeelOS? opens at login, with the Windows-style desktop"
 msgstr ""
 
 msgid "Next"
-msgstr ""
-
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test. "
-"If the screen is still black 30 seconds after a sleep, this computer doesn't "
-"wake up properly."
 msgstr ""
 
 msgid "Night light"
@@ -2885,7 +2935,15 @@ msgstr ""
 msgid "Not connected to Wi-Fi, so it wasn't tested."
 msgstr ""
 
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+
 msgid "Not connected."
+msgstr ""
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
 msgstr ""
 
 msgid "Not encrypted"
@@ -3296,6 +3354,9 @@ msgid ""
 "Or {button}: adds a second copy. {note} You would have two of the same app."
 msgstr ""
 
+msgid "Other"
+msgstr ""
+
 #, python-brace-format
 msgid "Other ({zone})"
 msgstr ""
@@ -3470,6 +3531,12 @@ msgstr ""
 msgid "Place"
 msgstr ""
 
+msgid "Play a test sound"
+msgstr ""
+
+msgid "Playing a tone. The microphone is listening."
+msgstr ""
+
 msgid ""
 "Plug in a USB stick, then click it to save the log on it. Click Refresh if "
 "it isn't listed, or Back."
@@ -3542,6 +3609,9 @@ msgid "Printing service off"
 msgstr ""
 
 msgid "Problem"
+msgstr ""
+
+msgid "Processor"
 msgstr ""
 
 msgid "Processor power control"
@@ -3655,6 +3725,9 @@ msgstr ""
 msgid ""
 "Recommended: Update. Keep the computer plugged in. Some updates finish while "
 "the computer restarts."
+msgstr ""
+
+msgid "Record and play back the microphone"
 msgstr ""
 
 msgid "Refresh"
@@ -3877,7 +3950,13 @@ msgstr ""
 msgid "Root password"
 msgstr ""
 
-msgid "Run the thorough test (10 sleeps)"
+msgid "Run the long test (10 sleeps)"
+msgstr ""
+
+msgid "Run the sound and sleep test?"
+msgstr ""
+
+msgid "Run the test"
 msgstr ""
 
 msgid "Run with sudo."
@@ -4200,9 +4279,6 @@ msgstr ""
 msgid "Skip the disk password at startup. Uses the computer's security chip."
 msgstr ""
 
-msgid "Skip the test"
-msgstr ""
-
 msgid "Sleep"
 msgstr ""
 
@@ -4213,7 +4289,7 @@ msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 
 #, python-brace-format
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
 msgstr ""
 
 #, python-brace-format
@@ -4294,7 +4370,8 @@ msgid ""
 "next restart."
 msgstr ""
 
-msgid "Something here won't work. Read it before installing."
+#, python-brace-format
+msgid "Something here won't work: {parts}. Read it before installing."
 msgstr ""
 
 msgid "Something stopped working after an update"
@@ -4345,6 +4422,9 @@ msgstr ""
 msgid "Speakers and mic"
 msgstr ""
 
+msgid "Speakers and microphone"
+msgstr ""
+
 msgid "Standard"
 msgstr ""
 
@@ -4383,6 +4463,9 @@ msgstr ""
 msgid "Start the test"
 msgstr ""
 
+msgid "Start-up"
+msgstr ""
+
 msgid "Started in UEFI mode."
 msgstr ""
 
@@ -4404,6 +4487,9 @@ msgstr ""
 msgid "Starting the computer"
 msgstr ""
 
+msgid "Starting the test."
+msgstr ""
+
 msgid "Starts at login"
 msgstr ""
 
@@ -4414,6 +4500,12 @@ msgid "Startup partition nearly full"
 msgstr ""
 
 msgid "Status"
+msgstr ""
+
+msgid "Step 1: Wi-Fi"
+msgstr ""
+
+msgid "Step 2: What happens"
 msgstr ""
 
 #, python-brace-format
@@ -4539,19 +4631,10 @@ msgstr ""
 msgid "Test automatic rollback"
 msgstr ""
 
-msgid "Test finished."
-msgstr ""
-
-msgid "Test skipped."
+msgid "Test finished. The results are below."
 msgstr ""
 
 msgid "Test sleep on this computer"
-msgstr ""
-
-msgid "Test sound"
-msgstr ""
-
-msgid "Test the mic"
 msgstr ""
 
 msgid "Test warning messages"
@@ -4560,10 +4643,7 @@ msgstr ""
 msgid "Test: real readings from this computer. Nothing was changed."
 msgstr ""
 
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr ""
-
-msgid "Testing. Don't close the lid or press the power button."
+msgid "Testing the camera, Wi-Fi and Bluetooth."
 msgstr ""
 
 msgid "Text size"
@@ -5007,9 +5087,6 @@ msgid ""
 "brightness, the power mode, dark style and night light."
 msgstr ""
 
-msgid "The mic couldn't record."
-msgstr ""
-
 msgid "The mic didn't hear the test tone."
 msgstr ""
 
@@ -5024,6 +5101,9 @@ msgstr ""
 msgid ""
 "The mic heard the test tone, but the speaker amplifier has no setup made for "
 "this model, so the speakers may sound quiet."
+msgstr ""
+
+msgid "The microphone couldn't record."
 msgstr ""
 
 msgid "The new entry was not created. The old one was left alone."
@@ -5236,10 +5316,6 @@ msgid ""
 msgstr ""
 
 #, python-brace-format
-msgid "The test starts in: {seconds}"
-msgstr ""
-
-#, python-brace-format
 msgid ""
 "The test worked. At the next start your computer found important settings "
 "missing, put back {n} setting from the copy it saved {saved}, and restarted "
@@ -5435,6 +5511,10 @@ msgid ""
 msgstr ""
 
 #, python-brace-format
+msgid "This computer is connected to {network}. Click Next."
+msgstr ""
+
+#, python-brace-format
 msgid ""
 "This computer is running a test copy ({name}) as its normal version, so a "
 "new test can't start from it.\n"
@@ -5551,6 +5631,20 @@ msgid "This system's EFI partition: %s (disk %s, partition %s)"
 msgstr ""
 
 msgid "This takes a while."
+msgstr ""
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while "
+"the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
 msgstr ""
 
 #, python-brace-format
@@ -5700,7 +5794,7 @@ msgstr ""
 msgid "Turn on"
 msgstr ""
 
-msgid "Turn on a Bluetooth device nearby, then run the test again."
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 
 msgid "Turn on anyway"
@@ -5762,6 +5856,10 @@ msgid "Type the disk password (the one you type when the computer starts):"
 msgstr ""
 
 msgid "Type the disk password twice."
+msgstr ""
+
+#, python-brace-format
+msgid "Type the password for {network}, then click Connect."
 msgstr ""
 
 #, python-brace-format
@@ -6034,9 +6132,6 @@ msgstr ""
 msgid "Use Open a port with its number."
 msgstr ""
 
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-
 msgid "Use a network cable, or a USB Wi-Fi adapter that works with Linux."
 msgstr ""
 
@@ -6272,6 +6367,10 @@ msgid "Wi-Fi, how safe each network is, and Bluetooth"
 msgstr ""
 
 msgid "Wi-Fi, sound, brightness and power"
+msgstr ""
+
+#, python-brace-format
+msgid "Wi-Fi: connected to {network}."
 msgstr ""
 
 #. Translators: Webcam Control, in the browser. End of the Zoom slider: zoomed out.
@@ -8652,4 +8751,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB tests sound and sleep before you install"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr ""

@@ -3956,9 +3956,6 @@ msgstr ""
 "ខ្លះ ដូចជាដ្រាយវឺម៉ាស៊ីនបោះពុម្ព ត្រូវបានបន្ថែមទៅក្នុងប្រព័ន្ធ៖ "
 "វារួចរាល់បន្ទាប់ពីការចាប់ផ្ដើមឡើងវិញលើកក្រោយ។"
 
-msgid "Something here won't work. Read it before installing."
-msgstr "មានអ្វីមួយនៅទីនេះនឹងមិនដំណើរការទេ។ សូមអានវា មុនពេលដំឡើង។"
-
 msgid "Something stopped working after an update"
 msgstr "មានអ្វីមួយឈប់ដំណើរការបន្ទាប់ពីការធ្វើបច្ចុប្បន្នភាព"
 
@@ -9301,9 +9298,6 @@ msgstr "មីក្រូហ្វូន USB ឬកាស្ក៍ដំណើ�
 msgid "Authentication is required to test sleep"
 msgstr "ត្រូវការការផ្ទៀងផ្ទាត់ដើម្បីសាកល្បងការដេក"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "ភ្ញាក់ឡើងវិញ៖ កំពុងសាកល្បងអ្វីៗទាំងអស់បន្ទាប់ពីភ្ញាក់ឡើងលើកទី {n}..."
-
 msgid "Battery charging"
 msgstr "កំពុងសាកថ្ម"
 
@@ -9318,22 +9312,6 @@ msgstr "ការស្វែងរក Bluetooth"
 
 msgid "Camera picture"
 msgstr "រូបភាពកាមេរ៉ា"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"សូមពិនិត្យថាគម្រប ឬកុងតាក់ឯកជនភាពរបស់វាបើកហើយ "
-"បន្ទាប់មកដំណើរការការសាកល្បងម្ដងទៀត។"
-
-msgid "Check the network has internet, then run the test again."
-msgstr "សូមពិនិត្យថាបណ្ដាញមានអ៊ីនធឺណិត បន្ទាប់មកដំណើរការការសាកល្បងម្ដងទៀត។"
-
-msgid "Checking power use..."
-msgstr "កំពុងពិនិត្យការប្រើថាមពល..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr ""
-"ភ្ជាប់ទៅ Wi-Fi ក្នុងម៉ឺនុយខាងលើស្ដាំ បន្ទាប់មកដំណើរការការសាកល្បងម្ដងទៀត។"
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "បានភ្ជាប់ Wi-Fi ប៉ុន្តែការទាញយកតូចមួយមិនដំណើរការទេ។"
@@ -9369,20 +9347,6 @@ msgstr "វាភ្ញាក់ដោយខ្លួនឯងបន្ទាប
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "វាដំណើរការមុនពេលដេក ប៉ុន្តែមិនដំណើរការបន្ទាប់ពីភ្ញាក់លើកទី {n}។"
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"បន្ទាប់មក ឧបករណ៍បំពង់សំឡេង មីក្រូហ្វូន កាមេរ៉ា Wi-Fi និង Bluetooth "
-"នឹងត្រូវសាកល្បង។ បន្ទាប់មក កុំព្យូទ័រដេក ៣ ដង រយៈពេល ២០ វិនាទី "
-"ហើយភ្ញាក់ដោយខ្លួនឯង "
-"ហើយអ្វីៗទាំងអស់ត្រូវបានសាកល្បងម្ដងទៀតបន្ទាប់ពីការភ្ញាក់នីមួយៗ។ "
-"សំឡេងមួយនឹងលាន់ឡើងអំឡុងពេលសាកល្បង។ ប្រសិនបើអេក្រង់នៅតែងងឹត ៣០ "
-"វិនាទីបន្ទាប់ពីដេក កុំព្យូទ័រនេះមិនភ្ញាក់ត្រឹមត្រូវទេ។"
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "រកមិនឃើញឧបករណ៍ Bluetooth ជិតៗទេ។"
 
@@ -9392,20 +9356,11 @@ msgstr "មិនបានភ្ជាប់ Wi-Fi ដូច្នេះមិ�
 msgid "Processor power control"
 msgstr "ការគ្រប់គ្រងថាមពលរបស់ប្រព័ន្ធដំណើរការ"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "ដំណើរការការសាកល្បងពេញលេញ (ដេក ១០ ដង)"
-
 msgid "Second graphics chip"
 msgstr "បន្ទះក្រាហ្វិកទីពីរ"
 
-msgid "Skip the test"
-msgstr "រំលងការសាកល្បង"
-
 msgid "Sleep"
 msgstr "ដេក"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "ដេកលើកទី {n} នៃ {rounds}៖ អេក្រង់ងងឹតរយៈពេល ២០ វិនាទី..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "ការដេក និងការភ្ញាក់ដែលដំណើរការ៖ {times}។"
@@ -9422,27 +9377,8 @@ msgstr "និយាយឥឡូវនេះរយៈពេល ៥ វិនា�
 msgid "Speakers and mic"
 msgstr "ឧបករណ៍បំពង់សំឡេង និងមីក្រូហ្វូន"
 
-msgid "Test finished."
-msgstr "ការសាកល្បងបានបញ្ចប់។"
-
-msgid "Test skipped."
-msgstr "បានរំលងការសាកល្បង។"
-
 msgid "Test sleep on this computer"
 msgstr "សាកល្បងការដេកនៅលើកុំព្យូទ័រនេះ"
-
-msgid "Test sound"
-msgstr "សាកល្បងសំឡេង"
-
-msgid "Test the mic"
-msgstr "សាកល្បងមីក្រូហ្វូន"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr ""
-"កំពុងសាកល្បងឧបករណ៍បំពង់សំឡេង មីក្រូហ្វូន កាមេរ៉ា Wi-Fi និង Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "កំពុងសាកល្បង។ កុំបិទគម្រប ឬចុចប៊ូតុងថាមពល។"
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9479,9 +9415,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "របៀបថាមពលរបស់ក្រុមហ៊ុនផលិត៖ {modes}។"
-
-msgid "The mic couldn't record."
-msgstr "មីក្រូហ្វូនមិនអាចថតសំឡេងបានទេ។"
 
 msgid "The mic didn't hear the test tone."
 msgstr "មីក្រូហ្វូនមិនបានឮសំឡេងសាកល្បងទេ។"
@@ -9537,9 +9470,6 @@ msgstr "មិនអាចសាកល្បងឧបករណ៍បំពង់
 msgid "The test couldn't finish."
 msgstr "ការសាកល្បងមិនអាចបញ្ចប់បានទេ។"
 
-msgid "The test starts in: {seconds}"
-msgstr "ការសាកល្បងចាប់ផ្ដើមក្នុងរយៈពេល៖ {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "មិនអាចចាក់សំឡេងបានទេ។"
 
@@ -9548,13 +9478,6 @@ msgstr "បានចាក់សំឡេង។ តើអ្នកឮវាព�
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "កុំព្យូទ័រនេះមិនរាយការណ៍ថាតើវាបានទៅដល់ស្ថានភាពថាមពលទាបឬអត់ទេ។"
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "បើកឧបករណ៍ Bluetooth ជិតៗ បន្ទាប់មកដំណើរការការសាកល្បងម្ដងទៀត។"
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"ប្រើ សាកល្បងសំឡេង និង សាកល្បងមីក្រូហ្វូន ខាងក្រោមដើម្បីពិនិត្យដោយខ្លួនឯង។"
 
 msgid "Wi-Fi download"
 msgstr "ការទាញយកតាម Wi-Fi"
@@ -9576,3 +9499,187 @@ msgstr "ការដេកមិនត្រូវបានសាកល្បង
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "ការដេកមិនត្រូវបានសាកល្បងទេ ពីព្រោះនាឡិការបស់កុំព្យូទ័រនេះមិនអាចដាស់វាបានទេ។"
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr ""
+"ផ្នែកមួយមិនទាន់ឆ្លើយតបនៅឡើយទេ។ នឹងសាកល្បងម្ដងទៀតក្នុងរយៈពេល 15 វិនាទី។"
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "ភ្ញាក់ឡើងបន្ទាប់ពីដេកលើកទី {n} ក្នុងចំណោម {rounds}។"
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "ភ្ញាក់ហើយ។ កំពុងរង់ចាំ Wi-Fi ភ្ជាប់ឡើងវិញ។"
+
+msgid "Back to the list"
+msgstr "ត្រឡប់ទៅបញ្ជីវិញ"
+
+msgid "Battery and charging"
+msgstr "ថ្ម និងការសាក"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"សូមពិនិត្យថាគម្រប ឬកុងតាក់ឯកជនភាពរបស់វាបើកហើយ បន្ទាប់មកចុច "
+"«ដំណើរការការសាកល្បង»។"
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "សូមពិនិត្យថាបណ្ដាញមានអ៊ីនធឺណិត បន្ទាប់មកចុច «ដំណើរការការសាកល្បង»។"
+
+msgid "Checking the graphics, processor and battery."
+msgstr "កំពុងពិនិត្យក្រាហ្វិក ម៉ាស៊ីនដំណើរការ និងថ្ម។"
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"ចុច «ចាក់សំឡេងសាកល្បង» និង «ថត និងចាក់មីក្រូហ្វូនឡើងវិញ» នៅខាងលើ "
+"ដើម្បីពិនិត្យដោយខ្លួនឯង។"
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"ចុច «ដំណើរការការសាកល្បង» បន្ទាប់មកចុចលើបណ្ដាញ Wi-Fi "
+"របស់អ្នកក្នុងបង្អួចដែលបើកឡើង។"
+
+msgid "Connected"
+msgstr "បានភ្ជាប់"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"បានភ្ជាប់តាមខ្សែ។ រកមិនឃើញបណ្ដាញ Wi-Fi ទេ ដូច្នេះនឹងមិនសាកល្បង Wi-Fi ទេ។"
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"បានភ្ជាប់តាមខ្សែ។ ដើម្បីសាកល្បង Wi-Fi ផងដែរ សូមចុចលើបណ្ដាញមួយខាងក្រោម។"
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "បានភ្ជាប់ទៅ {network}។ នឹងសាកល្បង Wi-Fi។"
+
+msgid "Could not connect to {network}."
+msgstr "មិនអាចភ្ជាប់ទៅ {network} បានទេ។"
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"មិនអាចភ្ជាប់ទៅ {network} បានទេ។ សូមពិនិត្យពាក្យសម្ងាត់ "
+"បន្ទាប់មកចុចលើវាម្ដងទៀត។"
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "មិនអាចភ្ជាប់ទៅ {network} បានទេ។ ចុចលើវាដើម្បីសាកល្បងម្ដងទៀត។"
+
+msgid "Disk and memory"
+msgstr "ថាស និងអង្គចងចាំ"
+
+msgid "Look for networks again"
+msgstr "រកមើលបណ្ដាញម្ដងទៀត"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "កំពុងរកមើលបណ្ដាញ Wi-Fi..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"ត្រូវការការចូលគណនីការងារ ឬសាលា។ សូមចូលរួមពីម៉ឺនុយនៅខាងលើស្ដាំនៃអេក្រង់។"
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"មិនបានភ្ជាប់ ហើយរកមិនឃើញបណ្ដាញ Wi-Fi ទេ ដូច្នេះនឹងមិនសាកល្បង Wi-Fi ទេ។"
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"មិនបានភ្ជាប់។ សូមចុចលើបណ្ដាញ Wi-Fi របស់អ្នកខាងក្រោម ដើម្បីឱ្យអាចសាកល្បង Wi-"
+"Fi ផងដែរ។"
+
+msgid "Other"
+msgstr "ផ្សេងៗ"
+
+msgid "Play a test sound"
+msgstr "ចាក់សំឡេងសាកល្បង"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "កំពុងចាក់សំឡេងមួយ។ មីក្រូហ្វូនកំពុងស្ដាប់។"
+
+msgid "Processor"
+msgstr "ម៉ាស៊ីនដំណើរការ"
+
+msgid "Record and play back the microphone"
+msgstr "ថត និងចាក់មីក្រូហ្វូនឡើងវិញ"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "ដំណើរការការសាកល្បងវែង (ដេក 10 ដង)"
+
+msgid "Run the sound and sleep test?"
+msgstr "ដំណើរការការសាកល្បងសំឡេង និងការដេកឬទេ?"
+
+msgid "Run the test"
+msgstr "ដំណើរការការសាកល្បង"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "ដេកលើកទី {n} ក្នុងចំណោម {rounds}។ អេក្រង់នឹងបិទប្រហែល 20 វិនាទី។"
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "មានអ្វីមួយនៅទីនេះនឹងមិនដំណើរការទេ៖ {parts}។ សូមអានវាមុនពេលដំឡើង។"
+
+msgid "Speakers and microphone"
+msgstr "ឧបករណ៍បំពង់សំឡេង និងមីក្រូហ្វូន"
+
+msgid "Start-up"
+msgstr "ការចាប់ផ្ដើម"
+
+msgid "Starting the test."
+msgstr "កំពុងចាប់ផ្ដើមការសាកល្បង។"
+
+msgid "Step 1: Wi-Fi"
+msgstr "ជំហានទី 1៖ Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "ជំហានទី 2៖ អ្វីដែលនឹងកើតឡើង"
+
+msgid "Test finished. The results are below."
+msgstr "ការសាកល្បងបានចប់។ លទ្ធផលនៅខាងក្រោម។"
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "កំពុងសាកល្បងកាមេរ៉ា Wi-Fi និង Bluetooth។"
+
+msgid "The microphone couldn't record."
+msgstr "មីក្រូហ្វូនមិនអាចថតបានទេ។"
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "កុំព្យូទ័រនេះបានភ្ជាប់ទៅ {network}។ ចុច «បន្ទាប់»។"
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"វាចំណាយពេលប្រហែល 1 នាទី។ សំឡេងមួយនឹងត្រូវចាក់ម្ដង ខណៈមីក្រូហ្វូនកំពុងស្ដាប់។"
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"វាចំណាយពេលប្រហែល {minutes} នាទី។ សំឡេងមួយនឹងត្រូវចាក់ {tones} ដង "
+"ឬច្រើនជាងនេះ ខណៈមីក្រូហ្វូនកំពុងស្ដាប់។ អេក្រង់នឹងបិទ {sleeps} ដង "
+"រយៈពេលប្រហែល 20 វិនាទី ហើយបើកឡើងវិញដោយខ្លួនឯង។ កុំបិទគម្រប "
+"ឬចុចគ្រាប់ចុចណាមួយអំឡុងពេលសាកល្បង។ ប្រសិនបើអេក្រង់នៅតែខ្មៅលើសពី 30 វិនាទី "
+"នោះកុំព្យូទ័រនេះមិនភ្ញាក់ឡើងបានត្រឹមត្រូវដោយខ្លួនឯងទេ៖ "
+"សូមចុចប៊ូតុងថាមពលដើម្បីដាស់វា។"
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "សូមបើកឧបករណ៍ Bluetooth ដែលនៅក្បែរ បន្ទាប់មកចុច «ដំណើរការការសាកល្បង»។"
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "សូមវាយពាក្យសម្ងាត់សម្រាប់ {network} បន្ទាប់មកចុច «ភ្ជាប់»។"
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi៖ បានភ្ជាប់ទៅ {network}។"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "USB បន្តផ្ទាល់សួរមុនពេលសាកល្បង ដោយចាប់ផ្ដើមជាមួយ Wi-Fi"

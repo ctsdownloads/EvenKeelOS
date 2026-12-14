@@ -4036,9 +4036,6 @@ msgstr ""
 "Batzuk, inprimagailuen kontrolatzaileak adibidez, sistemari gehitzen zaizkio:"
 " hurrengo berrabiaraztearen ondoren daude prest."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Hemen zerbaitek ez du funtzionatuko. Irakurri instalatu aurretik."
-
 msgid "Something stopped working after an update"
 msgstr "Zerbaitek funtzionatzeari utzi dio eguneratze baten ondoren"
 
@@ -9507,9 +9504,6 @@ msgstr "USB bidezko edo entzungailuko mikrofonoak funtzionatzen du."
 msgid "Authentication is required to test sleep"
 msgstr "Autentifikazioa behar da lo-modua probatzeko"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Berriro esna: dena probatzen esnatu ondoren {n}..."
-
 msgid "Battery charging"
 msgstr "Bateriaren karga"
 
@@ -9526,21 +9520,6 @@ msgstr "Bluetooth bilaketa"
 
 msgid "Camera picture"
 msgstr "Kamerako irudia"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Egiaztatu estalkia edo pribatutasun-etengailua irekita dagoela, eta "
-"exekutatu proba berriro."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Egiaztatu sareak internet duela, eta exekutatu proba berriro."
-
-msgid "Checking power use..."
-msgstr "Energia-erabilera egiaztatzen..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "Konektatu wifira goiko eskuineko menuan, eta exekutatu proba berriro."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Wifira konektatuta, baina deskarga txiki batek ez du funtzionatu."
@@ -9582,19 +9561,6 @@ msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr ""
 "Lo egin aurretik funtzionatzen zuen, baina {n}. esnatzearen ondoren ez."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Ondoren, bozgorailuak, mikrofonoa, kamera, wifia eta Bluetooth probatzen "
-"dira. Gero ordenagailua 3 aldiz geratzen da lotan 20 segundoz eta berez "
-"esnatzen da, eta esnatze bakoitzaren ondoren dena probatzen da berriro. "
-"Soinu bat jotzen da proban. Lo egin eta 30 segundora pantaila beltz badago "
-"oraindik, ordenagailu honek ez du ondo esnatzen."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Ez da Bluetooth gailurik aurkitu inguruan."
 
@@ -9604,20 +9570,11 @@ msgstr "Ez dago wifira konektatuta, beraz ez da probatu."
 msgid "Processor power control"
 msgstr "Prozesadorearen energia-kontrola"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Exekutatu proba sakona (10 lo-aldi)"
-
 msgid "Second graphics chip"
 msgstr "Bigarren txip grafikoa"
 
-msgid "Skip the test"
-msgstr "Saltatu proba"
-
 msgid "Sleep"
 msgstr "Lo-modua"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "{n}. lo-aldia, guztira {rounds}: pantaila 20 segundoz ilunduko da..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Ondo atera diren lo-aldiak eta esnatzeak: {times}."
@@ -9634,26 +9591,8 @@ msgstr "Hitz egin orain 5 segundoz. Gero berriro entzungo duzu."
 msgid "Speakers and mic"
 msgstr "Bozgorailuak eta mikrofonoa"
 
-msgid "Test finished."
-msgstr "Proba amaitu da."
-
-msgid "Test skipped."
-msgstr "Proba saltatu da."
-
 msgid "Test sleep on this computer"
 msgstr "Probatu lo-modua ordenagailu honetan"
-
-msgid "Test sound"
-msgstr "Probatu soinua"
-
-msgid "Test the mic"
-msgstr "Probatu mikrofonoa"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Bozgorailuak, mikrofonoa, kamera, wifia eta Bluetooth probatzen..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Probatzen. Ez itxi estalkia eta ez sakatu pizteko botoia."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9691,9 +9630,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Fabrikatzailearen energia-moduak: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Mikrofonoak ezin izan du grabatu."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Mikrofonoak ez du probako tonua entzun."
@@ -9750,9 +9686,6 @@ msgstr "Ezin izan dira bozgorailuak eta mikrofonoa probatu."
 msgid "The test couldn't finish."
 msgstr "Probak ezin izan du amaitu."
 
-msgid "The test starts in: {seconds}"
-msgstr "Proba hasiko da: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Tonuak ezin izan du jo."
 
@@ -9762,13 +9695,6 @@ msgstr "Tonua jo da. Bozgorailuetatik entzun duzu?"
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr ""
 "Ordenagailu honek ez du jakinarazten energia gutxiko egoerara iritsi den."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Piztu Bluetooth gailu bat inguruan, eta exekutatu proba berriro."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Erabili behean Probatu soinua eta Probatu mikrofonoa zeuk egiaztatzeko."
 
 msgid "Wi-Fi download"
 msgstr "Wifi bidezko deskarga"
@@ -9790,3 +9716,197 @@ msgstr "Lo-modua ez da probatzen makina birtual batean."
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Lo-modua ez da probatu, ordenagailu honen erlojuak ezin duelako esnatu."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr ""
+"Zati bat ez da oraindik erantzun. Berriro probatuko da 15 segundo barru."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Esna {n}. lo-aldiaren ondoren, guztira {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Esna. Wifia berriro konektatzeko zain."
+
+msgid "Back to the list"
+msgstr "Itzuli zerrendara"
+
+msgid "Battery and charging"
+msgstr "Bateria eta kargatzea"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Egiaztatu estalkia edo pribatutasun-etengailua irekita dagoela, eta gero "
+"egin klik Egin proba botoian."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"Egiaztatu sareak internet duela, eta gero egin klik Egin proba botoian."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Grafikoak, prozesadorea eta bateria egiaztatzen."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Egin klik goiko Erreproduzitu probako soinu bat eta Grabatu eta "
+"erreproduzitu mikrofonoa botoietan zeuk egiaztatzeko."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Egin klik Egin proba botoian, eta gero egin klik zure wifi-sarean irekiko "
+"den leihoan."
+
+msgid "Connected"
+msgstr "Konektatuta"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Kablez konektatuta. Ez da wifi-sarerik aurkitu, beraz wifia ez da probatuko."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Kablez konektatuta. Wifia ere probatzeko, egin klik beheko sare batean."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "{network} sarera konektatuta. Wifia probatuko da."
+
+msgid "Could not connect to {network}."
+msgstr "Ezin izan da {network} sarera konektatu."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Ezin izan da {network} sarera konektatu. Egiaztatu pasahitza, eta gero egin "
+"klik berriro sarean."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"Ezin izan da {network} sarera konektatu. Egin klik sarean berriro saiatzeko."
+
+msgid "Disk and memory"
+msgstr "Diskoa eta memoria"
+
+msgid "Look for networks again"
+msgstr "Bilatu sareak berriro"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Wifi-sareak bilatzen..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Laneko edo ikastetxeko kontuarekin saioa hasi behar da. Konektatu "
+"pantailaren goiko eskuineko menutik."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Konektatu gabe, eta ez da wifi-sarerik aurkitu, beraz wifia ez da probatuko."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Konektatu gabe. Egin klik beheko zure wifi-sarean, wifia ere probatu ahal "
+"izateko."
+
+msgid "Other"
+msgstr "Besteak"
+
+msgid "Play a test sound"
+msgstr "Erreproduzitu probako soinu bat"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Tonu bat erreproduzitzen. Mikrofonoa entzuten ari da."
+
+msgid "Processor"
+msgstr "Prozesadorea"
+
+msgid "Record and play back the microphone"
+msgstr "Grabatu eta erreproduzitu mikrofonoa"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Egin proba luzea (10 lo-aldi)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Soinu- eta lo-modu proba egin nahi duzu?"
+
+msgid "Run the test"
+msgstr "Egin proba"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr ""
+"{n}. lo-aldia, guztira {rounds}. Pantaila 20 segundo inguruz itzaliko da."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr ""
+"Hemen zerbait ez da funtzionatuko: {parts}. Irakurri instalatu aurretik."
+
+msgid "Speakers and microphone"
+msgstr "Bozgorailuak eta mikrofonoa"
+
+msgid "Start-up"
+msgstr "Abioa"
+
+msgid "Starting the test."
+msgstr "Proba abiarazten."
+
+msgid "Step 1: Wi-Fi"
+msgstr "1. urratsa: wifia"
+
+msgid "Step 2: What happens"
+msgstr "2. urratsa: Zer gertatzen den"
+
+msgid "Test finished. The results are below."
+msgstr "Proba amaitu da. Emaitzak behean daude."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Kamera, wifia eta Bluetooth probatzen."
+
+msgid "The microphone couldn't record."
+msgstr "Mikrofonoak ezin izan du grabatu."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr ""
+"Ordenagailu hau {network} sarera konektatuta dago. Egin klik Hurrengoa "
+"botoian."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Honek minutu bat inguru behar du. Tonu bat behin erreproduzituko da "
+"mikrofonoak entzuten duen bitartean."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Honek {minutes} minutu inguru behar ditu. Tonu bat {tones} aldiz edo "
+"gehiagotan erreproduzituko da mikrofonoak entzuten duen bitartean. Pantaila "
+"{sleeps} aldiz itzaliko da 20 segundo inguruz, eta berez piztuko da berriro."
+" Ez itxi estalkia eta ez sakatu tekla bat ere proban zehar. Pantaila 30 "
+"segundo baino gehiagoz beltz geratzen bada, ordenagailu hau ez da berez "
+"behar bezala esnatzen: sakatu pizteko botoia esnatzeko."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Piztu inguruko Bluetooth gailu bat, eta gero egin klik Egin proba botoian."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr ""
+"Idatzi {network} sarearen pasahitza, eta gero egin klik Konektatu botoian."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wifia: {network} sarera konektatuta."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Live USBak proba baino lehen galdetzen du, wifiarekin hasita"

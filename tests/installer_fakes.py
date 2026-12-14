@@ -93,8 +93,8 @@ class Pipe:
 class Child:
     """A program started through Gio.Subprocess."""
 
-    def __init__(self, argv, flags, lines, succeeds):
-        self.argv, self.flags, self.succeeds, self.waiting = argv, flags, succeeds, None
+    def __init__(self, argv, flags, lines):
+        self.argv, self.flags = argv, flags
         self.stdin, self.stdout = Pipe(), Pipe(lines)
 
     def get_stdin_pipe(self):
@@ -103,31 +103,19 @@ class Child:
     def get_stdout_pipe(self):
         return self.stdout
 
-    def wait_check_async(self, _cancel, callback, *data):
-        self.waiting = (callback, data)
-
-    def wait_check_finish(self, _result):
-        if not self.succeeds:
-            raise panel_fakes.ToolkitError
-        return True
-
-    def finish(self):
-        callback, data = self.waiting
-        callback(self, "result", *data)
-
 
 class Launcher:
     """Gio.Subprocess: every program started is kept; refuse makes starting one fail."""
 
     def __init__(self):
-        self.children, self.refuse, self.lines, self.succeeds = [], None, [], True
+        self.children, self.refuse, self.lines = [], None, []
 
     def new(self, argv, flags):
         if self.refuse:
             error = panel_fakes.ToolkitError(self.refuse)
             error.message = self.refuse
             raise error
-        self.children.append(Child(argv, flags, self.lines, self.succeeds))
+        self.children.append(Child(argv, flags, self.lines))
         return self.children[-1]
 
 
@@ -145,8 +133,7 @@ class Flags(enum.IntFlag):
     NONE = 0
     STDIN_PIPE = 1
     STDOUT_PIPE = 2
-    STDOUT_SILENCE = 4
-    STDERR_SILENCE = 8
+    STDERR_MERGE = 4
 
 
 class Window:

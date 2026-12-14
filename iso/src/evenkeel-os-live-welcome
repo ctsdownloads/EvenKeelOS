@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Live welcome window: the fit check and its sound and sleep test, then Install EvenKeelOS or Try it first."""
+"""Live welcome window: the fit check, a dialog offering the sound and sleep test, then Install or Try it first."""
 import datetime
 import os
 import subprocess
@@ -17,31 +17,54 @@ from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
 import data  # noqa: E402
 import fitcheck  # noqa: E402
+import fitcheck_power  # noqa: E402
 import fitcheck_test  # noqa: E402
 import i18n  # noqa: E402
+import wifi_panel  # noqa: E402
 from i18n import _, N_  # noqa: E402
 
 INSTALLER = "/usr/bin/evenkeel-os-installer"
 WINDOW_WIDTH = 640
 WINDOW_HEIGHT = 720
+DIALOG_WIDTH = 520
 SPINNER_SIZE = 32
 ICONS = {fitcheck.GOOD: ("object-select-symbolic", "success"),
          fitcheck.LIMITED: ("dialog-warning-symbolic", "warning"),
          fitcheck.BAD: ("dialog-error-symbolic", "error")}
-COUNTDOWN = 10                  # seconds before the sound and sleep test starts by itself
-TEST_INTRO = N_("Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the computer sleeps 3 times "
-                "for 20 seconds and wakes up by itself, and everything is tested again after each wake-up. A tone "
-                "plays during the test. If the screen is still black 30 seconds after a sleep, this computer doesn't "
-                "wake up properly.")
+MINUTES = {fitcheck_test.ROUNDS: 3, fitcheck_test.LONG_ROUNDS: 8}     # estimates, from the sleeps and the waits
+WHAT_HAPPENS = N_("This takes about {minutes} minutes. A tone plays {tones} times or more while the microphone "
+                  "listens. The screen turns off {sleeps} times for about 20 seconds and turns back on by itself. "
+                  "Don't close the lid or press any keys during the test. If the screen stays black for more than 30 "
+                  "seconds, this computer doesn't wake up properly by itself: press the power button to wake it.")
+NO_SLEEP = N_("This takes about 1 minute. A tone plays once while the microphone listens.")
 INTRO = N_("This is a live session: it runs from the USB stick, nothing here is saved, and the computer's disk isn't "
            "touched.")
+# The results, one section per part, in this order; the names are each result's part.
+SECTIONS = [(N_("Speakers and microphone"), ("Sound", "Speakers and mic")),
+            (N_("Camera"), ("Camera", "Camera picture")),
+            (N_("Wi-Fi"), ("Wi-Fi", "Wi-Fi download")),
+            (N_("Bluetooth"), ("Bluetooth", "Bluetooth search")),
+            (N_("Touchpad"), ("Touchpad",)),
+            (N_("Sleep"), ("Sleep",)),
+            (N_("Battery and charging"), ("Battery charging",)),
+            (N_("Graphics"), ("Graphics", "Second graphics chip")),
+            (N_("Processor"), ("Processor power control", "Power modes")),
+            (N_("Disk and memory"), ("Disk", "Memory", "Firmware storage")),
+            (N_("Start-up"), ("Start mode", "Secure Boot"))]
+OTHER = N_("Other")
+
+
+def section(result):
+    """The section a result goes in."""
+    name = getattr(result[1], "english", result[1])
+    return next((title for title, parts in SECTIONS if name in parts), OTHER)
 
 
 class Welcome(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title=_("Welcome to EvenKeelOS"), default_width=WINDOW_WIDTH,
                          default_height=WINDOW_HEIGHT)
-        self.results, self.quick, self.test_rows, self.left = [], [], [], COUNTDOWN
+        self.results, self.quick, self.sections, self.dialog, self.wifi = [], [], [], None, None
         self.toasts = Adw.ToastOverlay()
         view = Adw.ToolbarView()
         view.add_top_bar(Adw.HeaderBar())
@@ -51,6 +74,16 @@ class Welcome(Adw.ApplicationWindow):
                                           description=_("Checking this computer's parts..."))
         self.spinner = Adw.Spinner(halign=Gtk.Align.CENTER, height_request=SPINNER_SIZE)
         self.group.add(self.spinner)
+        self.tests = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=2,
+                                 column_spacing=12, row_spacing=12, margin_top=12, visible=False)
+        for label, handler in ((_("Run the test"), lambda _b: self.offer(fitcheck_test.ROUNDS)),
+                               (_("Run the long test (10 sleeps)"), lambda _b: self.offer(fitcheck_test.LONG_ROUNDS)),
+                               (_("Play a test sound"), self.on_sound),
+                               (_("Record and play back the microphone"), self.on_mic)):
+            button = Gtk.Button(label=label)
+            button.connect("clicked", handler)
+            self.tests.append(button)
+        self.group.add(self.tests)
         page.add(self.group)
         view.set_content(page)
         bar = Gtk.Box(spacing=12, halign=Gtk.Align.END, margin_top=12, margin_bottom=12, margin_end=12)
@@ -78,21 +111,38 @@ class Welcome(Adw.ApplicationWindow):
             return [(fitcheck.LIMITED, fitcheck.words(part), fitcheck.words(failed), str(e))]
 
     def run_check(self):
-        GLib.idle_add(self.show_results, self.results_of(fitcheck.check, N_("Fit check"),
-                                                         N_("The check couldn't finish.")))
+        GLib.idle_add(self.show_check, self.results_of(fitcheck.check, N_("Fit check"),
+                                                       N_("The check couldn't finish.")))
+
+    def show_check(self, results):
+        self.quick = results
+        self.group.remove(self.spinner)
+        self.show_results(results)
+        self.save.set_sensitive(True)
+        self.tests.set_visible(True)
+        self.offer(fitcheck_test.ROUNDS)
+        return False
 
     def show_results(self, results):
-        self.results = self.quick = results
-        self.group.remove(self.spinner)
-        bad = any(level == fitcheck.BAD for level, *_rest in results)
-        self.group.set_description(_("Something here won't work. Read it before installing.") if bad else
-                                   _("Install EvenKeelOS puts it on this computer. Or Try it first: Install "
-                                     "EvenKeelOS is also in the dock."))
-        for result in results:
-            self.group.add(self.result_row(*result))
-        self.save.set_sensitive(True)
-        self.add_test()
-        return False
+        """The results, one section per part, and a line at the top naming any part that won't work."""
+        self.results = results
+        for group in self.sections:
+            self.page.remove(group)
+        titles = [title for title, _parts in SECTIONS] + [OTHER]
+        placed = {title: [r for r in results if section(r) == title] for title in titles}
+        self.sections = []
+        for title in titles:
+            if placed[title]:
+                group = Adw.PreferencesGroup(title=_(title))
+                for result in placed[title]:
+                    group.add(self.result_row(*result))
+                self.page.add(group)
+                self.sections.append(group)
+        bad = [_(title) for title in titles if any(r[0] == fitcheck.BAD for r in placed[title])]
+        self.group.set_description(
+            _("Something here won't work: {parts}. Read it before installing.").format(parts=", ".join(bad)) if bad
+            else _("Install EvenKeelOS puts it on this computer. Or Try it first: Install EvenKeelOS is also in the "
+                   "dock."))
 
     @staticmethod
     def result_row(level, part, found, todo):
@@ -102,69 +152,65 @@ class Welcome(Adw.ApplicationWindow):
         row.add_prefix(Gtk.Image(icon_name=icon, css_classes=[style], valign=Gtk.Align.CENTER))
         return row
 
-    def add_test(self):
-        """The sound and sleep test, starting by itself after a countdown the person can skip."""
-        self.test = Adw.PreferencesGroup(title=_("Sound and sleep test"), description=_(TEST_INTRO))
-        self.status = Adw.ActionRow(title=_("The test starts in: {seconds}").format(seconds=COUNTDOWN),
-                                    use_markup=False)
-        self.skip = Gtk.Button(label=_("Skip the test"), valign=Gtk.Align.CENTER)
-        self.skip.connect("clicked", self.on_skip)
-        self.status.add_suffix(self.skip)
-        self.test.add(self.status)
-        self.more = Gtk.Box(spacing=12, halign=Gtk.Align.END, margin_top=12, visible=False)
-        for label, handler in ((_("Run the thorough test (10 sleeps)"), self.on_thorough),
-                               (_("Test sound"), self.on_sound), (_("Test the mic"), self.on_mic)):
-            button = Gtk.Button(label=label)
-            button.connect("clicked", handler)
-            self.more.append(button)
-        self.test.add(self.more)
-        self.page.add(self.test)
-        GLib.timeout_add_seconds(1, self.tick)
+    def offer(self, rounds):
+        """The dialog asking to run the sound and sleep test: Wi-Fi first, then what will happen, then Start."""
+        self.dialog = dialog = Adw.Dialog(title=_("Sound and sleep test"), content_width=DIALOG_WIDTH)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_top=12, margin_bottom=24,
+                      margin_start=24, margin_end=24)
+        self.question = Gtk.Label(label=_("Run the sound and sleep test?"), xalign=0, wrap=True,
+                                  css_classes=["title-2"])
+        box.append(self.question)
+        self.answer = Gtk.Box(spacing=12, halign=Gtk.Align.END, margin_top=12, margin_bottom=12, margin_end=12)
+        later = Gtk.Button(label=_("Not now"))
+        later.connect("clicked", lambda _b: dialog.close())
+        self.start = Gtk.Button(label=_("Start the test"), css_classes=["suggested-action"], sensitive=False)
+        self.start.connect("clicked", lambda _b: self.start_test(rounds))
+        self.answer.append(later)
+        self.answer.append(self.start)
+        self.wifi = wifi_panel.WifiPanel(lambda: self.start.set_sensitive(self.wifi_settled()))
+        self.start.set_sensitive(self.wifi_settled())
+        self.steps = [Gtk.Label(label=_("Step 1: Wi-Fi"), xalign=0, css_classes=["heading"]), self.wifi,
+                      Gtk.Label(label=_("Step 2: What happens"), xalign=0, css_classes=["heading"])]
+        cant = fitcheck_power.untestable()
+        what = (" ".join((_(NO_SLEEP), cant[2])) if cant else
+                _(WHAT_HAPPENS).format(minutes=MINUTES[rounds], tones=rounds + 1, sleeps=rounds))
+        self.status = Gtk.Label(xalign=0, wrap=True, css_classes=["title-4"], visible=False)
+        for widget in (*self.steps, Gtk.Label(label=what, xalign=0, wrap=True), self.status):
+            box.append(widget)
+        view = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=box, propagate_natural_height=True,
+                                                          hscrollbar_policy=Gtk.PolicyType.NEVER))
+        self.header = Adw.HeaderBar()
+        view.add_top_bar(self.header)
+        view.add_bottom_bar(self.answer)     # always in sight, however long the Wi-Fi list is
+        dialog.set_child(view)
+        dialog.present(self)
 
-    def tick(self):
-        if self.left is None:
-            return False
-        self.left -= 1
-        if self.left > 0:
-            self.status.set_title(_("The test starts in: {seconds}").format(seconds=self.left))
-            return True
-        self.start_test(fitcheck_test.ROUNDS)
-        return False
-
-    def on_skip(self, _button):
-        self.left = None
-        self.skip.set_visible(False)
-        self.status.set_title(_("Test skipped."))
-        self.more.set_visible(True)
-
-    def on_thorough(self, _button):
-        self.start_test(fitcheck_test.THOROUGH_ROUNDS)
+    def wifi_settled(self):
+        """Start waits while the Wi-Fi list is looking, asking for a password or connecting."""
+        return self.wifi is not None and self.wifi.settled()
 
     def start_test(self, rounds):
-        self.left = None
-        self.skip.set_visible(False)
-        self.more.set_visible(False)
-        self.status.set_title(_("Testing. Don't close the lid or press the power button."))
+        for widget in (*self.steps, self.answer, self.question):
+            widget.set_visible(False)
+        self.header.set_show_end_title_buttons(False)     # it can't close while testing, so no close button
+        self.status.set_label(_("Starting the test."))
+        self.status.set_visible(True)
+        self.dialog.set_can_close(False)
         self.set_testing(True)
         threading.Thread(target=self.run_test, args=(rounds,), daemon=True).start()
 
     def run_test(self, rounds):
         def test():
-            return fitcheck_test.sound_and_sleep(rounds, lambda text: GLib.idle_add(self.status.set_subtitle, text))
+            return fitcheck_test.sound_and_sleep(rounds, lambda text: GLib.idle_add(self.status.set_label, text))
         GLib.idle_add(self.show_test, self.results_of(test, N_("Sound and sleep test"),
                                                       N_("The test couldn't finish.")))
 
     def show_test(self, results):
-        for row in self.test_rows:
-            self.test.remove(row)
-        self.test_rows = [self.result_row(*result) for result in results]
-        for row in self.test_rows:
-            self.test.add(row)
-        self.results = self.quick + results
-        self.status.set_title(_("Test finished."))
-        self.status.set_subtitle("")
-        self.more.set_visible(True)
+        self.show_results(self.quick + results)
         self.set_testing(False)
+        self.dialog.set_can_close(True)
+        self.dialog.close()
+        self.toasts.add_toast(Adw.Toast(title=_("Test finished. The results are below.")))
         return False
 
     def set_testing(self, testing):
@@ -179,7 +225,7 @@ class Welcome(Adw.ApplicationWindow):
 
     def on_mic(self, _button):
         self.toasts.add_toast(Adw.Toast(title=_("Speak now for 5 seconds. Then it plays back.")))
-        self.try_out(fitcheck_test.mic_echo, _("Did you hear yourself?"), _("The mic couldn't record."))
+        self.try_out(fitcheck_test.mic_echo, _("Did you hear yourself?"), _("The microphone couldn't record."))
 
     def try_out(self, test, worked, failed):
         def done(ok):

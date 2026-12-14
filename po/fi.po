@@ -4014,9 +4014,6 @@ msgstr ""
 "Jotkin, kuten tulostinajurit, lisätään järjestelmään: ne ovat valmiita "
 "seuraavan uudelleenkäynnistyksen jälkeen."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Jokin tässä ei toimi. Lue tämä ennen asentamista."
-
 msgid "Something stopped working after an update"
 msgstr "Jokin lakkasi toimimasta päivityksen jälkeen"
 
@@ -9397,9 +9394,6 @@ msgstr "USB- tai kuulokemikrofoni toimii."
 msgid "Authentication is required to test sleep"
 msgstr "Lepotilan testaaminen vaatii todennuksen"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Hereillä taas: testataan kaikki heräämisen {n} jälkeen..."
-
 msgid "Battery charging"
 msgstr "Akku latautuu"
 
@@ -9414,25 +9408,6 @@ msgstr "Bluetooth-haku"
 
 msgid "Camera picture"
 msgstr "Kameran kuva"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Tarkista, että kansi tai yksityisyyskytkin on auki, ja suorita testi sitten "
-"uudelleen."
-
-msgid "Check the network has internet, then run the test again."
-msgstr ""
-"Tarkista, että verkossa on internetyhteys, ja suorita testi sitten "
-"uudelleen."
-
-msgid "Checking power use..."
-msgstr "Tarkistetaan virrankulutusta..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr ""
-"Yhdistä Wi-Fiin oikean yläkulman valikosta ja suorita testi sitten "
-"uudelleen."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Yhdistetty Wi-Fiin, mutta pieni lataus ei onnistunut."
@@ -9472,19 +9447,6 @@ msgstr ""
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Se toimi ennen lepotilaa, mutta ei heräämisen {n} jälkeen."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Ensin testataan kaiuttimet, mikrofoni, kamera, Wi-Fi ja Bluetooth. Sitten "
-"tietokone menee lepotilaan 3 kertaa 20 sekunniksi ja herää itsestään, ja "
-"jokaisen heräämisen jälkeen kaikki testataan uudelleen. Testin aikana kuuluu"
-" ääni. Jos näyttö on yhä musta 30 sekuntia lepotilan jälkeen, tämä tietokone"
-" ei herää kunnolla."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Lähistöltä ei löytynyt Bluetooth-laitteita."
 
@@ -9494,20 +9456,11 @@ msgstr "Ei yhdistetty Wi-Fiin, joten ei testattu."
 msgid "Processor power control"
 msgstr "Suorittimen virranhallinta"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Suorita perusteellinen testi (10 lepotilaa)"
-
 msgid "Second graphics chip"
 msgstr "Toinen grafiikkapiiri"
 
-msgid "Skip the test"
-msgstr "Ohita testi"
-
 msgid "Sleep"
 msgstr "Lepotila"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Lepotila {n}/{rounds}: näyttö pimenee 20 sekunniksi..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Onnistuneet lepotilat ja heräämiset: {times}."
@@ -9525,26 +9478,8 @@ msgstr "Puhu nyt 5 sekuntia. Sitten se toistetaan."
 msgid "Speakers and mic"
 msgstr "Kaiuttimet ja mikrofoni"
 
-msgid "Test finished."
-msgstr "Testi valmis."
-
-msgid "Test skipped."
-msgstr "Testi ohitettu."
-
 msgid "Test sleep on this computer"
 msgstr "Testaa lepotila tällä tietokoneella"
-
-msgid "Test sound"
-msgstr "Testaa ääni"
-
-msgid "Test the mic"
-msgstr "Testaa mikrofoni"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Testataan kaiuttimia, mikrofonia, kameraa, Wi-Fiä ja Bluetoothia..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Testataan. Älä sulje kantta äläkä paina virtapainiketta."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9581,9 +9516,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Valmistajan virtatilat: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Mikrofoni ei voinut äänittää."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Mikrofoni ei kuullut testiääntä."
@@ -9638,9 +9570,6 @@ msgstr "Kaiuttimia ja mikrofonia ei voitu testata."
 msgid "The test couldn't finish."
 msgstr "Testi ei voinut valmistua."
 
-msgid "The test starts in: {seconds}"
-msgstr "Testi alkaa: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Ääntä ei voitu toistaa."
 
@@ -9649,15 +9578,6 @@ msgstr "Ääni toistettiin. Kuuliko sen kaiuttimista?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Tämä tietokone ei ilmoita, pääsikö se virtaa säästävään tilaan."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr ""
-"Kytke lähistöllä oleva Bluetooth-laite päälle ja suorita testi sitten "
-"uudelleen."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Käytä alla olevia Testaa ääni ja Testaa mikrofoni tarkistaaksesi itse."
 
 msgid "Wi-Fi download"
 msgstr "Wi-Fi-lataus"
@@ -9679,3 +9599,191 @@ msgstr "Lepotilaa ei testata virtuaalikoneessa."
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Lepotilaa ei testattu, koska tämän tietokoneen kello ei voi herättää sitä."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr ""
+"Yksi osa ei ole vielä vastannut. Testataan uudelleen 15 sekunnin kuluttua."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Hereillä lepotilan {n}/{rounds} jälkeen."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Hereillä. Odotetaan, että Wi-Fi yhdistyy uudelleen."
+
+msgid "Back to the list"
+msgstr "Takaisin luetteloon"
+
+msgid "Battery and charging"
+msgstr "Akku ja lataus"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Tarkista, että kansi tai yksityisyyskytkin on auki, ja napsauta sitten "
+"”Suorita testi”."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"Tarkista, että verkossa on internet-yhteys, ja napsauta sitten ”Suorita "
+"testi”."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Tarkistetaan grafiikka, suoritin ja akku."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Tarkista itse napsauttamalla ylhäällä ”Soita testiääni” ja ”Nauhoita ja "
+"toista mikrofonin ääni”."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Napsauta ”Suorita testi” ja napsauta sitten Wi-Fi-verkkoasi avautuvassa "
+"ikkunassa."
+
+msgid "Connected"
+msgstr "Yhdistetty"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Yhdistetty kaapelilla. Wi-Fi-verkkoja ei löytynyt, joten Wi-Fiä ei testata."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Yhdistetty kaapelilla. Jos haluat testata myös Wi-Fin, napsauta alla olevaa "
+"verkkoa."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Yhdistetty verkkoon {network}. Wi-Fi testataan."
+
+msgid "Could not connect to {network}."
+msgstr "Verkkoon {network} ei saatu yhteyttä."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Verkkoon {network} ei saatu yhteyttä. Tarkista salasana ja napsauta verkkoa "
+"uudelleen."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"Verkkoon {network} ei saatu yhteyttä. Yritä uudelleen napsauttamalla sitä."
+
+msgid "Disk and memory"
+msgstr "Levy ja muisti"
+
+msgid "Look for networks again"
+msgstr "Etsi verkkoja uudelleen"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Etsitään Wi-Fi-verkkoja..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Vaatii työ- tai koulutunnuksella kirjautumisen. Liity siihen näytön oikeassa"
+" yläkulmassa olevasta valikosta."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "Ei yhteyttä, eikä Wi-Fi-verkkoja löytynyt, joten Wi-Fiä ei testata."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Ei yhteyttä. Napsauta alla Wi-Fi-verkkoasi, niin myös Wi-Fi voidaan testata."
+
+msgid "Other"
+msgstr "Muu"
+
+msgid "Play a test sound"
+msgstr "Soita testiääni"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Ääni soi. Mikrofoni kuuntelee."
+
+msgid "Processor"
+msgstr "Suoritin"
+
+msgid "Record and play back the microphone"
+msgstr "Nauhoita ja toista mikrofonin ääni"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Suorita pitkä testi (10 lepotilaa)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Suoritetaanko ääni- ja lepotilatesti?"
+
+msgid "Run the test"
+msgstr "Suorita testi"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Lepotila {n}/{rounds}. Näyttö sammuu noin 20 sekunniksi."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Jokin täällä ei toimi: {parts}. Lue tämä ennen asennusta."
+
+msgid "Speakers and microphone"
+msgstr "Kaiuttimet ja mikrofoni"
+
+msgid "Start-up"
+msgstr "Käynnistys"
+
+msgid "Starting the test."
+msgstr "Aloitetaan testi."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Vaihe 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Vaihe 2: Mitä tapahtuu"
+
+msgid "Test finished. The results are below."
+msgstr "Testi on valmis. Tulokset ovat alla."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Testataan kameraa, Wi-Fiä ja Bluetoothia."
+
+msgid "The microphone couldn't record."
+msgstr "Mikrofoni ei pystynyt nauhoittamaan."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Tämä tietokone on yhdistetty verkkoon {network}. Napsauta ”Seuraava”."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Tämä kestää noin 1 minuutin. Ääni soi kerran, kun mikrofoni kuuntelee."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Tämä kestää noin {minutes} minuuttia. Ääni soi vähintään {tones} kertaa, kun"
+" mikrofoni kuuntelee. Näyttö sammuu {sleeps} kertaa noin 20 sekunnin ajaksi "
+"ja syttyy itsestään uudelleen. Älä sulje kantta äläkä paina mitään näppäimiä"
+" testin aikana. Jos näyttö pysyy mustana yli 30 sekuntia, tämä tietokone ei "
+"herää itsestään kunnolla: herätä se painamalla virtapainiketta."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Kytke lähellä oleva Bluetooth-laite päälle ja napsauta sitten ”Suorita "
+"testi”."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Kirjoita verkon {network} salasana ja napsauta sitten ”Yhdistä”."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: yhdistetty verkkoon {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Live-USB-tikku kysyy ennen testiä, ensin Wi-Fi"

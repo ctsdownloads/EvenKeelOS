@@ -4004,9 +4004,6 @@ msgstr ""
 "Algúns, como os controladores de impresoras, engádense ao sistema: estarán "
 "listos despois do seguinte reinicio."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Algo de aquí non funcionará. Léao antes de instalar."
-
 msgid "Something stopped working after an update"
 msgstr "Algo deixou de funcionar despois dunha actualización"
 
@@ -9391,9 +9388,6 @@ msgstr "Funciona un micrófono USB ou de auriculares."
 msgid "Authentication is required to test sleep"
 msgstr "Fai falta autenticación para probar a suspensión"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Espertou de novo: probando todo despois do espertar {n}..."
-
 msgid "Battery charging"
 msgstr "Batería cargando"
 
@@ -9409,23 +9403,6 @@ msgstr "Busca de Bluetooth"
 
 msgid "Camera picture"
 msgstr "Imaxe da cámara"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Comprobe que a tapa ou o interruptor de privacidade estea aberto e execute a"
-" proba de novo."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Comprobe que a rede teña internet e execute a proba de novo."
-
-msgid "Checking power use..."
-msgstr "Comprobando o consumo de enerxía..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr ""
-"Conéctese ao Wifi desde o menú da esquina superior dereita e execute a proba"
-" de novo."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Conectado ao Wifi, pero unha pequena descarga non funcionou."
@@ -9465,19 +9442,6 @@ msgstr "Espertou por si só despois de {seconds} segundos en vez de suspender."
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Funcionaba antes de suspender, pero non despois do espertar {n}."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"A continuación próbanse os altofalantes, o micrófono, a cámara, o Wifi e o "
-"Bluetooth. Despois o equipo suspéndese 3 veces durante 20 segundos e esperta"
-" por si só, e todo se proba de novo despois de cada espertar. Durante a "
-"proba soa un ton. Se a pantalla segue negra 30 segundos despois dunha "
-"suspensión, este equipo non esperta correctamente."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Non se atopou ningún dispositivo Bluetooth preto."
 
@@ -9487,21 +9451,11 @@ msgstr "Non está conectado ao Wifi, polo que non se probou."
 msgid "Processor power control"
 msgstr "Control de enerxía do procesador"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Executar a proba completa (10 suspensións)"
-
 msgid "Second graphics chip"
 msgstr "Segundo chip gráfico"
 
-msgid "Skip the test"
-msgstr "Omitir a proba"
-
 msgid "Sleep"
 msgstr "Suspensión"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr ""
-"Suspensión {n} de {rounds}: a pantalla queda escura durante 20 segundos..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Suspensións e espertares que funcionaron: {times}."
@@ -9518,27 +9472,8 @@ msgstr "Fale agora durante 5 segundos. Despois reprodúcese."
 msgid "Speakers and mic"
 msgstr "Altofalantes e micrófono"
 
-msgid "Test finished."
-msgstr "Proba rematada."
-
-msgid "Test skipped."
-msgstr "Proba omitida."
-
 msgid "Test sleep on this computer"
 msgstr "Probar a suspensión neste equipo"
-
-msgid "Test sound"
-msgstr "Probar o son"
-
-msgid "Test the mic"
-msgstr "Probar o micrófono"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr ""
-"Probando os altofalantes, o micrófono, a cámara, o Wifi e o Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Probando. Non peche a tapa nin prema o botón de acendido."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9575,9 +9510,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Modos de enerxía do fabricante: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "O micrófono non puido gravar."
 
 msgid "The mic didn't hear the test tone."
 msgstr "O micrófono non escoitou o ton de proba."
@@ -9633,9 +9565,6 @@ msgstr "Non se puideron probar os altofalantes e o micrófono."
 msgid "The test couldn't finish."
 msgstr "A proba non puido rematar."
 
-msgid "The test starts in: {seconds}"
-msgstr "A proba comeza en: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Non se puido reproducir o ton."
 
@@ -9644,14 +9573,6 @@ msgstr "Soou o ton. Escoitouno polos altofalantes?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Este equipo non informa de se chegou ao seu estado de baixo consumo."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Acenda un dispositivo Bluetooth preto e execute a proba de novo."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Use Probar o son e Probar o micrófono máis abaixo para comprobalo vostede "
-"mesmo."
 
 msgid "Wi-Fi download"
 msgstr "Descarga por Wifi"
@@ -9673,3 +9594,191 @@ msgstr "A suspensión non se proba nunha máquina virtual."
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Non se probou a suspensión, porque o reloxo deste equipo non pode espertalo."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Unha parte aínda non respondeu. Probando de novo en 15 segundos."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Espertou despois da suspensión {n} de {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Espertou. Agardando a que o Wifi se volva conectar."
+
+msgid "Back to the list"
+msgstr "Volver á lista"
+
+msgid "Battery and charging"
+msgstr "Batería e carga"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Comprobe que a tapa ou o interruptor de privacidade estea aberto e prema "
+"Executar a proba."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "Comprobe que a rede ten internet e prema Executar a proba."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Comprobando os gráficos, o procesador e a batería."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Prema Reproducir un son de proba e Gravar e reproducir o micrófono, na parte"
+" superior, para comprobalo vostede mesmo."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Prema Executar a proba e, a continuación, prema a súa rede Wifi na xanela "
+"que se abre."
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Conectado por cable. Non se atoparon redes Wifi, así que non se probará o "
+"Wifi."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Conectado por cable. Para probar tamén o Wifi, prema unha rede de abaixo."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Conectado a {network}. Probarase o Wifi."
+
+msgid "Could not connect to {network}."
+msgstr "Non se puido conectar a {network}."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Non se puido conectar a {network}. Comprobe o contrasinal e prema nela de "
+"novo."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "Non se puido conectar a {network}. Prema nela para tentalo de novo."
+
+msgid "Disk and memory"
+msgstr "Disco e memoria"
+
+msgid "Look for networks again"
+msgstr "Buscar redes de novo"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Buscando redes Wifi..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Precisa un inicio de sesión de traballo ou de escola. Conéctese desde o menú"
+" da parte superior dereita da pantalla."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Sen conexión e non se atoparon redes Wifi, así que non se probará o Wifi."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Sen conexión. Prema a súa rede Wifi de abaixo para poder probar tamén o "
+"Wifi."
+
+msgid "Other"
+msgstr "Outros"
+
+msgid "Play a test sound"
+msgstr "Reproducir un son de proba"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Reproducindo un ton. O micrófono está escoitando."
+
+msgid "Processor"
+msgstr "Procesador"
+
+msgid "Record and play back the microphone"
+msgstr "Gravar e reproducir o micrófono"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Executar a proba longa (10 suspensións)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Quere executar a proba de son e suspensión?"
+
+msgid "Run the test"
+msgstr "Executar a proba"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr ""
+"Suspensión {n} de {rounds}. A pantalla apágase durante uns 20 segundos."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Algo aquí non funcionará: {parts}. Lea isto antes de instalar."
+
+msgid "Speakers and microphone"
+msgstr "Altofalantes e micrófono"
+
+msgid "Start-up"
+msgstr "Inicio"
+
+msgid "Starting the test."
+msgstr "Iniciando a proba."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Paso 1: Wifi"
+
+msgid "Step 2: What happens"
+msgstr "Paso 2: Que pasa"
+
+msgid "Test finished. The results are below."
+msgstr "Proba rematada. Os resultados están máis abaixo."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Probando a cámara, o Wifi e o Bluetooth."
+
+msgid "The microphone couldn't record."
+msgstr "O micrófono non puido gravar."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Este equipo está conectado a {network}. Prema Seguinte."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Isto leva aproximadamente 1 minuto. Reprodúcese un ton unha vez mentres o "
+"micrófono escoita."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Isto leva uns {minutes} minutos. Reprodúcese un ton {tones} veces ou máis "
+"mentres o micrófono escoita. A pantalla apágase {sleeps} veces durante uns "
+"20 segundos e volve acenderse soa. Non peche a tapa nin prema ningunha tecla"
+" durante a proba. Se a pantalla segue negra durante máis de 30 segundos, "
+"este equipo non esperta correctamente por si só: prema o botón de acendido "
+"para espertalo."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Acenda un dispositivo Bluetooth que estea preto e prema Executar a proba."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Escriba o contrasinal de {network} e prema Conectar."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wifi: conectado a {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "O USB en vivo pregunta antes da súa proba, co Wifi primeiro"
