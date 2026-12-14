@@ -54,3 +54,12 @@ def test_the_usb_sticks_test_entry_pretends_the_firmware_storage_is_full(monkeyp
     monkeypatch.setattr(fitcheck, "read", lambda path, default="": Path(path).read_text())
     monkeypatch.setattr(fitcheck, "firmware_free", lambda: 10 ** 6)
     assert fitcheck.firmware_storage()[0] == fitcheck.LIMITED
+
+
+def test_the_newer_kind_of_laptop_camera_is_named_and_others_are_not(monkeypatch, tmp_path):
+    monkeypatch.setattr(fitcheck, "SYS", str(tmp_path))
+    ipu = {"vendor": "0x8086", "class": "0x048000", "driver": ""}
+    level, _part, found, todo = fitcheck.camera([ipu])
+    assert (level, found) == (fitcheck.LIMITED, "A built-in camera of the newer laptop kind was found.")
+    assert todo.startswith("It may not work yet.")
+    assert not fitcheck.newer_camera([{**ipu, "driver": "snd_hda_intel"}, {**ipu, "vendor": "0x1022"}])

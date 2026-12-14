@@ -35,6 +35,11 @@ install -m755 /src/evenkeel-os-installer/evenkeel-os-installer /usr/lib/evenkeel
 install -m644 /src/evenkeel-os-installer/*.py /src/evenkeel-os-installer/*.css /usr/lib/evenkeel-os-installer/
 ln -sf ../lib/evenkeel-os-installer/evenkeel-os-installer /usr/bin/evenkeel-os-installer
 install -Dm755 /src/evenkeel-os-install-engine /usr/libexec/evenkeel-os-install-engine
+# The fit check's sound and sleep test: its tools, and its 20-second sleep as root through pkexec (live USB only).
+dnf install -y pipewire-utils wireplumber bluez util-linux ffmpeg-free curl
+install -Dm755 /src/evenkeel-os-sleep-test /usr/libexec/evenkeel-os-sleep-test
+install -Dm644 /src/io.github.ctsdownloads.evenkeel-os.sleep-test.policy \
+    /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.sleep-test.policy
 install -Dm644 /src/io.github.ctsdownloads.evenkeel-os.install.policy \
     /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.install.policy
 install -Dm644 /src/io.github.ctsdownloads.EvenKeelOS.Installer.desktop \
@@ -153,6 +158,17 @@ for icon in object-select-symbolic dialog-warning-symbolic dialog-error-symbolic
   [ -n "$found" ] || fail "the fit check's $icon icon is missing"
 done
 command -v qrencode >/dev/null || fail "qrencode is missing (the problem report's QR code)"
+for tool in pw-play pw-record wpctl bluetoothctl rtcwake ffmpeg curl pkexec systemd-detect-virt; do
+  command -v "$tool" >/dev/null || fail "$tool is missing (the fit check's sound and sleep test uses it)"
+done
+[ -x /usr/libexec/evenkeel-os-sleep-test ] && \
+  [ -s /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.sleep-test.policy ] \
+  || fail "the sleep test's helper or its polkit action is missing"
+# Each kernel message the sound and sleep test looks for is still in this kernel (they change between versions).
+gone=$(python3 /usr/lib/evenkeel-os-installer/fitcheck_kernel.py) \
+  || fail "the fit check's kernel message check couldn't run"
+[ -z "$gone" ] || fail "the fit check's sound and sleep test looks for kernel messages that are gone: $gone"
+echo "Every kernel message the sound and sleep test looks for is in this kernel."
 for tool in mdadm dmsetup cryptsetup mkfs.fat mkfs.ext4 mkfs.xfs sfdisk wipefs hwclock; do
   command -v "$tool" >/dev/null || fail "$tool is missing (the install engine uses it)"
 done

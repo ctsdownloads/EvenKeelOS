@@ -41,6 +41,34 @@ Nothing touches the disk until you install.
    - **Sound, camera, Bluetooth and touchpad:** found or not. The newer kind of built-in laptop camera may not work
      yet, and when it does, only in Firefox and the Camera app.
 
+   Then the **Sound and sleep test** starts by itself after a 10-second countdown (**Skip the test** stops it).
+   It takes about 3 minutes; don't close the lid or press the power button:
+   - **Speakers and mic:** a tone plays through the speakers while the mic records, and the test checks the mic
+     heard it. It also reads the kernel's messages for sound chips Linux can't start fully: an Intel sound
+     processor with no setup file, a Cirrus Logic speaker amplifier (CS35L41, or the newer CS35L54, CS35L56,
+     CS35L57 and CS35L63) or Texas Instruments one (TAS2781) whose setup for this model was made only for Windows,
+     a sound chip that lists no speakers, and an AMD laptop whose built-in mic isn't on Linux's list yet.
+   - **Camera picture**, **Wi-Fi download**, **Bluetooth search** and **Touchpad:** the camera takes a picture that
+     isn't black, Wi-Fi downloads a small file (connect first), Bluetooth finds devices nearby, and the touchpad
+     is found (it isn't tested by touch).
+   - **Sleep:** the computer sleeps 3 times for 20 seconds, the same way it does when you choose Suspend, and wakes
+     up by itself; after each wake-up Wi-Fi gets time to join its network again, everything above is tested again,
+     and a part that worked before and not after, or is gone, is red (it's tested once more 15 seconds later
+     first, so a part that's only slow to come back isn't called broken; a Bluetooth search that finds nothing
+     after a wake-up is a warning, as nearby devices come and go). A wake-up that took far longer than 20 seconds,
+     such as one started by a key press, is a warning. Sleep isn't tested in a virtual machine, or when the
+     computer's clock can't wake it. It catches a computer that won't
+     sleep, one that wakes right away, and (on computers that report it) one that never reaches its low-power
+     state, which drains the battery (other computers don't report it, and the results say so). If the screen is still black 30 seconds after a sleep, this computer doesn't
+     wake up properly.
+   - **Second graphics chip** (laptops): it must power down when not in use. **Processor power control:** an AMD
+     processor on its older, slower power control because the BIOS lacks what the newer one needs is a warning.
+     **Power modes** and **Battery charging** say what this computer offers, including whether a charge limit can be set.
+
+   **Run the thorough test (10 sleeps)** takes about 8 minutes. **Test sound** and **Test the mic** let you check
+   by ear when the tone test couldn't tell. The test can't check fans and keyboard lights run by the maker's own
+   chip, USB-C charging and docks, or battery drain over hours.
+
    **Save the results** puts them, with the list of the computer's parts, on a second USB stick. Then
    **Install EvenKeelOS** or **Try it first**.
 4. **The installer:** it asks for language, keyboards, network, time zone, date
