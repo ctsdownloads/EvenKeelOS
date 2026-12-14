@@ -4000,9 +4000,6 @@ msgstr ""
 "Neke, poput upravljačkih programa za štampače, dodaju se u sistem: spremne su"
 " nakon sljedećeg ponovnog pokretanja."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Nešto ovdje neće raditi. Pročitajte ovo prije instalacije."
-
 msgid "Something stopped working after an update"
 msgstr "Nešto je prestalo raditi nakon ažuriranja"
 
@@ -9425,9 +9422,6 @@ msgstr "USB mikrofon ili mikrofon slušalica radi."
 msgid "Authentication is required to test sleep"
 msgstr "Za testiranje mirovanja potrebna je autentifikacija"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Ponovo budan: testiramo sve nakon buđenja {n}..."
-
 msgid "Battery charging"
 msgstr "Punjenje baterije"
 
@@ -9444,21 +9438,6 @@ msgstr "Pretraga Bluetootha"
 
 msgid "Camera picture"
 msgstr "Slika kamere"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Provjerite je li poklopac ili prekidač privatnosti otvoren, pa ponovo "
-"pokrenite test."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Provjerite ima li mreža internet, pa ponovo pokrenite test."
-
-msgid "Checking power use..."
-msgstr "Provjera potrošnje energije..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "Povežite se na Wi-Fi u meniju gore desno, pa ponovo pokrenite test."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Povezano na Wi-Fi, ali malo preuzimanje nije uspjelo."
@@ -9495,18 +9474,6 @@ msgstr "Probudio se sam nakon {seconds} sekundi umjesto da miruje."
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Radilo je prije mirovanja, ali ne radi nakon buđenja {n}."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Prvo se testiraju zvučnici, mikrofon, kamera, Wi-Fi i Bluetooth. Zatim "
-"računar 3 puta miruje po 20 sekundi i sam se budi, a nakon svakog buđenja "
-"sve se testira ponovo. Tokom testa se čuje ton. Ako je ekran i dalje crn 30 "
-"sekundi nakon mirovanja, ovaj računar se ne budi kako treba."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Nisu pronađeni Bluetooth uređaji u blizini."
 
@@ -9516,20 +9483,11 @@ msgstr "Nije povezan na Wi-Fi, pa nije testirano."
 msgid "Processor power control"
 msgstr "Upravljanje snagom procesora"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Pokreni temeljit test (10 mirovanja)"
-
 msgid "Second graphics chip"
 msgstr "Druga grafička kartica"
 
-msgid "Skip the test"
-msgstr "Preskoči test"
-
 msgid "Sleep"
 msgstr "Mirovanje"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Mirovanje {n} od {rounds}: ekran se zatamnjuje na 20 sekundi..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Mirovanja i buđenja koja su uspjela: {times}."
@@ -9546,27 +9504,8 @@ msgstr "Govorite 5 sekundi. Zatim se reproducira."
 msgid "Speakers and mic"
 msgstr "Zvučnici i mikrofon"
 
-msgid "Test finished."
-msgstr "Test je završen."
-
-msgid "Test skipped."
-msgstr "Test je preskočen."
-
 msgid "Test sleep on this computer"
 msgstr "Testiraj mirovanje na ovom računaru"
-
-msgid "Test sound"
-msgstr "Testiraj zvuk"
-
-msgid "Test the mic"
-msgstr "Testiraj mikrofon"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Testiranje zvučnika, mikrofona, kamere, Wi-Fi mreže i Bluetootha..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr ""
-"Testiranje. Ne zatvarajte poklopac i ne pritiskajte dugme za uključivanje."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9603,9 +9542,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Proizvođačevi načini napajanja: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Mikrofon nije mogao snimiti."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Mikrofon nije čuo probni ton."
@@ -9660,9 +9596,6 @@ msgstr "Zvučnici i mikrofon nisu mogli biti testirani."
 msgid "The test couldn't finish."
 msgstr "Test nije mogao završiti."
 
-msgid "The test starts in: {seconds}"
-msgstr "Test počinje za: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Ton nije mogao biti reproduciran."
 
@@ -9671,12 +9604,6 @@ msgstr "Ton je reproduciran. Jeste li ga čuli iz zvučnika?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Ovaj računar ne prijavljuje je li dostigao stanje niske potrošnje."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Uključite Bluetooth uređaj u blizini, pa ponovo pokrenite test."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr "Koristite Testiraj zvuk i Testiraj mikrofon ispod da provjerite sami."
 
 msgid "Wi-Fi download"
 msgstr "Preuzimanje preko Wi-Fi mreže"
@@ -9696,3 +9623,185 @@ msgstr "Mirovanje se ne testira u virtuelnoj mašini."
 
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr "Mirovanje nije testirano jer ga sat ovog računara ne može probuditi."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Jedan dio se još nije javio. Ponovo testiramo za 15 sekundi."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Probuđeno nakon mirovanja {n} od {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Probuđeno. Čeka se ponovno povezivanje na Wi-Fi."
+
+msgid "Back to the list"
+msgstr "Nazad na listu"
+
+msgid "Battery and charging"
+msgstr "Baterija i punjenje"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Provjerite je li njegov poklopac ili prekidač privatnosti otvoren, pa "
+"kliknite na „Pokreni test“."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "Provjerite ima li mreža internet, pa kliknite na „Pokreni test“."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Provjera grafike, procesora i baterije."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Za samostalnu provjeru kliknite gore na „Pusti probni zvuk“ i „Snimi i "
+"reproduciraj mikrofon“."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Kliknite na „Pokreni test“, pa u prozoru koji se otvori kliknite na svoju "
+"Wi-Fi mrežu."
+
+msgid "Connected"
+msgstr "Povezano"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Povezano kablom. Nisu pronađene Wi-Fi mreže, pa Wi-Fi neće biti testiran."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr "Povezano kablom. Da biste testirali i Wi-Fi, kliknite na mrežu ispod."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Povezano na {network}. Wi-Fi će biti testiran."
+
+msgid "Could not connect to {network}."
+msgstr "Povezivanje s {network} nije uspjelo."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Povezivanje s {network} nije uspjelo. Provjerite lozinku, pa kliknite na "
+"mrežu ponovo."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"Povezivanje s {network} nije uspjelo. Kliknite na mrežu da pokušate ponovo."
+
+msgid "Disk and memory"
+msgstr "Disk i memorija"
+
+msgid "Look for networks again"
+msgstr "Ponovo potraži mreže"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Traženje Wi-Fi mreža..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Potrebna je prijava s poslovnim ili školskim računom. Pridružite joj se iz "
+"menija u gornjem desnom uglu ekrana."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Nije povezano i nisu pronađene Wi-Fi mreže, pa Wi-Fi neće biti testiran."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Nije povezano. Kliknite ispod na svoju Wi-Fi mrežu da se i Wi-Fi može "
+"testirati."
+
+msgid "Other"
+msgstr "Ostalo"
+
+msgid "Play a test sound"
+msgstr "Pusti probni zvuk"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Reprodukuje se ton. Mikrofon sluša."
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Record and play back the microphone"
+msgstr "Snimi i reproduciraj mikrofon"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Pokreni dugi test (10 mirovanja)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Pokrenuti test zvuka i mirovanja?"
+
+msgid "Run the test"
+msgstr "Pokreni test"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Mirovanje {n} od {rounds}. Ekran se isključuje na oko 20 sekundi."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Ovdje nešto neće raditi: {parts}. Pročitajte to prije instalacije."
+
+msgid "Speakers and microphone"
+msgstr "Zvučnici i mikrofon"
+
+msgid "Start-up"
+msgstr "Pokretanje"
+
+msgid "Starting the test."
+msgstr "Test počinje."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Korak 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Korak 2: Šta se dešava"
+
+msgid "Test finished. The results are below."
+msgstr "Test je završen. Rezultati su ispod."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Testiranje kamere, Wi-Fi mreže i Bluetootha."
+
+msgid "The microphone couldn't record."
+msgstr "Mikrofon nije mogao snimiti."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Ovaj računar je povezan na {network}. Kliknite na „Sljedeće“."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr "Ovo traje oko 1 minut. Ton se pušta jednom dok mikrofon sluša."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Ovo traje oko {minutes} minuta. Ton se pušta {tones} puta ili više dok "
+"mikrofon sluša. Ekran se isključuje {sleeps} puta na oko 20 sekundi i sam se"
+" ponovo uključuje. Ne zatvarajte poklopac i ne pritiskajte nijednu tipku "
+"tokom testa. Ako ekran ostane crn duže od 30 sekundi, ovaj računar se sam ne"
+" budi ispravno: pritisnite dugme za napajanje da ga probudite."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "Uključite obližnji Bluetooth uređaj, pa kliknite na „Pokreni test“."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Unesite lozinku za {network}, pa kliknite na „Poveži se“."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: povezano na {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Live USB pita prije testa, prvo Wi-Fi"

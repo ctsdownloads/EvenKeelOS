@@ -4075,9 +4075,6 @@ msgstr ""
 "Néhány, például a nyomtató-illesztőprogramok, a rendszerhez adódik hozzá: "
 "ezek a következő újraindítás után állnak készen."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Valami itt nem fog működni. Olvassa el a telepítés előtt."
-
 msgid "Something stopped working after an update"
 msgstr "Valami nem működik a frissítés után"
 
@@ -9499,9 +9496,6 @@ msgstr "Az USB-s vagy headsetes mikrofon működik."
 msgid "Authentication is required to test sleep"
 msgstr "Az alvó mód teszteléséhez hitelesítés szükséges"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Újra ébren: minden tesztelése az {n}. ébredés után..."
-
 msgid "Battery charging"
 msgstr "Akkumulátor töltése"
 
@@ -9517,23 +9511,6 @@ msgstr "Bluetooth-keresés"
 
 msgid "Camera picture"
 msgstr "Kamerakép"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Ellenőrizze, hogy a fedél vagy az adatvédelmi kapcsoló nyitva van-e, majd "
-"futtassa újra a tesztet."
-
-msgid "Check the network has internet, then run the test again."
-msgstr ""
-"Ellenőrizze, hogy van-e internet a hálózaton, majd futtassa újra a tesztet."
-
-msgid "Checking power use..."
-msgstr "Energiafogyasztás ellenőrzése..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr ""
-"Csatlakozzon a Wi-Fi-hez a jobb felső menüben, majd futtassa újra a tesztet."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Csatlakozva a Wi-Fi-hez, de egy kis letöltés nem sikerült."
@@ -9574,19 +9551,6 @@ msgstr ""
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Az alvás előtt működött, de az {n}. ébredés után nem."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Először a hangszórók, a mikrofon, a kamera, a Wi-Fi és a Bluetooth "
-"tesztelése történik. Utána a számítógép 3-szor alszik el 20 másodpercre, és "
-"magától felébred, és minden ébredés után újra tesztelődik minden. A teszt "
-"alatt hang szól. Ha a képernyő 30 másodperccel egy alvás után is fekete, ez "
-"a számítógép nem ébred fel rendesen."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Nem található Bluetooth-eszköz a közelben."
 
@@ -9596,21 +9560,11 @@ msgstr "Nincs csatlakozva a Wi-Fi-hez, ezért nem lett tesztelve."
 msgid "Processor power control"
 msgstr "Processzor energiavezérlése"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Alapos teszt futtatása (10 alvás)"
-
 msgid "Second graphics chip"
 msgstr "Második grafikus chip"
 
-msgid "Skip the test"
-msgstr "Teszt kihagyása"
-
 msgid "Sleep"
 msgstr "Alvás"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr ""
-"{n}. alvás a(z) {rounds} közül: a képernyő 20 másodpercre elsötétül..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Sikeres alvások és ébredések: {times}."
@@ -9628,29 +9582,8 @@ msgstr "Beszéljen most 5 másodpercig. Utána visszajátssza."
 msgid "Speakers and mic"
 msgstr "Hangszórók és mikrofon"
 
-msgid "Test finished."
-msgstr "A teszt befejeződött."
-
-msgid "Test skipped."
-msgstr "A teszt kihagyva."
-
 msgid "Test sleep on this computer"
 msgstr "Alvás tesztelése ezen a számítógépen"
-
-msgid "Test sound"
-msgstr "Hang tesztelése"
-
-msgid "Test the mic"
-msgstr "Mikrofon tesztelése"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr ""
-"A hangszórók, a mikrofon, a kamera, a Wi-Fi és a Bluetooth tesztelése..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr ""
-"Tesztelés folyamatban. Ne csukja le a fedelet, és ne nyomja meg a "
-"bekapcsológombot."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9687,9 +9620,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "A gyártó energiamódjai: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "A mikrofon nem tudott felvenni."
 
 msgid "The mic didn't hear the test tone."
 msgstr "A mikrofon nem hallotta a teszthangot."
@@ -9744,9 +9674,6 @@ msgstr "A hangszórókat és a mikrofont nem lehetett tesztelni."
 msgid "The test couldn't finish."
 msgstr "A teszt nem tudott befejeződni."
 
-msgid "The test starts in: {seconds}"
-msgstr "A teszt indul: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "A hangot nem lehetett lejátszani."
 
@@ -9756,16 +9683,6 @@ msgstr "A hang lejátszódott. Hallotta a hangszórókból?"
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr ""
 "Ez a számítógép nem jelzi, hogy elérte-e az alacsony fogyasztású állapotot."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr ""
-"Kapcsoljon be egy Bluetooth-eszközt a közelben, majd futtassa újra a "
-"tesztet."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Az alábbi Hang tesztelése és Mikrofon tesztelése gombbal ellenőrizheti saját"
-" maga."
 
 msgid "Wi-Fi download"
 msgstr "Wi-Fi-letöltés"
@@ -9788,3 +9705,200 @@ msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Az alvást nem tesztelték, mert ennek a számítógépnek az órája nem tudja "
 "felébreszteni."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr ""
+"Az egyik alkatrész még nem jelentkezett. 15 másodperc múlva újra tesztelünk."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Ébren az alvás után: {n}/{rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Ébren. Várakozás a Wi-Fi újracsatlakozására."
+
+msgid "Back to the list"
+msgstr "Vissza a listához"
+
+msgid "Battery and charging"
+msgstr "Akkumulátor és töltés"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Ellenőrizze, hogy a fedele vagy az adatvédelmi kapcsolója nyitva van-e, majd"
+" kattintson a „Teszt futtatása” gombra."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"Ellenőrizze, hogy a hálózaton van-e internet, majd kattintson a „Teszt "
+"futtatása” gombra."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "A grafika, a processzor és az akkumulátor ellenőrzése."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Az ellenőrzéshez kattintson fent a „Próbahang lejátszása” és a „Mikrofon "
+"felvétele és visszajátszása” gombra."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Kattintson a „Teszt futtatása” gombra, majd a megnyíló ablakban kattintson a"
+" Wi-Fi-hálózatára."
+
+msgid "Connected"
+msgstr "Csatlakoztatva"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Kábellel csatlakoztatva. Nem található Wi-Fi-hálózat, ezért a Wi-Fi nem lesz"
+" tesztelve."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Kábellel csatlakoztatva. A Wi-Fi teszteléséhez is kattintson lent egy "
+"hálózatra."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Csatlakoztatva: {network}. A Wi-Fi tesztelve lesz."
+
+msgid "Could not connect to {network}."
+msgstr "Nem sikerült csatlakozni ide: {network}."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Nem sikerült csatlakozni ide: {network}. Ellenőrizze a jelszót, majd "
+"kattintson rá újra."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"Nem sikerült csatlakozni ide: {network}. Kattintson rá az újrapróbáláshoz."
+
+msgid "Disk and memory"
+msgstr "Lemez és memória"
+
+msgid "Look for networks again"
+msgstr "Hálózatok keresése újra"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Wi-Fi-hálózatok keresése..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Munkahelyi vagy iskolai bejelentkezést igényel. Csatlakozzon hozzá a "
+"képernyő jobb felső sarkában lévő menüből."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Nincs csatlakozás, és nem található Wi-Fi-hálózat, ezért a Wi-Fi nem lesz "
+"tesztelve."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Nincs csatlakozás. Kattintson lent a Wi-Fi-hálózatára, hogy a Wi-Fi is "
+"tesztelhető legyen."
+
+msgid "Other"
+msgstr "Egyéb"
+
+msgid "Play a test sound"
+msgstr "Próbahang lejátszása"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Hang szól. A mikrofon figyel."
+
+msgid "Processor"
+msgstr "Processzor"
+
+msgid "Record and play back the microphone"
+msgstr "Mikrofon felvétele és visszajátszása"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Hosszú teszt futtatása (10 alvás)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Lefuttatja a hang- és alvástesztet?"
+
+msgid "Run the test"
+msgstr "Teszt futtatása"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Alvás: {n}/{rounds}. A képernyő körülbelül 20 másodpercre kikapcsol."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Valami itt nem fog működni: {parts}. Telepítés előtt olvassa el."
+
+msgid "Speakers and microphone"
+msgstr "Hangszórók és mikrofon"
+
+msgid "Start-up"
+msgstr "Indítás"
+
+msgid "Starting the test."
+msgstr "A teszt indul."
+
+msgid "Step 1: Wi-Fi"
+msgstr "1. lépés: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "2. lépés: Mi történik"
+
+msgid "Test finished. The results are below."
+msgstr "A teszt befejeződött. Az eredmények lent láthatók."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "A kamera, a Wi-Fi és a Bluetooth tesztelése."
+
+msgid "The microphone couldn't record."
+msgstr "A mikrofon nem tudott felvenni."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr ""
+"Ez a számítógép csatlakoztatva van ide: {network}. Kattintson a „Tovább” "
+"gombra."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Ez körülbelül 1 percig tart. Egy hang egyszer szól, miközben a mikrofon "
+"figyel."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Ez körülbelül {minutes} percig tart. Egy hang legalább {tones} alkalommal "
+"szól, miközben a mikrofon figyel. A képernyő {sleeps} alkalommal kikapcsol "
+"körülbelül 20 másodpercre, és magától újra bekapcsol. A teszt alatt ne "
+"csukja le a fedelet, és ne nyomjon meg egyetlen billentyűt sem. Ha a "
+"képernyő 30 másodpercnél tovább fekete marad, ez a számítógép magától nem "
+"ébred fel rendesen: nyomja meg a bekapcsológombot, hogy felébressze."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Kapcsoljon be egy közeli Bluetooth-eszközt, majd kattintson a „Teszt "
+"futtatása” gombra."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr ""
+"Írja be a(z) {network} jelszavát, majd kattintson a „Csatlakozás” gombra."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: csatlakoztatva ide: {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Az élő USB a teszt előtt rákérdez, először a Wi-Fivel"

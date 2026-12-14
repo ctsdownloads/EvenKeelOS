@@ -4011,9 +4011,6 @@ msgstr ""
 "Кейбіреулері, мысалы принтер драйверлері, жүйеге қосылады: олар келесі қайта "
 "іске қосқаннан кейін дайын болады."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Мұнда бірдеңе жұмыс істемейді. Орнату алдында оқып шығыңыз."
-
 msgid "Something stopped working after an update"
 msgstr "Жаңартудан кейін бірдеңе жұмыс істемей қалды"
 
@@ -9420,9 +9417,6 @@ msgstr "USB немесе гарнитура микрофоны жұмыс іст
 msgid "Authentication is required to test sleep"
 msgstr "Ұйқыны сынау үшін аутентификация қажет"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Қайта оянды: {n}-оянудан кейін барлығы сыналуда..."
-
 msgid "Battery charging"
 msgstr "Батареяны зарядтау"
 
@@ -9438,22 +9432,6 @@ msgstr "Bluetooth іздеу"
 
 msgid "Camera picture"
 msgstr "Камера суреті"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Оның қақпағының немесе құпиялылық ауыстырғышының ашық екенін тексеріп, "
-"сынақты қайта іске қосыңыз."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Желіде интернет бар екенін тексеріп, сынақты қайта іске қосыңыз."
-
-msgid "Checking power use..."
-msgstr "Қуат шығыны тексерілуде..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr ""
-"Жоғарғы оң жақтағы мәзірден Wi-Fi-ға қосылып, сынақты қайта іске қосыңыз."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Wi-Fi-ға қосылды, бірақ шағын жүктеп алу жұмыс істемеді."
@@ -9492,18 +9470,6 @@ msgstr "Ол ұйықтамай, {seconds} секундтан кейін өзд�
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Ол ұйқыға дейін жұмыс істеді, бірақ {n}-оянудан кейін істемеді."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Одан кейін динамиктер, микрофон, камера, Wi-Fi және Bluetooth сынақтан "
-"өтеді. Сосын компьютер 20 секундқа 3 рет ұйықтап, өздігінен оянады, әр "
-"оянудан кейін барлығы қайта сыналады. Сынақ кезінде тон ойнатылады. Ұйқыдан "
-"кейін 30 секундтан соң да экран қара болса, бұл компьютер дұрыс оянбайды."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Жақын маңда Bluetooth құрылғылары табылмады."
 
@@ -9513,20 +9479,11 @@ msgstr "Wi-Fi-ға қосылмаған, сондықтан сыналмады."
 msgid "Processor power control"
 msgstr "Процессордың қуатты басқаруы"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Толық сынақты іске қосу (10 ұйқы)"
-
 msgid "Second graphics chip"
 msgstr "Екінші графикалық чип"
 
-msgid "Skip the test"
-msgstr "Сынақты өткізіп жіберу"
-
 msgid "Sleep"
 msgstr "Ұйқы"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Ұйқы {n}/{rounds}: экран 20 секундқа қараңғыланады..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Сәтті өткен ұйқылар мен оянулар: {times}."
@@ -9543,26 +9500,8 @@ msgstr "Қазір 5 секунд сөйлеңіз. Содан кейін ол �
 msgid "Speakers and mic"
 msgstr "Динамиктер және микрофон"
 
-msgid "Test finished."
-msgstr "Сынақ аяқталды."
-
-msgid "Test skipped."
-msgstr "Сынақ өткізілді."
-
 msgid "Test sleep on this computer"
 msgstr "Осы компьютерде ұйқыны сынау"
-
-msgid "Test sound"
-msgstr "Дыбысты сынау"
-
-msgid "Test the mic"
-msgstr "Микрофонды сынау"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Динамиктер, микрофон, камера, Wi-Fi және Bluetooth сыналуда..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Сынақ жүріп жатыр. Қақпақты жаппаңыз және қуат түймесін баспаңыз."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9599,9 +9538,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Өндірушінің қуат режимдері: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Микрофон жаза алмады."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Микрофон сынақ тонын естімеді."
@@ -9656,9 +9592,6 @@ msgstr "Динамиктер мен микрофонды сынау мүмкін
 msgid "The test couldn't finish."
 msgstr "Сынақты аяқтау мүмкін болмады."
 
-msgid "The test starts in: {seconds}"
-msgstr "Сынақ басталуына: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Тонды ойнату мүмкін болмады."
 
@@ -9667,14 +9600,6 @@ msgstr "Тон ойнатылды. Оны динамиктерден естід�
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Бұл компьютер төмен қуат күйіне жеткенін хабарламайды."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Жақын маңдағы Bluetooth құрылғысын қосып, сынақты қайта іске қосыңыз."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Өзіңіз тексеру үшін төмендегі Дыбысты сынау және Микрофонды сынау түймелерін"
-" пайдаланыңыз."
 
 msgid "Wi-Fi download"
 msgstr "Wi-Fi арқылы жүктеп алу"
@@ -9694,3 +9619,186 @@ msgstr "Ұйқы виртуалды машинада тексерілмейді.
 
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr "Ұйқы тексерілмеді, себебі бұл компьютердің сағаты оны оята алмайды."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Бір бөлік әлі жауап бермеді. 15 секундтан кейін қайта сынаймыз."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "{n}/{rounds} ұйқыдан кейін оянды."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Оянды. Wi-Fi қайта қосылғанша күтілуде."
+
+msgid "Back to the list"
+msgstr "Тізімге оралу"
+
+msgid "Battery and charging"
+msgstr "Батарея және зарядтау"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Қақпағының немесе құпиялылық ауыстырғышының ашық екенін тексеріп, «Сынақты "
+"іске қосу» түймесін басыңыз."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"Желіде интернет бар екенін тексеріп, «Сынақты іске қосу» түймесін басыңыз."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Графика, процессор және батарея тексерілуде."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Өзіңіз тексеру үшін жоғарыдағы «Сынақ дыбысын ойнату» және «Микрофонды "
+"жазып, қайта ойнату» түймелерін басыңыз."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"«Сынақты іске қосу» түймесін басып, ашылған терезеде Wi-Fi желісін басыңыз."
+
+msgid "Connected"
+msgstr "Қосылған"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Кабель арқылы қосылған. Wi-Fi желілері табылмады, сондықтан Wi-Fi "
+"сыналмайды."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Кабель арқылы қосылған. Wi-Fi желісін де сынау үшін төмендегі желіні "
+"басыңыз."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "{network} желісіне қосылған. Wi-Fi сыналады."
+
+msgid "Could not connect to {network}."
+msgstr "{network} желісіне қосыла алмады."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"{network} желісіне қосыла алмады. Парольді тексеріп, желіні қайта басыңыз."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "{network} желісіне қосыла алмады. Қайталап көру үшін желіні басыңыз."
+
+msgid "Disk and memory"
+msgstr "Диск және жад"
+
+msgid "Look for networks again"
+msgstr "Желілерді қайта іздеу"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Wi-Fi желілері ізделуде..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Жұмыс немесе мектеп тіркелгісімен кіру керек. Экранның оң жақ жоғарғы "
+"бұрышындағы мәзір арқылы қосылыңыз."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "Қосылмаған және Wi-Fi желілері табылмады, сондықтан Wi-Fi сыналмайды."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr "Қосылмаған. Wi-Fi де сыналуы үшін төмендегі Wi-Fi желісін басыңыз."
+
+msgid "Other"
+msgstr "Басқа"
+
+msgid "Play a test sound"
+msgstr "Сынақ дыбысын ойнату"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Тон ойнатылуда. Микрофон тыңдап тұр."
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Record and play back the microphone"
+msgstr "Микрофонды жазып, қайта ойнату"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Ұзақ сынақты іске қосу (10 ұйқы)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Дыбыс пен ұйқы сынағын іске қосасыз ба?"
+
+msgid "Run the test"
+msgstr "Сынақты іске қосу"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "{n}/{rounds} ұйқы. Экран шамамен 20 секундқа өшеді."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Мұнда бір нәрсе жұмыс істемейді: {parts}. Орнату алдында мұны оқыңыз."
+
+msgid "Speakers and microphone"
+msgstr "Динамиктер және микрофон"
+
+msgid "Start-up"
+msgstr "Іске қосылу"
+
+msgid "Starting the test."
+msgstr "Сынақ басталуда."
+
+msgid "Step 1: Wi-Fi"
+msgstr "1-қадам: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "2-қадам: Не болады"
+
+msgid "Test finished. The results are below."
+msgstr "Сынақ аяқталды. Нәтижелер төменде."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Камера, Wi-Fi және Bluetooth сынаққа алынуда."
+
+msgid "The microphone couldn't record."
+msgstr "Микрофон жаза алмады."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Бұл компьютер {network} желісіне қосылған. «Келесі» түймесін басыңыз."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Бұл шамамен 1 минут алады. Микрофон тыңдап тұрғанда тон бір рет ойнатылады."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Бұл шамамен {minutes} минут алады. Микрофон тыңдап тұрғанда тон {tones} рет "
+"немесе одан да көп ойнатылады. Экран {sleeps} рет шамамен 20 секундқа өшіп, "
+"өздігінен қайта қосылады. Сынақ кезінде қақпағын жаппаңыз және ешбір пернені"
+" баспаңыз. Экран 30 секундтан артық қара болып тұрса, бұл компьютер "
+"өздігінен дұрыс оянбайды: оятуға қуат түймесін басыңыз."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Жақын жердегі Bluetooth құрылғысын қосып, «Сынақты іске қосу» түймесін "
+"басыңыз."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "{network} үшін парольді енгізіп, «Қосылу» түймесін басыңыз."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: {network} желісіне қосылған."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Live USB сынаққа дейін сұрайды, алдымен Wi-Fi"

@@ -3896,9 +3896,6 @@ msgstr ""
 "บางอย่าง เช่น ไดรเวอร์เครื่องพิมพ์ จะถูกเพิ่มเข้าไปในระบบ: "
 "พร้อมใช้งานหลังรีสตาร์ทครั้งถัดไป"
 
-msgid "Something here won't work. Read it before installing."
-msgstr "มีบางอย่างที่นี่จะไม่ทำงาน อ่านก่อนติดตั้ง"
-
 msgid "Something stopped working after an update"
 msgstr "มีบางอย่างหยุดทำงานหลังจากอัปเดต"
 
@@ -9217,9 +9214,6 @@ msgstr "ไมค์ USB หรือไมค์หูฟังใช้งา�
 msgid "Authentication is required to test sleep"
 msgstr "ต้องยืนยันตัวตนเพื่อทดสอบการพักเครื่อง"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "ตื่นขึ้นมาอีกครั้ง: กำลังทดสอบทุกอย่างหลังตื่นครั้งที่ {n}..."
-
 msgid "Battery charging"
 msgstr "การชาร์จแบตเตอรี่"
 
@@ -9234,20 +9228,6 @@ msgstr "การค้นหา Bluetooth"
 
 msgid "Camera picture"
 msgstr "ภาพจากกล้อง"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"ตรวจดูว่าฝาครอบหรือสวิตช์ความเป็นส่วนตัวของกล้องเปิดอยู่ แล้วทดสอบอีกครั้ง"
-
-msgid "Check the network has internet, then run the test again."
-msgstr "ตรวจดูว่าเครือข่ายมีอินเทอร์เน็ต แล้วทดสอบอีกครั้ง"
-
-msgid "Checking power use..."
-msgstr "กำลังตรวจสอบการใช้พลังงาน..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "เชื่อมต่อ Wi-Fi จากเมนูมุมขวาบน แล้วทดสอบอีกครั้ง"
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "เชื่อมต่อ Wi-Fi ได้ แต่ดาวน์โหลดไฟล์เล็กๆ ไม่สำเร็จ"
@@ -9283,19 +9263,6 @@ msgstr "ตื่นเองหลังจาก {seconds} วินาที 
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "ใช้งานได้ก่อนพักเครื่อง แต่ใช้ไม่ได้หลังตื่นครั้งที่ {n}"
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"จากนั้นจะทดสอบลำโพง ไมค์ กล้อง Wi-Fi และ Bluetooth "
-"แล้วคอมพิวเตอร์จะพักเครื่อง 3 ครั้ง ครั้งละ 20 วินาที และตื่นเอง "
-"โดยจะทดสอบทุกอย่างอีกครั้งหลังตื่นแต่ละครั้ง ระหว่างทดสอบจะมีเสียงดังขึ้น "
-"หากหน้าจอยังดำอยู่ 30 วินาทีหลังพักเครื่อง "
-"แสดงว่าคอมพิวเตอร์เครื่องนี้ตื่นไม่ถูกต้อง"
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "ไม่พบอุปกรณ์ Bluetooth ใกล้เคียง"
 
@@ -9305,20 +9272,11 @@ msgstr "ไม่ได้เชื่อมต่อ Wi-Fi จึงไม่�
 msgid "Processor power control"
 msgstr "การควบคุมพลังงานของโปรเซสเซอร์"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "ทดสอบแบบละเอียด (พักเครื่อง 10 ครั้ง)"
-
 msgid "Second graphics chip"
 msgstr "ชิปกราฟิกตัวที่สอง"
 
-msgid "Skip the test"
-msgstr "ข้ามการทดสอบ"
-
 msgid "Sleep"
 msgstr "พักเครื่อง"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "พักเครื่องครั้งที่ {n} จาก {rounds}: หน้าจอจะมืดเป็นเวลา 20 วินาที..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "พักเครื่องและตื่นสำเร็จ: {times}"
@@ -9335,26 +9293,8 @@ msgstr "พูดได้เลยเป็นเวลา 5 วินาที
 msgid "Speakers and mic"
 msgstr "ลำโพงและไมค์"
 
-msgid "Test finished."
-msgstr "ทดสอบเสร็จแล้ว"
-
-msgid "Test skipped."
-msgstr "ข้ามการทดสอบแล้ว"
-
 msgid "Test sleep on this computer"
 msgstr "ทดสอบการพักเครื่องบนคอมพิวเตอร์เครื่องนี้"
-
-msgid "Test sound"
-msgstr "ทดสอบเสียง"
-
-msgid "Test the mic"
-msgstr "ทดสอบไมค์"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "กำลังทดสอบลำโพง ไมค์ กล้อง Wi-Fi และ Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "กำลังทดสอบ อย่าปิดฝาเครื่องหรือกดปุ่มเปิดปิด"
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9391,9 +9331,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "โหมดพลังงานของผู้ผลิต: {modes}"
-
-msgid "The mic couldn't record."
-msgstr "ไมค์บันทึกเสียงไม่ได้"
 
 msgid "The mic didn't hear the test tone."
 msgstr "ไมค์ไม่ได้ยินเสียงทดสอบ"
@@ -9444,9 +9381,6 @@ msgstr "ทดสอบลำโพงและไมค์ไม่ได้"
 msgid "The test couldn't finish."
 msgstr "ทดสอบไม่เสร็จ"
 
-msgid "The test starts in: {seconds}"
-msgstr "การทดสอบจะเริ่มใน: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "เล่นเสียงไม่ได้"
 
@@ -9455,12 +9389,6 @@ msgstr "เล่นเสียงแล้ว คุณได้ยินเ�
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "คอมพิวเตอร์เครื่องนี้ไม่แจ้งว่าเข้าสู่สถานะพลังงานต่ำหรือไม่"
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "เปิดอุปกรณ์ Bluetooth ที่อยู่ใกล้ๆ แล้วทดสอบอีกครั้ง"
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr "ใช้ปุ่มทดสอบเสียงและทดสอบไมค์ด้านล่างเพื่อตรวจสอบด้วยตัวเอง"
 
 msgid "Wi-Fi download"
 msgstr "ดาวน์โหลดผ่าน Wi-Fi"
@@ -9481,3 +9409,178 @@ msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "ไม่ได้ทดสอบการพักเครื่อง "
 "เพราะนาฬิกาของคอมพิวเตอร์เครื่องนี้ปลุกเครื่องไม่ได้"
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "ส่วนหนึ่งยังไม่ตอบกลับ จะทดสอบอีกครั้งใน 15 วินาที"
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "ตื่นแล้วหลังพักเครื่องครั้งที่ {n} จาก {rounds}"
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "ตื่นแล้ว กำลังรอให้ Wi-Fi เชื่อมต่อใหม่"
+
+msgid "Back to the list"
+msgstr "กลับไปที่รายการ"
+
+msgid "Battery and charging"
+msgstr "แบตเตอรี่และการชาร์จ"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr "ตรวจสอบว่าฝาปิดหรือสวิตช์ความเป็นส่วนตัวเปิดอยู่ แล้วคลิก “ทดสอบ”"
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "ตรวจสอบว่าเครือข่ายมีอินเทอร์เน็ต แล้วคลิก “ทดสอบ”"
+
+msgid "Checking the graphics, processor and battery."
+msgstr "กำลังตรวจสอบกราฟิก โปรเซสเซอร์ และแบตเตอรี่"
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"คลิก “เล่นเสียงทดสอบ” และ “อัดเสียงจากไมโครโฟนแล้วเล่นกลับ” "
+"ที่ด้านบนเพื่อตรวจสอบด้วยตัวคุณเอง"
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr "คลิก “ทดสอบ” แล้วคลิกเครือข่าย Wi-Fi ของคุณในหน้าต่างที่เปิดขึ้น"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "เชื่อมต่อด้วยสายแล้ว ไม่พบเครือข่าย Wi-Fi จึงจะไม่ทดสอบ Wi-Fi"
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"เชื่อมต่อด้วยสายแล้ว หากต้องการทดสอบ Wi-Fi ด้วย ให้คลิกเครือข่ายด้านล่าง"
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "เชื่อมต่อกับ {network} แล้ว จะทดสอบ Wi-Fi"
+
+msgid "Could not connect to {network}."
+msgstr "เชื่อมต่อกับ {network} ไม่ได้"
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"เชื่อมต่อกับ {network} ไม่ได้ ตรวจสอบรหัสผ่าน "
+"แล้วคลิกที่เครือข่ายนั้นอีกครั้ง"
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "เชื่อมต่อกับ {network} ไม่ได้ คลิกที่เครือข่ายนั้นเพื่อลองอีกครั้ง"
+
+msgid "Disk and memory"
+msgstr "ดิสก์และหน่วยความจำ"
+
+msgid "Look for networks again"
+msgstr "ค้นหาเครือข่ายอีกครั้ง"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "กำลังค้นหาเครือข่าย Wi-Fi..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"ต้องลงชื่อเข้าใช้ด้วยบัญชีที่ทำงานหรือโรงเรียน "
+"เข้าร่วมได้จากเมนูที่มุมขวาบนของหน้าจอ"
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "ไม่ได้เชื่อมต่อ และไม่พบเครือข่าย Wi-Fi จึงจะไม่ทดสอบ Wi-Fi"
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"ไม่ได้เชื่อมต่อ คลิกเครือข่าย Wi-Fi ของคุณด้านล่างเพื่อให้ทดสอบ Wi-Fi ด้วย"
+
+msgid "Other"
+msgstr "อื่น ๆ"
+
+msgid "Play a test sound"
+msgstr "เล่นเสียงทดสอบ"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "กำลังเล่นเสียงโทน ไมโครโฟนกำลังฟังอยู่"
+
+msgid "Processor"
+msgstr "โปรเซสเซอร์"
+
+msgid "Record and play back the microphone"
+msgstr "อัดเสียงจากไมโครโฟนแล้วเล่นกลับ"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "ทดสอบแบบยาว (พักเครื่อง 10 ครั้ง)"
+
+msgid "Run the sound and sleep test?"
+msgstr "เรียกใช้การทดสอบเสียงและการพักเครื่องหรือไม่"
+
+msgid "Run the test"
+msgstr "ทดสอบ"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "พักเครื่องครั้งที่ {n} จาก {rounds} หน้าจอจะดับประมาณ 20 วินาที"
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "มีบางอย่างที่นี่จะใช้งานไม่ได้: {parts} โปรดอ่านก่อนติดตั้ง"
+
+msgid "Speakers and microphone"
+msgstr "ลำโพงและไมโครโฟน"
+
+msgid "Start-up"
+msgstr "การเริ่มต้นระบบ"
+
+msgid "Starting the test."
+msgstr "กำลังเริ่มการทดสอบ"
+
+msgid "Step 1: Wi-Fi"
+msgstr "ขั้นตอนที่ 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "ขั้นตอนที่ 2: จะเกิดอะไรขึ้น"
+
+msgid "Test finished. The results are below."
+msgstr "ทดสอบเสร็จแล้ว ผลลัพธ์อยู่ด้านล่าง"
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "กำลังทดสอบกล้อง Wi-Fi และ Bluetooth"
+
+msgid "The microphone couldn't record."
+msgstr "ไมโครโฟนอัดเสียงไม่ได้"
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "คอมพิวเตอร์เครื่องนี้เชื่อมต่อกับ {network} แล้ว คลิก “ถัดไป”"
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr "ใช้เวลาประมาณ 1 นาที จะมีเสียงโทนดัง 1 ครั้งขณะที่ไมโครโฟนฟังอยู่"
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"ใช้เวลาประมาณ {minutes} นาที จะมีเสียงโทนดัง {tones} "
+"ครั้งขึ้นไปขณะที่ไมโครโฟนฟังอยู่ หน้าจอจะดับ {sleeps} ครั้ง ครั้งละประมาณ 20"
+" วินาที แล้วเปิดกลับมาเอง ห้ามปิดฝาหรือกดปุ่มใด ๆ ระหว่างการทดสอบ "
+"หากหน้าจอดำนานกว่า 30 วินาที แสดงว่าคอมพิวเตอร์เครื่องนี้ตื่นเองไม่ถูกต้อง "
+"ให้กดปุ่มเปิดปิดเครื่องเพื่อปลุก"
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "เปิดอุปกรณ์ Bluetooth ที่อยู่ใกล้ ๆ แล้วคลิก “ทดสอบ”"
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "พิมพ์รหัสผ่านสำหรับ {network} แล้วคลิก “เชื่อมต่อ”"
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: เชื่อมต่อกับ {network} แล้ว"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "USB แบบ Live จะถามก่อนการทดสอบ โดยเริ่มจาก Wi-Fi"

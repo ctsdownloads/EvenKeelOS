@@ -10,24 +10,26 @@ from conftest import ISO_SRC
 from panel_fakes import Program, Widget, fresh_modules, install_toolkit
 from recorder import recording
 
-LEVELS = ["good", "limited", "bad"]
-MODULES = ["data", "fitcheck", "fitcheck_power", "fitcheck_sound", "fitcheck_test", "i18n"]     # the program loads
+MODULES = ["data", "fitcheck", "fitcheck_power", "fitcheck_sound", "fitcheck_test", "i18n", "wifi_join",
+           "wifi_panel"]     # the program loads
 RESULTS = [("good", "Memory", "16 GB.", ""), ("limited", "Wi-Fi", "Not found.", "Use a cable."),
-           ("bad", "Disks", "None.", "")]
+           ("bad", "Disk", "None.", "")]
 
 
 class Kept:
     """What the window made: every widget of the kinds the tests look at."""
 
     def __init__(self):
-        self.buttons, self.rows, self.dialogs, self.groups = [], [], [], []
+        self.buttons, self.rows, self.dialogs, self.groups, self.tests = [], [], [], [], []
 
     def button(self, label):
         return next(b for b in self.buttons if b.kwargs["label"] == label)
 
     def press(self, label):
-        (_name, handler, _args), = self.button(label).handlers
-        handler(self.button(label))
+        """Clicks the newest button with this label (each test dialog makes its own Start the test)."""
+        button = [b for b in self.buttons if b.kwargs["label"] == label][-1]
+        (_name, handler, _args), = button.handlers
+        handler(button)
 
 
 @pytest.fixture
@@ -39,6 +41,7 @@ def live(monkeypatch):
     toolkit.Adw.ActionRow = recording(toolkit.Adw.ActionRow, kept.rows)
     toolkit.Adw.AlertDialog = recording(toolkit.Adw.AlertDialog, kept.dialogs)
     toolkit.Adw.PreferencesGroup = recording(toolkit.Adw.PreferencesGroup, kept.groups)
+    toolkit.Adw.Dialog = recording(toolkit.Adw.Dialog, kept.tests)
     toolkit.GLib.idle_add = lambda function, *args: function(*args)
     monkeypatch.syspath_prepend(str(ISO_SRC / "evenkeel-os-installer"))
     monkeypatch.setitem(sys.modules, "langtable", types.ModuleType("langtable"))
@@ -46,6 +49,8 @@ def live(monkeypatch):
         module = evenkeel_os_ui.load_program("iso/src/evenkeel-os-live-welcome", "live_welcome")
         monkeypatch.setattr(module.fitcheck, "check", lambda: RESULTS)
         monkeypatch.setattr(module.fitcheck, "report", lambda results: f"report of {len(results)}\n")
+        monkeypatch.setattr(module.data, "network", lambda: (True, []))
+        monkeypatch.setattr(module.fitcheck_power, "untestable", lambda: None)
         monkeypatch.setattr(module.threading, "Thread", lambda target, args=(), **_kw: types.SimpleNamespace(
             start=lambda: target(*args)))
         yield module, kept, lambda: module.Welcome(None)
@@ -55,23 +60,25 @@ def toasts(welcome):
     return [toast.kwargs["title"] for (toast,) in welcome.toasts.told("add_toast")]
 
 
-def test_the_window_shows_each_part_with_what_was_found_and_what_to_do(live):
+def test_the_window_shows_each_part_in_its_own_section_with_what_was_found_and_what_to_do(live):
     module, kept, make = live
     welcome = make()
     assert welcome.results == RESULTS
+    assert [g.kwargs["title"] for g in welcome.sections] == ["Wi-Fi", "Disk and memory"]
     parts = kept.rows[:3]
-    assert [row.kwargs["title"] for row in parts] == ["Memory", "Wi-Fi", "Disks"]
-    assert [row.kwargs["subtitle"] for row in parts] == ["16 GB.", "Not found. Use a cable.", "None."]
+    assert [row.kwargs["title"] for row in parts] == ["Wi-Fi", "Memory", "Disk"]
+    assert [row.kwargs["subtitle"] for row in parts] == ["Not found. Use a cable.", "16 GB.", "None."]
     icons = [row.told("add_prefix")[0][0].kwargs for row in parts]
     assert [(i["icon_name"], i["css_classes"]) for i in icons] == [
-        (module.ICONS[level][0], [module.ICONS[level][1]]) for level in LEVELS]
+        (module.ICONS[level][0], [module.ICONS[level][1]]) for level in ("limited", "good", "bad")]
 
 
-def test_a_bad_part_tells_the_person_to_read_before_installing(live):
+def test_a_bad_part_is_named_at_the_top_so_the_person_reads_it_before_installing(live):
     _module, kept, make = live
     make()
     group = kept.groups[1]
-    assert group.told("set_description") == [("Something here won't work. Read it before installing.",)]
+    assert group.told("set_description") == [("Something here won't work: Disk and memory. Read it before "
+                                              "installing.",)]
     assert len(group.told("remove")) == 1
 
 
@@ -81,6 +88,12 @@ def test_with_no_bad_part_the_description_points_to_install_or_try_it_first(live
     make()
     (text,), = kept.groups[1].told("set_description")
     assert text.startswith("Install EvenKeelOS puts it on this computer.")
+
+
+def test_a_part_with_no_section_of_its_own_goes_under_other(live, monkeypatch):
+    module, _kept, make = live
+    monkeypatch.setattr(module.fitcheck, "check", lambda: [("good", "Something new", "Fine.", "")])
+    assert [g.kwargs["title"] for g in make().sections] == ["Other"]
 
 
 def test_save_the_results_waits_for_the_check_to_finish(live, monkeypatch):
@@ -243,81 +256,123 @@ TESTED = [("good", "Sleep", "Sleeps and wake-ups that worked: 3.", ""), ("bad", 
 
 @pytest.fixture
 def sound_and_sleep(live, monkeypatch):
-    """The window after the quick check; gives (module, kept, welcome, the countdown's tick, test runs asked for)."""
+    """The window after the quick check, its test dialog open; gives (module, kept, welcome, test runs asked for)."""
     module, kept, make = live
-    ticks, runs = [], []
-    monkeypatch.setattr(module.GLib, "timeout_add_seconds", lambda _s, tick: ticks.append(tick))
+    runs = []
 
     def fake_test(rounds, progress):
         runs.append(rounds)
-        progress(module.fitcheck.words("Sleep 1 of 3..."))
+        progress("Sleep 1 of 3. The screen turns off for about 20 seconds.")
         return TESTED
     monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", fake_test)
     welcome = make()
-    return module, kept, welcome, ticks[0], runs
+    return module, kept, welcome, runs
 
 
-def test_the_test_counts_down_then_starts_by_itself_and_its_results_are_saved_too(sound_and_sleep):
-    _module, kept, welcome, tick, runs = sound_and_sleep
-    assert welcome.status.kwargs["title"] == "The test starts in: 10"
-    assert [tick() for _ in range(9)] == [True] * 9
-    assert welcome.status.told("set_title")[-1] == ("The test starts in: 1",)
-    assert tick() is False
-    assert runs == [3]
-    assert welcome.status.told("set_subtitle")[0][0].english == "Sleep 1 of 3..."
-    assert [row.kwargs["title"] for row in welcome.test_rows] == ["Sleep", "Camera picture"]
-    assert welcome.results == RESULTS + TESTED
-    assert welcome.status.told("set_title")[-1] == ("Test finished.",)
-    assert welcome.more.told("set_visible")[-1] == (True,)
-    assert tick() is False
+def label_texts(dialog):
+    """Every label in the dialog, in order."""
+    box = dialog.told("set_child")[0][0].kwargs["content"].kwargs["child"]
+    return [w.kwargs["label"] for (w,) in box.told("append") if "label" in w.kwargs]
 
 
-def test_skipping_stops_the_countdown_and_offers_the_other_tests(sound_and_sleep):
-    _module, kept, welcome, tick, runs = sound_and_sleep
-    kept.press("Skip the test")
-    assert tick() is False
+def test_after_the_quick_check_a_dialog_asks_before_testing_and_says_what_will_happen(sound_and_sleep):
+    _module, kept, welcome, runs = sound_and_sleep
+    dialog, = kept.tests
+    assert dialog.told("present") == [(welcome,)]
+    assert label_texts(dialog) == [
+        "Run the sound and sleep test?", "Step 1: Wi-Fi", "Step 2: What happens",
+        "This takes about 3 minutes. A tone plays 4 times or more while the microphone listens. The screen turns "
+        "off 3 times for about 20 seconds and turns back on by itself. Don't close the lid or press any keys during "
+        "the test. If the screen stays black for more than 30 seconds, this computer doesn't wake up properly by "
+        "itself: press the power button to wake it."]
     assert runs == []
-    assert welcome.status.told("set_title") == [("Test skipped.",)]
-    assert welcome.more.told("set_visible") == [(True,)]
+    view = dialog.told("set_child")[0][0]
+    assert [b.kwargs["label"] for (b,) in view.told("add_bottom_bar")[0][0].told("append")] == [
+        "Not now", "Start the test"]          # fixed at the bottom, never scrolled away
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (True,)
 
 
-def test_the_thorough_test_sleeps_ten_times_and_replaces_the_earlier_results(sound_and_sleep):
-    _module, kept, welcome, tick, runs = sound_and_sleep
-    for _ in range(10):
-        tick()
-    first = welcome.test_rows
-    kept.press("Run the thorough test (10 sleeps)")
-    assert runs == [3, 10]
-    assert [args for args in welcome.test.told("remove")] == [(row,) for row in first]
+def test_start_waits_while_the_wifi_list_is_busy(sound_and_sleep):
+    _module, kept, welcome, _runs = sound_and_sleep
+    welcome.wifi.chosen = {"ssid": "Cafe", "secured": True}
+    welcome.wifi.changed()
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (False,)
+
+
+def test_where_sleep_can_t_be_tested_the_dialog_says_so_instead(live, monkeypatch):
+    module, kept, make = live
+    reason = module.fitcheck.words("Sleep isn't tested in a virtual machine.")
+    monkeypatch.setattr(module.fitcheck_power, "untestable", lambda: ("limited", "Sleep", reason, ""))
+    make()
+    assert label_texts(kept.tests[0])[-1] == ("This takes about 1 minute. A tone plays once while the microphone "
+                                              "listens. Sleep isn't tested in a virtual machine.")
+
+
+def test_not_now_closes_the_dialog_and_runs_nothing(sound_and_sleep):
+    _module, kept, _welcome, runs = sound_and_sleep
+    kept.press("Not now")
+    assert kept.tests[0].told("close") == [()]
+    assert runs == []
+
+
+def test_start_runs_the_test_shows_each_step_then_closes_and_shows_the_results_by_part(sound_and_sleep):
+    _module, kept, welcome, runs = sound_and_sleep
+    dialog, = kept.tests
+    kept.press("Start the test")
+    assert runs == [3]
+    assert welcome.status.told("set_label") == [("Starting the test.",),
+                                                ("Sleep 1 of 3. The screen turns off for about 20 seconds.",)]
+    assert dialog.told("set_can_close") == [(False,), (True,)]
+    assert welcome.question.told("set_visible") == [(False,)]
+    assert welcome.header.told("set_show_end_title_buttons") == [(False,)]
+    assert dialog.told("close") == [()]
+    assert welcome.results == RESULTS + TESTED
+    assert [g.kwargs["title"] for g in welcome.sections] == ["Camera", "Wi-Fi", "Sleep", "Disk and memory"]
+    assert toasts(welcome) == ["Test finished. The results are below."]
+
+
+@pytest.mark.parametrize(("button", "rounds", "words"), [
+    ("Run the test", 3, "about 3 minutes. A tone plays 4 times or more while the microphone listens. The screen "
+                        "turns off 3 times"),
+    ("Run the long test (10 sleeps)", 10, "about 8 minutes. A tone plays 11 times or more while the microphone "
+                                          "listens. The screen turns off 10 times")])
+def test_the_buttons_at_the_top_open_the_dialog_again_for_their_test(sound_and_sleep, button, rounds, words):
+    _module, kept, _welcome, runs = sound_and_sleep
+    kept.press(button)
+    assert words in label_texts(kept.tests[-1])[-1]
+    kept.press("Start the test")
+    assert runs == [rounds]
 
 
 def test_a_test_that_cannot_finish_shows_one_limited_line_with_the_reason(sound_and_sleep, monkeypatch):
-    module, kept, welcome, _tick, _runs = sound_and_sleep
+    module, kept, welcome, _runs = sound_and_sleep
 
     def broken(_rounds, _progress):
         raise OSError("pkexec is missing")
     monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", broken)
-    kept.press("Run the thorough test (10 sleeps)")
+    kept.press("Start the test")
     (level, part, found, todo), = welcome.results[len(RESULTS):]
     assert (level, part.english, found.english, todo) == ("limited", "Sound and sleep test",
                                                           "The test couldn't finish.", "pkexec is missing")
 
 
 @pytest.mark.parametrize(("button", "worked", "messages"), [
-    (("Test sound", "play_tone"), True, ["The tone played. Did you hear it from the speakers?"]),
-    (("Test sound", "play_tone"), False, ["The tone couldn't play."]),
-    (("Test the mic", "mic_echo"), True, ["Speak now for 5 seconds. Then it plays back.", "Did you hear yourself?"]),
-    (("Test the mic", "mic_echo"), False, ["Speak now for 5 seconds. Then it plays back.",
-                                           "The mic couldn't record."])])
-def test_test_sound_and_test_the_mic_say_how_it_went(sound_and_sleep, monkeypatch, button, worked, messages):
-    module, kept, welcome, _tick, _runs = sound_and_sleep
+    (("Play a test sound", "play_tone"), True, ["The tone played. Did you hear it from the speakers?"]),
+    (("Play a test sound", "play_tone"), False, ["The tone couldn't play."]),
+    (("Record and play back the microphone", "mic_echo"), True, ["Speak now for 5 seconds. Then it plays back.",
+                                                                 "Did you hear yourself?"]),
+    (("Record and play back the microphone", "mic_echo"), False, ["Speak now for 5 seconds. Then it plays back.",
+                                                                  "The microphone couldn't record."])])
+def test_play_a_sound_and_record_the_microphone_say_how_it_went(sound_and_sleep, monkeypatch, button, worked,
+                                                                 messages):
+    module, kept, welcome, _runs = sound_and_sleep
     monkeypatch.setattr(module.fitcheck_test, button[1], lambda: worked)
     kept.press(button[0])
     assert toasts(welcome) == messages
 
 
 def test_while_the_test_runs_the_window_can_t_close_and_install_and_try_wait(sound_and_sleep, monkeypatch):
-    module, kept, welcome, _tick, _runs = sound_and_sleep
+    module, kept, welcome, _runs = sound_and_sleep
     (_name, can_close, _args), = [h for h in welcome.handlers if h[0] == "close-request"]
     during = []
 
@@ -326,7 +381,7 @@ def test_while_the_test_runs_the_window_can_t_close_and_install_and_try_wait(sou
         return TESTED
     monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", watched)
     assert can_close(welcome) is False
-    kept.press("Run the thorough test (10 sleeps)")
+    kept.press("Start the test")
     assert during == [(True, [(False,), (False,)])]
     assert [b.kwargs["label"] for b in welcome.leave] == ["Try it first", "Install EvenKeelOS"]
     assert [b.told("set_sensitive")[-1] for b in welcome.leave] == [(True,), (True,)]

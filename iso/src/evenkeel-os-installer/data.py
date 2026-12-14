@@ -190,14 +190,29 @@ def save_to_stick(path, source, name):
     return ""
 
 
+def wifi_about(wifi):
+    """A Wi-Fi network's line under its name: connected, its signal, and what joining it needs."""
+    if wifi["connected"]:
+        return _("Connected")
+    if wifi["sign_in"]:
+        return _("Needs a work or school sign-in. Join it from the menu at the top right of the screen.")
+    return (_("Signal {percent}%, password needed") if wifi["secured"] else _("Signal {percent}%")).format(
+        percent=wifi["signal"])
+
+
 def network():
-    """(wired connected?, [{"ssid", "signal", "secured"}]) from NetworkManager, strongest Wi-Fi first."""
+    """(wired connected?, [{"ssid", "signal", "secured", "connected", "sign_in"}]), strongest Wi-Fi first."""
+    # One name sent by several access points (dual-band, mesh) is one network; OWE needs no password, 802.1X a sign-in
     wired = any(net.fields(line)[:2] == ["ethernet", "connected"]
                 for line in net.nmcli("-f", "TYPE,STATE", "device") or [])
-    seen, wifi = set(), []
-    for line in net.nmcli("-f", "SSID,SIGNAL,SECURITY", "device", "wifi", "list") or []:
-        ssid, signal, security = (net.fields(line) + ["", "", ""])[:3]
-        if ssid and ssid not in seen:
-            seen.add(ssid)
-            wifi.append({"ssid": ssid, "signal": int(signal or 0), "secured": security not in ("", "--")})
-    return wired, sorted(wifi, key=lambda w: -w["signal"])
+    wifi = {}
+    for line in net.nmcli("-f", "IN-USE,SSID,SIGNAL,SECURITY", "device", "wifi", "list") or []:
+        in_use, ssid, signal, security = (net.fields(line) + ["", "", "", ""])[:4]
+        if not ssid:
+            continue
+        kinds = security.split()
+        found = wifi.setdefault(ssid, {"ssid": ssid, "signal": int(signal or 0), "connected": False,
+                                       "secured": security not in ("", "--") and not {"OWE", "OWE-TM"} & set(kinds),
+                                       "sign_in": "802.1X" in kinds})
+        found["connected"] = found["connected"] or in_use == "*"
+    return wired, sorted(wifi.values(), key=lambda w: -w["signal"])

@@ -3952,9 +3952,6 @@ msgstr ""
 "Noen, som skriverdrivere, legges til i systemet: De er klare etter neste "
 "omstart."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Noe her kommer ikke til å fungere. Les det før du installerer."
-
 msgid "Something stopped working after an update"
 msgstr "Noe sluttet å fungere etter en oppdatering"
 
@@ -9338,9 +9335,6 @@ msgstr "En USB- eller headset-mikrofon fungerer."
 msgid "Authentication is required to test sleep"
 msgstr "Godkjenning kreves for å teste hvilemodus"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Våken igjen: tester alt etter oppvåkning {n}..."
-
 msgid "Battery charging"
 msgstr "Batteriet lades"
 
@@ -9355,21 +9349,6 @@ msgstr "Bluetooth-søk"
 
 msgid "Camera picture"
 msgstr "Kamerabilde"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Sjekk at dekselet eller personvernbryteren er åpen, og kjør så testen på "
-"nytt."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Sjekk at nettverket har internett, og kjør så testen på nytt."
-
-msgid "Checking power use..."
-msgstr "Sjekker strømforbruk..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "Koble til Wi-Fi i menyen øverst til høyre, og kjør så testen på nytt."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Koblet til Wi-Fi, men en liten nedlasting fungerte ikke."
@@ -9406,19 +9385,6 @@ msgstr "Den våknet av seg selv etter {seconds} sekunder i stedet for å hvile."
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Den fungerte før hvilemodus, men ikke etter oppvåkning {n}."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Deretter testes høyttalere, mikrofon, kamera, Wi-Fi og Bluetooth. Så går "
-"datamaskinen i hvilemodus 3 ganger i 20 sekunder og våkner av seg selv, og "
-"alt testes på nytt etter hver oppvåkning. En tone spilles av under testen. "
-"Hvis skjermen fortsatt er svart 30 sekunder etter hvilemodus, våkner ikke "
-"denne datamaskinen som den skal."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Fant ingen Bluetooth-enheter i nærheten."
 
@@ -9428,20 +9394,11 @@ msgstr "Ikke koblet til Wi-Fi, så den ble ikke testet."
 msgid "Processor power control"
 msgstr "Strømstyring for prosessoren"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Kjør den grundige testen (10 hvilemoduser)"
-
 msgid "Second graphics chip"
 msgstr "Andre grafikkbrikke"
 
-msgid "Skip the test"
-msgstr "Hopp over testen"
-
 msgid "Sleep"
 msgstr "Hvilemodus"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Hvilemodus {n} av {rounds}: skjermen blir mørk i 20 sekunder..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Hvilemoduser og oppvåkninger som fungerte: {times}."
@@ -9458,26 +9415,8 @@ msgstr "Snakk nå i 5 sekunder. Deretter spilles det av."
 msgid "Speakers and mic"
 msgstr "Høyttalere og mikrofon"
 
-msgid "Test finished."
-msgstr "Testen er ferdig."
-
-msgid "Test skipped."
-msgstr "Testen ble hoppet over."
-
 msgid "Test sleep on this computer"
 msgstr "Test hvilemodus på denne datamaskinen"
-
-msgid "Test sound"
-msgstr "Test lyd"
-
-msgid "Test the mic"
-msgstr "Test mikrofonen"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Tester høyttalere, mikrofon, kamera, Wi-Fi og Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Tester. Ikke lukk lokket eller trykk på strømknappen."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9514,9 +9453,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Produsentens strømmoduser: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Mikrofonen kunne ikke ta opp."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Mikrofonen hørte ikke testtonen."
@@ -9571,9 +9507,6 @@ msgstr "Høyttalerne og mikrofonen kunne ikke testes."
 msgid "The test couldn't finish."
 msgstr "Testen kunne ikke fullføres."
 
-msgid "The test starts in: {seconds}"
-msgstr "Testen starter om: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Tonen kunne ikke spilles av."
 
@@ -9582,12 +9515,6 @@ msgstr "Tonen ble spilt av. Hørte du den fra høyttalerne?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Denne datamaskinen melder ikke om den nådde lavstrømstilstanden."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Slå på en Bluetooth-enhet i nærheten, og kjør så testen på nytt."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr "Bruk Test lyd og Test mikrofonen nedenfor for å sjekke selv."
 
 msgid "Wi-Fi download"
 msgstr "Wi-Fi-nedlasting"
@@ -9610,3 +9537,190 @@ msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Hvilemodus ble ikke testet, fordi klokken i denne datamaskinen ikke kan "
 "vekke den."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "En del har ikke svart ennå. Tester på nytt om 15 sekunder."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Våken etter hvilemodus {n} av {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Våken. Venter på at Wi-Fi kobler til igjen."
+
+msgid "Back to the list"
+msgstr "Tilbake til listen"
+
+msgid "Battery and charging"
+msgstr "Batteri og lading"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Sjekk at dekselet eller personvernbryteren er åpen, og klikk deretter på "
+"«Kjør testen»."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"Sjekk at nettverket har internett, og klikk deretter på «Kjør testen»."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Sjekker grafikk, prosessor og batteri."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Klikk på «Spill av en testlyd» og «Ta opp og spill av mikrofonen» øverst for"
+" å sjekke selv."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Klikk på «Kjør testen», og klikk deretter på Wi-Fi-nettverket ditt i vinduet"
+" som åpnes."
+
+msgid "Connected"
+msgstr "Tilkoblet"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Koblet til med kabel. Fant ingen Wi-Fi-nettverk, så Wi-Fi blir ikke testet."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Koblet til med kabel. Klikk på et nettverk nedenfor for å teste Wi-Fi også."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Koblet til {network}. Wi-Fi blir testet."
+
+msgid "Could not connect to {network}."
+msgstr "Kunne ikke koble til {network}."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Kunne ikke koble til {network}. Sjekk passordet, og klikk deretter på det "
+"igjen."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "Kunne ikke koble til {network}. Klikk på det for å prøve igjen."
+
+msgid "Disk and memory"
+msgstr "Disk og minne"
+
+msgid "Look for networks again"
+msgstr "Se etter nettverk igjen"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Leter etter Wi-Fi-nettverk..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Krever en jobb- eller skolepålogging. Koble til det fra menyen øverst til "
+"høyre på skjermen."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Ikke tilkoblet, og fant ingen Wi-Fi-nettverk, så Wi-Fi blir ikke testet."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Ikke tilkoblet. Klikk på Wi-Fi-nettverket ditt nedenfor, så Wi-Fi også kan "
+"testes."
+
+msgid "Other"
+msgstr "Annet"
+
+msgid "Play a test sound"
+msgstr "Spill av en testlyd"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Spiller av en tone. Mikrofonen lytter."
+
+msgid "Processor"
+msgstr "Prosessor"
+
+msgid "Record and play back the microphone"
+msgstr "Ta opp og spill av mikrofonen"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Kjør den lange testen (10 ganger hvilemodus)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Vil du kjøre lyd- og hvilemodustesten?"
+
+msgid "Run the test"
+msgstr "Kjør testen"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Hvilemodus {n} av {rounds}. Skjermen slås av i omtrent 20 sekunder."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Noe her vil ikke fungere: {parts}. Les det før du installerer."
+
+msgid "Speakers and microphone"
+msgstr "Høyttalere og mikrofon"
+
+msgid "Start-up"
+msgstr "Oppstart"
+
+msgid "Starting the test."
+msgstr "Starter testen."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Trinn 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Trinn 2: Hva som skjer"
+
+msgid "Test finished. The results are below."
+msgstr "Testen er ferdig. Resultatene står nedenfor."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Tester kameraet, Wi-Fi og Bluetooth."
+
+msgid "The microphone couldn't record."
+msgstr "Mikrofonen kunne ikke ta opp."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Denne datamaskinen er koblet til {network}. Klikk på «Neste»."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Dette tar omtrent 1 minutt. En tone spilles av én gang mens mikrofonen "
+"lytter."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Dette tar omtrent {minutes} minutter. En tone spilles av {tones} ganger "
+"eller flere mens mikrofonen lytter. Skjermen slås av {sleeps} ganger i "
+"omtrent 20 sekunder og slås på igjen av seg selv. Ikke lukk lokket eller "
+"trykk på noen taster under testen. Hvis skjermen er svart i mer enn 30 "
+"sekunder, våkner ikke denne datamaskinen som den skal av seg selv: trykk på "
+"av/på-knappen for å vekke den."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Slå på en Bluetooth-enhet i nærheten, og klikk deretter på «Kjør testen»."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Skriv inn passordet for {network}, og klikk deretter på «Koble til»."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: koblet til {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Live-USB-en spør før testen sin, med Wi-Fi først"

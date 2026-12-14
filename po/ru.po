@@ -4035,9 +4035,6 @@ msgstr ""
 "Некоторые компоненты, например драйверы принтеров, добавляются в систему: они"
 " будут готовы к работе после следующей перезагрузки."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Что-то здесь не будет работать. Прочитайте это перед установкой."
-
 msgid "Something stopped working after an update"
 msgstr "Что-то перестало работать после обновления"
 
@@ -9494,9 +9491,6 @@ msgstr "USB-микрофон или микрофон гарнитуры рабо
 msgid "Authentication is required to test sleep"
 msgstr "Для проверки сна нужна аутентификация"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Снова проснулся: проверяем всё после пробуждения {n}..."
-
 msgid "Battery charging"
 msgstr "Зарядка батареи"
 
@@ -9511,21 +9505,6 @@ msgstr "Поиск Bluetooth"
 
 msgid "Camera picture"
 msgstr "Изображение с камеры"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Проверьте, что крышка или переключатель приватности открыты, и запустите "
-"проверку снова."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Проверьте, что в сети есть интернет, и запустите проверку снова."
-
-msgid "Checking power use..."
-msgstr "Проверяем расход энергии..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "Подключитесь к Wi-Fi в меню справа вверху и запустите проверку снова."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Подключение к Wi-Fi есть, но небольшая загрузка не удалась."
@@ -9565,19 +9544,6 @@ msgstr "Он проснулся сам через {seconds} с вместо то
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Он работал до сна, но не работает после пробуждения {n}."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Сначала проверяются колонки, микрофон, камера, Wi-Fi и Bluetooth. Затем "
-"компьютер 3 раза засыпает на 20 секунд и сам просыпается, а после каждого "
-"пробуждения всё проверяется снова. Во время проверки звучит сигнал. Если "
-"через 30 секунд после сна экран всё ещё чёрный, этот компьютер просыпается "
-"неправильно."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Устройства Bluetooth поблизости не найдены."
 
@@ -9587,20 +9553,11 @@ msgstr "Нет подключения к Wi-Fi, поэтому проверка 
 msgid "Processor power control"
 msgstr "Управление питанием процессора"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Запустить подробную проверку (10 засыпаний)"
-
 msgid "Second graphics chip"
 msgstr "Вторая графическая микросхема"
 
-msgid "Skip the test"
-msgstr "Пропустить проверку"
-
 msgid "Sleep"
 msgstr "Сон"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Сон {n} из {rounds}: экран темнеет на 20 секунд..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Засыпаний и пробуждений, которые сработали: {times}."
@@ -9617,26 +9574,8 @@ msgstr "Говорите 5 секунд. Затем запись воспрои�
 msgid "Speakers and mic"
 msgstr "Колонки и микрофон"
 
-msgid "Test finished."
-msgstr "Проверка завершена."
-
-msgid "Test skipped."
-msgstr "Проверка пропущена."
-
 msgid "Test sleep on this computer"
 msgstr "Проверить сон на этом компьютере"
-
-msgid "Test sound"
-msgstr "Проверить звук"
-
-msgid "Test the mic"
-msgstr "Проверить микрофон"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Проверяем колонки, микрофон, камеру, Wi-Fi и Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Идёт проверка. Не закрывайте крышку и не нажимайте кнопку питания."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9673,9 +9612,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Режимы питания производителя: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Микрофон не смог записать."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Микрофон не услышал пробный сигнал."
@@ -9730,9 +9666,6 @@ msgstr "Колонки и микрофон проверить не удалос�
 msgid "The test couldn't finish."
 msgstr "Проверка не смогла завершиться."
 
-msgid "The test starts in: {seconds}"
-msgstr "Проверка начнётся через: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Сигнал не удалось воспроизвести."
 
@@ -9743,14 +9676,6 @@ msgid "This computer doesn't report whether it reached its low-power state."
 msgstr ""
 "Этот компьютер не сообщает, перешёл ли он в состояние низкого "
 "энергопотребления."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Включите Bluetooth-устройство поблизости и запустите проверку снова."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Чтобы проверить самим, используйте кнопки «Проверить звук» и «Проверить "
-"микрофон» ниже."
 
 msgid "Wi-Fi download"
 msgstr "Загрузка через Wi-Fi"
@@ -9771,3 +9696,188 @@ msgstr "Сон не проверяется в виртуальной машин�
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Сон не проверялся, потому что часы этого компьютера не могут его разбудить."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Одна из частей пока не ответила. Проверим снова через 15 секунд."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Проснулся после сна {n} из {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Проснулся. Ждём повторного подключения к Wi-Fi."
+
+msgid "Back to the list"
+msgstr "Назад к списку"
+
+msgid "Battery and charging"
+msgstr "Батарея и зарядка"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Проверьте, что крышка или переключатель приватности открыты, затем нажмите "
+"«Запустить тест»."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "Проверьте, есть ли в сети интернет, затем нажмите «Запустить тест»."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Проверяем графику, процессор и батарею."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Чтобы проверить самостоятельно, нажмите «Проиграть тестовый звук» и "
+"«Записать и воспроизвести микрофон» вверху."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Нажмите «Запустить тест», затем нажмите свою сеть Wi-Fi в открывшемся окне."
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Подключено по кабелю. Сети Wi-Fi не найдены, поэтому Wi-Fi проверяться не "
+"будет."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr "Подключено по кабелю. Чтобы проверить и Wi-Fi, нажмите на сеть ниже."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Подключено к {network}. Wi-Fi будет проверен."
+
+msgid "Could not connect to {network}."
+msgstr "Не удалось подключиться к {network}."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Не удалось подключиться к {network}. Проверьте пароль и нажмите на сеть ещё "
+"раз."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"Не удалось подключиться к {network}. Нажмите на сеть, чтобы попробовать ещё "
+"раз."
+
+msgid "Disk and memory"
+msgstr "Диск и память"
+
+msgid "Look for networks again"
+msgstr "Искать сети ещё раз"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Ищем сети Wi-Fi..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Нужен вход с рабочей или учебной учётной записью. Подключитесь через меню в "
+"правом верхнем углу экрана."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Нет подключения, и сети Wi-Fi не найдены, поэтому Wi-Fi проверяться не "
+"будет."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Нет подключения. Нажмите на свою сеть Wi-Fi ниже, чтобы проверить и Wi-Fi."
+
+msgid "Other"
+msgstr "Другое"
+
+msgid "Play a test sound"
+msgstr "Проиграть тестовый звук"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Играет сигнал. Микрофон слушает."
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Record and play back the microphone"
+msgstr "Записать и воспроизвести микрофон"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Запустить долгий тест (10 засыпаний)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Запустить тест звука и сна?"
+
+msgid "Run the test"
+msgstr "Запустить тест"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Сон {n} из {rounds}. Экран выключится примерно на 20 секунд."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr ""
+"Здесь что-то не будет работать: {parts}. Прочитайте это перед установкой."
+
+msgid "Speakers and microphone"
+msgstr "Колонки и микрофон"
+
+msgid "Start-up"
+msgstr "Запуск"
+
+msgid "Starting the test."
+msgstr "Запускаем тест."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Шаг 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Шаг 2: Что происходит"
+
+msgid "Test finished. The results are below."
+msgstr "Тест завершён. Результаты ниже."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Проверяем камеру, Wi-Fi и Bluetooth."
+
+msgid "The microphone couldn't record."
+msgstr "Микрофон не смог записать звук."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Этот компьютер подключён к {network}. Нажмите «Далее»."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Это займёт около 1 минуты. Сигнал прозвучит один раз, пока микрофон слушает."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Это займёт около {minutes} мин. Сигнал прозвучит не менее {tones} раз, пока "
+"микрофон слушает. Экран выключится {sleeps} раз примерно на 20 секунд и "
+"включится сам. Не закрывайте крышку и не нажимайте никакие клавиши во время "
+"теста. Если экран остаётся чёрным дольше 30 секунд, этот компьютер сам "
+"неправильно просыпается: нажмите кнопку питания, чтобы разбудить его."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "Включите рядом устройство Bluetooth, затем нажмите «Запустить тест»."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Введите пароль для {network}, затем нажмите «Подключиться»."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: подключено к {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Live USB спрашивает перед тестом, сначала Wi-Fi"

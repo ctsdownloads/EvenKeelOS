@@ -183,7 +183,7 @@ def test_the_sound_line_puts_the_tone_test_with_what_the_kernel_said(monkeypatch
     monkeypatch.setattr(sound, "loopback", lambda: heard_acp[0])
     monkeypatch.setattr(sound, "acp_mic_missing", lambda _devices, _log: heard_acp[1])
     level, part, found, todo = sound.sound_test([], log, laptop)
-    yourself = "Use Test sound and Test the mic below to check yourself."
+    yourself = "Click Play a test sound and Record and play back the microphone at the top to check yourself."
     assert (level, found.english, todo.english if todo else "") == (
         expected[0], expected[1], expected[2].replace("check yourself", yourself))
     assert part.english == "Speakers and mic"

@@ -3605,9 +3605,6 @@ msgid ""
 "next restart."
 msgstr "プリンタードライバーなど、一部のものはシステムに追加されます。次回再起動後から使用できます。"
 
-msgid "Something here won't work. Read it before installing."
-msgstr "ここにあるものの一部は動作しません。インストールする前にお読みください。"
-
 msgid "Something stopped working after an update"
 msgstr "アップデート後に何かが動かなくなった"
 
@@ -8699,9 +8696,6 @@ msgstr "USBまたはヘッドセットのマイクは使えます。"
 msgid "Authentication is required to test sleep"
 msgstr "スリープをテストするには認証が必要です"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "再び起動しました：スリープ復帰 {n} 回目の後にすべてをテストしています..."
-
 msgid "Battery charging"
 msgstr "バッテリー充電中"
 
@@ -8716,19 +8710,6 @@ msgstr "Bluetooth検索"
 
 msgid "Camera picture"
 msgstr "カメラの映像"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr "カバーまたはプライバシースイッチが開いているか確認してから、もう一度テストしてください。"
-
-msgid "Check the network has internet, then run the test again."
-msgstr "ネットワークがインターネットにつながっているか確認してから、もう一度テストしてください。"
-
-msgid "Checking power use..."
-msgstr "電力の使用状況を確認しています..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "右上のメニューからWi-Fiに接続してから、もう一度テストしてください。"
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Wi-Fiには接続されていますが、小さなダウンロードができませんでした。"
@@ -8764,16 +8745,6 @@ msgstr "スリープせず、{seconds} 秒後に自動で復帰しました。"
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "スリープ前は動いていましたが、スリープ復帰 {n} 回目の後は動きません。"
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"最初にスピーカー、マイク、カメラ、Wi-"
-"Fi、Bluetoothをテストします。次にコンピューターが20秒間のスリープを3回行って自動で復帰し、復帰のたびにすべてをもう一度テストします。テスト中は音が鳴ります。スリープから30秒たっても画面が黒いままなら、このコンピューターは正しく復帰しません。"
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "近くにBluetoothデバイスは見つかりませんでした。"
 
@@ -8783,20 +8754,11 @@ msgstr "Wi-Fiに接続されていないため、テストしていません。"
 msgid "Processor power control"
 msgstr "プロセッサーの電力制御"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "しっかりテストを実行（スリープ10回）"
-
 msgid "Second graphics chip"
 msgstr "2つ目のグラフィックスチップ"
 
-msgid "Skip the test"
-msgstr "テストをスキップ"
-
 msgid "Sleep"
 msgstr "スリープ"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "スリープ {n} / {rounds} 回目：画面が20秒間暗くなります..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "成功したスリープと復帰：{times}。"
@@ -8813,26 +8775,8 @@ msgstr "今から5秒間話してください。そのあと再生されます�
 msgid "Speakers and mic"
 msgstr "スピーカーとマイク"
 
-msgid "Test finished."
-msgstr "テストが完了しました。"
-
-msgid "Test skipped."
-msgstr "テストをスキップしました。"
-
 msgid "Test sleep on this computer"
 msgstr "このコンピューターでスリープをテスト"
-
-msgid "Test sound"
-msgstr "サウンドをテスト"
-
-msgid "Test the mic"
-msgstr "マイクをテスト"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "スピーカー、マイク、カメラ、Wi-Fi、Bluetoothをテストしています..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "テスト中です。ふたを閉じたり電源ボタンを押したりしないでください。"
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -8863,9 +8807,6 @@ msgstr "メーカー独自の電源モードは提供されていません。代
 
 msgid "The maker's power modes: {modes}."
 msgstr "メーカーの電源モード：{modes}。"
-
-msgid "The mic couldn't record."
-msgstr "マイクで録音できませんでした。"
 
 msgid "The mic didn't hear the test tone."
 msgstr "マイクがテスト音を拾いませんでした。"
@@ -8910,9 +8851,6 @@ msgstr "スピーカーとマイクをテストできませんでした。"
 msgid "The test couldn't finish."
 msgstr "テストを完了できませんでした。"
 
-msgid "The test starts in: {seconds}"
-msgstr "テスト開始まで：{seconds}"
-
 msgid "The tone couldn't play."
 msgstr "音を再生できませんでした。"
 
@@ -8921,12 +8859,6 @@ msgstr "音が再生されました。スピーカーから聞こえましたか
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "このコンピューターは、低電力状態になったかどうかを報告しません。"
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "近くのBluetoothデバイスをオンにしてから、もう一度テストしてください。"
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr "自分で確認するには、下の「サウンドをテスト」と「マイクをテスト」を使ってください。"
 
 msgid "Wi-Fi download"
 msgstr "Wi-Fiダウンロード"
@@ -8945,3 +8877,168 @@ msgstr "仮想マシンではスリープはテストされません。"
 
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr "このコンピューターの時計では復帰させられないため、スリープはテストされませんでした。"
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "一部がまだ応答していません。15秒後にもう一度テストします。"
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "{rounds} 回中 {n} 回目のスリープの後に復帰しました。"
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "復帰しました。Wi-Fi の再接続を待っています。"
+
+msgid "Back to the list"
+msgstr "リストに戻る"
+
+msgid "Battery and charging"
+msgstr "バッテリーと充電"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr "カバーまたはプライバシースイッチが開いているか確認してから、「テストを実行」をクリックしてください。"
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "ネットワークがインターネットにつながっているか確認してから、「テストを実行」をクリックしてください。"
+
+msgid "Checking the graphics, processor and battery."
+msgstr "グラフィックス、プロセッサー、バッテリーをチェックしています。"
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr "ご自身で確認するには、上の「テスト音を再生」と「マイクを録音して再生」をクリックしてください。"
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr "「テストを実行」をクリックし、開いたウィンドウで Wi-Fi ネットワークをクリックしてください。"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "ケーブルで接続されています。Wi-Fi ネットワークが見つからなかったため、Wi-Fi はテストされません。"
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr "ケーブルで接続されています。Wi-Fi もテストするには、下のネットワークをクリックしてください。"
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "{network} に接続しました。Wi-Fi をテストします。"
+
+msgid "Could not connect to {network}."
+msgstr "{network} に接続できませんでした。"
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr "{network} に接続できませんでした。パスワードを確認してから、もう一度クリックしてください。"
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "{network} に接続できませんでした。クリックしてもう一度お試しください。"
+
+msgid "Disk and memory"
+msgstr "ディスクとメモリ"
+
+msgid "Look for networks again"
+msgstr "ネットワークを再検索"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Wi-Fi ネットワークを探しています..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr "仕事用または学校用のサインインが必要です。画面右上のメニューから参加してください。"
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "接続されておらず、Wi-Fi ネットワークも見つからなかったため、Wi-Fi はテストされません。"
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr "接続されていません。Wi-Fi もテストできるように、下の Wi-Fi ネットワークをクリックしてください。"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Play a test sound"
+msgstr "テスト音を再生"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "音を鳴らしています。マイクが聞いています。"
+
+msgid "Processor"
+msgstr "プロセッサー"
+
+msgid "Record and play back the microphone"
+msgstr "マイクを録音して再生"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "長いテストを実行（スリープ10回）"
+
+msgid "Run the sound and sleep test?"
+msgstr "サウンドとスリープのテストを実行しますか？"
+
+msgid "Run the test"
+msgstr "テストを実行"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "{rounds} 回中 {n} 回目のスリープ。画面が約20秒間消えます。"
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "ここに動かないものがあります：{parts}。インストールする前にお読みください。"
+
+msgid "Speakers and microphone"
+msgstr "スピーカーとマイク"
+
+msgid "Start-up"
+msgstr "起動"
+
+msgid "Starting the test."
+msgstr "テストを開始しています。"
+
+msgid "Step 1: Wi-Fi"
+msgstr "ステップ 1：Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "ステップ 2：何が起こるか"
+
+msgid "Test finished. The results are below."
+msgstr "テストが完了しました。結果は下にあります。"
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "カメラ、Wi-Fi、Bluetoothをテストしています。"
+
+msgid "The microphone couldn't record."
+msgstr "マイクで録音できませんでした。"
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "このコンピューターは {network} に接続されています。「次へ」をクリックしてください。"
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr "約 1 分かかります。マイクが聞いている間に、音が 1 回鳴ります。"
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"約 {minutes} 分かかります。マイクが聞いている間に、音が {tones} "
+"回以上鳴ります。画面は約20秒間オフになり、自動で再びオンになる動作を {sleeps} "
+"回繰り返します。テスト中は、ふたを閉じたりキーを押したりしないでください。画面が30秒以上黒いままの場合、このコンピューターは自動では正しく復帰できません。電源ボタンを押して復帰させてください。"
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "近くの Bluetooth デバイスをオンにしてから、「テストを実行」をクリックしてください。"
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "{network} のパスワードを入力し、「接続」をクリックしてください。"
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi：{network} に接続しました。"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "ライブ USB はテストの前に確認します（最初は Wi-Fi）"

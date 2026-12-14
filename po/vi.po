@@ -3954,9 +3954,6 @@ msgstr ""
 "Một số thành phần, như trình điều khiển máy in, được thêm vào hệ thống: chúng"
 " sẽ sẵn sàng sau lần khởi động lại tiếp theo."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Có thứ gì đó ở đây sẽ không hoạt động. Hãy đọc trước khi cài đặt."
-
 msgid "Something stopped working after an update"
 msgstr "Có gì đó ngừng hoạt động sau một bản cập nhật"
 
@@ -9363,9 +9360,6 @@ msgstr "Micrô USB hoặc micrô tai nghe hoạt động."
 msgid "Authentication is required to test sleep"
 msgstr "Cần xác thực để thử chế độ ngủ"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Đã thức dậy lại: đang thử mọi thứ sau lần thức dậy {n}..."
-
 msgid "Battery charging"
 msgstr "Sạc pin"
 
@@ -9380,21 +9374,6 @@ msgstr "Tìm Bluetooth"
 
 msgid "Camera picture"
 msgstr "Hình ảnh từ camera"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Kiểm tra xem nắp che hoặc công tắc riêng tư đã mở chưa, rồi chạy lại bài "
-"thử."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Kiểm tra xem mạng có internet không, rồi chạy lại bài thử."
-
-msgid "Checking power use..."
-msgstr "Đang kiểm tra mức dùng điện..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "Kết nối Wi-Fi ở menu phía trên bên phải, rồi chạy lại bài thử."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Đã kết nối Wi-Fi nhưng một lượt tải nhỏ không thành công."
@@ -9431,18 +9410,6 @@ msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr ""
 "Nó hoạt động trước khi ngủ nhưng không hoạt động sau lần thức dậy {n}."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Tiếp theo, loa, micrô, camera, Wi-Fi và Bluetooth được thử. Sau đó máy ngủ 3"
-" lần, mỗi lần 20 giây, rồi tự thức dậy, và mọi thứ được thử lại sau mỗi lần "
-"thức dậy. Một âm báo sẽ phát trong lúc thử. Nếu màn hình vẫn đen sau khi ngủ"
-" 30 giây, máy này không thức dậy đúng cách."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Không tìm thấy thiết bị Bluetooth nào ở gần."
 
@@ -9452,20 +9419,11 @@ msgstr "Chưa kết nối Wi-Fi nên chưa thử."
 msgid "Processor power control"
 msgstr "Điều khiển điện của bộ xử lý"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Chạy bài thử kỹ (10 lần ngủ)"
-
 msgid "Second graphics chip"
 msgstr "Chip đồ họa thứ hai"
 
-msgid "Skip the test"
-msgstr "Bỏ qua bài thử"
-
 msgid "Sleep"
 msgstr "Ngủ"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Lần ngủ {n} trên {rounds}: màn hình tối đi trong 20 giây..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Số lần ngủ và thức dậy thành công: {times}."
@@ -9482,26 +9440,8 @@ msgstr "Hãy nói ngay bây giờ trong 5 giây. Sau đó máy sẽ phát lại.
 msgid "Speakers and mic"
 msgstr "Loa và micrô"
 
-msgid "Test finished."
-msgstr "Đã thử xong."
-
-msgid "Test skipped."
-msgstr "Đã bỏ qua bài thử."
-
 msgid "Test sleep on this computer"
 msgstr "Thử chế độ ngủ trên máy này"
-
-msgid "Test sound"
-msgstr "Thử âm thanh"
-
-msgid "Test the mic"
-msgstr "Thử micrô"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Đang thử loa, micrô, camera, Wi-Fi và Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Đang thử. Đừng đóng nắp hoặc nhấn nút nguồn."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9538,9 +9478,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Các chế độ nguồn của nhà sản xuất: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Micrô không ghi âm được."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Micrô không nghe thấy âm thử."
@@ -9595,9 +9532,6 @@ msgstr "Không thử được loa và micrô."
 msgid "The test couldn't finish."
 msgstr "Bài thử không hoàn tất được."
 
-msgid "The test starts in: {seconds}"
-msgstr "Bài thử bắt đầu sau: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Không phát được âm báo."
 
@@ -9606,12 +9540,6 @@ msgstr "Đã phát âm báo. Bạn có nghe thấy từ loa không?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Máy tính này không báo là đã vào trạng thái tiết kiệm điện hay chưa."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Bật một thiết bị Bluetooth ở gần, rồi chạy lại bài thử."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr "Dùng Thử âm thanh và Thử micrô bên dưới để tự kiểm tra."
 
 msgid "Wi-Fi download"
 msgstr "Tải xuống qua Wi-Fi"
@@ -9632,3 +9560,188 @@ msgstr "Ngủ không được kiểm tra trong máy ảo."
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Ngủ chưa được kiểm tra, vì đồng hồ của máy tính này không thể đánh thức máy."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Một bộ phận chưa phản hồi. Sẽ kiểm tra lại sau 15 giây."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Đã thức dậy sau lần ngủ {n} trên {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Đã thức dậy. Đang chờ Wi-Fi kết nối lại."
+
+msgid "Back to the list"
+msgstr "Quay lại danh sách"
+
+msgid "Battery and charging"
+msgstr "Pin và sạc"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Kiểm tra xem nắp hoặc công tắc quyền riêng tư của nó có đang mở không, sau "
+"đó nhấp vào Chạy bài kiểm tra."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr ""
+"Kiểm tra xem mạng có internet không, sau đó nhấp vào Chạy bài kiểm tra."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Đang kiểm tra đồ họa, bộ xử lý và pin."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Nhấp vào Phát âm thanh thử và Ghi âm và phát lại micrô ở phía trên để tự "
+"kiểm tra."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Nhấp vào Chạy bài kiểm tra, sau đó nhấp vào mạng Wi-Fi của bạn trong cửa sổ "
+"vừa mở ra."
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Đã kết nối bằng cáp. Không tìm thấy mạng Wi-Fi nào, nên sẽ không kiểm tra "
+"Wi-Fi."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Đã kết nối bằng cáp. Để kiểm tra cả Wi-Fi, hãy nhấp vào một mạng bên dưới."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Đã kết nối với {network}. Wi-Fi sẽ được kiểm tra."
+
+msgid "Could not connect to {network}."
+msgstr "Không kết nối được với {network}."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Không kết nối được với {network}. Kiểm tra mật khẩu, sau đó nhấp vào mạng đó"
+" một lần nữa."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "Không kết nối được với {network}. Nhấp vào mạng đó để thử lại."
+
+msgid "Disk and memory"
+msgstr "Ổ đĩa và bộ nhớ"
+
+msgid "Look for networks again"
+msgstr "Tìm lại mạng"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Đang tìm mạng Wi-Fi..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Cần đăng nhập bằng tài khoản cơ quan hoặc trường học. Hãy tham gia từ menu ở"
+" góc trên bên phải màn hình."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Chưa kết nối, và không tìm thấy mạng Wi-Fi nào, nên sẽ không kiểm tra Wi-Fi."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Chưa kết nối. Hãy nhấp vào mạng Wi-Fi của bạn bên dưới để kiểm tra cả Wi-Fi."
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Play a test sound"
+msgstr "Phát âm thanh thử"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Đang phát một âm báo. Micrô đang lắng nghe."
+
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+msgid "Record and play back the microphone"
+msgstr "Ghi âm và phát lại micrô"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Chạy bài kiểm tra dài (10 lần ngủ)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Chạy bài kiểm tra âm thanh và chế độ ngủ?"
+
+msgid "Run the test"
+msgstr "Chạy bài kiểm tra"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Lần ngủ {n} trên {rounds}. Màn hình tắt trong khoảng 20 giây."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Có thứ ở đây sẽ không hoạt động: {parts}. Hãy đọc trước khi cài đặt."
+
+msgid "Speakers and microphone"
+msgstr "Loa và micrô"
+
+msgid "Start-up"
+msgstr "Khởi động"
+
+msgid "Starting the test."
+msgstr "Đang bắt đầu bài kiểm tra."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Bước 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Bước 2: Điều gì xảy ra"
+
+msgid "Test finished. The results are below."
+msgstr "Đã kiểm tra xong. Kết quả ở bên dưới."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Đang kiểm tra camera, Wi-Fi và Bluetooth."
+
+msgid "The microphone couldn't record."
+msgstr "Micrô không ghi âm được."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Máy tính này đã kết nối với {network}. Nhấp vào Tiếp theo."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Việc này mất khoảng 1 phút. Một âm báo phát một lần trong khi micrô lắng "
+"nghe."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Việc này mất khoảng {minutes} phút. Một âm báo phát {tones} lần trở lên "
+"trong khi micrô lắng nghe. Màn hình tắt {sleeps} lần, mỗi lần khoảng 20 "
+"giây, rồi tự bật lại. Đừng đóng nắp hoặc nhấn phím nào trong lúc kiểm tra. "
+"Nếu màn hình đen hơn 30 giây, máy tính này không tự thức dậy đúng cách: hãy "
+"nhấn nút nguồn để đánh thức máy."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "Bật một thiết bị Bluetooth ở gần, sau đó nhấp vào Chạy bài kiểm tra."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Nhập mật khẩu cho {network}, sau đó nhấp vào Kết nối."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: đã kết nối với {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "USB live sẽ hỏi trước khi kiểm tra, bắt đầu với Wi-Fi"

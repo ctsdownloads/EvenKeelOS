@@ -172,11 +172,20 @@ def test_the_start_keyboard_status_when_it_is_the_same_as_above(make):
     assert screen.status() == "Chosen: French."
 
 
-NETWORKS = [{"ssid": "Cafe", "signal": 80, "secured": True}, {"ssid": "Guest", "signal": 40, "secured": False}]
+NETWORKS = [{"ssid": "Cafe", "signal": 80, "secured": True, "connected": False, "sign_in": False},
+            {"ssid": "Guest", "signal": 40, "secured": False, "connected": False, "sign_in": False}]
 
 
 @pytest.fixture
-def wifi(make, world):
+def joins(installer, monkeypatch):
+    """Each Wi-Fi join the screen starts, as [ssid, password, done]; done(ok) finishes it."""
+    started = []
+    monkeypatch.setattr(installer.locale_screens.wifi_join, "join", lambda *args: started.append(list(args)))
+    return started
+
+
+@pytest.fixture
+def wifi(make, world, joins):
     world.network = (False, NETWORKS)
     screen = make("NetworkScreen")
     screen.enter()
@@ -208,34 +217,76 @@ def test_the_refresh_button_asks_for_the_networks_again(wifi, world):
     assert (name, wifi.wired, shown(wifi)) == ("Refresh", True, [])
 
 
-def test_an_open_network_is_joined_without_a_password(wifi, installer):
+def test_an_open_network_is_joined_without_a_password_and_no_program_is_run(wifi, joins, installer):
     wifi.pick(1)
-    child, = installer.launcher.children
-    assert child.argv == ["nmcli", "device", "wifi", "connect", "Guest"]
-    assert child.flags == installer.toolkit.Gio.SubprocessFlags.STDOUT_SILENCE | \
-        installer.toolkit.Gio.SubprocessFlags.STDERR_SILENCE
+    (ssid, password, _done), = joins
+    assert (ssid, password) == ("Guest", "")
+    assert installer.launcher.children == []
     assert wifi.status() == "Connecting to Guest..."
 
 
-def test_joining_an_open_network_that_works_says_so_and_leaves_the_list(wifi, world, installer):
+def test_joining_an_open_network_that_works_says_so_and_leaves_the_list(wifi, world, joins):
     wifi.pick(1)
     world.network = (True, NETWORKS)
-    installer.launcher.children[0].finish()
+    joins[0][2](True)
     assert (wifi.status(), wifi.chosen, wifi.placing, wifi.ready()) == ("Connected to Guest.", None, None, True)
     assert wifi.wired is True
 
 
-def test_a_network_that_cannot_be_joined_says_to_check_the_password(wifi, installer):
-    installer.launcher.succeeds = False
+@pytest.mark.parametrize(("pick", "words"), [(0, "Could not connect to Cafe. Check the password."),
+                                             (1, "Could not connect to Guest.")])
+def test_a_network_that_cannot_be_joined_says_so_and_asks_to_check_a_password_only_if_it_has_one(wifi, joins, pick,
+                                                                                                  words):
+    wifi.pick(pick)
+    wifi.password.set_text("hunter2")
+    wifi.connect_wifi()
+    joins[-1][2](False)
+    assert wifi.status() == words
+    assert wifi.chosen == (NETWORKS[0] if pick == 0 else None)       # a password to retype, or back to the list
+
+
+def test_while_joining_clicks_connect_and_back_wait_and_the_answer_still_lands(wifi, joins):
     wifi.pick(1)
-    installer.launcher.children[0].finish()
-    assert wifi.status() == "Could not connect to Guest. Check the password."
-    assert wifi.chosen == NETWORKS[1]
+    wifi.pick(0)                # a second click while joining does nothing
+    wifi.connect_wifi()         # nor does Connect again
+    assert (len(joins), wifi.chosen, wifi.actions()) == (1, NETWORKS[1], [])
+    assert wifi.go_back() is True and wifi.status() == "Connecting to Guest..."
+    joins[0][2](False)
+    assert wifi.status() == "Could not connect to Guest."
 
 
-def test_a_secured_network_asks_for_its_password_first(wifi, installer):
+def test_connect_with_no_password_typed_waits_for_it(wifi, joins):
     wifi.pick(0)
-    assert installer.launcher.children == []
+    wifi.password.set_text("")
+    wifi.connect_wifi()
+    assert joins == []
+
+
+def test_a_work_or_school_network_says_how_to_join_it_and_can_t_be_clicked(make, world, joins):
+    world.network = (False, [{**NETWORKS[0], "sign_in": True}])
+    screen = make("NetworkScreen")
+    screen.enter()
+    assert shown(screen) == [("Cafe", "Needs a work or school sign-in. Join it from the menu at the top right of "
+                                      "the screen.")]
+    screen.pick(0)
+    assert (screen.chosen, joins) == (None, [])
+
+
+def test_a_wifi_network_joined_before_the_installer_opened_is_shown_as_connected(make, world, joins):
+    world.network = (False, [{**NETWORKS[0], "connected": True}, NETWORKS[1]])
+    screen = make("NetworkScreen")
+    screen.enter()
+    assert shown(screen) == [("Cafe", "Connected"), ("Guest", "Signal 40%")]
+    assert chosen(screen) == [True, False]
+    assert screen.status() == "Wi-Fi: connected to Cafe."
+    assert screen.intro == "This computer is connected to Cafe. Click Next."
+    screen.pick(0)
+    assert (screen.chosen, joins) == (None, [])
+
+
+def test_a_secured_network_asks_for_its_password_first(wifi, joins):
+    wifi.pick(0)
+    assert joins == []
     assert (wifi.list.told("set_visible")[-1], wifi.password_box.told("set_visible")[-1]) == ((False,), (True,))
     assert wifi.password.told("grab_focus") == [()]
     assert wifi.items() == []
@@ -244,14 +295,14 @@ def test_a_secured_network_asks_for_its_password_first(wifi, installer):
     assert name == "Connect"
     wifi.password.set_text("hunter2")
     action()
-    assert installer.launcher.children[0].argv == ["nmcli", "device", "wifi", "connect", "Cafe", "password", "hunter2"]
+    assert joins[0][:2] == ["Cafe", "hunter2"]
 
 
-def test_pressing_enter_in_the_password_box_connects(wifi, installer):
+def test_pressing_enter_in_the_password_box_connects(wifi, joins):
     wifi.pick(0)
     wifi.password.set_text("hunter2")
     wifi.password.fire("entry-activated")
-    assert installer.launcher.children[0].argv[-2:] == ["password", "hunter2"]
+    assert joins[0][:2] == ["Cafe", "hunter2"]
 
 
 def test_back_from_the_password_goes_to_the_list_and_forgets_the_choice(wifi):
@@ -261,13 +312,14 @@ def test_back_from_the_password_goes_to_the_list_and_forgets_the_choice(wifi):
     assert wifi.go_back() is False
 
 
-def test_a_secured_network_that_joined_asks_where_it_is(wifi, installer, monkeypatch):
+def test_a_secured_network_that_joined_asks_where_it_is(wifi, installer, monkeypatch, joins):
     cafe = types.SimpleNamespace(name="Cafe", needs_asking=True)
     home = types.SimpleNamespace(name="Home", needs_asking=False)
     monkeypatch.setattr(installer.locale_screens.net, "networks", lambda: [home, cafe])
     wifi.pick(0)
+    wifi.password.set_text("hunter2")
     wifi.connect_wifi()
-    installer.launcher.children[0].finish()
+    joins[0][2](True)
     assert (wifi.placing, wifi.chosen, wifi.ready(), wifi.actions()) == (cafe, None, False, [])
     assert "Where is Cafe?" in wifi.intro
     assert shown(wifi) == [("Home", "Your own home network"),
@@ -276,20 +328,23 @@ def test_a_secured_network_that_joined_asks_where_it_is(wifi, installer, monkeyp
     assert chosen(wifi) == [False, False, True]
 
 
-def test_a_joined_network_not_in_the_list_of_ones_to_ask_about_uses_the_first_to_ask(wifi, installer, monkeypatch):
+def test_a_joined_network_not_in_the_list_of_ones_to_ask_about_uses_the_first_to_ask(wifi, installer, monkeypatch,
+                                                                                    joins):
     other = types.SimpleNamespace(name="Other", needs_asking=True)
     monkeypatch.setattr(installer.locale_screens.net, "networks", lambda: [other])
     wifi.pick(0)
+    wifi.password.set_text("hunter2")
     wifi.connect_wifi()
-    installer.launcher.children[0].finish()
+    joins[0][2](True)
     assert wifi.placing is other
 
 
-def test_a_joined_network_with_nothing_to_ask_about_goes_on(wifi, installer, monkeypatch):
+def test_a_joined_network_with_nothing_to_ask_about_goes_on(wifi, installer, monkeypatch, joins):
     monkeypatch.setattr(installer.locale_screens.net, "networks", list)
     wifi.pick(0)
+    wifi.password.set_text("hunter2")
     wifi.connect_wifi()
-    installer.launcher.children[0].finish()
+    joins[0][2](True)
     assert (wifi.placing, wifi.ready()) == (None, True)
 
 

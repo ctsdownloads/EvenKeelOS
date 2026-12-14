@@ -3,11 +3,12 @@ import calendar
 import re
 import sys
 
-from gi.repository import Adw, Gio, GLib, Gtk
+from gi.repository import Adw, Gtk
 
 import data
 import i18n
 import screens
+import wifi_join
 from i18n import _, N_
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
@@ -170,7 +171,7 @@ class NetworkScreen(screens.ListScreen):
                                         visible=False)
         self.password_box.append(self.password)
         self.body.append(self.password_box)
-        self.wired, self.wifi, self.chosen, self.busy = False, [], None, ""
+        self.wired, self.wifi, self.chosen, self.busy, self.joining = False, [], None, "", False
         self.placing = None      # the password Wi-Fi just joined: Home, Work or a Public place?
 
     def relabel(self):
@@ -184,8 +185,15 @@ class NetworkScreen(screens.ListScreen):
         if self.chosen and self.chosen["secured"]:
             return _("Type the password for {network}, then click Connect. Back goes to the list.").format(
                 network=self.chosen["ssid"])
+        here = self.joined_network()
+        if here:
+            return _("This computer is connected to {network}. Click Next.").format(network=here)
         return _("A network is only needed for automatic time and time zone. To use Wi-Fi, click a network. "
                  "Or click Next to go on without it.")
+
+    def joined_network(self):
+        """The Wi-Fi network this computer is already on, joined here or before the installer opened, or ""."""
+        return next((w["ssid"] for w in self.wifi if w["connected"]), "")
 
     def enter(self):
         self.wired, self.wifi = data.network()
@@ -196,8 +204,7 @@ class NetworkScreen(screens.ListScreen):
             return [(_(net.PLACES[z]), _(about), z == net.PUBLIC) for z, about in net.ABOUT.items()]
         if self.chosen and self.chosen["secured"]:
             return []
-        return [(w["ssid"], (_("Signal {percent}%, password needed") if w["secured"] else
-                             _("Signal {percent}%")).format(percent=w["signal"]), False) for w in self.wifi]
+        return [(w["ssid"], data.wifi_about(w), w["connected"]) for w in self.wifi]
 
     def sync_widgets(self):
         asking = bool(self.chosen and self.chosen["secured"])
@@ -215,6 +222,8 @@ class NetworkScreen(screens.ListScreen):
             self.placing = None
             self.redraw_list()
             return
+        if self.joining or self.wifi[i]["connected"] or self.wifi[i]["sign_in"]:
+            return
         self.chosen = self.wifi[i]
         if self.chosen["secured"]:
             self.password.set_text("")
@@ -226,32 +235,31 @@ class NetworkScreen(screens.ListScreen):
     def actions(self):
         if self.placing:
             return []
+        if self.joining:
+            return []
         if self.chosen and self.chosen["secured"]:
             return [(_("Connect"), self.connect_wifi)]
         return [(_("Refresh"), self.enter)]
 
     def connect_wifi(self):
-        ssid = self.chosen["ssid"]
-        args = ["nmcli", "device", "wifi", "connect", ssid]
-        if self.chosen["secured"]:
-            args += ["password", self.password.get_text()]
-        self.busy = _("Connecting to {network}...").format(network=ssid)
+        if self.joining or (self.chosen["secured"] and not self.password.get_text()):
+            return              # one join at a time, and a password network needs its password typed
+        ssid, secured = self.chosen["ssid"], self.chosen["secured"]
+        self.busy, self.joining = _("Connecting to {network}...").format(network=ssid), True
         self.redraw_list()
-        proc = Gio.Subprocess.new(args, Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE)
-        proc.wait_check_async(None, self._connected, ssid)
+        wifi_join.join(ssid, self.password.get_text() if secured else "",
+                       lambda ok: self._connected(ok, ssid, secured))
 
-    def _connected(self, proc, result, ssid):
-        try:
-            ok = proc.wait_check_finish(result)
-        except GLib.Error:
-            ok = False
+    def _connected(self, ok, ssid, secured):
+        self.joining = False
         self.busy = (_("Connected to {network}.") if ok else
-                     _("Could not connect to {network}. Check the password.")).format(network=ssid)
-        if ok:
-            if self.chosen["secured"]:
-                joined = [n for n in net.networks() if n.needs_asking]
-                self.placing = next((n for n in joined if n.name == ssid), joined[0] if joined else None)
+                     _("Could not connect to {network}. Check the password.") if secured else
+                     _("Could not connect to {network}.")).format(network=ssid)
+        if ok or not secured:   # an open network that failed goes back to the list: there's nothing to retype
             self.chosen = None
+        if ok and secured:
+            joined = [n for n in net.networks() if n.needs_asking]
+            self.placing = next((n for n in joined if n.name == ssid), joined[0] if joined else None)
         self.wired, self.wifi = data.network()
         self.redraw_list()
 
@@ -263,6 +271,8 @@ class NetworkScreen(screens.ListScreen):
             self.placing = None
             self.redraw_list()
             return True
+        if self.joining:        # stays until the join answers, so "Connecting to..." doesn't vanish
+            return True
         if self.chosen:
             self.chosen, self.busy = None, ""
             self.redraw_list()
@@ -272,6 +282,9 @@ class NetworkScreen(screens.ListScreen):
     def status(self):
         if self.busy:
             return self.busy
+        here = self.joined_network()
+        if here:
+            return _("Wi-Fi: connected to {network}.").format(network=here)
         if self.wired:
             return _("Wired network: connected.")
         return _("Wired network: not connected.") + ("" if self.wifi else " " + _("No Wi-Fi networks found."))

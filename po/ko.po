@@ -3616,9 +3616,6 @@ msgid ""
 "next restart."
 msgstr "프린터 드라이버처럼 일부는 시스템에 추가되며, 다음에 다시 시작한 뒤 사용할 수 있습니다."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "여기에 작동하지 않는 것이 있습니다. 설치하기 전에 읽어 보십시오."
-
 msgid "Something stopped working after an update"
 msgstr "업데이트 후 작동하지 않는 것이 생김"
 
@@ -8747,9 +8744,6 @@ msgstr "USB 마이크나 헤드셋 마이크는 작동합니다."
 msgid "Authentication is required to test sleep"
 msgstr "대기 모드를 시험하려면 인증이 필요합니다"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "다시 깨어남: 깨어남 {n} 후 모든 것을 시험하는 중..."
-
 msgid "Battery charging"
 msgstr "배터리 충전 중"
 
@@ -8764,19 +8758,6 @@ msgstr "Bluetooth 검색"
 
 msgid "Camera picture"
 msgstr "카메라 화면"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr "덮개나 개인정보 보호 스위치가 열려 있는지 확인한 다음 시험을 다시 실행하십시오."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "네트워크가 인터넷에 연결되어 있는지 확인한 다음 시험을 다시 실행하십시오."
-
-msgid "Checking power use..."
-msgstr "전력 사용량을 확인하는 중..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "오른쪽 위 메뉴에서 와이파이에 연결한 다음 시험을 다시 실행하십시오."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "와이파이에 연결되었지만 작은 파일 내려받기가 되지 않았습니다."
@@ -8812,17 +8793,6 @@ msgstr "대기 모드로 들어가지 않고 {seconds}초 후에 스스로 깨�
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "대기 모드 전에는 작동했지만 깨어남 {n} 후에는 작동하지 않습니다."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"다음으로 스피커, 마이크, 카메라, 와이파이, Bluetooth를 시험합니다. 그런 다음 컴퓨터가 20초 동안 3번 대기 모드에 "
-"들어갔다가 스스로 깨어나며, 깨어날 때마다 모든 것을 다시 시험합니다. 시험 중에 신호음이 재생됩니다. 대기 모드 30초 후에도 화면이 "
-"계속 검으면 이 컴퓨터는 제대로 깨어나지 않는 것입니다."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "근처에서 Bluetooth 장치를 찾지 못했습니다."
 
@@ -8832,20 +8802,11 @@ msgstr "와이파이에 연결되어 있지 않아서 시험하지 않았습니�
 msgid "Processor power control"
 msgstr "프로세서 전원 제어"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "정밀 시험 실행 (대기 모드 10회)"
-
 msgid "Second graphics chip"
 msgstr "두 번째 그래픽 칩"
 
-msgid "Skip the test"
-msgstr "시험 건너뛰기"
-
 msgid "Sleep"
 msgstr "대기 모드"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "대기 모드 {n}/{rounds}: 화면이 20초 동안 꺼집니다..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "성공한 대기 모드와 깨어남: {times}."
@@ -8862,26 +8823,8 @@ msgstr "지금 5초 동안 말하십시오. 그런 다음 재생됩니다."
 msgid "Speakers and mic"
 msgstr "스피커와 마이크"
 
-msgid "Test finished."
-msgstr "시험이 끝났습니다."
-
-msgid "Test skipped."
-msgstr "시험을 건너뛰었습니다."
-
 msgid "Test sleep on this computer"
 msgstr "이 컴퓨터에서 대기 모드 시험"
-
-msgid "Test sound"
-msgstr "소리 시험"
-
-msgid "Test the mic"
-msgstr "마이크 시험"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "스피커, 마이크, 카메라, 와이파이, Bluetooth를 시험하는 중..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "시험 중입니다. 덮개를 닫거나 전원 버튼을 누르지 마십시오."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -8912,9 +8855,6 @@ msgstr "제조사 고유의 전원 모드는 제공되지 않습니다. 대신 �
 
 msgid "The maker's power modes: {modes}."
 msgstr "제조사의 전원 모드: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "마이크로 녹음하지 못했습니다."
 
 msgid "The mic didn't hear the test tone."
 msgstr "마이크가 시험 신호음을 듣지 못했습니다."
@@ -8959,9 +8899,6 @@ msgstr "스피커와 마이크를 시험하지 못했습니다."
 msgid "The test couldn't finish."
 msgstr "시험을 끝내지 못했습니다."
 
-msgid "The test starts in: {seconds}"
-msgstr "시험 시작까지: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "신호음을 재생하지 못했습니다."
 
@@ -8970,12 +8907,6 @@ msgstr "신호음이 재생되었습니다. 스피커에서 들렸습니까?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "이 컴퓨터는 저전력 상태에 도달했는지 알려 주지 않습니다."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "근처의 Bluetooth 장치를 켠 다음 시험을 다시 실행하십시오."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr "아래의 소리 시험과 마이크 시험으로 직접 확인해 보십시오."
 
 msgid "Wi-Fi download"
 msgstr "와이파이 내려받기"
@@ -8994,3 +8925,168 @@ msgstr "가상 머신에서는 대기 모드를 테스트하지 않습니다."
 
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr "이 컴퓨터의 시계로는 깨울 수 없기 때문에 대기 모드를 테스트하지 못했습니다."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "일부가 아직 돌아오지 않았습니다. 15초 후에 다시 테스트합니다."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "대기 모드 {n}/{rounds} 후 깨어났습니다."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "깨어났습니다. 와이파이가 다시 연결되기를 기다리는 중입니다."
+
+msgid "Back to the list"
+msgstr "목록으로 돌아가기"
+
+msgid "Battery and charging"
+msgstr "배터리 및 충전"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr "덮개나 개인정보 보호 스위치가 열려 있는지 확인한 다음 '테스트 시작'을 클릭하십시오."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "네트워크가 인터넷에 연결되어 있는지 확인한 다음 '테스트 시작'을 클릭하십시오."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "그래픽, 프로세서, 배터리를 확인하는 중입니다."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr "직접 확인하려면 위쪽의 '테스트 소리 재생'과 '마이크 녹음 후 재생'을 클릭하십시오."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr "'테스트 시작'을 클릭한 다음 열린 창에서 사용 중인 와이파이 네트워크를 클릭하십시오."
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "유선으로 연결되었습니다. 와이파이 네트워크를 찾을 수 없으므로 와이파이는 테스트하지 않습니다."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr "유선으로 연결되었습니다. 와이파이도 테스트하려면 아래 네트워크를 클릭하십시오."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "{network}에 연결되었습니다. 와이파이를 테스트합니다."
+
+msgid "Could not connect to {network}."
+msgstr "{network}에 연결하지 못했습니다."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr "{network}에 연결하지 못했습니다. 비밀번호를 확인한 다음 해당 네트워크를 다시 클릭하십시오."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr "{network}에 연결하지 못했습니다. 다시 시도하려면 해당 네트워크를 클릭하십시오."
+
+msgid "Disk and memory"
+msgstr "디스크 및 메모리"
+
+msgid "Look for networks again"
+msgstr "네트워크 다시 찾기"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "와이파이 네트워크를 찾는 중..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr "직장 또는 학교 계정 로그인이 필요합니다. 화면 오른쪽 위의 메뉴에서 연결하십시오."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr "연결되지 않았고 와이파이 네트워크도 찾을 수 없으므로 와이파이는 테스트하지 않습니다."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr "연결되지 않았습니다. 와이파이도 테스트할 수 있도록 아래에서 사용 중인 와이파이 네트워크를 클릭하십시오."
+
+msgid "Other"
+msgstr "기타"
+
+msgid "Play a test sound"
+msgstr "테스트 소리 재생"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "신호음을 재생하는 중입니다. 마이크가 듣고 있습니다."
+
+msgid "Processor"
+msgstr "프로세서"
+
+msgid "Record and play back the microphone"
+msgstr "마이크 녹음 후 재생"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "긴 테스트 시작 (대기 모드 10회)"
+
+msgid "Run the sound and sleep test?"
+msgstr "소리 및 대기 모드 테스트를 시작하시겠습니까?"
+
+msgid "Run the test"
+msgstr "테스트 시작"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "대기 모드 {n}/{rounds}. 화면이 약 20초 동안 꺼집니다."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "여기에서 작동하지 않는 것이 있습니다: {parts}. 설치하기 전에 읽어 보십시오."
+
+msgid "Speakers and microphone"
+msgstr "스피커와 마이크"
+
+msgid "Start-up"
+msgstr "부팅"
+
+msgid "Starting the test."
+msgstr "테스트를 시작하는 중입니다."
+
+msgid "Step 1: Wi-Fi"
+msgstr "1단계: 와이파이"
+
+msgid "Step 2: What happens"
+msgstr "2단계: 일어나는 일"
+
+msgid "Test finished. The results are below."
+msgstr "테스트가 끝났습니다. 결과는 아래에 있습니다."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "카메라, 와이파이, Bluetooth를 테스트하는 중입니다."
+
+msgid "The microphone couldn't record."
+msgstr "마이크가 녹음하지 못했습니다."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "이 컴퓨터는 {network}에 연결되어 있습니다. '다음'을 클릭하십시오."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr "약 1분 걸립니다. 마이크가 듣는 동안 신호음이 한 번 재생됩니다."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"약 {minutes}분 걸립니다. 마이크가 듣는 동안 신호음이 {tones}번 이상 재생됩니다. 화면이 약 20초 동안 {sleeps}번"
+" 꺼졌다가 저절로 다시 켜집니다. 테스트하는 동안 덮개를 닫거나 아무 키도 누르지 마십시오. 화면이 30초 넘게 검은색으로 남아 있으면 "
+"이 컴퓨터는 저절로 제대로 깨어나지 않는 것입니다. 전원 버튼을 눌러 깨우십시오."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "근처에 있는 Bluetooth 장치를 켠 다음 '테스트 시작'을 클릭하십시오."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "{network}의 비밀번호를 입력한 다음 '연결'을 클릭하십시오."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "와이파이: {network}에 연결됨."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "라이브 USB는 테스트하기 전에 먼저 묻고, 와이파이부터 시작합니다"

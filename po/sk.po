@@ -3971,9 +3971,6 @@ msgstr ""
 "Niektoré, napríklad ovládače tlačiarní, sa pridajú do systému: budú "
 "pripravené po ďalšom reštarte."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Niečo tu nebude fungovať. Pred inštaláciou si to prečítajte."
-
 msgid "Something stopped working after an update"
 msgstr "Po aktualizácii prestalo niečo fungovať"
 
@@ -9417,9 +9414,6 @@ msgstr "Mikrofón cez USB alebo v slúchadlách funguje."
 msgid "Authentication is required to test sleep"
 msgstr "Na otestovanie spánku je potrebné overenie"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Znova hore: testujem všetko po prebudení {n}..."
-
 msgid "Battery charging"
 msgstr "Nabíjanie batérie"
 
@@ -9434,21 +9428,6 @@ msgstr "Hľadanie zariadení Bluetooth"
 
 msgid "Camera picture"
 msgstr "Obraz z kamery"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Skontrolujte, či je otvorený kryt alebo prepínač súkromia, a spustite test "
-"znova."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Skontrolujte, či má sieť prístup na internet, a spustite test znova."
-
-msgid "Checking power use..."
-msgstr "Kontrolujem spotrebu energie..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "Pripojte sa k Wi-Fi v ponuke vpravo hore a spustite test znova."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Pripojené k Wi-Fi, ale malé sťahovanie sa nepodarilo."
@@ -9485,18 +9464,6 @@ msgstr "Samo sa prebudilo po {seconds} s namiesto toho, aby spalo."
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Pred uspaním fungovalo, ale po prebudení {n} nie."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Ďalej sa otestujú reproduktory, mikrofón, kamera, Wi-Fi a Bluetooth. Potom "
-"počítač trikrát na 20 sekúnd zaspí a sám sa prebudí a po každom prebudení sa"
-" všetko otestuje znova. Počas testu sa prehrá tón. Ak je obrazovka 30 sekúnd"
-" po uspaní stále čierna, tento počítač sa správne neprebúdza."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "V okolí sa nenašlo žiadne zariadenie Bluetooth."
 
@@ -9506,20 +9473,11 @@ msgstr "Nie je pripojené k Wi-Fi, takže sa netestovalo."
 msgid "Processor power control"
 msgstr "Riadenie výkonu procesora"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Spustiť dôkladný test (10 uspatí)"
-
 msgid "Second graphics chip"
 msgstr "Druhý grafický čip"
 
-msgid "Skip the test"
-msgstr "Preskočiť test"
-
 msgid "Sleep"
 msgstr "Spánok"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Uspatie {n} z {rounds}: obrazovka na 20 sekúnd stmavne..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Uspatia a prebudenia, ktoré sa podarili: {times}."
@@ -9536,26 +9494,8 @@ msgstr "Hovorte teraz 5 sekúnd. Potom sa to prehrá."
 msgid "Speakers and mic"
 msgstr "Reproduktory a mikrofón"
 
-msgid "Test finished."
-msgstr "Test dokončený."
-
-msgid "Test skipped."
-msgstr "Test preskočený."
-
 msgid "Test sleep on this computer"
 msgstr "Otestovať spánok na tomto počítači"
-
-msgid "Test sound"
-msgstr "Test zvuku"
-
-msgid "Test the mic"
-msgstr "Test mikrofónu"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Testujem reproduktory, mikrofón, kameru, Wi-Fi a Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Prebieha test. Nezatvárajte veko ani nestláčajte tlačidlo napájania."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9592,9 +9532,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Režimy napájania od výrobcu: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Mikrofón nemohol nahrávať."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Mikrofón nepočul skúšobný tón."
@@ -9649,9 +9586,6 @@ msgstr "Reproduktory a mikrofón sa nepodarilo otestovať."
 msgid "The test couldn't finish."
 msgstr "Test sa nepodarilo dokončiť."
 
-msgid "The test starts in: {seconds}"
-msgstr "Test sa začne o: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Tón sa nepodarilo prehrať."
 
@@ -9660,13 +9594,6 @@ msgstr "Tón sa prehral. Počuli ste ho z reproduktorov?"
 
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr "Tento počítač nehlási, či sa dostal do úsporného stavu."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Zapnite v okolí zariadenie Bluetooth a spustite test znova."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr ""
-"Pomocou tlačidiel Test zvuku a Test mikrofónu nižšie si to overte sami."
 
 msgid "Wi-Fi download"
 msgstr "Sťahovanie cez Wi-Fi"
@@ -9686,3 +9613,188 @@ msgstr "Spánok sa vo virtuálnom stroji netestuje."
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Spánok sa netestoval, pretože hodiny tohto počítača ho nedokážu prebudiť."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Jedna časť sa ešte neozvala. Test sa zopakuje o 15 sekúnd."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Hore po uspatí {n} z {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Hore. Čaká sa na opätovné pripojenie k Wi-Fi."
+
+msgid "Back to the list"
+msgstr "Späť na zoznam"
+
+msgid "Battery and charging"
+msgstr "Batéria a nabíjanie"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Skontrolujte, či je otvorený kryt alebo prepínač súkromia, a potom kliknite "
+"na Spustiť test."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "Skontrolujte, či má sieť internet, a potom kliknite na Spustiť test."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Kontroluje sa grafika, procesor a batéria."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Ak chcete skontrolovať sami, hore kliknite na Prehrať skúšobný zvuk a Nahrať"
+" a prehrať mikrofón."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Kliknite na Spustiť test a potom v okne, ktoré sa otvorí, kliknite na svoju "
+"sieť Wi-Fi."
+
+msgid "Connected"
+msgstr "Pripojené"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Pripojené káblom. Nenašli sa žiadne siete Wi-Fi, takže sa Wi-Fi nebude "
+"testovať."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Pripojené káblom. Ak chcete otestovať aj Wi-Fi, kliknite nižšie na sieť."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Pripojené k sieti {network}. Wi-Fi sa bude testovať."
+
+msgid "Could not connect to {network}."
+msgstr "Nepodarilo sa pripojiť k sieti {network}."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Nepodarilo sa pripojiť k sieti {network}. Skontrolujte heslo a kliknite na "
+"ňu znova."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"Nepodarilo sa pripojiť k sieti {network}. Kliknutím na ňu to skúste znova."
+
+msgid "Disk and memory"
+msgstr "Disk a pamäť"
+
+msgid "Look for networks again"
+msgstr "Znova hľadať siete"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Hľadajú sa siete Wi-Fi..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Vyžaduje pracovné alebo školské prihlásenie. Pripojte sa k nej v ponuke "
+"vpravo hore na obrazovke."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Nepripojené a nenašli sa žiadne siete Wi-Fi, takže sa Wi-Fi nebude testovať."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Nepripojené. Kliknite nižšie na svoju sieť Wi-Fi, aby sa otestovala aj Wi-"
+"Fi."
+
+msgid "Other"
+msgstr "Ostatné"
+
+msgid "Play a test sound"
+msgstr "Prehrať skúšobný zvuk"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Prehráva sa tón. Mikrofón počúva."
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Record and play back the microphone"
+msgstr "Nahrať a prehrať mikrofón"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Spustiť dlhý test (10 uspatí)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Spustiť test zvuku a spánku?"
+
+msgid "Run the test"
+msgstr "Spustiť test"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Uspatie {n} z {rounds}. Obrazovka sa vypne asi na 20 sekúnd."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr "Niečo tu nebude fungovať: {parts}. Prečítajte si to pred inštaláciou."
+
+msgid "Speakers and microphone"
+msgstr "Reproduktory a mikrofón"
+
+msgid "Start-up"
+msgstr "Spúšťanie"
+
+msgid "Starting the test."
+msgstr "Test sa spúšťa."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Krok 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Krok 2: Čo sa stane"
+
+msgid "Test finished. The results are below."
+msgstr "Test je hotový. Výsledky sú nižšie."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Testuje sa kamera, Wi-Fi a Bluetooth."
+
+msgid "The microphone couldn't record."
+msgstr "Mikrofón nedokázal nahrávať."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Tento počítač je pripojený k sieti {network}. Kliknite na Ďalej."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr "Trvá to asi 1 minútu. Tón sa prehrá raz, kým mikrofón počúva."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Trvá to asi {minutes} min. Tón sa prehrá {tones} krát alebo viackrát, kým "
+"mikrofón počúva. Obrazovka sa {sleeps} krát vypne asi na 20 sekúnd a sama sa"
+" znova zapne. Počas testu nezatvárajte kryt ani nestláčajte žiadne klávesy. "
+"Ak zostane obrazovka čierna dlhšie ako 30 sekúnd, tento počítač sa sám "
+"neprebúdza správne: prebuďte ho stlačením tlačidla napájania."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr ""
+"Zapnite zariadenie Bluetooth v blízkosti a potom kliknite na Spustiť test."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Zadajte heslo pre {network} a potom kliknite na Pripojiť."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: pripojené k sieti {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "Live USB sa pred testom opýta, najprv na Wi-Fi"

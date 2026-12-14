@@ -11,7 +11,7 @@ import fitcheck
 import fitcheck_power
 import fitcheck_sound
 
-ROUNDS, THOROUGH_ROUNDS = 3, 10
+ROUNDS, LONG_ROUNDS = 3, 10
 DARK = 8                        # average brightness (of 255) below which a camera picture counts as black
 FRAMES = 20                     # the last of these is judged, once the camera's exposure has settled
 FRAME = 160 * 120
@@ -41,7 +41,7 @@ def camera_frame(devices):
         return (fitcheck.BAD, part, fitcheck.words(N_("The camera didn't give a picture.")), fitcheck.save_results())
     if max(brightness) < DARK:
         return (fitcheck.LIMITED, part, fitcheck.words(N_("The camera's picture is black.")),
-                fitcheck.words(N_("Check that its cover or privacy switch is open, then run the test again.")))
+                fitcheck.words(N_("Check that its cover or privacy switch is open, then click Run the test.")))
     return (fitcheck.GOOD, part, fitcheck.words(N_("The camera took a picture.")), "")
 
 
@@ -66,7 +66,7 @@ def wifi_download():
     up = [n for n in radios if fitcheck.read(f"{fitcheck.SYS}/class/net/{n}/operstate") == "up"]
     if not up:
         return (fitcheck.LIMITED, part, fitcheck.words(N_("Not connected to Wi-Fi, so it wasn't tested.")),
-                fitcheck.words(N_("Connect to Wi-Fi in the top-right menu, then run the test again.")))
+                fitcheck.words(N_("Click Run the test, then click your Wi-Fi network in the window that opens.")))
     for attempt in range(TRIES):
         r = fitcheck.answer(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "10",
                              "--interface", up[0], CHECK_URL], timeout=15)
@@ -75,7 +75,7 @@ def wifi_download():
         if attempt < TRIES - 1:
             time.sleep(SETTLE)
     return (fitcheck.LIMITED, part, fitcheck.words(N_("Connected to Wi-Fi, but a small download didn't work.")),
-            fitcheck.words(N_("Check the network has internet, then run the test again.")))
+            fitcheck.words(N_("Check the network has internet, then click Run the test.")))
 
 
 def bluetooth_scan():
@@ -92,7 +92,7 @@ def bluetooth_scan():
     if found:
         return (fitcheck.GOOD, part, fitcheck.words(N_("Found {count} Bluetooth devices nearby."), count=found), "")
     return (fitcheck.LIMITED, part, fitcheck.words(N_("No Bluetooth devices nearby were found.")),
-            fitcheck.words(N_("Turn on a Bluetooth device nearby, then run the test again.")))
+            fitcheck.words(N_("Turn on a Bluetooth device nearby, then click Run the test.")))
 
 
 def remembered():
@@ -101,10 +101,14 @@ def remembered():
     return set(re.findall(r"^Device ([0-9A-F:]{17})", COLOUR.sub("", r.stdout) if r else "", re.M))
 
 
-def working(devices, log, laptop):
-    """Each part that must really work: speakers and mic, camera, Wi-Fi, Bluetooth, touchpad."""
-    results = [fitcheck_sound.sound_test(devices, log, laptop), camera_frame(devices), wifi_download(),
-               bluetooth_scan(), fitcheck.touchpad()]
+def working(devices, log, laptop, progress, when):
+    """Each part that must really work: speakers and mic, camera, Wi-Fi, Bluetooth, touchpad; when starts each step."""
+    def say(step):
+        progress(fitcheck.joined(when, step) if when else step)
+    say(fitcheck.words(N_("Playing a tone. The microphone is listening.")))
+    results = [fitcheck_sound.sound_test(devices, log, laptop)]
+    say(fitcheck.words(N_("Testing the camera, Wi-Fi and Bluetooth.")))
+    results += [camera_frame(devices), wifi_download(), bluetooth_scan(), fitcheck.touchpad()]
     return [r for r in results if r]
 
 
@@ -136,9 +140,11 @@ def online():
                if os.path.isdir(f"{n}/wireless"))
 
 
-def settle(was_online):
+def settle(was_online, progress):
     """After a wake-up: a moment for sound and the camera, and Wi-Fi time to join its network again."""
     time.sleep(SETTLE)
+    if was_online and not online():
+        progress(fitcheck.words(N_("Awake. Waiting for Wi-Fi to reconnect.")))
     for _ in range(RECONNECT if was_online else 0):
         if online():
             return
@@ -148,31 +154,31 @@ def settle(was_online):
 def sound_and_sleep(rounds, progress):
     """The whole test; progress(text) is told each step. Returns the results, most important first."""
     devices, log, laptop = fitcheck.pci_devices(), fitcheck.kernel_log(), fitcheck_power.laptop()
-    progress(fitcheck.words(N_("Testing the speakers, mic, camera, Wi-Fi and Bluetooth...")))
-    before = results = working(devices, log, laptop)
+    before = results = working(devices, log, laptop, progress, "")
     was_online, sleeps, cant = online(), [], fitcheck_power.untestable()
     for n in range(1, 0 if cant else rounds + 1):
-        progress(fitcheck.words(N_("Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."), n=n,
+        progress(fitcheck.words(N_("Sleep {n} of {rounds}. The screen turns off for about 20 seconds."), n=n,
                                 rounds=rounds))
         sleeps.append(fitcheck_power.sleep_once())
         if not sleeps[-1]["ok"]:
             break
-        progress(fitcheck.words(N_("Awake again: testing everything after wake-up {n}..."), n=n))
-        settle(was_online)
-        results, broke = after_wake(before, working(devices, fitcheck.kernel_log(), laptop), n)
+        settle(was_online, progress)
+        awake = fitcheck.words(N_("Awake after sleep {n} of {rounds}."), n=n, rounds=rounds)
+        results, broke = after_wake(before, working(devices, fitcheck.kernel_log(), laptop, progress, awake), n)
         if broke:               # once more a little later, so a part that's only slow to come back isn't called broken
+            progress(fitcheck.words(N_("A part didn't come back yet. Testing again in 15 seconds.")))
             time.sleep(RETRY)
-            results, broke = after_wake(before, working(devices, fitcheck.kernel_log(), laptop), n)
+            results, broke = after_wake(before, working(devices, fitcheck.kernel_log(), laptop, progress, awake), n)
         if broke:
             break
-    progress(fitcheck.words(N_("Checking power use...")))
+    progress(fitcheck.words(N_("Checking the graphics, processor and battery.")))
     extra = [fitcheck_power.second_graphics(devices), fitcheck_power.processor_power(log),
              fitcheck_power.power_modes(), fitcheck_power.battery()]
     return [cant or fitcheck_power.sleep_result(sleeps), *results, *(r for r in extra if r)]
 
 
 def play_tone():
-    """Test sound: the tone through the speakers; whether it played."""
+    """Play a test sound: the tone through the speakers; whether it played."""
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "tone.wav")
         fitcheck_sound.tone(path)
@@ -181,7 +187,7 @@ def play_tone():
 
 
 def mic_echo(seconds=5):
-    """Test the mic: records a few seconds, then plays them back; whether both worked."""
+    """Record and play back the microphone: a few seconds, then plays them back; whether both worked."""
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "mic.wav")
         if not fitcheck_sound.record(path, seconds):

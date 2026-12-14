@@ -133,7 +133,13 @@ def test_working_lists_every_part_that_has_a_line(monkeypatch):
     for name in ("camera_frame", "wifi_download", "bluetooth_scan"):
         monkeypatch.setattr(test, name, lambda *_a: None)
     monkeypatch.setattr(fitcheck, "touchpad", lambda: line(GOOD, "Touchpad"))
-    assert [r[1] for r in test.working([], "", True)] == ["Speakers and mic", "Touchpad"]
+    told = []
+    assert [r[1] for r in test.working([], "", True, told.append, "")] == ["Speakers and mic", "Touchpad"]
+    assert [t.english for t in told] == ["Playing a tone. The microphone is listening.",
+                                         "Testing the camera, Wi-Fi and Bluetooth."]
+    told.clear()
+    test.working([], "", True, told.append, fitcheck.words("Awake after sleep 1 of 3."))
+    assert told[0].english == "Awake after sleep 1 of 3. Playing a tone. The microphone is listening."
 
 
 def test_a_part_that_stopped_working_or_is_gone_after_a_wake_up_is_a_problem():
@@ -158,7 +164,7 @@ def test_a_bluetooth_search_that_finds_nothing_after_a_wake_up_is_a_warning_and_
 
 
 @pytest.mark.parametrize(("was_online", "states", "waits"), [
-    (False, [], [test.SETTLE]), (True, ["down", "down", "up"], [test.SETTLE, 1, 1]),
+    (False, [], [test.SETTLE]), (True, ["up"], [test.SETTLE]), (True, ["down", "down", "up"], [test.SETTLE, 1, 1]),
     (True, ["down"] * test.RECONNECT, [test.SETTLE] + [1] * test.RECONNECT)])
 def test_after_a_wake_up_wifi_gets_time_to_join_its_network_again(machine, monkeypatch, was_online, states, waits):
     put, _link, _ran = machine
@@ -171,8 +177,11 @@ def test_after_a_wake_up_wifi_gets_time_to_join_its_network_again(machine, monke
         if states:
             put("class/net/wlp1s0/operstate", states.pop(0))
     monkeypatch.setattr(test.time, "sleep", wait)
-    test.settle(was_online)
+    told = []
+    test.settle(was_online, told.append)
     assert waited == waits
+    waiting = was_online and len(waits) > 1
+    assert [t.english for t in told] == (["Awake. Waiting for Wi-Fi to reconnect."] if waiting else [])
 
 
 @pytest.fixture
@@ -185,7 +194,7 @@ def stubbed(monkeypatch):
     monkeypatch.setattr(test.fitcheck_power, "sleep_once", lambda: sleeps.pop(0))
     monkeypatch.setattr(test, "working", lambda *_a: rounds.pop(0))
     monkeypatch.setattr(test, "online", lambda: True)
-    monkeypatch.setattr(test, "settle", lambda _was_online: None)
+    monkeypatch.setattr(test, "settle", lambda _was_online, _progress: None)
     monkeypatch.setattr(test.fitcheck_power, "untestable", lambda: None)
     monkeypatch.setattr(test.time, "sleep", lambda _s: None)
     for name in ("second_graphics", "processor_power"):
@@ -201,11 +210,8 @@ def test_the_whole_test_sleeps_each_round_and_lists_sleep_first_then_the_parts_t
     rounds += [[line(GOOD, "Camera picture")]] * 4
     results = test.sound_and_sleep(3, progress)
     assert [getattr(r[1], "english", r[1]) for r in results] == ["Sleep", "Camera picture", "Power modes", "Battery"]
-    assert told == ["Testing the speakers, mic, camera, Wi-Fi and Bluetooth...",
-                    *[text for n in (1, 2, 3) for text in (
-                        f"Sleep {n} of 3: the screen goes dark for 20 seconds...",
-                        f"Awake again: testing everything after wake-up {n}...")],
-                    "Checking power use..."]
+    assert told == [*[f"Sleep {n} of 3. The screen turns off for about 20 seconds." for n in (1, 2, 3)],
+                    "Checking the graphics, processor and battery."]
 
 
 def test_the_test_stops_at_a_sleep_that_fails_or_a_part_lost_after_waking(stubbed):
@@ -221,7 +227,7 @@ def test_the_test_stops_at_a_sleep_that_fails_or_a_part_lost_after_waking(stubbe
 
 
 def test_a_part_slow_to_come_back_is_tested_again_and_a_red_from_before_doesnt_stop_the_sleeps(stubbed):
-    sleeps, rounds, progress, _told = stubbed
+    sleeps, rounds, progress, told = stubbed
     sleeps += [{"ok": True, "slept": 20.0, "deep": 0.9}] * 3
     rounds += [[line(GOOD, "Camera picture"), line(BAD, "Speakers and mic")],
                [line(LIMITED, "Camera picture"), line(BAD, "Speakers and mic")],
@@ -229,6 +235,7 @@ def test_a_part_slow_to_come_back_is_tested_again_and_a_red_from_before_doesnt_s
     results = test.sound_and_sleep(3, progress)
     assert [r[0] for r in results[:3]] == [GOOD, GOOD, BAD]
     assert not sleeps and not rounds
+    assert told[1] == "A part didn't come back yet. Testing again in 15 seconds."
 
 
 def test_no_sleeps_where_sleep_cant_be_tested(stubbed, monkeypatch):

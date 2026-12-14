@@ -3996,9 +3996,6 @@ msgstr ""
 "Beberapa, seperti driver pencetak, ditambahkan ke sistem: semuanya siap "
 "setelah komputer dimulai ulang berikutnya."
 
-msgid "Something here won't work. Read it before installing."
-msgstr "Ada yang tidak akan berfungsi di sini. Baca sebelum menginstal."
-
 msgid "Something stopped working after an update"
 msgstr "Ada yang berhenti berfungsi setelah pembaruan"
 
@@ -9372,9 +9369,6 @@ msgstr "Mikrofon USB atau headset berfungsi."
 msgid "Authentication is required to test sleep"
 msgstr "Autentikasi diperlukan untuk menguji mode tidur"
 
-msgid "Awake again: testing everything after wake-up {n}..."
-msgstr "Sudah bangun lagi: menguji semuanya setelah bangun {n}..."
-
 msgid "Battery charging"
 msgstr "Baterai sedang diisi"
 
@@ -9390,20 +9384,6 @@ msgstr "Pencarian Bluetooth"
 
 msgid "Camera picture"
 msgstr "Gambar kamera"
-
-msgid ""
-"Check that its cover or privacy switch is open, then run the test again."
-msgstr ""
-"Pastikan penutup atau sakelar privasinya terbuka, lalu jalankan tes lagi."
-
-msgid "Check the network has internet, then run the test again."
-msgstr "Pastikan jaringan memiliki internet, lalu jalankan tes lagi."
-
-msgid "Checking power use..."
-msgstr "Memeriksa pemakaian daya..."
-
-msgid "Connect to Wi-Fi in the top-right menu, then run the test again."
-msgstr "Sambungkan ke Wi-Fi lewat menu di kanan atas, lalu jalankan tes lagi."
 
 msgid "Connected to Wi-Fi, but a small download didn't work."
 msgstr "Tersambung ke Wi-Fi, tetapi unduhan kecil tidak berhasil."
@@ -9440,18 +9420,6 @@ msgstr "Bangun sendiri setelah {seconds} detik, bukannya tidur."
 msgid "It worked before sleeping, but not after wake-up {n}."
 msgstr "Berfungsi sebelum tidur, tetapi tidak setelah bangun {n}."
 
-msgid ""
-"Next, the speakers, mic, camera, Wi-Fi and Bluetooth are tested. Then the "
-"computer sleeps 3 times for 20 seconds and wakes up by itself, and "
-"everything is tested again after each wake-up. A tone plays during the test."
-" If the screen is still black 30 seconds after a sleep, this computer "
-"doesn't wake up properly."
-msgstr ""
-"Selanjutnya, speaker, mikrofon, kamera, Wi-Fi, dan Bluetooth diuji. Lalu "
-"komputer tidur 3 kali selama 20 detik dan bangun sendiri, dan semuanya diuji"
-" lagi setiap kali bangun. Sebuah nada diputar selama tes. Jika layar masih "
-"hitam 30 detik setelah tidur, komputer ini tidak bangun dengan benar."
-
 msgid "No Bluetooth devices nearby were found."
 msgstr "Tidak ada perangkat Bluetooth di sekitar yang ditemukan."
 
@@ -9461,20 +9429,11 @@ msgstr "Tidak tersambung ke Wi-Fi, jadi tidak diuji."
 msgid "Processor power control"
 msgstr "Kontrol daya prosesor"
 
-msgid "Run the thorough test (10 sleeps)"
-msgstr "Jalankan tes menyeluruh (10 kali tidur)"
-
 msgid "Second graphics chip"
 msgstr "Chip grafis kedua"
 
-msgid "Skip the test"
-msgstr "Lewati tes"
-
 msgid "Sleep"
 msgstr "Tidur"
-
-msgid "Sleep {n} of {rounds}: the screen goes dark for 20 seconds..."
-msgstr "Tidur {n} dari {rounds}: layar menjadi gelap selama 20 detik..."
 
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr "Tidur dan bangun yang berhasil: {times}."
@@ -9492,26 +9451,8 @@ msgstr "Bicaralah sekarang selama 5 detik. Lalu suaranya diputar kembali."
 msgid "Speakers and mic"
 msgstr "Speaker dan mikrofon"
 
-msgid "Test finished."
-msgstr "Tes selesai."
-
-msgid "Test skipped."
-msgstr "Tes dilewati."
-
 msgid "Test sleep on this computer"
 msgstr "Uji tidur di komputer ini"
-
-msgid "Test sound"
-msgstr "Uji suara"
-
-msgid "Test the mic"
-msgstr "Uji mikrofon"
-
-msgid "Testing the speakers, mic, camera, Wi-Fi and Bluetooth..."
-msgstr "Menguji speaker, mikrofon, kamera, Wi-Fi, dan Bluetooth..."
-
-msgid "Testing. Don't close the lid or press the power button."
-msgstr "Sedang menguji. Jangan tutup layar atau tekan tombol daya."
 
 msgid ""
 "The AMD processor uses its older, slower power control because the BIOS "
@@ -9548,9 +9489,6 @@ msgstr ""
 
 msgid "The maker's power modes: {modes}."
 msgstr "Mode daya dari pembuatnya: {modes}."
-
-msgid "The mic couldn't record."
-msgstr "Mikrofon tidak bisa merekam."
 
 msgid "The mic didn't hear the test tone."
 msgstr "Mikrofon tidak mendengar nada tes."
@@ -9605,9 +9543,6 @@ msgstr "Speaker dan mikrofon tidak bisa diuji."
 msgid "The test couldn't finish."
 msgstr "Tes tidak bisa diselesaikan."
 
-msgid "The test starts in: {seconds}"
-msgstr "Tes dimulai dalam: {seconds}"
-
 msgid "The tone couldn't play."
 msgstr "Nada tidak bisa diputar."
 
@@ -9617,12 +9552,6 @@ msgstr "Nada diputar. Apakah Anda mendengarnya dari speaker?"
 msgid "This computer doesn't report whether it reached its low-power state."
 msgstr ""
 "Komputer ini tidak melaporkan apakah sudah mencapai status daya rendah."
-
-msgid "Turn on a Bluetooth device nearby, then run the test again."
-msgstr "Nyalakan perangkat Bluetooth di sekitar, lalu jalankan tes lagi."
-
-msgid "Use Test sound and Test the mic below to check yourself."
-msgstr "Gunakan Uji suara dan Uji mikrofon di bawah untuk memeriksa sendiri."
 
 msgid "Wi-Fi download"
 msgstr "Unduhan Wi-Fi"
@@ -9644,3 +9573,191 @@ msgstr "Tidur tidak diuji di mesin virtual."
 msgid "Sleep wasn't tested, because this computer's clock can't wake it up."
 msgstr ""
 "Tidur tidak diuji, karena jam komputer ini tidak bisa membangunkannya."
+
+msgid "A part didn't come back yet. Testing again in 15 seconds."
+msgstr "Satu bagian belum kembali. Menguji lagi dalam 15 detik."
+
+msgid "Awake after sleep {n} of {rounds}."
+msgstr "Sudah bangun setelah tidur {n} dari {rounds}."
+
+msgid "Awake. Waiting for Wi-Fi to reconnect."
+msgstr "Sudah bangun. Menunggu Wi-Fi tersambung kembali."
+
+msgid "Back to the list"
+msgstr "Kembali ke daftar"
+
+msgid "Battery and charging"
+msgstr "Baterai dan pengisian daya"
+
+msgid ""
+"Check that its cover or privacy switch is open, then click Run the test."
+msgstr ""
+"Periksa apakah penutup atau sakelar privasinya terbuka, lalu klik Mulai tes."
+
+msgid "Check the network has internet, then click Run the test."
+msgstr "Periksa apakah jaringan memiliki internet, lalu klik Mulai tes."
+
+msgid "Checking the graphics, processor and battery."
+msgstr "Memeriksa grafis, prosesor, dan baterai."
+
+msgid ""
+"Click Play a test sound and Record and play back the microphone at the top "
+"to check yourself."
+msgstr ""
+"Klik Putar suara tes dan Rekam dan putar ulang mikrofon di bagian atas untuk"
+" memeriksa sendiri."
+
+msgid ""
+"Click Run the test, then click your Wi-Fi network in the window that opens."
+msgstr ""
+"Klik Mulai tes, lalu klik jaringan Wi-Fi Anda di jendela yang terbuka."
+
+msgid "Connected"
+msgstr "Terhubung"
+
+msgid ""
+"Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Terhubung lewat kabel. Tidak ada jaringan Wi-Fi yang ditemukan, jadi Wi-Fi "
+"tidak akan diuji."
+
+msgid "Connected by cable. To test Wi-Fi too, click a network below."
+msgstr ""
+"Terhubung lewat kabel. Untuk menguji Wi-Fi juga, klik sebuah jaringan di "
+"bawah."
+
+msgid "Connected to {network}. Wi-Fi will be tested."
+msgstr "Terhubung ke {network}. Wi-Fi akan diuji."
+
+msgid "Could not connect to {network}."
+msgstr "Tidak bisa terhubung ke {network}."
+
+msgid ""
+"Couldn't connect to {network}. Check the password, then click it again."
+msgstr ""
+"Tidak bisa terhubung ke {network}. Periksa kata sandi, lalu klik jaringan "
+"itu lagi."
+
+msgid "Couldn't connect to {network}. Click it to try again."
+msgstr ""
+"Tidak bisa terhubung ke {network}. Klik jaringan itu untuk mencoba lagi."
+
+msgid "Disk and memory"
+msgstr "Disk dan memori"
+
+msgid "Look for networks again"
+msgstr "Cari jaringan lagi"
+
+msgid "Looking for Wi-Fi networks..."
+msgstr "Mencari jaringan Wi-Fi..."
+
+msgid ""
+"Needs a work or school sign-in. Join it from the menu at the top right of "
+"the screen."
+msgstr ""
+"Perlu masuk dengan akun kerja atau sekolah. Bergabunglah lewat menu di kanan"
+" atas layar."
+
+msgid ""
+"Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
+msgstr ""
+"Tidak terhubung, dan tidak ada jaringan Wi-Fi yang ditemukan, jadi Wi-Fi "
+"tidak akan diuji."
+
+msgid ""
+"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
+msgstr ""
+"Tidak terhubung. Klik jaringan Wi-Fi Anda di bawah agar Wi-Fi juga bisa "
+"diuji."
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "Play a test sound"
+msgstr "Putar suara tes"
+
+msgid "Playing a tone. The microphone is listening."
+msgstr "Memutar nada. Mikrofon sedang mendengarkan."
+
+msgid "Processor"
+msgstr "Prosesor"
+
+msgid "Record and play back the microphone"
+msgstr "Rekam dan putar ulang mikrofon"
+
+msgid "Run the long test (10 sleeps)"
+msgstr "Mulai tes panjang (10 kali tidur)"
+
+msgid "Run the sound and sleep test?"
+msgstr "Mulai tes suara dan tidur?"
+
+msgid "Run the test"
+msgstr "Mulai tes"
+
+msgid "Sleep {n} of {rounds}. The screen turns off for about 20 seconds."
+msgstr "Tidur {n} dari {rounds}. Layar mati sekitar 20 detik."
+
+msgid "Something here won't work: {parts}. Read it before installing."
+msgstr ""
+"Ada yang tidak akan berfungsi di sini: {parts}. Bacalah sebelum memasang."
+
+msgid "Speakers and microphone"
+msgstr "Speaker dan mikrofon"
+
+msgid "Start-up"
+msgstr "Penyalaan"
+
+msgid "Starting the test."
+msgstr "Memulai tes."
+
+msgid "Step 1: Wi-Fi"
+msgstr "Langkah 1: Wi-Fi"
+
+msgid "Step 2: What happens"
+msgstr "Langkah 2: Apa yang terjadi"
+
+msgid "Test finished. The results are below."
+msgstr "Tes selesai. Hasilnya ada di bawah."
+
+msgid "Testing the camera, Wi-Fi and Bluetooth."
+msgstr "Menguji kamera, Wi-Fi, dan Bluetooth."
+
+msgid "The microphone couldn't record."
+msgstr "Mikrofon tidak bisa merekam."
+
+msgid "This computer is connected to {network}. Click Next."
+msgstr "Komputer ini terhubung ke {network}. Klik Berikutnya."
+
+msgid ""
+"This takes about 1 minute. A tone plays once while the microphone listens."
+msgstr ""
+"Ini memakan waktu sekitar 1 menit. Sebuah nada diputar sekali saat mikrofon "
+"mendengarkan."
+
+msgid ""
+"This takes about {minutes} minutes. A tone plays {tones} times or more while"
+" the microphone listens. The screen turns off {sleeps} times for about 20 "
+"seconds and turns back on by itself. Don't close the lid or press any keys "
+"during the test. If the screen stays black for more than 30 seconds, this "
+"computer doesn't wake up properly by itself: press the power button to wake "
+"it."
+msgstr ""
+"Ini memakan waktu sekitar {minutes} menit. Sebuah nada diputar {tones} kali "
+"atau lebih saat mikrofon mendengarkan. Layar mati {sleeps} kali selama "
+"sekitar 20 detik lalu menyala lagi sendiri. Jangan tutup layar laptop atau "
+"tekan tombol apa pun selama tes. Jika layar tetap hitam lebih dari 30 detik,"
+" komputer ini tidak bangun dengan benar sendiri: tekan tombol daya untuk "
+"membangunkannya."
+
+msgid "Turn on a Bluetooth device nearby, then click Run the test."
+msgstr "Nyalakan perangkat Bluetooth di dekat Anda, lalu klik Mulai tes."
+
+msgid "Type the password for {network}, then click Connect."
+msgstr "Ketik kata sandi untuk {network}, lalu klik Hubungkan."
+
+msgid "Wi-Fi: connected to {network}."
+msgstr "Wi-Fi: terhubung ke {network}."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB asks before its test, with Wi-Fi first"
+msgstr "USB live bertanya sebelum tesnya, dimulai dari Wi-Fi"
