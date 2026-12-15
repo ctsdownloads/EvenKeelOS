@@ -3864,14 +3864,6 @@ msgstr "Sýna mér: {target}"
 msgid "Show the file"
 msgstr "Sýna skrána"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Merki {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Merki {percent}%, lykilorðs krafist"
-
 msgid "Skip"
 msgstr "Sleppa"
 
@@ -9360,9 +9352,6 @@ msgstr "Eitthvað vekur hana og því sefur hún kannski ekki í tösku."
 msgid "Sound and sleep test"
 msgstr "Hljóð- og svefnpróf"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Talaðu núna í 5 sekúndur. Svo er það spilað."
-
 msgid "Speakers and mic"
 msgstr "Hátalarar og hljóðnemi"
 
@@ -9537,22 +9526,8 @@ msgstr ""
 "Tengt með snúru. Engin þráðlaus net fundust, svo þráðlausa netið ekki "
 "prófað."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Tengt með snúru. Til að prófa þráðlausa netið líka skaltu smella á net hér "
-"fyrir neðan."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Tengt við {network}. Þráðlausa netið verður prófað."
-
 msgid "Could not connect to {network}."
 msgstr "Ekki tókst að tengjast {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Ekki tókst að tengjast {network}. Athugaðu lykilorðið og smelltu svo aftur á"
-" netið."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "Ekki tókst að tengjast {network}. Smelltu á netið til að reyna aftur."
@@ -9578,12 +9553,6 @@ msgid ""
 msgstr ""
 "Ekki tengt og engin þráðlaus net fundust, svo verður þráðlausa netið ekki "
 "prófað."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Ekki tengt. Smelltu á þráðlausa netið þitt hér fyrir neðan svo hægt sé að "
-"prófa það líka."
 
 msgid "Other"
 msgstr "Annað"
@@ -9624,17 +9593,8 @@ msgstr "Ræsing"
 msgid "Starting the test."
 msgstr "Prófið byrjar."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Skref 1: Þráðlaust net"
-
-msgid "Step 2: What happens"
-msgstr "Skref 2: Hvað gerist"
-
 msgid "Test finished. The results are below."
 msgstr "Prófinu er lokið. Niðurstöðurnar eru hér fyrir neðan."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Prófa myndavélina, þráðlausa netið og Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Hljóðnemanum tókst ekki að taka upp."
@@ -9642,33 +9602,9 @@ msgstr "Hljóðnemanum tókst ekki að taka upp."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Þessi tölva er tengd við {network}. Smelltu á „Næsta“."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Þetta tekur um 1 mínútu. Tónn er spilaður einu sinni á meðan hljóðneminn "
-"hlustar."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Þetta tekur um {minutes} mínútur. Tónn er spilaður {tones} sinnum eða oftar "
-"á meðan hljóðneminn hlustar. Slökkt er á skjánum {sleeps} sinnum í um það "
-"bil 20 sekúndur og hann kviknar aftur af sjálfu sér. Ekki loka lokinu eða "
-"ýta á neina takka meðan á prófinu stendur. Ef skjárinn er svartur í meira en"
-" 30 sekúndur vaknar þessi tölva ekki rétt af sjálfri sér: ýttu á aflrofann "
-"til að vekja hana."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Kveiktu á Bluetooth-tæki í nágrenninu og smelltu svo á „Keyra prófið“."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Sláðu inn lykilorðið fyrir {network} og smelltu svo á „Tengjast“."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Þráðlaust net: tengt við {network}."
@@ -9677,3 +9613,200 @@ msgstr "Þráðlaust net: tengt við {network}."
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr ""
 "Ræsanlega USB-drifið spyr áður en það prófar, með þráðlausa netið fyrst"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Tónn er spilaður nokkrum sinnum. Hljóðneminn tekur upp nokkrar sekúndur í "
+"hvert sinn til að heyra hann. Upptökunum er eytt strax og þær eru aldrei "
+"vistaðar eða sendar."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Í lokin er beðið um að þú pikkir, hægrismellir og skrunir á snertiplattanum,"
+" eitt í einu."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Smelltu á nafn þráðlausa netsins þíns."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Tengjast þráðlausu neti eftir allt"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Tengstu þráðlausu neti eða smelltu fyrst á „Sleppa þráðlausu neti“."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Tengt með snúru. Til að prófa þráðlausa netið líka skaltu smella á nafn "
+"þráðlausa netsins þíns."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Þegar þú tengist getur prófið athugað hvort þráðlausa netið virkar með því "
+"að sækja litla prófunarskrá. Ef þú setur EvenKeelOS upp á eftir verður þessi"
+" tölva áfram tengd þessu neti. Ef þú sleppir því er þráðlausa netið ekki "
+"prófað og afgangur prófsins keyrir samt."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Ekki tókst að tengjast {network}. Lykilorðið gæti verið rangt. Smelltu á "
+"netið til að reyna aftur."
+
+msgid "Didn't work after waking up."
+msgstr "Virkaði ekki eftir vakningu."
+
+msgid "Didn't work."
+msgstr "Virkaði ekki."
+
+msgid "Left click"
+msgstr "Vinstrismellur"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Lykilorðs krafist. Merki {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Ekki þarf lykilorð. Merki {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Ekki prófað: þú slepptir því að tengjast þráðlausu neti."
+
+msgid "Not tested: you skipped it."
+msgstr "Ekki prófað: þú slepptir því."
+
+msgid "Not tested: you switched it off."
+msgstr "Ekki prófað: þú slökktir á því."
+
+msgid "Right click"
+msgstr "Hægrismellur"
+
+msgid "Scrolling"
+msgstr "Skrun"
+
+msgid "Skip Wi-Fi"
+msgstr "Sleppa þráðlausu neti"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Renndu tveimur fingrum upp eða niður á snertiplattanum."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Talaðu núna. Þetta tekur upp 5 sekúndur, spilar þær einu sinni til baka og "
+"eyðir þeim svo."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Skref 1: Tengjast þráðlausu neti (þú getur sleppt þessu)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Skref 2: Veldu hvað á að prófa"
+
+msgid "Switch on at least one part to test."
+msgstr "Kveiktu á að minnsta kosti einum hluta til að prófa."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Pikkaðu einu sinni á snertiplattann með einum fingri eða ýttu honum niður "
+"þar til hann smellur."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Pikkaðu á snertiplattann með tveimur fingrum í einu eða ýttu honum niður með"
+" tveimur fingrum."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Prófa þráðlaust net og Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Prófa myndavélina."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Myndavélin tekur nokkrar myndir til að athuga hvort þær séu svartar. Ljósið "
+"á henni gæti kviknað. Myndunum er eytt strax og þær eru aldrei sýndar, "
+"vistaðar eða sendar."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Slökkt er á skjánum 10 sinnum í um það bil 20 sekúndur og hann kviknar aftur"
+" af sjálfu sér. Ekki loka lokinu eða ýta á neina takka. Ef skjárinn er "
+"svartur lengur en í 30 sekúndur skaltu ýta á rofann: þessi tölva vaknar ekki"
+" almennilega af sjálfri sér."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Slökkt er á skjánum 3 sinnum í um það bil 20 sekúndur og hann kviknar aftur "
+"af sjálfu sér. Ekki loka lokinu eða ýta á neina takka. Ef skjárinn er "
+"svartur lengur en í 30 sekúndur skaltu ýta á rofann: þessi tölva vaknar ekki"
+" almennilega af sjálfri sér."
+
+msgid "This takes about {minutes} min."
+msgstr "Þetta tekur um {minutes} mín."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Snertiplatti, skref {n} af 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Sláðu inn lykilorðið fyrir {network} í reitinn hér fyrir neðan. Það er sama "
+"lykilorð og síminn þinn eða aðrar tölvur nota fyrir þetta net. Það er oft "
+"prentað á límmiða á þráðlausa beininum þínum."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Notaðu snertiplattann, ekki mús. Sekúndur eftir: {seconds}. Ýttu á Esc til "
+"að sleppa prófi snertiplattans."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Þráðlaust net og Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Þráðlausa netið sækir litla prófunarskrá frá fedoraproject.org. Bluetooth "
+"leitar að tækjum í nágrenninu en tengist engu þeirra."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Lykilorð þráðlauss nets fyrir {network}"
+
+msgid "Works after waking up."
+msgstr "Virkar eftir vakningu."
+
+msgid "Works."
+msgstr "Virkar."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Þú slepptir þráðlausu neti, svo það verður ekki prófað."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Prófun ræsanlega USB-drifsins spyr hvað á að prófa og athugar snertiplattann"

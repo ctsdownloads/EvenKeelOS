@@ -3797,14 +3797,6 @@ msgstr "أرني: {target}"
 msgid "Show the file"
 msgstr "إظهار الملف"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "الإشارة {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "إشارة {percent}%، كلمة السر مطلوبة"
-
 msgid "Skip"
 msgstr "تخطي"
 
@@ -9323,9 +9315,6 @@ msgstr "شيء ما يوقظه، فقد لا يبقى نائمًا داخل حق
 msgid "Sound and sleep test"
 msgstr "اختبار الصوت والسكون"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "تحدّث الآن لمدة 5 ثوانٍ. ثم يُعاد تشغيل التسجيل."
-
 msgid "Speakers and mic"
 msgstr "السماعات والميكروفون"
 
@@ -9494,19 +9483,8 @@ msgid ""
 msgstr ""
 "متصل بكابل. لم يتم العثور على شبكات واي فاي، لذا لن يتم اختبار واي فاي."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr "متصل بكابل. لاختبار واي فاي أيضًا، انقر على شبكة أدناه."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "متصل بـ {network}. سيتم اختبار واي فاي."
-
 msgid "Could not connect to {network}."
 msgstr "تعذّر الاتصال بـ {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"تعذّر الاتصال بـ {network}. تحقّق من كلمة السر، ثم انقر عليها مرة أخرى."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "تعذّر الاتصال بـ {network}. انقر عليها لإعادة المحاولة."
@@ -9531,11 +9509,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "غير متصل، ولم يتم العثور على شبكات واي فاي، لذا لن يتم اختبار واي فاي."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"غير متصل. انقر على شبكة واي فاي الخاصة بك أدناه ليتم اختبار واي فاي أيضًا."
 
 msgid "Other"
 msgstr "أخرى"
@@ -9576,17 +9549,8 @@ msgstr "بدء التشغيل"
 msgid "Starting the test."
 msgstr "جارٍ بدء الاختبار."
 
-msgid "Step 1: Wi-Fi"
-msgstr "الخطوة 1: واي فاي"
-
-msgid "Step 2: What happens"
-msgstr "الخطوة 2: ما الذي سيحدث"
-
 msgid "Test finished. The results are below."
 msgstr "انتهى الاختبار. النتائج أدناه."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "جارٍ اختبار الكاميرا وواي فاي وBluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "تعذّر على الميكروفون التسجيل."
@@ -9594,30 +9558,8 @@ msgstr "تعذّر على الميكروفون التسجيل."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "هذا الكمبيوتر متصل بـ {network}. انقر على «التالي»."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"يستغرق هذا نحو دقيقة واحدة. تُشغَّل نغمة مرة واحدة بينما يستمع الميكروفون."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"يستغرق هذا نحو {minutes} دقيقة. تُشغَّل نغمة {tones} مرات أو أكثر بينما "
-"يستمع الميكروفون. تنطفئ الشاشة {sleeps} مرات لنحو 20 ثانية ثم تعود للعمل من "
-"تلقاء نفسها. لا تغلق الغطاء ولا تضغط على أي مفتاح أثناء الاختبار. إذا بقيت "
-"الشاشة سوداء أكثر من 30 ثانية، فهذا يعني أن هذا الكمبيوتر لا يستيقظ بشكل "
-"صحيح من تلقاء نفسه: اضغط على زر التشغيل لإيقاظه."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "شغِّل جهاز Bluetooth قريبًا منك، ثم انقر على «تشغيل الاختبار»."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "اكتب كلمة السر لـ {network}، ثم انقر على «اتصال»."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "واي فاي: متصل بـ {network}."
@@ -9625,3 +9567,190 @@ msgstr "واي فاي: متصل بـ {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "يسأل USB الحي قبل إجراء اختباره، ويبدأ بواي فاي"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"تُشغَّل نغمة عدة مرات. يسجّل الميكروفون بضع ثوانٍ في كل مرة ليسمعها. تُحذف "
+"التسجيلات فورًا ولا تُحفظ ولا تُرسل أبدًا."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"في النهاية، يُطلب منك أن تلمس لوحة اللمس لمسة خفيفة، وأن تنقر بالزر الأيمن، "
+"وأن تمرّر، كلًّا على حدة."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "انقر على اسم شبكة واي فاي الخاصة بك."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "الاتصال بواي فاي على أي حال"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "اتصل بواي فاي أو انقر على «تخطي واي فاي» أولًا."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"متصل بكابل. لاختبار واي فاي أيضًا، انقر على اسم شبكة واي فاي الخاصة بك."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"يتيح الاتصال للاختبار أن يتحقق من عمل واي فاي عبر تنزيل ملف اختبار صغير. إذا"
+" ثبّتَّ EvenKeelOS بعد ذلك، يبقى هذا الكمبيوتر متصلًا بهذه الشبكة. وإذا "
+"تخطيت ذلك، فلن يُختبر واي فاي وسيستمر تشغيل بقية الاختبار."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"تعذّر الاتصال بـ {network}. قد تكون كلمة السر خاطئة. انقر على الشبكة "
+"للمحاولة مرة أخرى."
+
+msgid "Didn't work after waking up."
+msgstr "لم يعمل بعد الاستيقاظ."
+
+msgid "Didn't work."
+msgstr "لم يعمل."
+
+msgid "Left click"
+msgstr "النقر الأيسر"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "تتطلب كلمة سر. الإشارة {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "لا تتطلب كلمة سر. الإشارة {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "لم يُختبر: لقد تخطيت الاتصال بواي فاي."
+
+msgid "Not tested: you skipped it."
+msgstr "لم يُختبر: لقد تخطيته."
+
+msgid "Not tested: you switched it off."
+msgstr "لم يُختبر: لقد أوقفت تشغيله."
+
+msgid "Right click"
+msgstr "النقر الأيمن"
+
+msgid "Scrolling"
+msgstr "التمرير"
+
+msgid "Skip Wi-Fi"
+msgstr "تخطي واي فاي"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "حرّك إصبعين لأعلى أو لأسفل على لوحة اللمس."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "تحدّث الآن. يسجّل 5 ثوانٍ، ويشغّلها مرة واحدة، ثم يحذفها."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "الخطوة 1: الاتصال بواي فاي (يمكنك تخطي هذه الخطوة)"
+
+msgid "Step 2: Choose what to test"
+msgstr "الخطوة 2: اختر ما تريد اختباره"
+
+msgid "Switch on at least one part to test."
+msgstr "شغّل جزءًا واحدًا على الأقل لاختباره."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"المس لوحة اللمس مرة واحدة بإصبع واحد، أو اضغط عليها لأسفل حتى تسمع نقرة."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "المس لوحة اللمس بإصبعين معًا، أو اضغط عليها بإصبعين."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "جارٍ اختبار واي فاي وBluetooth."
+
+msgid "Testing the camera."
+msgstr "جارٍ اختبار الكاميرا."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"تلتقط الكاميرا بضع صور للتأكد من أنها ليست سوداء. قد يضيء ضوؤها. تُحذف الصور"
+" فورًا ولا تُعرض ولا تُحفظ ولا تُرسل أبدًا."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"تنطفئ الشاشة 10 مرات لمدة 20 ثانية تقريبًا في كل مرة، ثم تعود للعمل من تلقاء"
+" نفسها. لا تغلق الغطاء ولا تضغط على أي مفتاح. إذا بقيت الشاشة سوداء أكثر من "
+"30 ثانية، فاضغط على زر التشغيل: هذا الكمبيوتر لا يستيقظ بشكل صحيح من تلقاء "
+"نفسه."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"تنطفئ الشاشة 3 مرات لمدة 20 ثانية تقريبًا في كل مرة، ثم تعود للعمل من تلقاء "
+"نفسها. لا تغلق الغطاء ولا تضغط على أي مفتاح. إذا بقيت الشاشة سوداء أكثر من "
+"30 ثانية، فاضغط على زر التشغيل: هذا الكمبيوتر لا يستيقظ بشكل صحيح من تلقاء "
+"نفسه."
+
+msgid "This takes about {minutes} min."
+msgstr "يستغرق هذا نحو {minutes} د."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "لوحة اللمس، الخطوة {n} من 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"اكتب كلمة السر لـ {network} في المربع أدناه. وهي كلمة السر نفسها التي "
+"يستخدمها هاتفك أو أجهزة الكمبيوتر الأخرى لهذه الشبكة. وغالبًا ما تكون مطبوعة"
+" على ملصق في جهاز توجيه واي فاي."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"استخدم لوحة اللمس، وليس الفأرة. الثواني المتبقية: {seconds}. اضغط على Esc "
+"لتخطي اختبار لوحة اللمس."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "واي فاي وBluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"ينزّل واي فاي ملف اختبار صغيرًا من fedoraproject.org. ويبحث Bluetooth عن "
+"الأجهزة القريبة لكنه لا يتصل بأي منها."
+
+msgid "Wi-Fi password for {network}"
+msgstr "كلمة سر واي فاي لـ {network}"
+
+msgid "Works after waking up."
+msgstr "يعمل بعد الاستيقاظ."
+
+msgid "Works."
+msgstr "يعمل."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "لقد تخطيت واي فاي، لذلك لن يُختبر واي فاي."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "يسأل اختبار USB الحي عمّا تريد اختباره ويفحص لوحة اللمس"

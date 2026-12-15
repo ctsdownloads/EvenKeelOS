@@ -32,8 +32,8 @@ def test_each_wifi_network_says_its_signal_password_and_whether_this_computer_is
     ({"connected": True}, "Connected"),
     ({"connected": False, "sign_in": True}, "Needs a work or school sign-in. Join it from the menu at the top right "
                                             "of the screen."),
-    ({"connected": False, "sign_in": False, "secured": True, "signal": 80}, "Signal 80%, password needed"),
-    ({"connected": False, "sign_in": False, "secured": False, "signal": 40}, "Signal 40%")])
+    ({"connected": False, "sign_in": False, "secured": True, "signal": 80}, "Needs a password. Signal 80%."),
+    ({"connected": False, "sign_in": False, "secured": False, "signal": 40}, "No password needed. Signal 40%.")])
 def test_each_network_s_line_says_what_joining_it_needs(wifi, words):
     assert data.wifi_about(wifi) == words
 

@@ -3908,14 +3908,6 @@ msgstr "Bana göster: {target}"
 msgid "Show the file"
 msgstr "Dosyayı göster"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Sinyal %{percent}"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Sinyal %{percent}, parola gerekiyor"
-
 msgid "Skip"
 msgstr "Atla"
 
@@ -9499,9 +9491,6 @@ msgstr "Bir şey onu uyandırıyor, bu yüzden çantada uykuda kalmayabilir."
 msgid "Sound and sleep test"
 msgstr "Ses ve uyku testi"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Şimdi 5 saniye konuşun. Sonra geri çalınır."
-
 msgid "Speakers and mic"
 msgstr "Hoparlörler ve mikrofon"
 
@@ -9675,21 +9664,8 @@ msgid ""
 msgstr ""
 "Kabloyla bağlı. Hiç Wi-Fi ağı bulunamadı, bu yüzden Wi-Fi test edilmeyecek."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Kabloyla bağlı. Wi-Fi'yi de test etmek için aşağıdaki bir ağa tıklayın."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} ile bağlantı kuruldu. Wi-Fi test edilecek."
-
 msgid "Could not connect to {network}."
 msgstr "{network} ile bağlantı kurulamadı."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"{network} ile bağlantı kurulamadı. Parolayı denetleyin, sonra ağa yeniden "
-"tıklayın."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "{network} ile bağlantı kurulamadı. Yeniden denemek için ağa tıklayın."
@@ -9714,12 +9690,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Bağlı değil ve hiç Wi-Fi ağı bulunamadı, bu yüzden Wi-Fi test edilmeyecek."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Bağlı değil. Wi-Fi'nin de test edilebilmesi için aşağıdaki Wi-Fi ağınıza "
-"tıklayın."
 
 msgid "Other"
 msgstr "Diğer"
@@ -9760,17 +9730,8 @@ msgstr "Önyükleme"
 msgid "Starting the test."
 msgstr "Test başlıyor."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Adım 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Adım 2: Neler olacak"
-
 msgid "Test finished. The results are below."
 msgstr "Test bitti. Sonuçlar aşağıda."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Kamera, Wi-Fi ve Bluetooth test ediliyor."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofon kayıt yapamadı."
@@ -9778,33 +9739,10 @@ msgstr "Mikrofon kayıt yapamadı."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Bu bilgisayar {network} ağına bağlı. “İleri” düğmesine tıklayın."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Bu yaklaşık 1 dakika sürer. Mikrofon dinlerken bir ses bir kez çalınır."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Bu yaklaşık {minutes} dakika sürer. Mikrofon dinlerken bir ses en az {tones}"
-" kez çalınır. Ekran yaklaşık 20 saniye boyunca {sleeps} kez kapanır ve "
-"kendiliğinden yeniden açılır. Test sırasında kapağı kapatmayın, hiçbir tuşa "
-"basmayın. Ekran 30 saniyeden uzun süre siyah kalırsa, bu bilgisayar "
-"kendiliğinden düzgün uyanmıyor demektir: uyandırmak için güç düğmesine "
-"basın."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Yakındaki bir Bluetooth cihazını açın, sonra “Testi çalıştır” düğmesine "
 "tıklayın."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "{network} için parolayı yazın, sonra “Bağlan” düğmesine tıklayın."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: {network} ile bağlantı kuruldu."
@@ -9812,3 +9750,196 @@ msgstr "Wi-Fi: {network} ile bağlantı kuruldu."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Canlı USB, testinden önce sorar; önce Wi-Fi ile başlar"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Bir ses birkaç kez çalınır. Mikrofon, sesi duymak için her seferinde birkaç "
+"saniye kayıt yapar. Kayıtlar hemen silinir ve asla kaydedilmez ya da "
+"gönderilmez."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Sonunda sizden dokunmatik yüzeyde sırayla dokunmanız, sağ tıklamanız ve "
+"kaydırmanız istenir."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Wi-Fi ağınızın adına tıklayın."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Yine de Wi-Fi'ye bağlan"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Wi-Fi'ye bağlanın ya da önce “Wi-Fi'yi atla” düğmesine tıklayın."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Kabloyla bağlı. Wi-Fi'yi de test etmek için Wi-Fi ağınızın adına tıklayın."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Bağlanırsanız test, küçük bir test dosyası indirerek Wi-Fi'nin çalıştığını "
+"denetleyebilir. Sonradan EvenKeelOS'u kurarsanız bu bilgisayar bu ağa bağlı "
+"kalır. Atlarsanız Wi-Fi test edilmez, testin geri kalanı yine de çalışır."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"{network} ile bağlantı kurulamadı. Parola yanlış olabilir. Yeniden denemek "
+"için ağa tıklayın."
+
+msgid "Didn't work after waking up."
+msgstr "Uyanmadan sonra çalışmadı."
+
+msgid "Didn't work."
+msgstr "Çalışmadı."
+
+msgid "Left click"
+msgstr "Sol tık"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Parola gerekiyor. Sinyal %{percent}."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Parola gerekmiyor. Sinyal %{percent}."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Test edilmedi: Wi-Fi'ye bağlanmayı atladınız."
+
+msgid "Not tested: you skipped it."
+msgstr "Test edilmedi: bunu atladınız."
+
+msgid "Not tested: you switched it off."
+msgstr "Test edilmedi: bunu kapattınız."
+
+msgid "Right click"
+msgstr "Sağ tık"
+
+msgid "Scrolling"
+msgstr "Kaydırma"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi'yi atla"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Dokunmatik yüzeyde iki parmağınızı yukarı ya da aşağı kaydırın."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Şimdi konuşun. 5 saniye kayıt yapar, bir kez geri oynatır, sonra siler."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Adım 1: Wi-Fi'ye bağlanın (atlayabilirsiniz)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Adım 2: Neyin test edileceğini seçin"
+
+msgid "Switch on at least one part to test."
+msgstr "Test etmek için en az bir bölümü açın."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Dokunmatik yüzeye tek parmakla bir kez dokunun ya da tık sesi gelene kadar "
+"basın."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Dokunmatik yüzeye iki parmakla aynı anda dokunun ya da iki parmakla basın."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wi-Fi ve Bluetooth test ediliyor."
+
+msgid "Testing the camera."
+msgstr "Kamera test ediliyor."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera, siyah olmadıklarını denetlemek için birkaç fotoğraf çeker. Işığı "
+"yanabilir. Fotoğraflar hemen silinir ve asla gösterilmez, kaydedilmez ya da "
+"gönderilmez."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekran 10 kez yaklaşık 20 saniyeliğine kapanır ve kendiliğinden yeniden "
+"açılır. Kapağı kapatmayın ve hiçbir tuşa basmayın. Ekran 30 saniyeden uzun "
+"süre siyah kalırsa güç düğmesine basın: bu bilgisayar kendiliğinden düzgün "
+"uyanmıyor."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekran 3 kez yaklaşık 20 saniyeliğine kapanır ve kendiliğinden yeniden "
+"açılır. Kapağı kapatmayın ve hiçbir tuşa basmayın. Ekran 30 saniyeden uzun "
+"süre siyah kalırsa güç düğmesine basın: bu bilgisayar kendiliğinden düzgün "
+"uyanmıyor."
+
+msgid "This takes about {minutes} min."
+msgstr "Bu yaklaşık {minutes} dk sürer."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Dokunmatik yüzey, adım {n}/3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Aşağıdaki kutuya {network} için parolayı yazın. Bu, telefonunuzun ya da "
+"diğer bilgisayarlarınızın bu ağ için kullandığı parolanın aynısıdır. Çoğu "
+"zaman Wi-Fi yönlendiricinizin üzerindeki bir etikette yazar."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Fare değil, dokunmatik yüzeyi kullanın. Kalan saniye: {seconds}. Dokunmatik "
+"yüzey testini atlamak için Esc tuşuna basın."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi ve Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi, fedoraproject.org adresinden küçük bir test dosyası indirir. "
+"Bluetooth yakındaki cihazları arar ama hiçbirine bağlanmaz."
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} için Wi-Fi parolası"
+
+msgid "Works after waking up."
+msgstr "Uyanmadan sonra çalışıyor."
+
+msgid "Works."
+msgstr "Çalışıyor."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Wi-Fi'yi atladınız, bu yüzden Wi-Fi test edilmeyecek."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Canlı USB testi neyin test edileceğini sorar ve dokunmatik yüzeyi denetler"

@@ -3467,14 +3467,6 @@ msgstr "顯示給我看：{target}"
 msgid "Show the file"
 msgstr "顯示檔案"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "訊號 {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "訊號 {percent}%，需要密碼"
-
 msgid "Skip"
 msgstr "略過"
 
@@ -8664,9 +8656,6 @@ msgstr "有東西會喚醒它，所以放在包包裡可能無法保持睡眠。
 msgid "Sound and sleep test"
 msgstr "音效與睡眠測試"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "現在請說話 5 秒。接著會播放出來。"
-
 msgid "Speakers and mic"
 msgstr "喇叭與麥克風"
 
@@ -8814,18 +8803,8 @@ msgid ""
 "Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "已用網路線連線。找不到 Wi-Fi 網路，所以不會測試 Wi-Fi。"
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr "已用網路線連線。若要一併測試 Wi-Fi，請按一下下方的網路。"
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "已連線到 {network}。會測試 Wi-Fi。"
-
 msgid "Could not connect to {network}."
 msgstr "無法連線到 {network}。"
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr "無法連線到 {network}。請檢查密碼，然後再按一下該網路。"
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "無法連線到 {network}。請按一下該網路重試。"
@@ -8847,10 +8826,6 @@ msgstr "需要工作或學校帳號登入。請從螢幕右上角的選單加入
 msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "未連線，而且找不到 Wi-Fi 網路，所以不會測試 Wi-Fi。"
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr "未連線。請按一下下方你的 Wi-Fi 網路，這樣也能測試 Wi-Fi。"
 
 msgid "Other"
 msgstr "其他"
@@ -8891,17 +8866,8 @@ msgstr "開機"
 msgid "Starting the test."
 msgstr "正在開始測試。"
 
-msgid "Step 1: Wi-Fi"
-msgstr "步驟 1：Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "步驟 2：會發生什麼事"
-
 msgid "Test finished. The results are below."
 msgstr "測試完成。結果在下方。"
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "正在測試相機、Wi-Fi 和 Bluetooth。"
 
 msgid "The microphone couldn't record."
 msgstr "麥克風無法錄音。"
@@ -8909,26 +8875,8 @@ msgstr "麥克風無法錄音。"
 msgid "This computer is connected to {network}. Click Next."
 msgstr "這部電腦已連線到 {network}。請按一下「下一步」。"
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr "這大約需要 1 分鐘。麥克風聆聽時會播放 1 次音調。"
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"這大約需要 {minutes} 分鐘。麥克風聆聽時會播放 {tones} 次以上音調。螢幕會關閉 {sleeps} 次，每次約 20 "
-"秒，之後會自動重新開啟。測試期間請不要闔上螢幕或按任何按鍵。如果螢幕黑屏超過 30 秒，表示這部電腦無法自行正常喚醒：請按電源按鈕將其喚醒。"
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "請開啟附近的 Bluetooth 裝置，然後按一下「開始測試」。"
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "請輸入 {network} 的密碼，然後按一下「連線」。"
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi：已連線到 {network}。"
@@ -8936,3 +8884,168 @@ msgstr "Wi-Fi：已連線到 {network}。"
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live USB 會在測試前先詢問，並從 Wi-Fi 開始"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr "會播放幾次提示音。麥克風每次會錄下幾秒鐘來聽取提示音。錄音會立刻刪除，絕不會儲存或傳送。"
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr "最後會請您在觸控板上依序各做一次：輕觸、按一下右鍵和捲動。"
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "請按一下您的 Wi-Fi 網路名稱。"
+
+msgid "Connect to Wi-Fi after all"
+msgstr "還是連線到 Wi-Fi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "請連線到 Wi-Fi，或先按一下「略過 Wi-Fi」。"
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr "已用網路線連線。若要一併測試 Wi-Fi，請按一下您的 Wi-Fi 網路名稱。"
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"連線後，測試可以透過下載一個小型測試檔來檢查 Wi-Fi 是否正常。如果之後安裝 EvenKeelOS，這台電腦會維持連線到這個網路。如果略過，不會測試"
+" Wi-Fi，測試的其餘部分仍會執行。"
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr "無法連線到 {network}。密碼可能不正確。請按一下該網路再試一次。"
+
+msgid "Didn't work after waking up."
+msgstr "喚醒後無法運作。"
+
+msgid "Didn't work."
+msgstr "無法運作。"
+
+msgid "Left click"
+msgstr "按一下左鍵"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "需要密碼。訊號 {percent}%。"
+
+msgid "No password needed. Signal {percent}%."
+msgstr "不需要密碼。訊號 {percent}%。"
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "未測試：您略過了連線到 Wi-Fi。"
+
+msgid "Not tested: you skipped it."
+msgstr "未測試：您略過了它。"
+
+msgid "Not tested: you switched it off."
+msgstr "未測試：您已將它關閉。"
+
+msgid "Right click"
+msgstr "按一下右鍵"
+
+msgid "Scrolling"
+msgstr "捲動"
+
+msgid "Skip Wi-Fi"
+msgstr "略過 Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "在觸控板上用兩根手指向上或向下滑動。"
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "請現在說話。它會錄音 5 秒，播放一次，然後刪除。"
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "步驟 1：連線到 Wi-Fi（可以略過）"
+
+msgid "Step 2: Choose what to test"
+msgstr "步驟 2：選擇要測試的項目"
+
+msgid "Switch on at least one part to test."
+msgstr "請至少開啟一個要測試的項目。"
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr "用一根手指在觸控板上輕觸一次，或往下按到發出喀嗒聲。"
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "用兩根手指同時在觸控板上輕觸，或用兩根手指往下按。"
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "正在測試 Wi-Fi 和 Bluetooth。"
+
+msgid "Testing the camera."
+msgstr "正在測試相機。"
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr "相機會拍幾張照片，檢查畫面是否全黑。它的指示燈可能會亮起。照片會立刻刪除，絕不會顯示、儲存或傳送。"
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"螢幕會熄滅 10 次，每次約 20 秒，然後自行重新亮起。請不要闔上螢幕，也不要按任何按鍵。如果螢幕黑屏超過 30 "
+"秒，請按電源按鈕：這台電腦無法自行正常喚醒。"
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"螢幕會熄滅 3 次，每次約 20 秒，然後自行重新亮起。請不要闔上螢幕，也不要按任何按鍵。如果螢幕黑屏超過 30 "
+"秒，請按電源按鈕：這台電腦無法自行正常喚醒。"
+
+msgid "This takes about {minutes} min."
+msgstr "這大約需要 {minutes} 分。"
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "觸控板，第 {n} 步（共 3 步）：{part}。"
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr "請在下方的欄位輸入 {network} 的密碼。這和您的手機或其他電腦在這個網路上使用的密碼相同。它通常印在 Wi-Fi 路由器的貼紙上。"
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr "請使用觸控板，不要用滑鼠。剩餘秒數：{seconds}。按 Esc 可略過觸控板測試。"
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi 和 Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr "Wi-Fi 會從 fedoraproject.org 下載一個小型測試檔。Bluetooth 會尋找附近的裝置，但不會連線到任何裝置。"
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} 的 Wi-Fi 密碼"
+
+msgid "Works after waking up."
+msgstr "喚醒後可以運作。"
+
+msgid "Works."
+msgstr "可以運作。"
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "您略過了 Wi-Fi，所以不會測試 Wi-Fi。"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Live USB 會詢問要測試什麼，並檢查觸控板"

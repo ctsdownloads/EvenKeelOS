@@ -3896,14 +3896,6 @@ msgstr "Паказаць мне: {target}"
 msgid "Show the file"
 msgstr "Паказаць файл"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Сігнал {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Сігнал {percent}%, патрэбны пароль"
-
 msgid "Skip"
 msgstr "Прапусціць"
 
@@ -9508,9 +9500,6 @@ msgstr "Нешта яго будзіць, таму ў сумцы ён можа �
 msgid "Sound and sleep test"
 msgstr "Праверка гуку і сну"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Гаварыце 5 секунд. Потым запіс прайграецца."
-
 msgid "Speakers and mic"
 msgstr "Дынамікі і мікрафон"
 
@@ -9684,21 +9673,8 @@ msgstr ""
 "Падлучана праз кабель. Сеткі Wi-Fi не знойдзены, таму Wi-Fi правяраць не "
 "будуць."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Падлучана праз кабель. Каб праверыць і Wi-Fi, націсніце на сетку ніжэй."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Падлучана да {network}. Wi-Fi будзе праверана."
-
 msgid "Could not connect to {network}."
 msgstr "Не ўдалося падлучыцца да {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Не ўдалося падлучыцца да {network}. Праверце пароль і націсніце на сетку "
-"яшчэ раз."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9725,11 +9701,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Няма падлучэння, і сеткі Wi-Fi не знойдзены, таму Wi-Fi правяраць не будуць."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Няма падлучэння. Націсніце на сваю сетку Wi-Fi ніжэй, каб праверыць і Wi-Fi."
 
 msgid "Other"
 msgstr "Іншае"
@@ -9771,17 +9742,8 @@ msgstr "Запуск"
 msgid "Starting the test."
 msgstr "Запускаем тэст."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Крок 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Крок 2: Што адбываецца"
-
 msgid "Test finished. The results are below."
 msgstr "Тэст завершаны. Вынікі ніжэй."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Правяраем камеру, Wi-Fi і Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Мікрафон не змог зрабіць запіс."
@@ -9789,32 +9751,8 @@ msgstr "Мікрафон не змог зрабіць запіс."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Гэты камп'ютар падлучаны да {network}. Націсніце «Далей»."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Гэта зойме каля 1 хвіліны. Сігнал прагучыць адзін раз, пакуль мікрафон "
-"слухае."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Гэта зойме каля {minutes} хвілін. Сігнал прагучыць {tones} разоў або больш, "
-"пакуль мікрафон слухае. Экран выключыцца {sleeps} разоў прыкладна на 20 "
-"секунд і ўключыцца сам. Не зачыняйце вечка і не націскайце ніякія клавішы "
-"падчас тэсту. Калі экран застаецца чорным даўжэй за 30 секунд, гэты "
-"камп'ютар не прачынаецца сам як трэба: націсніце кнопку сілкавання, каб "
-"абудзіць яго."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "Уключыце побач прыладу Bluetooth, потым націсніце «Запусціць тэст»."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Увядзіце пароль для {network}, потым націсніце «Падлучыцца»."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: падлучана да {network}."
@@ -9822,3 +9760,199 @@ msgstr "Wi-Fi: падлучана да {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live USB пытае перад тэстам, спачатку Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Сігнал прайграецца некалькі разоў. Мікрафон кожны раз запісвае некалькі "
+"секунд, каб пачуць яго. Запісы адразу выдаляюцца, іх ніколі не захоўваюць і "
+"не адпраўляюць."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"У канцы вас папросяць па чарзе дакрануцца да сэнсарнай панэлі, націснуць "
+"правую кнопку і пракруціць."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Націсніце на назву вашай сеткі Wi-Fi."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Усё ж падлучыцца да Wi-Fi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Падлучыцеся да Wi-Fi або спачатку націсніце «Прапусціць Wi-Fi»."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Падлучана па кабелі. Каб праверыць і Wi-Fi, націсніце на назву вашай сеткі "
+"Wi-Fi."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Падлучэнне дазваляе тэсту праверыць, ці працуе Wi-Fi, спампаваўшы невялікі "
+"тэставы файл. Калі потым вы ўсталюеце EvenKeelOS, гэты камп'ютар застанецца "
+"падлучаным да гэтай сеткі. Калі прапусціць, Wi-Fi не будзе правярацца, а "
+"астатняя частка тэсту ўсё роўна будзе выконвацца."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Не ўдалося падлучыцца да {network}. Магчыма, пароль няправільны. Націсніце "
+"на сетку, каб паспрабаваць яшчэ раз."
+
+msgid "Didn't work after waking up."
+msgstr "Не спрацавала пасля абуджэння."
+
+msgid "Didn't work."
+msgstr "Не спрацавала."
+
+msgid "Left click"
+msgstr "Левы націск"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Патрэбны пароль. Сігнал {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Пароль не патрэбны. Сігнал {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Не правярана: вы прапусцілі падлучэнне да Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Не правярана: вы гэта прапусцілі."
+
+msgid "Not tested: you switched it off."
+msgstr "Не правярана: вы гэта выключылі."
+
+msgid "Right click"
+msgstr "Правы націск"
+
+msgid "Scrolling"
+msgstr "Пракрутка"
+
+msgid "Skip Wi-Fi"
+msgstr "Прапусціць Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Правядзіце двума пальцамі ўверх або ўніз па сэнсарнай панэлі."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Кажыце зараз. Запісваецца 5 секунд, яны прайграюцца адзін раз, потым "
+"выдаляюцца."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Крок 1: Падлучэнне да Wi-Fi (можна прапусціць)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Крок 2: Выберыце, што правяраць"
+
+msgid "Switch on at least one part to test."
+msgstr "Уключыце хаця б адну частку для тэсту."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Адзін раз дакраніцеся да сэнсарнай панэлі адным пальцам або націсніце на яе "
+"да пстрычкі."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Дакраніцеся да сэнсарнай панэлі адразу двума пальцамі або націсніце на яе "
+"двума пальцамі."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Правяраем Wi-Fi і Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Правяраем камеру."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Камера робіць некалькі здымкаў, каб праверыць, што яны не чорныя. Яе "
+"індыкатар можа загарэцца. Здымкі адразу выдаляюцца і ніколі не паказваюцца, "
+"не захоўваюцца і не адпраўляюцца."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Экран выключаецца 10 разоў прыкладна на 20 секунд і ўключаецца сам. Не "
+"закрывайце вечка і не націскайце клавішы. Калі экран застаецца чорным больш "
+"за 30 секунд, націсніце кнопку сілкавання: гэты камп'ютар сам не прачынаецца"
+" як належыць."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Экран выключаецца 3 разы прыкладна на 20 секунд і ўключаецца сам. Не "
+"закрывайце вечка і не націскайце клавішы. Калі экран застаецца чорным больш "
+"за 30 секунд, націсніце кнопку сілкавання: гэты камп'ютар сам не прачынаецца"
+" як належыць."
+
+msgid "This takes about {minutes} min."
+msgstr "Гэта зойме каля {minutes} хв."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Сэнсарная панэль, крок {n} з 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Увядзіце пароль для {network} у поле ніжэй. Гэта той самы пароль, які "
+"выкарыстоўваюць ваш тэлефон або іншыя камп'ютары для гэтай сеткі. Часта ён "
+"надрукаваны на налепцы на вашым маршрутызатары Wi-Fi."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Карыстайцеся сэнсарнай панэллю, а не мышшу. Засталося секунд: {seconds}. "
+"Націсніце Esc, каб прапусціць тэст сэнсарнай панэлі."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi і Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi спампоўвае невялікі тэставы файл з fedoraproject.org. Bluetooth шукае "
+"прылады паблізу, але ні да адной не падлучаецца."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Пароль Wi-Fi для {network}"
+
+msgid "Works after waking up."
+msgstr "Працуе пасля абуджэння."
+
+msgid "Works."
+msgstr "Працуе."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Вы прапусцілі Wi-Fi, таму Wi-Fi правярацца не будзе."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Live USB пытае, што правяраць, і правярае сэнсарную панэль"

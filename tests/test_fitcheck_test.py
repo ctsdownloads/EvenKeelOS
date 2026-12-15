@@ -128,18 +128,57 @@ def line(level, part):
     return (level, fitcheck.words(part), fitcheck.words("Found."), "")
 
 
-def test_working_lists_every_part_that_has_a_line(monkeypatch):
-    monkeypatch.setattr(test.fitcheck_sound, "sound_test", lambda *_a: line(GOOD, "Speakers and mic"))
-    for name in ("camera_frame", "wifi_download", "bluetooth_scan"):
-        monkeypatch.setattr(test, name, lambda *_a: None)
-    monkeypatch.setattr(fitcheck, "touchpad", lambda: line(GOOD, "Touchpad"))
+def plan(told, chosen=frozenset(test.EVERYTHING), wifi_skipped=False):
+    return types.SimpleNamespace(devices=[], laptop=True, chosen=chosen, wifi_skipped=wifi_skipped,
+                                 progress=told.append)
+
+
+@pytest.fixture
+def parts(monkeypatch):
+    """Each part answering a line of its own; gives the parts asked, in order."""
+    asked = []
+    monkeypatch.setattr(test.fitcheck_sound, "sound_test", lambda *_a: asked.append("sound") or
+                        line(GOOD, "Speakers and mic"))
+    for name, part in (("camera_frame", "Camera picture"), ("wifi_download", "Wi-Fi download"),
+                       ("bluetooth_scan", "Bluetooth search")):
+        monkeypatch.setattr(test, name, lambda *_a, name=name, part=part: asked.append(name) or line(GOOD, part))
+    return asked
+
+
+def test_working_tests_each_chosen_part_and_says_each_step(parts):
     told = []
-    assert [r[1] for r in test.working([], "", True, told.append, "")] == ["Speakers and mic", "Touchpad"]
-    assert [t.english for t in told] == ["Playing a tone. The microphone is listening.",
-                                         "Testing the camera, Wi-Fi and Bluetooth."]
+    found = test.working(plan(told), "", "")
+    assert [r[1].english for r in found] == ["Speakers and mic", "Camera picture", "Wi-Fi download",
+                                             "Bluetooth search"]
+    assert [t.english for t in told] == ["Playing a tone. The microphone is listening.", "Testing the camera.",
+                                         "Testing Wi-Fi and Bluetooth."]
     told.clear()
-    test.working([], "", True, told.append, fitcheck.words("Awake after sleep 1 of 3."))
+    test.working(plan(told), "", fitcheck.words("Awake after sleep 1 of 3."))
     assert told[0].english == "Awake after sleep 1 of 3. Playing a tone. The microphone is listening."
+
+
+def test_working_leaves_out_parts_switched_off_and_wifi_when_skipped(parts):
+    told = []
+    found = test.working(plan(told, chosen={test.RADIOS}, wifi_skipped=True), "", "")
+    assert [r[1].english for r in found] == ["Bluetooth search"]
+    assert parts == ["bluetooth_scan"]
+    assert [t.english for t in told] == ["Testing Wi-Fi and Bluetooth."]
+
+
+def test_parts_switched_off_and_skipped_wifi_say_they_weren_t_tested(machine, monkeypatch):
+    put, _link, _ran = machine
+    parts = [r[1].english for r in test.not_tested({test.SLEEP}, wifi_skipped=False)]
+    assert parts == ["Speakers and mic", "Camera picture"]          # no Wi-Fi or Bluetooth here, so not listed
+    skipped = "Not tested: you skipped connecting to Wi-Fi."
+    assert skipped not in [r[2].english for r in test.not_tested({test.RADIOS}, wifi_skipped=True)]
+    put("class/net/wlp1s0/wireless/x")
+    put("class/bluetooth/hci0/x")
+    off = test.not_tested({test.SLEEP}, wifi_skipped=True)
+    assert [(r[0], r[1].english, r[2].english) for r in off] == [
+        (fitcheck.SKIPPED, part, "Not tested: you switched it off.")
+        for part in ("Speakers and mic", "Camera picture", "Wi-Fi download", "Bluetooth search")]
+    last = test.not_tested({test.RADIOS}, wifi_skipped=True)[-1]
+    assert (last[1].english, last[2].english) == ("Wi-Fi download", skipped)
 
 
 def test_a_part_that_stopped_working_or_is_gone_after_a_wake_up_is_a_problem():
@@ -238,6 +277,18 @@ def test_a_part_slow_to_come_back_is_tested_again_and_a_red_from_before_doesnt_s
     assert told[1] == "A part didn't come back yet. Testing again in 15 seconds."
 
 
+def test_with_sleep_switched_off_there_are_no_sleeps_and_no_sleep_line(stubbed, machine):
+    put, _link, _ran = machine
+    put("class/net/wlp1s0/wireless/x")
+    put("class/bluetooth/hci0/x")
+    _sleeps, rounds, progress, told = stubbed
+    rounds += [[line(GOOD, "Camera picture")]]
+    results = test.sound_and_sleep(3, progress, chosen={test.CAMERA})
+    assert [getattr(r[1], "english", r[1]) for r in results] == [
+        "Camera picture", "Speakers and mic", "Wi-Fi download", "Bluetooth search", "Sleep", "Power modes", "Battery"]
+    assert told == ["Checking the graphics, processor and battery."]
+
+
 def test_no_sleeps_where_sleep_cant_be_tested(stubbed, monkeypatch):
     sleeps, rounds, progress, _told = stubbed
     cant = line(LIMITED, "Sleep")
@@ -263,3 +314,17 @@ def test_test_the_mic_records_then_plays_it_back(monkeypatch):
     assert test.mic_echo()
     monkeypatch.setattr(test.fitcheck_sound, "record", lambda _path, _s: False)
     assert not test.mic_echo()
+
+
+def test_each_wake_up_is_told_and_a_failed_sleep_tells_none(stubbed):
+    sleeps, rounds, progress, _told = stubbed
+    sleeps += [{"ok": True, "slept": 20.0, "deep": 0.9}] * 3
+    rounds += [[line(GOOD, "Camera picture")]] * 4
+    woke = []
+    test.sound_and_sleep(3, progress, woke=woke)
+    assert woke == [1, 2, 3]
+    sleeps += [{"ok": False, "slept": 0.0, "deep": None}]
+    rounds += [[line(GOOD, "Camera picture")]]
+    woke = []
+    test.sound_and_sleep(3, progress, woke=woke)
+    assert woke == []

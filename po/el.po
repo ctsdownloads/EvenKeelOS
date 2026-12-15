@@ -4028,14 +4028,6 @@ msgstr "Δείξτε μου: {target}"
 msgid "Show the file"
 msgstr "Εμφάνιση του αρχείου"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Σήμα {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Σήμα {percent}%, απαιτείται κωδικός πρόσβασης"
-
 msgid "Skip"
 msgstr "Παράλειψη"
 
@@ -9757,9 +9749,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Δοκιμή ήχου και αναστολής"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Μιλήστε τώρα για 5 δευτερόλεπτα. Μετά θα αναπαραχθεί."
-
 msgid "Speakers and mic"
 msgstr "Ηχεία και μικρόφωνο"
 
@@ -9941,22 +9930,8 @@ msgstr ""
 "Συνδεδεμένο με καλώδιο. Δεν βρέθηκαν δίκτυα Wi-Fi, οπότε το Wi-Fi δεν θα "
 "δοκιμαστεί."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Συνδεδεμένο με καλώδιο. Για να δοκιμαστεί και το Wi-Fi, κάντε κλικ σε ένα "
-"δίκτυο παρακάτω."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Συνδεδεμένο στο {network}. Το Wi-Fi θα δοκιμαστεί."
-
 msgid "Could not connect to {network}."
 msgstr "Δεν ήταν δυνατή η σύνδεση στο {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Δεν ήταν δυνατή η σύνδεση στο {network}. Ελέγξτε τον κωδικό πρόσβασης και, "
-"στη συνέχεια, κάντε ξανά κλικ σε αυτό."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9984,12 +9959,6 @@ msgid ""
 msgstr ""
 "Δεν υπάρχει σύνδεση και δεν βρέθηκαν δίκτυα Wi-Fi, οπότε το Wi-Fi δεν θα "
 "δοκιμαστεί."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Δεν υπάρχει σύνδεση. Κάντε κλικ στο δίκτυο Wi-Fi σας παρακάτω, ώστε να "
-"δοκιμαστεί και το Wi-Fi."
 
 msgid "Other"
 msgstr "Άλλα"
@@ -10032,17 +10001,8 @@ msgstr "Εκκίνηση"
 msgid "Starting the test."
 msgstr "Η δοκιμή ξεκινά."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Βήμα 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Βήμα 2: Τι συμβαίνει"
-
 msgid "Test finished. The results are below."
 msgstr "Η δοκιμή ολοκληρώθηκε. Τα αποτελέσματα είναι παρακάτω."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Γίνεται δοκιμή της κάμερας, του Wi-Fi και του Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Το μικρόφωνο δεν μπόρεσε να κάνει εγγραφή."
@@ -10052,36 +10012,10 @@ msgstr ""
 "Αυτός ο υπολογιστής είναι συνδεδεμένος στο {network}. Κάντε κλικ στο "
 "«Επόμενο»."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Αυτό διαρκεί περίπου 1 λεπτό. Ένας ήχος παίζει μία φορά, ενώ το μικρόφωνο "
-"ακούει."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Αυτό διαρκεί περίπου {minutes} λεπτά. Ένας ήχος παίζει {tones} φορές ή "
-"περισσότερες, ενώ το μικρόφωνο ακούει. Η οθόνη σβήνει {sleeps} φορές για "
-"περίπου 20 δευτερόλεπτα και ανάβει ξανά από μόνη της. Μην κλείσετε το καπάκι"
-" και μην πατήσετε κανένα πλήκτρο κατά τη δοκιμή. Αν η οθόνη μείνει μαύρη για"
-" περισσότερα από 30 δευτερόλεπτα, αυτός ο υπολογιστής δεν ξυπνά σωστά από "
-"μόνος του: πατήστε το κουμπί λειτουργίας για να τον ξυπνήσετε."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Ανοίξτε μια συσκευή Bluetooth εκεί κοντά και, στη συνέχεια, κάντε κλικ στην "
 "«Εκτέλεση της δοκιμής»."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr ""
-"Πληκτρολογήστε τον κωδικό πρόσβασης για το {network} και, στη συνέχεια, "
-"κάντε κλικ στη «Σύνδεση»."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: συνδεδεμένο στο {network}."
@@ -10089,3 +10023,202 @@ msgstr "Wi-Fi: συνδεδεμένο στο {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Το live USB ρωτά πριν από τη δοκιμή του, ξεκινώντας με το Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Ένας ήχος παίζει μερικές φορές. Το μικρόφωνο ηχογραφεί λίγα δευτερόλεπτα "
+"κάθε φορά για να τον ακούσει. Οι ηχογραφήσεις διαγράφονται αμέσως και δεν "
+"αποθηκεύονται ούτε αποστέλλονται ποτέ."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Στο τέλος σας ζητείται να πατήσετε, να κάνετε δεξί κλικ και να κάνετε κύλιση"
+" στην επιφάνεια αφής, ένα κάθε φορά."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Κάντε κλικ στο όνομα του δικτύου Wi-Fi σας."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Σύνδεση στο Wi-Fi τελικά"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Συνδεθείτε στο Wi-Fi ή κάντε πρώτα κλικ στην «Παράλειψη Wi-Fi»."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Συνδεδεμένο με καλώδιο. Για να δοκιμαστεί και το Wi-Fi, κάντε κλικ στο όνομα"
+" του δικτύου Wi-Fi σας."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Η σύνδεση επιτρέπει στη δοκιμή να ελέγξει ότι το Wi-Fi λειτουργεί, "
+"κατεβάζοντας ένα μικρό αρχείο δοκιμής. Αν εγκαταστήσετε το EvenKeelOS μετά, "
+"αυτός ο υπολογιστής θα παραμείνει συνδεδεμένος σε αυτό το δίκτυο. Αν το "
+"παραλείψετε, το Wi-Fi δεν θα δοκιμαστεί και το υπόλοιπο της δοκιμής θα "
+"εκτελεστεί κανονικά."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Δεν ήταν δυνατή η σύνδεση στο {network}. Ο κωδικός πρόσβασης μπορεί να είναι"
+" λάθος. Κάντε κλικ στο δίκτυο για να δοκιμάσετε ξανά."
+
+msgid "Didn't work after waking up."
+msgstr "Δεν λειτούργησε μετά την αφύπνιση."
+
+msgid "Didn't work."
+msgstr "Δεν λειτούργησε."
+
+msgid "Left click"
+msgstr "Αριστερό κλικ"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Απαιτείται κωδικός πρόσβασης. Σήμα {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Δεν απαιτείται κωδικός πρόσβασης. Σήμα {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Δεν δοκιμάστηκε: παραλείψατε τη σύνδεση στο Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Δεν δοκιμάστηκε: το παραλείψατε."
+
+msgid "Not tested: you switched it off."
+msgstr "Δεν δοκιμάστηκε: το απενεργοποιήσατε."
+
+msgid "Right click"
+msgstr "Δεξί κλικ"
+
+msgid "Scrolling"
+msgstr "Κύλιση"
+
+msgid "Skip Wi-Fi"
+msgstr "Παράλειψη Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Σύρετε δύο δάχτυλα πάνω ή κάτω στην επιφάνεια αφής."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Μιλήστε τώρα. Ηχογραφεί για 5 δευτερόλεπτα, τα αναπαράγει μία φορά και μετά "
+"τα διαγράφει."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Βήμα 1: Σύνδεση στο Wi-Fi (μπορείτε να το παραλείψετε)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Βήμα 2: Επιλέξτε τι θα δοκιμαστεί"
+
+msgid "Switch on at least one part to test."
+msgstr "Ενεργοποιήστε τουλάχιστον ένα μέρος για δοκιμή."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Πατήστε μία φορά την επιφάνεια αφής με ένα δάχτυλο ή πιέστε την προς τα κάτω"
+" μέχρι να κάνει κλικ."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Πατήστε την επιφάνεια αφής με δύο δάχτυλα ταυτόχρονα ή πιέστε την προς τα "
+"κάτω με δύο δάχτυλα."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Γίνεται δοκιμή του Wi-Fi και του Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Γίνεται δοκιμή της κάμερας."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Η κάμερα τραβά μερικές φωτογραφίες για να ελεγχθεί ότι δεν είναι μαύρες. Το "
+"φωτάκι της μπορεί να ανάψει. Οι φωτογραφίες διαγράφονται αμέσως και δεν "
+"εμφανίζονται, δεν αποθηκεύονται ούτε αποστέλλονται ποτέ."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Η οθόνη σβήνει 10 φορές για περίπου 20 δευτερόλεπτα και ανάβει ξανά από μόνη"
+" της. Μην κλείσετε το καπάκι και μην πατήσετε κανένα πλήκτρο. Αν η οθόνη "
+"μείνει μαύρη για περισσότερο από 30 δευτερόλεπτα, πατήστε το κουμπί "
+"λειτουργίας: αυτός ο υπολογιστής δεν ξυπνά σωστά από μόνος του."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Η οθόνη σβήνει 3 φορές για περίπου 20 δευτερόλεπτα και ανάβει ξανά από μόνη "
+"της. Μην κλείσετε το καπάκι και μην πατήσετε κανένα πλήκτρο. Αν η οθόνη "
+"μείνει μαύρη για περισσότερο από 30 δευτερόλεπτα, πατήστε το κουμπί "
+"λειτουργίας: αυτός ο υπολογιστής δεν ξυπνά σωστά από μόνος του."
+
+msgid "This takes about {minutes} min."
+msgstr "Αυτό διαρκεί περίπου {minutes} λεπτ."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Επιφάνεια αφής, βήμα {n} από 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Πληκτρολογήστε τον κωδικό πρόσβασης για το {network} στο πλαίσιο παρακάτω. "
+"Είναι ο ίδιος κωδικός που χρησιμοποιούν το τηλέφωνό σας ή οι άλλοι "
+"υπολογιστές για αυτό το δίκτυο. Συχνά είναι τυπωμένος σε ένα αυτοκόλλητο στο"
+" router Wi-Fi σας."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Χρησιμοποιήστε την επιφάνεια αφής, όχι ποντίκι. Δευτερόλεπτα που απομένουν: "
+"{seconds}. Πατήστε Esc για να παραλείψετε τη δοκιμή της επιφάνειας αφής."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi και Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Το Wi-Fi κατεβάζει ένα μικρό αρχείο δοκιμής από το fedoraproject.org. Το "
+"Bluetooth αναζητά συσκευές κοντά, αλλά δεν συνδέεται σε καμία."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Κωδικός πρόσβασης Wi-Fi για το {network}"
+
+msgid "Works after waking up."
+msgstr "Λειτουργεί μετά την αφύπνιση."
+
+msgid "Works."
+msgstr "Λειτουργεί."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Παραλείψατε το Wi-Fi, επομένως το Wi-Fi δεν θα δοκιμαστεί."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Η δοκιμή του live USB ρωτά τι θα δοκιμαστεί και ελέγχει την επιφάνεια αφής"

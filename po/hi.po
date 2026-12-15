@@ -3875,14 +3875,6 @@ msgstr "मुझे दिखाएँ: {target}"
 msgid "Show the file"
 msgstr "फ़ाइल दिखाएँ"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "सिग्नल {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "सिग्नल {percent}%, पासवर्ड की ज़रूरत है"
-
 msgid "Skip"
 msgstr "छोड़ें"
 
@@ -9398,9 +9390,6 @@ msgstr "कोई चीज़ इसे जगा देती है, इस�
 msgid "Sound and sleep test"
 msgstr "साउंड और स्लीप की जाँच"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "अभी 5 सेकंड बोलें। फिर यह बजाकर सुनाया जाएगा।"
-
 msgid "Speakers and mic"
 msgstr "स्पीकर और माइक"
 
@@ -9574,22 +9563,8 @@ msgstr ""
 "केबल से कनेक्टेड। कोई वाई-फाई नेटवर्क नहीं मिला, इसलिए वाई-फाई का टेस्ट नहीं"
 " होगा।"
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"केबल से कनेक्टेड। वाई-फाई का भी टेस्ट करने के लिए नीचे किसी नेटवर्क पर क्लिक"
-" करें।"
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} से कनेक्टेड। वाई-फाई का टेस्ट होगा।"
-
 msgid "Could not connect to {network}."
 msgstr "{network} से कनेक्ट नहीं हो सका।"
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"{network} से कनेक्ट नहीं हो सका। पासवर्ड जाँचें, फिर उस पर दोबारा क्लिक "
-"करें।"
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9616,12 +9591,6 @@ msgid ""
 msgstr ""
 "कनेक्टेड नहीं है, और कोई वाई-फाई नेटवर्क नहीं मिला, इसलिए वाई-फाई का टेस्ट "
 "नहीं होगा।"
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"कनेक्टेड नहीं है। वाई-फाई का भी टेस्ट हो सके, इसके लिए नीचे अपने वाई-फाई "
-"नेटवर्क पर क्लिक करें।"
 
 msgid "Other"
 msgstr "अन्य"
@@ -9662,17 +9631,8 @@ msgstr "स्टार्ट-अप"
 msgid "Starting the test."
 msgstr "टेस्ट शुरू हो रहा है।"
 
-msgid "Step 1: Wi-Fi"
-msgstr "चरण 1: वाई-फाई"
-
-msgid "Step 2: What happens"
-msgstr "चरण 2: क्या होता है"
-
 msgid "Test finished. The results are below."
 msgstr "टेस्ट पूरा हुआ। नतीजे नीचे हैं।"
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "कैमरा, वाई-फाई और ब्लूटूथ का टेस्ट हो रहा है।"
 
 msgid "The microphone couldn't record."
 msgstr "माइक्रोफ़ोन रिकॉर्ड नहीं कर सका।"
@@ -9680,32 +9640,9 @@ msgstr "माइक्रोफ़ोन रिकॉर्ड नहीं क
 msgid "This computer is connected to {network}. Click Next."
 msgstr "यह कंप्यूटर {network} से कनेक्टेड है। “आगे बढ़ें” पर क्लिक करें।"
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"इसमें लगभग 1 मिनट लगता है। माइक्रोफ़ोन के सुनते समय एक धुन एक बार बजती है।"
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"इसमें लगभग {minutes} मिनट लगते हैं। माइक्रोफ़ोन के सुनते समय एक धुन {tones} "
-"या उससे ज़्यादा बार बजती है। स्क्रीन {sleeps} बार लगभग 20 सेकंड के लिए बंद "
-"होती है और अपने-आप वापस चालू हो जाती है। टेस्ट के दौरान ढक्कन बंद न करें और "
-"कीबोर्ड की कोई भी कुंजी न दबाएँ। अगर स्क्रीन 30 सेकंड से ज़्यादा काली रहती "
-"है, तो यह कंप्यूटर अपने-आप ठीक से वेक-अप नहीं होता: उसे जगाने के लिए पावर "
-"बटन दबाएँ।"
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "पास में कोई ब्लूटूथ डिवाइस चालू करें, फिर “टेस्ट चलाएँ” पर क्लिक करें।"
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "{network} का पासवर्ड टाइप करें, फिर “कनेक्ट करें” पर क्लिक करें।"
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "वाई-फाई: {network} से कनेक्टेड।"
@@ -9713,3 +9650,193 @@ msgstr "वाई-फाई: {network} से कनेक्टेड।"
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "लाइव USB टेस्ट से पहले पूछता है, पहले वाई-फाई के साथ"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"एक धुन कई बार बजती है। माइक्रोफ़ोन हर बार उसे सुनने के लिए कुछ सेकंड रिकॉर्ड"
+" करता है। रिकॉर्डिंग तुरंत मिटा दी जाती हैं और कभी सेव या भेजी नहीं जातीं।"
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"आख़िर में आपसे टचपैड पर एक-एक करके टैप करने, राइट-क्लिक करने और स्क्रोल करने"
+" के लिए कहा जाता है।"
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "अपने वाई-फाई नेटवर्क के नाम पर क्लिक करें।"
+
+msgid "Connect to Wi-Fi after all"
+msgstr "फिर भी वाई-फाई से कनेक्ट करें"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "वाई-फाई से कनेक्ट करें या पहले “वाई-फाई छोड़ें” पर क्लिक करें।"
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"केबल से कनेक्टेड। वाई-फाई का भी टेस्ट करने के लिए अपने वाई-फाई नेटवर्क के "
+"नाम पर क्लिक करें।"
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"कनेक्ट करने पर टेस्ट एक छोटी टेस्ट फ़ाइल डाउनलोड करके जाँचता है कि वाई-फाई "
+"काम करता है या नहीं। अगर आप बाद में EvenKeelOS इंस्टॉल करते हैं, तो यह "
+"कंप्यूटर इसी नेटवर्क से कनेक्टेड रहेगा। अगर आप इसे छोड़ देते हैं, तो वाई-फाई"
+" का टेस्ट नहीं होगा और बाकी टेस्ट फिर भी चलेगा।"
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"{network} से कनेक्ट नहीं हो सका। पासवर्ड गलत हो सकता है। दोबारा कोशिश करने "
+"के लिए नेटवर्क पर क्लिक करें।"
+
+msgid "Didn't work after waking up."
+msgstr "वेक-अप के बाद काम नहीं किया।"
+
+msgid "Didn't work."
+msgstr "काम नहीं किया।"
+
+msgid "Left click"
+msgstr "लेफ़्ट क्लिक"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "पासवर्ड की ज़रूरत है। सिग्नल {percent}%।"
+
+msgid "No password needed. Signal {percent}%."
+msgstr "पासवर्ड की ज़रूरत नहीं है। सिग्नल {percent}%।"
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "टेस्ट नहीं हुआ: आपने वाई-फाई से कनेक्ट करना छोड़ दिया।"
+
+msgid "Not tested: you skipped it."
+msgstr "टेस्ट नहीं हुआ: आपने इसे छोड़ दिया।"
+
+msgid "Not tested: you switched it off."
+msgstr "टेस्ट नहीं हुआ: आपने इसे बंद कर दिया।"
+
+msgid "Right click"
+msgstr "राइट क्लिक"
+
+msgid "Scrolling"
+msgstr "स्क्रोलिंग"
+
+msgid "Skip Wi-Fi"
+msgstr "वाई-फाई छोड़ें"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "टचपैड पर दो उँगलियों को ऊपर या नीचे सरकाएँ।"
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"अब बोलें। यह 5 सेकंड रिकॉर्ड करता है, उन्हें एक बार वापस सुनाता है, फिर मिटा"
+" देता है।"
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "चरण 1: वाई-फाई से कनेक्ट करें (आप इसे छोड़ सकते हैं)"
+
+msgid "Step 2: Choose what to test"
+msgstr "चरण 2: चुनें कि क्या टेस्ट करना है"
+
+msgid "Switch on at least one part to test."
+msgstr "टेस्ट करने के लिए कम से कम एक हिस्सा चालू करें।"
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"टचपैड को एक उँगली से एक बार टैप करें, या क्लिक की आवाज़ आने तक उसे दबाएँ।"
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "टचपैड को दो उँगलियों से एक साथ टैप करें, या उसे दो उँगलियों से दबाएँ।"
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "वाई-फाई और Bluetooth का टेस्ट हो रहा है।"
+
+msgid "Testing the camera."
+msgstr "कैमरे का टेस्ट हो रहा है।"
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"कैमरा कुछ तस्वीरें लेता है ताकि जाँचा जा सके कि वे काली तो नहीं हैं। इसकी "
+"लाइट जल सकती है। तस्वीरें तुरंत मिटा दी जाती हैं और कभी दिखाई, सेव या भेजी "
+"नहीं जातीं।"
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"स्क्रीन लगभग 20 सेकंड के लिए 10 बार बंद होगी और अपने-आप फिर चालू हो जाएगी। "
+"ढक्कन बंद न करें और कोई कुंजी न दबाएँ। अगर स्क्रीन 30 सेकंड से ज़्यादा काली "
+"रहे, तो पावर बटन दबाएँ: यह कंप्यूटर अपने-आप ठीक से वेक-अप नहीं होता।"
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"स्क्रीन लगभग 20 सेकंड के लिए 3 बार बंद होगी और अपने-आप फिर चालू हो जाएगी। "
+"ढक्कन बंद न करें और कोई कुंजी न दबाएँ। अगर स्क्रीन 30 सेकंड से ज़्यादा काली "
+"रहे, तो पावर बटन दबाएँ: यह कंप्यूटर अपने-आप ठीक से वेक-अप नहीं होता।"
+
+msgid "This takes about {minutes} min."
+msgstr "इसमें लगभग {minutes} मिनट लगते हैं।"
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "टचपैड, चरण {n}/3: {part}।"
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"नीचे दिए बॉक्स में {network} का पासवर्ड टाइप करें। यह वही पासवर्ड है जो आपका"
+" फ़ोन या दूसरे कंप्यूटर इस नेटवर्क के लिए इस्तेमाल करते हैं। यह अक्सर आपके "
+"वाई-फाई राउटर पर लगे स्टिकर पर छपा होता है।"
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"माउस नहीं, टचपैड इस्तेमाल करें। बचे सेकंड: {seconds}। टचपैड टेस्ट छोड़ने के "
+"लिए Esc दबाएँ।"
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "वाई-फाई और Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"वाई-फाई fedoraproject.org से एक छोटी टेस्ट फ़ाइल डाउनलोड करता है। Bluetooth "
+"आस-पास के डिवाइस खोजता है, लेकिन किसी से कनेक्ट नहीं होता।"
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} के लिए वाई-फाई पासवर्ड"
+
+msgid "Works after waking up."
+msgstr "वेक-अप के बाद काम करता है।"
+
+msgid "Works."
+msgstr "काम करता है।"
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "आपने वाई-फाई छोड़ दिया, इसलिए वाई-फाई का टेस्ट नहीं होगा।"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "लाइव USB टेस्ट पूछता है कि क्या टेस्ट करना है और टचपैड जाँचता है"

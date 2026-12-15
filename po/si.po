@@ -3884,14 +3884,6 @@ msgstr "මට පෙන්වන්න: {target}"
 msgid "Show the file"
 msgstr "ගොනුව පෙන්වන්න"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "සංඥාව {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "සංඥාව {percent}%, මුරපදය අවශ්‍යයි"
-
 msgid "Skip"
 msgstr "මඟ හරින්න"
 
@@ -9442,9 +9434,6 @@ msgstr "යමක් එය අවදි කරයි, එබැවින් බ
 msgid "Sound and sleep test"
 msgstr "ශබ්ද සහ නින්ද පරීක්ෂාව"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "දැන් තත්පර 5ක් කතා කරන්න. ඉන්පසු එය නැවත වැයේ."
-
 msgid "Speakers and mic"
 msgstr "ස්පීකර් සහ මයික්‍රෆෝනය"
 
@@ -9620,20 +9609,8 @@ msgid ""
 msgstr ""
 "කේබලයෙන් සම්බන්ධයි. Wi-Fi ජාල කිසිවක් හමු නොවූ නිසා Wi-Fi පරීක්ෂා නොකෙරේ."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr "කේබලයෙන් සම්බන්ධයි. Wi-Fi ද පරීක්ෂා කිරීමට, පහත ජාලයක් ක්ලික් කරන්න."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} වෙත සම්බන්ධයි. Wi-Fi පරීක්ෂා කෙරේ."
-
 msgid "Could not connect to {network}."
 msgstr "{network} වෙත සම්බන්ධ විය නොහැකි විය."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"{network} වෙත සම්බන්ධ විය නොහැකි විය. මුරපදය පරීක්ෂා කර, ඉන්පසු එය නැවත "
-"ක්ලික් කරන්න."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9658,12 +9635,6 @@ msgstr ""
 msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "සම්බන්ධ නැත, සහ Wi-Fi ජාල කිසිවක් හමු නොවූ නිසා Wi-Fi පරීක්ෂා නොකෙරේ."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"සම්බන්ධ නැත. Wi-Fi ද පරීක්ෂා කළ හැකි වන පරිදි පහත ඔබේ Wi-Fi ජාලය ක්ලික් "
-"කරන්න."
 
 msgid "Other"
 msgstr "වෙනත්"
@@ -9704,17 +9675,8 @@ msgstr "ආරම්භය"
 msgid "Starting the test."
 msgstr "පරීක්ෂණය ආරම්භ කරමින්."
 
-msgid "Step 1: Wi-Fi"
-msgstr "පියවර 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "පියවර 2: සිදුවන්නේ කුමක්ද"
-
 msgid "Test finished. The results are below."
 msgstr "පරීක්ෂණය අවසන්. ප්‍රතිඵල පහත ඇත."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "කැමරාව, Wi-Fi සහ Bluetooth පරීක්ෂා කරමින්."
 
 msgid "The microphone couldn't record."
 msgstr "මයික්‍රෆෝනයට පටිගත කළ නොහැකි විය."
@@ -9722,33 +9684,10 @@ msgstr "මයික්‍රෆෝනයට පටිගත කළ නොහැ
 msgid "This computer is connected to {network}. Click Next."
 msgstr "මෙම පරිගණකය {network} වෙත සම්බන්ධයි. “ඊළඟ” ක්ලික් කරන්න."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"මේ සඳහා මිනිත්තු 1ක් පමණ ගත වේ. මයික්‍රෆෝනය සවන් දෙන අතරතුර ස්වරයක් එක් වරක්"
-" වැයේ."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"මේ සඳහා මිනිත්තු {minutes}ක් පමණ ගත වේ. මයික්‍රෆෝනය සවන් දෙන අතරතුර ස්වරයක් "
-"{tones} වතාවක් හෝ ඊට වැඩි වාර ගණනක් වැයේ. තිරය තත්පර 20ක් පමණ {sleeps} "
-"වතාවක් අක්‍රිය වී ස්වයංක්‍රීයව නැවත සක්‍රිය වේ. පරීක්ෂණය අතරතුර පියන වසන්න "
-"එපා, කිසිදු යතුරක් ඔබන්නත් එපා. තිරය තත්පර 30කට වඩා කළු පැහැයෙන් පවතී නම්, "
-"මෙම පරිගණකය ස්වයංක්‍රීයව නිසි ලෙස අවදි නොවේ: එය අවදි කිරීමට බල බොත්තම ඔබන්න."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "අවට ඇති Bluetooth උපාංගයක් ක්‍රියාත්මක කර, ඉන්පසු “පරීක්ෂණය ආරම්භ කරන්න” "
 "ක්ලික් කරන්න."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "{network} සඳහා මුරපදය ටයිප් කර, ඉන්පසු “සම්බන්ධ කරන්න” ක්ලික් කරන්න."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: {network} වෙත සම්බන්ධයි."
@@ -9756,3 +9695,195 @@ msgstr "Wi-Fi: {network} වෙත සම්බන්ධයි."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "සජීවී USB එක තම පරීක්ෂණයට පෙර අසයි, Wi-Fi පළමුව"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"ශබ්දයක් කිහිප වරක් වාදනය වේ. එය ඇසීමට මයික්‍රෆෝනය සෑම වරකම තත්පර කිහිපයක් "
+"පටිගත කරයි. පටිගත කිරීම් වහාම මකා දමනු ලබන අතර කිසිවිටක සුරකිනු හෝ යවනු "
+"නොලැබේ."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"අවසානයේදී ටච්පෑඩ් එකේ තට්ටු කිරීමට, දකුණු ක්ලික් කිරීමට සහ අනුචලනය කිරීමට, "
+"එකින් එක ඔබෙන් ඉල්ලනු ලැබේ."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "ඔබේ Wi-Fi ජාලයේ නම ක්ලික් කරන්න."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "කෙසේ වුවත් Wi-Fi වෙත සම්බන්ධ වන්න"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Wi-Fi වෙත සම්බන්ධ වන්න, නැතහොත් මුලින් Wi-Fi මඟ හරින්න ක්ලික් කරන්න."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"කේබලයෙන් සම්බන්ධයි. Wi-Fi ද පරීක්ෂා කිරීමට, ඔබේ Wi-Fi ජාලයේ නම ක්ලික් කරන්න."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"සම්බන්ධ වීමෙන් කුඩා පරීක්ෂණ ගොනුවක් බාගැනීමෙන් Wi-Fi ක්‍රියා කරන්නේ දැයි "
+"පරීක්ෂණයට පරීක්ෂා කළ හැක. ඉන්පසු ඔබ EvenKeelOS ස්ථාපනය කළහොත්, මෙම පරිගණකය "
+"මෙම ජාලයට සම්බන්ධව පවතී. මඟ හැරියොත්, Wi-Fi පරීක්ෂා නොකෙරේ, නමුත් පරීක්ෂණයේ "
+"ඉතිරි කොටස තවමත් ක්‍රියාත්මක වේ."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"{network} වෙත සම්බන්ධ විය නොහැකි විය. මුරපදය වැරදි විය හැක. නැවත උත්සාහ "
+"කිරීමට ජාලය ක්ලික් කරන්න."
+
+msgid "Didn't work after waking up."
+msgstr "අවදි වීමෙන් පසු ක්‍රියා නොකළා."
+
+msgid "Didn't work."
+msgstr "ක්‍රියා නොකළා."
+
+msgid "Left click"
+msgstr "වම් ක්ලික්"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "මුරපදයක් අවශ්‍යයි. සංඥාව {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "මුරපදයක් අවශ්‍ය නැත. සංඥාව {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "පරීක්ෂා නොකළා: ඔබ Wi-Fi වෙත සම්බන්ධ වීම මඟ හැරියා."
+
+msgid "Not tested: you skipped it."
+msgstr "පරීක්ෂා නොකළා: ඔබ එය මඟ හැරියා."
+
+msgid "Not tested: you switched it off."
+msgstr "පරීක්ෂා නොකළා: ඔබ එය ක්‍රියාවිරහිත කළා."
+
+msgid "Right click"
+msgstr "දකුණු ක්ලික්"
+
+msgid "Scrolling"
+msgstr "අනුචලනය"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi මඟ හරින්න"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "ටච්පෑඩ් එකේ ඇඟිලි දෙකක් ඉහළට හෝ පහළට ලිස්සවන්න."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"දැන් කතා කරන්න. එය තත්පර 5ක් පටිගත කර, එක් වරක් නැවත වාදනය කර, පසුව මකා "
+"දමයි."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "පියවර 1: Wi-Fi වෙත සම්බන්ධ වන්න (මෙය මඟ හැරිය හැක)"
+
+msgid "Step 2: Choose what to test"
+msgstr "පියවර 2: පරීක්ෂා කළ යුතු දේ තෝරන්න"
+
+msgid "Switch on at least one part to test."
+msgstr "පරීක්ෂා කිරීමට අවම වශයෙන් කොටසක් එකක් සක්‍රිය කරන්න."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"ටච්පෑඩ් එක ඇඟිල්ලකින් එක් වරක් තට්ටු කරන්න, නැතහොත් ක්ලික් වන තුරු එය "
+"එබීමෙන් ඔබන්න."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"ටච්පෑඩ් එක ඇඟිලි දෙකකින් එකවර තට්ටු කරන්න, නැතහොත් ඇඟිලි දෙකකින් එය එබීමෙන් "
+"ඔබන්න."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wi-Fi සහ Bluetooth පරීක්ෂා කරමින්."
+
+msgid "Testing the camera."
+msgstr "කැමරාව පරීක්ෂා කරමින්."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"කැමරාව ඡායාරූප කිහිපයක් ගෙන ඒවා කළු නොවන බව පරීක්ෂා කරයි. එහි ආලෝකය දැල්විය "
+"හැක. ඡායාරූප වහාම මකා දමනු ලබන අතර කිසිවිටක පෙන්වනු, සුරකිනු හෝ යවනු නොලැබේ."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"තිරය තත්පර 20ක් පමණ 10 වරක් නිවී ඉබේම නැවත දැල්වේ. පියන වසන්න එපා, යතුරු "
+"කිසිවක් ඔබන්න එපා. තිරය තත්පර 30කට වඩා කළු ව පැවතුණහොත්, බලය බොත්තම ඔබන්න: "
+"මෙම පරිගණකය ඉබේම නිසි ලෙස අවදි නොවේ."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"තිරය තත්පර 20ක් පමණ 3 වරක් නිවී ඉබේම නැවත දැල්වේ. පියන වසන්න එපා, යතුරු "
+"කිසිවක් ඔබන්න එපා. තිරය තත්පර 30කට වඩා කළු ව පැවතුණහොත්, බලය බොත්තම ඔබන්න: "
+"මෙම පරිගණකය ඉබේම නිසි ලෙස අවදි නොවේ."
+
+msgid "This takes about {minutes} min."
+msgstr "මෙයට මිනි. {minutes}ක් පමණ ගත වේ."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "ටච්පෑඩ්, 3න් පියවර {n}: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"පහත කොටුවේ {network} සඳහා මුරපදය ටයිප් කරන්න. එය ඔබේ දුරකථනය හෝ අනෙක් පරිගණක"
+" මෙම ජාලය සඳහා භාවිත කරන මුරපදයමයි. එය බොහෝ විට ඔබේ Wi-Fi රවුටරයේ ඇති "
+"ස්ටිකරයක මුද්‍රණය කර ඇත."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"ටච්පෑඩ් එක භාවිත කරන්න, මවුසයක් නොවේ. ඉතිරි තත්පර: {seconds}. ටච්පෑඩ් "
+"පරීක්ෂණය මඟ හැරීමට Esc ඔබන්න."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi සහ Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi මගින් fedoraproject.org වෙතින් කුඩා පරීක්ෂණ ගොනුවක් බාගනී. Bluetooth "
+"මගින් අවට උපාංග සොයන නමුත් කිසිවක් සමඟ සම්බන්ධ නොවේ."
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} සඳහා Wi-Fi මුරපදය"
+
+msgid "Works after waking up."
+msgstr "අවදි වීමෙන් පසු ක්‍රියා කරයි."
+
+msgid "Works."
+msgstr "ක්‍රියා කරයි."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "ඔබ Wi-Fi මඟ හැරියා, එබැවින් Wi-Fi පරීක්ෂා නොකෙරේ."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "සජීවී USB එක පරීක්ෂා කළ යුතු දේ අසා ටච්පෑඩ් එක පරීක්ෂා කරයි"

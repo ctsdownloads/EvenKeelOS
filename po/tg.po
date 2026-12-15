@@ -3939,14 +3939,6 @@ msgstr "Нишон додан: {target}"
 msgid "Show the file"
 msgstr "Нишон додани файл"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Сигнал {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Сигнал {percent}%, парол лозим аст"
-
 msgid "Skip"
 msgstr "Нодида гузарондан"
 
@@ -9562,9 +9554,6 @@ msgstr "Чизе онро бедор мекунад, бинобар ин дар 
 msgid "Sound and sleep test"
 msgstr "Санҷиши садо ва хоб"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Ҳоло 5 сония гап занед. Сипас он аз нав пахш мешавад."
-
 msgid "Speakers and mic"
 msgstr "Баландгӯякҳо ва микрофон"
 
@@ -9739,22 +9728,8 @@ msgstr ""
 "Бо кабел пайваст шуд. Ягон шабакаи Wi-Fi пайдо нашуд, барои ҳамин Wi-Fi "
 "санҷида намешавад."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Бо кабел пайваст шуд. Барои санҷидани Wi-Fi низ дар поён шабакаеро клик "
-"кунед."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Ба {network} пайваст шуд. Wi-Fi санҷида мешавад."
-
 msgid "Could not connect to {network}."
 msgstr "Ба {network} пайваст шудан натавонистем."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Ба {network} пайваст шудан натавонистем. Паролро санҷед, баъд онро дубора "
-"клик кунед."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9782,12 +9757,6 @@ msgid ""
 msgstr ""
 "Пайваст нест ва ягон шабакаи Wi-Fi пайдо нашуд, барои ҳамин Wi-Fi санҷида "
 "намешавад."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Пайваст нест. Шабакаи Wi-Fi-и худро дар поён клик кунед, то Wi-Fi низ "
-"санҷида шавад."
 
 msgid "Other"
 msgstr "Дигар"
@@ -9828,17 +9797,8 @@ msgstr "Оғози кор"
 msgid "Starting the test."
 msgstr "Санҷиш оғоз мешавад."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Қадами 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Қадами 2: Чӣ рӯй медиҳад"
-
 msgid "Test finished. The results are below."
 msgstr "Санҷиш ба анҷом расид. Натиҷаҳо дар поён мебошанд."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Камера, Wi-Fi ва Bluetooth санҷида мешаванд."
 
 msgid "The microphone couldn't record."
 msgstr "Микрофон сабт карда натавонист."
@@ -9846,34 +9806,10 @@ msgstr "Микрофон сабт карда натавонист."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Ин компютер ба {network} пайваст аст. «Навбатӣ»-ро клик кунед."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Ин тақрибан 1 дақиқа мегирад. Дар ҳоле ки микрофон гӯш мекунад, садо як "
-"маротиба пахш мешавад."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Ин тақрибан {minutes} дақиқа мегирад. Дар ҳоле ки микрофон гӯш мекунад, садо"
-" {tones} маротиба ё бештар пахш мешавад. Экран тақрибан 20 сония {sleeps} "
-"маротиба хомӯш шуда, худ ба худ боз фурӯзон мешавад. Ҳангоми санҷиш сарпӯшро"
-" набандед ва ягон тугмаро пахш накунед. Агар экран зиёда аз 30 сония сиёҳ "
-"монад, ин компютер худ ба худ дуруст бедор намешавад: барои бедор кардани он"
-" тугмаи барқро пахш кунед."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Дастгоҳи Bluetooth-и наздикро фурӯзон кунед, баъд «Оғози санҷиш»-ро клик "
 "кунед."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Пароли {network}-ро ворид кунед, баъд «Пайваст кардан»-ро клик кунед."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: ба {network} пайваст шуд."
@@ -9881,3 +9817,196 @@ msgstr "Wi-Fi: ба {network} пайваст шуд."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "USB-и зинда пеш аз санҷиш мепурсад, аз Wi-Fi оғоз карда"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Садо якчанд маротиба пахш мешавад. Микрофон ҳар дафъа якчанд сония сабт "
+"мекунад, то онро бишнавад. Сабтҳо фавран нест карда мешаванд ва ҳеҷ гоҳ "
+"нигоҳ дошта ё фиристода намешаванд."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Дар охир аз шумо хоҳиш карда мешавад, ки дар панели ламсӣ якбаяк зада, клики"
+" рост кунед ва гелонед."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Номи шабакаи Wi-Fi-и худро клик кунед."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Ба ҳар ҳол ба Wi-Fi пайваст шудан"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Ба Wi-Fi пайваст шавед ё аввал Гузаштан аз Wi-Fi-ро клик кунед."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Бо кабел пайваст шуд. Барои санҷидани Wi-Fi низ номи шабакаи Wi-Fi-и худро "
+"клик кунед."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Пайваст шудан имкон медиҳад, ки санҷиш бо зеркашии файли хурди санҷишӣ кор "
+"кардани Wi-Fi-ро тафтиш кунад. Агар баъд EvenKeelOS-ро насб кунед, ин "
+"компютер ба ин шабака пайваст мемонад. Агар гузаред, Wi-Fi санҷида намешавад"
+" ва боқимондаи санҷиш боз ҳам иҷро мешавад."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Ба {network} пайваст шудан муяссар нашуд. Шояд парол нодуруст бошад. Барои "
+"аз нав кӯшиш кардан шабакаро клик кунед."
+
+msgid "Didn't work after waking up."
+msgstr "Пас аз бедоршавӣ кор накард."
+
+msgid "Didn't work."
+msgstr "Кор накард."
+
+msgid "Left click"
+msgstr "Клики чап"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Парол лозим аст. Сигнал {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Парол лозим нест. Сигнал {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Санҷида нашуд: шумо пайваст шудан ба Wi-Fi-ро гузаштед."
+
+msgid "Not tested: you skipped it."
+msgstr "Санҷида нашуд: шумо онро гузаштед."
+
+msgid "Not tested: you switched it off."
+msgstr "Санҷида нашуд: шумо онро хомӯш кардед."
+
+msgid "Right click"
+msgstr "Клики рост"
+
+msgid "Scrolling"
+msgstr "Гелонидан"
+
+msgid "Skip Wi-Fi"
+msgstr "Гузаштан аз Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Ду ангушт дар панели ламсӣ ба боло ё ба поён лағжонед."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Ҳоло гап занед. 5 сония сабт мекунад, як бор бозпахш мекунад ва сипас нест "
+"мекунад."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Қадами 1: Ба Wi-Fi пайваст шавед (метавонед гузаред)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Қадами 2: Чизеро, ки санҷида мешавад, интихоб кунед"
+
+msgid "Switch on at least one part to test."
+msgstr "Ақаллан як қисмро барои санҷиш фаъол кунед."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Панели ламсиро як бор бо як ангушт занед ё то клик шуданаш пахш кунед."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "Панели ламсиро ҳамзамон бо ду ангушт занед ё бо ду ангушт пахш кунед."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wi-Fi ва Bluetooth санҷида мешаванд."
+
+msgid "Testing the camera."
+msgstr "Камера санҷида мешавад."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Камера якчанд акс мегирад, то тафтиш кунад, ки онҳо сиёҳ нестанд. Чароғи он "
+"шояд даргирад. Аксҳо фавран нест карда мешаванд ва ҳеҷ гоҳ нишон дода, нигоҳ"
+" дошта ё фиристода намешаванд."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Экран 10 маротиба тақрибан барои 20 сония хомӯш мешавад ва худ аз худ боз "
+"даргиронда мешавад. Сарпӯшро набандед ва ягон клавишаро пахш накунед. Агар "
+"экран зиёда аз 30 сония сиёҳ монад, тугмаи хӯронандаро пахш кунед: ин "
+"компютер худ аз худ дуруст бедор намешавад."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Экран 3 маротиба тақрибан барои 20 сония хомӯш мешавад ва худ аз худ боз "
+"даргиронда мешавад. Сарпӯшро набандед ва ягон клавишаро пахш накунед. Агар "
+"экран зиёда аз 30 сония сиёҳ монад, тугмаи хӯронандаро пахш кунед: ин "
+"компютер худ аз худ дуруст бедор намешавад."
+
+msgid "This takes about {minutes} min."
+msgstr "Ин тақрибан {minutes} дақ. мегирад."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Панели ламсӣ, қадами {n} аз 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Дар қуттии зер пароли {network}-ро ворид кунед. Ин ҳамон паролест, ки "
+"телефон ё дигар компютерҳои шумо барои ин шабака истифода мебаранд. Он аксар"
+" вақт дар стикери роутери Wi-Fi-и шумо чоп шудааст."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Панели ламсиро истифода баред, на муш. Сонияҳои боқимонда: {seconds}. Барои "
+"гузаштан аз санҷиши панели ламсӣ Esc-ро пахш кунед."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi ва Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi файли хурди санҷишӣ аз fedoraproject.org зеркашӣ мекунад. Bluetooth "
+"дастгоҳҳои наздикро ҷустуҷӯ мекунад, аммо ба ҳеҷ кадом пайваст намешавад."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Пароли Wi-Fi барои {network}"
+
+msgid "Works after waking up."
+msgstr "Пас аз бедоршавӣ кор мекунад."
+
+msgid "Works."
+msgstr "Кор мекунад."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Шумо Wi-Fi-ро гузаштед, бинобар ин Wi-Fi санҷида намешавад."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "USB-и зинда мепурсад, ки чӣ санҷида шавад, ва панели ламсиро месанҷад"

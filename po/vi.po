@@ -3861,14 +3861,6 @@ msgstr "Cho tôi xem: {target}"
 msgid "Show the file"
 msgstr "Hiển thị tệp"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Tín hiệu {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Tín hiệu {percent}%, cần mật khẩu"
-
 msgid "Skip"
 msgstr "Bỏ qua"
 
@@ -9434,9 +9426,6 @@ msgstr "Có thứ gì đó đánh thức máy nên máy có thể không ngủ y
 msgid "Sound and sleep test"
 msgstr "Thử âm thanh và chế độ ngủ"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Hãy nói ngay bây giờ trong 5 giây. Sau đó máy sẽ phát lại."
-
 msgid "Speakers and mic"
 msgstr "Loa và micrô"
 
@@ -9611,21 +9600,8 @@ msgstr ""
 "Đã kết nối bằng cáp. Không tìm thấy mạng Wi-Fi nào, nên sẽ không kiểm tra "
 "Wi-Fi."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Đã kết nối bằng cáp. Để kiểm tra cả Wi-Fi, hãy nhấp vào một mạng bên dưới."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Đã kết nối với {network}. Wi-Fi sẽ được kiểm tra."
-
 msgid "Could not connect to {network}."
 msgstr "Không kết nối được với {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Không kết nối được với {network}. Kiểm tra mật khẩu, sau đó nhấp vào mạng đó"
-" một lần nữa."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "Không kết nối được với {network}. Nhấp vào mạng đó để thử lại."
@@ -9650,11 +9626,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Chưa kết nối, và không tìm thấy mạng Wi-Fi nào, nên sẽ không kiểm tra Wi-Fi."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Chưa kết nối. Hãy nhấp vào mạng Wi-Fi của bạn bên dưới để kiểm tra cả Wi-Fi."
 
 msgid "Other"
 msgstr "Khác"
@@ -9695,17 +9666,8 @@ msgstr "Khởi động"
 msgid "Starting the test."
 msgstr "Đang bắt đầu bài kiểm tra."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Bước 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Bước 2: Điều gì xảy ra"
-
 msgid "Test finished. The results are below."
 msgstr "Đã kiểm tra xong. Kết quả ở bên dưới."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Đang kiểm tra camera, Wi-Fi và Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Micrô không ghi âm được."
@@ -9713,31 +9675,8 @@ msgstr "Micrô không ghi âm được."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Máy tính này đã kết nối với {network}. Nhấp vào Tiếp theo."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Việc này mất khoảng 1 phút. Một âm báo phát một lần trong khi micrô lắng "
-"nghe."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Việc này mất khoảng {minutes} phút. Một âm báo phát {tones} lần trở lên "
-"trong khi micrô lắng nghe. Màn hình tắt {sleeps} lần, mỗi lần khoảng 20 "
-"giây, rồi tự bật lại. Đừng đóng nắp hoặc nhấn phím nào trong lúc kiểm tra. "
-"Nếu màn hình đen hơn 30 giây, máy tính này không tự thức dậy đúng cách: hãy "
-"nhấn nút nguồn để đánh thức máy."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "Bật một thiết bị Bluetooth ở gần, sau đó nhấp vào Chạy bài kiểm tra."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Nhập mật khẩu cho {network}, sau đó nhấp vào Kết nối."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: đã kết nối với {network}."
@@ -9745,3 +9684,193 @@ msgstr "Wi-Fi: đã kết nối với {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "USB live sẽ hỏi trước khi kiểm tra, bắt đầu với Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Một âm báo phát vài lần. Micrô ghi âm vài giây mỗi lần để nghe âm báo. Các "
+"bản ghi được xóa ngay và không bao giờ được lưu hay gửi đi."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Ở cuối, bạn sẽ được yêu cầu chạm, nhấp phải và cuộn trên bàn di chuột, lần "
+"lượt từng thao tác."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Nhấp vào tên mạng Wi-Fi của bạn."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Vẫn kết nối Wi-Fi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Hãy kết nối Wi-Fi hoặc nhấp vào Bỏ qua Wi-Fi trước."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Đã kết nối bằng cáp. Để kiểm tra cả Wi-Fi, hãy nhấp vào tên mạng Wi-Fi của "
+"bạn."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Khi kết nối, bài kiểm tra có thể xác nhận Wi-Fi hoạt động bằng cách tải "
+"xuống một tệp thử nhỏ. Nếu sau đó bạn cài đặt EvenKeelOS, máy tính này vẫn "
+"giữ kết nối với mạng này. Nếu bạn bỏ qua, Wi-Fi sẽ không được kiểm tra và "
+"phần còn lại của bài kiểm tra vẫn chạy."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Không kết nối được với {network}. Mật khẩu có thể sai. Nhấp vào mạng đó để "
+"thử lại."
+
+msgid "Didn't work after waking up."
+msgstr "Không hoạt động sau khi thức dậy."
+
+msgid "Didn't work."
+msgstr "Không hoạt động."
+
+msgid "Left click"
+msgstr "Nhấp trái"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Cần mật khẩu. Tín hiệu {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Không cần mật khẩu. Tín hiệu {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Chưa kiểm tra: bạn đã bỏ qua việc kết nối Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Chưa kiểm tra: bạn đã bỏ qua mục này."
+
+msgid "Not tested: you switched it off."
+msgstr "Chưa kiểm tra: bạn đã tắt mục này."
+
+msgid "Right click"
+msgstr "Nhấp phải"
+
+msgid "Scrolling"
+msgstr "Cuộn"
+
+msgid "Skip Wi-Fi"
+msgstr "Bỏ qua Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Trượt hai ngón tay lên hoặc xuống trên bàn di chuột."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "Hãy nói ngay bây giờ. Máy ghi âm 5 giây, phát lại một lần, rồi xóa."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Bước 1: Kết nối Wi-Fi (bạn có thể bỏ qua)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Bước 2: Chọn nội dung cần kiểm tra"
+
+msgid "Switch on at least one part to test."
+msgstr "Hãy bật ít nhất một phần để kiểm tra."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Chạm vào bàn di chuột một lần bằng một ngón tay, hoặc nhấn xuống cho đến khi"
+" nghe tiếng tách."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Chạm vào bàn di chuột bằng hai ngón tay cùng lúc, hoặc nhấn xuống bằng hai "
+"ngón tay."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Đang kiểm tra Wi-Fi và Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Đang kiểm tra camera."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Camera chụp vài ảnh để kiểm tra xem ảnh có bị đen không. Đèn của camera có "
+"thể bật. Ảnh được xóa ngay và không bao giờ được hiển thị, lưu hay gửi đi."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Màn hình sẽ tắt 10 lần, mỗi lần khoảng 20 giây, rồi tự bật lại. Đừng đóng "
+"nắp hoặc nhấn phím nào. Nếu màn hình vẫn đen quá 30 giây, hãy nhấn nút "
+"nguồn: máy tính này không tự thức dậy đúng cách."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Màn hình sẽ tắt 3 lần, mỗi lần khoảng 20 giây, rồi tự bật lại. Đừng đóng nắp"
+" hoặc nhấn phím nào. Nếu màn hình vẫn đen quá 30 giây, hãy nhấn nút nguồn: "
+"máy tính này không tự thức dậy đúng cách."
+
+msgid "This takes about {minutes} min."
+msgstr "Việc này mất khoảng {minutes} phút."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Bàn di chuột, bước {n} trên 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Nhập mật khẩu cho {network} vào ô bên dưới. Đây là mật khẩu mà điện thoại "
+"hoặc các máy tính khác của bạn dùng cho mạng này. Mật khẩu thường được in "
+"trên nhãn dán ở bộ định tuyến Wi-Fi của bạn."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Hãy dùng bàn di chuột, không dùng chuột. Số giây còn lại: {seconds}. Nhấn "
+"Esc để bỏ qua bài kiểm tra bàn di chuột."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi và Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi tải xuống một tệp thử nhỏ từ fedoraproject.org. Bluetooth tìm các "
+"thiết bị ở gần nhưng không kết nối với thiết bị nào."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Mật khẩu Wi-Fi cho {network}"
+
+msgid "Works after waking up."
+msgstr "Hoạt động sau khi thức dậy."
+
+msgid "Works."
+msgstr "Hoạt động."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Bạn đã bỏ qua Wi-Fi nên Wi-Fi sẽ không được kiểm tra."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Bài kiểm tra USB live hỏi cần kiểm tra gì và kiểm tra bàn di chuột"

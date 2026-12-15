@@ -17,26 +17,19 @@ from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
 import data  # noqa: E402
 import fitcheck  # noqa: E402
-import fitcheck_power  # noqa: E402
 import fitcheck_test  # noqa: E402
 import i18n  # noqa: E402
-import wifi_panel  # noqa: E402
+import test_dialog  # noqa: E402
 from i18n import _, N_  # noqa: E402
 
 INSTALLER = "/usr/bin/evenkeel-os-installer"
 WINDOW_WIDTH = 640
 WINDOW_HEIGHT = 720
-DIALOG_WIDTH = 520
 SPINNER_SIZE = 32
 ICONS = {fitcheck.GOOD: ("object-select-symbolic", "success"),
          fitcheck.LIMITED: ("dialog-warning-symbolic", "warning"),
-         fitcheck.BAD: ("dialog-error-symbolic", "error")}
-MINUTES = {fitcheck_test.ROUNDS: 3, fitcheck_test.LONG_ROUNDS: 8}     # estimates, from the sleeps and the waits
-WHAT_HAPPENS = N_("This takes about {minutes} minutes. A tone plays {tones} times or more while the microphone "
-                  "listens. The screen turns off {sleeps} times for about 20 seconds and turns back on by itself. "
-                  "Don't close the lid or press any keys during the test. If the screen stays black for more than 30 "
-                  "seconds, this computer doesn't wake up properly by itself: press the power button to wake it.")
-NO_SLEEP = N_("This takes about 1 minute. A tone plays once while the microphone listens.")
+         fitcheck.BAD: ("dialog-error-symbolic", "error"),
+         fitcheck.SKIPPED: ("action-unavailable-symbolic", "dim-label")}
 INTRO = N_("This is a live session: it runs from the USB stick, nothing here is saved, and the computer's disk isn't "
            "touched.")
 # The results, one section per part, in this order; the names are each result's part.
@@ -44,7 +37,7 @@ SECTIONS = [(N_("Speakers and microphone"), ("Sound", "Speakers and mic")),
             (N_("Camera"), ("Camera", "Camera picture")),
             (N_("Wi-Fi"), ("Wi-Fi", "Wi-Fi download")),
             (N_("Bluetooth"), ("Bluetooth", "Bluetooth search")),
-            (N_("Touchpad"), ("Touchpad",)),
+            (N_("Touchpad"), ("Touchpad", "Left click", "Right click", "Scrolling")),
             (N_("Sleep"), ("Sleep",)),
             (N_("Battery and charging"), ("Battery charging",)),
             (N_("Graphics"), ("Graphics", "Second graphics chip")),
@@ -63,8 +56,8 @@ def section(result):
 class Welcome(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title=_("Welcome to EvenKeelOS"), default_width=WINDOW_WIDTH,
-                         default_height=WINDOW_HEIGHT)
-        self.results, self.quick, self.sections, self.dialog, self.wifi = [], [], [], None, None
+                         default_height=WINDOW_HEIGHT, maximized=True)    # room for the test's dialog
+        self.results, self.quick, self.sections, self.test = [], [], [], None
         self.toasts = Adw.ToastOverlay()
         view = Adw.ToolbarView()
         view.add_top_bar(Adw.HeaderBar())
@@ -153,65 +146,12 @@ class Welcome(Adw.ApplicationWindow):
         return row
 
     def offer(self, rounds):
-        """The dialog asking to run the sound and sleep test: Wi-Fi first, then what will happen, then Start."""
-        self.dialog = dialog = Adw.Dialog(title=_("Sound and sleep test"), content_width=DIALOG_WIDTH)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_top=12, margin_bottom=24,
-                      margin_start=24, margin_end=24)
-        self.question = Gtk.Label(label=_("Run the sound and sleep test?"), xalign=0, wrap=True,
-                                  css_classes=["title-2"])
-        box.append(self.question)
-        self.answer = Gtk.Box(spacing=12, halign=Gtk.Align.END, margin_top=12, margin_bottom=12, margin_end=12)
-        later = Gtk.Button(label=_("Not now"))
-        later.connect("clicked", lambda _b: dialog.close())
-        self.start = Gtk.Button(label=_("Start the test"), css_classes=["suggested-action"], sensitive=False)
-        self.start.connect("clicked", lambda _b: self.start_test(rounds))
-        self.answer.append(later)
-        self.answer.append(self.start)
-        self.wifi = wifi_panel.WifiPanel(lambda: self.start.set_sensitive(self.wifi_settled()))
-        self.start.set_sensitive(self.wifi_settled())
-        self.steps = [Gtk.Label(label=_("Step 1: Wi-Fi"), xalign=0, css_classes=["heading"]), self.wifi,
-                      Gtk.Label(label=_("Step 2: What happens"), xalign=0, css_classes=["heading"])]
-        cant = fitcheck_power.untestable()
-        what = (" ".join((_(NO_SLEEP), cant[2])) if cant else
-                _(WHAT_HAPPENS).format(minutes=MINUTES[rounds], tones=rounds + 1, sleeps=rounds))
-        self.status = Gtk.Label(xalign=0, wrap=True, css_classes=["title-4"], visible=False)
-        for widget in (*self.steps, Gtk.Label(label=what, xalign=0, wrap=True), self.status):
-            box.append(widget)
-        view = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=box, propagate_natural_height=True,
-                                                          hscrollbar_policy=Gtk.PolicyType.NEVER))
-        self.header = Adw.HeaderBar()
-        view.add_top_bar(self.header)
-        view.add_bottom_bar(self.answer)     # always in sight, however long the Wi-Fi list is
-        dialog.set_child(view)
-        dialog.present(self)
+        """The dialog asking to run the sound and sleep test; the results show here when it's done."""
+        self.test = test_dialog.TestDialog(self, self.quick, rounds, self.test_finished)
 
-    def wifi_settled(self):
-        """Start waits while the Wi-Fi list is looking, asking for a password or connecting."""
-        return self.wifi is not None and self.wifi.settled()
-
-    def start_test(self, rounds):
-        for widget in (*self.steps, self.answer, self.question):
-            widget.set_visible(False)
-        self.header.set_show_end_title_buttons(False)     # it can't close while testing, so no close button
-        self.status.set_label(_("Starting the test."))
-        self.status.set_visible(True)
-        self.dialog.set_can_close(False)
-        self.set_testing(True)
-        threading.Thread(target=self.run_test, args=(rounds,), daemon=True).start()
-
-    def run_test(self, rounds):
-        def test():
-            return fitcheck_test.sound_and_sleep(rounds, lambda text: GLib.idle_add(self.status.set_label, text))
-        GLib.idle_add(self.show_test, self.results_of(test, N_("Sound and sleep test"),
-                                                      N_("The test couldn't finish.")))
-
-    def show_test(self, results):
+    def test_finished(self, results):
         self.show_results(self.quick + results)
-        self.set_testing(False)
-        self.dialog.set_can_close(True)
-        self.dialog.close()
         self.toasts.add_toast(Adw.Toast(title=_("Test finished. The results are below.")))
-        return False
 
     def set_testing(self, testing):
         """While the test runs, the window stays open: a sleep or recording isn't left running, volumes are put back."""
@@ -224,7 +164,8 @@ class Welcome(Adw.ApplicationWindow):
                      _("The tone couldn't play."))
 
     def on_mic(self, _button):
-        self.toasts.add_toast(Adw.Toast(title=_("Speak now for 5 seconds. Then it plays back.")))
+        self.toasts.add_toast(Adw.Toast(title=_("Speak now. It records 5 seconds, plays them back once, then deletes "
+                                                "them.")))
         self.try_out(fitcheck_test.mic_echo, _("Did you hear yourself?"), _("The microphone couldn't record."))
 
     def try_out(self, test, worked, failed):

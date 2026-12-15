@@ -10,8 +10,8 @@ from conftest import ISO_SRC
 from panel_fakes import Program, Widget, fresh_modules, install_toolkit
 from recorder import recording
 
-MODULES = ["data", "fitcheck", "fitcheck_power", "fitcheck_sound", "fitcheck_test", "i18n", "wifi_join",
-           "wifi_panel"]     # the program loads
+MODULES = ["data", "fitcheck", "fitcheck_power", "fitcheck_sound", "fitcheck_test", "i18n", "test_dialog",
+           "touchpad_check", "wifi_join", "wifi_panel"]     # the program loads
 RESULTS = [("good", "Memory", "16 GB.", ""), ("limited", "Wi-Fi", "Not found.", "Use a cable."),
            ("bad", "Disk", "None.", "")]
 
@@ -50,7 +50,7 @@ def live(monkeypatch):
         monkeypatch.setattr(module.fitcheck, "check", lambda: RESULTS)
         monkeypatch.setattr(module.fitcheck, "report", lambda results: f"report of {len(results)}\n")
         monkeypatch.setattr(module.data, "network", lambda: (True, []))
-        monkeypatch.setattr(module.fitcheck_power, "untestable", lambda: None)
+        monkeypatch.setattr(module.test_dialog.fitcheck_power, "untestable", lambda: None)
         monkeypatch.setattr(module.threading, "Thread", lambda target, args=(), **_kw: types.SimpleNamespace(
             start=lambda: target(*args)))
         yield module, kept, lambda: module.Welcome(None)
@@ -104,12 +104,14 @@ def test_save_the_results_waits_for_the_check_to_finish(live, monkeypatch):
     assert kept.button("Save the results").told("set_sensitive") == []
 
 
+def unreadable():
+    """A quick check that can't read the hardware."""
+    raise OSError("sysfs is unreadable")
+
+
 def test_a_check_that_cannot_finish_shows_one_limited_line_with_the_reason(live, monkeypatch):
     module, _kept, make = live
-
-    def broken():
-        raise OSError("sysfs is unreadable")
-    monkeypatch.setattr(module.fitcheck, "check", broken)
+    monkeypatch.setattr(module.fitcheck, "check", unreadable)
     welcome = make()
     (level, part, found, todo), = welcome.results
     assert (level, part.english, found.english, todo) == ("limited", "Fit check", "The check couldn't finish.",
@@ -252,6 +254,10 @@ def test_opening_the_app_shows_the_window_that_is_already_open_or_makes_one(live
 
 
 TESTED = [("good", "Sleep", "Sleeps and wake-ups that worked: 3.", ""), ("bad", "Camera picture", "None.", "")]
+TOUCHPAD = ("good", "Touchpad", "Touchpad found.", "")
+FOUND = [("good", "Sound", "Sound found.", ""), ("good", "Camera", "Camera found.", ""),
+         ("good", "Bluetooth", "Bluetooth found.", "")]
+SWITCHES = ["Speakers and microphone", "Camera", "Wi-Fi and Bluetooth", "Sleep"]
 
 
 @pytest.fixture
@@ -259,12 +265,16 @@ def sound_and_sleep(live, monkeypatch):
     """The window after the quick check, its test dialog open; gives (module, kept, welcome, test runs asked for)."""
     module, kept, make = live
     runs = []
+    kept.switches = []
+    module.Adw.SwitchRow = recording(module.Adw.SwitchRow, kept.switches)
 
-    def fake_test(rounds, progress):
-        runs.append(rounds)
+    def fake_test(rounds, progress, chosen, wifi_skipped, woke):
+        runs.append((rounds, sorted(chosen), wifi_skipped))
         progress("Sleep 1 of 3. The screen turns off for about 20 seconds.")
+        woke.append(1)
         return TESTED
     monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", fake_test)
+    monkeypatch.setattr(module.fitcheck, "check", lambda: RESULTS + FOUND)
     welcome = make()
     return module, kept, welcome, runs
 
@@ -275,37 +285,81 @@ def label_texts(dialog):
     return [w.kwargs["label"] for (w,) in box.told("append") if "label" in w.kwargs]
 
 
-def test_after_the_quick_check_a_dialog_asks_before_testing_and_says_what_will_happen(sound_and_sleep):
+def switch(kept, title, on):
+    row = next(r for r in kept.switches[::-1] if r.kwargs["title"] == title)
+    row.get_active = lambda: on
+    (_name, handler, _args), = row.handlers
+    handler(row, None)
+
+
+def waiting(welcome):
+    return welcome.test.waiting.told("set_label")[-1][0]
+
+
+def test_after_the_quick_check_a_dialog_asks_before_testing_and_says_what_each_part_does(sound_and_sleep):
     _module, kept, welcome, runs = sound_and_sleep
     dialog, = kept.tests
     assert dialog.told("present") == [(welcome,)]
-    assert label_texts(dialog) == [
-        "Run the sound and sleep test?", "Step 1: Wi-Fi", "Step 2: What happens",
-        "This takes about 3 minutes. A tone plays 4 times or more while the microphone listens. The screen turns "
-        "off 3 times for about 20 seconds and turns back on by itself. Don't close the lid or press any keys during "
-        "the test. If the screen stays black for more than 30 seconds, this computer doesn't wake up properly by "
-        "itself: press the power button to wake it."]
+    assert label_texts(dialog) == ["Run the sound and sleep test?", "Step 1: Connect to Wi-Fi (you can skip this)",
+                                   "Step 2: Choose what to test"]
+    assert [(r.kwargs["title"], r.kwargs["active"]) for r in kept.switches] == [(t, True) for t in SWITCHES]
+    about = {r.kwargs["title"]: r.kwargs["subtitle"] for r in kept.switches}
+    assert about["Camera"] == ("The camera takes a few pictures to check they aren't black. Its light may turn on. "
+                               "The pictures are deleted right away and never shown, saved or sent.")
+    assert "The recordings are deleted right away and never saved or sent." in about["Speakers and microphone"]
+    assert about["Sleep"].startswith("The screen turns off 3 times for about 20 seconds")
+    assert welcome.test.time.told("set_label")[-1] == ("This takes about 3 min.",)
     assert runs == []
     view = dialog.told("set_child")[0][0]
-    assert [b.kwargs["label"] for (b,) in view.told("add_bottom_bar")[0][0].told("append")] == [
-        "Not now", "Start the test"]          # fixed at the bottom, never scrolled away
+    assert [b.kwargs.get("label") for (b,) in view.told("add_bottom_bar")[0][0].told("append")] == [
+        None, "Not now", "Start the test"]          # fixed at the bottom, never scrolled away
     assert kept.button("Start the test").told("set_sensitive")[-1] == (True,)
 
 
-def test_start_waits_while_the_wifi_list_is_busy(sound_and_sleep):
+def test_start_waits_while_the_wifi_list_is_busy_and_until_wifi_is_joined_or_skipped(sound_and_sleep):
     _module, kept, welcome, _runs = sound_and_sleep
-    welcome.wifi.chosen = {"ssid": "Cafe", "secured": True}
-    welcome.wifi.changed()
+    welcome.test.wifi.chosen = {"ssid": "Cafe", "secured": True}
+    welcome.test.wifi.changed()
     assert kept.button("Start the test").told("set_sensitive")[-1] == (False,)
+    welcome.test.wifi.chosen, welcome.test.wifi.wifi = None, [{"ssid": "Cafe", "connected": False}]
+    welcome.test.wifi.changed()
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (False,)
+    assert waiting(welcome) == "Connect to Wi-Fi or click Skip Wi-Fi first."
+    switch(kept, "Wi-Fi and Bluetooth", False)       # Wi-Fi isn't being tested, so it needn't wait
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (True,)
+    switch(kept, "Wi-Fi and Bluetooth", True)
+    welcome.test.wifi.skipped = True
+    welcome.test.wifi.changed()
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (True,)
+    assert waiting(welcome) == ""
 
 
-def test_where_sleep_can_t_be_tested_the_dialog_says_so_instead(live, monkeypatch):
+def test_with_everything_switched_off_start_waits_and_says_why(sound_and_sleep):
+    _module, kept, welcome, _runs = sound_and_sleep
+    for title in SWITCHES:
+        switch(kept, title, False)
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (False,)
+    assert waiting(welcome) == "Switch on at least one part to test."
+    switch(kept, "Camera", True)
+    assert welcome.test.time.told("set_label")[-1] == ("This takes about 1 min.",)
+
+
+def test_where_sleep_can_t_be_tested_there_is_no_sleep_switch_and_the_reason_is_shown(live, monkeypatch):
     module, kept, make = live
+    kept.switches = []
+    module.Adw.SwitchRow = recording(module.Adw.SwitchRow, kept.switches)
     reason = module.fitcheck.words("Sleep isn't tested in a virtual machine.")
-    monkeypatch.setattr(module.fitcheck_power, "untestable", lambda: ("limited", "Sleep", reason, ""))
-    make()
-    assert label_texts(kept.tests[0])[-1] == ("This takes about 1 minute. A tone plays once while the microphone "
-                                              "listens. Sleep isn't tested in a virtual machine.")
+    monkeypatch.setattr(module.test_dialog.fitcheck_power, "untestable", lambda: ("limited", "Sleep", reason, ""))
+    runs = []
+    monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep",
+                        lambda _r, _p, chosen, _s, _w: runs.append(sorted(chosen)) or [])
+    monkeypatch.setattr(module.fitcheck, "check", lambda: RESULTS + FOUND)
+    welcome = make()
+    assert [r.kwargs["title"] for r in kept.switches] == SWITCHES[:3]
+    assert label_texts(kept.tests[0])[-1] == "Sleep isn't tested in a virtual machine."
+    assert welcome.test.time.told("set_label")[-1] == ("This takes about 1 min.",)
+    kept.press("Start the test")
+    assert "sleep" in runs[0]       # so the result says why sleep wasn't tested
 
 
 def test_not_now_closes_the_dialog_and_runs_nothing(sound_and_sleep):
@@ -315,54 +369,63 @@ def test_not_now_closes_the_dialog_and_runs_nothing(sound_and_sleep):
     assert runs == []
 
 
-def test_start_runs_the_test_shows_each_step_then_closes_and_shows_the_results_by_part(sound_and_sleep):
+def test_start_runs_the_chosen_parts_shows_each_step_then_closes_and_shows_the_results_by_part(sound_and_sleep):
     _module, kept, welcome, runs = sound_and_sleep
     dialog, = kept.tests
+    switch(kept, "Camera", False)
     kept.press("Start the test")
-    assert runs == [3]
-    assert welcome.status.told("set_label") == [("Starting the test.",),
+    assert runs == [(3, ["radios", "sleep", "sound"], False)]
+    assert welcome.test.status.told("set_label") == [("Starting the test.",),
                                                 ("Sleep 1 of 3. The screen turns off for about 20 seconds.",)]
     assert dialog.told("set_can_close") == [(False,), (True,)]
-    assert welcome.question.told("set_visible") == [(False,)]
-    assert welcome.header.told("set_show_end_title_buttons") == [(False,)]
+    assert all(w.told("set_visible")[-1] == (False,) for w in (*welcome.test.steps, welcome.test.answer))
+    assert welcome.test.header.told("set_show_end_title_buttons") == [(False,)]
     assert dialog.told("close") == [()]
-    assert welcome.results == RESULTS + TESTED
-    assert [g.kwargs["title"] for g in welcome.sections] == ["Camera", "Wi-Fi", "Sleep", "Disk and memory"]
+    assert welcome.results == RESULTS + FOUND + TESTED
+    assert [g.kwargs["title"] for g in welcome.sections] == ["Speakers and microphone", "Camera", "Wi-Fi", "Bluetooth",
+                                                             "Sleep", "Disk and memory"]
     assert toasts(welcome) == ["Test finished. The results are below."]
 
 
-@pytest.mark.parametrize(("button", "rounds", "words"), [
-    ("Run the test", 3, "about 3 minutes. A tone plays 4 times or more while the microphone listens. The screen "
-                        "turns off 3 times"),
-    ("Run the long test (10 sleeps)", 10, "about 8 minutes. A tone plays 11 times or more while the microphone "
-                                          "listens. The screen turns off 10 times")])
-def test_the_buttons_at_the_top_open_the_dialog_again_for_their_test(sound_and_sleep, button, rounds, words):
-    _module, kept, _welcome, runs = sound_and_sleep
-    kept.press(button)
-    assert words in label_texts(kept.tests[-1])[-1]
+def test_skipping_wifi_is_passed_to_the_test(sound_and_sleep):
+    _module, kept, welcome, runs = sound_and_sleep
+    welcome.test.wifi.skipped = True
     kept.press("Start the test")
-    assert runs == [rounds]
+    assert runs[0][2] is True
+
+
+@pytest.mark.parametrize(("button", "rounds", "words", "minutes"), [
+    ("Run the test", 3, "The screen turns off 3 times", 3),
+    ("Run the long test (10 sleeps)", 10, "The screen turns off 10 times", 8)])
+def test_the_buttons_at_the_top_open_the_dialog_again_for_their_test(sound_and_sleep, button, rounds, words, minutes):
+    _module, kept, welcome, runs = sound_and_sleep
+    kept.press(button)
+    assert kept.switches[-1].kwargs["subtitle"].startswith(words)
+    assert welcome.test.time.told("set_label")[-1] == (f"This takes about {minutes} min.",)
+    kept.press("Start the test")
+    assert runs[0][0] == rounds
 
 
 def test_a_test_that_cannot_finish_shows_one_limited_line_with_the_reason(sound_and_sleep, monkeypatch):
     module, kept, welcome, _runs = sound_and_sleep
 
-    def broken(_rounds, _progress):
+    def broken(*_args):
         raise OSError("pkexec is missing")
     monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", broken)
     kept.press("Start the test")
-    (level, part, found, todo), = welcome.results[len(RESULTS):]
+    (level, part, found, todo), = welcome.results[len(RESULTS + FOUND):]
     assert (level, part.english, found.english, todo) == ("limited", "Sound and sleep test",
                                                           "The test couldn't finish.", "pkexec is missing")
+
+
+MIC = "Speak now. It records 5 seconds, plays them back once, then deletes them."
 
 
 @pytest.mark.parametrize(("button", "worked", "messages"), [
     (("Play a test sound", "play_tone"), True, ["The tone played. Did you hear it from the speakers?"]),
     (("Play a test sound", "play_tone"), False, ["The tone couldn't play."]),
-    (("Record and play back the microphone", "mic_echo"), True, ["Speak now for 5 seconds. Then it plays back.",
-                                                                 "Did you hear yourself?"]),
-    (("Record and play back the microphone", "mic_echo"), False, ["Speak now for 5 seconds. Then it plays back.",
-                                                                  "The microphone couldn't record."])])
+    (("Record and play back the microphone", "mic_echo"), True, [MIC, "Did you hear yourself?"]),
+    (("Record and play back the microphone", "mic_echo"), False, [MIC, "The microphone couldn't record."])])
 def test_play_a_sound_and_record_the_microphone_say_how_it_went(sound_and_sleep, monkeypatch, button, worked,
                                                                  messages):
     module, kept, welcome, _runs = sound_and_sleep
@@ -376,7 +439,7 @@ def test_while_the_test_runs_the_window_can_t_close_and_install_and_try_wait(sou
     (_name, can_close, _args), = [h for h in welcome.handlers if h[0] == "close-request"]
     during = []
 
-    def watched(_rounds, _progress):
+    def watched(*_args):
         during.append((can_close(welcome), [b.told("set_sensitive")[-1] for b in welcome.leave]))
         return TESTED
     monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", watched)
@@ -386,3 +449,116 @@ def test_while_the_test_runs_the_window_can_t_close_and_install_and_try_wait(sou
     assert [b.kwargs["label"] for b in welcome.leave] == ["Try it first", "Install EvenKeelOS"]
     assert [b.told("set_sensitive")[-1] for b in welcome.leave] == [(True,), (True,)]
     assert can_close(welcome) is False
+
+
+@pytest.fixture
+def with_touchpad(live, monkeypatch):
+    """Like sound_and_sleep, on a computer whose quick check found a touchpad; gives (module, kept, welcome, checks)."""
+    module, kept, make = live
+    kept.switches, checks = [], []
+    module.Adw.SwitchRow = recording(module.Adw.SwitchRow, kept.switches)
+    monkeypatch.setattr(module.fitcheck, "check", lambda: [*RESULTS, *FOUND, TOUCHPAD])
+    monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", lambda *args: args[4].append(1) or TESTED)
+
+    class FakeCheck:
+        def __init__(self, target, label, after_sleep, done):
+            self.target, self.label, self.after_sleep, self.done, self.skipped = target, label, after_sleep, done, 0
+            checks.append(self)
+
+        def skip(self):
+            self.skipped += 1
+    monkeypatch.setattr(module.test_dialog.touchpad_check, "TouchpadCheck", FakeCheck)
+    return module, kept, make(), checks
+
+
+def test_with_a_touchpad_there_is_a_switch_for_it_and_it_adds_a_minute(with_touchpad):
+    _module, kept, welcome, _checks = with_touchpad
+    assert [r.kwargs["title"] for r in kept.switches] == [*SWITCHES, "Touchpad"]
+    assert kept.switches[-1].kwargs["subtitle"] == ("At the end, you're asked to tap, right-click and scroll on the "
+                                                    "touchpad, one at a time.")
+    assert welcome.test.time.told("set_label")[-1] == ("This takes about 4 min.",)
+
+
+def test_the_touchpad_steps_run_in_the_dialog_after_the_test_then_their_results_are_shown(with_touchpad):
+    _module, kept, welcome, checks = with_touchpad
+    dialog, = kept.tests
+    kept.press("Start the test")
+    check, = checks
+    assert (check.target, check.label, check.after_sleep) == (welcome, welcome.test.status, True)
+    assert welcome.told("maximize") == [()]
+    assert dialog.told("close") == []           # the steps are asked for in the dialog
+    found = [("good", "Left click", "Works after waking up.", "")]
+    check.done(found)
+    assert welcome.results == [*RESULTS, *FOUND, TOUCHPAD, *TESTED, *found]
+    assert dialog.told("close") == [()]
+    assert "Touchpad" in [g.kwargs["title"] for g in welcome.sections]
+
+
+def test_esc_during_the_touchpad_steps_skips_them_and_does_nothing_otherwise(with_touchpad):
+    _module, kept, _welcome, checks = with_touchpad
+    dialog, = kept.tests
+    (_name, attempt, _args), = [h for h in dialog.handlers if h[0] == "close-attempt"]
+    attempt(dialog)                 # before the touchpad steps: nothing to skip
+    kept.press("Start the test")
+    attempt(dialog)
+    assert checks[0].skipped == 1
+
+
+def test_without_a_wake_up_the_touchpad_results_don_t_mention_waking_up(with_touchpad, monkeypatch):
+    module, kept, _welcome, checks = with_touchpad
+    monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", lambda *_args: TESTED)    # no sleep woke
+    kept.press("Start the test")
+    assert checks[0].after_sleep is False
+
+
+def test_with_the_touchpad_switched_off_its_steps_show_as_not_tested(with_touchpad):
+    _module, kept, welcome, checks = with_touchpad
+    switch(kept, "Touchpad", False)
+    kept.press("Start the test")
+    assert checks == []
+    off = [(r[0], r[1].english, r[2].english) for r in welcome.results[-3:]]
+    assert off == [("skipped", part, "Not tested: you switched it off.")
+                   for part in ("Left click", "Right click", "Scrolling")]
+
+
+def test_a_part_the_quick_check_didn_t_find_has_no_switch_and_isn_t_marked_switched_off(live, monkeypatch):
+    module, kept, make = live
+    kept.switches = []
+    module.Adw.SwitchRow = recording(module.Adw.SwitchRow, kept.switches)
+    monkeypatch.setattr(module.fitcheck, "check", lambda: [("limited", "Camera", "No camera found.", ""),
+                                                           ("good", "Sound", "Sound found.", "")])
+    runs = []
+    monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep",
+                        lambda _r, _p, chosen, _s, _w: runs.append(sorted(chosen)) or [])
+    make()
+    assert [r.kwargs["title"] for r in kept.switches] == ["Speakers and microphone", "Wi-Fi and Bluetooth", "Sleep"]
+    kept.press("Start the test")
+    assert runs == [["camera", "radios", "sleep", "sound"]]       # not found: no "switched off" line for it
+
+
+def test_with_wifi_switched_off_start_doesn_t_wait_for_the_wifi_step(sound_and_sleep):
+    _module, kept, welcome, _runs = sound_and_sleep
+    switch(kept, "Wi-Fi and Bluetooth", False)
+    welcome.test.wifi.looking = True
+    welcome.test.wifi.changed()
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (True,)
+    welcome.test.wifi.joining = True
+    welcome.test.wifi.changed()
+    assert kept.button("Start the test").told("set_sensitive")[-1] == (False,)     # not while a join is running
+
+
+def test_when_the_quick_check_couldn_t_finish_every_part_keeps_its_switch(live, monkeypatch):
+    module, kept, make = live
+    kept.switches = []
+    module.Adw.SwitchRow = recording(module.Adw.SwitchRow, kept.switches)
+    monkeypatch.setattr(module.fitcheck, "check", unreadable)
+    make()
+    assert [r.kwargs["title"] for r in kept.switches] == SWITCHES       # nothing is tested without its switch
+
+
+def test_the_wifi_list_changing_after_start_doesn_t_bring_the_choices_back(sound_and_sleep):
+    _module, kept, welcome, _runs = sound_and_sleep
+    kept.press("Start the test")
+    calls_before = len(welcome.test.time.told("set_visible"))
+    welcome.test.wifi.changed()
+    assert len(welcome.test.time.told("set_visible")) == calls_before

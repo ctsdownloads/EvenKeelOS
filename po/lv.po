@@ -3911,14 +3911,6 @@ msgstr "Parādīt man: {target}"
 msgid "Show the file"
 msgstr "Rādīt failu"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signāls {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signāls {percent}%, nepieciešama parole"
-
 msgid "Skip"
 msgstr "Izlaist"
 
@@ -9508,9 +9500,6 @@ msgstr "Kaut kas to pamodina, tāpēc somā tas var neturēties miegā."
 msgid "Sound and sleep test"
 msgstr "Skaņas un miega pārbaude"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Runājiet tagad 5 sekundes. Pēc tam ieraksts tiks atskaņots."
-
 msgid "Speakers and mic"
 msgstr "Skaļruņi un mikrofons"
 
@@ -9684,22 +9673,8 @@ msgstr ""
 "Savienots ar kabeli. Wi-Fi tīkli netika atrasti, tāpēc Wi-Fi netiks "
 "pārbaudīts."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Savienots ar kabeli. Lai pārbaudītu arī Wi-Fi, noklikšķiniet uz kāda tīkla "
-"zemāk."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Izveidots savienojums ar {network}. Wi-Fi tiks pārbaudīts."
-
 msgid "Could not connect to {network}."
 msgstr "Neizdevās izveidot savienojumu ar {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Neizdevās izveidot savienojumu ar {network}. Pārbaudiet paroli un "
-"noklikšķiniet uz tā vēlreiz."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9727,12 +9702,6 @@ msgid ""
 msgstr ""
 "Savienojums nav izveidots, un Wi-Fi tīkli netika atrasti, tāpēc Wi-Fi netiks"
 " pārbaudīts."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Savienojums nav izveidots. Noklikšķiniet uz sava Wi-Fi tīkla zemāk, lai "
-"varētu pārbaudīt arī Wi-Fi."
 
 msgid "Other"
 msgstr "Cits"
@@ -9773,17 +9742,8 @@ msgstr "Sāknēšana"
 msgid "Starting the test."
 msgstr "Tiek sākts tests."
 
-msgid "Step 1: Wi-Fi"
-msgstr "1. solis: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "2. solis: Kas notiek"
-
 msgid "Test finished. The results are below."
 msgstr "Tests pabeigts. Rezultāti ir zemāk."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Tiek pārbaudīta kamera, Wi-Fi un Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofons nevarēja ierakstīt."
@@ -9791,35 +9751,10 @@ msgstr "Mikrofons nevarēja ierakstīt."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Šis dators ir savienots ar {network}. Noklikšķiniet uz “Nākamais”."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Tas aizņem apmēram 1 min. Signāls tiek atskaņots vienu reizi, kamēr "
-"mikrofons klausās."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Tas aizņem apmēram {minutes} min. Signāls tiek atskaņots {tones} reizes vai "
-"vairāk, kamēr mikrofons klausās. Ekrāns izslēdzas {sleeps} reizes uz apmēram"
-" 20 sekundēm un pats atkal ieslēdzas. Testa laikā neaizveriet vāku un "
-"nespiediet nevienu taustiņu. Ja ekrāns paliek melns ilgāk par 30 sekundēm, "
-"šis dators pats nepamostas pareizi: nospiediet barošanas pogu, lai to "
-"pamodinātu."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Ieslēdziet tuvumā esošu Bluetooth ierīci un noklikšķiniet uz “Palaist "
 "testu”."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr ""
-"Ievadiet paroli tīklam {network} un noklikšķiniet uz “Izveidot savienojumu”."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: izveidots savienojums ar {network}."
@@ -9827,3 +9762,200 @@ msgstr "Wi-Fi: izveidots savienojums ar {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live USB pirms testa pajautā, vispirms ar Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Skaņa tiek atskaņota vairākas reizes. Mikrofons katru reizi ieraksta dažas "
+"sekundes, lai to sadzirdētu. Ieraksti tiek nekavējoties dzēsti un nekad "
+"netiek saglabāti vai nosūtīti."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Beigās jums lūgs pieskarties, noklikšķināt ar labo pogu un ritināt "
+"skārienpaliktnī, pa vienam."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Noklikšķiniet uz sava Wi-Fi tīkla nosaukuma."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Tomēr izveidot savienojumu ar Wi-Fi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr ""
+"Izveidojiet savienojumu ar Wi-Fi vai vispirms noklikšķiniet uz “Izlaist Wi-"
+"Fi”."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Savienots ar kabeli. Lai pārbaudītu arī Wi-Fi, noklikšķiniet uz sava Wi-Fi "
+"tīkla nosaukuma."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Izveidojot savienojumu, tests var pārbaudīt, vai Wi-Fi darbojas, "
+"lejupielādējot nelielu testa failu. Ja pēc tam instalēsiet EvenKeelOS, šis "
+"dators paliks savienots ar šo tīklu. Ja to izlaidīsiet, Wi-Fi netiks "
+"pārbaudīts, bet pārējais tests tāpat tiks izpildīts."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Neizdevās izveidot savienojumu ar {network}. Iespējams, parole ir nepareiza."
+" Noklikšķiniet uz tīkla, lai mēģinātu vēlreiz."
+
+msgid "Didn't work after waking up."
+msgstr "Pēc pamošanās nedarbojās."
+
+msgid "Didn't work."
+msgstr "Nedarbojās."
+
+msgid "Left click"
+msgstr "Kreisais klikšķis"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Nepieciešama parole. Signāls {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Parole nav nepieciešama. Signāls {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Nav pārbaudīts: jūs izlaidāt savienojuma izveidi ar Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Nav pārbaudīts: jūs to izlaidāt."
+
+msgid "Not tested: you switched it off."
+msgstr "Nav pārbaudīts: jūs to izslēdzāt."
+
+msgid "Right click"
+msgstr "Labais klikšķis"
+
+msgid "Scrolling"
+msgstr "Ritināšana"
+
+msgid "Skip Wi-Fi"
+msgstr "Izlaist Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Pavelciet divus pirkstus uz augšu vai uz leju skārienpaliktnī."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Runājiet tagad. Tiek ierakstītas 5 sekundes, vienreiz atskaņotas un pēc tam "
+"dzēstas."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "1. solis: izveidojiet savienojumu ar Wi-Fi (to var izlaist)"
+
+msgid "Step 2: Choose what to test"
+msgstr "2. solis: izvēlieties, ko pārbaudīt"
+
+msgid "Switch on at least one part to test."
+msgstr "Ieslēdziet vismaz vienu daļu, ko pārbaudīt."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Vienreiz pieskarieties skārienpaliktnim ar vienu pirkstu vai spiediet to, "
+"līdz tas noklikšķ."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Pieskarieties skārienpaliktnim ar diviem pirkstiem vienlaikus vai spiediet "
+"to ar diviem pirkstiem."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Tiek pārbaudīts Wi-Fi un Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Tiek pārbaudīta kamera."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera uzņem dažus attēlus, lai pārbaudītu, ka tie nav melni. Tās lampiņa "
+"var iedegties. Attēli tiek nekavējoties dzēsti un nekad netiek rādīti, "
+"saglabāti vai nosūtīti."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekrāns izslēdzas 10 reizes uz aptuveni 20 sekundēm un pats ieslēdzas "
+"atpakaļ. Neaizveriet vāku un nespiediet taustiņus. Ja ekrāns paliek melns "
+"ilgāk par 30 sekundēm, nospiediet barošanas pogu: šis dators pats pareizi "
+"nepamostas."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekrāns izslēdzas 3 reizes uz aptuveni 20 sekundēm un pats ieslēdzas atpakaļ."
+" Neaizveriet vāku un nespiediet taustiņus. Ja ekrāns paliek melns ilgāk par "
+"30 sekundēm, nospiediet barošanas pogu: šis dators pats pareizi nepamostas."
+
+msgid "This takes about {minutes} min."
+msgstr "Tas aizņem apmēram {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Skārienpaliktnis, {n}. solis no 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Ierakstiet paroli tīklam {network} zemāk esošajā lodziņā. Tā ir tā pati "
+"parole, ko šim tīklam izmanto jūsu tālrunis vai citi datori. Tā bieži ir "
+"uzdrukāta uz uzlīmes uz jūsu Wi-Fi rūtera."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Izmantojiet skārienpaliktni, nevis peli. Atlikušās sekundes: {seconds}. "
+"Nospiediet Esc, lai izlaistu skārienpaliktņa testu."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi un Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi lejupielādē nelielu testa failu no fedoraproject.org. Bluetooth meklē "
+"tuvumā esošas ierīces, bet nesavienojas ne ar vienu."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Wi-Fi parole tīklam {network}"
+
+msgid "Works after waking up."
+msgstr "Pēc pamošanās darbojas."
+
+msgid "Works."
+msgstr "Darbojas."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Jūs izlaidāt Wi-Fi, tāpēc Wi-Fi netiks pārbaudīts."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Live USB tests jautā, ko pārbaudīt, un pārbauda skārienpaliktni"

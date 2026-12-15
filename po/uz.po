@@ -3946,14 +3946,6 @@ msgstr "Menga koʻrsatish: {target}"
 msgid "Show the file"
 msgstr "Faylni koʻrsatish"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signal {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signal {percent}%, parol kerak"
-
 msgid "Skip"
 msgstr "Oʻtkazib yuborish"
 
@@ -9600,9 +9592,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Ovoz va uyqu sinovi"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Hozir 5 soniya gapiring. Keyin u qayta ijro etiladi."
-
 msgid "Speakers and mic"
 msgstr "Karnaylar va mikrofon"
 
@@ -9778,22 +9767,8 @@ msgstr ""
 "Kabel orqali ulangan. Wi-Fi tarmoqlari topilmadi, shuning uchun Wi-Fi "
 "sinalmaydi."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Kabel orqali ulangan. Wi-Fi ham sinalishi uchun pastdagi tarmoqlardan birini"
-" bosing."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} tarmogʻiga ulangan. Wi-Fi sinaladi."
-
 msgid "Could not connect to {network}."
 msgstr "{network} tarmogʻiga ulanib boʻlmadi."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"{network} tarmogʻiga ulanib boʻlmadi. Parolni tekshiring, soʻng tarmoqni "
-"yana bosing."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9820,11 +9795,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Ulanmagan va Wi-Fi tarmoqlari topilmadi, shuning uchun Wi-Fi sinalmaydi."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Ulanmagan. Wi-Fi ham sinalishi uchun pastdagi Wi-Fi tarmogʻingizni bosing."
 
 msgid "Other"
 msgstr "Boshqa"
@@ -9865,17 +9835,8 @@ msgstr "Ishga tushirish"
 msgid "Starting the test."
 msgstr "Sinov boshlanmoqda."
 
-msgid "Step 1: Wi-Fi"
-msgstr "1-qadam: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "2-qadam: Nima boʻladi"
-
 msgid "Test finished. The results are below."
 msgstr "Sinov tugadi. Natijalar pastda."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Kamera, Wi-Fi va Bluetooth sinalmoqda."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofon yozib ololmadi."
@@ -9883,33 +9844,10 @@ msgstr "Mikrofon yozib ololmadi."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Bu kompyuter {network} tarmogʻiga ulangan. “Keyingisi”ni bosing."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Bu taxminan 1 daqiqa oladi. Mikrofon tinglab turganda ovoz bir marta ijro "
-"etiladi."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Bu taxminan {minutes} daqiqa oladi. Mikrofon tinglab turganda ovoz {tones} "
-"marta yoki undan koʻp ijro etiladi. Ekran taxminan 20 soniyaga {sleeps} "
-"marta oʻchadi va oʻzi qayta yonadi. Sinov paytida qopqoqni yopmang va hech "
-"qanday tugmani bosmang. Ekran 30 soniyadan koʻproq qora boʻlib qolsa, bu "
-"kompyuter oʻzi toʻgʻri uygʻonmaydi: uygʻotish uchun quvvat tugmasini bosing."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Yaqin atrofdagi Bluetooth qurilmasini yoqing, soʻng “Sinovni boshlash”ni "
 "bosing."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "{network} uchun parolni kiriting, soʻng “Ulash”ni bosing."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: {network} tarmogʻiga ulangan."
@@ -9917,3 +9855,198 @@ msgstr "Wi-Fi: {network} tarmogʻiga ulangan."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Jonli USB sinovdan oldin soʻraydi, Wi-Fi dan boshlab"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Ovoz bir necha marta chalinadi. Mikrofon uni eshitish uchun har safar bir "
+"necha soniya yozib oladi. Yozuvlar darhol oʻchiriladi va hech qachon "
+"saqlanmaydi yoki yuborilmaydi."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Oxirida sizdan sensorli panelda bosish, oʻng tugmani bosish va aylantirish "
+"soʻraladi, birma-bir."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Wi-Fi tarmogʻingiz nomini bosing."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Baribir Wi-Fi ga ulanish"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr ""
+"Wi-Fi ga ulaning yoki avval Wi-Fi ni oʻtkazib yuborish tugmasini bosing."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Kabel orqali ulangan. Wi-Fi ham sinalishi uchun Wi-Fi tarmogʻingiz nomini "
+"bosing."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Ulanish sinovga kichik sinov faylini yuklab olib, Wi-Fi ishlashini "
+"tekshirish imkonini beradi. Keyin EvenKeelOS ni oʻrnatsangiz, bu kompyuter "
+"shu tarmoqqa ulangan holda qoladi. Oʻtkazib yuborsangiz, Wi-Fi sinalmaydi, "
+"testning qolgan qismi esa baribir bajariladi."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"{network} ga ulanib boʻlmadi. Parol notoʻgʻri boʻlishi mumkin. Qayta urinish"
+" uchun tarmoqni bosing."
+
+msgid "Didn't work after waking up."
+msgstr "Uygʻonishdan keyin ishlamadi."
+
+msgid "Didn't work."
+msgstr "Ishlamadi."
+
+msgid "Left click"
+msgstr "Chap bosish"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Parol kerak. Signal {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Parol kerak emas. Signal {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Sinalmadi: Wi-Fi ga ulanishni oʻtkazib yubordingiz."
+
+msgid "Not tested: you skipped it."
+msgstr "Sinalmadi: uni oʻtkazib yubordingiz."
+
+msgid "Not tested: you switched it off."
+msgstr "Sinalmadi: uni oʻchirib qoʻydingiz."
+
+msgid "Right click"
+msgstr "Oʻng bosish"
+
+msgid "Scrolling"
+msgstr "Aylantirish"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi ni oʻtkazib yuborish"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Sensorli panelda ikki barmoqni yuqoriga yoki pastga suring."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Hozir gapiring. U 5 soniya yozadi, bir marta qayta ijro etadi, keyin "
+"oʻchiradi."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "1-qadam: Wi-Fi ga ulaning (buni oʻtkazib yuborsa boʻladi)"
+
+msgid "Step 2: Choose what to test"
+msgstr "2-qadam: Nimani sinashni tanlang"
+
+msgid "Switch on at least one part to test."
+msgstr "Sinash uchun kamida bitta qismni yoqing."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Sensorli panelga bir barmoq bilan bir marta teging yoki u bosilguncha "
+"bosing."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Sensorli panelga ikki barmoq bilan bir vaqtda teging yoki ikki barmoq bilan "
+"bosing."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wi-Fi va Bluetooth sinalmoqda."
+
+msgid "Testing the camera."
+msgstr "Kamera sinalmoqda."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera bir nechta surat olib, ularning qora emasligini tekshiradi. Uning "
+"chirogʻi yonishi mumkin. Suratlar darhol oʻchiriladi va hech qachon "
+"koʻrsatilmaydi, saqlanmaydi yoki yuborilmaydi."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekran taxminan 20 soniyaga 10 marta oʻchadi va oʻzi qayta yonadi. Qopqoqni "
+"yopmang va hech qanday tugmani bosmang. Ekran 30 soniyadan uzoq qora qolsa, "
+"quvvat tugmasini bosing: bu kompyuter oʻzi toʻgʻri uygʻonmaydi."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekran taxminan 20 soniyaga 3 marta oʻchadi va oʻzi qayta yonadi. Qopqoqni "
+"yopmang va hech qanday tugmani bosmang. Ekran 30 soniyadan uzoq qora qolsa, "
+"quvvat tugmasini bosing: bu kompyuter oʻzi toʻgʻri uygʻonmaydi."
+
+msgid "This takes about {minutes} min."
+msgstr "Bu taxminan {minutes} daq. oladi."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Sensorli panel, 3 tadan {n}-qadam: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Quyidagi katakka {network} uchun parolni kiriting. Bu telefoningiz yoki "
+"boshqa kompyuterlaringiz shu tarmoq uchun ishlatadigan parolning oʻzi. U "
+"koʻpincha Wi-Fi routeringizdagi yorliqda bosilgan boʻladi."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Sichqoncha emas, sensorli paneldan foydalaning. Qolgan soniyalar: {seconds}."
+" Sensorli panel sinovini oʻtkazib yuborish uchun Esc ni bosing."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi va Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi fedoraproject.org dan kichik sinov faylini yuklab oladi. Bluetooth "
+"yaqin atrofdagi qurilmalarni qidiradi, lekin hech biriga ulanmaydi."
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} uchun Wi-Fi paroli"
+
+msgid "Works after waking up."
+msgstr "Uygʻonishdan keyin ishlaydi."
+
+msgid "Works."
+msgstr "Ishlaydi."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Wi-Fi ni oʻtkazib yubordingiz, shuning uchun Wi-Fi sinalmaydi."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Jonli USB nimani sinashni soʻraydi va sensorli panelni tekshiradi"

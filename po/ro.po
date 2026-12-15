@@ -3926,14 +3926,6 @@ msgstr "Arată-mi: {target}"
 msgid "Show the file"
 msgstr "Afișează fișierul"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Semnal {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Semnal {percent}%, este necesară parola"
-
 msgid "Skip"
 msgstr "Omite"
 
@@ -9548,9 +9540,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Test de sunet și repaus"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Vorbește acum 5 secunde. Apoi se redă."
-
 msgid "Speakers and mic"
 msgstr "Difuzoare și microfon"
 
@@ -9728,21 +9717,8 @@ msgstr ""
 "Conectat prin cablu. Nu s-au găsit rețele Wi-Fi, așa că Wi-Fi nu va fi "
 "testat."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Conectat prin cablu. Ca să testezi și Wi-Fi, dă clic pe o rețea de mai jos."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Conectat la {network}. Wi-Fi va fi testat."
-
 msgid "Could not connect to {network}."
 msgstr "Nu s-a putut conecta la {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Nu s-a putut conecta la {network}. Verifică parola, apoi dă clic pe ea din "
-"nou."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9768,12 +9744,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Neconectat și nu s-au găsit rețele Wi-Fi, așa că Wi-Fi nu va fi testat."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Neconectat. Dă clic pe rețeaua ta Wi-Fi de mai jos, ca să poată fi testat și"
-" Wi-Fi."
 
 msgid "Other"
 msgstr "Altele"
@@ -9816,17 +9786,8 @@ msgstr "Pornire"
 msgid "Starting the test."
 msgstr "Se pornește testul."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Pasul 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Pasul 2: Ce se întâmplă"
-
 msgid "Test finished. The results are below."
 msgstr "Testul s-a terminat. Rezultatele sunt mai jos."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Se testează camera, Wi-Fi și Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Microfonul nu a putut înregistra."
@@ -9834,34 +9795,10 @@ msgstr "Microfonul nu a putut înregistra."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Acest calculator este conectat la {network}. Dă clic pe Înainte."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Durează aproximativ 1 min. Un ton se redă o dată, cât timp microfonul "
-"ascultă."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Durează aproximativ {minutes} min. Un ton se redă de cel puțin {tones} ori, "
-"cât timp microfonul ascultă. Ecranul se oprește de {sleeps} ori pentru "
-"aproximativ 20 de secunde și se pornește singur la loc. Nu închide capacul "
-"și nu apăsa nicio tastă în timpul testului. Dacă ecranul rămâne negru mai "
-"mult de 30 de secunde, acest calculator nu se trezește corect singur: apasă "
-"butonul de pornire ca să-l trezești."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Pornește un dispozitiv Bluetooth din apropiere, apoi dă clic pe Rulează "
 "testul."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Introdu parola pentru {network}, apoi dă clic pe Conectează."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: conectat la {network}."
@@ -9869,3 +9806,194 @@ msgstr "Wi-Fi: conectat la {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "USB-ul live întreabă înainte de testul său, începând cu Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Se redă un sunet de mai multe ori. Microfonul înregistrează câteva secunde "
+"de fiecare dată ca să îl audă. Înregistrările sunt șterse imediat și nu sunt"
+" salvate sau trimise niciodată."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"La final, ți se cere să atingi, să dai clic dreapta și să derulezi pe "
+"touchpad, pe rând."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Dă clic pe numele rețelei tale Wi-Fi."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Conectează-te totuși la Wi-Fi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Conectează-te la Wi-Fi sau dă mai întâi clic pe „Omite Wi-Fi”."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Conectat prin cablu. Ca să testezi și Wi-Fi, dă clic pe numele rețelei tale "
+"Wi-Fi."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Prin conectare, testul poate verifica dacă Wi-Fi funcționează descărcând un "
+"fișier de test mic. Dacă instalezi apoi EvenKeelOS, acest calculator rămâne "
+"conectat la această rețea. Dacă omiți acest pas, Wi-Fi nu este testat, iar "
+"restul testului rulează în continuare."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Nu s-a putut realiza conexiunea la {network}. Parola poate fi greșită. Dă "
+"clic pe rețea ca să încerci din nou."
+
+msgid "Didn't work after waking up."
+msgstr "Nu a funcționat după trezire."
+
+msgid "Didn't work."
+msgstr "Nu a funcționat."
+
+msgid "Left click"
+msgstr "Clic stânga"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Necesită parolă. Semnal {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Nu necesită parolă. Semnal {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Nu a fost testat: ai omis conectarea la Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Nu a fost testat: ai omis acest pas."
+
+msgid "Not tested: you switched it off."
+msgstr "Nu a fost testat: l-ai dezactivat."
+
+msgid "Right click"
+msgstr "Clic dreapta"
+
+msgid "Scrolling"
+msgstr "Derulare"
+
+msgid "Skip Wi-Fi"
+msgstr "Omite Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Glisează două degete în sus sau în jos pe touchpad."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Vorbește acum. Se înregistrează 5 secunde, se redau o dată, apoi se șterg."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Pasul 1: Conectează-te la Wi-Fi (poți omite acest pas)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Pasul 2: Alege ce se testează"
+
+msgid "Switch on at least one part to test."
+msgstr "Activează cel puțin o parte de testat."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr "Atinge o dată touchpadul cu un deget sau apasă-l până face clic."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "Atinge touchpadul cu două degete deodată sau apasă-l cu două degete."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Se testează Wi-Fi și Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Se testează camera."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Camera face câteva poze ca să verifice că nu sunt negre. Lumina ei se poate "
+"aprinde. Pozele sunt șterse imediat și nu sunt afișate, salvate sau trimise "
+"niciodată."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ecranul se stinge 10 ori timp de aproximativ 20 de secunde și se aprinde "
+"singur la loc. Nu închide capacul și nu apăsa nicio tastă. Dacă ecranul "
+"rămâne negru mai mult de 30 de secunde, apasă butonul de pornire: acest "
+"calculator nu se trezește corect singur."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ecranul se stinge 3 ori timp de aproximativ 20 de secunde și se aprinde "
+"singur la loc. Nu închide capacul și nu apăsa nicio tastă. Dacă ecranul "
+"rămâne negru mai mult de 30 de secunde, apasă butonul de pornire: acest "
+"calculator nu se trezește corect singur."
+
+msgid "This takes about {minutes} min."
+msgstr "Durează aproximativ {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Touchpad, pasul {n} din 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Introdu parola pentru {network} în caseta de mai jos. Este aceeași parolă pe"
+" care o folosesc telefonul tău sau alte calculatoare pentru această rețea. "
+"Adesea este tipărită pe un autocolant de pe routerul tău Wi-Fi."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Folosește touchpadul, nu un mouse. Secunde rămase: {seconds}. Apasă Esc ca "
+"să omiți testul touchpadului."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi și Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi descarcă un fișier de test mic de pe fedoraproject.org. Bluetooth "
+"caută dispozitive din apropiere, dar nu se conectează la niciunul."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Parolă Wi-Fi pentru {network}"
+
+msgid "Works after waking up."
+msgstr "Funcționează după trezire."
+
+msgid "Works."
+msgstr "Funcționează."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Ai omis Wi-Fi, așa că Wi-Fi nu va fi testat."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Testul USB-ului live întreabă ce se testează și verifică touchpadul"

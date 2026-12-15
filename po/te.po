@@ -3949,14 +3949,6 @@ msgstr "నాకు చూపించండి: {target}"
 msgid "Show the file"
 msgstr "ఫైల్‌ను చూపించండి"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "సిగ్నల్ {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "సిగ్నల్ {percent}%, పాస్‌వర్డ్ అవసరం"
-
 msgid "Skip"
 msgstr "దాటవేయండి"
 
@@ -9562,9 +9554,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "శబ్దం మరియు స్లీప్ పరీక్ష"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "ఇప్పుడు 5 సెకన్లు మాట్లాడండి. తర్వాత అది ప్లే అవుతుంది."
-
 msgid "Speakers and mic"
 msgstr "స్పీకర్లు మరియు మైక్"
 
@@ -9741,22 +9730,8 @@ msgstr ""
 "కేబుల్ ద్వారా కనెక్ట్ అయింది. Wi-Fi నెట్‌వర్క్‌లు ఏవీ కనబడలేదు, కాబట్టి Wi-"
 "Fi పరీక్షించబడదు."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"కేబుల్ ద్వారా కనెక్ట్ అయింది. Wi-Fiని కూడా పరీక్షించడానికి, కింద ఉన్న ఒక "
-"నెట్‌వర్క్‌పై క్లిక్ చేయండి."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} కు కనెక్ట్ అయింది. Wi-Fi పరీక్షించబడుతుంది."
-
 msgid "Could not connect to {network}."
 msgstr "{network} కు కనెక్ట్ కాలేకపోయింది."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"{network} కు కనెక్ట్ కాలేకపోయింది. పాస్‌వర్డ్‌ను తనిఖీ చేసి, ఆపై దానిపై "
-"మళ్లీ క్లిక్ చేయండి."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9784,12 +9759,6 @@ msgid ""
 msgstr ""
 "కనెక్ట్ కాలేదు, మరియు Wi-Fi నెట్‌వర్క్‌లు ఏవీ కనబడలేదు, కాబట్టి Wi-Fi "
 "పరీక్షించబడదు."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"కనెక్ట్ కాలేదు. Wi-Fiని కూడా పరీక్షించగలిగేలా కింద మీ Wi-Fi నెట్‌వర్క్‌పై "
-"క్లిక్ చేయండి."
 
 msgid "Other"
 msgstr "ఇతరం"
@@ -9830,17 +9799,8 @@ msgstr "ప్రారంభం"
 msgid "Starting the test."
 msgstr "పరీక్ష ప్రారంభమవుతోంది."
 
-msgid "Step 1: Wi-Fi"
-msgstr "దశ 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "దశ 2: ఏమి జరుగుతుంది"
-
 msgid "Test finished. The results are below."
 msgstr "పరీక్ష ముగిసింది. ఫలితాలు కింద ఉన్నాయి."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "కెమెరా, Wi-Fi, Bluetooth పరీక్షిస్తోంది."
 
 msgid "The microphone couldn't record."
 msgstr "మైక్ రికార్డ్ చేయలేకపోయింది."
@@ -9848,35 +9808,10 @@ msgstr "మైక్ రికార్డ్ చేయలేకపోయిం�
 msgid "This computer is connected to {network}. Click Next."
 msgstr "ఈ కంప్యూటర్ {network} కు కనెక్ట్ అయి ఉంది. “తదుపరి” పై క్లిక్ చేయండి."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"దీనికి సుమారు 1 నిమిషం పడుతుంది. మైక్ వింటుండగా టోన్ ఒకసారి ప్లే అవుతుంది."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"దీనికి సుమారు {minutes} నిమిషాలు పడుతుంది. మైక్ వింటుండగా టోన్ {tones} లేదా "
-"అంతకంటే ఎక్కువ సార్లు ప్లే అవుతుంది. స్క్రీన్ సుమారు 20 సెకన్ల పాటు {sleeps}"
-" సార్లు ఆఫ్ అయ్యి, దానంతట అదే మళ్లీ ఆన్ అవుతుంది. పరీక్ష సమయంలో మూత "
-"మూసివేయకండి, ఏ కీ నొక్కకండి. స్క్రీన్ 30 సెకన్ల కంటే ఎక్కువ సేపు నల్లగా "
-"ఉంటే, ఈ కంప్యూటర్ దానంతట అదే సరిగ్గా మేల్కొనదు: దాన్ని మేల్కొల్పడానికి పవర్ "
-"బటన్ నొక్కండి."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "దగ్గరలో ఉన్న Bluetooth పరికరాన్ని ఆన్ చేయండి, ఆపై “పరీక్షను నడపండి” పై "
 "క్లిక్ చేయండి."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr ""
-"{network} కోసం పాస్‌వర్డ్‌ను టైప్ చేసి, ఆపై “కనెక్ట్ చేయండి” పై క్లిక్ "
-"చేయండి."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: {network} కు కనెక్ట్ అయింది."
@@ -9884,3 +9819,198 @@ msgstr "Wi-Fi: {network} కు కనెక్ట్ అయింది."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "లైవ్ USB తన పరీక్షకు ముందు అడుగుతుంది, ముందుగా Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"ఒక టోన్ కొన్నిసార్లు ప్లే అవుతుంది. దాన్ని వినడానికి మైక్ ప్రతిసారీ కొన్ని "
+"సెకన్లు రికార్డ్ చేస్తుంది. రికార్డింగ్‌లు వెంటనే తొలగించబడతాయి, ఎప్పుడూ "
+"సేవ్ చేయబడవు లేదా పంపబడవు."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"చివర్లో, టచ్‌ప్యాడ్‌పై ఒక్కొక్కటిగా ట్యాప్ చేయమని, రైట్-క్లిక్ చేయమని, "
+"స్క్రోల్ చేయమని మిమ్మల్ని అడుగుతారు."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "మీ Wi-Fi నెట్‌వర్క్ పేరుపై క్లిక్ చేయండి."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "అయినా Wi-Fiకి కనెక్ట్ చేయండి"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Wi-Fiకి కనెక్ట్ చేయండి లేదా ముందుగా “Wi-Fi దాటవేయండి” క్లిక్ చేయండి."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"కేబుల్ ద్వారా కనెక్ట్ అయింది. Wi-Fiని కూడా పరీక్షించడానికి, మీ Wi-Fi "
+"నెట్‌వర్క్ పేరుపై క్లిక్ చేయండి."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"కనెక్ట్ చేయడం వల్ల, ఒక చిన్న పరీక్ష ఫైల్‌ను డౌన్‌లోడ్ చేసి Wi-Fi పని "
+"చేస్తుందో లేదో పరీక్ష తనిఖీ చేయగలదు. తర్వాత మీరు EvenKeelOS ఇన్‌స్టాల్ "
+"చేస్తే, ఈ కంప్యూటర్ ఈ నెట్‌వర్క్‌కు కనెక్ట్ అయి ఉంటుంది. మీరు దీన్ని "
+"దాటవేస్తే, Wi-Fi పరీక్షించబడదు, పరీక్షలోని మిగతా భాగం ఇంకా నడుస్తుంది."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"{network} కి కనెక్ట్ కాలేదు. పాస్‌వర్డ్ తప్పు కావచ్చు. మళ్లీ "
+"ప్రయత్నించడానికి నెట్‌వర్క్‌పై క్లిక్ చేయండి."
+
+msgid "Didn't work after waking up."
+msgstr "మేల్కొన్న తర్వాత పని చేయలేదు."
+
+msgid "Didn't work."
+msgstr "పని చేయలేదు."
+
+msgid "Left click"
+msgstr "ఎడమ క్లిక్"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "పాస్‌వర్డ్ అవసరం. సిగ్నల్ {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "పాస్‌వర్డ్ అవసరం లేదు. సిగ్నల్ {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "పరీక్షించలేదు: మీరు Wi-Fiకి కనెక్ట్ కావడాన్ని దాటవేశారు."
+
+msgid "Not tested: you skipped it."
+msgstr "పరీక్షించలేదు: మీరు దాన్ని దాటవేశారు."
+
+msgid "Not tested: you switched it off."
+msgstr "పరీక్షించలేదు: మీరు దాన్ని ఆఫ్ చేశారు."
+
+msgid "Right click"
+msgstr "కుడి క్లిక్"
+
+msgid "Scrolling"
+msgstr "స్క్రోలింగ్"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi దాటవేయండి"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "టచ్‌ప్యాడ్‌పై రెండు వేళ్లను పైకి లేదా కిందికి జరపండి."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"ఇప్పుడు మాట్లాడండి. ఇది 5 సెకన్లు రికార్డ్ చేసి, ఒకసారి ప్లే చేసి, ఆ తర్వాత "
+"తొలగిస్తుంది."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "దశ 1: Wi-Fiకి కనెక్ట్ చేయండి (దీన్ని దాటవేయవచ్చు)"
+
+msgid "Step 2: Choose what to test"
+msgstr "దశ 2: ఏమి పరీక్షించాలో ఎంచుకోండి"
+
+msgid "Switch on at least one part to test."
+msgstr "పరీక్షించడానికి కనీసం ఒక భాగాన్ని ఆన్ చేయండి."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"టచ్‌ప్యాడ్‌ను ఒక వేలితో ఒకసారి ట్యాప్ చేయండి, లేదా క్లిక్ అయ్యే వరకు "
+"నొక్కండి."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"టచ్‌ప్యాడ్‌ను రెండు వేళ్లతో ఒకేసారి ట్యాప్ చేయండి, లేదా రెండు వేళ్లతో "
+"నొక్కండి."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wi-Fi, Bluetooth పరీక్షిస్తోంది."
+
+msgid "Testing the camera."
+msgstr "కెమెరా పరీక్షిస్తోంది."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"కెమెరా కొన్ని చిత్రాలు తీసి అవి నల్లగా లేవని తనిఖీ చేస్తుంది. దాని లైట్ ఆన్ "
+"కావచ్చు. చిత్రాలు వెంటనే తొలగించబడతాయి, ఎప్పుడూ చూపబడవు, సేవ్ చేయబడవు లేదా "
+"పంపబడవు."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"స్క్రీన్ సుమారు 20 సెకన్ల పాటు 10 సార్లు ఆఫ్ అయి, దానంతట అదే మళ్లీ ఆన్ "
+"అవుతుంది. మూత మూయకండి, ఏ కీలూ నొక్కకండి. స్క్రీన్ 30 సెకన్ల కంటే ఎక్కువసేపు "
+"నల్లగా ఉంటే, పవర్ బటన్ నొక్కండి: ఈ కంప్యూటర్ దానంతట అదే సరిగ్గా మేల్కొనదు."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"స్క్రీన్ సుమారు 20 సెకన్ల పాటు 3 సార్లు ఆఫ్ అయి, దానంతట అదే మళ్లీ ఆన్ "
+"అవుతుంది. మూత మూయకండి, ఏ కీలూ నొక్కకండి. స్క్రీన్ 30 సెకన్ల కంటే ఎక్కువసేపు "
+"నల్లగా ఉంటే, పవర్ బటన్ నొక్కండి: ఈ కంప్యూటర్ దానంతట అదే సరిగ్గా మేల్కొనదు."
+
+msgid "This takes about {minutes} min."
+msgstr "దీనికి సుమారు {minutes} నిమి. పడుతుంది."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "టచ్‌ప్యాడ్, 3లో దశ {n}: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"క్రింద ఉన్న బాక్స్‌లో {network} పాస్‌వర్డ్ టైప్ చేయండి. మీ ఫోన్ లేదా ఇతర "
+"కంప్యూటర్‌లు ఈ నెట్‌వర్క్ కోసం ఉపయోగించే పాస్‌వర్డ్ ఇదే. ఇది తరచుగా మీ Wi-Fi"
+" రూటర్‌పై స్టిక్కర్‌పై ముద్రించి ఉంటుంది."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"మౌస్ కాదు, టచ్‌ప్యాడ్ ఉపయోగించండి. మిగిలిన సెకన్లు: {seconds}. టచ్‌ప్యాడ్ "
+"పరీక్షను దాటవేయడానికి Esc నొక్కండి."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi మరియు Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi, fedoraproject.org నుండి ఒక చిన్న పరీక్ష ఫైల్‌ను డౌన్‌లోడ్ చేస్తుంది. "
+"Bluetooth దగ్గరలోని పరికరాలను వెతుకుతుంది కానీ దేనికీ కనెక్ట్ కాదు."
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} కోసం Wi-Fi పాస్‌వర్డ్"
+
+msgid "Works after waking up."
+msgstr "మేల్కొన్న తర్వాత పని చేస్తుంది."
+
+msgid "Works."
+msgstr "పని చేస్తుంది."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "మీరు Wi-Fiని దాటవేశారు, కాబట్టి Wi-Fi పరీక్షించబడదు."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"లైవ్ USB పరీక్ష ఏమి పరీక్షించాలో అడుగుతుంది, టచ్‌ప్యాడ్‌ను తనిఖీ చేస్తుంది"
