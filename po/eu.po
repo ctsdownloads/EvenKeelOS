@@ -3940,14 +3940,6 @@ msgstr "Erakutsi iezadazu: {target}"
 msgid "Show the file"
 msgstr "Erakutsi fitxategia"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Seinalea: {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Seinalea: {percent}%, pasahitza behar da"
-
 msgid "Skip"
 msgstr "Saltatu"
 
@@ -9585,9 +9577,6 @@ msgstr "Zerbaitek esnatzen du, beraz baliteke poltsan lotan ez geratzea."
 msgid "Sound and sleep test"
 msgstr "Soinu- eta lo-proba"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Hitz egin orain 5 segundoz. Gero berriro entzungo duzu."
-
 msgid "Speakers and mic"
 msgstr "Bozgorailuak eta mikrofonoa"
 
@@ -9767,21 +9756,8 @@ msgid ""
 msgstr ""
 "Kablez konektatuta. Ez da wifi-sarerik aurkitu, beraz wifia ez da probatuko."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Kablez konektatuta. Wifia ere probatzeko, egin klik beheko sare batean."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} sarera konektatuta. Wifia probatuko da."
-
 msgid "Could not connect to {network}."
 msgstr "Ezin izan da {network} sarera konektatu."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Ezin izan da {network} sarera konektatu. Egiaztatu pasahitza, eta gero egin "
-"klik berriro sarean."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9807,12 +9783,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Konektatu gabe, eta ez da wifi-sarerik aurkitu, beraz wifia ez da probatuko."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Konektatu gabe. Egin klik beheko zure wifi-sarean, wifia ere probatu ahal "
-"izateko."
 
 msgid "Other"
 msgstr "Besteak"
@@ -9855,17 +9825,8 @@ msgstr "Abioa"
 msgid "Starting the test."
 msgstr "Proba abiarazten."
 
-msgid "Step 1: Wi-Fi"
-msgstr "1. urratsa: wifia"
-
-msgid "Step 2: What happens"
-msgstr "2. urratsa: Zer gertatzen den"
-
 msgid "Test finished. The results are below."
 msgstr "Proba amaitu da. Emaitzak behean daude."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Kamera, wifia eta Bluetooth probatzen."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofonoak ezin izan du grabatu."
@@ -9875,34 +9836,9 @@ msgstr ""
 "Ordenagailu hau {network} sarera konektatuta dago. Egin klik Hurrengoa "
 "botoian."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Honek minutu bat inguru behar du. Tonu bat behin erreproduzituko da "
-"mikrofonoak entzuten duen bitartean."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Honek {minutes} minutu inguru behar ditu. Tonu bat {tones} aldiz edo "
-"gehiagotan erreproduzituko da mikrofonoak entzuten duen bitartean. Pantaila "
-"{sleeps} aldiz itzaliko da 20 segundo inguruz, eta berez piztuko da berriro."
-" Ez itxi estalkia eta ez sakatu tekla bat ere proban zehar. Pantaila 30 "
-"segundo baino gehiagoz beltz geratzen bada, ordenagailu hau ez da berez "
-"behar bezala esnatzen: sakatu pizteko botoia esnatzeko."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Piztu inguruko Bluetooth gailu bat, eta gero egin klik Egin proba botoian."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr ""
-"Idatzi {network} sarearen pasahitza, eta gero egin klik Konektatu botoian."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wifia: {network} sarera konektatuta."
@@ -9910,3 +9846,199 @@ msgstr "Wifia: {network} sarera konektatuta."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live USBak proba baino lehen galdetzen du, wifiarekin hasita"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Tonu bat hainbat aldiz erreproduzitzen da. Mikrofonoak segundo batzuk "
+"grabatzen ditu aldi bakoitzean, tonua entzuteko. Grabazioak berehala "
+"ezabatzen dira, eta ez dira inoiz gordetzen edo bidaltzen."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Amaieran, ukipen-panelean ukitzeko, eskuineko klik egiteko eta korritzeko "
+"eskatuko zaizu, banan-banan."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Egin klik zure wifi-sarearen izenean."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Konektatu wifira hala ere"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Konektatu wifira edo egin klik Saltatu wifia botoian lehenik."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Kablez konektatuta. Wifia ere probatzeko, egin klik zure wifi-sarearen "
+"izenean."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Konektatuz gero, probak wifiak funtzionatzen duela egiaztatuko du, proba-"
+"fitxategi txiki bat deskargatuz. Gero EvenKeelOS instalatzen baduzu, "
+"ordenagailu hau sare honetara konektatuta geratuko da. Saltatzen baduzu, "
+"wifia ez da probatuko eta probaren gainerakoak martxan jarraituko du."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Ezin izan da {network} sarera konektatu. Agian pasahitza oker dago. Egin "
+"klik sarean berriro saiatzeko."
+
+msgid "Didn't work after waking up."
+msgstr "Ez du funtzionatu esnatu ondoren."
+
+msgid "Didn't work."
+msgstr "Ez du funtzionatu."
+
+msgid "Left click"
+msgstr "Ezkerreko klik"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Pasahitza behar du. Seinalea: {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Ez du pasahitzik behar. Seinalea: {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Probatu gabe: wifira konektatzea saltatu duzu."
+
+msgid "Not tested: you skipped it."
+msgstr "Probatu gabe: saltatu egin duzu."
+
+msgid "Not tested: you switched it off."
+msgstr "Probatu gabe: desaktibatu egin duzu."
+
+msgid "Right click"
+msgstr "Eskuineko klik"
+
+msgid "Scrolling"
+msgstr "Korritzea"
+
+msgid "Skip Wi-Fi"
+msgstr "Saltatu wifia"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Irristatu bi hatz gora edo behera ukipen-panelean."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Hitz egin orain. 5 segundo grabatzen ditu, behin erreproduzitzen ditu eta "
+"gero ezabatu egiten ditu."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "1. urratsa: konektatu wifira (saltatu dezakezu)"
+
+msgid "Step 2: Choose what to test"
+msgstr "2. urratsa: aukeratu zer probatu"
+
+msgid "Switch on at least one part to test."
+msgstr "Aktibatu gutxienez atal bat probatzeko."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Ukitu ukipen-panela behin hatz batekin, edo sakatu behera klik egin arte."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Ukitu ukipen-panela bi hatzekin batera, edo sakatu behera bi hatzekin."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wifia eta Bluetooth probatzen."
+
+msgid "Testing the camera."
+msgstr "Kamera probatzen."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamerak argazki batzuk ateratzen ditu beltzak ez direla egiaztatzeko. "
+"Baliteke bere argia piztea. Argazkiak berehala ezabatzen dira, eta ez dira "
+"inoiz erakusten, gordetzen edo bidaltzen."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Pantaila 10 aldiz itzaliko da 20 segundo inguruz, eta bere kabuz piztuko da "
+"berriro. Ez itxi tapa eta ez sakatu tekla bat ere. Pantaila beltz geratzen "
+"bada 30 segundo baino gehiagoz, sakatu pizteko botoia: ordenagailu honek ez "
+"du ondo esnatzen bere kabuz."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Pantaila 3 aldiz itzaliko da 20 segundo inguruz, eta bere kabuz piztuko da "
+"berriro. Ez itxi tapa eta ez sakatu tekla bat ere. Pantaila beltz geratzen "
+"bada 30 segundo baino gehiagoz, sakatu pizteko botoia: ordenagailu honek ez "
+"du ondo esnatzen bere kabuz."
+
+msgid "This takes about {minutes} min."
+msgstr "Honek {minutes} min inguru behar ditu."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Ukipen-panela, {n}. urratsa (guztira 3): {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Idatzi {network} sarearen pasahitza beheko laukian. Zure telefonoak edo "
+"beste ordenagailuek sare honetarako erabiltzen duten pasahitz bera da. "
+"Askotan zure wifi-routerreko eranskailu batean inprimatuta egoten da."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Erabili ukipen-panela, ez sagua. Geratzen diren segundoak: {seconds}. Sakatu"
+" Esc ukipen-panelaren proba saltatzeko."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wifia eta Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wifiak proba-fitxategi txiki bat deskargatzen du fedoraproject.org gunetik. "
+"Bluetoothak inguruko gailuak bilatzen ditu, baina ez da bat ere konektatzen."
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} sarearen wifi-pasahitza"
+
+msgid "Works after waking up."
+msgstr "Esnatu ondoren funtzionatzen du."
+
+msgid "Works."
+msgstr "Funtzionatzen du."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Wifia saltatu duzu, beraz wifia ez da probatuko."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Live USBaren probak zer probatu galdetzen du eta ukipen-panela egiaztatzen "
+"du"

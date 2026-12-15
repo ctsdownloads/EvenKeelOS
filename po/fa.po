@@ -3843,14 +3843,6 @@ msgstr "نشان دادن: {target}"
 msgid "Show the file"
 msgstr "نمایش پرونده"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "سیگنال {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "سیگنال {percent}%، نیاز به گذرواژه"
-
 msgid "Skip"
 msgstr "پرش"
 
@@ -9327,9 +9319,6 @@ msgstr "چیزی آن را بیدار می‌کند، پس ممکن است در 
 msgid "Sound and sleep test"
 msgstr "آزمون صدا و خواب"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "اکنون ۵ ثانیه صحبت کنید. سپس پخش می‌شود."
-
 msgid "Speakers and mic"
 msgstr "بلندگوها و میکروفون"
 
@@ -9504,21 +9493,8 @@ msgstr ""
 "با کابل متصل است. هیچ شبکهٔ وای‌فایی پیدا نشد، بنابراین وای‌فای آزمون "
 "نمی‌شود."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"با کابل متصل است. برای آزمون وای‌فای هم، روی یکی از شبکه‌های زیر کلیک کنید."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "به {network} متصل شد. وای‌فای آزمون خواهد شد."
-
 msgid "Could not connect to {network}."
 msgstr "اتصال به {network} ممکن نشد."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"اتصال به {network} ممکن نشد. گذرواژه را بررسی کنید، سپس دوباره روی آن کلیک "
-"کنید."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "اتصال به {network} ممکن نشد. برای تلاش دوباره روی آن کلیک کنید."
@@ -9543,11 +9519,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "متصل نیست و هیچ شبکهٔ وای‌فایی پیدا نشد، بنابراین وای‌فای آزمون نمی‌شود."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"متصل نیست. روی شبکهٔ وای‌فای خود در زیر کلیک کنید تا وای‌فای هم آزمون شود."
 
 msgid "Other"
 msgstr "سایر"
@@ -9588,17 +9559,8 @@ msgstr "راه‌اندازی"
 msgid "Starting the test."
 msgstr "در حال شروع آزمون."
 
-msgid "Step 1: Wi-Fi"
-msgstr "مرحلهٔ 1: وای‌فای"
-
-msgid "Step 2: What happens"
-msgstr "مرحلهٔ 2: چه اتفاقی می‌افتد"
-
 msgid "Test finished. The results are below."
 msgstr "آزمون تمام شد. نتایج در زیر است."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "در حال آزمون دوربین، وای‌فای و Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "میکروفون نتوانست ضبط کند."
@@ -9606,33 +9568,9 @@ msgstr "میکروفون نتوانست ضبط کند."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "این رایانه به {network} متصل است. روی «بعدی» کلیک کنید."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"این کار حدود 1 دقیقه طول می‌کشد. در حالی که میکروفون گوش می‌دهد، یک صدا یک "
-"بار پخش می‌شود."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"این کار حدود {minutes} دقیقه طول می‌کشد. در حالی که میکروفون گوش می‌دهد، یک "
-"صدا {tones} بار یا بیشتر پخش می‌شود. صفحه‌نمایش {sleeps} بار حدود 20 ثانیه "
-"خاموش می‌شود و خودبه‌خود دوباره روشن می‌شود. در طول آزمون درِ رایانه را "
-"نبندید و هیچ کلیدی را نزنید. اگر صفحه‌نمایش بیش از 30 ثانیه سیاه بماند، این "
-"رایانه خودبه‌خود درست بیدار نمی‌شود: برای بیدار کردن آن دکمهٔ روشن/خاموش را "
-"بزنید."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "یک دستگاه Bluetooth را در نزدیکی روشن کنید، سپس روی «اجرای آزمون» کلیک کنید."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "گذرواژهٔ {network} را بنویسید، سپس روی «اتصال» کلیک کنید."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "وای‌فای: به {network} متصل شد."
@@ -9640,3 +9578,192 @@ msgstr "وای‌فای: به {network} متصل شد."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "USB زنده پیش از آزمون می‌پرسد و ابتدا وای‌فای را بررسی می‌کند"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"یک صدا چند بار پخش می‌شود. میکروفون هر بار چند ثانیه ضبط می‌کند تا آن را "
+"بشنود. ضبط‌ها بلافاصله پاک می‌شوند و هرگز ذخیره یا ارسال نمی‌شوند."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"در پایان، از شما خواسته می‌شود روی صفحه‌لمسی ضربه بزنید، راست‌کلیک کنید و "
+"پیمایش کنید، یکی پس از دیگری."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "روی نام شبکهٔ وای‌فای خود کلیک کنید."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "اتصال به وای‌فای، به‌هرحال"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "به وای‌فای وصل شوید یا اول روی «گذشتن از وای‌فای» کلیک کنید."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"با کابل متصل است. برای آزمون وای‌فای هم، روی نام شبکهٔ وای‌فای خود کلیک "
+"کنید."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"با اتصال، آزمون می‌تواند با دانلود یک پروندهٔ آزمایشی کوچک بررسی کند که "
+"وای‌فای کار می‌کند. اگر بعد از آن EvenKeelOS را نصب کنید، این رایانه به این "
+"شبکه متصل می‌ماند. اگر از آن بگذرید، وای‌فای آزمون نمی‌شود و بقیهٔ آزمون باز"
+" هم اجرا می‌شود."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"اتصال به {network} ممکن نشد. شاید گذرواژه اشتباه باشد. برای تلاش دوباره روی "
+"شبکه کلیک کنید."
+
+msgid "Didn't work after waking up."
+msgstr "پس از بیدارشدن کار نکرد."
+
+msgid "Didn't work."
+msgstr "کار نکرد."
+
+msgid "Left click"
+msgstr "کلیک چپ"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "گذرواژه لازم است. سیگنال {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "گذرواژه لازم نیست. سیگنال {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "آزمون نشد: از اتصال به وای‌فای گذشتید."
+
+msgid "Not tested: you skipped it."
+msgstr "آزمون نشد: از آن گذشتید."
+
+msgid "Not tested: you switched it off."
+msgstr "آزمون نشد: آن را خاموش کردید."
+
+msgid "Right click"
+msgstr "کلیک راست"
+
+msgid "Scrolling"
+msgstr "پیمایش"
+
+msgid "Skip Wi-Fi"
+msgstr "گذشتن از وای‌فای"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "دو انگشت را روی صفحه‌لمسی به بالا یا پایین بکشید."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"اکنون صحبت کنید. 5 ثانیه ضبط می‌کند، یک بار پخش می‌کند و سپس پاک می‌کند."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "مرحلهٔ 1: اتصال به وای‌فای (می‌توانید از آن بگذرید)"
+
+msgid "Step 2: Choose what to test"
+msgstr "مرحلهٔ 2: انتخاب آنچه آزمون شود"
+
+msgid "Switch on at least one part to test."
+msgstr "دست‌کم یک بخش را برای آزمون روشن کنید."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"یک بار با یک انگشت به صفحه‌لمسی ضربه بزنید، یا آن را فشار دهید تا کلیک کند."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"با دو انگشت هم‌زمان به صفحه‌لمسی ضربه بزنید، یا آن را با دو انگشت فشار دهید."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "در حال آزمون وای‌فای و Bluetooth."
+
+msgid "Testing the camera."
+msgstr "در حال آزمون دوربین."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"دوربین چند عکس می‌گیرد تا بررسی کند سیاه نباشند. ممکن است چراغ آن روشن شود. "
+"عکس‌ها بلافاصله پاک می‌شوند و هرگز نمایش داده، ذخیره یا ارسال نمی‌شوند."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"صفحه 10 بار برای حدود 20 ثانیه خاموش می‌شود و خودش دوباره روشن می‌شود. درپوش"
+" را نبندید و کلیدی نزنید. اگر صفحه بیش از 30 ثانیه سیاه ماند، دکمهٔ "
+"روشن/خاموش را بزنید: این رایانه خودش درست بیدار نمی‌شود."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"صفحه 3 بار برای حدود 20 ثانیه خاموش می‌شود و خودش دوباره روشن می‌شود. درپوش "
+"را نبندید و کلیدی نزنید. اگر صفحه بیش از 30 ثانیه سیاه ماند، دکمهٔ "
+"روشن/خاموش را بزنید: این رایانه خودش درست بیدار نمی‌شود."
+
+msgid "This takes about {minutes} min."
+msgstr "این کار حدود {minutes} دقیقه طول می‌کشد."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "صفحه‌لمسی، مرحلهٔ {n} از 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"گذرواژهٔ {network} را در کادر زیر بنویسید. این همان گذرواژه‌ای است که تلفن "
+"یا رایانه‌های دیگر شما برای این شبکه به کار می‌برند. اغلب روی برچسبی روی "
+"مودم یا روتر وای‌فای شما چاپ شده است."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"از صفحه‌لمسی استفاده کنید، نه ماوس. ثانیه‌های باقی‌مانده: {seconds}. برای رد"
+" کردن آزمون صفحه‌لمسی، Esc را بزنید."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "وای‌فای و Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"وای‌فای یک پروندهٔ آزمایشی کوچک را از fedoraproject.org دانلود می‌کند. "
+"Bluetooth دستگاه‌های نزدیک را جست‌وجو می‌کند اما به هیچ‌کدام وصل نمی‌شود."
+
+msgid "Wi-Fi password for {network}"
+msgstr "گذرواژهٔ وای‌فای برای {network}"
+
+msgid "Works after waking up."
+msgstr "پس از بیدارشدن کار می‌کند."
+
+msgid "Works."
+msgstr "کار می‌کند."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "از وای‌فای گذشتید، پس وای‌فای آزمون نمی‌شود."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "آزمون USB زنده می‌پرسد چه چیزی آزمون شود و صفحه‌لمسی را بررسی می‌کند"

@@ -4,6 +4,7 @@ import os
 import re
 import tempfile
 import time
+import types
 from pathlib import Path
 
 from i18n import N_
@@ -23,6 +24,12 @@ TRIES = 3                       # Wi-Fi download tries, a few seconds apart (jus
 RETRY = 15                      # seconds before testing again a part that seemed to stop after a wake-up
 COLOUR = re.compile(r"\x1b\[[0-9;]*m")       # bluetoothctl colours its lines even when not in a terminal
 SOFT = {"Bluetooth search"}     # nearby devices come and go, so a search that finds none after a wake-up is a warning
+SOUND, CAMERA, RADIOS, SLEEP = "sound", "camera", "radios", "sleep"       # the parts the person can switch off
+EVERYTHING = {SOUND, CAMERA, RADIOS, SLEEP}
+# The result lines a part switched off would have had.
+WIFI_DOWNLOAD, BLUETOOTH_SEARCH = N_("Wi-Fi download"), N_("Bluetooth search")
+SWITCHED_OFF = {SOUND: [N_("Speakers and mic")], CAMERA: [N_("Camera picture")],
+                RADIOS: [WIFI_DOWNLOAD, BLUETOOTH_SEARCH], SLEEP: [N_("Sleep")]}
 
 
 def camera_frame(devices):
@@ -56,10 +63,15 @@ def picture_brightness(node):
     return sum(pixels) / len(pixels) if pixels else None
 
 
+def wifi_radios():
+    """The Wi-Fi devices' names, such as wlan0."""
+    return [os.path.basename(n) for n in sorted(glob.glob(f"{fitcheck.SYS}/class/net/*"))
+            if os.path.isdir(f"{n}/wireless")]
+
+
 def wifi_download():
     """A small download over Wi-Fi; None when there's no Wi-Fi."""
-    radios = [os.path.basename(n) for n in sorted(glob.glob(f"{fitcheck.SYS}/class/net/*"))
-              if os.path.isdir(f"{n}/wireless")]
+    radios = wifi_radios()
     if not radios:
         return None
     part = fitcheck.words(N_("Wi-Fi download"))
@@ -101,15 +113,40 @@ def remembered():
     return set(re.findall(r"^Device ([0-9A-F:]{17})", COLOUR.sub("", r.stdout) if r else "", re.M))
 
 
-def working(devices, log, laptop, progress, when):
-    """Each part that must really work: speakers and mic, camera, Wi-Fi, Bluetooth, touchpad; when starts each step."""
+def working(plan, log, when):
+    """Each chosen part that must really work: speakers and mic, camera, Wi-Fi, Bluetooth; when starts each step."""
+    devices, laptop, chosen, wifi_skipped = plan.devices, plan.laptop, plan.chosen, plan.wifi_skipped
+
     def say(step):
-        progress(fitcheck.joined(when, step) if when else step)
-    say(fitcheck.words(N_("Playing a tone. The microphone is listening.")))
-    results = [fitcheck_sound.sound_test(devices, log, laptop)]
-    say(fitcheck.words(N_("Testing the camera, Wi-Fi and Bluetooth.")))
-    results += [camera_frame(devices), wifi_download(), bluetooth_scan(), fitcheck.touchpad()]
+        plan.progress(fitcheck.joined(when, step) if when else step)
+    results = []
+    if SOUND in chosen:
+        say(fitcheck.words(N_("Playing a tone. The microphone is listening.")))
+        results.append(fitcheck_sound.sound_test(devices, log, laptop))
+    if CAMERA in chosen:
+        say(fitcheck.words(N_("Testing the camera.")))
+        results.append(camera_frame(devices))
+    if RADIOS in chosen:
+        say(fitcheck.words(N_("Testing Wi-Fi and Bluetooth.")))
+        results += [None if wifi_skipped else wifi_download(), bluetooth_scan()]
     return [r for r in results if r]
+
+
+def switched_off(part):
+    """The result line of a part the person switched off before the test."""
+    return (fitcheck.SKIPPED, fitcheck.words(part), fitcheck.words(N_("Not tested: you switched it off.")), "")
+
+
+def not_tested(chosen, wifi_skipped):
+    """A line for each part the person switched off, and for Wi-Fi when they skipped connecting."""
+    missing = ({WIFI_DOWNLOAD} if not wifi_radios() else set()) | (
+        {BLUETOOTH_SEARCH} if not glob.glob(f"{fitcheck.SYS}/class/bluetooth/hci*") else set())
+    off = [switched_off(part) for kind, parts in SWITCHED_OFF.items() if kind not in chosen for part in parts
+           if part not in missing]        # a radio this computer doesn't have isn't listed
+    if wifi_skipped and RADIOS in chosen and wifi_radios():
+        off.append((fitcheck.SKIPPED, fitcheck.words(N_("Wi-Fi download")),
+                    fitcheck.words(N_("Not tested: you skipped connecting to Wi-Fi.")), ""))
+    return off
 
 
 def after_wake(before, after, wake):
@@ -151,30 +188,35 @@ def settle(was_online, progress):
         time.sleep(1)
 
 
-def sound_and_sleep(rounds, progress):
-    """The whole test; progress(text) is told each step. Returns the results, most important first."""
-    devices, log, laptop = fitcheck.pci_devices(), fitcheck.kernel_log(), fitcheck_power.laptop()
-    before = results = working(devices, log, laptop, progress, "")
+def sound_and_sleep(rounds, progress, chosen=frozenset(EVERYTHING), wifi_skipped=False, woke=None):
+    """The chosen parts of the test, its results returned; progress(text) gets each step, woke each wake-up."""
+    devices, log = fitcheck.pci_devices(), fitcheck.kernel_log()
+    plan = types.SimpleNamespace(devices=devices, laptop=fitcheck_power.laptop(), chosen=chosen,
+                                 wifi_skipped=wifi_skipped, progress=progress)
+    before = results = working(plan, log, "")
     was_online, sleeps, cant = online(), [], fitcheck_power.untestable()
-    for n in range(1, 0 if cant else rounds + 1):
+    for n in range(1, 0 if cant or SLEEP not in chosen else rounds + 1):
         progress(fitcheck.words(N_("Sleep {n} of {rounds}. The screen turns off for about 20 seconds."), n=n,
                                 rounds=rounds))
         sleeps.append(fitcheck_power.sleep_once())
         if not sleeps[-1]["ok"]:
             break
+        if woke is not None:
+            woke.append(n)
         settle(was_online, progress)
         awake = fitcheck.words(N_("Awake after sleep {n} of {rounds}."), n=n, rounds=rounds)
-        results, broke = after_wake(before, working(devices, fitcheck.kernel_log(), laptop, progress, awake), n)
+        results, broke = after_wake(before, working(plan, fitcheck.kernel_log(), awake), n)
         if broke:               # once more a little later, so a part that's only slow to come back isn't called broken
             progress(fitcheck.words(N_("A part didn't come back yet. Testing again in 15 seconds.")))
             time.sleep(RETRY)
-            results, broke = after_wake(before, working(devices, fitcheck.kernel_log(), laptop, progress, awake), n)
+            results, broke = after_wake(before, working(plan, fitcheck.kernel_log(), awake), n)
         if broke:
             break
     progress(fitcheck.words(N_("Checking the graphics, processor and battery.")))
     extra = [fitcheck_power.second_graphics(devices), fitcheck_power.processor_power(log),
              fitcheck_power.power_modes(), fitcheck_power.battery()]
-    return [cant or fitcheck_power.sleep_result(sleeps), *results, *(r for r in extra if r)]
+    sleep = [] if SLEEP not in chosen else [cant or fitcheck_power.sleep_result(sleeps)]
+    return [*sleep, *results, *not_tested(chosen, wifi_skipped), *(r for r in extra if r)]
 
 
 def play_tone():

@@ -3938,14 +3938,6 @@ msgstr "Mostrar-me: {target}"
 msgid "Show the file"
 msgstr "Mostrar lo fichièr"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Recepcion {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Recepcion {percent}%, senhal necessari"
-
 msgid "Skip"
 msgstr "Passar"
 
@@ -9566,9 +9558,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Ensag del son e de la velha"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Parlatz ara per 5 segondas. Puèi se tòrna legir."
-
 msgid "Speakers and mic"
 msgstr "Nauts-parlaires e microfòn"
 
@@ -9748,22 +9737,8 @@ msgstr ""
 "Connectat per cable. Cap de ret Wi-Fi es pas estada trobada, doncas lo Wi-Fi"
 " serà pas testat."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Connectat per cable. Per testar tanben lo Wi-Fi, clicatz sus una ret çai-"
-"jos."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Connectat a {network}. Lo Wi-Fi serà testat."
-
 msgid "Could not connect to {network}."
 msgstr "Connexion impossibla a {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Connexion impossibla a {network}. Verificatz lo senhal, puèi clicatz-ie "
-"dessús tornamai."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9790,12 +9765,6 @@ msgid ""
 msgstr ""
 "Pas connectat, e cap de ret Wi-Fi es pas estada trobada, doncas lo Wi-Fi "
 "serà pas testat."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Pas connectat. Clicatz sus vòstra ret Wi-Fi çai-jos per que lo Wi-Fi siá "
-"testat tanben."
 
 msgid "Other"
 msgstr "Autre"
@@ -9836,17 +9805,8 @@ msgstr "Aviada"
 msgid "Starting the test."
 msgstr "Lo tèst comença."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Etapa 1 : Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Etapa 2 : Çò que se passa"
-
 msgid "Test finished. The results are below."
 msgstr "Tèst acabat. Los resultats son çai-jos."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Tèst de la camèra, del Wi-Fi e del Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Lo microfòn a pas pogut enregistrar."
@@ -9854,34 +9814,10 @@ msgstr "Lo microfòn a pas pogut enregistrar."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Aqueste ordenador es connectat a {network}. Clicatz sus Seguent."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Aquò pren environ 1 minuta. Una tonalitat es jogada un còp mentre que lo "
-"microfòn escota."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Aquò pren environ {minutes} minutas. Una tonalitat es jogada {tones} còps o "
-"mai mentre que lo microfòn escota. L’ecran s’atuda {sleeps} còps per environ"
-" 20 segondas e se torna alumar tot sol. Tampetz pas lo cobertor e quichetz "
-"pas cap de tecla pendent lo tèst. Se l’ecran demòra negre mai de 30 "
-"segondas, aqueste ordenador se desrevelha pas coma cal tot sol : quichatz lo"
-" boton d’alimentacion per lo desrevelhar."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Alumatz un periferic Bluetooth a proximitat, puèi clicatz sus Executar lo "
 "tèst."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Picatz lo senhal de {network}, puèi clicatz sus Connectar."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi : connectat a {network}."
@@ -9889,3 +9825,199 @@ msgstr "Wi-Fi : connectat a {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "La clau USB live demanda abans son tèst, amb lo Wi-Fi d’en primièr"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Una tonalitat es jogada mantun còp. Lo microfòn enregistra unas segondas "
+"cada còp per l’ausir. Los enregistraments son suprimits immediatament e son "
+"pas jamai gardats ni mandats."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"A la fin, vos es demandat de tustar, de far un clic drech e de far desfilar "
+"la pagina sul pavat tactil, un a un."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Clicatz sul nom de vòstra ret Wi-Fi."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Se connectar al Wi-Fi malgrat tot"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Connectatz-vos al Wi-Fi o clicatz d’en primièr sus Passar lo Wi-Fi."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Connectat per cable. Per testar tanben lo Wi-Fi, clicatz sul nom de vòstra "
+"ret Wi-Fi."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Connectar permet al tèst de verificar que lo Wi-Fi fonciona en telecargant "
+"un pichòt fichièr de tèst. S’installatz EvenKeelOS aprèp, aqueste ordenador "
+"demorarà connectat a aquesta ret. S’o passatz, lo Wi-Fi serà pas testat e lo"
+" rèste del tèst s’executarà quitament."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Connexion impossibla a {network}. Lo senhal es benlèu erronèu. Clicatz sus "
+"la ret per tornar ensajar."
+
+msgid "Didn't work after waking up."
+msgstr "A pas foncionat aprèp lo desrevelh."
+
+msgid "Didn't work."
+msgstr "A pas foncionat."
+
+msgid "Left click"
+msgstr "Clic esquèrre"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Senhal necessari. Recepcion {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Cap de senhal necessari. Recepcion {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Pas testat : avètz passat la connexion al Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Pas testat : l’avètz passat."
+
+msgid "Not tested: you switched it off."
+msgstr "Pas testat : l’avètz atudat."
+
+msgid "Right click"
+msgstr "Clic drech"
+
+msgid "Scrolling"
+msgstr "Desfilament"
+
+msgid "Skip Wi-Fi"
+msgstr "Passar lo Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Lisatz dos dets en naut o en bas sul pavat tactil."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Parlatz ara. Enregistra 5 segondas, las torna jogar un còp, puèi las "
+"suprimís."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Etapa 1 : Se connectar al Wi-Fi (podètz o passar)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Etapa 2 : Causir çò que cal testar"
+
+msgid "Switch on at least one part to test."
+msgstr "Activatz almens una partida a testar."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Tustatz lo pavat tactil un còp amb un det, o quichatz-lo fins al clic."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Tustatz lo pavat tactil amb dos dets a l’encòp, o quichatz-lo amb dos dets."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Tèst del Wi-Fi e del Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Tèst de la camèra."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"La camèra pren qualques fòtos per verificar que son pas nègras. Sa lum se "
+"pòt alucar. Las fòtos son suprimidas immediatament e son pas jamai "
+"mostradas, gardadas ni mandadas."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"L’ecran s’atuda 10 còps per environ 20 segondas e se realuca tot sol. "
+"Barratz pas lo cobertor e quichatz pas cap de tòca. Se l’ecran demòra negre "
+"mai de 30 segondas, quichatz lo boton d’alimentacion : aqueste ordenador se "
+"desrevelha pas coma cal tot sol."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"L’ecran s’atuda 3 còps per environ 20 segondas e se realuca tot sol. Barratz"
+" pas lo cobertor e quichatz pas cap de tòca. Se l’ecran demòra negre mai de "
+"30 segondas, quichatz lo boton d’alimentacion : aqueste ordenador se "
+"desrevelha pas coma cal tot sol."
+
+msgid "This takes about {minutes} min."
+msgstr "Aquò pren environ {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Pavat tactil, etapa {n} sus 3 : {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Picatz lo senhal de {network} dins la boita çai-jos. Es lo meteis senhal "
+"qu’utilizan vòstre telefòn o los autres ordenadors per aquesta ret. Es "
+"sovent imprimit sus una etiqueta de vòstre routador Wi-Fi."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Utilizatz lo pavat tactil, pas una mirga. Segondas que demòran : {seconds}. "
+"Quichatz Esc per passar lo tèst del pavat tactil."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi e Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Lo Wi-Fi telecarga un pichòt fichièr de tèst de fedoraproject.org. Lo "
+"Bluetooth cerca d’aparelhs a proximitat mas se connecta pas a cap."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Senhal del Wi-Fi per {network}"
+
+msgid "Works after waking up."
+msgstr "Fonciona aprèp lo desrevelh."
+
+msgid "Works."
+msgstr "Fonciona."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Avètz passat lo Wi-Fi, doncas lo Wi-Fi serà pas testat."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Lo tèst de la clau USB live demanda çò que cal testar e verifica lo pavat "
+"tactil"

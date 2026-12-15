@@ -3860,14 +3860,6 @@ msgstr "Vis meg: {target}"
 msgid "Show the file"
 msgstr "Vis filen"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signal {percent} %"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signal {percent} %, passord kreves"
-
 msgid "Skip"
 msgstr "Hopp over"
 
@@ -9409,9 +9401,6 @@ msgstr "Noe vekker den, så den blir kanskje ikke i hvilemodus i en veske."
 msgid "Sound and sleep test"
 msgstr "Lyd- og hvilemodustest"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Snakk nå i 5 sekunder. Deretter spilles det av."
-
 msgid "Speakers and mic"
 msgstr "Høyttalere og mikrofon"
 
@@ -9587,21 +9576,8 @@ msgid ""
 msgstr ""
 "Koblet til med kabel. Fant ingen Wi-Fi-nettverk, så Wi-Fi blir ikke testet."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Koblet til med kabel. Klikk på et nettverk nedenfor for å teste Wi-Fi også."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Koblet til {network}. Wi-Fi blir testet."
-
 msgid "Could not connect to {network}."
 msgstr "Kunne ikke koble til {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Kunne ikke koble til {network}. Sjekk passordet, og klikk deretter på det "
-"igjen."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "Kunne ikke koble til {network}. Klikk på det for å prøve igjen."
@@ -9626,12 +9602,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Ikke tilkoblet, og fant ingen Wi-Fi-nettverk, så Wi-Fi blir ikke testet."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Ikke tilkoblet. Klikk på Wi-Fi-nettverket ditt nedenfor, så Wi-Fi også kan "
-"testes."
 
 msgid "Other"
 msgstr "Annet"
@@ -9672,17 +9642,8 @@ msgstr "Oppstart"
 msgid "Starting the test."
 msgstr "Starter testen."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Trinn 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Trinn 2: Hva som skjer"
-
 msgid "Test finished. The results are below."
 msgstr "Testen er ferdig. Resultatene står nedenfor."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Tester kameraet, Wi-Fi og Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofonen kunne ikke ta opp."
@@ -9690,33 +9651,9 @@ msgstr "Mikrofonen kunne ikke ta opp."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Denne datamaskinen er koblet til {network}. Klikk på «Neste»."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Dette tar omtrent 1 minutt. En tone spilles av én gang mens mikrofonen "
-"lytter."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Dette tar omtrent {minutes} minutter. En tone spilles av {tones} ganger "
-"eller flere mens mikrofonen lytter. Skjermen slås av {sleeps} ganger i "
-"omtrent 20 sekunder og slås på igjen av seg selv. Ikke lukk lokket eller "
-"trykk på noen taster under testen. Hvis skjermen er svart i mer enn 30 "
-"sekunder, våkner ikke denne datamaskinen som den skal av seg selv: trykk på "
-"av/på-knappen for å vekke den."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Slå på en Bluetooth-enhet i nærheten, og klikk deretter på «Kjør testen»."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Skriv inn passordet for {network}, og klikk deretter på «Koble til»."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: koblet til {network}."
@@ -9724,3 +9661,197 @@ msgstr "Wi-Fi: koblet til {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live-USB-en spør før testen sin, med Wi-Fi først"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"En tone spilles av flere ganger. Mikrofonen tar opp noen sekunder hver gang "
+"for å høre den. Opptakene slettes med en gang og blir aldri lagret eller "
+"sendt."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Til slutt blir du bedt om å trykke, høyreklikke og rulle på styreflaten, én "
+"om gangen."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Klikk på navnet på Wi-Fi-nettverket ditt."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Koble til Wi-Fi likevel"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Koble til Wi-Fi, eller klikk på «Hopp over Wi-Fi» først."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Koblet til med kabel. Klikk på navnet på Wi-Fi-nettverket ditt for å teste "
+"Wi-Fi også."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Når du kobler til, kan testen sjekke at Wi-Fi fungerer ved å laste ned en "
+"liten testfil. Hvis du installerer EvenKeelOS etterpå, forblir datamaskinen "
+"koblet til dette nettverket. Hvis du hopper over det, blir ikke Wi-Fi "
+"testet, og resten av testen kjører likevel."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Kunne ikke koble til {network}. Passordet kan være feil. Klikk på nettverket"
+" for å prøve igjen."
+
+msgid "Didn't work after waking up."
+msgstr "Fungerte ikke etter oppvåkning."
+
+msgid "Didn't work."
+msgstr "Fungerte ikke."
+
+msgid "Left click"
+msgstr "Venstreklikk"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Krever passord. Signal {percent} %."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Trenger ikke passord. Signal {percent} %."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Ikke testet: du hoppet over tilkobling til Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Ikke testet: du hoppet over det."
+
+msgid "Not tested: you switched it off."
+msgstr "Ikke testet: du slo det av."
+
+msgid "Right click"
+msgstr "Høyreklikk"
+
+msgid "Scrolling"
+msgstr "Rulling"
+
+msgid "Skip Wi-Fi"
+msgstr "Hopp over Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Skyv to fingre opp eller ned på styreflaten."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Snakk nå. Den tar opp 5 sekunder, spiller dem av én gang og sletter dem så."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Trinn 1: Koble til Wi-Fi (du kan hoppe over dette)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Trinn 2: Velg hva som skal testes"
+
+msgid "Switch on at least one part to test."
+msgstr "Slå på minst én del som skal testes."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Trykk én gang på styreflaten med én finger, eller trykk den ned til den "
+"klikker."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Trykk på styreflaten med to fingre samtidig, eller trykk den ned med to "
+"fingre."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Tester Wi-Fi og Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Tester kameraet."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kameraet tar noen få bilder for å sjekke at de ikke er svarte. Lyset kan slå"
+" seg på. Bildene slettes med en gang og blir aldri vist, lagret eller sendt."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Skjermen slås av 10 ganger i cirka 20 sekunder og slår seg på igjen av seg "
+"selv. Ikke lukk lokket og ikke trykk på noen taster. Hvis skjermen forblir "
+"svart i mer enn 30 sekunder, trykk på strømknappen: Denne datamaskinen "
+"våkner ikke ordentlig av seg selv."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Skjermen slås av 3 ganger i cirka 20 sekunder og slår seg på igjen av seg "
+"selv. Ikke lukk lokket og ikke trykk på noen taster. Hvis skjermen forblir "
+"svart i mer enn 30 sekunder, trykk på strømknappen: Denne datamaskinen "
+"våkner ikke ordentlig av seg selv."
+
+msgid "This takes about {minutes} min."
+msgstr "Dette tar omtrent {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Styreflate, trinn {n} av 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Skriv inn passordet for {network} i boksen nedenfor. Det er det samme "
+"passordet som telefonen din eller andre datamaskiner bruker for dette "
+"nettverket. Det står ofte på en lapp på Wi-Fi-ruteren din."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Bruk styreflaten, ikke en mus. Sekunder igjen: {seconds}. Trykk på Esc for å"
+" hoppe over styreflatetesten."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi og Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi laster ned en liten testfil fra fedoraproject.org. Bluetooth ser etter"
+" enheter i nærheten, men kobler ikke til noen."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Wi-Fi-passord for {network}"
+
+msgid "Works after waking up."
+msgstr "Fungerer etter oppvåkning."
+
+msgid "Works."
+msgstr "Fungerer."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Du hoppet over Wi-Fi, så Wi-Fi blir ikke testet."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Live-USB-testen spør hva som skal testes og sjekker styreflaten"

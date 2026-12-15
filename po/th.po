@@ -3804,14 +3804,6 @@ msgstr "แสดงให้ฉันดู: {target}"
 msgid "Show the file"
 msgstr "แสดงไฟล์"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "สัญญาณ {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "สัญญาณ {percent}%, ต้องใช้รหัสผ่าน"
-
 msgid "Skip"
 msgstr "ข้าม"
 
@@ -9287,9 +9279,6 @@ msgstr "มีบางอย่างปลุกเครื่อง จึ�
 msgid "Sound and sleep test"
 msgstr "การทดสอบเสียงและการพักเครื่อง"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "พูดได้เลยเป็นเวลา 5 วินาที แล้วเครื่องจะเล่นเสียงกลับ"
-
 msgid "Speakers and mic"
 msgstr "ลำโพงและไมค์"
 
@@ -9453,21 +9442,8 @@ msgid ""
 "Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "เชื่อมต่อด้วยสายแล้ว ไม่พบเครือข่าย Wi-Fi จึงจะไม่ทดสอบ Wi-Fi"
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"เชื่อมต่อด้วยสายแล้ว หากต้องการทดสอบ Wi-Fi ด้วย ให้คลิกเครือข่ายด้านล่าง"
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "เชื่อมต่อกับ {network} แล้ว จะทดสอบ Wi-Fi"
-
 msgid "Could not connect to {network}."
 msgstr "เชื่อมต่อกับ {network} ไม่ได้"
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"เชื่อมต่อกับ {network} ไม่ได้ ตรวจสอบรหัสผ่าน "
-"แล้วคลิกที่เครือข่ายนั้นอีกครั้ง"
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "เชื่อมต่อกับ {network} ไม่ได้ คลิกที่เครือข่ายนั้นเพื่อลองอีกครั้ง"
@@ -9491,11 +9467,6 @@ msgstr ""
 msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "ไม่ได้เชื่อมต่อ และไม่พบเครือข่าย Wi-Fi จึงจะไม่ทดสอบ Wi-Fi"
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"ไม่ได้เชื่อมต่อ คลิกเครือข่าย Wi-Fi ของคุณด้านล่างเพื่อให้ทดสอบ Wi-Fi ด้วย"
 
 msgid "Other"
 msgstr "อื่น ๆ"
@@ -9536,17 +9507,8 @@ msgstr "การเริ่มต้นระบบ"
 msgid "Starting the test."
 msgstr "กำลังเริ่มการทดสอบ"
 
-msgid "Step 1: Wi-Fi"
-msgstr "ขั้นตอนที่ 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "ขั้นตอนที่ 2: จะเกิดอะไรขึ้น"
-
 msgid "Test finished. The results are below."
 msgstr "ทดสอบเสร็จแล้ว ผลลัพธ์อยู่ด้านล่าง"
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "กำลังทดสอบกล้อง Wi-Fi และ Bluetooth"
 
 msgid "The microphone couldn't record."
 msgstr "ไมโครโฟนอัดเสียงไม่ได้"
@@ -9554,29 +9516,8 @@ msgstr "ไมโครโฟนอัดเสียงไม่ได้"
 msgid "This computer is connected to {network}. Click Next."
 msgstr "คอมพิวเตอร์เครื่องนี้เชื่อมต่อกับ {network} แล้ว คลิก “ถัดไป”"
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr "ใช้เวลาประมาณ 1 นาที จะมีเสียงโทนดัง 1 ครั้งขณะที่ไมโครโฟนฟังอยู่"
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"ใช้เวลาประมาณ {minutes} นาที จะมีเสียงโทนดัง {tones} "
-"ครั้งขึ้นไปขณะที่ไมโครโฟนฟังอยู่ หน้าจอจะดับ {sleeps} ครั้ง ครั้งละประมาณ 20"
-" วินาที แล้วเปิดกลับมาเอง ห้ามปิดฝาหรือกดปุ่มใด ๆ ระหว่างการทดสอบ "
-"หากหน้าจอดำนานกว่า 30 วินาที แสดงว่าคอมพิวเตอร์เครื่องนี้ตื่นเองไม่ถูกต้อง "
-"ให้กดปุ่มเปิดปิดเครื่องเพื่อปลุก"
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "เปิดอุปกรณ์ Bluetooth ที่อยู่ใกล้ ๆ แล้วคลิก “ทดสอบ”"
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "พิมพ์รหัสผ่านสำหรับ {network} แล้วคลิก “เชื่อมต่อ”"
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: เชื่อมต่อกับ {network} แล้ว"
@@ -9584,3 +9525,188 @@ msgstr "Wi-Fi: เชื่อมต่อกับ {network} แล้ว"
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "USB แบบ Live จะถามก่อนการทดสอบ โดยเริ่มจาก Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"จะมีเสียงโทนดังหลายครั้ง "
+"ไมโครโฟนจะบันทึกเสียงสองสามวินาทีทุกครั้งเพื่อฟังเสียงนั้น "
+"ไฟล์เสียงที่บันทึกจะถูกลบทันทีและไม่ถูกบันทึกหรือส่งไปที่ใด"
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr "ในตอนท้าย คุณจะถูกขอให้แตะ คลิกขวา และเลื่อนบนทัชแพดทีละอย่าง"
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "คลิกชื่อเครือข่าย Wi-Fi ของคุณ"
+
+msgid "Connect to Wi-Fi after all"
+msgstr "เชื่อมต่อ Wi-Fi อยู่ดี"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "เชื่อมต่อ Wi-Fi หรือคลิก “ข้าม Wi-Fi” ก่อน"
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"เชื่อมต่อด้วยสายแล้ว หากต้องการทดสอบ Wi-Fi ด้วย ให้คลิกชื่อเครือข่าย Wi-Fi "
+"ของคุณ"
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"เมื่อเชื่อมต่อ การทดสอบจะตรวจสอบได้ว่า Wi-Fi "
+"ใช้งานได้โดยดาวน์โหลดไฟล์ทดสอบขนาดเล็ก หากคุณติดตั้ง EvenKeelOS หลังจากนั้น "
+"คอมพิวเตอร์เครื่องนี้จะยังคงเชื่อมต่อกับเครือข่ายนี้ หากคุณข้าม Wi-Fi "
+"จะไม่ถูกทดสอบ และส่วนที่เหลือของการทดสอบยังคงทำงาน"
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"เชื่อมต่อกับ {network} ไม่ได้ รหัสผ่านอาจไม่ถูกต้อง "
+"คลิกที่เครือข่ายเพื่อลองอีกครั้ง"
+
+msgid "Didn't work after waking up."
+msgstr "ใช้งานไม่ได้หลังตื่น"
+
+msgid "Didn't work."
+msgstr "ใช้งานไม่ได้"
+
+msgid "Left click"
+msgstr "คลิกซ้าย"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "ต้องใช้รหัสผ่าน สัญญาณ {percent}%"
+
+msgid "No password needed. Signal {percent}%."
+msgstr "ไม่ต้องใช้รหัสผ่าน สัญญาณ {percent}%"
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "ไม่ได้ทดสอบ: คุณข้ามการเชื่อมต่อ Wi-Fi"
+
+msgid "Not tested: you skipped it."
+msgstr "ไม่ได้ทดสอบ: คุณข้ามไป"
+
+msgid "Not tested: you switched it off."
+msgstr "ไม่ได้ทดสอบ: คุณปิดไว้"
+
+msgid "Right click"
+msgstr "คลิกขวา"
+
+msgid "Scrolling"
+msgstr "การเลื่อน"
+
+msgid "Skip Wi-Fi"
+msgstr "ข้าม Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "ใช้สองนิ้วเลื่อนขึ้นหรือลงบนทัชแพด"
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "พูดได้เลย จะบันทึกเสียง 5 วินาที เล่นกลับหนึ่งครั้ง แล้วลบทิ้ง"
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "ขั้นตอนที่ 1: เชื่อมต่อ Wi-Fi (ข้ามได้)"
+
+msgid "Step 2: Choose what to test"
+msgstr "ขั้นตอนที่ 2: เลือกสิ่งที่จะทดสอบ"
+
+msgid "Switch on at least one part to test."
+msgstr "เปิดอย่างน้อยหนึ่งส่วนเพื่อทดสอบ"
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr "แตะทัชแพดหนึ่งครั้งด้วยหนึ่งนิ้ว หรือกดลงไปจนได้ยินเสียงคลิก"
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "แตะทัชแพดด้วยสองนิ้วพร้อมกัน หรือกดลงไปด้วยสองนิ้ว"
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "กำลังทดสอบ Wi-Fi และ Bluetooth"
+
+msgid "Testing the camera."
+msgstr "กำลังทดสอบกล้อง"
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"กล้องจะถ่ายภาพสองสามภาพเพื่อตรวจสอบว่าไม่ใช่ภาพสีดำ ไฟของกล้องอาจติดขึ้น "
+"ภาพจะถูกลบทันทีและจะไม่ถูกแสดง บันทึก หรือส่งไปที่ใด"
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"หน้าจอจะดับ 10 ครั้ง ครั้งละประมาณ 20 วินาที แล้วจะเปิดขึ้นเองอีกครั้ง "
+"อย่าปิดฝาเครื่องหรือกดแป้นใดๆ หากหน้าจอยังคงดำนานกว่า 30 วินาที "
+"ให้กดปุ่มเปิดปิดเครื่อง: คอมพิวเตอร์เครื่องนี้ตื่นขึ้นเองได้ไม่ปกติ"
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"หน้าจอจะดับ 3 ครั้ง ครั้งละประมาณ 20 วินาที แล้วจะเปิดขึ้นเองอีกครั้ง "
+"อย่าปิดฝาเครื่องหรือกดแป้นใดๆ หากหน้าจอยังคงดำนานกว่า 30 วินาที "
+"ให้กดปุ่มเปิดปิดเครื่อง: คอมพิวเตอร์เครื่องนี้ตื่นขึ้นเองได้ไม่ปกติ"
+
+msgid "This takes about {minutes} min."
+msgstr "ใช้เวลาประมาณ {minutes} นาที"
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "ทัชแพด ขั้นตอนที่ {n} จาก 3: {part}"
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"พิมพ์รหัสผ่านสำหรับ {network} ในช่องด้านล่าง "
+"เป็นรหัสผ่านเดียวกับที่โทรศัพท์หรือคอมพิวเตอร์เครื่องอื่นของคุณใช้กับเครือข่ายนี้"
+" มักพิมพ์อยู่บนสติกเกอร์ที่เราเตอร์ Wi-Fi ของคุณ"
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"ใช้ทัชแพด ไม่ใช่เมาส์ วินาทีที่เหลือ: {seconds} กด Esc "
+"เพื่อข้ามการทดสอบทัชแพด"
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi และ Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi จะดาวน์โหลดไฟล์ทดสอบขนาดเล็กจาก fedoraproject.org ส่วน Bluetooth "
+"จะค้นหาอุปกรณ์ใกล้เคียงแต่ไม่เชื่อมต่อกับเครื่องใดเลย"
+
+msgid "Wi-Fi password for {network}"
+msgstr "รหัสผ่าน Wi-Fi สำหรับ {network}"
+
+msgid "Works after waking up."
+msgstr "ใช้งานได้หลังตื่น"
+
+msgid "Works."
+msgstr "ใช้งานได้"
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "คุณข้าม Wi-Fi ไป จึงจะไม่ทดสอบ Wi-Fi"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "การทดสอบ USB แบบ Live จะถามว่าจะทดสอบอะไรและตรวจสอบทัชแพด"

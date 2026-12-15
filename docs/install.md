@@ -41,20 +41,48 @@ Nothing touches the disk until you install.
    - **Sound, camera, Bluetooth and touchpad:** found or not. The newer kind of built-in laptop camera may not work
      yet, and when it does, only in Firefox and the Camera app.
 
-   When the quick check finishes, a window asks **Run the sound and sleep test?** Nothing runs until you answer:
-   1. **Step 1: Wi-Fi.** It lists the Wi-Fi networks nearby. Click yours, type its password and click
-      **Connect**, so Wi-Fi gets tested too. If you're already connected, by Wi-Fi or a cable, it says so. A work or
-     school network that needs a sign-in is joined from the menu at the top right of the screen instead.
-     **Start the test** waits while the list is connecting. If the password is wrong, GNOME's own password box asks
-     again; cancel it to pick another network.
-   2. **Step 2: What happens.** It takes about 3 minutes. A tone plays 4 times or more while the microphone
-      listens. The screen turns off 3 times for about 20 seconds and turns back on by itself. Don't close the lid
-      or press any keys. If the screen stays black for more than 30 seconds, press the power button to wake it:
-      this computer doesn't wake up properly by itself. In a virtual machine, or when the computer's clock can't
-      wake it, there are no sleeps, and the window says so.
+   When the quick check finishes, a window asks **Run the sound and sleep test?** Nothing runs until you click
+   **Start the test**:
+   1. **Step 1: Connect to Wi-Fi (you can skip this).** Connecting lets the test check that Wi-Fi works by
+      downloading a small test file, and if you install EvenKeelOS afterwards, the computer stays connected to that
+      network. Click the name of your network; each one says **Needs a password** or **No password needed**, with its
+      signal. For a password, the window says what to type and where: the same password your phone uses for that
+      network, often printed on a sticker on the router, typed in the box **Wi-Fi password for** your network, then
+      **Connect**. If the password is wrong, GNOME's own password box may ask again; cancel it and the window says the
+      password may be wrong. **Skip Wi-Fi** skips it, and the
+      results say Wi-Fi wasn't tested. If you're already connected, by Wi-Fi or a cable, it says so. A work or school
+      network that needs a sign-in is joined from the menu at the top right of the screen instead.
+   2. **Step 2: Choose what to test.** Each part the quick check found has a switch, all on, and says what it does
+      before it happens:
+      - **Speakers and microphone:** a tone plays a few times, before the sleeps and after each one. The microphone
+        records a few seconds each time to hear it; the recordings are deleted right away and never saved or sent.
+      - **Camera:** it takes a few pictures to check they aren't black, and its light may turn on. The pictures are
+        deleted right away and never shown, saved or sent.
+      - **Wi-Fi and Bluetooth:** Wi-Fi downloads a small test file from fedoraproject.org; Bluetooth looks for devices
+        nearby but connects to none.
+      - **Sleep:** the screen turns off 3 times for about 20 seconds and turns back on by itself. Don't close the lid
+        or press any keys. If the screen stays black more than 30 seconds, press the power button: this computer
+        doesn't wake up properly by itself. In a virtual machine, or when the computer's clock can't wake it, there's
+        no Sleep switch, and the window says why.
+      - **Touchpad:** at the end you're asked to tap, right-click and scroll, one at a time.
+
+      Below the switches, the time it takes for the parts switched on. A part switched off shows in the results as
+      **Not tested: you switched it off.** **Start the test** waits until at least one part is on, and, when Wi-Fi is
+      on, until you connect to Wi-Fi or click **Skip Wi-Fi** (not needed when no Wi-Fi network is found); the line
+      next to it says which. With Wi-Fi and Bluetooth switched off, Start doesn't wait for the Wi-Fi step.
    3. Click **Start the test**, or **Not now** to skip it. While it runs, the window says what it's doing, such as
-      "Sleep 2 of 3. The screen turns off for about 20 seconds." When it's done, the window closes and the results
-      show below, one section per part.
+      "Sleep 2 of 3. The screen turns off for about 20 seconds."
+   4. **Touchpad**, at the end (after the last sleep): the window fills the screen and asks for one thing at a time: **Left click**
+      (tap once with one finger, or press the touchpad down), **Right click** (tap or press with two fingers) and
+      **Scrolling** (slide two fingers up or down). Each step is sensed by itself as soon as you do it, with 15 seconds
+      to do it; there's nothing to click to answer. Use the touchpad, not a mouse (a touchscreen tap doesn't count; a
+      mouse click can't be told apart, so it would count). **Esc** skips the touchpad test.
+      Each one shows as **Works after waking up** or **Didn't work after waking up** (just **Works** or **Didn't
+      work** when the computer didn't sleep: Sleep switched off, sleep not tested here, or a sleep that failed). A step
+      with nothing sensed in 15 seconds counts as not working, so stay at the computer for it; **Run the test** tries
+      again.
+
+   When it's done, the window closes and the results show below, one section per part.
 
    What it tests:
    - **Speakers and mic:** a tone plays through the speakers while the mic records, and the test checks the mic
@@ -62,9 +90,8 @@ Nothing touches the disk until you install.
      processor with no setup file, a Cirrus Logic speaker amplifier (CS35L41, or the newer CS35L54, CS35L56,
      CS35L57 and CS35L63) or Texas Instruments one (TAS2781) whose setup for this model was made only for Windows,
      a sound chip that lists no speakers, and an AMD laptop whose built-in mic isn't on Linux's list yet.
-   - **Camera picture**, **Wi-Fi download**, **Bluetooth search** and **Touchpad:** the camera takes a picture that
-     isn't black, Wi-Fi downloads a small file (when connected in step 1), Bluetooth finds devices nearby, and the touchpad
-     is found (it isn't tested by touch).
+   - **Camera picture**, **Wi-Fi download** and **Bluetooth search:** the camera takes a picture that isn't black,
+     Wi-Fi downloads a small file (when connected in step 1), and Bluetooth finds devices nearby.
    - **Sleep:** the computer sleeps 3 times for 20 seconds, the same way it does when you choose Suspend, and wakes
      up by itself; after each wake-up Wi-Fi gets time to join its network again, everything above is tested again,
      and a part that worked before and not after, or is gone, is red (it's tested once more 15 seconds later
@@ -83,7 +110,7 @@ Nothing touches the disk until you install.
    and charging, Graphics, Processor, Disk and memory, and Start-up. A part that won't work is named at the top. The buttons at
    the top: **Run the test** (3 sleeps) and **Run the long test (10 sleeps)** (about 8 minutes) open the
    same window again; **Play a test sound** and **Record and play back the microphone** let you check by ear when
-   the tone test couldn't tell. The test can't check fans and keyboard lights run by the maker's own
+   the tone test couldn't tell (the recording is 5 seconds, played back once, then deleted). The test can't check fans and keyboard lights run by the maker's own
    chip, USB-C charging and docks, or battery drain over hours.
 
    **Save the results** puts them, with the list of the computer's parts, on a second USB stick. Then

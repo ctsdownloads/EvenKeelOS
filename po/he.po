@@ -3719,14 +3719,6 @@ msgstr "להראות לי: {target}"
 msgid "Show the file"
 msgstr "הצגת הקובץ"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "אות {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "אות {percent}%, נדרשת ססמה"
-
 msgid "Skip"
 msgstr "דילוג"
 
@@ -9115,9 +9107,6 @@ msgstr "משהו מעיר אותו, ולכן ייתכן שלא יישאר במצ
 msgid "Sound and sleep test"
 msgstr "בדיקת צליל ושינה"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "יש לדבר עכשיו במשך 5 שניות. אחר כך זה יושמע בחזרה."
-
 msgid "Speakers and mic"
 msgstr "רמקולים ומיקרופון"
 
@@ -9283,19 +9272,8 @@ msgid ""
 "Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "מחובר בכבל. לא נמצאו רשתות אלחוטיות, ולכן הרשת האלחוטית לא תיבדק."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr "מחובר בכבל. כדי לבדוק גם את הרשת האלחוטית, יש ללחוץ על רשת למטה."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "מחובר אל {network}. הרשת האלחוטית תיבדק."
-
 msgid "Could not connect to {network}."
 msgstr "לא ניתן היה להתחבר אל {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"לא ניתן היה להתחבר אל {network}. יש לבדוק את הססמה, ואז ללחוץ עליה שוב."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "לא ניתן היה להתחבר אל {network}. יש ללחוץ עליה כדי לנסות שוב."
@@ -9319,10 +9297,6 @@ msgstr ""
 msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "לא מחובר, ולא נמצאו רשתות אלחוטיות, ולכן הרשת האלחוטית לא תיבדק."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr "לא מחובר. יש ללחוץ למטה על הרשת האלחוטית שלך כדי שגם היא תיבדק."
 
 msgid "Other"
 msgstr "אחר"
@@ -9363,17 +9337,8 @@ msgstr "אתחול"
 msgid "Starting the test."
 msgstr "מתחילים את הבדיקה."
 
-msgid "Step 1: Wi-Fi"
-msgstr "שלב 1: רשת אלחוטית"
-
-msgid "Step 2: What happens"
-msgstr "שלב 2: מה קורה"
-
 msgid "Test finished. The results are below."
 msgstr "הבדיקה הסתיימה. התוצאות מופיעות למטה."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "בודקים את המצלמה, הרשת האלחוטית ו-Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "המיקרופון לא הצליח להקליט."
@@ -9381,29 +9346,8 @@ msgstr "המיקרופון לא הצליח להקליט."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "המחשב הזה מחובר אל {network}. יש ללחוץ על „הבא”."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr "זה אורך כדקה אחת. צליל מושמע פעם אחת בזמן שהמיקרופון מאזין."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"זה אורך כ-{minutes} דקות. צליל מושמע {tones} פעמים או יותר בזמן שהמיקרופון "
-"מאזין. המסך נכבה {sleeps} פעמים למשך כ-20 שניות ונדלק שוב מעצמו. אין לסגור "
-"את המכסה או ללחוץ על מקשים כלשהם במהלך הבדיקה. אם המסך נשאר שחור יותר מ-30 "
-"שניות, המחשב הזה לא מתעורר כמו שצריך מעצמו: יש ללחוץ על לחצן ההפעלה כדי "
-"להעיר אותו."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "יש להפעיל התקן Bluetooth בקרבת מקום, ואז ללחוץ על „התחלת הבדיקה”."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "יש להקליד את הססמה של {network}, ואז ללחוץ על „התחברות”."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "רשת אלחוטית: מחובר אל {network}."
@@ -9411,3 +9355,187 @@ msgstr "רשת אלחוטית: מחובר אל {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "ה-USB החי שואל לפני הבדיקה שלו, ומתחיל ברשת האלחוטית"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"צליל מושמע כמה פעמים. המיקרופון מקליט כמה שניות בכל פעם כדי לשמוע אותו. "
+"ההקלטות נמחקות מיד ואינן נשמרות או נשלחות לעולם."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"בסוף תתבקשו להקיש, ללחוץ לחיצה ימנית ולגלול על משטח המגע, אחד אחרי השני."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "לחצו על השם של הרשת האלחוטית שלכם."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "להתחבר לרשת אלחוטית בכל זאת"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "התחברו לרשת אלחוטית או לחצו קודם על דילוג על רשת אלחוטית."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"מחובר בכבל. כדי לבדוק גם את הרשת האלחוטית, לחצו על השם של הרשת האלחוטית "
+"שלכם."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"ההתחברות מאפשרת לבדיקה לוודא שהרשת האלחוטית עובדת, על ידי הורדת קובץ בדיקה "
+"קטן. אם תתקינו אחר כך את EvenKeelOS, המחשב הזה יישאר מחובר לרשת הזו. אם "
+"תדלגו, הרשת האלחוטית לא תיבדק ושאר הבדיקה עדיין תרוץ."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"לא הצלחנו להתחבר אל {network}. ייתכן שהססמה שגויה. לחצו על הרשת כדי לנסות "
+"שוב."
+
+msgid "Didn't work after waking up."
+msgstr "לא עבד אחרי ההתעוררות."
+
+msgid "Didn't work."
+msgstr "לא עבד."
+
+msgid "Left click"
+msgstr "לחיצה שמאלית"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "נדרשת ססמה. עוצמת האות {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "לא נדרשת ססמה. עוצמת האות {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "לא נבדק: דילגתם על ההתחברות לרשת אלחוטית."
+
+msgid "Not tested: you skipped it."
+msgstr "לא נבדק: דילגתם עליו."
+
+msgid "Not tested: you switched it off."
+msgstr "לא נבדק: כיביתם אותו."
+
+msgid "Right click"
+msgstr "לחיצה ימנית"
+
+msgid "Scrolling"
+msgstr "גלילה"
+
+msgid "Skip Wi-Fi"
+msgstr "דילוג על רשת אלחוטית"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "החליקו שתי אצבעות למעלה או למטה על משטח המגע."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "דברו עכשיו. הוא מקליט 5 שניות, משמיע אותן פעם אחת ואז מוחק אותן."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "שלב 1: התחברות לרשת אלחוטית (אפשר לדלג)"
+
+msgid "Step 2: Choose what to test"
+msgstr "שלב 2: בחירה מה לבדוק"
+
+msgid "Switch on at least one part to test."
+msgstr "הפעילו לפחות חלק אחד לבדיקה."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr "הקישו על משטח המגע פעם אחת באצבע אחת, או לחצו עליו עד שיישמע קליק."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "הקישו על משטח המגע בשתי אצבעות בו זמנית, או לחצו עליו בשתי אצבעות."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "בודקים את הרשת האלחוטית ואת Bluetooth."
+
+msgid "Testing the camera."
+msgstr "בודקים את המצלמה."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"המצלמה מצלמת כמה תמונות כדי לוודא שהן לא שחורות. ייתכן שהנורית שלה תידלק. "
+"התמונות נמחקות מיד ואינן מוצגות, נשמרות או נשלחות לעולם."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"המסך כבה 10 פעמים לכ-20 שניות ונדלק שוב מעצמו. אל תסגרו את המכסה ואל תלחצו "
+"על מקשים. אם המסך נשאר שחור יותר מ-30 שניות, לחצו על לחצן ההפעלה: המחשב הזה "
+"לא מתעורר כראוי מעצמו."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"המסך כבה 3 פעמים לכ-20 שניות ונדלק שוב מעצמו. אל תסגרו את המכסה ואל תלחצו על"
+" מקשים. אם המסך נשאר שחור יותר מ-30 שניות, לחצו על לחצן ההפעלה: המחשב הזה לא"
+" מתעורר כראוי מעצמו."
+
+msgid "This takes about {minutes} min."
+msgstr "זה נמשך כ-{minutes} דק'."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "משטח מגע, שלב {n} מתוך 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"הקלידו את הססמה של {network} בתיבה שלמטה. זו אותה ססמה שהטלפון או המחשבים "
+"האחרים שלכם משתמשים בה עבור הרשת הזו. לעיתים קרובות היא מודפסת על מדבקה בנתב"
+" האלחוטי שלכם."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"השתמשו במשטח המגע, לא בעכבר. שניות שנותרו: {seconds}. לחצו על Esc כדי לדלג "
+"על בדיקת משטח המגע."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "רשת אלחוטית ו-Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"הרשת האלחוטית מורידה קובץ בדיקה קטן מ-fedoraproject.org. Bluetooth מחפש "
+"התקנים קרובים אבל לא מתחבר לאף אחד מהם."
+
+msgid "Wi-Fi password for {network}"
+msgstr "ססמת הרשת האלחוטית עבור {network}"
+
+msgid "Works after waking up."
+msgstr "עבד אחרי ההתעוררות."
+
+msgid "Works."
+msgstr "עבד."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "דילגתם על הרשת האלחוטית, ולכן היא לא תיבדק."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "ה-USB החי שואל מה לבדוק ובודק את משטח המגע"

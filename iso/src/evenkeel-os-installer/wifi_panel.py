@@ -5,22 +5,26 @@ from gi.repository import Adw, GLib, Gtk
 
 import data
 import wifi_join
-from i18n import _
+from i18n import N_, _
 
 LIST_HEIGHT = 200               # pixels; a long list of networks scrolls inside this
+INTRO = N_("Connecting lets the test check that Wi-Fi works by downloading a small test file. If you install "
+           "EvenKeelOS afterwards, this computer stays connected to this network. If you skip it, Wi-Fi isn't tested "
+           "and the rest of the test still runs.")
 
 
 class WifiPanel(Gtk.Box):
-    """Says how this computer is connected, and joins a Wi-Fi network; changed() is called whenever settled() may."""
+    """Says how this computer is connected, and joins a Wi-Fi network; changed() is called whenever decided() may."""
 
     def __init__(self, changed):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         self.changed, self.wired, self.wifi, self.chosen, self.joining = changed, False, [], None, False
+        self.looking = self.skipped = False
+        self.append(Gtk.Label(label=_(INTRO), xalign=0, wrap=True))
         self.status = Gtk.Label(xalign=0, wrap=True)
         self.append(self.status)
         self.list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["boxed-list"])
         self.list.connect("row-activated", lambda _list, row: self.pick(row.get_index()))
-        self.looking = False
         self.scroll = Gtk.ScrolledWindow(child=self.list, propagate_natural_height=True,
                                          max_content_height=LIST_HEIGHT,
                                          hscrollbar_policy=Gtk.PolicyType.NEVER)
@@ -38,7 +42,11 @@ class WifiPanel(Gtk.Box):
         self.connect_button.connect("clicked", lambda _b: self.join())
         self.refresh_button = Gtk.Button(label=_("Look for networks again"))
         self.refresh_button.connect("clicked", lambda _b: self.refresh())
-        for button in (self.back, self.connect_button, self.refresh_button):
+        self.skip_button = Gtk.Button(label=_("Skip Wi-Fi"))
+        self.skip_button.connect("clicked", lambda _b: self.skip())
+        self.unskip = Gtk.Button(label=_("Connect to Wi-Fi after all"), visible=False)
+        self.unskip.connect("clicked", lambda _b: self.show_list())
+        for button in (self.back, self.connect_button, self.refresh_button, self.skip_button, self.unskip):
             self.buttons.append(button)
         self.append(self.buttons)
         self.refresh()
@@ -46,6 +54,10 @@ class WifiPanel(Gtk.Box):
     def settled(self):
         """Whether the Wi-Fi step is done with: not looking, not typing a password, not connecting."""
         return not (self.looking or self.chosen or self.joining)
+
+    def decided(self):
+        """Whether the person is done with the Wi-Fi step: connected to Wi-Fi, skipped it, or there's none to join."""
+        return self.skipped or (self.settled() and (bool(self.connected()) or not self.wifi))
 
     def connected(self):
         """The network this computer is connected to ("" for a cable), or None."""
@@ -62,11 +74,16 @@ class WifiPanel(Gtk.Box):
     def found(self, wired, wifi):
         self.wired, self.wifi, self.looking = wired, wifi, False
         self.refresh_button.set_sensitive(True)
-        self.show_list()
+        if self.connected():
+            self.skipped = False
+        if self.skipped:
+            self.skip()
+        else:
+            self.show_list()
         return False
 
     def show_list(self, told=""):
-        self.chosen = None
+        self.chosen, self.skipped = None, False
         self.list.remove_all()
         for w in self.wifi:
             self.list.append(Adw.ActionRow(title=w["ssid"], subtitle=data.wifi_about(w), use_markup=False,
@@ -77,18 +94,32 @@ class WifiPanel(Gtk.Box):
         self.password_box.set_visible(False)
         self.back.set_visible(False)
         self.connect_button.set_visible(False)
+        self.unskip.set_visible(False)
         self.refresh_button.set_visible(True)
+        self.skip_button.set_visible(bool(self.wifi) and not here)
         self.changed()
 
     def where(self, here):
         if here:
-            return _("Connected to {network}. Wi-Fi will be tested.").format(network=here)
+            return _("Connected to {network}.").format(network=here)
         if here == "":
-            return _("Connected by cable. To test Wi-Fi too, click a network below.") if self.wifi else \
-                _("Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested.")
+            return _("Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network.") if self.wifi \
+                else _("Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested.")
         if not self.wifi:
             return _("Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested.")
-        return _("Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too.")
+        return _("Click the name of your Wi-Fi network.")
+
+    def skip(self):
+        """Skip Wi-Fi: the list goes away, and Wi-Fi is marked as not tested."""
+        if self.joining:
+            return              # a join already started finishes first
+        self.chosen, self.skipped = None, True
+        self.status.set_label(_("You skipped Wi-Fi, so Wi-Fi won't be tested."))
+        for widget in (self.scroll, self.password_box, self.back, self.connect_button, self.refresh_button,
+                       self.skip_button):
+            widget.set_visible(False)
+        self.unskip.set_visible(True)
+        self.changed()
 
     def pick(self, i):
         if self.joining or self.wifi[i]["connected"] or self.wifi[i]["sign_in"]:
@@ -97,8 +128,11 @@ class WifiPanel(Gtk.Box):
         if not self.chosen["secured"]:
             self.join()
             return
-        self.status.set_label(_("Type the password for {network}, then click Connect.").format(
-            network=self.chosen["ssid"]))
+        ssid = self.chosen["ssid"]
+        self.status.set_label(_("Type the password for {network} in the box below. It's the same password your phone "
+                                "or other computers use for this network. It's often printed on a sticker on your "
+                                "Wi-Fi router.").format(network=ssid))
+        self.password.set_title(_("Wi-Fi password for {network}").format(network=ssid))
         self.password.set_text("")
         self.scroll.set_visible(False)
         self.password_box.set_visible(True)
@@ -114,18 +148,21 @@ class WifiPanel(Gtk.Box):
         ssid, secured = self.chosen["ssid"], self.chosen["secured"]
         self.status.set_label(_("Connecting to {network}...").format(network=ssid))
         self.joining = True
-        for widget in (self.connect_button, self.back, self.list, self.password, self.refresh_button):
+        for widget in (self.connect_button, self.back, self.list, self.password, self.refresh_button,
+                       self.skip_button):
             widget.set_sensitive(False)
         self.changed()
         wifi_join.join(ssid, self.password.get_text() if secured else "", lambda ok: self.joined(ok, ssid, secured))
 
     def joined(self, ok, ssid, secured):
         self.joining = False
-        for widget in (self.connect_button, self.back, self.list, self.password, self.refresh_button):
+        for widget in (self.connect_button, self.back, self.list, self.password, self.refresh_button,
+                       self.skip_button):
             widget.set_sensitive(True)
         self.password.set_text("")
         if ok:
             self.refresh()
             return
-        self.show_list((_("Couldn't connect to {network}. Check the password, then click it again.") if secured else
+        self.show_list((_("Couldn't connect to {network}. The password may be wrong. Click the network to try "
+                          "again.") if secured else
                         _("Couldn't connect to {network}. Click it to try again.")).format(network=ssid))

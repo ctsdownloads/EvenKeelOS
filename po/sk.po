@@ -3879,14 +3879,6 @@ msgstr "Ukázať: {target}"
 msgid "Show the file"
 msgstr "Zobraziť súbor"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signál {percent} %"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signál {percent} %, vyžaduje sa heslo"
-
 msgid "Skip"
 msgstr "Preskočiť"
 
@@ -9488,9 +9480,6 @@ msgstr "Niečo ho budí, takže v taške nemusí zostať uspaný."
 msgid "Sound and sleep test"
 msgstr "Test zvuku a spánku"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Hovorte teraz 5 sekúnd. Potom sa to prehrá."
-
 msgid "Speakers and mic"
 msgstr "Reproduktory a mikrofón"
 
@@ -9663,21 +9652,8 @@ msgstr ""
 "Pripojené káblom. Nenašli sa žiadne siete Wi-Fi, takže sa Wi-Fi nebude "
 "testovať."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Pripojené káblom. Ak chcete otestovať aj Wi-Fi, kliknite nižšie na sieť."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Pripojené k sieti {network}. Wi-Fi sa bude testovať."
-
 msgid "Could not connect to {network}."
 msgstr "Nepodarilo sa pripojiť k sieti {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Nepodarilo sa pripojiť k sieti {network}. Skontrolujte heslo a kliknite na "
-"ňu znova."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9703,12 +9679,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Nepripojené a nenašli sa žiadne siete Wi-Fi, takže sa Wi-Fi nebude testovať."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Nepripojené. Kliknite nižšie na svoju sieť Wi-Fi, aby sa otestovala aj Wi-"
-"Fi."
 
 msgid "Other"
 msgstr "Ostatné"
@@ -9749,17 +9719,8 @@ msgstr "Spúšťanie"
 msgid "Starting the test."
 msgstr "Test sa spúšťa."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Krok 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Krok 2: Čo sa stane"
-
 msgid "Test finished. The results are below."
 msgstr "Test je hotový. Výsledky sú nižšie."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Testuje sa kamera, Wi-Fi a Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofón nedokázal nahrávať."
@@ -9767,30 +9728,9 @@ msgstr "Mikrofón nedokázal nahrávať."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Tento počítač je pripojený k sieti {network}. Kliknite na Ďalej."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr "Trvá to asi 1 minútu. Tón sa prehrá raz, kým mikrofón počúva."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Trvá to asi {minutes} min. Tón sa prehrá {tones} krát alebo viackrát, kým "
-"mikrofón počúva. Obrazovka sa {sleeps} krát vypne asi na 20 sekúnd a sama sa"
-" znova zapne. Počas testu nezatvárajte kryt ani nestláčajte žiadne klávesy. "
-"Ak zostane obrazovka čierna dlhšie ako 30 sekúnd, tento počítač sa sám "
-"neprebúdza správne: prebuďte ho stlačením tlačidla napájania."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Zapnite zariadenie Bluetooth v blízkosti a potom kliknite na Spustiť test."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Zadajte heslo pre {network} a potom kliknite na Pripojiť."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: pripojené k sieti {network}."
@@ -9798,3 +9738,195 @@ msgstr "Wi-Fi: pripojené k sieti {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live USB sa pred testom opýta, najprv na Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Tón sa prehrá niekoľkokrát. Mikrofón pokaždým niekoľko sekúnd nahráva, aby "
+"ho zachytil. Nahrávky sa hneď odstránia a nikdy sa neukladajú ani "
+"neposielajú."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Na konci budete požiadaní, aby ste na touchpade postupne klepli, klikli "
+"pravým tlačidlom a posúvali obsah."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Kliknite na názov svojej siete Wi-Fi."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Napriek tomu sa pripojiť k Wi-Fi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Pripojte sa k Wi-Fi alebo najprv kliknite na Preskočiť Wi-Fi."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Pripojené káblom. Ak chcete otestovať aj Wi-Fi, kliknite na názov svojej "
+"siete Wi-Fi."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Po pripojení test overí, že Wi-Fi funguje, stiahnutím malého testovacieho "
+"súboru. Ak potom nainštalujete EvenKeelOS, tento počítač zostane pripojený k"
+" tejto sieti. Ak to preskočíte, Wi-Fi sa nebude testovať a zvyšok testu sa "
+"aj tak vykoná."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Nepodarilo sa pripojiť k sieti {network}. Heslo môže byť nesprávne. "
+"Kliknutím na sieť to skúste znova."
+
+msgid "Didn't work after waking up."
+msgstr "Po prebudení nefungovalo."
+
+msgid "Didn't work."
+msgstr "Nefungovalo."
+
+msgid "Left click"
+msgstr "Kliknutie ľavým tlačidlom"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Vyžaduje heslo. Signál {percent} %."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Heslo nie je potrebné. Signál {percent} %."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Netestované: preskočili ste pripojenie k Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Netestované: preskočili ste to."
+
+msgid "Not tested: you switched it off."
+msgstr "Netestované: vypli ste to."
+
+msgid "Right click"
+msgstr "Kliknutie pravým tlačidlom"
+
+msgid "Scrolling"
+msgstr "Posúvanie"
+
+msgid "Skip Wi-Fi"
+msgstr "Preskočiť Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Posuňte po touchpade dva prsty nahor alebo nadol."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "Hovorte teraz. Nahráva 5 sekúnd, raz ich prehrá a potom ich odstráni."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Krok 1: Pripojenie k Wi-Fi (môžete ho preskočiť)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Krok 2: Vyberte, čo sa má testovať"
+
+msgid "Switch on at least one part to test."
+msgstr "Zapnite aspoň jednu časť, ktorú chcete testovať."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Raz klepnite na touchpad jedným prstom alebo ho stlačte, kým nekliknie."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Klepnite na touchpad dvoma prstami naraz alebo ho stlačte dvoma prstami."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Testuje sa Wi-Fi a Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Testuje sa kamera."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera nasníma niekoľko záberov, aby sa overilo, že nie sú čierne. Môže sa "
+"rozsvietiť jej svetlo. Zábery sa hneď odstránia a nikdy sa nezobrazujú, "
+"neukladajú ani neposielajú."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Obrazovka sa asi na 20 sekúnd vypne a sama sa znova zapne, a to 10-krát. "
+"Nezatvárajte veko a nestláčajte žiadne klávesy. Ak obrazovka zostane čierna "
+"dlhšie ako 30 sekúnd, stlačte vypínač: tento počítač sa sám správne "
+"neprebúdza."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Obrazovka sa asi na 20 sekúnd vypne a sama sa znova zapne, a to 3-krát. "
+"Nezatvárajte veko a nestláčajte žiadne klávesy. Ak obrazovka zostane čierna "
+"dlhšie ako 30 sekúnd, stlačte vypínač: tento počítač sa sám správne "
+"neprebúdza."
+
+msgid "This takes about {minutes} min."
+msgstr "Trvá to asi {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Touchpad, krok {n} z 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Zadajte heslo pre {network} do poľa nižšie. Je to rovnaké heslo, aké pre "
+"túto sieť používa váš telefón alebo iné počítače. Často býva vytlačené na "
+"štítku na vašom routeri Wi-Fi."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Používajte touchpad, nie myš. Zostávajúce sekundy: {seconds}. Stlačte Esc, "
+"ak chcete preskočiť test touchpadu."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi a Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi stiahne malý testovací súbor z fedoraproject.org. Bluetooth hľadá "
+"zariadenia v okolí, ale k žiadnemu sa nepripojí."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Heslo k Wi-Fi pre {network}"
+
+msgid "Works after waking up."
+msgstr "Po prebudení funguje."
+
+msgid "Works."
+msgstr "Funguje."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Preskočili ste Wi-Fi, takže sa Wi-Fi nebude testovať."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Test live USB sa opýta, čo testovať, a skontroluje touchpad"

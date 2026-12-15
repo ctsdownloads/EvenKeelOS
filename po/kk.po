@@ -3916,14 +3916,6 @@ msgstr "Көрсету: {target}"
 msgid "Show the file"
 msgstr "Файлды көрсету"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Сигнал {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Сигнал {percent}%, пароль қажет"
-
 msgid "Skip"
 msgstr "Өткізіп жіберу"
 
@@ -9494,9 +9486,6 @@ msgstr "Оны бірдеңе оятады, сондықтан сөмкеде ұ
 msgid "Sound and sleep test"
 msgstr "Дыбыс және ұйқы сынағы"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Қазір 5 секунд сөйлеңіз. Содан кейін ол қайта ойнатылады."
-
 msgid "Speakers and mic"
 msgstr "Динамиктер және микрофон"
 
@@ -9669,21 +9658,8 @@ msgstr ""
 "Кабель арқылы қосылған. Wi-Fi желілері табылмады, сондықтан Wi-Fi "
 "сыналмайды."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Кабель арқылы қосылған. Wi-Fi желісін де сынау үшін төмендегі желіні "
-"басыңыз."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} желісіне қосылған. Wi-Fi сыналады."
-
 msgid "Could not connect to {network}."
 msgstr "{network} желісіне қосыла алмады."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"{network} желісіне қосыла алмады. Парольді тексеріп, желіні қайта басыңыз."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "{network} желісіне қосыла алмады. Қайталап көру үшін желіні басыңыз."
@@ -9707,10 +9683,6 @@ msgstr ""
 msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "Қосылмаған және Wi-Fi желілері табылмады, сондықтан Wi-Fi сыналмайды."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr "Қосылмаған. Wi-Fi де сыналуы үшін төмендегі Wi-Fi желісін басыңыз."
 
 msgid "Other"
 msgstr "Басқа"
@@ -9751,17 +9723,8 @@ msgstr "Іске қосылу"
 msgid "Starting the test."
 msgstr "Сынақ басталуда."
 
-msgid "Step 1: Wi-Fi"
-msgstr "1-қадам: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "2-қадам: Не болады"
-
 msgid "Test finished. The results are below."
 msgstr "Сынақ аяқталды. Нәтижелер төменде."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Камера, Wi-Fi және Bluetooth сынаққа алынуда."
 
 msgid "The microphone couldn't record."
 msgstr "Микрофон жаза алмады."
@@ -9769,32 +9732,10 @@ msgstr "Микрофон жаза алмады."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Бұл компьютер {network} желісіне қосылған. «Келесі» түймесін басыңыз."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Бұл шамамен 1 минут алады. Микрофон тыңдап тұрғанда тон бір рет ойнатылады."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Бұл шамамен {minutes} минут алады. Микрофон тыңдап тұрғанда тон {tones} рет "
-"немесе одан да көп ойнатылады. Экран {sleeps} рет шамамен 20 секундқа өшіп, "
-"өздігінен қайта қосылады. Сынақ кезінде қақпағын жаппаңыз және ешбір пернені"
-" баспаңыз. Экран 30 секундтан артық қара болып тұрса, бұл компьютер "
-"өздігінен дұрыс оянбайды: оятуға қуат түймесін басыңыз."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Жақын жердегі Bluetooth құрылғысын қосып, «Сынақты іске қосу» түймесін "
 "басыңыз."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "{network} үшін парольді енгізіп, «Қосылу» түймесін басыңыз."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: {network} желісіне қосылған."
@@ -9802,3 +9743,202 @@ msgstr "Wi-Fi: {network} желісіне қосылған."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live USB сынаққа дейін сұрайды, алдымен Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Тон бірнеше рет ойнатылады. Микрофон оны есту үшін әр жолы бірнеше секунд "
+"жазады. Жазбалар бірден жойылады және ешқашан сақталмайды немесе "
+"жіберілмейді."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Соңында сізден сенсорлық тақтада түртуді, оң жақпен басуды және айналдыруды "
+"бір-бірден орындау сұралады."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Wi-Fi желіңіздің атауын басыңыз."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Wi-Fi желісіне бәрібір қосылу"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr ""
+"Wi-Fi желісіне қосылыңыз немесе алдымен «Wi-Fi-ды өткізу» түймесін басыңыз."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Кабель арқылы қосылған. Wi-Fi желісін де сынау үшін Wi-Fi желіңіздің атауын "
+"басыңыз."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Қосылғанда сынақ шағын сынақ файлын жүктеп алу арқылы Wi-Fi жұмыс істейтінін"
+" тексере алады. Одан кейін EvenKeelOS орнатсаңыз, бұл компьютер осы желіге "
+"қосылған күйде қалады. Егер өткізіп жіберсеңіз, Wi-Fi сыналмайды, ал "
+"сынақтың қалған бөлігі бәрібір орындалады."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"{network} желісіне қосыла алмады. Пароль қате болуы мүмкін. Қайталап көру "
+"үшін желіні басыңыз."
+
+msgid "Didn't work after waking up."
+msgstr "Оянғаннан кейін жұмыс істемеді."
+
+msgid "Didn't work."
+msgstr "Жұмыс істемеді."
+
+msgid "Left click"
+msgstr "Сол жақпен басу"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Пароль қажет. Сигнал {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Пароль қажет емес. Сигнал {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Сыналмады: Wi-Fi желісіне қосылуды өткізіп жібердіңіз."
+
+msgid "Not tested: you skipped it."
+msgstr "Сыналмады: оны өткізіп жібердіңіз."
+
+msgid "Not tested: you switched it off."
+msgstr "Сыналмады: оны өшіріп тастадыңыз."
+
+msgid "Right click"
+msgstr "Оң жақпен басу"
+
+msgid "Scrolling"
+msgstr "Айналдыру"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi-ды өткізу"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Сенсорлық тақтада екі саусақты жоғары немесе төмен сырғытыңыз."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Қазір сөйлеңіз. Ол 5 секунд жазады, бір рет қайта ойнатады, содан кейін "
+"жояды."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "1-қадам: Wi-Fi желісіне қосылу (оны өткізіп жіберуге болады)"
+
+msgid "Step 2: Choose what to test"
+msgstr "2-қадам: Нені сынау керектігін таңдаңыз"
+
+msgid "Switch on at least one part to test."
+msgstr "Сынау үшін кемінде бір бөлікті қосыңыз."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Сенсорлық тақтаны бір саусақпен бір рет түртіңіз немесе сырт еткенше төмен "
+"басыңыз."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Сенсорлық тақтаны екі саусақпен бір уақытта түртіңіз немесе екі саусақпен "
+"төмен басыңыз."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wi-Fi және Bluetooth сынаққа алынуда."
+
+msgid "Testing the camera."
+msgstr "Камера сынаққа алынуда."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Камера суреттер қара емес екенін тексеру үшін бірнеше сурет түсіреді. Оның "
+"жарығы жануы мүмкін. Суреттер бірден жойылады және ешқашан көрсетілмейді, "
+"сақталмайды немесе жіберілмейді."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Экран шамамен 20 секундқа 10 рет өшеді және өздігінен қайта қосылады. "
+"Қақпақты жаппаңыз және ешқандай пернені баспаңыз. Егер экран 30 секундтан "
+"артық қара болып тұрса, қуат түймесін басыңыз: бұл компьютер өздігінен дұрыс"
+" оянбайды."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Экран шамамен 20 секундқа 3 рет өшеді және өздігінен қайта қосылады. "
+"Қақпақты жаппаңыз және ешқандай пернені баспаңыз. Егер экран 30 секундтан "
+"артық қара болып тұрса, қуат түймесін басыңыз: бұл компьютер өздігінен дұрыс"
+" оянбайды."
+
+msgid "This takes about {minutes} min."
+msgstr "Бұл шамамен {minutes} мин алады."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Сенсорлық тақта, {n}/3-қадам: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Төмендегі өріске {network} үшін парольді енгізіңіз. Бұл телефоныңыз немесе "
+"басқа компьютерлер осы желі үшін қолданатын пароль. Ол жиі Wi-Fi "
+"роутеріңіздегі жапсырмада басылып тұрады."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Тінтуірді емес, сенсорлық тақтаны қолданыңыз. Қалған секунд: {seconds}. "
+"Сенсорлық тақта сынағын өткізу үшін Esc пернесін басыңыз."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi және Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi fedoraproject.org сайтынан шағын сынақ файлын жүктеп алады. Bluetooth "
+"жақын маңдағы құрылғыларды іздейді, бірақ ешқайсысына қосылмайды."
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} үшін Wi-Fi паролі"
+
+msgid "Works after waking up."
+msgstr "Оянғаннан кейін жұмыс істейді."
+
+msgid "Works."
+msgstr "Жұмыс істейді."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Wi-Fi желісін өткізіп жібердіңіз, сондықтан Wi-Fi сыналмайды."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Live USB сынағы нені сынау керектігін сұрайды және сенсорлық тақтаны "
+"тексереді"

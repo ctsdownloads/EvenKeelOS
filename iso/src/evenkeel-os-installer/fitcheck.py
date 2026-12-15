@@ -14,7 +14,7 @@ from evenkeel_os_ui import answer  # noqa: E402
 
 SYS = "/sys"
 PROC = "/proc"
-GOOD, LIMITED, BAD = "good", "limited", "bad"
+GOOD, LIMITED, BAD, SKIPPED = "good", "limited", "bad", "skipped"     # skipped: the person chose not to test it
 # The USB stick's test entry, and the room it pretends the firmware storage has left.
 TEST_FULL = "evenkeel.test=firmware-full"
 PRETEND_FREE = 8 * 1024
@@ -273,7 +273,7 @@ def check():
 def report(results):
     """The results as text, for a file."""
     lines = ["EvenKeelOS fit check", ""]
-    marks = {GOOD: "OK", LIMITED: "LIMITED", BAD: "PROBLEM"}
+    marks = {GOOD: "OK", LIMITED: "LIMITED", BAD: "PROBLEM", SKIPPED: "NOT TESTED"}
     for level, part_raw, found_raw, todo_raw in results:
         part, found, todo = (getattr(x, "english", x) for x in (part_raw, found_raw, todo_raw))
         lines.append(f"[{marks[level]}] {part}: {found}" + (f" {todo}" if todo else ""))

@@ -3944,14 +3944,6 @@ msgstr "Tunjukkan kepada saya: {target}"
 msgid "Show the file"
 msgstr "Tunjukkan fail"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Isyarat {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Isyarat {percent}%, kata laluan diperlukan"
-
 msgid "Skip"
 msgstr "Langkau"
 
@@ -9572,9 +9564,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Ujian bunyi dan tidur"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Bercakap sekarang selama 5 saat. Kemudian ia dimainkan semula."
-
 msgid "Speakers and mic"
 msgstr "Pembesar suara dan mikrofon"
 
@@ -9752,22 +9741,8 @@ msgstr ""
 "Disambungkan melalui kabel. Tiada rangkaian Wi-Fi ditemui, jadi Wi-Fi tidak "
 "akan diuji."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Disambungkan melalui kabel. Untuk menguji Wi-Fi juga, klik satu rangkaian di"
-" bawah."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Disambungkan ke {network}. Wi-Fi akan diuji."
-
 msgid "Could not connect to {network}."
 msgstr "Tidak dapat bersambung ke {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Tidak dapat bersambung ke {network}. Semak kata laluan, kemudian klik "
-"padanya semula."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "Tidak dapat bersambung ke {network}. Klik padanya untuk cuba lagi."
@@ -9793,12 +9768,6 @@ msgid ""
 msgstr ""
 "Tidak bersambung, dan tiada rangkaian Wi-Fi ditemui, jadi Wi-Fi tidak akan "
 "diuji."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Tidak bersambung. Klik rangkaian Wi-Fi anda di bawah supaya Wi-Fi boleh "
-"diuji juga."
 
 msgid "Other"
 msgstr "Lain-lain"
@@ -9841,17 +9810,8 @@ msgstr "Permulaan"
 msgid "Starting the test."
 msgstr "Memulakan ujian."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Langkah 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Langkah 2: Apa yang berlaku"
-
 msgid "Test finished. The results are below."
 msgstr "Ujian selesai. Keputusan ada di bawah."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Menguji kamera, Wi-Fi dan Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofon tidak dapat merakam."
@@ -9859,32 +9819,8 @@ msgstr "Mikrofon tidak dapat merakam."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Komputer ini bersambung ke {network}. Klik Seterusnya."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Ini mengambil masa kira-kira 1 minit. Satu nada dimainkan sekali semasa "
-"mikrofon mendengar."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Ini mengambil masa kira-kira {minutes} minit. Satu nada dimainkan {tones} "
-"kali atau lebih semasa mikrofon mendengar. Skrin dimatikan {sleeps} kali "
-"selama kira-kira 20 saat dan dihidupkan semula dengan sendiri. Jangan tutup "
-"penutup atau tekan sebarang kekunci semasa ujian. Jika skrin kekal hitam "
-"lebih daripada 30 saat, komputer ini tidak bangun dengan betul dengan "
-"sendiri: tekan butang kuasa untuk membangunkannya."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "Hidupkan peranti Bluetooth berdekatan, kemudian klik Jalankan ujian."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Taip kata laluan untuk {network}, kemudian klik Sambung."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: bersambung ke {network}."
@@ -9892,3 +9828,200 @@ msgstr "Wi-Fi: bersambung ke {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "USB langsung bertanya sebelum ujiannya, dengan Wi-Fi dahulu"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Satu nada dimainkan beberapa kali. Mikrofon merakam beberapa saat setiap "
+"kali untuk mendengarnya. Rakaman dipadam serta-merta dan tidak pernah "
+"disimpan atau dihantar."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Pada akhirnya, anda diminta mengetuk, klik kanan dan tatal pada pad sentuh, "
+"satu demi satu."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Klik nama rangkaian Wi-Fi anda."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Tetap sambung ke Wi-Fi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Sambung ke Wi-Fi atau klik Langkau Wi-Fi dahulu."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Disambungkan melalui kabel. Untuk menguji Wi-Fi juga, klik nama rangkaian "
+"Wi-Fi anda."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Dengan menyambung, ujian boleh menyemak bahawa Wi-Fi berfungsi dengan memuat"
+" turun fail ujian yang kecil. Jika anda memasang EvenKeelOS selepas itu, "
+"komputer ini kekal bersambung ke rangkaian ini. Jika anda melangkauinya, Wi-"
+"Fi tidak diuji dan baki ujian masih dijalankan."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Tidak dapat bersambung ke {network}. Kata laluan mungkin salah. Klik pada "
+"rangkaian itu untuk cuba lagi."
+
+msgid "Didn't work after waking up."
+msgstr "Tidak berfungsi selepas bangun."
+
+msgid "Didn't work."
+msgstr "Tidak berfungsi."
+
+msgid "Left click"
+msgstr "Klik kiri"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Memerlukan kata laluan. Isyarat {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Tiada kata laluan diperlukan. Isyarat {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Tidak diuji: anda melangkau penyambungan ke Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Tidak diuji: anda melangkaunya."
+
+msgid "Not tested: you switched it off."
+msgstr "Tidak diuji: anda telah mematikannya."
+
+msgid "Right click"
+msgstr "Klik kanan"
+
+msgid "Scrolling"
+msgstr "Penatalan"
+
+msgid "Skip Wi-Fi"
+msgstr "Langkau Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Luncurkan dua jari ke atas atau ke bawah pada pad sentuh."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Bercakaplah sekarang. Ia merakam 5 saat, memainkannya semula sekali, "
+"kemudian memadamnya."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Langkah 1: Sambung ke Wi-Fi (anda boleh melangkaunya)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Langkah 2: Pilih apa yang hendak diuji"
+
+msgid "Switch on at least one part to test."
+msgstr "Hidupkan sekurang-kurangnya satu bahagian untuk diuji."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Ketuk pad sentuh sekali dengan satu jari, atau tekannya ke bawah sehingga "
+"berklik."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Ketuk pad sentuh dengan dua jari serentak, atau tekannya ke bawah dengan dua"
+" jari."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Menguji Wi-Fi dan Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Menguji kamera."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera mengambil beberapa gambar untuk menyemak bahawa gambar itu tidak "
+"hitam. Lampunya mungkin menyala. Gambar dipadam serta-merta dan tidak pernah"
+" ditunjukkan, disimpan atau dihantar."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Skrin dimatikan 10 kali selama kira-kira 20 saat dan dihidupkan semula "
+"dengan sendirinya. Jangan tutup penutup atau tekan sebarang kekunci. Jika "
+"skrin kekal hitam lebih daripada 30 saat, tekan butang kuasa: komputer ini "
+"tidak bangun dengan betul dengan sendirinya."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Skrin dimatikan 3 kali selama kira-kira 20 saat dan dihidupkan semula dengan"
+" sendirinya. Jangan tutup penutup atau tekan sebarang kekunci. Jika skrin "
+"kekal hitam lebih daripada 30 saat, tekan butang kuasa: komputer ini tidak "
+"bangun dengan betul dengan sendirinya."
+
+msgid "This takes about {minutes} min."
+msgstr "Ini mengambil masa kira-kira {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Pad sentuh, langkah {n} daripada 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Taip kata laluan untuk {network} dalam kotak di bawah. Ia kata laluan yang "
+"sama yang digunakan oleh telefon atau komputer lain anda untuk rangkaian "
+"ini. Ia sering dicetak pada pelekat pada penghala Wi-Fi anda."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Gunakan pad sentuh, bukan tetikus. Saat berbaki: {seconds}. Tekan Esc untuk "
+"melangkau ujian pad sentuh."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi dan Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi memuat turun fail ujian kecil daripada fedoraproject.org. Bluetooth "
+"mencari peranti berdekatan tetapi tidak bersambung dengan mana-mana."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Kata laluan Wi-Fi untuk {network}"
+
+msgid "Works after waking up."
+msgstr "Berfungsi selepas bangun."
+
+msgid "Works."
+msgstr "Berfungsi."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Anda melangkau Wi-Fi, jadi Wi-Fi tidak akan diuji."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Ujian USB langsung bertanya apa yang hendak diuji dan menyemak pad sentuh"

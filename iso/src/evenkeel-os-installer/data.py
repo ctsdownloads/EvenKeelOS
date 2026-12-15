@@ -196,8 +196,8 @@ def wifi_about(wifi):
         return _("Connected")
     if wifi["sign_in"]:
         return _("Needs a work or school sign-in. Join it from the menu at the top right of the screen.")
-    return (_("Signal {percent}%, password needed") if wifi["secured"] else _("Signal {percent}%")).format(
-        percent=wifi["signal"])
+    return (_("Needs a password. Signal {percent}%.") if wifi["secured"] else
+            _("No password needed. Signal {percent}%.")).format(percent=wifi["signal"])
 
 
 def network():

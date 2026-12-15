@@ -3962,14 +3962,6 @@ msgstr "Taispeáin dom: {target}"
 msgid "Show the file"
 msgstr "Taispeáin an comhad"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Comhartha {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Comhartha {percent}%, teastaíonn focal faire"
-
 msgid "Skip"
 msgstr "Scipeáil"
 
@@ -9623,9 +9615,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Tástáil fhuaime agus codlata"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Labhair anois ar feadh 5 soicind. Ansin seinntear ar ais é."
-
 msgid "Speakers and mic"
 msgstr "Callairí agus micreafón"
 
@@ -9804,22 +9793,8 @@ msgstr ""
 "Ceangailte le cábla. Níor aimsíodh aon líonraí Wi-Fi, mar sin ní thástálfar "
 "an Wi-Fi."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Ceangailte le cábla. Chun an Wi-Fi a thástáil freisin, cliceáil líonra "
-"thíos."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Ceangailte le {network}. Tástálfar an Wi-Fi."
-
 msgid "Could not connect to {network}."
 msgstr "Níorbh fhéidir ceangal le {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Níorbh fhéidir ceangal le {network}. Seiceáil an focal faire, ansin cliceáil"
-" air arís."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9847,12 +9822,6 @@ msgid ""
 msgstr ""
 "Gan cheangal, agus níor aimsíodh aon líonraí Wi-Fi, mar sin ní thástálfar an"
 " Wi-Fi."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Gan cheangal. Cliceáil do líonra Wi-Fi thíos ionas gur féidir an Wi-Fi a "
-"thástáil freisin."
 
 msgid "Other"
 msgstr "Eile"
@@ -9894,17 +9863,8 @@ msgstr "Tosú"
 msgid "Starting the test."
 msgstr "Tús á chur leis an tástáil."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Céim 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Céim 2: Cad a tharlaíonn"
-
 msgid "Test finished. The results are below."
 msgstr "Tá an tástáil críochnaithe. Tá na torthaí thíos."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "An ceamara, an Wi-Fi agus an Bluetooth á dtástáil."
 
 msgid "The microphone couldn't record."
 msgstr "Níorbh fhéidir leis an micreafón taifeadadh."
@@ -9912,33 +9872,9 @@ msgstr "Níorbh fhéidir leis an micreafón taifeadadh."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Tá an ríomhaire seo ceangailte le {network}. Cliceáil Ar Aghaidh."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Tógann sé seo thart ar 1 nóiméad. Seinntear tón uair amháin agus an "
-"micreafón ag éisteacht."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Tógann sé seo thart ar {minutes} nóiméad. Seinntear tón {tones} uair nó níos"
-" mó agus an micreafón ag éisteacht. Casfar an scáileán as {sleeps} uair ar "
-"feadh thart ar 20 soicind agus casfar air arís é leis féin. Ná dún an clár "
-"ná brúigh aon eochair le linn na tástála. Má fhanann an scáileán dubh ar "
-"feadh níos mó ná 30 soicind, ní dhúisíonn an ríomhaire seo i gceart leis "
-"féin: brúigh an cnaipe cumhachta chun é a dhúiseacht."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Cas ar ghléas Bluetooth in aice láimhe, ansin cliceáil Rith an tástáil."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Clóscríobh an focal faire do {network}, ansin cliceáil Ceangail."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: ceangailte le {network}."
@@ -9946,3 +9882,201 @@ msgstr "Wi-Fi: ceangailte le {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Fiafraíonn an USB beo roimh a thástáil, agus an Wi-Fi ar dtús"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Seinntear tón cúpla uair. Déanann an micreafón taifead ar chúpla soicind "
+"gach uair chun é a chloisteáil. Scriostar na taifid láithreach agus ní "
+"shábháiltear ná ní sheoltar choíche iad."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Ag an deireadh, iarrtar ort tapáil, cliceáil ar dheis agus scrollú ar an "
+"gceap tadhaill, ceann ar cheann."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Cliceáil ainm do líonra Wi-Fi."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Ceangail le Wi-Fi ar aon nós"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Ceangail leis an Wi-Fi nó cliceáil Scipeáil Wi-Fi ar dtús."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Ceangailte le cábla. Chun an Wi-Fi a thástáil freisin, cliceáil ainm do "
+"líonra Wi-Fi."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Ligeann ceangal don tástáil a sheiceáil go n-oibríonn an Wi-Fi trí chomhad "
+"beag tástála a íoslódáil. Má shuiteálann tú EvenKeelOS ina dhiaidh sin, "
+"fanfaidh an ríomhaire seo ceangailte leis an líonra seo. Má scipeálann tú é,"
+" ní thástálfar an Wi-Fi agus rithfidh an chuid eile den tástáil fós."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Níorbh fhéidir ceangal le {network}. B'fhéidir go bhfuil an focal faire "
+"mícheart. Cliceáil an líonra chun iarracht eile a dhéanamh."
+
+msgid "Didn't work after waking up."
+msgstr "Níor oibrigh sé tar éis múscailt."
+
+msgid "Didn't work."
+msgstr "Níor oibrigh sé."
+
+msgid "Left click"
+msgstr "Cliceáil chlé"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Teastaíonn focal faire. Comhartha {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Níl focal faire ag teastáil. Comhartha {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Gan tástáil: scipeáil tú ceangal leis an Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "Gan tástáil: scipeáil tú é."
+
+msgid "Not tested: you switched it off."
+msgstr "Gan tástáil: chas tú as é."
+
+msgid "Right click"
+msgstr "Cliceáil dheas"
+
+msgid "Scrolling"
+msgstr "Scrollú"
+
+msgid "Skip Wi-Fi"
+msgstr "Scipeáil Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Sleamhnaigh dhá mhéar suas nó síos ar an gceap tadhaill."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Labhair anois. Déanann sé taifead ar 5 soicind, seinneann sé ar ais iad uair"
+" amháin, ansin scriosann sé iad."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Céim 1: Ceangail leis an Wi-Fi (is féidir leat é a scipeáil)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Céim 2: Roghnaigh cad atá le tástáil"
+
+msgid "Switch on at least one part to test."
+msgstr "Cas air ar a laghad cuid amháin le tástáil."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Tapáil an ceap tadhaill uair amháin le méar amháin, nó brúigh síos é go dtí "
+"go gcliceálann sé."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Tapáil an ceap tadhaill le dhá mhéar ag an am céanna, nó brúigh síos é le "
+"dhá mhéar."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "An Wi-Fi agus an Bluetooth á dtástáil."
+
+msgid "Testing the camera."
+msgstr "An ceamara á thástáil."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Tógann an ceamara roinnt pictiúr chun seiceáil nach bhfuil siad dubh. "
+"D'fhéadfadh a solas lasadh. Scriostar na pictiúir láithreach agus ní "
+"thaispeántar, ní shábháiltear ná ní sheoltar choíche iad."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Casfar an scáileán as 10 n-uaire ar feadh thart ar 20 soicind, agus casfar "
+"air arís é leis féin. Ná dún an clúdach agus ná brúigh aon eochair. Má "
+"fhanann an scáileán dubh níos mó ná 30 soicind, brúigh an cnaipe cumhachta: "
+"ní mhúsclaíonn an ríomhaire seo i gceart leis féin."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Casfar an scáileán as 3 huaire ar feadh thart ar 20 soicind, agus casfar air"
+" arís é leis féin. Ná dún an clúdach agus ná brúigh aon eochair. Má fhanann "
+"an scáileán dubh níos mó ná 30 soicind, brúigh an cnaipe cumhachta: ní "
+"mhúsclaíonn an ríomhaire seo i gceart leis féin."
+
+msgid "This takes about {minutes} min."
+msgstr "Tógann sé seo thart ar {minutes} nóim."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Ceap tadhaill, céim {n} as 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Clóscríobh an focal faire do {network} sa bhosca thíos. Is é an focal faire "
+"céanna é a úsáideann do ghuthán nó ríomhairí eile don líonra seo. Is minic a"
+" bhíonn sé priontáilte ar greamán ar do ródaire Wi-Fi."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Úsáid an ceap tadhaill, ní luch. Soicindí fágtha: {seconds}. Brúigh Esc chun"
+" an tástáil ceap tadhaill a scipeáil."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi agus Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Íoslódálann an Wi-Fi comhad beag tástála ó fedoraproject.org. Cuardaíonn an "
+"Bluetooth feistí in aice láimhe ach ní cheanglaíonn sé le ceann ar bith."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Focal faire Wi-Fi do {network}"
+
+msgid "Works after waking up."
+msgstr "Oibríonn sé tar éis múscailt."
+
+msgid "Works."
+msgstr "Oibríonn sé."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Scipeáil tú an Wi-Fi, mar sin ní thástálfar an Wi-Fi."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Fiafraíonn an tástáil USB beo cad atá le tástáil agus seiceálann sí an ceap "
+"tadhaill"

@@ -3981,14 +3981,6 @@ msgstr "Mutassa meg: {target}"
 msgid "Show the file"
 msgstr "Fájl megjelenítése"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Jelerősség: {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Jelerősség: {percent}%, jelszó szükséges"
-
 msgid "Skip"
 msgstr "Kihagyás"
 
@@ -9576,9 +9568,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Hang- és alvásteszt"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Beszéljen most 5 másodpercig. Utána visszajátssza."
-
 msgid "Speakers and mic"
 msgstr "Hangszórók és mikrofon"
 
@@ -9758,22 +9747,8 @@ msgstr ""
 "Kábellel csatlakoztatva. Nem található Wi-Fi-hálózat, ezért a Wi-Fi nem lesz"
 " tesztelve."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Kábellel csatlakoztatva. A Wi-Fi teszteléséhez is kattintson lent egy "
-"hálózatra."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Csatlakoztatva: {network}. A Wi-Fi tesztelve lesz."
-
 msgid "Could not connect to {network}."
 msgstr "Nem sikerült csatlakozni ide: {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Nem sikerült csatlakozni ide: {network}. Ellenőrizze a jelszót, majd "
-"kattintson rá újra."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9800,12 +9775,6 @@ msgid ""
 msgstr ""
 "Nincs csatlakozás, és nem található Wi-Fi-hálózat, ezért a Wi-Fi nem lesz "
 "tesztelve."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Nincs csatlakozás. Kattintson lent a Wi-Fi-hálózatára, hogy a Wi-Fi is "
-"tesztelhető legyen."
 
 msgid "Other"
 msgstr "Egyéb"
@@ -9846,17 +9815,8 @@ msgstr "Indítás"
 msgid "Starting the test."
 msgstr "A teszt indul."
 
-msgid "Step 1: Wi-Fi"
-msgstr "1. lépés: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "2. lépés: Mi történik"
-
 msgid "Test finished. The results are below."
 msgstr "A teszt befejeződött. Az eredmények lent láthatók."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "A kamera, a Wi-Fi és a Bluetooth tesztelése."
 
 msgid "The microphone couldn't record."
 msgstr "A mikrofon nem tudott felvenni."
@@ -9866,35 +9826,10 @@ msgstr ""
 "Ez a számítógép csatlakoztatva van ide: {network}. Kattintson a „Tovább” "
 "gombra."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Ez körülbelül 1 percig tart. Egy hang egyszer szól, miközben a mikrofon "
-"figyel."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Ez körülbelül {minutes} percig tart. Egy hang legalább {tones} alkalommal "
-"szól, miközben a mikrofon figyel. A képernyő {sleeps} alkalommal kikapcsol "
-"körülbelül 20 másodpercre, és magától újra bekapcsol. A teszt alatt ne "
-"csukja le a fedelet, és ne nyomjon meg egyetlen billentyűt sem. Ha a "
-"képernyő 30 másodpercnél tovább fekete marad, ez a számítógép magától nem "
-"ébred fel rendesen: nyomja meg a bekapcsológombot, hogy felébressze."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Kapcsoljon be egy közeli Bluetooth-eszközt, majd kattintson a „Teszt "
 "futtatása” gombra."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr ""
-"Írja be a(z) {network} jelszavát, majd kattintson a „Csatlakozás” gombra."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: csatlakoztatva ide: {network}."
@@ -9902,3 +9837,197 @@ msgstr "Wi-Fi: csatlakoztatva ide: {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Az élő USB a teszt előtt rákérdez, először a Wi-Fivel"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Egy hang többször lejátszódik. A mikrofon minden alkalommal néhány "
+"másodpercet rögzít, hogy meghallja. A felvételek azonnal törlődnek, és soha "
+"nem kerülnek mentésre vagy elküldésre."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"A végén megkérjük, hogy az érintőtáblán egyenként koppintson, kattintson "
+"jobb gombbal, és görgessen."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Kattintson a Wi-Fi-hálózata nevére."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Mégis csatlakozás a Wi-Fi-hez"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr ""
+"Csatlakozzon a Wi-Fi-hez, vagy előbb kattintson a „Wi-Fi kihagyása” gombra."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Kábellel csatlakoztatva. A Wi-Fi tesztelésához is kattintson a Wi-Fi-"
+"hálózata nevére."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"A csatlakozással a teszt egy kis tesztfájl letöltésével ellenőrizheti, hogy "
+"a Wi-Fi működik-e. Ha ezután telepíti az EvenKeelOS-t, ez a számítógép "
+"csatlakoztatva marad ehhez a hálózathoz. Ha kihagyja, a Wi-Fi nem lesz "
+"tesztelve, a teszt többi része pedig továbbra is lefut."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Nem sikerült csatlakozni ehhez: {network}. Lehet, hogy a jelszó rossz. "
+"Kattintson a hálózatra az újrapróbáláshoz."
+
+msgid "Didn't work after waking up."
+msgstr "Az ébredés után nem működött."
+
+msgid "Didn't work."
+msgstr "Nem működött."
+
+msgid "Left click"
+msgstr "Bal kattintás"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Jelszó szükséges. Jelerősség: {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Nincs szükség jelszóra. Jelerősség: {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Nem tesztelve: kihagyta a Wi-Fi-hez csatlakozást."
+
+msgid "Not tested: you skipped it."
+msgstr "Nem tesztelve: kihagyta."
+
+msgid "Not tested: you switched it off."
+msgstr "Nem tesztelve: kikapcsolta."
+
+msgid "Right click"
+msgstr "Jobb kattintás"
+
+msgid "Scrolling"
+msgstr "Görgetés"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi kihagyása"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Csúsztasson két ujjat felfelé vagy lefelé az érintőtáblán."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "Most beszéljen. 5 másodpercig rögzít, egyszer lejátssza, majd törli."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "1. lépés: Csatlakozás Wi-Fi-hez (kihagyható)"
+
+msgid "Step 2: Choose what to test"
+msgstr "2. lépés: Válassza ki, mit teszteljen"
+
+msgid "Switch on at least one part to test."
+msgstr "Kapcsoljon be legalább egy tesztelendő részt."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Koppintson egyszer az érintőtáblára egy ujjal, vagy nyomja le, amíg kattan."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Koppintson az érintőtáblára egyszerre két ujjal, vagy nyomja le két ujjal."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "A Wi-Fi és a Bluetooth tesztelése."
+
+msgid "Testing the camera."
+msgstr "A kamera tesztelése."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"A kamera készít néhány képet, hogy ellenőrizze, nem feketék-e. A lámpája "
+"kigyulladhat. A képek azonnal törlődnek, és soha nem jelennek meg, nem "
+"kerülnek mentésre vagy elküldésre."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"A képernyő 10 alkalommal kikapcsol körülbelül 20 másodpercre, majd magától "
+"újra bekapcsol. Ne csukja le a fedelet, és ne nyomjon meg billentyűket. Ha a"
+" képernyő 30 másodpercnél tovább fekete marad, nyomja meg a "
+"bekapcsológombot: ez a számítógép nem ébred fel megfelelően magától."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"A képernyő 3 alkalommal kikapcsol körülbelül 20 másodpercre, majd magától "
+"újra bekapcsol. Ne csukja le a fedelet, és ne nyomjon meg billentyűket. Ha a"
+" képernyő 30 másodpercnél tovább fekete marad, nyomja meg a "
+"bekapcsológombot: ez a számítógép nem ébred fel megfelelően magától."
+
+msgid "This takes about {minutes} min."
+msgstr "Ez kb. {minutes} percig tart."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Érintőtábla, {n}. lépés a 3-ból: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Írja be a(z) {network} jelszavát az alábbi mezőbe. Ez ugyanaz a jelszó, "
+"amelyet a telefonja vagy a többi számítógépe használ ehhez a hálózathoz. "
+"Gyakran a Wi-Fi-router matricáján van feltüntetve."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Az érintőtáblát használja, ne egeret. Hátralévő másodpercek: {seconds}. Az "
+"Esc megnyomásával kihagyhatja az érintőtábla tesztjét."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi és Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"A Wi-Fi letölt egy kis tesztfájlt a fedoraproject.org oldalról. A Bluetooth "
+"eszközöket keres a közelben, de egyikhez sem csatlakozik."
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} Wi-Fi-jelszava"
+
+msgid "Works after waking up."
+msgstr "Az ébredés után működik."
+
+msgid "Works."
+msgstr "Működik."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Kihagyta a Wi-Fi-t, ezért az nem lesz tesztelve."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Az élő USB teszt megkérdezi, mit teszteljen, és ellenőrzi az érintőtáblát"

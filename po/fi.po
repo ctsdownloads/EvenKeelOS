@@ -3919,14 +3919,6 @@ msgstr "Näytä minulle: {target}"
 msgid "Show the file"
 msgstr "Näytä tiedosto"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signaali {percent} %"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signaali {percent} %, salasana vaaditaan"
-
 msgid "Skip"
 msgstr "Ohita"
 
@@ -9472,9 +9464,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Ääni- ja lepotilatesti"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Puhu nyt 5 sekuntia. Sitten se toistetaan."
-
 msgid "Speakers and mic"
 msgstr "Kaiuttimet ja mikrofoni"
 
@@ -9651,22 +9640,8 @@ msgid ""
 msgstr ""
 "Yhdistetty kaapelilla. Wi-Fi-verkkoja ei löytynyt, joten Wi-Fiä ei testata."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Yhdistetty kaapelilla. Jos haluat testata myös Wi-Fin, napsauta alla olevaa "
-"verkkoa."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Yhdistetty verkkoon {network}. Wi-Fi testataan."
-
 msgid "Could not connect to {network}."
 msgstr "Verkkoon {network} ei saatu yhteyttä."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Verkkoon {network} ei saatu yhteyttä. Tarkista salasana ja napsauta verkkoa "
-"uudelleen."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9691,11 +9666,6 @@ msgstr ""
 msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "Ei yhteyttä, eikä Wi-Fi-verkkoja löytynyt, joten Wi-Fiä ei testata."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Ei yhteyttä. Napsauta alla Wi-Fi-verkkoasi, niin myös Wi-Fi voidaan testata."
 
 msgid "Other"
 msgstr "Muu"
@@ -9736,17 +9706,8 @@ msgstr "Käynnistys"
 msgid "Starting the test."
 msgstr "Aloitetaan testi."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Vaihe 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Vaihe 2: Mitä tapahtuu"
-
 msgid "Test finished. The results are below."
 msgstr "Testi on valmis. Tulokset ovat alla."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Testataan kameraa, Wi-Fiä ja Bluetoothia."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofoni ei pystynyt nauhoittamaan."
@@ -9754,32 +9715,10 @@ msgstr "Mikrofoni ei pystynyt nauhoittamaan."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Tämä tietokone on yhdistetty verkkoon {network}. Napsauta ”Seuraava”."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Tämä kestää noin 1 minuutin. Ääni soi kerran, kun mikrofoni kuuntelee."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Tämä kestää noin {minutes} minuuttia. Ääni soi vähintään {tones} kertaa, kun"
-" mikrofoni kuuntelee. Näyttö sammuu {sleeps} kertaa noin 20 sekunnin ajaksi "
-"ja syttyy itsestään uudelleen. Älä sulje kantta äläkä paina mitään näppäimiä"
-" testin aikana. Jos näyttö pysyy mustana yli 30 sekuntia, tämä tietokone ei "
-"herää itsestään kunnolla: herätä se painamalla virtapainiketta."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Kytke lähellä oleva Bluetooth-laite päälle ja napsauta sitten ”Suorita "
 "testi”."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Kirjoita verkon {network} salasana ja napsauta sitten ”Yhdistä”."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: yhdistetty verkkoon {network}."
@@ -9787,3 +9726,198 @@ msgstr "Wi-Fi: yhdistetty verkkoon {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live-USB-tikku kysyy ennen testiä, ensin Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Ääni toistetaan muutaman kerran. Mikrofoni nauhoittaa joka kerralla muutaman"
+" sekunnin kuullakseen sen. Nauhoitukset poistetaan heti, eikä niitä koskaan "
+"tallenneta tai lähetetä."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Lopuksi sinua pyydetään napauttamaan, napsauttamaan oikealla painikkeella ja"
+" vierittämään kosketuslevyllä yksi kerrallaan."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Napsauta Wi-Fi-verkkosi nimeä."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Yhdistä silti Wi-Fi-verkkoon"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Yhdistä Wi-Fi-verkkoon tai napsauta ensin ”Ohita Wi-Fi”."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Yhdistetty kaapelilla. Voit testata myös Wi-Fin napsauttamalla Wi-Fi-"
+"verkkosi nimeä."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Yhdistämällä testi voi tarkistaa, että Wi-Fi toimii, lataamalla pienen "
+"testitiedoston. Jos asennat EvenKeelOS:n sen jälkeen, tämä tietokone pysyy "
+"yhdistettynä tähän verkkoon. Jos ohitat tämän, Wi-Fiä ei testata ja testin "
+"muu osa suoritetaan silti."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Yhteyttä verkkoon {network} ei voitu muodostaa. Salasana voi olla väärä. "
+"Yritä uudelleen napsauttamalla verkkoa."
+
+msgid "Didn't work after waking up."
+msgstr "Ei toiminut heräämisen jälkeen."
+
+msgid "Didn't work."
+msgstr "Ei toiminut."
+
+msgid "Left click"
+msgstr "Vasen napsautus"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Tarvitsee salasanan. Signaali {percent} %."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Ei tarvitse salasanaa. Signaali {percent} %."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Ei testattu: ohitit Wi-Fi-yhteyden muodostamisen."
+
+msgid "Not tested: you skipped it."
+msgstr "Ei testattu: ohitit sen."
+
+msgid "Not tested: you switched it off."
+msgstr "Ei testattu: kytkit sen pois päältä."
+
+msgid "Right click"
+msgstr "Oikea napsautus"
+
+msgid "Scrolling"
+msgstr "Vieritys"
+
+msgid "Skip Wi-Fi"
+msgstr "Ohita Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Liu’uta kahta sormea ylös tai alas kosketuslevyllä."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Puhu nyt. Se nauhoittaa 5 sekuntia, toistaa ne kerran ja poistaa ne sitten."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Vaihe 1: Yhdistä Wi-Fi-verkkoon (voit ohittaa tämän)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Vaihe 2: Valitse, mitä testataan"
+
+msgid "Switch on at least one part to test."
+msgstr "Kytke päälle vähintään yksi testattava osa."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Napauta kosketuslevyä kerran yhdellä sormella tai paina se alas, kunnes se "
+"napsahtaa."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Napauta kosketuslevyä kahdella sormella yhtä aikaa tai paina se alas "
+"kahdella sormella."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Testataan Wi-Fiä ja Bluetoothia."
+
+msgid "Testing the camera."
+msgstr "Testataan kameraa."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera ottaa muutaman kuvan tarkistaakseen, etteivät ne ole mustia. Sen valo"
+" voi syttyä. Kuvat poistetaan heti, eikä niitä koskaan näytetä, tallenneta "
+"tai lähetetä."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Näyttö sammuu 10 kertaa noin 20 sekunnin ajaksi ja syttyy itsestään "
+"takaisin. Älä sulje kantta äläkä paina mitään näppäimiä. Jos näyttö pysyy "
+"mustana yli 30 sekuntia, paina virtapainiketta: tämä tietokone ei herää "
+"kunnolla itsestään."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Näyttö sammuu 3 kertaa noin 20 sekunnin ajaksi ja syttyy itsestään takaisin."
+" Älä sulje kantta äläkä paina mitään näppäimiä. Jos näyttö pysyy mustana yli"
+" 30 sekuntia, paina virtapainiketta: tämä tietokone ei herää kunnolla "
+"itsestään."
+
+msgid "This takes about {minutes} min."
+msgstr "Tähän menee noin {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Kosketuslevy, vaihe {n}/3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Kirjoita verkon {network} salasana alla olevaan kenttään. Se on sama "
+"salasana, jota puhelimesi tai muut tietokoneesi käyttävät tässä verkossa. Se"
+" on usein painettuna Wi-Fi-reitittimesi tarraan."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Käytä kosketuslevyä, älä hiirtä. Sekunteja jäljellä: {seconds}. Ohita "
+"kosketuslevyn testi painamalla Esc."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi ja Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi lataa pienen testitiedoston osoitteesta fedoraproject.org. Bluetooth "
+"etsii lähellä olevia laitteita mutta ei yhdistä yhteenkään."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Verkon {network} Wi-Fi-salasana"
+
+msgid "Works after waking up."
+msgstr "Toimii heräämisen jälkeen."
+
+msgid "Works."
+msgstr "Toimii."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Ohitit Wi-Fin, joten sitä ei testata."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Live-USB-testi kysyy, mitä testataan, ja tarkistaa kosketuslevyn"

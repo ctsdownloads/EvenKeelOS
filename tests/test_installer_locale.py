@@ -193,7 +193,7 @@ def wifi(make, world, joins):
 
 
 def test_the_network_list_shows_each_wifi_with_its_signal_and_whether_a_password_is_needed(wifi):
-    assert shown(wifi) == [("Cafe", "Signal 80%, password needed"), ("Guest", "Signal 40%")]
+    assert shown(wifi) == [("Cafe", "Needs a password. Signal 80%."), ("Guest", "No password needed. Signal 40%.")]
     assert "Or click Next to go on without it" in wifi.intro
     assert wifi.ready() is True
 
@@ -276,7 +276,7 @@ def test_a_wifi_network_joined_before_the_installer_opened_is_shown_as_connected
     world.network = (False, [{**NETWORKS[0], "connected": True}, NETWORKS[1]])
     screen = make("NetworkScreen")
     screen.enter()
-    assert shown(screen) == [("Cafe", "Connected"), ("Guest", "Signal 40%")]
+    assert shown(screen) == [("Cafe", "Connected"), ("Guest", "No password needed. Signal 40%.")]
     assert chosen(screen) == [True, False]
     assert screen.status() == "Wi-Fi: connected to Cafe."
     assert screen.intro == "This computer is connected to Cafe. Click Next."

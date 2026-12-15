@@ -3861,14 +3861,6 @@ msgstr "បង្ហាញខ្ញុំ៖ {target}"
 msgid "Show the file"
 msgstr "បង្ហាញឯកសារ"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "សញ្ញា {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "សញ្ញា {percent}% ត្រូវការពាក្យសម្ងាត់"
-
 msgid "Skip"
 msgstr "រំលង"
 
@@ -9371,9 +9363,6 @@ msgstr "មានអ្វីមួយដាស់វា ដូច្នេះ�
 msgid "Sound and sleep test"
 msgstr "ការសាកល្បងសំឡេង និងការដេក"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "និយាយឥឡូវនេះរយៈពេល ៥ វិនាទី។ បន្ទាប់មកវានឹងចាក់ឡើងវិញ។"
-
 msgid "Speakers and mic"
 msgstr "ឧបករណ៍បំពង់សំឡេង និងមីក្រូហ្វូន"
 
@@ -9549,21 +9538,8 @@ msgid ""
 msgstr ""
 "បានភ្ជាប់តាមខ្សែ។ រកមិនឃើញបណ្ដាញ Wi-Fi ទេ ដូច្នេះនឹងមិនសាកល្បង Wi-Fi ទេ។"
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"បានភ្ជាប់តាមខ្សែ។ ដើម្បីសាកល្បង Wi-Fi ផងដែរ សូមចុចលើបណ្ដាញមួយខាងក្រោម។"
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "បានភ្ជាប់ទៅ {network}។ នឹងសាកល្បង Wi-Fi។"
-
 msgid "Could not connect to {network}."
 msgstr "មិនអាចភ្ជាប់ទៅ {network} បានទេ។"
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"មិនអាចភ្ជាប់ទៅ {network} បានទេ។ សូមពិនិត្យពាក្យសម្ងាត់ "
-"បន្ទាប់មកចុចលើវាម្ដងទៀត។"
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "មិនអាចភ្ជាប់ទៅ {network} បានទេ។ ចុចលើវាដើម្បីសាកល្បងម្ដងទៀត។"
@@ -9587,12 +9563,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "មិនបានភ្ជាប់ ហើយរកមិនឃើញបណ្ដាញ Wi-Fi ទេ ដូច្នេះនឹងមិនសាកល្បង Wi-Fi ទេ។"
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"មិនបានភ្ជាប់។ សូមចុចលើបណ្ដាញ Wi-Fi របស់អ្នកខាងក្រោម ដើម្បីឱ្យអាចសាកល្បង Wi-"
-"Fi ផងដែរ។"
 
 msgid "Other"
 msgstr "ផ្សេងៗ"
@@ -9633,17 +9603,8 @@ msgstr "ការចាប់ផ្ដើម"
 msgid "Starting the test."
 msgstr "កំពុងចាប់ផ្ដើមការសាកល្បង។"
 
-msgid "Step 1: Wi-Fi"
-msgstr "ជំហានទី 1៖ Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "ជំហានទី 2៖ អ្វីដែលនឹងកើតឡើង"
-
 msgid "Test finished. The results are below."
 msgstr "ការសាកល្បងបានចប់។ លទ្ធផលនៅខាងក្រោម។"
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "កំពុងសាកល្បងកាមេរ៉ា Wi-Fi និង Bluetooth។"
 
 msgid "The microphone couldn't record."
 msgstr "មីក្រូហ្វូនមិនអាចថតបានទេ។"
@@ -9651,31 +9612,8 @@ msgstr "មីក្រូហ្វូនមិនអាចថតបានទេ
 msgid "This computer is connected to {network}. Click Next."
 msgstr "កុំព្យូទ័រនេះបានភ្ជាប់ទៅ {network}។ ចុច «បន្ទាប់»។"
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"វាចំណាយពេលប្រហែល 1 នាទី។ សំឡេងមួយនឹងត្រូវចាក់ម្ដង ខណៈមីក្រូហ្វូនកំពុងស្ដាប់។"
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"វាចំណាយពេលប្រហែល {minutes} នាទី។ សំឡេងមួយនឹងត្រូវចាក់ {tones} ដង "
-"ឬច្រើនជាងនេះ ខណៈមីក្រូហ្វូនកំពុងស្ដាប់។ អេក្រង់នឹងបិទ {sleeps} ដង "
-"រយៈពេលប្រហែល 20 វិនាទី ហើយបើកឡើងវិញដោយខ្លួនឯង។ កុំបិទគម្រប "
-"ឬចុចគ្រាប់ចុចណាមួយអំឡុងពេលសាកល្បង។ ប្រសិនបើអេក្រង់នៅតែខ្មៅលើសពី 30 វិនាទី "
-"នោះកុំព្យូទ័រនេះមិនភ្ញាក់ឡើងបានត្រឹមត្រូវដោយខ្លួនឯងទេ៖ "
-"សូមចុចប៊ូតុងថាមពលដើម្បីដាស់វា។"
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "សូមបើកឧបករណ៍ Bluetooth ដែលនៅក្បែរ បន្ទាប់មកចុច «ដំណើរការការសាកល្បង»។"
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "សូមវាយពាក្យសម្ងាត់សម្រាប់ {network} បន្ទាប់មកចុច «ភ្ជាប់»។"
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi៖ បានភ្ជាប់ទៅ {network}។"
@@ -9683,3 +9621,191 @@ msgstr "Wi-Fi៖ បានភ្ជាប់ទៅ {network}។"
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "USB បន្តផ្ទាល់សួរមុនពេលសាកល្បង ដោយចាប់ផ្ដើមជាមួយ Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"សំឡេងមួយនឹងលេងច្រើនដង។ "
+"មីក្រូហ្វូនថតរយៈពេលពីរបីវិនាទីរាល់ពេលដើម្បីស្ដាប់សំឡេងនោះ។ "
+"ការថតត្រូវបានលុបភ្លាមៗ ហើយមិនដែលត្រូវបានរក្សាទុក ឬផ្ញើទេ។"
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"នៅចុងបញ្ចប់ អ្នកនឹងត្រូវបានស្នើឱ្យប៉ះ ចុចកណ្ដុរខាងស្ដាំ និងរមូរលើបន្ទះប៉ះ "
+"ម្ដងមួយៗ។"
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "ចុចលើឈ្មោះបណ្ដាញ Wi-Fi របស់អ្នក។"
+
+msgid "Connect to Wi-Fi after all"
+msgstr "ភ្ជាប់ទៅ Wi-Fi ទោះយ៉ាងណា"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "ភ្ជាប់ទៅ Wi-Fi ឬចុច «រំលង Wi-Fi» ជាមុនសិន។"
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"បានភ្ជាប់តាមខ្សែ។ ដើម្បីសាកល្បង Wi-Fi ផងដែរ សូមចុចលើឈ្មោះបណ្ដាញ Wi-Fi "
+"របស់អ្នក។"
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"ការភ្ជាប់អនុញ្ញាតឱ្យការសាកល្បងពិនិត្យថា Wi-Fi ដំណើរការ "
+"ដោយទាញយកឯកសារសាកល្បងតូចមួយ។ ប្រសិនបើអ្នកដំឡើង EvenKeelOS បន្ទាប់ពីនោះ "
+"កុំព្យូទ័រនេះនៅតែភ្ជាប់ទៅបណ្ដាញនេះ។ ប្រសិនបើអ្នករំលងវា Wi-Fi "
+"នឹងមិនត្រូវបានសាកល្បងទេ ហើយផ្នែកដែលនៅសល់នៃការសាកល្បងនៅតែដំណើរការ។"
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"មិនអាចភ្ជាប់ទៅ {network} បានទេ។ ពាក្យសម្ងាត់ប្រហែលជាខុស។ "
+"ចុចលើបណ្ដាញដើម្បីព្យាយាមម្ដងទៀត។"
+
+msgid "Didn't work after waking up."
+msgstr "មិនដំណើរការបន្ទាប់ពីភ្ញាក់។"
+
+msgid "Didn't work."
+msgstr "មិនដំណើរការទេ។"
+
+msgid "Left click"
+msgstr "ចុចឆ្វេង"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "ត្រូវការពាក្យសម្ងាត់។ សញ្ញា {percent}%។"
+
+msgid "No password needed. Signal {percent}%."
+msgstr "មិនត្រូវការពាក្យសម្ងាត់ទេ។ សញ្ញា {percent}%។"
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "មិនបានសាកល្បង៖ អ្នកបានរំលងការភ្ជាប់ Wi-Fi។"
+
+msgid "Not tested: you skipped it."
+msgstr "មិនបានសាកល្បង៖ អ្នកបានរំលងវា។"
+
+msgid "Not tested: you switched it off."
+msgstr "មិនបានសាកល្បង៖ អ្នកបានបិទវា។"
+
+msgid "Right click"
+msgstr "ចុចស្ដាំ"
+
+msgid "Scrolling"
+msgstr "ការរមូរ"
+
+msgid "Skip Wi-Fi"
+msgstr "រំលង Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "រុញម្រាមដៃពីរឡើងលើ ឬចុះក្រោមលើបន្ទះប៉ះ។"
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "និយាយឥឡូវនេះ។ វាថត 5 វិនាទី លេងឡើងវិញម្ដង រួចលុបវា។"
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "ជំហានទី 1៖ ភ្ជាប់ទៅ Wi-Fi (អ្នកអាចរំលងបាន)"
+
+msgid "Step 2: Choose what to test"
+msgstr "ជំហានទី 2៖ ជ្រើសរើសអ្វីដែលត្រូវសាកល្បង"
+
+msgid "Switch on at least one part to test."
+msgstr "បើកយ៉ាងហោចណាស់មួយផ្នែកដើម្បីសាកល្បង។"
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr "ប៉ះបន្ទះប៉ះម្ដងដោយម្រាមដៃមួយ ឬចុចវាចុះរហូតដល់វាឮសំឡេងចុច។"
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "ប៉ះបន្ទះប៉ះដោយម្រាមដៃពីរក្នុងពេលតែមួយ ឬចុចវាចុះដោយម្រាមដៃពីរ។"
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "កំពុងសាកល្បង Wi-Fi និង Bluetooth។"
+
+msgid "Testing the camera."
+msgstr "កំពុងសាកល្បងកាមេរ៉ា។"
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"កាមេរ៉ាថតរូបពីរបីសន្លឹកដើម្បីពិនិត្យថាវាមិនខ្មៅ។ ភ្លើងរបស់វាអាចនឹងបើក។ "
+"រូបភាពត្រូវបានលុបភ្លាមៗ ហើយមិនដែលត្រូវបានបង្ហាញ រក្សាទុក ឬផ្ញើទេ។"
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"អេក្រង់បិទ 10 ដងប្រហែល 20 វិនាទី ហើយបើកឡើងវិញដោយខ្លួនឯង។ "
+"កុំបិទគម្របកុំព្យូទ័រ ឬចុចគ្រាប់ចុចណាមួយ។ ប្រសិនបើអេក្រង់នៅតែខ្មៅលើសពី 30 "
+"វិនាទី សូមចុចប៊ូតុងថាមពល៖ កុំព្យូទ័រនេះមិនភ្ញាក់ត្រឹមត្រូវដោយខ្លួនឯងទេ។"
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"អេក្រង់បិទ 3 ដងប្រហែល 20 វិនាទី ហើយបើកឡើងវិញដោយខ្លួនឯង។ "
+"កុំបិទគម្របកុំព្យូទ័រ ឬចុចគ្រាប់ចុចណាមួយ។ ប្រសិនបើអេក្រង់នៅតែខ្មៅលើសពី 30 "
+"វិនាទី សូមចុចប៊ូតុងថាមពល៖ កុំព្យូទ័រនេះមិនភ្ញាក់ត្រឹមត្រូវដោយខ្លួនឯងទេ។"
+
+msgid "This takes about {minutes} min."
+msgstr "នេះចំណាយពេលប្រហែល {minutes} នាទី។"
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "បន្ទះប៉ះ ជំហានទី {n} ក្នុងចំណោម 3៖ {part}។"
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"វាយពាក្យសម្ងាត់សម្រាប់ {network} នៅក្នុងប្រអប់ខាងក្រោម។ "
+"វាជាពាក្យសម្ងាត់ដូចគ្នាដែលទូរសព្ទ "
+"ឬកុំព្យូទ័រផ្សេងទៀតរបស់អ្នកប្រើសម្រាប់បណ្ដាញនេះ។ "
+"ជារឿយៗវាត្រូវបានបោះពុម្ពនៅលើស្ទីកគ័រលើរ៉ោតទ័រ Wi-Fi របស់អ្នក។"
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"ប្រើបន្ទះប៉ះ មិនមែនកណ្ដុរទេ។ វិនាទីដែលនៅសល់៖ {seconds}។ ចុច Esc "
+"ដើម្បីរំលងការសាកល្បងបន្ទះប៉ះ។"
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi និង Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi ទាញយកឯកសារសាកល្បងតូចមួយពី fedoraproject.org។ Bluetooth "
+"រកមើលឧបករណ៍នៅក្បែរ ប៉ុន្តែមិនភ្ជាប់ទៅឧបករណ៍ណាមួយទេ។"
+
+msgid "Wi-Fi password for {network}"
+msgstr "ពាក្យសម្ងាត់ Wi-Fi សម្រាប់ {network}"
+
+msgid "Works after waking up."
+msgstr "ដំណើរការបន្ទាប់ពីភ្ញាក់។"
+
+msgid "Works."
+msgstr "ដំណើរការ។"
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "អ្នកបានរំលង Wi-Fi ដូច្នេះនឹងមិនសាកល្បង Wi-Fi ទេ។"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "ការសាកល្បង USB បន្តផ្ទាល់សួរថាត្រូវសាកល្បងអ្វី ហើយពិនិត្យបន្ទះប៉ះ"

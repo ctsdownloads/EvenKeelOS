@@ -3522,14 +3522,6 @@ msgstr "表示：{target}"
 msgid "Show the file"
 msgstr "ファイルを表示"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "信号強度 {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "信号強度 {percent}%、パスワードが必要です"
-
 msgid "Skip"
 msgstr "スキップ"
 
@@ -8769,9 +8761,6 @@ msgstr "何かが復帰させてしまうため、バッグの中ではスリー
 msgid "Sound and sleep test"
 msgstr "サウンドとスリープのテスト"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "今から5秒間話してください。そのあと再生されます。"
-
 msgid "Speakers and mic"
 msgstr "スピーカーとマイク"
 
@@ -8919,18 +8908,8 @@ msgid ""
 "Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "ケーブルで接続されています。Wi-Fi ネットワークが見つからなかったため、Wi-Fi はテストされません。"
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr "ケーブルで接続されています。Wi-Fi もテストするには、下のネットワークをクリックしてください。"
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "{network} に接続しました。Wi-Fi をテストします。"
-
 msgid "Could not connect to {network}."
 msgstr "{network} に接続できませんでした。"
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr "{network} に接続できませんでした。パスワードを確認してから、もう一度クリックしてください。"
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "{network} に接続できませんでした。クリックしてもう一度お試しください。"
@@ -8952,10 +8931,6 @@ msgstr "仕事用または学校用のサインインが必要です。画面右
 msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr "接続されておらず、Wi-Fi ネットワークも見つからなかったため、Wi-Fi はテストされません。"
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr "接続されていません。Wi-Fi もテストできるように、下の Wi-Fi ネットワークをクリックしてください。"
 
 msgid "Other"
 msgstr "その他"
@@ -8996,17 +8971,8 @@ msgstr "起動"
 msgid "Starting the test."
 msgstr "テストを開始しています。"
 
-msgid "Step 1: Wi-Fi"
-msgstr "ステップ 1：Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "ステップ 2：何が起こるか"
-
 msgid "Test finished. The results are below."
 msgstr "テストが完了しました。結果は下にあります。"
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "カメラ、Wi-Fi、Bluetoothをテストしています。"
 
 msgid "The microphone couldn't record."
 msgstr "マイクで録音できませんでした。"
@@ -9014,27 +8980,8 @@ msgstr "マイクで録音できませんでした。"
 msgid "This computer is connected to {network}. Click Next."
 msgstr "このコンピューターは {network} に接続されています。「次へ」をクリックしてください。"
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr "約 1 分かかります。マイクが聞いている間に、音が 1 回鳴ります。"
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"約 {minutes} 分かかります。マイクが聞いている間に、音が {tones} "
-"回以上鳴ります。画面は約20秒間オフになり、自動で再びオンになる動作を {sleeps} "
-"回繰り返します。テスト中は、ふたを閉じたりキーを押したりしないでください。画面が30秒以上黒いままの場合、このコンピューターは自動では正しく復帰できません。電源ボタンを押して復帰させてください。"
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "近くの Bluetooth デバイスをオンにしてから、「テストを実行」をクリックしてください。"
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "{network} のパスワードを入力し、「接続」をクリックしてください。"
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi：{network} に接続しました。"
@@ -9042,3 +8989,172 @@ msgstr "Wi-Fi：{network} に接続しました。"
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "ライブ USB はテストの前に確認します（最初は Wi-Fi）"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr "音が数回鳴ります。聞き取るため、マイクがそのたびに数秒間録音します。録音はすぐに削除され、保存も送信もされません。"
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr "最後に、タッチパッドで、タップ、右クリック、スクロールを1つずつ行うよう求められます。"
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Wi-Fi ネットワークの名前をクリックしてください。"
+
+msgid "Connect to Wi-Fi after all"
+msgstr "それでも Wi-Fi に接続"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Wi-Fi に接続するか、先に「Wi-Fi をスキップ」をクリックしてください。"
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr "ケーブルで接続されています。Wi-Fi もテストするには、Wi-Fi ネットワークの名前をクリックしてください。"
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"接続すると、小さなテストファイルをダウンロードして、Wi-Fi が動作するかをテストで確認できます。あとで EvenKeelOS "
+"をインストールしても、このコンピューターはこのネットワークに接続されたままになります。スキップすると Wi-Fi "
+"はテストされませんが、それ以外のテストは実行されます。"
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr "{network} に接続できませんでした。パスワードが違う可能性があります。ネットワークをクリックして、もう一度試してください。"
+
+msgid "Didn't work after waking up."
+msgstr "スリープ復帰後に動きませんでした。"
+
+msgid "Didn't work."
+msgstr "動きませんでした。"
+
+msgid "Left click"
+msgstr "左クリック"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "パスワードが必要です。信号強度 {percent}%。"
+
+msgid "No password needed. Signal {percent}%."
+msgstr "パスワードは不要です。信号強度 {percent}%。"
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "未テスト：Wi-Fi への接続をスキップしました。"
+
+msgid "Not tested: you skipped it."
+msgstr "未テスト：スキップしました。"
+
+msgid "Not tested: you switched it off."
+msgstr "未テスト：オフにしました。"
+
+msgid "Right click"
+msgstr "右クリック"
+
+msgid "Scrolling"
+msgstr "スクロール"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi をスキップ"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "タッチパッドを2本の指で上下になぞってください。"
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "今、話してください。5秒間録音し、1回再生してから削除します。"
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "手順 1：Wi-Fi に接続（スキップできます）"
+
+msgid "Step 2: Choose what to test"
+msgstr "手順 2：テストする項目を選ぶ"
+
+msgid "Switch on at least one part to test."
+msgstr "テストする項目を少なくとも1つオンにしてください。"
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr "タッチパッドを1本の指で1回タップするか、カチッと鳴るまで押し込んでください。"
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "タッチパッドを2本の指で同時にタップするか、2本の指で押し込んでください。"
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wi-Fi と Bluetooth をテストしています。"
+
+msgid "Testing the camera."
+msgstr "カメラをテストしています。"
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr "カメラが数枚撮影し、真っ黒でないかを確認します。ライトが点灯することがあります。画像はすぐに削除され、表示も保存も送信もされません。"
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"画面が約20秒間オフになり、自動的にオンに戻ります。これを10回繰り返します。ふたを閉じたり、キーを押したりしないでください。画面が30秒以上真っ黒のままの場合は、電源ボタンを押してください。このコンピューターは自動で正しく復帰しません。"
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"画面が約20秒間オフになり、自動的にオンに戻ります。これを3回繰り返します。ふたを閉じたり、キーを押したりしないでください。画面が30秒以上真っ黒のままの場合は、電源ボタンを押してください。このコンピューターは自動で正しく復帰しません。"
+
+msgid "This takes about {minutes} min."
+msgstr "約{minutes}分かかります。"
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "タッチパッド、手順 {n} / 3：{part}。"
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"下のボックスに {network} "
+"のパスワードを入力してください。お使いのスマートフォンや他のコンピューターがこのネットワークで使っているものと同じパスワードです。Wi-Fi "
+"ルーターのシールに印刷されていることがよくあります。"
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr "マウスではなく、タッチパッドを使ってください。残り秒数：{seconds}。Esc キーを押すと、タッチパッドのテストをスキップできます。"
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi と Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi では、fedoraproject.org から小さなテストファイルをダウンロードします。Bluetooth "
+"は近くのデバイスを探しますが、どれにも接続しません。"
+
+msgid "Wi-Fi password for {network}"
+msgstr "{network} の Wi-Fi パスワード"
+
+msgid "Works after waking up."
+msgstr "スリープ復帰後も動作します。"
+
+msgid "Works."
+msgstr "動作します。"
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Wi-Fi をスキップしたため、Wi-Fi はテストされません。"
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "ライブ USB のテストが、テストする項目を尋ね、タッチパッドを確認します"

@@ -3939,14 +3939,6 @@ msgstr "Rodyti man: {target}"
 msgid "Show the file"
 msgstr "Rodyti failą"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signalas {percent} %"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signalas {percent} %, reikalingas slaptažodis"
-
 msgid "Skip"
 msgstr "Praleisti"
 
@@ -9552,9 +9544,6 @@ msgstr "Kažkas jį pažadina, todėl krepšyje jis gali nemiegoti."
 msgid "Sound and sleep test"
 msgstr "Garso ir miego testas"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Kalbėkite dabar 5 sekundes. Tada jis bus atkurtas."
-
 msgid "Speakers and mic"
 msgstr "Garsiakalbiai ir mikrofonas"
 
@@ -9728,22 +9717,8 @@ msgid ""
 msgstr ""
 "Prisijungta kabeliu. „Wi-Fi“ tinklų nerasta, todėl „Wi-Fi“ nebus tikrinamas."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Prisijungta kabeliu. Norėdami patikrinti ir „Wi-Fi“, spustelėkite tinklą "
-"žemiau."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Prisijungta prie {network}. „Wi-Fi“ bus tikrinamas."
-
 msgid "Could not connect to {network}."
 msgstr "Nepavyko prisijungti prie {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Nepavyko prisijungti prie {network}. Patikrinkite slaptažodį, tada "
-"spustelėkite jį dar kartą."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9770,12 +9745,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Neprisijungta ir „Wi-Fi“ tinklų nerasta, todėl „Wi-Fi“ nebus tikrinamas."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Neprisijungta. Žemiau spustelėkite savo „Wi-Fi“ tinklą, kad būtų galima "
-"patikrinti ir „Wi-Fi“."
 
 msgid "Other"
 msgstr "Kita"
@@ -9816,17 +9785,8 @@ msgstr "Paleidimas"
 msgid "Starting the test."
 msgstr "Pradedamas testas."
 
-msgid "Step 1: Wi-Fi"
-msgstr "1 veiksmas: „Wi-Fi“"
-
-msgid "Step 2: What happens"
-msgstr "2 veiksmas: kas vyksta"
-
 msgid "Test finished. The results are below."
 msgstr "Testas baigtas. Rezultatai pateikti žemiau."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Tikrinama kamera, „Wi-Fi“ ir Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofonas negalėjo įrašyti."
@@ -9834,35 +9794,10 @@ msgstr "Mikrofonas negalėjo įrašyti."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Šis kompiuteris prisijungęs prie {network}. Spustelėkite „Pirmyn“."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Tai užtruks maždaug 1 min. Mikrofonui klausant vieną kartą bus grojamas "
-"tonas."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Tai užtruks maždaug {minutes} min. Mikrofonui klausant bent {tones} kartus "
-"bus grojamas tonas. Ekranas {sleeps} kartus išsijungs maždaug 20 sekundžių "
-"ir pats vėl įsijungs. Testo metu neuždarykite dangčio ir nespauskite jokių "
-"klavišų. Jei ekranas lieka juodas ilgiau nei 30 sekundžių, šis kompiuteris "
-"pats tinkamai nepabunda: paspauskite maitinimo mygtuką, kad jį "
-"pažadintumėte."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Įjunkite netoliese esantį Bluetooth įrenginį, tada spustelėkite „Paleisti "
 "testą“."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr ""
-"Įveskite tinklo {network} slaptažodį, tada spustelėkite „Prisijungti“."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "„Wi-Fi“: prisijungta prie {network}."
@@ -9870,3 +9805,201 @@ msgstr "„Wi-Fi“: prisijungta prie {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Gyva USB laikmena paklausia prieš testą, pirmiausia dėl „Wi-Fi“"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Tonas grojamas kelis kartus. Mikrofonas kaskart įrašo kelias sekundes, kad "
+"jį išgirstų. Įrašai ištrinami iš karto ir niekada neišsaugomi ir "
+"nesiunčiami."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Pabaigoje būsite paprašyti po vieną bakstelėti, spustelėti dešiniuoju "
+"klavišu ir slinkti jutikliniu kilimėliu."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Spustelėkite savo „Wi-Fi“ tinklo pavadinimą."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Vis tiek prisijungti prie „Wi-Fi“"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr ""
+"Prisijunkite prie „Wi-Fi“ arba pirmiausia spustelėkite Praleisti „Wi-Fi“."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Prisijungta kabeliu. Norėdami patikrinti ir „Wi-Fi“, spustelėkite savo „Wi-"
+"Fi“ tinklo pavadinimą."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Prisijungus testas gali patikrinti, ar „Wi-Fi“ veikia, atsisiųsdamas "
+"nedidelį bandomąjį failą. Jei po to įdiegsite EvenKeelOS, šis kompiuteris "
+"liks prisijungęs prie šio tinklo. Jei praleisite, „Wi-Fi“ nebus tikrinamas, "
+"o likusi testo dalis vis tiek bus vykdoma."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Nepavyko prisijungti prie {network}. Slaptažodis gali būti neteisingas. "
+"Spustelėkite tinklą, kad bandytumėte dar kartą."
+
+msgid "Didn't work after waking up."
+msgstr "Po pabudimo neveikė."
+
+msgid "Didn't work."
+msgstr "Neveikė."
+
+msgid "Left click"
+msgstr "Kairysis spustelėjimas"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Reikalingas slaptažodis. Signalas {percent} %."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Slaptažodžio nereikia. Signalas {percent} %."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Netikrinta: praleidote prisijungimą prie „Wi-Fi“."
+
+msgid "Not tested: you skipped it."
+msgstr "Netikrinta: praleidote tai."
+
+msgid "Not tested: you switched it off."
+msgstr "Netikrinta: tai išjungėte."
+
+msgid "Right click"
+msgstr "Dešinysis spustelėjimas"
+
+msgid "Scrolling"
+msgstr "Slinkimas"
+
+msgid "Skip Wi-Fi"
+msgstr "Praleisti „Wi-Fi“"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Perbraukite dviem pirštais aukštyn arba žemyn jutikliniu kilimėliu."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Kalbėkite dabar. Įrašoma 5 sekundes, vieną kartą atkuriama, tada ištrinama."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "1 veiksmas: prisijungimas prie „Wi-Fi“ (galite praleisti)"
+
+msgid "Step 2: Choose what to test"
+msgstr "2 veiksmas: pasirinkite, ką tikrinti"
+
+msgid "Switch on at least one part to test."
+msgstr "Įjunkite bent vieną dalį, kad ją patikrintumėte."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Vieną kartą bakstelėkite jutiklinį kilimėlį vienu pirštu arba paspauskite "
+"jį, kol spragtelės."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Bakstelėkite jutiklinį kilimėlį dviem pirštais vienu metu arba paspauskite "
+"jį dviem pirštais."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Tikrinamas „Wi-Fi“ ir Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Tikrinama kamera."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera padaro kelias nuotraukas, kad būtų patikrinta, ar jos nėra juodos. "
+"Gali įsijungti jos lemputė. Nuotraukos ištrinamos iš karto ir niekada "
+"nerodomos, neišsaugomos ir nesiunčiamos."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekranas 10 kartų išsijungia maždaug 20 sekundžių ir pats vėl įsijungia. "
+"Neuždarykite dangčio ir nespauskite jokių klavišų. Jei ekranas lieka juodas "
+"ilgiau nei 30 sekundžių, paspauskite maitinimo mygtuką: šis kompiuteris pats"
+" tinkamai nepabunda."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekranas 3 kartus išsijungia maždaug 20 sekundžių ir pats vėl įsijungia. "
+"Neuždarykite dangčio ir nespauskite jokių klavišų. Jei ekranas lieka juodas "
+"ilgiau nei 30 sekundžių, paspauskite maitinimo mygtuką: šis kompiuteris pats"
+" tinkamai nepabunda."
+
+msgid "This takes about {minutes} min."
+msgstr "Tai užtruks maždaug {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Jutiklinis kilimėlis, {n} veiksmas iš 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Žemiau esančiame laukelyje įveskite tinklo {network} slaptažodį. Tai tas "
+"pats slaptažodis, kurį šiam tinklui naudoja jūsų telefonas ar kiti "
+"kompiuteriai. Jis dažnai būna atspausdintas ant lipduko ant jūsų „Wi-Fi“ "
+"maršruto parinktuvo."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Naudokite jutiklinį kilimėlį, o ne pelę. Liko sekundžių: {seconds}. "
+"Paspauskite Esc, kad praleistumėte jutiklinio kilimėlio testą."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "„Wi-Fi“ ir Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"„Wi-Fi“ atsisiunčia nedidelį bandomąjį failą iš fedoraproject.org. Bluetooth"
+" ieško įrenginių netoliese, bet nei prie vieno neprisijungia."
+
+msgid "Wi-Fi password for {network}"
+msgstr "„Wi-Fi“ slaptažodis tinklui {network}"
+
+msgid "Works after waking up."
+msgstr "Po pabudimo veikia."
+
+msgid "Works."
+msgstr "Veikia."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Praleidote „Wi-Fi“, todėl „Wi-Fi“ nebus tikrinamas."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"Live USB testas paklausia, ką tikrinti, ir patikrina jutiklinį kilimėlį"

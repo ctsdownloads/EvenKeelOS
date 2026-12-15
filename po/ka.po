@@ -3898,14 +3898,6 @@ msgstr "ჩვენება: {target}"
 msgid "Show the file"
 msgstr "ფაილის ჩვენება"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "სიგნალი {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "სიგნალი {percent}%, საჭიროა პაროლი"
-
 msgid "Skip"
 msgstr "გამოტოვება"
 
@@ -9443,9 +9435,6 @@ msgstr "რაღაც აღვიძებს, ამიტომ ჩან�
 msgid "Sound and sleep test"
 msgstr "ხმისა და ძილის ტესტი"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "ახლა ისაუბრეთ 5 წამის განმავლობაში. შემდეგ ჩანაწერი დაუკრავს."
-
 msgid "Speakers and mic"
 msgstr "დინამიკები და მიკროფონი"
 
@@ -9623,21 +9612,8 @@ msgstr ""
 "დაკავშირებულია კაბელით. Wi-Fi ქსელები ვერ მოიძებნა, ამიტომ Wi-Fi არ "
 "ტესტირდება."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"დაკავშირებულია კაბელით. Wi-Fi-ის დასატესტადაც დააწკაპუნეთ ქსელზე ქვემოთ."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "დაკავშირებულია {network}-თან. Wi-Fi ტესტირდება."
-
 msgid "Could not connect to {network}."
 msgstr "{network}-თან დაკავშირება ვერ მოხერხდა."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"{network}-თან დაკავშირება ვერ მოხერხდა. შეამოწმეთ პაროლი, შემდეგ ისევ "
-"დააწკაპუნეთ მასზე."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9664,12 +9640,6 @@ msgid ""
 msgstr ""
 "დაკავშირებული არ არის და Wi-Fi ქსელები ვერ მოიძებნა, ამიტომ Wi-Fi არ "
 "ტესტირდება."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"დაკავშირებული არ არის. დააწკაპუნეთ თქვენს Wi-Fi ქსელზე ქვემოთ, რომ Wi-Fi-იც "
-"დაიტესტოს."
 
 msgid "Other"
 msgstr "სხვა"
@@ -9710,17 +9680,8 @@ msgstr "გაშვება"
 msgid "Starting the test."
 msgstr "ტესტი იწყება."
 
-msgid "Step 1: Wi-Fi"
-msgstr "ნაბიჯი 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "ნაბიჯი 2: რა ხდება"
-
 msgid "Test finished. The results are below."
 msgstr "ტესტი დასრულდა. შედეგები ქვემოთაა."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "მოწმდება კამერა, Wi-Fi და Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "მიკროფონმა ჩაწერა ვერ შეძლო."
@@ -9729,33 +9690,10 @@ msgid "This computer is connected to {network}. Click Next."
 msgstr ""
 "ეს კომპიუტერი დაკავშირებულია {network}-თან. დააწკაპუნეთ ღილაკზე „შემდეგი“."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"ამას დაახლოებით 1 წუთი სჭირდება. ტონი ერთხელ უკრავს, სანამ მიკროფონი უსმენს."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"ამას დაახლოებით {minutes} წუთი სჭირდება. ტონი {tones}-ჯერ ან მეტჯერ უკრავს, "
-"სანამ მიკროფონი უსმენს. ეკრანი {sleeps}-ჯერ ითიშება დაახლოებით 20 წამით და "
-"თავისით ისევ ინთება. ტესტის დროს ნუ დახურავთ სახურავს და ნუ დააჭერთ არცერთ "
-"კლავიშს. თუ ეკრანი 30 წამზე მეტხანს შავი რჩება, ეს კომპიუტერი თავისით სწორად"
-" არ იღვიძებს: გასაღვიძებლად დააჭირეთ ჩართვის ღილაკს."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "ჩართეთ ახლომდებარე Bluetooth მოწყობილობა, შემდეგ დააწკაპუნეთ ღილაკზე „ტესტის"
 " დაწყება“."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr ""
-"აკრიფეთ {network}-ის პაროლი, შემდეგ დააწკაპუნეთ ღილაკზე „დაკავშირება“."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: დაკავშირებულია {network}-თან."
@@ -9763,3 +9701,190 @@ msgstr "Wi-Fi: დაკავშირებულია {network}-თან."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "ცოცხალი USB ტესტამდე კითხულობს, Wi-Fi-დან იწყებს"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"ხმა რამდენჯერმე ისმის. მიკროფონი ყოველ ჯერზე რამდენიმე წამს ჩაწერს, რომ "
+"მოისმინოს. ჩანაწერები მაშინვე იშლება და არასოდეს ინახება ან იგზავნება."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"ბოლოს მოგეთხოვებათ თაჩპედზე შეხება, მარჯვენა ღილაკით დაწკაპუნება და "
+"გადახვევა, სათითაოდ."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "დააწკაპუნეთ თქვენი Wi-Fi ქსელის სახელზე."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "მაინც დაუკავშირდი Wi-Fi-ს"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "დაუკავშირდით Wi-Fi-ს ან ჯერ დააწკაპუნეთ ღილაკზე Wi-Fi-ის გამოტოვება."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"დაკავშირებულია კაბელით. Wi-Fi-ის დასატესტადაც დააწკაპუნეთ თქვენი Wi-Fi "
+"ქსელის სახელზე."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"დაკავშირება საშუალებას აძლევს ტესტს, შეამოწმოს Wi-Fi-ის მუშაობა პატარა "
+"სატესტო ფაილის ჩამოტვირთვით. თუ შემდეგ დააინსტალირებთ EvenKeelOS-ს, ეს "
+"კომპიუტერი ამ ქსელთან დაკავშირებული დარჩება. თუ გამოტოვებთ, Wi-Fi არ "
+"შემოწმდება, ხოლო ტესტის დანარჩენი ნაწილი მაინც შესრულდება."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"{network}-თან დაკავშირება ვერ მოხერხდა. პაროლი შეიძლება არასწორია. ხელახლა "
+"საცდელად დააწკაპუნეთ ქსელზე."
+
+msgid "Didn't work after waking up."
+msgstr "გაღვიძების შემდეგ არ იმუშავა."
+
+msgid "Didn't work."
+msgstr "არ იმუშავა."
+
+msgid "Left click"
+msgstr "მარცხენა დაწკაპუნება"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "პაროლი სჭირდება. სიგნალი {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "პაროლი არ სჭირდება. სიგნალი {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "არ შემოწმებულა: Wi-Fi-თან დაკავშირება გამოტოვეთ."
+
+msgid "Not tested: you skipped it."
+msgstr "არ შემოწმებულა: გამოტოვეთ."
+
+msgid "Not tested: you switched it off."
+msgstr "არ შემოწმებულა: გამორთეთ."
+
+msgid "Right click"
+msgstr "მარჯვენა დაწკაპუნება"
+
+msgid "Scrolling"
+msgstr "გადახვევა"
+
+msgid "Skip Wi-Fi"
+msgstr "Wi-Fi-ის გამოტოვება"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "თაჩპედზე ორი თითით გადაასრიალეთ ზევით ან ქვევით."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr "ახლა ისაუბრეთ. 5 წამს ჩაიწერს, ერთხელ გაიმეორებს და წაშლის."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "ნაბიჯი 1: დაუკავშირდით Wi-Fi-ს (შეგიძლიათ გამოტოვოთ)"
+
+msgid "Step 2: Choose what to test"
+msgstr "ნაბიჯი 2: აირჩიეთ, რა შემოწმდეს"
+
+msgid "Switch on at least one part to test."
+msgstr "ჩართეთ სატესტოდ ერთი ნაწილი მაინც."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr "თაჩპედს ერთხელ შეეხეთ ერთი თითით ან დააჭირეთ, სანამ არ დაიწკაპუნებს."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr "თაჩპედს შეეხეთ ორი თითით ერთდროულად ან დააჭირეთ ორი თითით."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "მოწმდება Wi-Fi და Bluetooth."
+
+msgid "Testing the camera."
+msgstr "მოწმდება კამერა."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"კამერა რამდენიმე სურათს გადაიღებს, რომ შეამოწმოს, შავი ხომ არ არის. მისი "
+"შუქი შეიძლება ჩაირთოს. სურათები მაშინვე იშლება და არასოდეს გამოჩნდება, "
+"შეინახება ან გაიგზავნება."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"ეკრანი 10-ჯერ ითიშება დაახლოებით 20 წამით და თავისით ისევ ირთვება. ნუ "
+"დახურავთ სახურავს და ნუ დააჭერთ ღილაკებს. თუ ეკრანი 30 წამზე მეტხანს შავი "
+"რჩება, დააჭირეთ ჩართვის ღილაკს: ეს კომპიუტერი თავისით სწორად არ იღვიძებს."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"ეკრანი 3-ჯერ ითიშება დაახლოებით 20 წამით და თავისით ისევ ირთვება. ნუ "
+"დახურავთ სახურავს და ნუ დააჭერთ ღილაკებს. თუ ეკრანი 30 წამზე მეტხანს შავი "
+"რჩება, დააჭირეთ ჩართვის ღილაკს: ეს კომპიუტერი თავისით სწორად არ იღვიძებს."
+
+msgid "This takes about {minutes} min."
+msgstr "ამას დაახლოებით {minutes} წთ სჭირდება."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "თაჩპედი, ნაბიჯი {n} 3-დან: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"ქვემოთ ველში აკრიფეთ {network}-ის პაროლი. ეს იგივე პაროლია, რომელსაც თქვენი "
+"ტელეფონი ან სხვა კომპიუტერები იყენებენ ამ ქსელისთვის. ხშირად ის თქვენი Wi-Fi"
+" როუტერის წებოვან ეტიკეტზეა დაბეჭდილი."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"გამოიყენეთ თაჩპედი და არა მაუსი. დარჩენილი წამები: {seconds}. თაჩპედის "
+"ტესტის გამოსატოვებლად დააჭირეთ Esc-ს."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi და Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi fedoraproject.org-დან პატარა სატესტო ფაილს ჩამოტვირთავს. Bluetooth "
+"ახლომდებარე მოწყობილობებს ეძებს, მაგრამ არცერთს არ უკავშირდება."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Wi-Fi-ის პაროლი: {network}"
+
+msgid "Works after waking up."
+msgstr "გაღვიძების შემდეგ მუშაობს."
+
+msgid "Works."
+msgstr "მუშაობს."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Wi-Fi გამოტოვეთ, ამიტომ ის არ შემოწმდება."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "ცოცხალი USB ეკითხება, რა შემოწმდეს, და თაჩპედს ამოწმებს"

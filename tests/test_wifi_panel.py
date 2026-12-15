@@ -43,14 +43,16 @@ def listed(world):
 
 def test_the_list_shows_each_network_and_asks_the_person_to_pick_theirs(panel):
     made, world = panel
-    assert listed(world) == [("Cafe", "Signal 80%, password needed", True), ("Guest", "Signal 40%", True)]
-    assert status(made) == "Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-    assert world.changed and made.settled()
+    assert listed(world) == [("Cafe", "Needs a password. Signal 80%.", True),
+                             ("Guest", "No password needed. Signal 40%.", True)]
+    assert status(made) == "Click the name of your Wi-Fi network."
+    assert world.changed and made.settled() and not made.decided()
+    assert made.skip_button.told("set_visible")[-1] == (True,)
 
 
 @pytest.mark.parametrize(("network", "words"), [
-    ((False, [{**CAFE, "connected": True}, GUEST]), "Connected to Cafe. Wi-Fi will be tested."),
-    ((True, [CAFE]), "Connected by cable. To test Wi-Fi too, click a network below."),
+    ((False, [{**CAFE, "connected": True}, GUEST]), "Connected to Cafe."),
+    ((True, [CAFE]), "Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."),
     ((True, []), "Connected by cable. No Wi-Fi networks were found, so Wi-Fi won't be tested."),
     ((False, []), "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested.")])
 def test_the_line_at_the_top_says_how_the_computer_is_connected(panel, network, words):
@@ -71,7 +73,9 @@ def test_a_network_already_joined_is_marked_and_can_t_be_clicked(panel):
 def test_a_secured_network_asks_for_its_password_then_joins_with_it(panel):
     made, world = panel
     made.pick(0)
-    assert status(made) == "Type the password for Cafe, then click Connect."
+    assert status(made) == ("Type the password for Cafe in the box below. It's the same password your phone or other "
+                            "computers use for this network. It's often printed on a sticker on your Wi-Fi router.")
+    assert made.password.told("set_title") == [("Wi-Fi password for Cafe",)]
     assert made.password_box.told("set_visible")[-1] == (True,)
     assert world.joins == []
     made.join()
@@ -91,8 +95,9 @@ def test_a_join_that_worked_looks_again_and_shows_the_network_as_connected(panel
     world.network = (False, [CAFE, {**GUEST, "connected": True}])
     assert not made.settled()
     world.joins[0][2](True)
-    assert status(made) == "Connected to Guest. Wi-Fi will be tested."
-    assert made.settled()
+    assert status(made) == "Connected to Guest."
+    assert made.settled() and made.decided()
+    assert made.skip_button.told("set_visible")[-1] == (False,)
 
 
 def test_a_join_that_failed_says_so_and_goes_back_to_the_list(panel):
@@ -100,8 +105,8 @@ def test_a_join_that_failed_says_so_and_goes_back_to_the_list(panel):
     made.pick(0)
     made.join()
     world.joins[0][2](False)
-    assert status(made) == ("Couldn't connect to Cafe. Check the password, then click it again. Not connected. "
-                            "Click your Wi-Fi network below so Wi-Fi can be tested too.")
+    assert status(made) == ("Couldn't connect to Cafe. The password may be wrong. Click the network to try again. "
+                            "Click the name of your Wi-Fi network.")
     assert made.chosen is None
     assert made.password.told("set_text")[-1] == ("",)
 
@@ -156,3 +161,50 @@ def test_one_join_at_a_time_and_a_password_network_waits_for_its_password(panel)
     made.join()
     assert len(world.joins) == 1
     assert made.refresh_button.told("set_sensitive")[-1] == (False,)
+
+
+def test_the_panel_explains_why_to_connect_before_the_list(panel):
+    made, _world = panel
+    intro = made.told("append")[0][0].kwargs["label"]
+    assert intro == ("Connecting lets the test check that Wi-Fi works by downloading a small test file. If you "
+                     "install EvenKeelOS afterwards, this computer stays connected to this network. If you skip it, "
+                     "Wi-Fi isn't tested and the rest of the test still runs.")
+
+
+def test_skip_wifi_hides_the_list_says_so_and_can_be_undone(panel):
+    made, world = panel
+    press(made.skip_button)
+    assert made.skipped and made.decided()
+    assert status(made) == "You skipped Wi-Fi, so Wi-Fi won't be tested."
+    assert made.scroll.told("set_visible")[-1] == (False,)
+    assert made.unskip.told("set_visible")[-1] == (True,)
+    made.refresh()                  # looking again keeps it skipped
+    assert made.skipped and status(made).startswith("You skipped Wi-Fi")
+    press(made.unskip)
+    assert not made.skipped and not made.decided()
+    assert status(made) == "Click the name of your Wi-Fi network."
+    world.network = (False, [{**CAFE, "connected": True}])
+    press(made.skip_button)
+    made.refresh()                  # connected after all: no longer skipped
+    assert not made.skipped and made.decided()
+
+
+def test_with_no_wifi_networks_there_is_nothing_to_decide(panel):
+    made, world = panel
+    world.network = (False, [])
+    made.refresh()
+    assert made.decided()
+    assert made.skip_button.told("set_visible")[-1] == (False,)
+
+
+def test_skip_wifi_waits_while_a_join_runs_and_works_while_looking(panel):
+    made, world = panel
+    made.pick(1)                    # an open network joins at once
+    assert made.skip_button.told("set_sensitive")[-1] == (False,)
+    made.skip()
+    assert not made.skipped
+    world.joins[0][2](False)
+    assert made.skip_button.told("set_sensitive")[-1] == (True,)
+    made.looking = True
+    made.skip()
+    assert made.decided()           # skipping needn't wait for the list

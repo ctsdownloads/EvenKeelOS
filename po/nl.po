@@ -3924,14 +3924,6 @@ msgstr "Laat zien: {target}"
 msgid "Show the file"
 msgstr "Het bestand weergeven"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signaal {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signaal {percent}%, wachtwoord vereist"
-
 msgid "Skip"
 msgstr "Overslaan"
 
@@ -9555,9 +9547,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Geluids- en slaapstandtest"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Praat nu 5 seconden. Daarna wordt het afgespeeld."
-
 msgid "Speakers and mic"
 msgstr "Luidsprekers en microfoon"
 
@@ -9737,21 +9726,8 @@ msgstr ""
 "Verbonden via kabel. Er zijn geen wifi-netwerken gevonden, dus wifi wordt "
 "niet getest."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Verbonden via kabel. Klik hieronder op een netwerk om ook wifi te testen."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Verbonden met {network}. Wifi wordt getest."
-
 msgid "Could not connect to {network}."
 msgstr "Verbinden met {network} is niet gelukt."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Verbinden met {network} is niet gelukt. Controleer het wachtwoord en klik er"
-" daarna opnieuw op."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9778,12 +9754,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Niet verbonden en er zijn geen wifi-netwerken gevonden, dus wifi wordt niet "
-"getest."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Niet verbonden. Klik hieronder op je wifi-netwerk zodat ook wifi kan worden "
 "getest."
 
 msgid "Other"
@@ -9826,17 +9796,8 @@ msgstr "Opstarten"
 msgid "Starting the test."
 msgstr "De test wordt gestart."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Stap 1: wifi"
-
-msgid "Step 2: What happens"
-msgstr "Stap 2: Wat er gebeurt"
-
 msgid "Test finished. The results are below."
 msgstr "De test is klaar. De resultaten staan hieronder."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "De camera, wifi en Bluetooth worden getest."
 
 msgid "The microphone couldn't record."
 msgstr "De microfoon kon niet opnemen."
@@ -9844,34 +9805,10 @@ msgstr "De microfoon kon niet opnemen."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Deze computer is verbonden met {network}. Klik op Volgende."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Dit duurt ongeveer 1 minuut. Er wordt één keer een toon afgespeeld terwijl "
-"de microfoon luistert."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Dit duurt ongeveer {minutes} minuten. Er wordt minstens {tones} keer een "
-"toon afgespeeld terwijl de microfoon luistert. Het scherm gaat {sleeps} keer"
-" ongeveer 20 seconden uit en gaat daarna vanzelf weer aan. Sluit tijdens de "
-"test het deksel niet en druk op geen enkele toets. Als het scherm langer dan"
-" 30 seconden zwart blijft, wordt deze computer niet uit zichzelf goed "
-"wakker: druk op de aan/uit-knop om hem wakker te maken."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Zet een Bluetooth-apparaat in de buurt aan en klik daarna op De test "
 "starten."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Typ het wachtwoord voor {network} en klik daarna op Verbinden."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wifi: verbonden met {network}."
@@ -9879,3 +9816,199 @@ msgstr "Wifi: verbonden met {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "De live-USB vraagt vóór de test, eerst naar wifi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Er wordt een paar keer een toon afgespeeld. De microfoon neemt elke keer een"
+" paar seconden op om hem te horen. De opnames worden meteen verwijderd en "
+"nooit bewaard of verstuurd."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Aan het einde word je gevraagd om op de touchpad te tikken, rechts te "
+"klikken en te scrollen, één voor één."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Klik op de naam van je wifi-netwerk."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Toch verbinden met wifi"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Maak verbinding met wifi of klik eerst op Wifi overslaan."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Verbonden via kabel. Klik op de naam van je wifi-netwerk om ook wifi te "
+"testen."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Door te verbinden kan de test controleren of wifi werkt door een klein "
+"testbestand te downloaden. Als je daarna EvenKeelOS installeert, blijft deze"
+" computer met dit netwerk verbonden. Als je het overslaat, wordt wifi niet "
+"getest en loopt de rest van de test gewoon door."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Kan geen verbinding maken met {network}. Het wachtwoord is misschien "
+"onjuist. Klik op het netwerk om het opnieuw te proberen."
+
+msgid "Didn't work after waking up."
+msgstr "Werkte niet na het ontwaken."
+
+msgid "Didn't work."
+msgstr "Werkte niet."
+
+msgid "Left click"
+msgstr "Linksklikken"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Wachtwoord nodig. Signaal {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Geen wachtwoord nodig. Signaal {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Niet getest: je hebt het verbinden met wifi overgeslagen."
+
+msgid "Not tested: you skipped it."
+msgstr "Niet getest: je hebt het overgeslagen."
+
+msgid "Not tested: you switched it off."
+msgstr "Niet getest: je hebt het uitgezet."
+
+msgid "Right click"
+msgstr "Rechtsklikken"
+
+msgid "Scrolling"
+msgstr "Scrollen"
+
+msgid "Skip Wi-Fi"
+msgstr "Wifi overslaan"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Schuif met twee vingers omhoog of omlaag over de touchpad."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Praat nu. Er wordt 5 seconden opgenomen, één keer afgespeeld en daarna "
+"verwijderd."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Stap 1: Verbinden met wifi (dit mag je overslaan)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Stap 2: Kies wat er getest wordt"
+
+msgid "Switch on at least one part to test."
+msgstr "Zet minstens één onderdeel aan om te testen."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Tik één keer met één vinger op de touchpad, of druk hem in tot hij klikt."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Tik met twee vingers tegelijk op de touchpad, of druk hem in met twee "
+"vingers."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Wifi en Bluetooth worden getest."
+
+msgid "Testing the camera."
+msgstr "De camera wordt getest."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"De camera maakt een paar foto's om te controleren dat ze niet zwart zijn. "
+"Het lampje kan aangaan. De foto's worden meteen verwijderd en nooit getoond,"
+" bewaard of verstuurd."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Het scherm gaat 10 keer uit voor ongeveer 20 seconden en gaat uit zichzelf "
+"weer aan. Sluit de klep niet en druk op geen enkele toets. Als het scherm "
+"langer dan 30 seconden zwart blijft, druk dan op de aan/uit-knop: deze "
+"computer wordt niet goed uit zichzelf wakker."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Het scherm gaat 3 keer uit voor ongeveer 20 seconden en gaat uit zichzelf "
+"weer aan. Sluit de klep niet en druk op geen enkele toets. Als het scherm "
+"langer dan 30 seconden zwart blijft, druk dan op de aan/uit-knop: deze "
+"computer wordt niet goed uit zichzelf wakker."
+
+msgid "This takes about {minutes} min."
+msgstr "Dit duurt ongeveer {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Touchpad, stap {n} van 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Typ het wachtwoord voor {network} in het vak hieronder. Het is hetzelfde "
+"wachtwoord dat je telefoon of je andere computers voor dit netwerk "
+"gebruiken. Het staat vaak op een sticker op je wifi-router."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Gebruik de touchpad, geen muis. Resterende seconden: {seconds}. Druk op Esc "
+"om de touchpad-test over te slaan."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wifi en Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wifi downloadt een klein testbestand van fedoraproject.org. Bluetooth zoekt "
+"naar apparaten in de buurt, maar maakt met geen enkel apparaat verbinding."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Wifi-wachtwoord voor {network}"
+
+msgid "Works after waking up."
+msgstr "Werkt na het ontwaken."
+
+msgid "Works."
+msgstr "Werkt."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Je hebt wifi overgeslagen, dus wifi wordt niet getest."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr ""
+"De live-USB vraagt wat er getest moet worden en controleert de touchpad"

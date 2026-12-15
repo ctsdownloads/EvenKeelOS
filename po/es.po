@@ -3917,14 +3917,6 @@ msgstr "Mostrarme: {target}"
 msgid "Show the file"
 msgstr "Mostrar el archivo"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Señal {percent} %"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Señal {percent} %, se necesita la contraseña"
-
 msgid "Skip"
 msgstr "Omitir"
 
@@ -9546,9 +9538,6 @@ msgstr ""
 msgid "Sound and sleep test"
 msgstr "Prueba de sonido y suspensión"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Hable ahora durante 5 segundos. Luego se reproduce."
-
 msgid "Speakers and mic"
 msgstr "Altavoces y micrófono"
 
@@ -9725,21 +9714,8 @@ msgstr ""
 "Conectado por cable. No se han encontrado redes Wi-Fi, así que no se probará"
 " el Wi-Fi."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr ""
-"Conectado por cable. Para probar también el Wi-Fi, pulse una red de abajo."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Conectado a {network}. Se probará el Wi-Fi."
-
 msgid "Could not connect to {network}."
 msgstr "No se pudo conectar a {network}."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"No se pudo conectar a {network}. Compruebe la contraseña y pulse la red otra"
-" vez."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr "No se pudo conectar a {network}. Púlsela para volver a intentarlo."
@@ -9765,11 +9741,6 @@ msgid ""
 msgstr ""
 "Sin conexión, y no se han encontrado redes Wi-Fi, así que no se probará el "
 "Wi-Fi."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Sin conexión. Pulse su red Wi-Fi de abajo para probar también el Wi-Fi."
 
 msgid "Other"
 msgstr "Otros"
@@ -9810,17 +9781,8 @@ msgstr "Arranque"
 msgid "Starting the test."
 msgstr "Iniciando la prueba."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Paso 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Paso 2: Qué ocurre"
-
 msgid "Test finished. The results are below."
 msgstr "Prueba terminada. Los resultados están abajo."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Probando la cámara, el Wi-Fi y el Bluetooth."
 
 msgid "The microphone couldn't record."
 msgstr "El micrófono no pudo grabar."
@@ -9828,33 +9790,9 @@ msgstr "El micrófono no pudo grabar."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Este equipo está conectado a {network}. Pulse «Siguiente»."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr ""
-"Esto dura aproximadamente 1 minuto. Suena un tono una vez mientras el "
-"micrófono escucha."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Esto dura unos {minutes} minutos. Suena un tono {tones} veces o más mientras"
-" el micrófono escucha. La pantalla se apaga {sleeps} veces durante unos 20 "
-"segundos y se vuelve a encender sola. No cierre la tapa ni pulse ninguna "
-"tecla durante la prueba. Si la pantalla sigue negra más de 30 segundos, este"
-" equipo no se reactiva bien por sí solo: pulse el botón de encendido para "
-"reactivarlo."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr ""
 "Encienda un dispositivo Bluetooth cercano y pulse «Ejecutar la prueba»."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Escriba la contraseña de {network} y pulse «Conectar»."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: conectado a {network}."
@@ -9862,3 +9800,196 @@ msgstr "Wi-Fi: conectado a {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "El USB en vivo pregunta antes de su prueba, empezando por el Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Se reproduce un tono varias veces. El micrófono graba unos segundos cada vez"
+" para oírlo. Las grabaciones se borran enseguida y nunca se guardan ni se "
+"envían."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Al final se le pide que toque el panel táctil, haga clic con el botón "
+"derecho y se desplace, uno por uno."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Pulse en el nombre de su red Wi-Fi."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Conectar al Wi-Fi de todos modos"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Conéctese al Wi-Fi o pulse primero «Omitir el Wi-Fi»."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Conectado por cable. Para probar también el Wi-Fi, pulse en el nombre de su "
+"red Wi-Fi."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Al conectarse, la prueba puede comprobar que el Wi-Fi funciona descargando "
+"un pequeño archivo de prueba. Si después instala EvenKeelOS, este equipo "
+"seguirá conectado a esta red. Si lo omite, no se probará el Wi-Fi y el resto"
+" de la prueba se ejecutará igualmente."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"No se ha podido conectar a {network}. Puede que la contraseña sea "
+"incorrecta. Pulse en la red para volver a intentarlo."
+
+msgid "Didn't work after waking up."
+msgstr "No ha funcionado después de despertar."
+
+msgid "Didn't work."
+msgstr "No ha funcionado."
+
+msgid "Left click"
+msgstr "Clic izquierdo"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Necesita contraseña. Señal {percent} %."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "No necesita contraseña. Señal {percent} %."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "No probado: ha omitido la conexión al Wi-Fi."
+
+msgid "Not tested: you skipped it."
+msgstr "No probado: lo ha omitido."
+
+msgid "Not tested: you switched it off."
+msgstr "No probado: lo ha desactivado."
+
+msgid "Right click"
+msgstr "Clic derecho"
+
+msgid "Scrolling"
+msgstr "Desplazamiento"
+
+msgid "Skip Wi-Fi"
+msgstr "Omitir el Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Deslice dos dedos hacia arriba o hacia abajo en el panel táctil."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Hable ahora. Graba 5 segundos, los reproduce una vez y luego los borra."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Paso 1: Conectarse al Wi-Fi (puede omitirlo)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Paso 2: Elija qué probar"
+
+msgid "Switch on at least one part to test."
+msgstr "Active al menos una parte para probar."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Toque el panel táctil una vez con un dedo, o púlselo hasta que haga clic."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Toque el panel táctil con dos dedos a la vez, o púlselo con dos dedos."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Probando el Wi-Fi y el Bluetooth."
+
+msgid "Testing the camera."
+msgstr "Probando la cámara."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"La cámara hace unas fotos para comprobar que no son negras. Su luz puede "
+"encenderse. Las fotos se borran enseguida y nunca se muestran, se guardan ni"
+" se envían."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"La pantalla se apaga 10 veces durante unos 20 segundos y se vuelve a "
+"encender sola. No cierre la tapa ni pulse ninguna tecla. Si la pantalla "
+"sigue negra más de 30 segundos, pulse el botón de encendido: este equipo no "
+"despierta bien por sí solo."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"La pantalla se apaga 3 veces durante unos 20 segundos y se vuelve a encender"
+" sola. No cierre la tapa ni pulse ninguna tecla. Si la pantalla sigue negra "
+"más de 30 segundos, pulse el botón de encendido: este equipo no despierta "
+"bien por sí solo."
+
+msgid "This takes about {minutes} min."
+msgstr "Esto tarda unos {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Panel táctil, paso {n} de 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Escriba la contraseña de {network} en el cuadro de abajo. Es la misma "
+"contraseña que usan su teléfono u otros equipos para esta red. A menudo está"
+" impresa en una etiqueta del router Wi-Fi."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Use el panel táctil, no un ratón. Segundos restantes: {seconds}. Pulse Esc "
+"para omitir la prueba del panel táctil."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi y Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"El Wi-Fi descarga un pequeño archivo de prueba de fedoraproject.org. El "
+"Bluetooth busca dispositivos cercanos, pero no se conecta a ninguno."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Contraseña de la Wi-Fi {network}"
+
+msgid "Works after waking up."
+msgstr "Funciona después de despertar."
+
+msgid "Works."
+msgstr "Funciona."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Ha omitido el Wi-Fi, así que no se probará."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "El USB en vivo pregunta qué probar y comprueba el panel táctil"

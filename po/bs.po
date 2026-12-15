@@ -3907,14 +3907,6 @@ msgstr "Pokaži mi: {target}"
 msgid "Show the file"
 msgstr "Prikaži datoteku"
 
-#, python-brace-format
-msgid "Signal {percent}%"
-msgstr "Signal {percent}%"
-
-#, python-brace-format
-msgid "Signal {percent}%, password needed"
-msgstr "Signal {percent}%, potrebna je lozinka"
-
 msgid "Skip"
 msgstr "Preskoči"
 
@@ -9498,9 +9490,6 @@ msgstr "Nešto ga budi, pa možda neće ostati u mirovanju u torbi."
 msgid "Sound and sleep test"
 msgstr "Test zvuka i mirovanja"
 
-msgid "Speak now for 5 seconds. Then it plays back."
-msgstr "Govorite 5 sekundi. Zatim se reproducira."
-
 msgid "Speakers and mic"
 msgstr "Zvučnici i mikrofon"
 
@@ -9672,20 +9661,8 @@ msgid ""
 msgstr ""
 "Povezano kablom. Nisu pronađene Wi-Fi mreže, pa Wi-Fi neće biti testiran."
 
-msgid "Connected by cable. To test Wi-Fi too, click a network below."
-msgstr "Povezano kablom. Da biste testirali i Wi-Fi, kliknite na mrežu ispod."
-
-msgid "Connected to {network}. Wi-Fi will be tested."
-msgstr "Povezano na {network}. Wi-Fi će biti testiran."
-
 msgid "Could not connect to {network}."
 msgstr "Povezivanje s {network} nije uspjelo."
-
-msgid ""
-"Couldn't connect to {network}. Check the password, then click it again."
-msgstr ""
-"Povezivanje s {network} nije uspjelo. Provjerite lozinku, pa kliknite na "
-"mrežu ponovo."
 
 msgid "Couldn't connect to {network}. Click it to try again."
 msgstr ""
@@ -9711,12 +9688,6 @@ msgid ""
 "Not connected, and no Wi-Fi networks were found, so Wi-Fi won't be tested."
 msgstr ""
 "Nije povezano i nisu pronađene Wi-Fi mreže, pa Wi-Fi neće biti testiran."
-
-msgid ""
-"Not connected. Click your Wi-Fi network below so Wi-Fi can be tested too."
-msgstr ""
-"Nije povezano. Kliknite ispod na svoju Wi-Fi mrežu da se i Wi-Fi može "
-"testirati."
 
 msgid "Other"
 msgstr "Ostalo"
@@ -9757,17 +9728,8 @@ msgstr "Pokretanje"
 msgid "Starting the test."
 msgstr "Test počinje."
 
-msgid "Step 1: Wi-Fi"
-msgstr "Korak 1: Wi-Fi"
-
-msgid "Step 2: What happens"
-msgstr "Korak 2: Šta se dešava"
-
 msgid "Test finished. The results are below."
 msgstr "Test je završen. Rezultati su ispod."
-
-msgid "Testing the camera, Wi-Fi and Bluetooth."
-msgstr "Testiranje kamere, Wi-Fi mreže i Bluetootha."
 
 msgid "The microphone couldn't record."
 msgstr "Mikrofon nije mogao snimiti."
@@ -9775,29 +9737,8 @@ msgstr "Mikrofon nije mogao snimiti."
 msgid "This computer is connected to {network}. Click Next."
 msgstr "Ovaj računar je povezan na {network}. Kliknite na „Sljedeće“."
 
-msgid ""
-"This takes about 1 minute. A tone plays once while the microphone listens."
-msgstr "Ovo traje oko 1 minut. Ton se pušta jednom dok mikrofon sluša."
-
-msgid ""
-"This takes about {minutes} minutes. A tone plays {tones} times or more while"
-" the microphone listens. The screen turns off {sleeps} times for about 20 "
-"seconds and turns back on by itself. Don't close the lid or press any keys "
-"during the test. If the screen stays black for more than 30 seconds, this "
-"computer doesn't wake up properly by itself: press the power button to wake "
-"it."
-msgstr ""
-"Ovo traje oko {minutes} minuta. Ton se pušta {tones} puta ili više dok "
-"mikrofon sluša. Ekran se isključuje {sleeps} puta na oko 20 sekundi i sam se"
-" ponovo uključuje. Ne zatvarajte poklopac i ne pritiskajte nijednu tipku "
-"tokom testa. Ako ekran ostane crn duže od 30 sekundi, ovaj računar se sam ne"
-" budi ispravno: pritisnite dugme za napajanje da ga probudite."
-
 msgid "Turn on a Bluetooth device nearby, then click Run the test."
 msgstr "Uključite obližnji Bluetooth uređaj, pa kliknite na „Pokreni test“."
-
-msgid "Type the password for {network}, then click Connect."
-msgstr "Unesite lozinku za {network}, pa kliknite na „Poveži se“."
 
 msgid "Wi-Fi: connected to {network}."
 msgstr "Wi-Fi: povezano na {network}."
@@ -9805,3 +9746,196 @@ msgstr "Wi-Fi: povezano na {network}."
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB asks before its test, with Wi-Fi first"
 msgstr "Live USB pita prije testa, prvo Wi-Fi"
+
+msgid ""
+"A tone plays a few times. The microphone records a few seconds each time to "
+"hear it. The recordings are deleted right away and never saved or sent."
+msgstr ""
+"Ton se reproducira nekoliko puta. Mikrofon svaki put snima nekoliko sekundi "
+"da bi ga čuo. Snimci se odmah brišu i nikad se ne čuvaju niti šalju."
+
+msgid ""
+"At the end, you're asked to tap, right-click and scroll on the touchpad, one"
+" at a time."
+msgstr ""
+"Na kraju ćete redom dodirnuti dodirnu podlogu, napraviti desni klik i "
+"pomjeriti sadržaj."
+
+msgid "Click the name of your Wi-Fi network."
+msgstr "Kliknite na naziv svoje Wi-Fi mreže."
+
+msgid "Connect to Wi-Fi after all"
+msgstr "Ipak se poveži s Wi-Fi mrežom"
+
+msgid "Connect to Wi-Fi or click Skip Wi-Fi first."
+msgstr "Povežite se s Wi-Fi mrežom ili prvo kliknite „Preskoči Wi-Fi“."
+
+msgid ""
+"Connected by cable. To test Wi-Fi too, click the name of your Wi-Fi network."
+msgstr ""
+"Povezano kablom. Da biste testirali i Wi-Fi, kliknite na naziv svoje Wi-Fi "
+"mreže."
+
+msgid ""
+"Connecting lets the test check that Wi-Fi works by downloading a small test "
+"file. If you install EvenKeelOS afterwards, this computer stays connected to"
+" this network. If you skip it, Wi-Fi isn't tested and the rest of the test "
+"still runs."
+msgstr ""
+"Povezivanjem test može provjeriti radi li Wi-Fi tako što preuzima malu "
+"probnu datoteku. Ako nakon toga instalirate EvenKeelOS, ovaj računar ostaje "
+"povezan s ovom mrežom. Ako ovo preskočite, Wi-Fi se neće testirati, a "
+"ostatak testa se i dalje izvodi."
+
+msgid ""
+"Couldn't connect to {network}. The password may be wrong. Click the network "
+"to try again."
+msgstr ""
+"Povezivanje s {network} nije uspjelo. Lozinka je možda pogrešna. Kliknite na"
+" mrežu da pokušate ponovo."
+
+msgid "Didn't work after waking up."
+msgstr "Nije radilo nakon buđenja."
+
+msgid "Didn't work."
+msgstr "Nije radilo."
+
+msgid "Left click"
+msgstr "Lijevi klik"
+
+msgid "Needs a password. Signal {percent}%."
+msgstr "Potrebna je lozinka. Signal {percent}%."
+
+msgid "No password needed. Signal {percent}%."
+msgstr "Lozinka nije potrebna. Signal {percent}%."
+
+msgid "Not tested: you skipped connecting to Wi-Fi."
+msgstr "Nije testirano: preskočili ste povezivanje s Wi-Fi mrežom."
+
+msgid "Not tested: you skipped it."
+msgstr "Nije testirano: preskočili ste to."
+
+msgid "Not tested: you switched it off."
+msgstr "Nije testirano: isključili ste to."
+
+msgid "Right click"
+msgstr "Desni klik"
+
+msgid "Scrolling"
+msgstr "Pomjeranje"
+
+msgid "Skip Wi-Fi"
+msgstr "Preskoči Wi-Fi"
+
+msgid "Slide two fingers up or down on the touchpad."
+msgstr "Povucite dva prsta gore ili dolje po dodirnoj podlozi."
+
+msgid ""
+"Speak now. It records 5 seconds, plays them back once, then deletes them."
+msgstr ""
+"Govorite sada. Snima 5 sekundi, jednom ih reproducira, a zatim ih briše."
+
+msgid "Step 1: Connect to Wi-Fi (you can skip this)"
+msgstr "Korak 1: Povežite se s Wi-Fi mrežom (možete preskočiti)"
+
+msgid "Step 2: Choose what to test"
+msgstr "Korak 2: Odaberite šta testirati"
+
+msgid "Switch on at least one part to test."
+msgstr "Uključite barem jedan dio za testiranje."
+
+msgid ""
+"Tap the touchpad once with one finger, or press it down until it clicks."
+msgstr ""
+"Jednom dodirnite dodirnu podlogu jednim prstom ili je pritisnite dok ne "
+"klikne."
+
+msgid ""
+"Tap the touchpad with two fingers at once, or press it down with two "
+"fingers."
+msgstr ""
+"Istovremeno dodirnite dodirnu podlogu s dva prsta ili je pritisnite s dva "
+"prsta."
+
+msgid "Testing Wi-Fi and Bluetooth."
+msgstr "Testiranje Wi-Fi mreže i Bluetootha."
+
+msgid "Testing the camera."
+msgstr "Testiranje kamere."
+
+msgid ""
+"The camera takes a few pictures to check they aren't black. Its light may "
+"turn on. The pictures are deleted right away and never shown, saved or sent."
+msgstr ""
+"Kamera snimi nekoliko slika da provjeri da nisu crne. Njeno svjetlo se može "
+"upaliti. Slike se odmah brišu i nikad se ne prikazuju, ne čuvaju niti šalju."
+
+msgid ""
+"The screen turns off 10 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekran se isključi 10 puta na oko 20 sekundi i sam se ponovo uključi. Ne "
+"zatvarajte poklopac niti pritiskajte tipke. Ako ekran ostane crn duže od 30 "
+"sekundi, pritisnite dugme za uključivanje: ovaj računar se ne budi kako "
+"treba."
+
+msgid ""
+"The screen turns off 3 times for about 20 seconds and turns back on by "
+"itself. Don't close the lid or press any keys. If the screen stays black "
+"more than 30 seconds, press the power button: this computer doesn't wake up "
+"properly by itself."
+msgstr ""
+"Ekran se isključi 3 puta na oko 20 sekundi i sam se ponovo uključi. Ne "
+"zatvarajte poklopac niti pritiskajte tipke. Ako ekran ostane crn duže od 30 "
+"sekundi, pritisnite dugme za uključivanje: ovaj računar se ne budi kako "
+"treba."
+
+msgid "This takes about {minutes} min."
+msgstr "Ovo traje oko {minutes} min."
+
+msgid "Touchpad, step {n} of 3: {part}."
+msgstr "Dodirna podloga, korak {n} od 3: {part}."
+
+msgid ""
+"Type the password for {network} in the box below. It's the same password "
+"your phone or other computers use for this network. It's often printed on a "
+"sticker on your Wi-Fi router."
+msgstr ""
+"Unesite lozinku za {network} u polje ispod. To je ista lozinka koju koriste "
+"vaš telefon ili drugi računari za ovu mrežu. Često je odštampana na "
+"naljepnici na vašem Wi-Fi ruteru."
+
+msgid ""
+"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
+"the touchpad test."
+msgstr ""
+"Koristite dodirnu podlogu, a ne miša. Preostalo sekundi: {seconds}. "
+"Pritisnite Esc da preskočite test dodirne podloge."
+
+msgid "Wi-Fi and Bluetooth"
+msgstr "Wi-Fi i Bluetooth"
+
+msgid ""
+"Wi-Fi downloads a small test file from fedoraproject.org. Bluetooth looks "
+"for devices nearby but connects to none."
+msgstr ""
+"Wi-Fi preuzima malu probnu datoteku sa fedoraproject.org. Bluetooth traži "
+"uređaje u blizini, ali se ni na jedan ne povezuje."
+
+msgid "Wi-Fi password for {network}"
+msgstr "Lozinka za Wi-Fi mrežu {network}"
+
+msgid "Works after waking up."
+msgstr "Radi nakon buđenja."
+
+msgid "Works."
+msgstr "Radi."
+
+msgid "You skipped Wi-Fi, so Wi-Fi won't be tested."
+msgstr "Preskočili ste Wi-Fi, pa se Wi-Fi neće testirati."
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB test asks what to test and checks the touchpad"
+msgstr "Live USB test pita šta testirati i provjerava dodirnu podlogu"
