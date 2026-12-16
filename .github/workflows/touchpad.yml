@@ -1,0 +1,32 @@
+# Checks the live USB's touchpad test with real libinput in Fedora 45, on virtual touchpads (the kernel's uinput).
+name: Check the touchpad test
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  touchpad:
+    name: Check the touchpad test
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Turn on virtual input devices (uinput)
+        run: sudo modprobe uinput && ls -l /dev/uinput
+
+      # The host's udev sorts the new devices; Fedora 45's libinput reads them, as on the live USB.
+      - name: Tap, press and slide on virtual touchpads
+        run: |
+          sudo docker run --rm --privileged -v /dev:/dev -v /run/udev:/run/udev:ro -v "$PWD:/repo:ro" \
+            quay.io/fedora/fedora:45 bash -c \
+            'dnf -y -q install python3 libinput python3-evdev >/dev/null && python3 /repo/build_files/check-touchpad.py'

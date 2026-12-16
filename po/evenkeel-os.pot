@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-15 00:39+0000\n"
+"POT-Creation-Date: 2026-12-16 07:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -580,8 +580,8 @@ msgid "At each login"
 msgstr ""
 
 msgid ""
-"At the end, you're asked to tap, right-click and scroll on the touchpad, one "
-"at a time."
+"At the end, a moving picture shows how to left-click, right-click and scroll "
+"with the touchpad, one at a time. Each step ends when the touchpad senses it."
 msgstr ""
 
 msgid "August"
@@ -612,6 +612,9 @@ msgid "Authentication is required to install EvenKeelOS"
 msgstr ""
 
 msgid "Authentication is required to test sleep"
+msgstr ""
+
+msgid "Authentication is required to test the touchpad"
 msgstr ""
 
 #. Translators: Webcam Control, in the browser. Switch next to Exposure, White balance and Focus: the camera sets it by itself.
@@ -2538,6 +2541,11 @@ msgstr ""
 msgid "Keep the pause"
 msgstr ""
 
+msgid ""
+"Keep the pointer inside this window: a tap or a scroll also does what it "
+"would do where the pointer is."
+msgstr ""
+
 msgid "Keep them off"
 msgstr ""
 
@@ -3033,6 +3041,34 @@ msgid ""
 "“my disk is full”. The best match comes first; press Enter to open it."
 msgstr ""
 
+msgid "Not tested: no touchpad was found to test."
+msgstr ""
+
+msgid ""
+"Not tested: right click is set to a three-finger tap, which this test "
+"doesn't ask for."
+msgstr ""
+
+msgid "Not tested: scrolling is switched off in Settings."
+msgstr ""
+
+msgid "Not tested: the touchpad is switched off in Settings."
+msgstr ""
+
+msgid "Not tested: the touchpad test couldn't start."
+msgstr ""
+
+msgid "Not tested: the touchpad test stopped."
+msgstr ""
+
+msgid ""
+"Not tested: this touchpad can't scroll with two fingers, and edge scrolling "
+"is off in Settings."
+msgstr ""
+
+msgid "Not tested: this touchpad's settings give it no right click."
+msgstr ""
+
 msgid "Not tested: you skipped connecting to Wi-Fi."
 msgstr ""
 
@@ -3391,6 +3427,24 @@ msgstr ""
 msgid "Or drop an .rpm, .deb, .exe or .msi on the Apps page"
 msgstr ""
 
+msgid "Or press down its bottom-left corner until it clicks."
+msgstr ""
+
+msgid "Or press down its bottom-right corner until it clicks."
+msgstr ""
+
+msgid "Or press it down with two fingers until it clicks."
+msgstr ""
+
+msgid "Or press the left button below it."
+msgstr ""
+
+msgid "Or press the middle of it down with one finger until it clicks."
+msgstr ""
+
+msgid "Or press the right button below it."
+msgstr ""
+
 msgid ""
 "Or use the keyboard: Windows key + Up fills the screen, Windows key + Left "
 "or Right fills a half, and Windows key + H minimizes."
@@ -3629,6 +3683,29 @@ msgid ""
 "then click the round button."
 msgstr ""
 
+msgid "Press down the bottom-left corner of the touchpad until it clicks."
+msgstr ""
+
+msgid "Press down the bottom-right corner of the touchpad until it clicks."
+msgstr ""
+
+msgid "Press the left button below the touchpad."
+msgstr ""
+
+msgid "Press the middle of the touchpad down with one finger until it clicks."
+msgstr ""
+
+msgid "Press the right button below the touchpad."
+msgstr ""
+
+msgid ""
+"Press the space bar if this isn't working. Press Esc to skip the touchpad "
+"test."
+msgstr ""
+
+msgid "Press the touchpad down with two fingers until it clicks."
+msgstr ""
+
 msgid "Printers didn't open. Open Settings, then Printers."
 msgstr ""
 
@@ -3692,6 +3769,9 @@ msgid ""
 msgstr ""
 
 msgid "Put the pictures in one folder, for example in Pictures."
+msgstr ""
+
+msgid "Put two fingers on the touchpad and slide them up and down."
 msgstr ""
 
 msgid "Quick fixes"
@@ -4141,6 +4221,9 @@ msgid ""
 "Sending details to your helper, checking rollback, and terminal commands"
 msgstr ""
 
+msgid "Sensed. It works."
+msgstr ""
+
 msgid "September"
 msgstr ""
 
@@ -4344,7 +4427,7 @@ msgstr ""
 msgid "Sleeps and wake-ups that worked: {times}."
 msgstr ""
 
-msgid "Slide two fingers up or down on the touchpad."
+msgid "Slide one finger up and down along the right edge of the touchpad."
 msgstr ""
 
 msgid "Slideshow"
@@ -4542,6 +4625,9 @@ msgstr ""
 msgid "Starting the test."
 msgstr ""
 
+msgid "Starting the touchpad test."
+msgstr ""
+
 msgid "Starts at login"
 msgstr ""
 
@@ -4674,12 +4760,10 @@ msgstr ""
 msgid "Take the extra formats out again"
 msgstr ""
 
-msgid ""
-"Tap the touchpad once with one finger, or press it down until it clicks."
+msgid "Tap the touchpad once with one finger."
 msgstr ""
 
-msgid ""
-"Tap the touchpad with two fingers at once, or press it down with two fingers."
+msgid "Tap the touchpad with two fingers at the same time."
 msgstr ""
 
 msgid "Task Manager: Resources. Find it in the start menu."
@@ -4698,6 +4782,9 @@ msgid "Test finished. The results are below."
 msgstr ""
 
 msgid "Test sleep on this computer"
+msgstr ""
+
+msgid "Test the touchpad on this computer"
 msgstr ""
 
 msgid "Test warning messages"
@@ -4744,6 +4831,18 @@ msgid "That isn't let in here."
 msgstr ""
 
 msgid "That isn't the disk password, so nothing was changed. Try again."
+msgstr ""
+
+msgid "That was a left click, not what this step asks for."
+msgstr ""
+
+msgid "That was a middle click, not what this step asks for."
+msgstr ""
+
+msgid "That was a right click, not what this step asks for."
+msgstr ""
+
+msgid "That was scrolling, not what this step asks for."
 msgstr ""
 
 msgid ""
@@ -5435,6 +5534,14 @@ msgstr ""
 msgid "The touchpad ({device})"
 msgstr ""
 
+msgid "The touchpad feels your finger."
+msgstr ""
+
+msgid ""
+"The touchpad is switched off while a mouse is connected (Disable While a "
+"Mouse Is Connected, in Settings). Unplug the mouse to test the touchpad."
+msgstr ""
+
 msgid "The two don't match yet."
 msgstr ""
 
@@ -5835,7 +5942,7 @@ msgid "Touchpad found."
 msgstr ""
 
 #, python-brace-format
-msgid "Touchpad, step {n} of 3: {part}."
+msgid "Touchpad, step {n} of {count}: {part}."
 msgstr ""
 
 msgid "Try again in a minute. If this stays, use Save problem details in Help."
@@ -6232,12 +6339,6 @@ msgstr ""
 msgid "Use the number the app's own instructions give."
 msgstr ""
 
-#, python-brace-format
-msgid ""
-"Use the touchpad, not a mouse. Seconds left: {seconds}. Press Esc to skip "
-"the touchpad test."
-msgstr ""
-
 msgid "Use the usual browser"
 msgstr ""
 
@@ -6258,6 +6359,9 @@ msgstr ""
 
 #, python-brace-format
 msgid "Waiting for the other install or removal to finish ({doing})."
+msgstr ""
+
+msgid "Waiting. Nothing sensed from the touchpad yet."
 msgstr ""
 
 msgid "Wallpaper slideshow"
@@ -8521,6 +8625,10 @@ msgid "{where}, {count} picture"
 msgid_plural "{where}, {count} pictures"
 msgstr[0] ""
 msgstr[1] ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "The live USB's touchpad test reads the touchpad and shows how"
+msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "The live USB test asks what to test and checks the touchpad"

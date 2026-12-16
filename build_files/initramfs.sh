@@ -2,9 +2,7 @@
 # Rebuild the initramfs with the EvenKeelOS logo; fail if anything needed to boot or unlock is missing.
 set -euo pipefail
 
-kvers=(/usr/lib/modules/*/)
-[ "${#kvers[@]}" -eq 1 ] || { echo "ERROR: expected exactly one kernel, found ${#kvers[@]}"; exit 1; }
-KVER=$(basename "${kvers[0]}")
+KVER=$(bash /ctx/one-kernel.sh)
 IMG=/usr/lib/modules/$KVER/initramfs.img
 if [ -f "$IMG" ]; then mode=$(stat -c %a "$IMG"); else mode=600; echo "no initramfs yet for $KVER (kernel updated during the build), making one"; fi
 

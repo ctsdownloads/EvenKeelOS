@@ -1,7 +1,7 @@
 """The live welcome's sound and sleep test dialog: Wi-Fi, the parts to test, the test, then the touchpad steps."""
 import threading
 
-from gi.repository import Adw, GLib, Gtk
+from gi.repository import Adw, Gdk, GLib, Gtk
 
 import fitcheck
 import fitcheck_power
@@ -37,7 +37,8 @@ CHOICES = [(fitcheck_test.SOUND, N_("Speakers and microphone"),
                "connects to none.")),
            (fitcheck_test.SLEEP, N_("Sleep"), None),             # SLEEPS, for the test's number of sleeps
            (TOUCHPAD, N_("Touchpad"),
-            N_("At the end, you're asked to tap, right-click and scroll on the touchpad, one at a time."))]
+            N_("At the end, a moving picture shows how to left-click, right-click and scroll with the touchpad, one at "
+               "a time. Each step ends when the touchpad senses it."))]
 
 
 class TestDialog:
@@ -92,8 +93,12 @@ class TestDialog:
             self.steps.append(Gtk.Label(label=self.cant[2], xalign=0, wrap=True))
         self.steps.append(self.time)
         self.status = Gtk.Label(xalign=0, wrap=True, css_classes=["title-4"], visible=False)
-        for widget in (*self.steps, self.status):
+        self.touch_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, visible=False)
+        for widget in (*self.steps, self.status, self.touch_box):
             box.append(widget)
+        keys = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        keys.connect("key-pressed", self.key)
+        dialog.add_controller(keys)
         view = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=box, propagate_natural_height=True,
                                                           hscrollbar_policy=Gtk.PolicyType.NEVER))
         self.header = Adw.HeaderBar()
@@ -147,13 +152,21 @@ class TestDialog:
     def show_test(self, results, chosen, woke):
         """The touchpad steps if chosen, sensed in this window, then the results."""
         if TOUCHPAD not in chosen:
-            off = [fitcheck_test.switched_off(part) for part, _wanted, _how in touchpad_check.STEPS] \
-                if self.has(TOUCHPAD) else []
+            off = [fitcheck_test.switched_off(part) for part in touchpad_check.PARTS] if self.has(TOUCHPAD) else []
             self.finish_test(results + off)
             return False
-        self.window.maximize()      # the pointer can be anywhere on the screen, and every click lands in this window
-        self.touch = touchpad_check.TouchpadCheck(self.window, self.status, woke,
-                                                  lambda found: self.finish_test(results + found))
+        self.status.set_visible(False)
+        self.touch_box.set_visible(True)
+        self.window.maximize()      # taps and scrolls also act where the pointer is: this window, not the top bar
+        check = touchpad_check.TouchpadCheck(self.touch_box, woke, lambda found: self.finish_test(results + found))
+        self.touch = None if check.finished else check     # it may end at once (the touchpad switched off)
+        return False
+
+    def key(self, _keys, keyval, _code, _state):
+        """The space bar during the touchpad steps: this step isn't working (Esc is close-attempt)."""
+        if self.touch and keyval == Gdk.KEY_space:
+            self.touch.not_working()
+            return True
         return False
 
     def finish_test(self, results):
