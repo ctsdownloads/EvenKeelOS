@@ -49,6 +49,7 @@ class SubprocessFlags(enum.IntFlag):
     STDOUT_PIPE = 1
     STDERR_SILENCE = 2
     STDIN_PIPE = 4
+    STDERR_PIPE = 8
 
 
 class ToolkitError(Exception):

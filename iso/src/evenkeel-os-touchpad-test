@@ -1,0 +1,293 @@
+#!/usr/bin/python3
+"""Live USB only, as root by pkexec: prints each touchpad click, scroll and touch libinput senses, as GNOME sets it."""
+import ctypes
+import errno
+import json
+import os
+import select
+import sys
+import time
+
+LIBINPUT = "libinput.so.10"
+INPUT = "/dev/input"
+UDEV_DATA = "/run/udev/data"
+SYS_INPUT = "/sys/class/input"
+INPUT_MAJOR = 13
+EXTERNAL = (0x03, 0x05)         # USB and Bluetooth: the mice libinput counts as plugged in (as libinput's evdev.c)
+QUIET = 0.5                     # seconds between two touch or scroll lines, so a moving finger isn't a flood
+# Values from libinput.h (libinput 1.31.3, the same in 1.19 and later).
+MOTION, BUTTON, SCROLL_FINGER = 400, 402, 405
+PRESSED = 1
+AXIS_VERTICAL, AXIS_HORIZONTAL = 0, 1
+TAP_DISABLED, TAP_ENABLED = 0, 1
+MAP_LRM, MAP_LMR = 0, 1
+CLICK_NONE, CLICK_AREAS, CLICK_FINGERS = 0, 1, 2
+SCROLL_NONE, SCROLL_2FG, SCROLL_EDGE = 0, 1, 2
+SEND_ENABLED, SEND_DISABLED, SEND_EXTERNAL_MOUSE = 0, 1, 2
+BUTTONS = {0x110: "left", 0x111: "right", 0x112: "middle"}       # BTN_LEFT, BTN_RIGHT, BTN_MIDDLE
+# GNOME's touchpad settings this reads, each with the values it takes (as in org.gnome.desktop.peripherals.touchpad).
+SETTINGS = {"tap": ("on", "off"), "tap-map": ("default", "lrm", "lmr"), "drag": ("on", "off"),
+            "click": ("default", "none", "areas", "fingers"), "two-finger": ("on", "off"), "edge": ("on", "off"),
+            "left-handed": ("on", "off"), "middle": ("on", "off"),
+            "send-events": ("enabled", "disabled", "disabled-on-external-mouse")}
+FUNCTIONS = {  # name: (result, arguments); p is a pointer, i an int, u an unsigned int, d a double
+    "libinput_path_create_context": ("p", "pp"), "libinput_path_add_device": ("p", "ps"),
+    "libinput_get_fd": ("i", "p"), "libinput_dispatch": ("i", "p"), "libinput_get_event": ("p", "p"),
+    "libinput_unref": ("p", "p"), "libinput_event_get_type": ("i", "p"), "libinput_event_get_device": ("p", "p"),
+    "libinput_event_destroy": (None, "p"), "libinput_event_get_pointer_event": ("p", "p"),
+    "libinput_event_pointer_get_button": ("u", "p"), "libinput_event_pointer_get_button_state": ("i", "p"),
+    "libinput_event_pointer_has_axis": ("i", "pi"), "libinput_event_pointer_get_scroll_value": ("d", "pi"),
+    "libinput_device_get_name": ("s", "p"),
+    "libinput_device_config_tap_get_finger_count": ("i", "p"),
+    "libinput_device_config_tap_set_enabled": ("i", "pi"), "libinput_device_config_tap_get_enabled": ("i", "p"),
+    "libinput_device_config_tap_set_button_map": ("i", "pi"),
+    "libinput_device_config_tap_get_button_map": ("i", "p"),
+    "libinput_device_config_tap_get_default_button_map": ("i", "p"),
+    "libinput_device_config_tap_set_drag_enabled": ("i", "pi"),
+    "libinput_device_config_click_get_methods": ("u", "p"), "libinput_device_config_click_set_method": ("i", "pi"),
+    "libinput_device_config_click_get_method": ("i", "p"),
+    "libinput_device_config_click_get_default_method": ("i", "p"),
+    "libinput_device_config_scroll_get_methods": ("u", "p"), "libinput_device_config_scroll_set_method": ("i", "pi"),
+    "libinput_device_config_scroll_get_method": ("i", "p"),
+    "libinput_device_config_left_handed_is_available": ("i", "p"),
+    "libinput_device_config_left_handed_set": ("i", "pi"), "libinput_device_config_left_handed_get": ("i", "p"),
+    "libinput_device_config_middle_emulation_is_available": ("i", "p"),
+    "libinput_device_config_middle_emulation_set_enabled": ("i", "pi"),
+    "libinput_device_config_send_events_set_mode": ("i", "pu"),
+    "libinput_device_config_send_events_get_mode": ("u", "p")}
+KINDS = {"p": ctypes.c_void_p, "i": ctypes.c_int, "u": ctypes.c_uint, "d": ctypes.c_double, "s": ctypes.c_char_p}
+OPEN = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_void_p)
+CLOSE = ctypes.CFUNCTYPE(None, ctypes.c_int, ctypes.c_void_p)
+
+
+class Interface(ctypes.Structure):
+    """libinput's struct libinput_interface: how it opens and closes a device file."""
+    _fields_ = [("open_restricted", OPEN), ("close_restricted", CLOSE)]
+
+
+def load(path=LIBINPUT):
+    """libinput, with each function's argument and result types set."""
+    lib = ctypes.CDLL(path)
+    for name, (result, arguments) in FUNCTIONS.items():
+        function = getattr(lib, name)
+        function.restype = KINDS[result] if result else None
+        function.argtypes = [KINDS[kind] for kind in arguments]
+    return lib
+
+
+def settings(arguments):
+    """The settings from key=value arguments; every key must be given once, with a value it takes."""
+    given = dict(argument.split("=", 1) for argument in arguments if "=" in argument)
+    if len(given) != len(arguments) or set(given) != set(SETTINGS) or any(
+            given[key] not in SETTINGS[key] for key in SETTINGS):
+        raise ValueError("usage: evenkeel-os-touchpad-test " + " ".join(f"{k}={'|'.join(v)}" for k, v in
+                                                                      SETTINGS.items()))
+    return given
+
+
+def udev(path, data=UDEV_DATA):
+    """The udev properties of an input device file, such as ID_INPUT_TOUCHPAD."""
+    number = os.stat(path).st_rdev
+    if os.major(number) != INPUT_MAJOR:
+        return {}
+    try:
+        with open(f"{data}/c{INPUT_MAJOR}:{os.minor(number)}", encoding="utf-8") as file:
+            lines = file.read().splitlines()
+    except OSError:
+        return {}
+    return dict(line[2:].split("=", 1) for line in lines if line.startswith("E:") and "=" in line)
+
+
+def bus(name, sys_input=SYS_INPUT):
+    """An input device's bus number, such as 3 for USB."""
+    try:
+        with open(f"{sys_input}/{name}/device/id/bustype", encoding="utf-8") as file:
+            return int(file.read().strip(), 16)
+    except (OSError, ValueError):
+        return 0
+
+
+def devices(want_mice, folder=INPUT, data=UDEV_DATA, sys_input=SYS_INPUT):
+    """The touchpads, the pointing sticks (ThinkPads' top buttons go through theirs), and plugged-in mice if wanted."""
+    pads, sticks, mice = [], [], []
+    for name in sorted(os.listdir(folder)):
+        if not name.startswith("event"):
+            continue
+        path = f"{folder}/{name}"
+        found = udev(path, data)
+        if found.get("ID_INPUT_TOUCHPAD") == "1":
+            pads.append(path)
+        elif found.get("ID_INPUT_POINTINGSTICK") == "1":
+            sticks.append(path)
+        elif want_mice and found.get("ID_INPUT_MOUSE") == "1" and bus(name, sys_input) in EXTERNAL:
+            mice.append(path)
+    return pads, sticks, mice
+
+
+def plugged_in(path, sys_input=SYS_INPUT):
+    """Whether a mouse is plugged in (USB or Bluetooth), not built in."""
+    return bus(os.path.basename(path), sys_input) in EXTERNAL
+
+
+def apply(lib, device, wanted):
+    """GNOME's touchpad settings on one touchpad, in the order and the way mutter applies them."""
+    on = {key: value == "on" for key, value in wanted.items()}
+    if lib.libinput_device_config_left_handed_is_available(device):
+        lib.libinput_device_config_left_handed_set(device, on["left-handed"])
+    tapping = lib.libinput_device_config_tap_get_finger_count(device) > 0
+    if tapping:
+        lib.libinput_device_config_tap_set_enabled(device, TAP_ENABLED if on["tap"] else TAP_DISABLED)
+        tap_map = {"lrm": MAP_LRM, "lmr": MAP_LMR}.get(wanted["tap-map"])
+        lib.libinput_device_config_tap_set_button_map(
+            device, lib.libinput_device_config_tap_get_default_button_map(device) if tap_map is None else tap_map)
+        lib.libinput_device_config_tap_set_drag_enabled(device, 1 if on["drag"] else 0)
+    lib.libinput_device_config_send_events_set_mode(device, {
+        "enabled": SEND_ENABLED, "disabled": SEND_DISABLED,
+        "disabled-on-external-mouse": SEND_EXTERNAL_MOUSE}[wanted["send-events"]])
+    scroll(lib, device, on["two-finger"], on["edge"])
+    click = {"none": CLICK_NONE, "areas": CLICK_AREAS, "fingers": CLICK_FINGERS}.get(wanted["click"])
+    lib.libinput_device_config_click_set_method(
+        device, lib.libinput_device_config_click_get_default_method(device) if click is None else click)
+    if lib.libinput_device_config_middle_emulation_is_available(device):
+        lib.libinput_device_config_middle_emulation_set_enabled(device, 1 if on["middle"] else 0)
+
+
+def scroll(lib, device, two_finger, edge):
+    """Mutter's two-finger then edge scrolling: each clears its own bit of the method and adds it back if on."""
+    two_finger_here = bool(lib.libinput_device_config_scroll_get_methods(device) & SCROLL_2FG)
+
+    def set_bit(bit, enabled):
+        current = lib.libinput_device_config_scroll_get_method(device) & ~bit
+        lib.libinput_device_config_scroll_set_method(device, current | (bit if enabled else SCROLL_NONE))
+
+    def set_edge():
+        set_bit(SCROLL_EDGE, edge and not (two_finger and two_finger_here))     # both on: two-finger wins
+    if two_finger:
+        set_edge()
+    set_bit(SCROLL_2FG, two_finger)
+    if not two_finger:
+        set_edge()
+    set_edge()
+
+
+def described(lib, device):
+    """How this touchpad works now that the settings are on it, for the step's instructions."""
+    tap = (lib.libinput_device_config_tap_get_finger_count(device) > 0
+           and lib.libinput_device_config_tap_get_enabled(device) == TAP_ENABLED)
+    method = lib.libinput_device_config_scroll_get_method(device)
+    return {"name": (lib.libinput_device_get_name(device) or b"").decode("utf-8", "replace"),
+            "tap-fingers": lib.libinput_device_config_tap_get_finger_count(device),
+            "off-with-mouse": lib.libinput_device_config_send_events_get_mode(device) == SEND_EXTERNAL_MOUSE,
+            "clickpad": lib.libinput_device_config_click_get_methods(device) != CLICK_NONE,
+            "tap": tap, "tap-map": "lmr" if lib.libinput_device_config_tap_get_button_map(device) == MAP_LMR else "lrm",
+            "click": {CLICK_AREAS: "areas", CLICK_FINGERS: "fingers"}.get(
+                lib.libinput_device_config_click_get_method(device), "none"),
+            "scroll": "two-finger" if method == SCROLL_2FG else "edge" if method == SCROLL_EDGE else "none",
+            "left-handed": bool(lib.libinput_device_config_left_handed_is_available(device)
+                                and lib.libinput_device_config_left_handed_get(device))}
+
+
+def sensed(lib, event):
+    """What a libinput event from the touchpad is: left, right or middle, scroll, touch, or None."""
+    kind = lib.libinput_event_get_type(event)
+    if kind == BUTTON:
+        pointer = lib.libinput_event_get_pointer_event(event)
+        if lib.libinput_event_pointer_get_button_state(pointer) == PRESSED:
+            return BUTTONS.get(lib.libinput_event_pointer_get_button(pointer))
+    elif kind == SCROLL_FINGER:        # fingers on the touchpad: two-finger and edge scrolling both
+        pointer = lib.libinput_event_get_pointer_event(event)
+        if any(lib.libinput_event_pointer_has_axis(pointer, axis)
+               and lib.libinput_event_pointer_get_scroll_value(pointer, axis) for axis in
+               (AXIS_VERTICAL, AXIS_HORIZONTAL)):
+            return "scroll"
+    elif kind == MOTION:
+        return "touch"
+    return None
+
+
+def say(**line):
+    print(json.dumps(line), flush=True)
+
+
+class Reader:
+    """A libinput context holding the touchpads (and the mice, when a mouse switches the touchpad off)."""
+
+    def __init__(self, lib, wanted):
+        self.lib, self.pads, self.sticks, self.last = lib, [], [], {}
+
+        def opened(path, flags, _data):
+            try:
+                return os.open(path.decode(), flags | os.O_CLOEXEC)
+            except OSError as error:
+                return -(error.errno or errno.EIO)
+
+        def closed(fd, _data):
+            os.close(fd)
+        self.interface = Interface(OPEN(opened), CLOSE(closed))      # kept: libinput calls these while it runs
+        self.li = lib.libinput_path_create_context(ctypes.addressof(self.interface), None)
+        if not self.li:
+            raise OSError("libinput couldn't start")
+        pads, sticks, mice = devices(wanted["send-events"] == "disabled-on-external-mouse")
+        # Mice and sticks first, as in the desktop: a mouse switches the touchpad off; a stick carries its buttons.
+        self.mice = sum(1 for path in mice if lib.libinput_path_add_device(self.li, path.encode()) and plugged_in(path))
+        self.sticks = [device for path in sticks if (device := lib.libinput_path_add_device(self.li, path.encode()))]
+        for path in pads:
+            device = lib.libinput_path_add_device(self.li, path.encode())
+            if device:
+                apply(lib, device, wanted)
+                self.pads.append(device)
+
+    def ready(self):
+        """How each touchpad is set up, and how many plugged-in mice there are."""
+        say(ready=True, touchpads=[described(self.lib, device) for device in self.pads], mice=self.mice)
+
+    def read(self):
+        """Every event libinput has ready, printing what the touchpads sensed."""
+        self.lib.libinput_dispatch(self.li)
+        while event := self.lib.libinput_get_event(self.li):
+            source = self.lib.libinput_event_get_device(event)
+            what = sensed(self.lib, event) if source in self.pads else None
+            if source in self.sticks and self.lib.libinput_event_get_type(event) == BUTTON:
+                what = sensed(self.lib, event)      # a ThinkPad's buttons: clicks only, not the stick's moving
+            self.lib.libinput_event_destroy(event)
+            now = time.monotonic()
+            if what in ("touch", "scroll") and now - self.last.get(what, 0) < QUIET:
+                continue
+            if what:
+                self.last[what] = now
+                say(sensed=what)
+
+    def watch(self, stdin=None):
+        """Reads until this program's input closes (it closes too if the window that started it is gone)."""
+        stdin = sys.stdin.fileno() if stdin is None else stdin
+        fd = self.lib.libinput_get_fd(self.li)
+        self.read()
+        self.ready()
+        while True:
+            readable, _w, _x = select.select([fd, stdin], [], [])
+            if stdin in readable and not os.read(stdin, 4096):
+                return
+            if fd in readable:
+                self.read()
+
+
+def main(arguments):
+    if arguments == ["--check"]:            # the image build: libinput and every function used are there
+        load()
+        return 0
+    try:
+        wanted = settings(arguments)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
+    try:
+        reader = Reader(load(), wanted)
+    except OSError as error:
+        print(f"The touchpad test couldn't start: {error}", file=sys.stderr)
+        return 1
+    reader.watch()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

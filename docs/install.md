@@ -64,7 +64,8 @@ Nothing touches the disk until you install.
         or press any keys. If the screen stays black more than 30 seconds, press the power button: this computer
         doesn't wake up properly by itself. In a virtual machine, or when the computer's clock can't wake it, there's
         no Sleep switch, and the window says why.
-      - **Touchpad:** at the end you're asked to tap, right-click and scroll, one at a time.
+      - **Touchpad:** at the end, a moving picture shows how to left-click, right-click and scroll, one at a time;
+        each step ends when the touchpad senses it.
 
       Below the switches, the time it takes for the parts switched on. A part switched off shows in the results as
       **Not tested: you switched it off.** **Start the test** waits until at least one part is on, and, when Wi-Fi is
@@ -72,15 +73,29 @@ Nothing touches the disk until you install.
       next to it says which. With Wi-Fi and Bluetooth switched off, Start doesn't wait for the Wi-Fi step.
    3. Click **Start the test**, or **Not now** to skip it. While it runs, the window says what it's doing, such as
       "Sleep 2 of 3. The screen turns off for about 20 seconds."
-   4. **Touchpad**, at the end (after the last sleep): the window fills the screen and asks for one thing at a time: **Left click**
-      (tap once with one finger, or press the touchpad down), **Right click** (tap or press with two fingers) and
-      **Scrolling** (slide two fingers up or down). Each step is sensed by itself as soon as you do it, with 15 seconds
-      to do it; there's nothing to click to answer. Use the touchpad, not a mouse (a touchscreen tap doesn't count; a
-      mouse click can't be told apart, so it would count). **Esc** skips the touchpad test.
+   4. **Touchpad**, at the end (after the last sleep): one step at a time, **Left click**, **Right click** and
+      **Scrolling**, each with a moving picture of the fingers doing it and a sentence saying what to do. What each
+      step asks for follows this computer's touchpad settings (Settings, Mouse and Touchpad):
+      - **Tap to Click** on: tap once with one finger (left click), tap with two fingers at the same time (right
+        click). Off: press the middle of the touchpad down until it clicks (left click).
+      - **Secondary Click**: **Two Finger Push**, press down with two fingers; **Corner Push**, press down the
+        bottom-right corner (the bottom-left one when the primary button is set to right).
+      - A touchpad with separate buttons below it: press the left or right button (swapped when the primary button
+        is set to right).
+      - Two-finger scrolling: slide two fingers up and down. Edge scrolling: slide one finger along the right edge.
+
+      The touchpad itself is read the way the desktop reads it (libinput, with the same settings), so a mouse or a
+      touchscreen doesn't count. As you go, the window says what it sensed: **The touchpad feels your finger**,
+      **Sensed. It works.** in green, or in yellow what you did instead, such as **That was a right click, not what
+      this step asks for.** Keep the pointer inside the window: a tap or a scroll also acts where the pointer is.
+      There's no time limit: each step waits until it senses its own action. The **space bar**
+      says a step isn't working; **Esc** skips the touchpad test. A step the settings switch off, such as scrolling
+      with both scrolling settings off, or right click set to a three-finger tap (a setting GNOME Settings doesn't
+      show), shows as not tested with the reason. With the touchpad switched off in
+      Settings, it isn't tested; with **Disable While a Mouse Is Connected** on and a mouse plugged in, the window
+      asks you to unplug the mouse.
       Each one shows as **Works after waking up** or **Didn't work after waking up** (just **Works** or **Didn't
-      work** when the computer didn't sleep: Sleep switched off, sleep not tested here, or a sleep that failed). A step
-      with nothing sensed in 15 seconds counts as not working, so stay at the computer for it; **Run the test** tries
-      again.
+      work** when the computer didn't sleep: Sleep switched off, sleep not tested here, or a sleep that failed).
 
    When it's done, the window closes and the results show below, one section per part.
 

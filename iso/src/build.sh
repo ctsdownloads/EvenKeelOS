@@ -40,6 +40,11 @@ dnf install -y pipewire-utils wireplumber bluez util-linux ffmpeg-free curl
 install -Dm755 /src/evenkeel-os-sleep-test /usr/libexec/evenkeel-os-sleep-test
 install -Dm644 /src/io.github.ctsdownloads.evenkeel-os.sleep-test.policy \
     /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.sleep-test.policy
+# The fit check's touchpad steps: libinput read as root through pkexec (live USB only).
+dnf install -y libinput
+install -Dm755 /src/evenkeel-os-touchpad-test /usr/libexec/evenkeel-os-touchpad-test
+install -Dm644 /src/io.github.ctsdownloads.evenkeel-os.touchpad-test.policy \
+    /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.touchpad-test.policy
 install -Dm644 /src/io.github.ctsdownloads.evenkeel-os.install.policy \
     /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.install.policy
 install -Dm644 /src/io.github.ctsdownloads.EvenKeelOS.Installer.desktop \
@@ -164,6 +169,12 @@ done
 [ -x /usr/libexec/evenkeel-os-sleep-test ] && \
   [ -s /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.sleep-test.policy ] \
   || fail "the sleep test's helper or its polkit action is missing"
+[ -x /usr/libexec/evenkeel-os-touchpad-test ] && \
+  [ -s /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.touchpad-test.policy ] \
+  || fail "the touchpad test's helper or its polkit action is missing"
+# The touchpad helper finds every libinput function it uses (they're looked up by name when it runs).
+/usr/libexec/evenkeel-os-touchpad-test --check \
+  || fail "the touchpad test's helper can't find libinput or one of its functions"
 # Each kernel message the sound and sleep test looks for is still in this kernel (they change between versions).
 gone=$(python3 /usr/lib/evenkeel-os-installer/fitcheck_kernel.py) \
   || fail "the fit check's kernel message check couldn't run"

@@ -11,7 +11,7 @@ from panel_fakes import Program, Widget, fresh_modules, install_toolkit
 from recorder import recording
 
 MODULES = ["data", "fitcheck", "fitcheck_power", "fitcheck_sound", "fitcheck_test", "i18n", "test_dialog",
-           "touchpad_check", "wifi_join", "wifi_panel"]     # the program loads
+           "touchpad_check", "touchpad_picture", "wifi_join", "wifi_panel"]     # the program loads
 RESULTS = [("good", "Memory", "16 GB.", ""), ("limited", "Wi-Fi", "Not found.", "Use a cable."),
            ("bad", "Disk", "None.", "")]
 
@@ -461,12 +461,16 @@ def with_touchpad(live, monkeypatch):
     monkeypatch.setattr(module.fitcheck_test, "sound_and_sleep", lambda *args: args[4].append(1) or TESTED)
 
     class FakeCheck:
-        def __init__(self, target, label, after_sleep, done):
-            self.target, self.label, self.after_sleep, self.done, self.skipped = target, label, after_sleep, done, 0
+        def __init__(self, box, after_sleep, done):
+            self.box, self.after_sleep, self.done, self.skipped, self.not_working_count = box, after_sleep, done, 0, 0
+            self.finished = False
             checks.append(self)
 
         def skip(self):
             self.skipped += 1
+
+        def not_working(self):
+            self.not_working_count += 1
     monkeypatch.setattr(module.test_dialog.touchpad_check, "TouchpadCheck", FakeCheck)
     return module, kept, make(), checks
 
@@ -474,8 +478,9 @@ def with_touchpad(live, monkeypatch):
 def test_with_a_touchpad_there_is_a_switch_for_it_and_it_adds_a_minute(with_touchpad):
     _module, kept, welcome, _checks = with_touchpad
     assert [r.kwargs["title"] for r in kept.switches] == [*SWITCHES, "Touchpad"]
-    assert kept.switches[-1].kwargs["subtitle"] == ("At the end, you're asked to tap, right-click and scroll on the "
-                                                    "touchpad, one at a time.")
+    assert kept.switches[-1].kwargs["subtitle"] == (
+        "At the end, a moving picture shows how to left-click, right-click and scroll with the touchpad, one at a "
+        "time. Each step ends when the touchpad senses it.")
     assert welcome.test.time.told("set_label")[-1] == ("This takes about 4 min.",)
 
 
@@ -484,7 +489,9 @@ def test_the_touchpad_steps_run_in_the_dialog_after_the_test_then_their_results_
     dialog, = kept.tests
     kept.press("Start the test")
     check, = checks
-    assert (check.target, check.label, check.after_sleep) == (welcome, welcome.test.status, True)
+    assert (check.box, check.after_sleep) == (welcome.test.touch_box, True)
+    assert welcome.test.touch_box.told("set_visible") == [(True,)]
+    assert welcome.test.status.told("set_visible")[-1] == (False,)
     assert welcome.told("maximize") == [()]
     assert dialog.told("close") == []           # the steps are asked for in the dialog
     found = [("good", "Left click", "Works after waking up.", "")]
@@ -562,3 +569,29 @@ def test_the_wifi_list_changing_after_start_doesn_t_bring_the_choices_back(sound
     calls_before = len(welcome.test.time.told("set_visible"))
     welcome.test.wifi.changed()
     assert len(welcome.test.time.told("set_visible")) == calls_before
+
+
+def test_the_space_bar_during_the_touchpad_steps_says_a_step_isnt_working(with_touchpad):
+    module, kept, welcome, checks = with_touchpad
+    dialog, = kept.tests
+    keys, = [c for (c,) in dialog.told("add_controller")]
+    (_name, pressed, _args), = keys.handlers
+    assert pressed(keys, module.test_dialog.Gdk.KEY_space, 0, 0) is False      # nothing to say before the steps
+    kept.press("Start the test")
+    assert pressed(keys, module.test_dialog.Gdk.KEY_space, 0, 0) is True
+    assert pressed(keys, module.test_dialog.Gdk.KEY_a, 0, 0) is False
+    assert checks[0].not_working_count == 1
+
+
+def test_touchpad_steps_that_end_at_once_leave_nothing_for_the_keys(with_touchpad, monkeypatch):
+    module, kept, welcome, _checks = with_touchpad
+
+    class Ended:
+        finished = True
+
+        def __init__(self, _box, _after_sleep, done):
+            done([("skipped", "Left click", "Not tested: the touchpad is switched off in Settings.", "")])
+    monkeypatch.setattr(module.test_dialog.touchpad_check, "TouchpadCheck", Ended)
+    kept.press("Start the test")
+    assert welcome.test.touch is None
+    assert kept.tests[0].told("close") == [()]
