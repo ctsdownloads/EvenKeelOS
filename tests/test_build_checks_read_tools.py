@@ -23,4 +23,4 @@ def test_every_name_a_build_check_reads_or_replaces_in_the_tools_script_is_there
 
 def test_the_build_checks_that_load_the_tools_script_are_found():
     readers = {p.name for p in CHECKS if read_from_tools(ast.parse(p.read_text()))}
-    assert {"check-restart-question.py", "check-panel.py"} <= readers
+    assert {"check-panel.py"} <= readers

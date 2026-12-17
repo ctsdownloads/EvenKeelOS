@@ -233,7 +233,7 @@ def opened_window(panel, monkeypatch, commands, threads=None, guide_made=None):
         real = panel.guide_page.GuidePages
         monkeypatch.setattr(panel.guide_page, "GuidePages",
                             lambda *args: guide_made.append(args) or real(*args))
-    return panel.Window("the app", types.SimpleNamespace())
+    return panel.Window("the app")
 
 
 def test_the_window_builds_its_pages_tabs_and_handlers_in_order(panel, monkeypatch, commands):
@@ -257,7 +257,7 @@ def test_the_window_builds_its_pages_tabs_and_handlers_in_order(panel, monkeypat
     assert threads == [opened.reader.read_state, opened.reader.read_webcam, opened.reader.read_network,
                        opened.reader.read_boot]
     assert (opened.before, opened.last_tab, opened.trail) == ("home", "home", [])
-    assert opened.reader.t is opened.t
+    assert opened.reader.window is opened
 
 
 def test_the_guide_gets_the_tab_names_and_the_real_program_starter(panel, monkeypatch, commands):
@@ -315,7 +315,7 @@ def test_every_show_me_in_the_guide_that_opens_a_page_names_a_tab_or_a_page_insi
 def test_the_window_style_holds_homes_too(panel, monkeypatch):
     provider = Widget()
     monkeypatch.setattr(panel.Gtk, "CssProvider", lambda: provider)
-    panel.open_window(types.SimpleNamespace())
+    panel.open_window()
     assert provider.told("load_from_data") == [(panel.CSS + panel.home_page.CSS + panel.tiles.CSS + panel.answers.CSS,)]
 
 
@@ -353,7 +353,7 @@ def test_the_command_line_opens_the_page_asked_for(panel, monkeypatch, page, wor
     opened = []
     app.get_active_window = lambda: types.SimpleNamespace(show=opened.append)
     monkeypatch.setattr(panel.Adw, "Application", lambda **_kwargs: app)
-    panel.open_window(types.SimpleNamespace(), page)
+    panel.open_window(page)
     assert app.told("run") == [([panel.TOOLS_PROGRAM, f"--page={page}"],)]
     [(_name, handler, _rest)] = app.handlers
     assert handler(app, types.SimpleNamespace(get_arguments=lambda: ["wheelhouse", *words])) == 0
@@ -365,15 +365,13 @@ def test_the_first_command_line_makes_the_window_with_its_style(panel, monkeypat
     app.get_active_window = lambda: None
     monkeypatch.setattr(panel.Adw, "Application", lambda **_kwargs: app)
     made = []
-    monkeypatch.setattr(panel, "Window", lambda a, tools_module: made.append((a, tools_module)) or
-                        types.SimpleNamespace(show=made.append))
+    monkeypatch.setattr(panel, "Window", lambda a: made.append(a) or types.SimpleNamespace(show=made.append))
     added = []
     monkeypatch.setattr(panel.Gtk.StyleContext, "add_provider_for_display", lambda *args: added.append(args))
-    tools_module = types.SimpleNamespace()
-    panel.open_window(tools_module, "look")
+    panel.open_window("look")
     [(_name, handler, _rest)] = app.handlers
     handler(app, types.SimpleNamespace(get_arguments=lambda: ["wheelhouse"]))
-    assert made == [(app, tools_module), "look"]
+    assert made == [app, "look"]
     assert len(added) == 1
 
 

@@ -18,8 +18,8 @@ PY
 }
 # Wheelhouse's tests, less the two a virtual machine has no chip for: Wi-Fi and Bluetooth.
 mapfile -t TESTS < <(assigned "$HERE/../build_files/evenkeel-os-tools-admin" TEST_KINDS | grep -vxE 'wifi|bluetooth')
-# The tests that ask first before each restart: those checked after login (evenkeel-os-tools).
-mapfile -t ASKS < <(assigned "$HERE/../build_files/evenkeel-os-tools" AFTER_LOGIN_TESTS)
+# The tests that ask first before each restart: those checked after login (Wheelhouse's rollback test list).
+mapfile -t ASKS < <(assigned "$HERE/../build_files/evenkeel_os_tool_tests.py" AFTER_LOGIN_TESTS)
 WAIT=90             # seconds from staging to the restart: longer than rpm-ostreed's old 60-second idle exit
 TEST_TIME=1800      # seconds one test may take, all 3 starts
 STEP=/usr/libexec/evenkeel-os-rollback-step
@@ -72,7 +72,7 @@ asked_twice() {
   fi
 }
 
-[ "${#ASKS[@]}" -gt 5 ] || { fail "the tests that ask first couldn't be read from evenkeel-os-tools."; exit 1; }
+[ "${#ASKS[@]}" -gt 5 ] || { fail "the tests that ask first couldn't be read from evenkeel_os_tool_tests.py."; exit 1; }
 [ "${#TESTS[@]}" -gt 5 ] || { fail "the list of tests couldn't be read from evenkeel-os-tools-admin."; exit 1; }
 vm_start "$OUT/serial-first.log" "${DEVICES[@]}"
 seen=$SECONDS

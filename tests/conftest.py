@@ -9,7 +9,7 @@ import pytest
 import shell_stand_ins
 from shell_stand_ins import BUILD_FILES
 
-pytest_plugins = ["installer_fakes"]     # the installer tests' installer and make fixtures
+pytest_plugins = ["installer_fakes", "tool_fakes"]     # the installer tests' fixtures; the Wheelhouse jobs' screen
 
 ISO_SRC = BUILD_FILES.parent / "iso" / "src"
 KEPT_MODULES = {"evenkeel_os_health", "evenkeel_os_ui"}     # imported below; ui carries the swap to repo programs

@@ -11,7 +11,7 @@ def reader_module():
 
 def reader(panel, **attributes):
     made = window(panel, **attributes)
-    return page_of(reader_module().StateReader, made, t=attributes.get("t"))
+    return page_of(reader_module().StateReader, made)
 
 
 def idle(monkeypatch):
@@ -20,10 +20,8 @@ def idle(monkeypatch):
     return later
 
 
-def test_the_reader_reads_the_tools_program_the_window_was_given(panel):
-    tools_module = types.SimpleNamespace()
-    made = reader_module().StateReader(window(panel, t=tools_module))
-    assert made.t is tools_module
+def test_the_reader_reads_the_state_webcam_network_and_boot_options_each_in_turn(panel):
+    made = reader_module().StateReader(window(panel))
     assert made.readers() == [made.read_state, made.read_webcam, made.read_network, made.read_boot]
 
 
@@ -80,10 +78,12 @@ def read_with(panel, monkeypatch, tmp_path, deployments, on=True):
     monkeypatch.setattr(module.zoom, "chrome_command", lambda: "")
     monkeypatch.setattr(module.zoom, "uses_usual_browser", lambda: True)
     monkeypatch.setattr(module.jobs, "SETUP_DONE", tmp_path / "setup-done")
-    tools_module = types.SimpleNamespace(updates_on=lambda: on, paused_until=lambda: "Friday",
-                                         when=lambda d: f"since {d['id']}", DISK_UNLOCK_ON=tmp_path / "unlock")
+    monkeypatch.setattr(module.updates, "updates_on", lambda: on)
+    monkeypatch.setattr(module.updates, "paused_until", lambda: "Friday")
+    monkeypatch.setattr(module.updates, "when", lambda d: f"since {d['id']}")
+    monkeypatch.setattr(module.health, "DISK_UNLOCK_ON", str(tmp_path / "unlock"))
     monkeypatch.setattr(module.health, "deployments", lambda: deployments)
-    shown = reader(panel, t=tools_module)
+    shown = reader(panel)
     shown.read_state()
     ((show, state),) = later
     assert show == shown.show_state

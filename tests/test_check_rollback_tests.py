@@ -24,11 +24,11 @@ def image(monkeypatch, tmp_path):
         piece.write_text(f"before {BREAKING_TEXT[kind]} after")
         pieces[kind] = (name, str(piece), BREAKING_TEXT[kind])
     lists = {(check.ADMIN, "TEST_KINDS"): tuple(SHOWN_NAMES),
-             (check.TOOLS, "TEST_SHORT"): {"quick": "q", "sound": "s", "settings": "t"},
-             (check.TOOLS, "SETTINGS_NAMES"): {"/etc/passwd": "user accounts", "/etc/fstab": "disks"},
+             (check.ROLLBACK_LIST, "TEST_SHORT"): {"quick": "q", "sound": "s", "settings": "t"},
+             (check.ROLLBACK_LIST, "SETTINGS_NAMES"): {"/etc/passwd": "user accounts", "/etc/fstab": "disks"},
              (check.SETTINGS, "TEST_DELETE"): ("passwd", "fstab"),
              (check.HEALTH, "TEST_SERVICES"): ("ModemManager.service", "other.service"),
-             (check.TOOLS, "AFTER_LOGIN_TESTS"): ("sound",)}
+             (check.ROLLBACK_LIST, "AFTER_LOGIN_TESTS"): ("sound",)}
     monkeypatch.setattr(check, "PIECES", pieces)
     monkeypatch.setattr(check, "SYSTEM_UNITS", str(tmp_path / "units"))
     monkeypatch.setattr(check, "assigned", lambda path, name: lists[(path, name)])
@@ -156,7 +156,7 @@ def test_a_service_without_the_test_drop_in_fails_the_check(image, text):
 
 
 def test_login_tests_that_match_the_tests_added_for_the_trial_check_pass(image, monkeypatch):
-    monkeypatch.setitem(image.lists, (check.TOOLS, "AFTER_LOGIN_TESTS"), ("sound", "wifi"))
+    monkeypatch.setitem(image.lists, (check.ROLLBACK_LIST, "AFTER_LOGIN_TESTS"), ("sound", "wifi"))
     monkeypatch.setattr(check, "PIECES", dict.fromkeys(("quick", "stuck", "sound", "wifi")))
     check.check_login_tests()
 
@@ -174,7 +174,7 @@ def test_the_checks_run_in_order_and_the_summary_counts_the_tests(image, monkeyp
     monkeypatch.setattr(check, "check_test_words", lambda listed: steps.append(("words", listed)))
     for name in ("check_test_fail", "check_service_drop_ins", "check_login_tests", "later_checks"):
         monkeypatch.setattr(check, name, lambda name=name: steps.append(name))
-    monkeypatch.setitem(image.lists, (check.TOOLS, "ROLLBACK_TESTS"), image.tests)
+    monkeypatch.setitem(image.lists, (check.ROLLBACK_LIST, "ROLLBACK_TESTS"), image.tests)
     check.main()
     assert steps == [("lists", image.tests), ("pieces", image.tests), ("words", ["a", "b", "c"]), "check_test_fail",
                      "check_service_drop_ins", "check_login_tests", "later_checks"]

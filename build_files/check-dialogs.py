@@ -18,7 +18,7 @@ ALLOWED = re.compile(r'shutil\.which\("zenity"\)|else "zenity"|else zenity "\$@"
                      r'HELPER_CHECK|^\s*#|"""|zenity\'s|^from evenkeel_os_ui import')
 files = [folder / "evenkeel_os_ui.py", folder / "evenkeel-os-tools", folder / "evenkeel-os-update",
          folder / "evenkeel-os-codecs", folder / "evenkeel-os-dialog-lib.sh",
-         *sorted((folder / "evenkeel_os_packages").glob("*.py"))]
+         *sorted(folder.glob("evenkeel_os_tool_*.py")), *sorted((folder / "evenkeel_os_packages").glob("*.py"))]
 for f in files:
     for n, line in enumerate(f.read_text().splitlines(), 1):
         if re.search(r'(?<![\w$"-])zenity(?![\w=(\'])|"zenity"', line) and not ALLOWED.search(line):

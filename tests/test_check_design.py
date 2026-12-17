@@ -130,12 +130,6 @@ def missing(installed):
                      ("flag-argument", "x.py", "starred(options)"), ("flag-argument", "x.py", "keyword(opts)")]
 
 
-def test_any_use_of_the_tools_script_is_found():
-    code = "def a(self):\n    self.t.updates_on()\n    t = self.t\n    self.other.when\n    self.t = tools\n"
-    found = sorted(design.tools_reach("x.py", ast.parse(code)))
-    assert found == [("reaches-into-tools", "x.py", "self.t"), ("reaches-into-tools", "x.py", "updates_on")]
-
-
 def test_python_checks_cover_every_file_given(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     code = ("class Busy:\n    def a(self): ...\n    def b(self): ...\n"

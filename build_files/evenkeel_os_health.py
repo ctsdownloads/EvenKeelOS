@@ -831,7 +831,7 @@ def ask_first():
         start = "last" if last_start() else "first"
         bid = read("/proc/sys/kernel/random/boot_id").strip()
         host_path(KEEP).unlink(missing_ok=True)
-        # The boot ID, then what broke, for the window (evenkeel-os-tools reads it) and the admin helper.
+        # The boot ID, then what broke, for the window (evenkeel_os_tool_notes.py reads it) and the admin helper.
         write(QUESTION, "".join(f"{line}\n" for line in [bid, *read(LOST).splitlines()[1:]]))
         # In the person's own session, so the password window works; a time limit backs up a real problem's countdown.
         cmd = ["systemd-run", f"--machine={name}@.host", "--user", "--wait", "--quiet", "--collect",

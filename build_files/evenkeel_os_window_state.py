@@ -11,6 +11,7 @@ import evenkeel_os_jobs as jobs
 import evenkeel_os_letin as letin
 import evenkeel_os_network as net
 import evenkeel_os_sharing as sharing
+import evenkeel_os_tool_updates as updates
 import evenkeel_os_webcam as webcam
 from evenkeel_os_packages import zoom
 from evenkeel_os_ui import _
@@ -19,7 +20,6 @@ from evenkeel_os_ui import _
 class StateReader:
     def __init__(self, window):
         self.window = window
-        self.t = window.t            # evenkeel-os-tools, for what it knows about updates and the disk
 
     def readers(self):
         """What refresh runs, each in a thread of its own."""
@@ -41,14 +41,14 @@ class StateReader:
         GLib.idle_add(self.window.show_boot, bootopts.next_start(), bootopts.running())
 
     def read_state(self):
-        on = self.t.updates_on()
-        state = {"on": on, "paused": on and self.t.paused_until(), "unlock": self.t.DISK_UNLOCK_ON.exists(),
+        on = updates.updates_on()
+        state = {"on": on, "paused": on and updates.paused_until(), "unlock": Path(health.DISK_UNLOCK_ON).exists(),
                  "disk": shutil.disk_usage("/var/home" if os.path.isdir("/var/home") else str(Path.home())),
                  "chrome": bool(zoom.chrome_command()), "usual": zoom.uses_usual_browser()}
         ds = health.deployments() or []
         state["staged"] = next((d for d in ds if d.get("staged")), None)
         booted = next((d for d in ds if d.get("booted")), None)
-        state["since"] = self.t.when(booted) if booted else ""
+        state["since"] = updates.when(booted) if booted else ""
         state["boot_low"] = bool(bootspace.boot_low())
         state["setup_done"] = jobs.SETUP_DONE.exists()
         GLib.idle_add(self.show_state, state)
