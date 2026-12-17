@@ -753,7 +753,7 @@ def running_test():
                  if a.startswith("evenkeel_os.test_rollback=")), None)
 
 
-# Switched on from /usr (build.sh), so deleting /etc can't switch it off; systemctl is-enabled only reads /etc.
+# Switched on from /usr (the image build), so deleting /etc can't switch it off; systemctl is-enabled only reads /etc.
 GREENBOOT_ON = "/usr/lib/systemd/system/multi-user.target.wants/greenboot-healthcheck.service"
 
 

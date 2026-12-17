@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Build check for Boot options, run in the image after build.sh has installed them."""
+"""Build check for Boot options, run in the image after the image build has installed them."""
 import subprocess
 import sys
 

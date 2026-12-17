@@ -6,6 +6,12 @@ REAL, REAL_POPEN = subprocess.run, subprocess.Popen  # taken before any test: co
 BUILD_FILES = Path(__file__).resolve().parent.parent / "build_files"
 
 
+def image_build():
+    """The image build's whole text: build.sh, then its steps (build-steps/) in the order it runs them."""
+    steps = sorted((BUILD_FILES / "build-steps").glob("*.sh"))
+    return "".join(p.read_text(encoding="utf-8") for p in [BUILD_FILES / "build.sh", *steps])
+
+
 class Sandbox:
     """A tmp folder with a bin folder of stand-in commands that note every call in one log; real commands run."""
 

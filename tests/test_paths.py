@@ -3,7 +3,7 @@ import re
 
 import evenkeel_os_paths as paths
 import pytest
-from shell_stand_ins import BUILD_FILES
+from shell_stand_ins import BUILD_FILES, image_build
 
 NAMED = {name: path for name, path in vars(paths).items() if name.isupper()}
 REPO = BUILD_FILES.parent
@@ -11,7 +11,7 @@ REPO = BUILD_FILES.parent
 
 @pytest.mark.parametrize("path", NAMED.values())
 def test_the_image_build_installs_each_named_program_at_that_path(path):
-    build = (BUILD_FILES / "build.sh").read_text()
+    build = image_build()
     assert re.search(rf"^install -Dm755 \S+ {re.escape(path)}$", build, re.M)
 
 

@@ -10,7 +10,9 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 
 | Path | Purpose |
 |------|---------|
-| `Containerfile`, `build_files/build.sh` | Start from Fedora Remix GNOME 45, install everything, run the checks |
+| `Containerfile`, `build_files/build.sh` | Start from Fedora Remix GNOME 45; `build.sh` holds the shared helpers (`fail`, locked versions, user units, a temporary gpg folder, `schemas`) and runs the steps below in order |
+| `build_files/build-steps/10-packages.sh`, `20-programs.sh`, `30-startup.sh`, `40-desktop.sh` | The image, step by step: Fedora's packages, Ghostty, uupd, Homebrew and Bazaar; EvenKeelOS's own programs (Wheelhouse and its tools, network places, sharing, Windows Program) and its name and logo; starting safely (greenboot's automatic rollback, the settings repair, the rollback tests, the boot image); the desktop (fingerprint login, Flathub apps, codecs, wallpapers, icons, menus and layouts, the login screen, Firefox), then the translations, the update signature, one shim and the final checks |
+| `build_files/check-modules-load.py`, `check-xml.py`, `build-values.py`, `patch-extensions.py` | Used by the build steps: the shared modules, Install Package File's parts and every Wheelhouse job load in the image; our polkit policies are well-formed XML; the values the build reads from our modules (the ArtCraft key fingerprint, the services the rollback test may break, how many fingerprint readers the trial check knows); and the Logo Menu Wheelhouse entry and ArcMenu's text-size fix, each stopping the build if the extension's code changed |
 | `build_files/bluefin-packages.txt` | Fedora packages carried over from Bluefin |
 | `build_files/default-apps.txt`, `flathub-apps.txt`, `flathub-app-changes.txt`, `evenkeel-os-flathub-apps`, `evenkeel-os-flatpak-apps.service`, `evenkeel-os-flathub.service`, `flathub.flatpakrepo` | Default apps, and the Flathub ones installed at the first start with internet. A later change to the Flathub list also goes in `flathub-app-changes.txt` (`+app` adds, `-app` removes): at each start, computers installed earlier make each change they haven't made yet, once, so they match a new install; a new install counts every change as made. Never edit a merged line |
 | `build_files/bazaar-content.yaml`, `build_files/branding/bazaar-banner-light.png`, `bazaar-banner-dark.png` (drawn from the `.svg` files next to them) | Bazaar's Curated tab: the EvenKeelOS banner and the picked apps, with section names in every language. `tests/test_bazaar_content.py` checks every language, the app IDs and the banner |
@@ -56,7 +58,7 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 | `build_files/*.policy`, `*.rules` | polkit actions and the narrow no-password rules, all for the person at the computer only. `40-evenkeel-os-uupd.rules` narrows uupd's own rule, which let any account start, stop or restart updates, to starting and stopping them from the computer |
 | `build_files/*.gschema.override`, `*.dconf`, `gnome-mimeapps.list`, `xdg-terminals.list`, `60-evenkeel-os-mic.conf` | Desktop defaults |
 | `build_files/evenkeel-os-layout` | Switches a user between the current and the Windows-style layout |
-| `build_files/evenkeel-os-text-size`, `evenkeel-os-text-size.service` | The start menu's icons, and the standard layout's start button, follow the text size (`text-scaling-factor`), as the person logged in, all session long (a user service switched on for every account from `/usr/lib/systemd/user`): ArcMenu's app, shortcut, button and search icons (16) and category icons (24), and Logo Menu's button (25), each times the text size and rounded; back to the menus' own defaults at 1.00. `build.sh` patches ArcMenu so its user picture (32) and Back arrow (24), which share the shortcut and search icons' settings, grow with them too, also when the person picks those sizes in ArcMenu's own settings. The Windows layout's start button stays the size of the bar's app icons (40, set in `evenkeel-os-windows-layout.dconf`), like the rest of the bar, and a size this once set for it is put back. A size the person set themselves in the menu's settings is left alone (`~/.local/state/evenkeel-os/text-size` keeps the sizes it set last). Wheelhouse (at once, even while open), its lists, Let an app in, the Network safety question and the zenity windows of the Python tools (`grown()` in `evenkeel_os_ui.py`) and of System Update and Install Media Codecs (their `width()`) also start that much bigger, never smaller than normal: Wheelhouse and its own windows up to 90% of the smallest screen, the zenity windows (which don't measure the screen) up to 1200 wide and lists 640 tall. Other apps' windows don't change |
+| `build_files/evenkeel-os-text-size`, `evenkeel-os-text-size.service` | The start menu's icons, and the standard layout's start button, follow the text size (`text-scaling-factor`), as the person logged in, all session long (a user service switched on for every account from `/usr/lib/systemd/user`): ArcMenu's app, shortcut, button and search icons (16) and category icons (24), and Logo Menu's button (25), each times the text size and rounded; back to the menus' own defaults at 1.00. `patch-extensions.py` patches ArcMenu during the build so its user picture (32) and Back arrow (24), which share the shortcut and search icons' settings, grow with them too, also when the person picks those sizes in ArcMenu's own settings. The Windows layout's start button stays the size of the bar's app icons (40, set in `evenkeel-os-windows-layout.dconf`), like the rest of the bar, and a size this once set for it is put back. A size the person set themselves in the menu's settings is left alone (`~/.local/state/evenkeel-os/text-size` keeps the sizes it set last). Wheelhouse (at once, even while open), its lists, Let an app in, the Network safety question and the zenity windows of the Python tools (`grown()` in `evenkeel_os_ui.py`) and of System Update and Install Media Codecs (their `width()`) also start that much bigger, never smaller than normal: Wheelhouse and its own windows up to 90% of the smallest screen, the zenity windows (which don't measure the screen) up to 1200 wide and lists 640 tall. Other apps' windows don't change |
 | `build_files/evenkeel_os_appearance.py`, `evenkeel-os-appearance`, `evenkeel-os-appearance.service`, `evenkeel-os-appearance.timer`, `evenkeel-os-appearance.desktop` | Light and dark on a schedule and the wallpaper slideshow: sunset and sunrise from the time zone's city in `zone.tab`, the settings in `~/.config/evenkeel-os/appearance.json`, run at login and every 5 minutes as the user |
 | `build_files/evenkeel_os_yours.py` | Look and feel in Wheelhouse: the Light and dark, Wallpaper slideshow, and Fonts and text sections |
 | `build_files/check-appearance.py` | Build check: sunrise and sunset within 6 minutes of known times in four cities, no sunset in a polar night, a city for every time zone the installer offers, the custom times, a switch by hand kept until the next change, and the slideshow order |
@@ -496,7 +498,7 @@ These are locked to exact versions in
   own font libraries (as GTK does) and with its man pages. Fedora's own Zig is too
   old for it; Ghostty isn't in Fedora at all.
 
-`build_files/build.sh` installs the Copr packages at exactly those versions. At
+`build_files/build-steps/10-packages.sh` installs the Copr packages at exactly those versions. At
 the end of the build, `build_files/check-locked-versions.py` fails the build if a
 package not signed by Fedora's key is missing from the list or is at a different
 version, or if a listed package isn't installed. The ISO build
@@ -569,7 +571,7 @@ nothing.
   and VPN apps from each company's own download source.
 
 Locked elsewhere: the folder icons, by an Adwaita Colors commit in
-`build_files/build.sh`.
+`build_files/build-steps/40-desktop.sh`.
 
 ## Media codecs
 
@@ -635,7 +637,7 @@ collects a `gettext` that comes right after `{`, `then`, `else` or `do`, so the
 check fails that too; write `printf '%s\n' "$(gettext "...")"` instead.
 
 Each language is one file, `po/<language>.po`, and `po/LINGUAS` lists them (68
-today). The build (`build_files/build.sh`) turns each file into
+today). The build (`build_files/build-steps/40-desktop.sh`) turns each file into
 `/usr/share/locale/<language>/LC_MESSAGES/evenkeel-os.mo`, and adds the
 translated names and descriptions to the menu entries (`.desktop`) and the
 password prompts (`.policy`). It fails if any language is missing.
