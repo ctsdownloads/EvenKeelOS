@@ -41,9 +41,8 @@ SHELL_TEXT = re.compile(r"\bgettext \"([^\"$]+)\"")
 DIALOG_NAMES = re.compile(r"\bzenity\b|\bDIALOGS\b")
 OPTION = re.compile(r"(?<![\w-])--([a-z][a-z-]*)")
 SHELL_DIALOG = re.compile(r"(?<![\w$-])dialog --")         # evenkeel-os-dialog-lib.sh's window, in a shell tool
-TOOLS_HANDLE = "t"
 SIZED = {"big-file", "big-class", "python-in-shell"}          # the last field is a size: it may only go down
-MOVABLE = {"flag-argument", "text-key", "reaches-into-tools", "repeated-text", "switched-off-warning",
+MOVABLE = {"flag-argument", "text-key", "repeated-text", "switched-off-warning",
            "dialog-option"}                                    # the same problem in another file is the same problem
 CHECKS_THEMSELVES = ("build_files/check-design.py", "build_files/check-rules.py", "build_files/check-tests.py",
                      "build_files/run-code-checks.sh", ".github/workflows/rules.yml", ".github/code-checks/",
@@ -188,27 +187,12 @@ def flag_params(path, tree):
             yield "flag-argument", path, f"{fn.name}({name})"
 
 
-def is_tools_handle(node):
-    return isinstance(node, ast.Attribute) and node.attr == TOOLS_HANDLE and getattr(node.value, "id", "") == "self"
-
-
-def tools_reach(path, tree):
-    """Any use of the tools script the window was handed (self.t): by the name used, or the whole of it."""
-    inner = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Attribute) and is_tools_handle(n.value)}
-    for n in ast.walk(tree):
-        if isinstance(n, ast.Attribute) and is_tools_handle(n.value):
-            yield "reaches-into-tools", path, n.attr
-        elif is_tools_handle(n) and isinstance(n.ctx, ast.Load) and id(n) not in inner:
-            yield "reaches-into-tools", path, "self.t"
-
-
 def python_problems(paths, limit):
     for path in paths:
         tree = ast.parse(Path(path).read_text(encoding="utf-8"), path)
         yield from big_classes(path, tree, limit)
         yield from text_keys(path, tree)
         yield from flag_params(path, tree)
-        yield from tools_reach(path, tree)
 
 
 def python_lines(text):

@@ -6,14 +6,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-LIB = sys.argv[2] if sys.argv[2:] else "/usr/lib/evenkeel-os"
+LIB = sys.argv[1] if sys.argv[1:] else "/usr/lib/evenkeel-os"
 os.environ["WAYLAND_DISPLAY"] = "wayland-0"     # a desktop, so the window is shown (to the made-up zenity)
 sys.path.insert(0, LIB)
 import evenkeel_os_health as health  # noqa: E402
 import evenkeel_os_paths as paths  # noqa: E402
-from evenkeel_os_ui import load_program  # noqa: E402
-
-TOOLS = sys.argv[1] if len(sys.argv) > 1 else paths.TOOLS_PROGRAM
+import evenkeel_os_tool_notes as notes  # noqa: E402
+import evenkeel_os_tool_tests as rollback_tests  # noqa: E402
 
 PASSWORD_WAIT_MIN = 60
 EXPECTED_COUNTDOWN = 120
@@ -23,11 +22,10 @@ def die(msg):
     sys.exit(f"ERROR: restart question: {msg}")
 
 
-tools = load_program(TOOLS, "tools")
 if health.COUNTDOWN != EXPECTED_COUNTDOWN:
     die(f"the countdown is {health.COUNTDOWN} seconds, not {EXPECTED_COUNTDOWN}")
 real_run = subprocess.run
-tools.RESTART_QUESTION = Path(tempfile.mkdtemp(), "restart-question")
+notes.RESTART_QUESTION = Path(tempfile.mkdtemp(), "restart-question")
 
 
 class Fake:
@@ -61,24 +59,24 @@ class Fake:
 
 def ask(kind, start, answers, passwords=(), names=("Sound (snd_hda_intel)",)):
     f = Fake(answers, passwords)
-    tools.ui.zenity = f.zenity
-    tools.subprocess.run = f.fake_subprocess_run
-    tools.notify = lambda text: None
-    tools.RESTART_QUESTION.write_text("".join(f"{n}\n" for n in ("b00t", *names)))
+    notes.ui.zenity = f.zenity
+    notes.subprocess.run = f.fake_subprocess_run
+    notes.notify = lambda text: None
+    notes.RESTART_QUESTION.write_text("".join(f"{n}\n" for n in ("b00t", *names)))
     try:
-        rc = tools.restart_question(kind, start)
+        rc = notes.restart_question(kind, start)
     finally:
-        tools.subprocess.run = real_run
+        notes.subprocess.run = real_run
     if f.answers or f.passwords:
         die(f"{kind} {start}: answers left over {f.answers} {f.passwords}")
     return rc, f
 
 
-if set(tools.AFTER_LOGIN_TESTS) != set(health.TRIAL_TESTS):
-    die(f"Wheelhouse's after-login tests {tools.AFTER_LOGIN_TESTS} aren't the trial's {health.TRIAL_TESTS}")
+if set(rollback_tests.AFTER_LOGIN_TESTS) != set(health.TRIAL_TESTS):
+    die(f"Wheelhouse's after-login tests {rollback_tests.AFTER_LOGIN_TESTS} aren't the trial's {health.TRIAL_TESTS}")
 # Every after-login test: its own name, what broke, Restart now or Not yet, no countdown but for Graphics.
-for kind, name, _about in tools.ROLLBACK_TESTS:
-    if kind not in tools.AFTER_LOGIN_TESTS:
+for kind, name, _about in rollback_tests.ROLLBACK_TESTS:
+    if kind not in rollback_tests.AFTER_LOGIN_TESTS:
         if ask(kind, "first", [])[0] != 1:
             die(f"{kind} breaks the start before the desktop, but has a window")
         continue

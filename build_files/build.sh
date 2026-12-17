@@ -73,9 +73,9 @@ command -v ujust >/dev/null || fail 'ujust is missing'
 # The shell tools show their words through gettext, in the person's language (domain evenkeel-os).
 dnf5 -y install /usr/bin/gettext /usr/bin/msgfmt
 command -v gettext >/dev/null || fail "gettext is missing: the shell tools can't show their words"
-# Shared modules: windows and notices, network places, what works, room for starting it, and where our programs are.
+# Shared modules (windows, network places, what works, startup room, program paths) and every Wheelhouse job file.
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py \
-  /ctx/evenkeel_os_bootspace.py /ctx/evenkeel_os_jobs.py /ctx/evenkeel_os_paths.py
+  /ctx/evenkeel_os_bootspace.py /ctx/evenkeel_os_jobs.py /ctx/evenkeel_os_paths.py /ctx/evenkeel_os_tool_*.py
 python3 -I -c 'import sys; sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_ui, evenkeel_os_health, evenkeel_os_bootspace, evenkeel_os_paths' \
   || fail "the shared modules do not load"
@@ -331,7 +331,7 @@ install -Dm644 -t /usr/lib/systemd/system /ctx/greenboot/evenkeel-os-health-reco
 # The trial check against a made-up computer: what must count as broken, and what (unplugged, switched off) mustn't.
 python3 -I /ctx/check-health.py /usr/lib/evenkeel-os
 # The window it opens before a restart: the answers, the countdown and the password, with a made-up zenity.
-python3 -I /ctx/check-restart-question.py /usr/bin/evenkeel-os-tools /usr/lib/evenkeel-os
+python3 -I /ctx/check-restart-question.py /usr/lib/evenkeel-os
 # What the trial check asks must be in the image, under the names it uses.
 for c in lpstat busctl uupd rpm-ostree flatpak firewall-cmd resolvectl testparm udevadm journalctl mount loginctl \
          systemd-run; do

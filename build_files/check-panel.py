@@ -1,6 +1,5 @@
 #!/usr/bin/python3 -I
 """Build check for the Wheelhouse window: every tool is on a real tab with an icon and a command."""
-import re
 import shutil
 import sys
 from pathlib import Path
@@ -64,13 +63,6 @@ problems.extend(
 # The dialog program takes the same kinds of window the Wheelhouse window can show.
 if set(load_program("/usr/libexec/evenkeel-os-dialog", "dialog").KINDS) != set(dialogs.ICONS):
     problems.append("evenkeel-os-dialog's KINDS and evenkeel_os_dialogs.ICONS name different kinds of window")
-# Every evenkeel-os-tools name the window code calls is still in evenkeel-os-tools.
-for f in sorted(Path("/usr/lib/evenkeel-os").glob("*.py")):
-    problems.extend(
-        f"{f.name} calls evenkeel-os-tools {name}, which isn't there"
-        for name in sorted(set(re.findall(r"\bself\.t\.(\w+)", f.read_text())))
-        if not hasattr(tools_module, name)
-    )
 pictures = [look_page.LAYOUT_PICTURE.format(k) for k in ("current", "windows")]
 problems.extend(f"{p} is not in this image" for p in pictures if not Path(p).exists())
 problems.extend(

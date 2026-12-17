@@ -9,7 +9,7 @@ from pathlib import Path
 
 GB = "/usr/lib/greenboot/check/required.d"
 HEALTH = "/usr/lib/evenkeel-os/evenkeel_os_health.py"
-TOOLS = "/usr/bin/evenkeel-os-tools"
+ROLLBACK_LIST = "/usr/lib/evenkeel-os/evenkeel_os_tool_tests.py"     # Test automatic rollback's list
 ADMIN = "/usr/libexec/evenkeel-os-tools-admin"
 SETTINGS = "/usr/libexec/evenkeel-os-settings"
 TEST_FAIL = "/usr/libexec/evenkeel-os-test-fail"
@@ -118,10 +118,10 @@ def check_pieces(tests):
 
 def check_test_words(listed):
     """Every test has its short line for the list; every setting the settings test deletes has a plain-word name."""
-    short = assigned(TOOLS, "TEST_SHORT")
+    short = assigned(ROLLBACK_LIST, "TEST_SHORT")
     if set(short) != set(listed) | {"settings"}:
         sys.exit(f"ERROR: the test list's short lines {sorted(short)} don't match the tests {sorted(listed)}")
-    names = set(assigned(TOOLS, "SETTINGS_NAMES"))
+    names = set(assigned(ROLLBACK_LIST, "SETTINGS_NAMES"))
     deletes = {f"/etc/{n}" for n in assigned(SETTINGS, "TEST_DELETE")}
     if deletes - names:
         sys.exit(f"ERROR: the settings test deletes {sorted(deletes - names)}, which have no plain-word name")
@@ -152,14 +152,14 @@ def check_service_drop_ins():
 
 def check_login_tests():
     """The tests that need a login say so when picked."""
-    after = set(assigned(TOOLS, "AFTER_LOGIN_TESTS"))
+    after = set(assigned(ROLLBACK_LIST, "AFTER_LOGIN_TESTS"))
     if after != set(PIECES) - {"quick", "no-login-screen", "no-networking", "stuck", "login-loop", "freeze"}:
         sys.exit(f"ERROR: the tests that wait for a login {sorted(after)} don't match the tests added for the trial "
                  "check")
 
 
 def main():
-    tests = assigned(TOOLS, "ROLLBACK_TESTS")
+    tests = assigned(ROLLBACK_LIST, "ROLLBACK_TESTS")
     listed = check_test_lists(tests)
     check_pieces(tests)
     check_test_words(listed)

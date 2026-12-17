@@ -62,11 +62,10 @@ def spawn(argv, done=None, panel=None):
 
 
 class Window(Adw.ApplicationWindow):
-    def __init__(self, app, tools_module):
+    def __init__(self, app):
         width, height = grown(WINDOW_WIDTH, WINDOW_HEIGHT, Gdk)
         super().__init__(application=app, title=_("EvenKeelOS Wheelhouse"), default_width=width, default_height=height,
                          width_request=SMALLEST, height_request=SMALLEST)
-        self.t = tools_module
         self.text_size = Gio.Settings.new("org.gnome.desktop.interface")      # kept, or its signal stops
         self.text_size.connect("changed::text-scaling-factor", lambda *_args: self.fit_to_text())
         self.tools = tool_list()
@@ -285,7 +284,7 @@ class Window(Adw.ApplicationWindow):
         self.present()
 
 
-def open_window(tools_module, page="home"):
+def open_window(page="home"):
     """Open the window, or bring it to the front on the page asked for (LOGIN_WELCOME: the guide as shown at login)."""
     app = Adw.Application(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     provider = Gtk.CssProvider()
@@ -298,7 +297,7 @@ def open_window(tools_module, page="home"):
         if win is None:
             Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), provider,
                                                       Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-            win = Window(a, tools_module)
+            win = Window(a)
         win.show(want)
         return 0
     app.connect("command-line", command_line)
