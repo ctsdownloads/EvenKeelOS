@@ -1,0 +1,23 @@
+#!/usr/bin/python3 -I
+"""Names, on one line, the packages given that the newest system version has in one of rpm-ostree's requests."""
+import sys
+
+sys.path.insert(0, "/usr/lib/evenkeel-os")
+import evenkeel_os_health as health  # noqa: E402
+
+LISTS = ("requested-packages", "requested-base-removals")
+FIRST_PACKAGE = 2       # after the program and the list
+
+
+def main(arguments):
+    if len(arguments) <= FIRST_PACKAGE or arguments[1] not in LISTS:
+        return f"usage: evenkeel-os-requested {'|'.join(LISTS)} PACKAGE..."
+    found = health.deployments(timeout=None)     # no time limit, as rpm-ostree had before
+    if not found:
+        return "rpm-ostree status gave no system versions"
+    print(" ".join(sorted(set(found[0].get(arguments[1], [])) & set(arguments[FIRST_PACKAGE:]))))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -8,6 +8,7 @@ from evenkeel_os_ui import _, N_, answer
 # The settings Wheelhouse added, so it can take them out; in /var, the same for every version.
 STATE = Path(health.BOOT_OPTIONS)
 MAX = 20
+CHANGED = N_("Done. Your change starts when you restart.")    # the helper's reply, and the page's status after it
 SETTING = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}(=[A-Za-z0-9_.,:/+=@!-]{1,128})?$")
 
 # (settings, title, what it fixes). Settings with the same name before "=" replace each other.
@@ -177,5 +178,5 @@ def status_words(upcoming, running, on, failed):
     if same(upcoming, running):
         return (_("In use") if on else _("No boot options added"),
                 " ".join(on) or _("The computer starts with the usual settings."), False)
-    return (_("Done. Your change starts when you restart."),
+    return (_(CHANGED),
             _("The next start uses: {settings}").format(settings=" ".join(on) or _("no boot options")), True)

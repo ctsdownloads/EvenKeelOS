@@ -171,8 +171,9 @@ other projects, under their own licenses, with their source available there:
   (comments that say why, no hidden errors, no copied or unused code, short
   functions), the design checks (no new oversized files, copied code in any
   language, screen text used as a key, a yes/no argument that switches what a
-  function does, a switched-off warning or one hidden from the checkers, a
-  program with no test, a key a pull request's build could read and more; known
+  function does, a switched-off warning or one hidden from the checkers, Python
+  written inside a shell script (none is left), the same sentence written in two
+  programs, a program with no test, a key a pull request's build could read and more; known
   problems may only go down, and the few kept on purpose each need a written
   reason), every
   changed line of Python must be run by a test, the JavaScript tests (including

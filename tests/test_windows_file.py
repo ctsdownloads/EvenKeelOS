@@ -2,7 +2,7 @@ import types
 
 import pytest
 from evenkeel_os_packages import artcraft, boxes, common, flathub, installed, repo_apps, vpn, windows_file, zoom
-from package_fakes import stub, watch
+from package_fakes import move_files, stub, watch
 from panel_fakes import recorder
 
 RPM_BOX = common.BOXES["rpm"]["name"]
@@ -221,3 +221,18 @@ def test_an_exe_gives_the_name_maker_and_words_its_version_block_carries(monkeyp
     assert windows_file.read_exe("/tmp/zoom.exe") == {"name": "Zoom", "maker": "Zoom Video", "code": "",
                                                       "about": "Meetings Chat"}
     assert closed == [True]
+
+
+def test_an_installer_that_cant_be_read_is_matched_by_its_file_name_and_the_reason_is_logged(monkeypatch, tmp_path):
+    move_files(monkeypatch, tmp_path)
+    broken = tmp_path / "setup.exe"
+    broken.write_bytes(b"MZ and then nothing")
+
+    def unreadable(path, fast_load):
+        raise windows_file.pefile.PEFormatError("no PE header")
+
+    monkeypatch.setattr(windows_file.pefile, "PE", unreadable)
+    assert windows_file.read_installer(str(broken)) == {"name": "", "maker": "", "code": "", "about": ""}
+    logged = common.LOG.read_text()
+    assert f"Couldn't read the details inside {broken}, so it is matched by its file name: " in logged
+    assert "no PE header" in logged

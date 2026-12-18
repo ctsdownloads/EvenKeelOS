@@ -113,6 +113,10 @@ def N_(text):
     return text
 
 
+TAKEN = N_("{path} already exists and belongs to something else.")    # a root helper won't replace another's file
+FIRMWARE = N_("Firmware is the software built into the computer's own parts, like the BIOS.")   # the guide and Tools
+
+
 def NC_(_context, text):
     """N_() for a word that needs a context to be translated right; pgettext(context, text) translates it."""
     return text

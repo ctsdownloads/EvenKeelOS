@@ -26,14 +26,7 @@ present() { local p; for p in "$@"; do rpm -q "$p" >/dev/null 2>&1 && printf '%s
 need_root() { [ "$(id -u)" -eq 0 ] || { echo "This helper must run as root, through polkit."; exit 1; }; }
 
 # Names in rpm-ostree's request ($1) that are also in the list given.
-requested() {
-  local field=$1; shift
-  rpm-ostree status --json | python3 -I -c '
-import json, sys
-d = json.load(sys.stdin)["deployments"][0]
-want = set(sys.argv[2:])
-print(" ".join(sorted(set(d.get(sys.argv[1], [])) & want)))' "$field" "$@"
-}
+requested() { /usr/libexec/evenkeel-os-requested "$@"; }
 
 repos_on()  { local r; for r in $REPOS; do install -m 0644 "$REPO_DIR/$r" "/etc/yum.repos.d/$r" || return 1; done; }
 repos_off() { local r; for r in $REPOS; do grep -qs 'EvenKeelOS' "/etc/yum.repos.d/$r" && rm -f "/etc/yum.repos.d/$r"; done; return 0; }

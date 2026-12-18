@@ -1,4 +1,5 @@
 import inspect
+import re
 import signal
 import subprocess
 
@@ -305,3 +306,17 @@ def test_the_first_reason_in_the_order_wins(fedora, log, first):
 def test_the_stand_in_progress_window_takes_what_the_real_one_takes():
     stand_in = inspect.signature(Machine.progress).parameters.keys() - {"self"}
     assert stand_in == inspect.signature(ui.progress).parameters.keys()
+
+
+def test_a_note_goes_into_the_log_with_its_date(machine):
+    common.LOG.write_text("earlier\n")
+    windows.log_note("a note")
+    assert re.fullmatch(r"earlier\n\n=== \d{4}-\d\d-\d\d \d\d:\d\d:\d\d a note\n", common.LOG.read_text())
+
+
+def test_a_note_the_log_cant_take_is_shown_in_the_terminal_instead(machine, monkeypatch, capsys):
+    monkeypatch.setattr(common, "CACHE", common.LOG / "not-a-folder")
+    common.LOG.write_text("")
+    windows.log_note("a note")
+    shown = capsys.readouterr().err
+    assert re.match(r"=== \d{4}-\d\d-\d\d \d\d:\d\d:\d\d a note \(not saved to .*last\.log: ", shown)

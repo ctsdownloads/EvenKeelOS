@@ -7,20 +7,7 @@ IMG=/usr/lib/modules/$KVER/initramfs.img
 if [ -f "$IMG" ]; then mode=$(stat -c %a "$IMG"); else mode=600; echo "no initramfs yet for $KVER (kernel updated during the build), making one"; fi
 
 # Blank logos instead of generic-logos' mascot.
-python3 - <<'PY'
-import zlib, struct
-def chunk(t, d):
-    c = struct.pack('>I', len(d)) + t + d
-    return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
-def blank(path, w, h):
-    raw = b''.join(b'\x00' + b'\x00' * (w * 4) for _ in range(h))
-    png = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0))
-           + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
-    open(path, 'wb').write(png)
-blank('/usr/share/pixmaps/system-logo-white.png', 240, 310)
-blank('/usr/share/pixmaps/fedora-logo.png', 240, 310)
-blank('/usr/share/pixmaps/fedora-logo-small.png', 128, 128)
-PY
+python3 -I /ctx/blank-logos.py
 # EvenKeelOS logo at the bottom of the boot and unlock screens.
 install -Dm644 /ctx/branding/boot-watermark.png /usr/share/plymouth/themes/spinner/watermark.png
 

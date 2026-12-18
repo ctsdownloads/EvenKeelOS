@@ -22,6 +22,7 @@ install -Dm644 /ctx/evenkeel-os-codecs.desktop /usr/share/applications/evenkeel-
 install -Dm644 /ctx/evenkeel-os-codecs-lib.sh /usr/libexec/evenkeel-os-codecs-lib.sh
 install -Dm755 /ctx/evenkeel-os-codecs-setup /usr/libexec/evenkeel-os-codecs-setup
 install -Dm755 /ctx/evenkeel-os-codecs-admin /usr/libexec/evenkeel-os-codecs-admin
+install -Dm755 /ctx/evenkeel-os-requested /usr/libexec/evenkeel-os-requested
 install -Dm644 /ctx/io.github.ctsdownloads.evenkeel-os.codecs.policy /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.codecs.policy
 # RPM Fusion for full codecs, copied in only when chosen; fail without its key.
 install -Dm644 -t /usr/share/evenkeel-os /ctx/rpmfusion-free.repo /ctx/rpmfusion-free-updates.repo

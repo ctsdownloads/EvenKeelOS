@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 import pefile
 from evenkeel_os_ui import _, ask, launch, say
-from evenkeel_os_packages import app_list, artcraft, boxes, common, flathub, installed, repo_apps, vpn, zoom
+from evenkeel_os_packages import app_list, artcraft, boxes, common, flathub, installed, repo_apps, vpn, windows, zoom
 
 LIST = "/usr/share/evenkeel-os/windows-apps.json"
 MIN_NAME_LENGTH = 3
@@ -90,7 +90,8 @@ def read_installer(path):
         if head.startswith(b"\xd0\xcf\x11\xe0"):        # MSI files are this container format
             return read_msi(path)
         return read_exe(path) if head.startswith(b"MZ") else empty
-    except Exception:       # noqa: BLE001  # a damaged or unusual file: identify it by its file name only
+    except Exception as e:      # noqa: BLE001  # a damaged or unusual file: identify it by its file name only
+        windows.log_note(f"Couldn't read the details inside {path}, so it is matched by its file name: {e!r}")
         return empty
 
 

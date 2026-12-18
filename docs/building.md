@@ -54,7 +54,7 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 | `build_files/evenkeel-os-updates-pause-check`, `50-evenkeel-os-pause.conf` | Skips automatic updates during the pause after an undo |
 | `build_files/greenboot/`, `evenkeel-os-rolled-back.desktop` | Automatic rollback: greenboot's start-up checks (login screen, networking, a working desktop after a login), the retry counter (2 bad starts) started as soon as an update is installed, a one-time repair of boot menus where greenboot's file ran into the next one (it and the retry-counter step unlock `/boot` only in their own private mount namespace, so an update writing to `/boot` isn't affected), the rollback tests (each breaks one real thing, only with its kernel argument; `check-rollback-tests.py` checks each listed test reaches its piece), the note and update pause after a rollback, and the settings repair (`build_files/greenboot/evenkeel-os-settings` saves, checks and repairs and does the test's delete step; `build_files/greenboot/evenkeel-os-settings-test` is the test, with its own polkit action in the Wheelhouse policy and the admin password every time; the greenboot steps `05-evenkeel-os-settings.sh` (start-up check), `50-evenkeel-os-settings-repair.sh` (after a failed start) and `95-evenkeel-os-settings-save.sh` (after a good start, last); `build_files/check-settings-repair.py` runs the check and repair on a made-up `/etc`, including systemd's generic copies; `build_files/50-evenkeel-os-firstboot.conf` makes the first-start setup ask no questions, so a start without `machine-id` isn't held up before the checks) |
 | `build_files/evenkeel-os-ca-trust.service` | Rebuilds the trusted certificate list from Fedora's current list and the certificates added here at every start (`update-ca-trust extract`), so certificates Fedora replaces or drops are replaced or dropped here too |
-| `build_files/evenkeel-os-codecs`, `-setup`, `-admin`, `-lib.sh`, `rpmfusion-*.repo` | **Install Media Codecs** and its helpers |
+| `build_files/evenkeel-os-codecs`, `-setup`, `-admin`, `-lib.sh`, `rpmfusion-*.repo`, `evenkeel-os-requested` | **Install Media Codecs** and its helpers (`evenkeel-os-requested` reads which codec packages the newest system version asks for) |
 | `build_files/*.policy`, `*.rules` | polkit actions and the narrow no-password rules, all for the person at the computer only. `40-evenkeel-os-uupd.rules` narrows uupd's own rule, which let any account start, stop or restart updates, to starting and stopping them from the computer |
 | `build_files/*.gschema.override`, `*.dconf`, `gnome-mimeapps.list`, `xdg-terminals.list`, `60-evenkeel-os-mic.conf` | Desktop defaults |
 | `build_files/evenkeel-os-layout` | Switches a user between the current and the Windows-style layout |
@@ -63,13 +63,13 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 | `build_files/evenkeel_os_yours.py` | Look and feel in Wheelhouse: the Light and dark, Wallpaper slideshow, and Fonts and text sections |
 | `build_files/check-appearance.py` | Build check: sunrise and sunset within 6 minutes of known times in four cities, no sunset in a polar night, a city for every time zone the installer offers, the custom times, a switch by hand kept until the next change, and the slideshow order |
 | `build_files/evenkeel-os-accent-icons`, `evenkeel-os-accent-icons.desktop`, `check-accent-icons.sh` | Folder icons in the accent color: the colored sets are built from Fedora's Adwaita at a pinned [Adwaita Colors](https://github.com/dpejoh/Adwaita-colors) commit; the helper switches sets when the accent color changes and leaves any other icon theme alone |
-| `build_files/rebrand.sh`, `initramfs.sh`, `one-kernel.sh`, `evenkeel-os-boot-label` | EvenKeelOS name and logo, and the boot menu rename. Before the boot files are made, the build matches the zstd tool to its library version, since an update can bring one without the other. The boot files are made for the one installed kernel: when a kernel update during the build leaves the old kernel's folder behind, it is removed, unless a package still owns a file in it, which stops the build |
+| `build_files/rebrand.sh`, `initramfs.sh`, `blank-logos.py`, `one-kernel.sh`, `evenkeel-os-boot-label` | EvenKeelOS name and logo (`blank-logos.py` replaces Fedora's mascot with see-through pictures), and the boot menu rename. Before the boot files are made, the build matches the zstd tool to its library version, since an update can bring one without the other. The boot files are made for the one installed kernel: when a kernel update during the build leaves the old kernel's folder behind, it is removed, unless a package still owns a file in it, which stops the build |
 | `build_files/branding/` | Logos, the user picture, the wallpapers (`wallpapers/`, a day and a night picture each, listed for Settings in `evenkeel-os.xml`), and a screenshot of each desktop layout (`layout-current.png`, `layout-windows.png`), shown by Wheelhouse and by the installer from the image |
 | `build_files/evenkeel-os-shell-theme.sh` | Adds one rule to GNOME Shell's own style file at build time so the lock screen's password box uses the accent color; fails the build if GNOME renames that part |
 | `build_files/evenkeel-os-no-bootc.tuned.conf` | Keeps tuned from running bootc, and waiting on updates, at every power-mode switch |
 | `build_files/check-*.py` | Build tests: packages are read correctly, printer drivers are recognized in any folder (`check-printer-drivers.py`), power modes skip bootc, docs keep up, and (`check-root-helpers.py`) every root helper refuses hostile input and bad device rules are refused, and (`check-polkit.py`) no-password rules stay at the computer and no rule skips a password-every-time action. |
 | `build_files/locked-versions.txt`, `locked.sh`, `check-locked-versions.py`, `update-locked-versions.sh`, `build-resources.sh`, `build-ghostty.sh`, `run-pr-checks.py`, `.github/workflows/check-versions.yml` | The exact versions of the outside packages and the ISO build tool, the build check that they match, and the daily check for newer ones (see [Locked versions](#locked-versions)) |
-| `iso/` | The live USB and its installer. `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
+| `iso/` | The live USB and its installer. `iso/src/build.sh` builds the live image and `iso/src/check-live-usb.py` checks the installer inside it; `iso/build-local-iso.sh` builds a test ISO locally; `iso/verify-image.sh` checks the built images |
 | `system_files/` | Files copied into the image |
 | `cosign.pub` | Public key for verifying the image |
 | `quay.io-fedora-remix-atomic-desktops-preview.pub` | The Fedora Atomic Desktops team's public key for the Fedora Remix images, for checking the base image's signature before building |
@@ -210,7 +210,8 @@ reachable; if it isn't, the test fails instead of skipping. Results are under **
 
 A build of a branch started by hand with **Also run every Test automatic rollback test** ticked
 (`gh workflow run build.yml --ref BRANCH -f rollback_tests=true`) then runs the rollback tests
-(`boot_test/run-rollback-tests.sh`, sharing `boot_test/vm.sh` with the boot test) on the boot test's disk. It never
+(`boot_test/run-rollback-tests.sh`, sharing `boot_test/vm.sh` with the boot test, and reading the test lists
+with `check-rollback-tests.py names`) on the boot test's disk. It never
 runs on `main`, so it can't hold up a published build. It takes about 4 hours:
 
 - stages a real update with bootc, as automatic updates do on an install with no added packages: a second version
@@ -675,7 +676,8 @@ every line they lack. A maker's lines are used only for the same language (its
 Brazilian Portuguese never stands in for Portuguese), and its plural lines only
 when its plural rule picks the same form as `po/<language>.po` for every number. `po/apps/<app>.pot` is the app's text at its locked
 version; `build_files/app-texts.sh <app>` reads it from that version.
-`build_files/install-app-translations.sh` merges both during the build and
+`build_files/install-app-translations.sh` merges both during the build (`build_files/plural-forms.py`
+reads a file's plural rule) and
 fails if any language misses a line. All five are locked to exact versions in
 `build_files/locked-versions.txt` (Dash to Panel comes from Fedora's build
 archive with Fedora's signature, the two menus from extensions.gnome.org with a

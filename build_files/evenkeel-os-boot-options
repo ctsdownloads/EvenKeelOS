@@ -47,7 +47,7 @@ def change(settings):
         fail(_("The next start's settings didn't come out as picked. The switches show what it uses now."))
     same = bootopts.same(after, bootopts.running())
     print(_("Saved. The computer already uses these settings, so no restart is needed.") if same
-          else _("Done. Your change starts when you restart."))
+          else _(bootopts.CHANGED))
 
 
 def main(argv):

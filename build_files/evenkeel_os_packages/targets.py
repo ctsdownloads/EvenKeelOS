@@ -26,7 +26,7 @@ DOING = {"reinstall": N_("Reinstalling {title}"), "update": N_("Updating {title}
 DOING_IN_BOX = {"reinstall": N_("Reinstalling {title} in the {label}."),
                 "update": N_("Updating {title} in the {label}."),
                 "older": N_("Installing the older version of {title} in the {label}.")}
-DONE = {"reinstall": N_("{title} is reinstalled."), "update": N_("{title} is updated to version {version}."),
+DONE = {"reinstall": N_("{title} is reinstalled."), "update": common.UPDATED,
         "older": N_("{title} is now version {version}.")}
 VERBS = {"reinstall": common.Verbs(dnf="reinstall", apt=("--reinstall",)),
          "older": common.Verbs(dnf="downgrade", apt=("--allow-downgrades",))}
@@ -204,8 +204,7 @@ def install_system(pkg, title, printer=False, services=False):
             if answer != "extra":
                 return 1
     f = str(staged_copy(pkg))
-    texts = (_("Adding {title} to the system. This can take a few minutes.").format(title=title),
-             _("Adding {title} to the system. A progress window shows it.").format(title=title),
+    texts = (*(_(text).format(title=title) for text in common.ADDING),
              _("Adding {title} to the system").format(title=title))
     if layer_file(pkg, title, ["rpm-ostree", "install", "--idempotent", f], texts) != 0:
         return 1

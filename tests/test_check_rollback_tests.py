@@ -1,9 +1,12 @@
+import runpy
+import sys
 import types
 from pathlib import Path
 
 import evenkeel_os_ui
 import pytest
 from build_check_fakes import dies
+from shell_stand_ins import BUILD_FILES
 
 check = evenkeel_os_ui.load_program("build_files/check-rollback-tests.py", "check_rollback_tests")
 
@@ -230,3 +233,18 @@ def test_greenboot_that_waits_for_the_login_screen_fails_the_check(later_image):
     (later_image.root / "units/greenboot-healthcheck.service").write_text("[Unit]\nAfter=network.target gdm.service\n")
     assert dies(check.later_checks) == (
         "ERROR: greenboot-healthcheck waits for the login screen, so a stuck start never rolls back")
+
+
+def test_names_prints_a_lists_names_one_a_line(tmp_path, capsys):
+    listing = tmp_path / "tests.py"
+    listing.write_text('KINDS = ["sound", N_("sleep")]\n')
+    assert check.main(["check-rollback-tests.py", "names", str(listing), "KINDS"]) is None
+    assert capsys.readouterr().out == "sound\nsleep\n"
+
+
+def test_it_runs_as_a_program_with_its_arguments(tmp_path, capsys, monkeypatch):
+    listing = tmp_path / "tests.py"
+    listing.write_text('KINDS = ["sound"]\n')
+    monkeypatch.setattr(sys, "argv", ["check-rollback-tests.py", "names", str(listing), "KINDS"])
+    runpy.run_path(str(BUILD_FILES / "check-rollback-tests.py"), run_name="__main__")
+    assert capsys.readouterr().out == "sound\n"

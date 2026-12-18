@@ -13,6 +13,7 @@ ROLLBACK_LIST = "/usr/lib/evenkeel-os/evenkeel_os_tool_tests.py"     # Test auto
 ADMIN = "/usr/libexec/evenkeel-os-tools-admin"
 SETTINGS = "/usr/libexec/evenkeel-os-settings"
 TEST_FAIL = "/usr/libexec/evenkeel-os-test-fail"
+NAMES_ARGUMENTS = 4      # the program, "names", the file and the list
 SYSTEM_UNITS = "/usr/lib/systemd/system"
 # test: (the name shown in Wheelhouse, file that breaks it, text that file must contain)
 PIECES = {
@@ -158,7 +159,11 @@ def check_login_tests():
                  "check")
 
 
-def main():
+def main(arguments=()):
+    """The build check; check-rollback-tests.py names <file> <list> prints that list's names instead, one a line."""
+    if len(arguments) == NAMES_ARGUMENTS and arguments[1] == "names":
+        print(*assigned(arguments[2], arguments[3]), sep="\n")
+        return
     tests = assigned(ROLLBACK_LIST, "ROLLBACK_TESTS")
     listed = check_test_lists(tests)
     check_pieces(tests)
@@ -172,4 +177,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv)
