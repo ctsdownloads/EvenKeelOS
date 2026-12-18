@@ -29,7 +29,7 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 | `build_files/check-restart-question.py` | Build check: the window before an automatic restart, with a made-up zenity: each test's and real problem's words and buttons, Not yet, Esc, the 2-minute countdown and Keep's password |
 | `build_files/firewall/evenkeel-home.xml`, `evenkeel-work.xml`, `evenkeel-public.xml` | The three firewall zones for Network safety: Home, Work and Public place |
 | `build_files/evenkeel_os_network.py` | Each network's place, shared by Wheelhouse, the question and the installer |
-| `build_files/evenkeel_os_paths.py` | Where four of EvenKeelOS's own programs are installed (Wheelhouse, Install Package File, the layout switcher, the admin helper), for Wheelhouse, the tools and the restart-question build check to read. Shell scripts, boot-time code and the other build checks still write the paths out; `tests/test_paths.py` fails if the build installs one of the four elsewhere or any copy in `build_files`, `iso`, `boot_test`, `system_files` or `.github` points somewhere else |
+| `build_files/evenkeel_os_paths.py` | Where five of EvenKeelOS's own programs are installed (Wheelhouse, Install Package File, the layout switcher, Install Media Codecs, the admin helper), for Wheelhouse, the tools and the restart-question build check to read. Shell scripts, boot-time code and the other build checks still write the paths out; `tests/test_paths.py` fails if the build installs one of the five elsewhere or any copy in `build_files`, `iso`, `boot_test`, `system_files` or `.github` points somewhere else |
 | `build_files/evenkeel_os_bootspace.py` | Room for starting the computer: the firmware storage's free room (the same number fwupd reads, in its kB; firmware that can't tell gives no number; the live USB's **test: full firmware storage** entry makes the fit check pretend 8.2 kB), Linux crash reports kept there, and whether `/boot` has room for one more version. Shared by Wheelhouse, its admin helper and the live USB's fit check |
 | `build_files/evenkeel-os-network-ask`, `evenkeel-os-network-ask.desktop` | The once-per-network question, started at login |
 | `build_files/evenkeel_os_letin.py`, `evenkeel_os_letin_page.py` | Network safety's Let an app in and Open a port: the list of what each place lets in (`/etc/evenkeel-os/let-in.json`), port and name checks, and the page section |
@@ -404,7 +404,7 @@ as well (see [Reviews](#reviews)).
   and longer blocks for another shell like the image checks in
   `iso/verify-image.sh`, are fine); a
   system path written out in three or more programs (the `#!` line doesn't
-  count; four of EvenKeelOS's own program paths are kept in
+  count; five of EvenKeelOS's own program paths are kept in
   `evenkeel_os_paths.py`, and a test fails if any copy elsewhere points
   somewhere else); the same sentence people
   read written in two programs; a program or module the image installs that no
@@ -417,6 +417,13 @@ as well (see [Reviews](#reviews)).
   does one that fixes a problem without taking it off the list. The limits in
   `[tool.design-limits]` in `pyproject.toml` may only get stricter. Each run
   writes a design report to the run's summary.
+  A few problems are kept on purpose, each with its reason, in
+  `.github/code-checks/allowed-on-purpose.txt`: standard Linux paths, the paths
+  programs must name to find the shared code or call one another from shell,
+  catch-all error handlers that report the error and keep going on purpose, and
+  the automatic rollback note's countdown. The check leaves those out of the
+  count, and fails on a line there with no reason or on one it no longer finds.
+  That list may only shrink too.
 - **Design review:** every pull request's notes end with a line starting
   `Design review:`, saying what the review of its design found and fixed (or
   "nothing found"). Code checks fails a pull request without it, except

@@ -173,7 +173,8 @@ other projects, under their own licenses, with their source available there:
   language, screen text used as a key, a yes/no argument that switches what a
   function does, a switched-off warning or one hidden from the checkers, a
   program with no test, a key a pull request's build could read and more; known
-  problems may only go down), every
+  problems may only go down, and the few kept on purpose each need a written
+  reason), every
   changed line of Python must be run by a test, the JavaScript tests (including
   the password rules, run against made-up requests) must pass, and, unless
   it only changes writing, its image must build and pass the boot test, before it
