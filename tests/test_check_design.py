@@ -472,6 +472,7 @@ def test_the_verdict_names_new_grown_and_fixed_problems():
 def test_against_main_the_list_may_only_shrink_moves_are_fine_and_checks_may_only_get_stricter(repo, commands):
     commands.answer("git", "show", f"main:{design.KNOWN}",
                     stdout="text-key | old.py | show\nbig-file | old.py | lines of code | 700\n")
+    commands.answer("git", "show", f"main:{design.ALLOWED}", returncode=128)
     commands.answer("git", "diff", "--name-status", "-M", "main", "HEAD", stdout="R100\told.py\tnew.py\n")
     commands.answer("git", "show", "main:pyproject.toml", stdout=pyproject())
     commands.answer("git", "diff", "main", "HEAD", "--", stdout="")
@@ -531,6 +532,7 @@ def test_main_with_no_known_list_fails_on_every_problem(repo, capsys):
 def test_main_compares_with_the_base_when_given(repo, commands):
     write(repo, design.KNOWN, KNOWN_NOW)
     commands.answer("git", "show", f"main:{design.KNOWN}", stdout="text-key | a.py | show\n")
+    commands.answer("git", "show", f"main:{design.ALLOWED}", returncode=128)
     commands.answer("git", "diff", "--name-status", "-M", "main", "HEAD", stdout="")
     commands.answer("git", "show", "main:pyproject.toml", stdout=pyproject())
     commands.answer("git", "diff", "main", "HEAD", "--", stdout="")
@@ -591,3 +593,68 @@ def test_keys_are_read_only_in_the_locked_environment_and_github_s_own_token_nee
 
 def test_a_workflow_with_no_jobs_has_no_keys(tmp_path):
     assert list(design.unlocked_keys([write(tmp_path, "empty.yml", "name: nothing\n")])) == []
+
+
+def test_the_allowed_list_counts_each_entry_and_names_lines_without_a_reason():
+    lines = ["# kept on purpose", "", "switched-off-warning | a.py | noqa: BLE001 | why: a crash here is worse",
+             "switched-off-warning | a.py | noqa: BLE001 | why: and here",
+             "repeated-path | /usr/bin | in several programs", "dialog-option | b.py | --timeout | why:  "]
+    entries, unexplained = design.allowed_entries(lines)
+    assert entries == {"switched-off-warning | a.py | noqa: BLE001": 2}
+    assert unexplained == ["repeated-path | /usr/bin | in several programs",
+                           "dialog-option | b.py | --timeout | why:  "]
+
+
+def test_the_allowed_list_at_a_commit_is_none_when_missing(commands):
+    commands.answer("git", "show", f"main:{design.ALLOWED}", stdout="a | b | c | why: d\n")
+    commands.answer("git", "show", f"old:{design.ALLOWED}", returncode=128)
+    assert design.allowed_at("main") == {"a | b | c": 1}
+    assert design.allowed_at("old") is None
+
+
+def test_a_problem_allowed_on_purpose_is_neither_new_nor_fixed_and_must_still_be_there():
+    allowed = collections.Counter({"kept | a": 1, "gone | a": 1})
+    found = collections.Counter({"kept | a": 1, "new | a": 1})
+    assert list(design.verdict(found, collections.Counter({"new | a": 1}), None, allowed)) == [
+        f"allowed on purpose but no longer found, so remove it from {design.ALLOWED}: gone | a"]
+    still_known = collections.Counter({"kept | a": 1, "new | a": 1})
+    assert list(design.verdict(found, still_known, None, collections.Counter({"kept | a": 1}))) == []
+
+
+def test_against_main_the_allowed_list_may_only_shrink(repo, commands):
+    commands.answer("git", "show", f"main:{design.ALLOWED}", stdout="kept | a | why: on purpose\n")
+    commands.answer("git", "show", f"main:{design.KNOWN}", stdout="")
+    commands.answer("git", "diff", "--name-status", "-M", "main", "HEAD", stdout="")
+    commands.answer("git", "show", "main:pyproject.toml", stdout=pyproject())
+    commands.answer("git", "diff", "main", "HEAD", "--", stdout="")
+    found = collections.Counter({"kept | a": 1, "more | a": 1})
+    allowed = collections.Counter({"kept | a": 1, "more | a": 1})
+    assert list(design.verdict(found, collections.Counter(), "main", allowed)) == [
+        f"{design.ALLOWED} may only shrink; added: more | a"]
+
+
+def test_an_allowed_problem_in_a_renamed_file_is_still_the_same_one(repo, commands):
+    commands.answer("git", "show", f"main:{design.ALLOWED}",
+                    stdout="dialog-option | old.py | --timeout | why: on purpose\nbig-file | old.py | lines | why: x\n")
+    commands.answer("git", "show", f"main:{design.KNOWN}", stdout="")
+    commands.answer("git", "diff", "--name-status", "-M", "main", "HEAD", stdout="R100\told.py\tnew.py\n")
+    commands.answer("git", "show", "main:pyproject.toml", stdout=pyproject())
+    commands.answer("git", "diff", "main", "HEAD", "--", stdout="")
+    allowed = collections.Counter({"dialog-option | new.py | --timeout": 1, "big-file | new.py | lines": 1})
+    assert list(design.verdict(allowed, collections.Counter(), "main", allowed)) == []
+
+
+def test_main_fails_on_an_allowed_line_without_a_reason_and_leaves_allowed_ones_out_of_the_count(repo, capsys):
+    write(repo, design.KNOWN, "big-file | a.py | lines of code | 700\n")
+    write(repo, design.ALLOWED, "text-key | a.py | show | why: on purpose\ntext-key | a.py | show | why: twice\n")
+    assert design.main([]) == PASSED
+    assert capsys.readouterr().out == "Design: nothing new (1 known problems left).\n"
+    write(repo, design.ALLOWED, "text-key | a.py | show\n")
+    assert design.main([]) == FAILED
+    assert capsys.readouterr().out.startswith(f"no reason given in {design.ALLOWED}: text-key | a.py | show\n")
+
+
+def test_taking_allowed_problems_out_counts_repeats_and_drops_a_sized_entry_whole():
+    problems = {"big-file | a.py | lines of code": 700, "text-key | a.py | show": 3}
+    allowed = collections.Counter({"big-file | a.py | lines of code": 1, "text-key | a.py | show": 1})
+    assert design.without(problems, allowed) == {"text-key | a.py | show": 2}

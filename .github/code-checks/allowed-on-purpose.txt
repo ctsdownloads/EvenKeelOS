@@ -1,0 +1,27 @@
+# Kept on purpose, each a problem the design check finds and then why; this list may only shrink.
+dialog-option | build_files/evenkeel_os_tool_notes.py | --timeout | why: the automatic rollback note counts down and restarts by itself when nobody answers, so a computer left alone still gets its next try or goes back to the working version
+switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001 | why: the rollback comparison reports any error and counts it as a pass, since a mistake there must never roll a good version back
+switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001 | why: asking before a test restart reports any error and restarts anyway, since a mistake there must never stop a restart
+switched-off-warning | iso/src/evenkeel-os-install-engine | noqa: BLE001 | why: any unforeseen error during an install is logged and still ends on the error screen
+switched-off-warning | iso/src/evenkeel-os-live-welcome | noqa: BLE001 | why: a fit check part that breaks shows its error as one line, and the window still offers Install and Try it first
+switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: BLE001 | why: a damaged or unusual Windows installer is matched by its file name, instead of stopping Install Package File
+repeated-path | /etc/group | in several programs | why: a standard Linux file, the same on every Fedora system
+repeated-path | /etc/yum.repos.d | in several programs | why: a standard Fedora folder, the same on every Fedora system
+repeated-path | /run/user | in several programs | why: a standard Linux folder, the same on every Fedora system
+repeated-path | /usr/bin | in several programs | why: a standard Linux folder, the same on every Fedora system
+repeated-path | /usr/bin/rpm-ostree | in several programs | why: Fedora's own program, named in full where a fixed path is needed
+repeated-path | /usr/bin/systemctl | in several programs | why: Fedora's own program, named in full where a fixed path is needed
+repeated-path | /usr/lib/modules | in several programs | why: a standard Linux folder, the same on every Fedora system
+repeated-path | /usr/lib/os-release | in several programs | why: a standard Linux file, the same on every Fedora system
+repeated-path | /usr/sbin | in several programs | why: a standard Linux folder, the same on every Fedora system
+repeated-path | /usr/share/applications | in several programs | why: a standard Linux folder, the same on every Fedora system
+repeated-path | /usr/lib/evenkeel-os | in several programs | why: where the shared code lives; each program must name it before it can load anything shared
+repeated-path | /usr/lib/evenkeel-os-installer | in several programs | why: where the installer's shared code lives; each live USB program must name it before it can load it
+repeated-path | /usr/libexec/evenkeel-os-codecs-lib.sh | in several programs | why: the codecs helpers' shared shell file itself; each one loads it by this path
+repeated-path | /usr/libexec/evenkeel-os-boot-writable | in several programs | why: started from shell scripts and Python startup programs; the shell scripts can only name it by its full path
+repeated-path | /usr/libexec/evenkeel-os-settings | in several programs | why: a program started from shell scripts and checked by the build, which can only name it by its full path
+repeated-path | /usr/libexec/evenkeel-os-tools-admin | in several programs | why: started from systemd units, the polkit action and shell scripts, which can only name it by its full path
+repeated-path | /var/lib/evenkeel-os/health-record.json | in several programs | why: a record the health check writes and the boot tests read from shell, which can only name it by its full path
+repeated-path | /var/lib/evenkeel-os/rolled-back | in several programs | why: a note a shell startup step writes and Wheelhouse and the rollback tests read, so both languages name it
+repeated-path | /var/lib/evenkeel-os/rolled-back-why | in several programs | why: a note a shell startup step writes and Wheelhouse and the rollback tests read, so both languages name it
+repeated-path | /var/lib/evenkeel-os/settings-repaired | in several programs | why: a note the settings repair writes, and a shell startup step, Wheelhouse and the rollback tests read, so both languages name it

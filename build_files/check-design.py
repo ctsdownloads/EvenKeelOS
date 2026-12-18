@@ -18,6 +18,8 @@ from pathlib import Path
 import yaml
 
 KNOWN = ".github/code-checks/known-design-problems.txt"
+ALLOWED = ".github/code-checks/allowed-on-purpose.txt"     # problems kept on purpose, each with the reason why
+WHY = " | why: "
 DIALOG = "build_files/evenkeel-os-dialog"
 DIALOG_SETS = ("KINDS", "FLAGS", "VALUES")
 JSCPD = "jscpd"
@@ -432,6 +434,24 @@ def tally(lines):
     return found
 
 
+def allowed_entries(lines):
+    """{entry: how many times it's allowed}, and the lines that give no reason why."""
+    entries, unexplained = collections.Counter(), []
+    for line in (r for r in lines if r and not r.startswith("#")):
+        entry, _, why = line.partition(WHY)
+        if why.strip():
+            entries[entry] += 1
+        else:
+            unexplained.append(line)
+    return entries, unexplained
+
+
+def allowed_at(ref):
+    """The allowed list as a commit has it; None when that commit has no list yet."""
+    shown = subprocess.run(["git", "show", f"{ref}:{ALLOWED}"], capture_output=True, text=True, check=False)
+    return allowed_entries(shown.stdout.splitlines())[0] if shown.returncode == 0 else None
+
+
 def known_at(ref):
     """The known list as a commit has it; None when that commit has no list yet."""
     shown = subprocess.run(["git", "show", f"{ref}:{KNOWN}"], capture_output=True, text=True, check=False)
@@ -527,8 +547,24 @@ def sized(entry):
     return entry.split(" | ")[0] in SIZED
 
 
-def verdict(found, known, base):
-    """Each reason to fail, in plain words."""
+def without(problems, allowed):
+    """The problems left once the allowed ones are taken out; an allowed sized entry goes whatever its size."""
+    left = collections.Counter(problems)
+    for entry, times in allowed.items():
+        left[entry] = 0 if sized(entry) else left[entry] - times
+    return +left
+
+
+def verdict(found, known, base, allowed=None):
+    """Each reason to fail, in plain words; a problem allowed on purpose is neither new nor fixed."""
+    allowed = allowed or collections.Counter()
+    yield from (f"allowed on purpose but no longer found, so remove it from {ALLOWED}: {k}"
+                for k in sorted(allowed) if found[k] < allowed[k])
+    if base is not None and (allowed_before := allowed_at(base)) is not None:
+        moved = renames(base)
+        was, now = by_identity(allowed_before, moved), by_identity(allowed, moved)    # a renamed file keeps its entries
+        yield from (f"{ALLOWED} may only shrink; added: {k}" for k in sorted(now) if now[k] > was[k])
+    found, known = without(found, allowed), without(known, allowed)
     more = sorted(k for k in found if found[k] > known[k])
     yield from (f"new design problem: {k}" for k in more if not sized(k) or not known[k])
     yield from (f"grew: {k} is {found[k]}, was {known[k]}" for k in more if sized(k) and known[k])
@@ -576,8 +612,11 @@ def main(argv):
         Path(KNOWN).write_text("".join(f"{k}\n" for k in sorted(lines)), encoding="utf-8")
         return 0
     known = tally(Path(KNOWN).read_text(encoding="utf-8").splitlines() if Path(KNOWN).exists() else [])
-    failures = list(verdict(tally(lines), known, args.base))
-    report(tally(lines), failures, changed_checks(args.base))
+    allowed, unexplained = allowed_entries(Path(ALLOWED).read_text(encoding="utf-8").splitlines()
+                                           if Path(ALLOWED).exists() else [])
+    failures = [f"no reason given in {ALLOWED}: {line}" for line in unexplained]
+    failures += verdict(tally(lines), known, args.base, allowed)
+    report(without(tally(lines), allowed), failures, changed_checks(args.base))
     return 1 if failures else 0
 
 
