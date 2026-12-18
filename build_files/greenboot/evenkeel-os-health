@@ -1,8 +1,8 @@
 #!/usr/bin/python3 -I
-"""What works on this computer (evenkeel_os_health): record saves it, compare lists what broke since."""
+"""The trial check (evenkeel_os_trial): trial judges a new version, record saves what works, compare finds breaks."""
 import sys
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
-import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_trial as trial  # noqa: E402
 
-sys.exit(health.main(sys.argv))
+sys.exit(trial.main(sys.argv))

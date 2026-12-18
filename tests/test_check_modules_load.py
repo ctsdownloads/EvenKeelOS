@@ -22,7 +22,7 @@ def test_each_kind_names_the_modules_the_image_has(kind, first):
     assert check.modules(kind, str(BUILD_FILES))[0].startswith(first)
 
 
-@pytest.mark.parametrize(("kind", "said"), [("shared", "The shared modules: all 4 load\n"),
+@pytest.mark.parametrize(("kind", "said"), [("shared", "The shared modules: all 5 load\n"),
                                             ("jobs", "Wheelhouse's jobs: all 8 load\n")])
 def test_each_kind_loads_and_says_how_many(monkeypatch, capsys, kind, said):
     path_put_back(monkeypatch)
@@ -60,4 +60,4 @@ def test_it_runs_as_a_program(monkeypatch, capsys):
     with pytest.raises(SystemExit) as stopped:
         runpy.run_path(str(CHECK), run_name="__main__")
     assert stopped.value.code == 0
-    assert capsys.readouterr().out == "The shared modules: all 4 load\n"
+    assert capsys.readouterr().out == "The shared modules: all 5 load\n"

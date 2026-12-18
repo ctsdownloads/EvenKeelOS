@@ -169,7 +169,7 @@ other projects, under their own licenses, with their source available there:
 - **Code checks:** every pull request must pass standard code checkers (Ruff,
   Pylint, Vulture, Bandit, ShellCheck, ESLint, actionlint) and the project's own rules
   (comments that say why, no hidden errors, no copied or unused code, short
-  functions), the design checks (no new oversized files, copied code in any
+  functions), the design checks (no oversized files, none is left; copied code in any
   language, screen text used as a key, a yes/no argument that switches what a
   function does, a switched-off warning or one hidden from the checkers, Python
   written inside a shell script (none is left), the same sentence written in two

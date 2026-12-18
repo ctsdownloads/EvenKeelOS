@@ -10,9 +10,12 @@ if grep -qF "$bad" "$tmp" || ! grub2-script-check "$tmp"; then
   rm -f "$tmp"
   exit 1
 fi
-# shellcheck disable=SC2016  # $1 and $2 belong to the inner shell
-/usr/libexec/evenkeel-os-boot-writable bash -c \
-  'cp -p "$1" "$1.before-evenkeel-os-repair" && cat "$2" >"$1.new" && sync "$1.new" && mv "$1.new" "$1"' _ "$cfg" "$tmp"
+# Keep the old menu, write the repaired one beside it (dd makes the file as a redirect would), then swap it in.
+writable=/usr/libexec/evenkeel-os-boot-writable
+"$writable" cp -p "$cfg" "$cfg.before-evenkeel-os-repair" &&
+  "$writable" dd if="$tmp" of="$cfg.new" status=none &&
+  "$writable" sync "$cfg.new" &&
+  "$writable" mv "$cfg.new" "$cfg"
 rc=$?
 rm -f "$tmp"
 [ "$rc" = 0 ] && echo "Boot menu repaired: the automatic rollback counter now counts."

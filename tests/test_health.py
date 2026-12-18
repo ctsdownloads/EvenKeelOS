@@ -1,6 +1,7 @@
 import os
 
 import evenkeel_os_health as health
+import evenkeel_os_trial as trial
 import pytest
 
 MAKER_AND_ID = "8086:1234"
@@ -247,7 +248,7 @@ def on_trial_with_nobody_on_the_screen(monkeypatch, boot_settings):
 
 def test_a_trial_start_where_everything_still_works_passes_without_asking(compared, computer, monkeypatch, capsys):
     on_trial_with_nobody_on_the_screen(monkeypatch, "greenboot_next_deployment_id=1")
-    assert health.main(["evenkeel-os-health", "trial"]) == 0
+    assert trial.main(["evenkeel-os-health", "trial"]) == 0
     out = capsys.readouterr().out
     assert "still works" in out
     assert "Nobody is on the screen" not in out
@@ -257,7 +258,7 @@ def test_a_trial_start_that_lost_something_leaves_the_note_and_restarts_when_nob
         compared, computer, monkeypatch, capsys):
     on_trial_with_nobody_on_the_screen(monkeypatch, "greenboot_next_deployment_id=1")
     compared.append(("sound:x", "Sound"))
-    assert health.main(["evenkeel-os-health", "trial"]) == 1
+    assert trial.main(["evenkeel-os-health", "trial"]) == 1
     assert "Nobody is on the screen to ask, so it restarts now." in capsys.readouterr().out
     assert health.host_path(health.LOST).read_text().splitlines()[1:] == ["Sound"]
 
@@ -266,14 +267,14 @@ def test_the_trial_note_starts_with_the_time_it_was_written(compared, computer, 
     on_trial_with_nobody_on_the_screen(monkeypatch, "greenboot_next_deployment_id=1")
     compared.extend([("sound:x", "Sound"), ("wifi:y", "Wi-Fi")])
     monkeypatch.setattr(health.time, "time", lambda: 1234.5)
-    health.main(["evenkeel-os-health", "trial"])
+    trial.main(["evenkeel-os-health", "trial"])
     assert health.host_path(health.LOST).read_text() == "1234\nSound\nWi-Fi\n"
 
 
 def test_a_start_that_is_not_a_new_version_on_trial_compares_nothing(compared, computer, monkeypatch, capsys):
     on_trial_with_nobody_on_the_screen(monkeypatch, "boot_counter=-1")
     compared.append(("sound:x", "Sound"))
-    assert health.main(["evenkeel-os-health", "trial"]) == 0
+    assert trial.main(["evenkeel-os-health", "trial"]) == 0
     assert "nothing to compare" in capsys.readouterr().out
 
 
@@ -283,14 +284,14 @@ def test_a_start_that_is_not_a_new_version_on_trial_compares_nothing(compared, c
 def test_compare_by_hand_takes_its_options_and_exits_1_only_when_something_is_lost(monkeypatch, words, asked):
     calls = []
     monkeypatch.setattr(health, "broken_now", lambda wait, path: calls.append((wait, path)) or ["Sound"])
-    assert health.main(["evenkeel-os-health", "compare", *words]) == 1
+    assert trial.main(["evenkeel-os-health", "compare", *words]) == 1
     monkeypatch.setattr(health, "broken_now", lambda wait, path: [])
-    assert health.main(["evenkeel-os-health", "compare", *words]) == 0
+    assert trial.main(["evenkeel-os-health", "compare", *words]) == 0
     assert calls == [asked]
 
 
 @pytest.mark.parametrize("words", [["--now"], ["--no-wait", "--no-wait", "--no-wait"], ["--record"]])
 def test_compare_with_an_option_it_does_not_have_prints_the_usage(monkeypatch, capsys, words):
     monkeypatch.setattr(health, "broken_now", lambda wait, path: pytest.fail("compared"))
-    assert health.main(["evenkeel-os-health", "compare", *words]) == USAGE_EXIT
-    assert capsys.readouterr().out == health.USAGE + "\n"
+    assert trial.main(["evenkeel-os-health", "compare", *words]) == USAGE_EXIT
+    assert capsys.readouterr().out == trial.USAGE + "\n"

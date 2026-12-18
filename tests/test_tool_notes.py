@@ -5,6 +5,7 @@ import types
 
 import evenkeel_os_health as health
 import evenkeel_os_jobs
+import evenkeel_os_trial as trial
 import evenkeel_os_ui
 import pytest
 from evenkeel_os_paths import ADMIN_PROGRAM
@@ -98,7 +99,7 @@ def test_not_yet_waits_for_restart_now_without_a_countdown(window):
 def test_keeping_the_update_with_the_password_answers_keep(window, commands):
     window.codes = [notes_tool.ZENITY_CANCEL_CODE]
     commands.answer("pkexec", ADMIN_PROGRAM, "keep-update")
-    assert notes_tool.ask_before_restart("Text", "A", "B", True, False) == health.KEEP_ANSWER
+    assert notes_tool.ask_before_restart("Text", "A", "B", True, False) == trial.KEEP_ANSWER
 
 
 def test_keeping_the_update_without_the_password_asks_again(window, commands):
@@ -118,7 +119,7 @@ def test_the_password_window_ending_the_countdown_restarts(commands, monkeypatch
 def test_the_password_given_means_keep_and_not_given_means_ask_again(commands, monkeypatch):
     monkeypatch.setattr(time, "monotonic", Clock())
     commands.answer("pkexec", ADMIN_PROGRAM, "keep-update")
-    assert notes_tool.ask_administrator_to_keep(1100.0) == health.KEEP_ANSWER
+    assert notes_tool.ask_administrator_to_keep(1100.0) == trial.KEEP_ANSWER
     commands.answer("pkexec", ADMIN_PROGRAM, "keep-update", returncode=126)
     assert notes_tool.ask_administrator_to_keep(1100.0) is None
 

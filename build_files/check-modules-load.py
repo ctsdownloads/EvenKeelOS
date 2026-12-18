@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 LIB = "/usr/lib/evenkeel-os"
-SHARED = ("evenkeel_os_ui", "evenkeel_os_health", "evenkeel_os_bootspace", "evenkeel_os_paths")
+SHARED = ("evenkeel_os_ui", "evenkeel_os_health", "evenkeel_os_trial", "evenkeel_os_bootspace", "evenkeel_os_paths")
 ARGUMENTS = 2      # the program and the kind
 WHAT = {"shared": "The shared modules", "packages": "Install Package File's parts", "jobs": "Wheelhouse's jobs"}
 

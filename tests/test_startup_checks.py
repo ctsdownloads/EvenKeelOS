@@ -202,8 +202,9 @@ def test_a_menu_with_the_missing_line_break_is_repaired_and_the_old_one_kept(box
     assert (box.root / "grub.cfg").read_text() == GOOD_MENU
     assert (box.root / "grub.cfg.before-evenkeel-os-repair").read_text() == BAD_MENU
     assert (box.root / "checked").read_text() == GOOD_MENU
-    assert [call.split()[0] for call in box.calls()] == ["grub2-script-check", "boot-writable"]
-    assert box.calls()[1].startswith("boot-writable bash -c ")
+    assert box.calls()[0].startswith("grub2-script-check ")
+    assert [call.split()[:2] for call in box.calls()[1:]] == [["boot-writable", "cp"], ["boot-writable", "dd"],
+                                                             ["boot-writable", "sync"], ["boot-writable", "mv"]]
     assert not list((box.root / "tmp").iterdir())
     assert not (box.root / "grub.cfg.new").exists()
 
@@ -254,7 +255,7 @@ def health(monkeypatch):
         def main(arguments):
             asked.append(arguments)
             return code
-        monkeypatch.setitem(sys.modules, "evenkeel_os_health", types.SimpleNamespace(main=main))
+        monkeypatch.setitem(sys.modules, "evenkeel_os_trial", types.SimpleNamespace(main=main))
         monkeypatch.setattr(sys, "path", list(sys.path))
         monkeypatch.setattr(sys, "argv", argv)
         with pytest.raises(SystemExit) as stopped:

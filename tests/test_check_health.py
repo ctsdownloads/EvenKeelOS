@@ -4,7 +4,9 @@ import sys
 import types
 from unittest import mock
 
+import check_health_computer as computer
 import evenkeel_os_health as health
+import evenkeel_os_trial as trial
 import evenkeel_os_ui
 import pytest
 from build_check_fakes import dies
@@ -36,13 +38,15 @@ NOT_ROOT = 1000
 @pytest.fixture
 def machine(monkeypatch, tmp_path):
     """The made-up computer, recorded while working, with the health code looking at it."""
-    for name in ("ROOT", "command_output", "question", "WAIT", "ask_first", "broken_now", "main"):
+    for name in ("ROOT", "command_output", "WAIT", "broken_now"):
         monkeypatch.setattr(health, name, getattr(health, name))
+    for name in ("question", "ask_first", "main"):
+        monkeypatch.setattr(trial, name, getattr(trial, name))
     root = tmp_path / "computer"
     root.mkdir()
-    monkeypatch.setattr(check.tempfile, "mkdtemp", lambda: str(root))
-    made = check.setup()
-    check.cmdline(made)
+    monkeypatch.setattr(computer.tempfile, "mkdtemp", lambda: str(root))
+    made = computer.setup()
+    computer.cmdline(made)
     return made
 
 
@@ -162,7 +166,7 @@ class Answers:
 
 
 def compare_helpers(monkeypatch, machine, **given):
-    """health.broken_now and health.main as listed (compares, mains); the last main call leaves the note (note)."""
+    """health.broken_now and trial.main as listed (compares, mains); the last main call leaves the note (note)."""
     options = {"compares": (WORKS, LOST_SOUND, WORKS, WORKS), "mains": (RESTART, RESTART, CLOSED),
                "note": LOST_SOUND_NOTE, "on_compare": None} | given
 
@@ -170,7 +174,7 @@ def compare_helpers(monkeypatch, machine, **given):
         if call == len(options["mains"]):
             machine.file(HEALTH_LOST, options["note"])
     monkeypatch.setattr(health, "broken_now", Answers(*options["compares"], doing=options["on_compare"]))
-    monkeypatch.setattr(health, "main", Answers(*options["mains"], doing=leave_note))
+    monkeypatch.setattr(trial, "main", Answers(*options["mains"], doing=leave_note))
     monkeypatch.setattr(check, "ask_first", Answers(None))
 
 
@@ -178,7 +182,7 @@ def test_compare_and_the_trial_give_the_exit_codes_and_notes_they_should(monkeyp
     compare_helpers(monkeypatch, machine)
     check.check_compare(machine)
     assert health.broken_now.asked == [(0,), (0,), (0, "/var/lib/evenkeel-os/none.json"), (0,)]
-    assert health.main.asked == [(["", "trial"],)] * 3
+    assert trial.main.asked == [(["", "trial"],)] * 3
     assert check.ask_first.asked == [(machine,)]
     assert health.WAIT == 0
     assert machine.answers["grub2-editenv"] == (0, "greenboot_next_deployment_id=abc\nboot_counter=0\n")
@@ -231,7 +235,7 @@ def test_a_trial_note_that_does_not_mention_sound_fails_the_check(monkeypatch, m
 
 @dataclasses.dataclass
 class Call:
-    """One call of health.ask_first as scripted: the windows it opens, what it returns, what it removes or leaves."""
+    """One call of trial.ask_first as scripted: the windows it opens, what it returns, what it removes or leaves."""
 
     returns: int = CLOSED
     windows: tuple = ()
@@ -241,7 +245,7 @@ class Call:
 
 
 class AskScript:
-    """health.ask_first as scripted: each call opens its windows, clears the answer, returns what it was told."""
+    """trial.ask_first as scripted: each call opens its windows, clears the answer, returns what it was told."""
 
     def __init__(self, machine, *calls, on_call=None):
         self.machine, self.calls, self.on_call = machine, list(calls), on_call
@@ -252,7 +256,7 @@ class AskScript:
         call = self.calls.pop(0)
         for cmd, cap in call.windows:
             self.machine.file(RESTART_QUESTION, call.question)
-            health.question(cmd, "root", cap)
+            trial.question(cmd, "root", cap)
             (self.machine.root / RESTART_QUESTION).unlink()
         (self.machine.root / RESTART_KEEP).unlink(missing_ok=True)
         if call.removes_list:
@@ -277,7 +281,7 @@ def asking(machine):
 
 
 def ask_script(asking, *calls, **options):
-    health.ask_first = AskScript(asking.computer, *calls, **options)
+    trial.ask_first = AskScript(asking.computer, *calls, **options)
 
 
 def test_loginctl_names_the_seat_and_session_of_a_person_on_the_screen(asking):
@@ -313,13 +317,13 @@ def test_any_other_program_gets_the_computers_answer_with_the_same_time_limit(as
 def test_a_window_notes_its_question_and_time_limit_and_leaves_the_answer(asking):
     asking.window(KEPT, "b00t\n")
     asking.computer.file(RESTART_QUESTION, QUESTION_TEXT)
-    assert health.question(["show"], "root", 5) == KEPT
+    assert trial.question(["show"], "root", 5) == KEPT
     assert asking.seen == [(["show"], QUESTION_TEXT, 5)]
     assert (asking.computer.root / RESTART_KEEP).read_text() == "b00t\n"
 
 
 def test_a_window_with_no_answer_to_leave_and_no_question_notes_none(asking):
-    assert health.question(["show"], "root", NO_LIMIT) == RESTART
+    assert trial.question(["show"], "root", NO_LIMIT) == RESTART
     assert asking.seen == [(["show"], None, NO_LIMIT)]
     assert not (asking.computer.root / RESTART_KEEP).exists()
 
@@ -349,7 +353,7 @@ def test_a_tests_restart_that_opens_the_right_window_without_a_time_limit_passes
 
 TIME_LIMIT = "asking first: a test's window has a time limit, so Not yet can't hold"
 TEST_RESTART_FAULTS = [
-    (Call(windows=((WINDOW, check.health.COUNTDOWN),)), TIME_LIMIT),
+    (Call(windows=((WINDOW, check.trial.COUNTDOWN),)), TIME_LIMIT),
     (Call(windows=((["run", *WINDOW[1:]], NO_LIMIT),)), "asking first: the window runs as {cmd}"),
     (Call(windows=((window(when="first"), NO_LIMIT),)), "asking first: the window runs as {cmd}"),
     (Call(windows=(([*WINDOW[:3], *WINDOW[4:]], NO_LIMIT),)),
@@ -383,8 +387,8 @@ def test_a_first_bad_start_asked_as_the_last_fails_the_check(asking):
     assert dies(check.check_first_bad_start, asking) == f"{FAILED}asking first: a first bad start isn't asked as one"
 
 
-REAL_PROBLEM = window("update", "first", ("--property=RuntimeMaxSec=" + str(check.health.COUNTDOWN + 120),))
-REAL_PROBLEM_LIMIT = check.health.COUNTDOWN + 180
+REAL_PROBLEM = window("update", "first", ("--property=RuntimeMaxSec=" + str(check.trial.COUNTDOWN + 120),))
+REAL_PROBLEM_LIMIT = check.trial.COUNTDOWN + 180
 
 
 def keep_calls(**changes):
@@ -462,14 +466,14 @@ def test_a_session_that_cannot_show_a_window_but_opens_one_fails_the_check(askin
 
 
 def real_question(asking, give_up=True, close=True, window_answer=None):
-    """health.question as the real one answers: it gives up on a window left open, and gives a window's answer."""
+    """trial.question as the real one answers: it gives up on a window left open, and gives a window's answer."""
     def question(cmd, name, cap):
         if cmd[0] == "sh":
             return int(cmd[2].removeprefix("exit ")) if window_answer is None else window_answer
         if close:
             health.command_output(STOP_WINDOW)
         return CLOSED if give_up else RESTART
-    health.question = question
+    trial.question = question
     return check.Asking(asking.computer)
 
 
@@ -479,7 +483,7 @@ def test_a_window_left_open_or_past_its_limit_is_given_up_and_closed_and_its_ans
     check.check_real_waiting(waiting)
     assert waiting.stopped[-1:] == [STOP_WINDOW]
     assert waiting.session == check.SESSION
-    assert health.question == waiting.real_question
+    assert trial.question == waiting.real_question
 
 
 @pytest.mark.parametrize(("how", "message"), [
@@ -522,7 +526,7 @@ def keep_file_owned_by(monkeypatch, uid):
             return getattr(self.path, name)
 
     real = health.host_path
-    monkeypatch.setattr(health, "host_path", lambda path: Owned(real(path)) if str(path) == health.KEEP else real(path))
+    monkeypatch.setattr(health, "host_path", lambda path: Owned(real(path)) if str(path) == trial.KEEP else real(path))
 
 
 def test_asking_first_runs_each_of_its_checks_in_order_and_puts_the_program_answers_back(monkeypatch, recorded):
@@ -531,7 +535,7 @@ def test_asking_first_runs_each_of_its_checks_in_order_and_puts_the_program_answ
     for name in ("check_test_restart", "check_first_bad_start", "check_keep_answers", "check_screen_cases"):
         monkeypatch.setattr(check, name, lambda asking, name=name: steps.append(name))
     monkeypatch.setattr(check, "check_real_waiting", lambda asking: steps.append(
-        ("check_real_waiting", health.question is check.question_fails,
+        ("check_real_waiting", trial.question is check.question_fails,
          health.command_output == asking.command_output)))
     plain = recorded.command_output
     check.ask_first(recorded)
@@ -551,7 +555,7 @@ def test_asking_first_passes_for_a_computer_that_lost_its_sound(monkeypatch, rec
     keep_file_owned_by(monkeypatch, 0)
     waited = []
     monkeypatch.setattr(check, "check_real_waiting", lambda asking: waited.append(
-        (health.question is check.question_fails, health.command_output == asking.command_output)))
+        (trial.question is check.question_fails, health.command_output == asking.command_output)))
     plain = recorded.command_output
     check.ask_first(recorded)
     assert waited == [(True, True)]
@@ -592,7 +596,7 @@ def fresh_computers(monkeypatch, tmp_path):
         made.append(folder)
         return str(folder)
 
-    monkeypatch.setattr(check.tempfile, "mkdtemp", new_folder)
+    monkeypatch.setattr(computer.tempfile, "mkdtemp", new_folder)
     for name in ("ROOT", "command_output", "test_args"):
         monkeypatch.setattr(health, name, getattr(health, name))
     return made
@@ -625,3 +629,8 @@ def test_a_startup_screen_that_stops_the_graphics_test_fails_the_check(monkeypat
     monkeypatch.setattr(health, "test_args", test_args)
     message = dies(check.test_args)
     assert message.startswith(f"{FAILED}a startup screen stops the graphics test: ")
+
+
+def test_the_made_up_computer_removes_a_whole_folder(machine):
+    machine.remove(f"{computer.PCI}/0000:01:00.0")
+    assert not (machine.root / computer.PCI / "0000:01:00.0").exists()

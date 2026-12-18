@@ -39,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_bootspace as bootspace  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_trial as trial  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
 import evenkeel_os_sharing as sharing  # noqa: E402
@@ -163,7 +164,7 @@ def test_rollback_clear():
 
 def test_rollback(kind):
     """A copy of the running version that breaks on purpose (see build_files/greenboot), for the next restart."""
-    code, why, _versions = health.test_refusal()
+    code, why, _versions = trial.test_refusal()
     if code:
         fail(why, code)
     extra = health.test_args(kind)
@@ -183,15 +184,15 @@ def test_rollback(kind):
 
 
 def keep_update():
-    """Answers the startup check that's asking before a restart (evenkeel_os_health.ask_first): this start passes."""
+    """Answers the startup check that's asking before a restart (evenkeel_os_trial.ask_first): this start passes."""
     boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     try:
-        asked = Path(health.QUESTION).read_text().split("\n", 1)[0]
+        asked = Path(trial.QUESTION).read_text().split("\n", 1)[0]
     except OSError:
         asked = ""
     if asked != boot:
         fail("No startup check is asking about a restart.")
-    Path(health.KEEP).write_text(boot + "\n")
+    Path(trial.KEEP).write_text(boot + "\n")
     print("done")
 
 
