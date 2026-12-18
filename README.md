@@ -192,9 +192,10 @@ other projects, under their own licenses, with their source available there:
   [How it's built](docs/building.md#how-its-built).
 - **Logo Menu:** <https://github.com/Aryan20/Logomenu> (GPL-2.0), from
   <https://extensions.gnome.org/extension/4451/logo-menu/>. Changed by the build: its menu gets a
-  Wheelhouse entry (`build_files/build.sh`).
+  Wheelhouse entry (`build_files/patch-extensions.py`).
 - **ArcMenu:** <https://gitlab.com/arcmenu/ArcMenu> (GPL-2.0), from
-  <https://extensions.gnome.org/extension/3628/arcmenu/>.
+  <https://extensions.gnome.org/extension/3628/arcmenu/>. Changed by the build: its user picture and Back
+  arrow grow with the text size (`build_files/patch-extensions.py`).
 - **Folder icons in the accent color:** <https://github.com/dpejoh/Adwaita-colors>
   (GPL-3.0), built at a pinned commit from Fedora's own Adwaita icons.
 - **Everything else** added is in this repository.

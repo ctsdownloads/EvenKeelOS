@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 import yaml
-from shell_stand_ins import BUILD_FILES
+from shell_stand_ins import BUILD_FILES, image_build
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = BUILD_FILES / "bazaar-content.yaml"
-BUILD = (BUILD_FILES / "build.sh").read_text(encoding="utf-8")
+BUILD = image_build()
 LANGUAGES = set((ROOT / "po" / "LINGUAS").read_text(encoding="utf-8").split())
 ROWS = yaml.safe_load(CONTENT.read_text(encoding="utf-8"))["rows"]
 SECTIONS = [row["section"] for row in ROWS if "section" in row]
