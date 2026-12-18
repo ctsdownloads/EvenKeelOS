@@ -22,8 +22,9 @@ DIALOG = "build_files/evenkeel-os-dialog"
 DIALOG_SETS = ("KINDS", "FLAGS", "VALUES")
 JSCPD = "jscpd"
 EXTENSIONS = {"python": ".py", "shell": ".sh", "js": ".js"}
-# Where each image build takes its files from: build.sh copies /ctx/ from build_files, the live USB /src/ from iso/src.
-BUILD_SCRIPTS = {"build_files/build.sh": ("/ctx/", "build_files/"), "iso/src/build.sh": ("/src/", "iso/src/")}
+# Where each build takes its files from: build.sh and its steps /ctx/ from build_files, the live USB /src/ from iso/src.
+BUILD_SCRIPTS = {"build_files/build.sh": ("/ctx/", "build_files/"), "iso/src/build.sh": ("/src/", "iso/src/"),
+                 **{str(p): ("/ctx/", "build_files/") for p in sorted(Path("build_files/build-steps").glob("*.sh"))}}
 GETTEXT = {"_", "N_"}
 SECRET = re.compile(r"\bsecrets\b(?!\.GITHUB_TOKEN\b)")         # any key but GitHub's own token for the run
 LOCKED = "release"          # the GitHub environment only main's builds may open (Settings, Environments)
