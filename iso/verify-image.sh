@@ -32,7 +32,7 @@ ok 'no Fedora release package' '! rpm -q fedora-release-common'
 ok 'automatic rollback (greenboot) on' 'systemctl -q is-enabled greenboot-healthcheck.service && grep -q boot_counter /usr/lib/bootupd/grub2-static/configs.d/08_greenboot.cfg'
 ok 'no greenboot check that fails offline' '! rpm -q greenboot-default-health-checks'
 for a in $APPS; do ok "default app installed: $a" "rpm -q $a"; done
-ok 'Flathub apps listed: Errands, Pika Backup, ONLYOFFICE, Camera, Document Scanner (no Secrets)' '( for i in io.github.mrvladus.List org.gnome.World.PikaBackup org.onlyoffice.desktopeditors org.gnome.Snapshot org.gnome.SimpleScan; do grep -qx $i /usr/share/evenkeel-os/flathub-apps.txt || exit 1; done; ! grep -qi secrets /usr/share/evenkeel-os/flathub-apps.txt )'
+ok 'Flathub apps listed: Errands, Pika Backup, ONLYOFFICE, Camera, Document Scanner, Pinta (no Secrets)' '( for i in io.github.mrvladus.List org.gnome.World.PikaBackup org.onlyoffice.desktopeditors org.gnome.Snapshot org.gnome.SimpleScan com.github.PintaProject.Pinta; do grep -qx $i /usr/share/evenkeel-os/flathub-apps.txt || exit 1; done; ! grep -qi secrets /usr/share/evenkeel-os/flathub-apps.txt )'
 ok 'Flathub apps install at first start (service on)' '[ "$(systemctl is-enabled evenkeel-os-flatpak-apps.service)" = enabled ]'
 ok 'Flathub apps come from Flathub only (Fedora Flatpak store off)' '[ "$(systemctl is-enabled flatpak-add-fedora-repos.service)" != enabled ]'
 ok 'GNOME Software removed' '! rpm -q gnome-software && ! rpm -q gnome-software-rpm-ostree'

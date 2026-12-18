@@ -15,7 +15,7 @@ Tools also carry everyday words, such as "broke" for Undo the last update. Show 
 tools: Install Package File, Remove Apps, Start Apps at Login, Repair App Boxes, Install Media Codecs and System
 Update no longer have their own icons, because they are inside it. Double-clicking an .rpm, .deb, .exe or .msi file
 still opens the right tool. The Windows-style start menu's System Update entry opens Wheelhouse on its Updates and
-disk tab. With the standard layout, the logo menu at the top left has a Wheelhouse entry, under Extensions.
+disk tab. With the standard layout, the logo menu at the top left has a Wheelhouse entry, in place of Extensions.
 
 The seven tabs, left to right:
 

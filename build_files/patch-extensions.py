@@ -6,8 +6,8 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 from evenkeel_os_paths import TOOLS_PROGRAM  # noqa: E402
 
-# Logo Menu has no setting for extra entries: Wheelhouse goes right under its Extensions entry.
-LOGO_MENU_AFTER = "        this._addItem(new MenuItem(_('Extensions'), () => this._openExtensionsApp()));\n"
+# Logo Menu has no setting for its entries: Wheelhouse takes Extensions' place (one switch there turns off the menu).
+LOGO_MENU_EXTENSIONS = "        this._addItem(new MenuItem(_('Extensions'), () => this._openExtensionsApp()));\n"
 LOGO_MENU_ENTRY = f"        this._addItem(new MenuItem('Wheelhouse', () => Util.spawn(['{TOOLS_PROGRAM}'])));\n"
 # ArcMenu's user picture and Back arrow share the icon size settings the text size changes, but not their size.
 ARGUMENTS = 3                   # the program, the patch and the extension's file
@@ -21,10 +21,10 @@ ARCMENU_BACK = ("get_int('icon-size-misc');\n        const iconSize = Utils.getI
 
 
 def logo_menu(js):
-    """Logo Menu's extension.js with the Wheelhouse entry, or None if its menu code changed."""
-    if js.count(LOGO_MENU_AFTER) != 1 or LOGO_MENU_ENTRY in js:
+    """Logo Menu's extension.js with Wheelhouse in place of Extensions, or None if its menu code changed."""
+    if js.count(LOGO_MENU_EXTENSIONS) != 1 or LOGO_MENU_ENTRY in js:
         return None
-    return js.replace(LOGO_MENU_AFTER, LOGO_MENU_AFTER + LOGO_MENU_ENTRY)
+    return js.replace(LOGO_MENU_EXTENSIONS, LOGO_MENU_ENTRY)
 
 
 def arcmenu(js):

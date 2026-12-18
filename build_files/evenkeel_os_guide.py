@@ -17,7 +17,8 @@ TOPICS = [
              (N_("File Explorer: Files."), "topic:files"),
              (N_("Task Manager: Resources. Find it in the start menu."), ""),
              (N_("Word, Excel and PowerPoint: ONLYOFFICE. It opens and saves Office files."), ""),
-             (N_("Notepad: Text Editor. Photos: Image Viewer. Videos: Celluloid. Music: Lollypop. PDFs: Papers."), ""),
+             (N_("Notepad: Text Editor. Photos: Image Viewer. Videos: Video Player. Music: Music. "
+                 "Paint: Pinta. PDFs: Document Viewer."), ""),
          ]),
          (N_("What's different"), [
              (N_("Windows programs (.exe and .msi) don't run here. Open one anyway: Wheelhouse tells you the version "
