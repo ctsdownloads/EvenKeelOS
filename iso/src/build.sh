@@ -121,43 +121,21 @@ for k in current windows; do
   [ -s "/usr/share/evenkeel-os/layout-$k.png" ] || fail "the $k layout picture is missing; build the ISO from an image made after it was added"
 done
 # The extensions the installer turns on for the Windows layout are installed.
-windows=$(python3 -I -c 'import runpy; print(*runpy.run_path("/usr/libexec/evenkeel-os-install-engine")["layout_extensions"]("", "windows"))')
+windows=$(python3 -I /src/check-live-usb.py windows-extensions)
 [ -n "$windows" ] || fail "the installer finds no extensions for the Windows layout"
 for x in $windows; do
   [ -s "/usr/share/gnome-shell/extensions/$x/metadata.json" ] || fail "the installer's Windows layout needs $x, which is not installed"
 done
 # "I already use Linux" writes the file that keeps New to EvenKeelOS? closed at login, where Wheelhouse looks for it.
 linux_choice="the installer's Linux choice wouldn't stop New to EvenKeelOS? at login"
-env -u XDG_STATE_HOME HOME=/h python3 -I - <<'PY' || fail "$linux_choice"
-import runpy, sys
-sys.path.insert(0, "/usr/lib/evenkeel-os")
-import evenkeel_os_jobs as jobs
-engine = runpy.run_path("/usr/libexec/evenkeel-os-install-engine")["GUIDE_HIDDEN"]
-sys.exit(str(jobs.GUIDE_HIDDEN) != "/h/" + engine)
-PY
+env -u XDG_STATE_HOME HOME=/h python3 -I /src/check-live-usb.py guide-hidden || fail "$linux_choice"
 # The installer lists only languages EvenKeelOS is translated into (the system image's build checks each is there).
 mo=(/usr/share/locale/*/LC_MESSAGES/evenkeel-os.mo)
 [ -f "${mo[0]}" ] || fail "EvenKeelOS's translations are missing"
 [ -f /usr/share/locale/de/LC_MESSAGES/xkeyboard-config.mo ] || fail "keyboard names have no translations"
 # The fit check runs, and knows the kernel's message for a disk hidden by the BIOS's RAID setting.
-python3 -I - <<'PY' || fail "the live USB's fit check doesn't work"
-import sys
-sys.path.insert(0, "/usr/lib/evenkeel-os-installer")
-import fitcheck
-results = fitcheck.check()
-assert results and all(r[0] in (fitcheck.GOOD, fitcheck.LIMITED, fitcheck.BAD) for r in results)
-assert fitcheck.raid_hidden("ahci 0000:00:17.0: Found 1 remapped NVMe devices.")
-assert not fitcheck.raid_hidden("ahci 0000:00:17.0: AHCI 0001.0301 32 slots")
-fitcheck.report(results)
-# NVIDIA with its open-source driver is fine; any graphics chip with no driver is a problem.
-card = lambda vendor, driver: {"class": "0x030000", "vendor": vendor, "driver": driver, "slot": "0000:01:00.0"}
-fitcheck.read = lambda path: ""
-assert fitcheck.graphics([card("0x10de", "nouveau")])[0] == fitcheck.GOOD
-assert "AMD graphics drive the screen" in fitcheck.graphics([card("0x1002", "amdgpu"), card("0x10de", "nouveau")])[3]
-assert fitcheck.graphics([card("0x10de", "")])[0] == fitcheck.BAD
-PY
-python3 -I -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' /usr/libexec/evenkeel-os-live-welcome \
-  || fail "the live welcome window has a syntax error"
+python3 -I /src/check-live-usb.py fit-check || fail "the live USB's fit check doesn't work"
+python3 -I /src/check-live-usb.py welcome-syntax || fail "the live welcome window has a syntax error"
 for icon in object-select-symbolic dialog-warning-symbolic dialog-error-symbolic; do
   found=$(find /usr/share/icons/Adwaita -name "$icon.svg" -print -quit)
   [ -n "$found" ] || fail "the fit check's $icon icon is missing"
@@ -204,19 +182,7 @@ bootc install finalize --help >/dev/null 2>&1 || fail "bootc has no install fina
 # Every language offered must work on the installed system.
 rpm -q glibc-all-langpacks >/dev/null || fail "glibc-all-langpacks is missing: the languages offered would not work"
 # The installer window starts, and its language, keyboard and time zone lists load.
-python3 -I -c '
-import sys; sys.path.insert(0, "/usr/lib/evenkeel-os-installer")
-import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk
-import data, pwquality
-import i18n, langtable
-translated = {langtable.parse_locale(t).language for t in i18n.translations()} | {"en"}
-assert {lang for lang, *_ in data.languages()} == translated, "languages"
-assert len(data.keyboards()) >= 500, "keyboards"
-# kbd-misc ships with the image, so the installed system has these keymaps.
-assert data.has_console_keymap("us") and data.has_console_keymap("de(nodeadkeys)"), "keyboards for the disk password"
-assert len(data.timezones()) >= 9, "time zones"
-' || fail "the installer's lists could not be read"
+python3 -I /src/check-live-usb.py installer-lists || fail "the installer's lists could not be read"
 grep -qi 'fedora' /etc/system-release && fail "/etc/system-release still says Fedora"
 podman image exists "$IMAGE" || fail "the copy of EvenKeelOS for the installer is missing"
 # The install writes greenboot's counter into the boot menu; without it, installs get no automatic rollback.

@@ -103,7 +103,7 @@ def firmware_update_accepted(devices, w):
                           "disk password at the next start. Wheelhouse then offers to set up automatic unlock "
                           "again.")
     return ask(_("Firmware updates are available for:") + "\n" + "\n".join(devices) + "\n\n" +
-               _("Firmware is the software built into the computer's own parts, like the BIOS.") + "\n\n" +
+               _(ui.FIRMWARE) + "\n\n" +
                _("Recommended: Update. Keep the computer plugged in. Some updates finish while the computer "
                  "restarts.") + note, ok=_("Update"), title=w) == "ok"
 

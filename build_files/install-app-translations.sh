@@ -23,11 +23,7 @@ maker() {     # the maker's translation for a language, else a regional one ("es
   return 0
 }
 # Which plural form a file picks for the numbers 0 to 999, read from its Plural-Forms rule.
-plurals() {
-  python3 -I -c 'import gettext, re, sys
-rule = re.search(r"plural=([^;\\\"]*)", open(sys.argv[1], encoding="utf-8").read().replace("\"\n\"", ""))
-print(" ".join(str(gettext.c2py(rule.group(1))(n)) for n in range(1000)) if rule else "none")' "$1"
-}
+plurals() { python3 -I /ctx/plural-forms.py "$1"; }
 
 for row in "${apps[@]}"; do
   read -r app domain dir <<< "$row"

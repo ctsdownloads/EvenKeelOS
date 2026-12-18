@@ -30,6 +30,9 @@ BOXES = {
             "image": "quay.io/toolbx/ubuntu-toolbox:24.04"},
 }
 SOURCED = set()      # packages installed from a download source in this run: System Update keeps them current
+ADDING = (N_("Adding {title} to the system. This can take a few minutes."),   # the progress window's line,
+          N_("Adding {title} to the system. A progress window shows it."))    # and the note when it's hidden
+UPDATED = N_("{title} is updated to version {version}.")
 FLATPAK_PLACES = ("flathub", "artcraft")     # apps installed as Flatpaks: from Flathub, or ArtCraft's own
 WHERE = {"evenkeel-fedora": N_("Fedora box"), "evenkeel-ubuntu": N_("Ubuntu box"), "system": N_("System"),
          "flathub": "Flathub", "artcraft": "ArtCraft", "rules": N_("Hardware rule")}

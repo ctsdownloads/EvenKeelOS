@@ -7,15 +7,7 @@ HERE=$(dirname "$0")
 # shellcheck source=boot_test/vm.sh
 . "$HERE/vm.sh"
 # The names in a list assigned in a Python file: $1 the file, $2 the list (read the way the build check reads it).
-assigned() {
-  python3 -I - "$HERE/../build_files/check-rollback-tests.py" "$1" "$2" <<'PY'
-import importlib.util, sys
-spec = importlib.util.spec_from_file_location("check", sys.argv[1])
-check = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(check)
-print(*check.assigned(sys.argv[2], sys.argv[3]), sep="\n")
-PY
-}
+assigned() { python3 -I "$HERE/../build_files/check-rollback-tests.py" names "$1" "$2"; }
 # Wheelhouse's tests, less the two a virtual machine has no chip for: Wi-Fi and Bluetooth.
 mapfile -t TESTS < <(assigned "$HERE/../build_files/evenkeel-os-tools-admin" TEST_KINDS | grep -vxE 'wifi|bluetooth')
 # The tests that ask first before each restart: those checked after login (Wheelhouse's rollback test list).

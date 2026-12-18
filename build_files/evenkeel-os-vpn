@@ -19,7 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health  # noqa: E402
-from evenkeel_os_ui import PACKAGE_NAME, _, fail, first_line, require_root, save_json, usage, write_file  # noqa: E402
+from evenkeel_os_ui import (  # noqa: E402
+    PACKAGE_NAME, TAKEN, _, fail, first_line, require_root, save_json, usage, write_file)
 
 LIST = Path("/usr/share/evenkeel-os/vpns.json")
 KEYS = Path("/usr/share/evenkeel-os/vpn-keys")
@@ -116,7 +117,7 @@ def install(name, v):
             title=v["title"], version=platform.freedesktop_os_release()["VERSION_ID"]), 3)
     path = repo_file(name)
     if path.exists() and not ours(path, name):
-        fail(_("{path} already exists and belongs to something else.").format(path=path))
+        fail(_(TAKEN).format(path=path))
     write_file(path, repo_text(name, v, key))
     print(f"Added {path}", flush=True)
     if subprocess.run(["rpm-ostree", "install", "--idempotent", *v["packages"]], check=False).returncode != 0:

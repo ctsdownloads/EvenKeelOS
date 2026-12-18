@@ -11,6 +11,8 @@ ADMIN = BUILD_FILES / "evenkeel-os-codecs-admin"
 SETUP = BUILD_FILES / "evenkeel-os-codecs-setup"
 LIB = BUILD_FILES / "evenkeel-os-codecs-lib.sh"
 LIB_PATH = "/usr/libexec/evenkeel-os-codecs-lib.sh"
+REQUESTED = BUILD_FILES / "evenkeel-os-requested"
+REQUESTED_PATH = "/usr/libexec/evenkeel-os-requested"
 WEB_OVERRIDE = ("rpm-ostree override remove noopenh264 --install openh264 --install mozilla-openh264 "
                 "--install gstreamer1-plugin-openh264")
 FULL_INSTALLS = "--install ffmpeg --install ffmpeg-libs --install libavdevice --install x264-libs --install x265-libs"
@@ -34,8 +36,9 @@ def codecs(box, tmp_path):
 if [ "$1" = status ]; then cat "$FAKE/status.json"; exit 0; fi
 [ -z "$OSTREE_FAILS" ] || { echo "error: could not do it"; exit 1; }
 echo "done: $*" """)
+    reader = box.program(REQUESTED, {'"/usr/lib/evenkeel-os"': f'"{BUILD_FILES}"'})
     lib = box.program(LIB, {"STATE=/var/lib/evenkeel-os": f"STATE={state}", "REPO_DIR=/usr/share/evenkeel-os":
-                            f"REPO_DIR={shared}", "/etc/yum.repos.d": repos,
+                            f"REPO_DIR={shared}", "/etc/yum.repos.d": repos, REQUESTED_PATH: reader,
                             "export PATH=/usr/sbin:/usr/bin:/sbin:/bin": f"export PATH={box.bin}:/usr/bin:/bin"})
     (tmp_path / "status.json").write_text(json.dumps({"deployments": [{}]}))
 

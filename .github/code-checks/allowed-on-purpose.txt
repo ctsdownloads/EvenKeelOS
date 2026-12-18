@@ -4,7 +4,7 @@ switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001 | why: t
 switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001 | why: asking before a test restart reports any error and restarts anyway, since a mistake there must never stop a restart
 switched-off-warning | iso/src/evenkeel-os-install-engine | noqa: BLE001 | why: any unforeseen error during an install is logged and still ends on the error screen
 switched-off-warning | iso/src/evenkeel-os-live-welcome | noqa: BLE001 | why: a fit check part that breaks shows its error as one line, and the window still offers Install and Try it first
-switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: BLE001 | why: a damaged or unusual Windows installer is matched by its file name, instead of stopping Install Package File
+switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: BLE001 | why: a damaged or unusual Windows installer is logged and matched by its file name, instead of stopping Install Package File
 repeated-path | /etc/group | in several programs | why: a standard Linux file, the same on every Fedora system
 repeated-path | /etc/yum.repos.d | in several programs | why: a standard Fedora folder, the same on every Fedora system
 repeated-path | /run/user | in several programs | why: a standard Linux folder, the same on every Fedora system

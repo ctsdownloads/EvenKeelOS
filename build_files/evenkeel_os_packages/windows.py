@@ -4,6 +4,7 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import time
 
 import evenkeel_os_ui as ui
@@ -57,6 +58,18 @@ def trim_log():
     """Keep the log from growing without end: only its last part is kept once it is too big."""
     if common.LOG.exists() and common.LOG.stat().st_size > LOG_LIMIT:
         common.LOG.write_bytes(common.LOG.read_bytes()[-LOG_KEPT:])
+
+
+def log_note(text):
+    """Add a dated line to the install log, the one a failed install points to; else show it in the terminal."""
+    line = f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} {text}\n"
+    try:
+        common.CACHE.mkdir(parents=True, exist_ok=True)
+        trim_log()
+        with open(common.LOG, "a") as log:
+            log.write(line)
+    except OSError as e:       # a log that can't be written mustn't stop what is being noted
+        print(f"{line.strip()} (not saved to {common.LOG}: {e})", file=sys.stderr)
 
 
 def wait_for(proc, label, window):

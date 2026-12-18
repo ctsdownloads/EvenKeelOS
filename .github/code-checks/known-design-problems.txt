@@ -1,37 +1,5 @@
 big-file | build_files/check-health.py | lines of code | 643
 big-file | build_files/evenkeel_os_health.py | lines of code | 694
-dialog-option | build_files/evenkeel_os_tool_notes.py | --timeout
-python-in-shell | boot_test/run-rollback-tests.sh | lines of Python | 6
-python-in-shell | build_files/evenkeel-os-codecs-lib.sh | lines of Python | 1
-python-in-shell | build_files/initramfs.sh | lines of Python | 13
-python-in-shell | build_files/install-app-translations.sh | lines of Python | 1
-python-in-shell | iso/src/build.sh | lines of Python | 24
-repeated-path | /etc/group | in several programs
-repeated-path | /etc/yum.repos.d | in several programs
-repeated-path | /run/user | in several programs
-repeated-path | /usr/bin | in several programs
-repeated-path | /usr/bin/rpm-ostree | in several programs
-repeated-path | /usr/bin/systemctl | in several programs
-repeated-path | /usr/lib/evenkeel-os | in several programs
-repeated-path | /usr/lib/evenkeel-os-installer | in several programs
-repeated-path | /usr/lib/modules | in several programs
-repeated-path | /usr/lib/os-release | in several programs
-repeated-path | /usr/libexec/evenkeel-os-boot-writable | in several programs
-repeated-path | /usr/libexec/evenkeel-os-codecs-lib.sh | in several programs
-repeated-path | /usr/libexec/evenkeel-os-settings | in several programs
-repeated-path | /usr/libexec/evenkeel-os-tools-admin | in several programs
-repeated-path | /usr/sbin | in several programs
-repeated-path | /usr/share/applications | in several programs
-repeated-path | /var/lib/evenkeel-os/health-record.json | in several programs
-repeated-path | /var/lib/evenkeel-os/rolled-back | in several programs
-repeated-path | /var/lib/evenkeel-os/rolled-back-why | in several programs
-repeated-path | /var/lib/evenkeel-os/settings-repaired | in several programs
-repeated-text | Adding {title} to the system. A progress window shows it. | in several programs
-repeated-text | Adding {title} to the system. This can take a few minutes. | in several programs
-repeated-text | Done. Your change starts when you restart. | in several programs
-repeated-text | Firmware is the software built into the computer's own parts | in several programs
-repeated-text | {path} already exists and belongs to something else. | in several programs
-repeated-text | {title} is updated to version {version}. | in several programs
 switched-off-warning | boot_test/boot-check | shellcheck disable=SC2329
 switched-off-warning | boot_test/boot-check-root | shellcheck disable=SC2329
 switched-off-warning | boot_test/run-rollback-tests.sh | shellcheck disable=SC2016
@@ -40,11 +8,6 @@ switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
-switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001
-switched-off-warning | build_files/evenkeel_os_health.py | noqa: BLE001
-switched-off-warning | build_files/evenkeel_os_packages/windows_file.py | noqa: BLE001
 switched-off-warning | build_files/evenkeel_os_tool_setup.py | noqa: PLC0415
 switched-off-warning | build_files/greenboot/evenkeel-os-boot-menu-repair | shellcheck disable=SC2016
-switched-off-warning | iso/src/evenkeel-os-install-engine | noqa: BLE001
-switched-off-warning | iso/src/evenkeel-os-live-welcome | noqa: BLE001
 switched-off-warning | iso/verify-image.sh | shellcheck disable=SC2016

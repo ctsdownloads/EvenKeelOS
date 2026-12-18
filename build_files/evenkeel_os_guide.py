@@ -1,6 +1,6 @@
 """Guide topics as (key, title, icon, covers, articles); a step's show is "", page:KEY, settings:PANEL or topic:KEY."""
 
-from evenkeel_os_ui import N_
+from evenkeel_os_ui import FIRMWARE, N_
 
 TITLE = N_("EvenKeelOS guide")
 INTRO = N_("How to do things on EvenKeelOS, step by step.")
@@ -292,7 +292,7 @@ TOPICS = [
              (N_("To check that this works on your computer, see Getting help."), "topic:help"),
          ]),
          (N_("Update firmware"), [
-             (N_("Firmware is the software built into the computer's own parts, like the BIOS."), ""),
+             (FIRMWARE, ""),
              (N_("Plug the computer in. Open Wheelhouse, Updates and disk, Update firmware."), "page:updates"),
              (N_("If updates are listed, click Update and type your password. Some finish while the computer "
                  "restarts."),

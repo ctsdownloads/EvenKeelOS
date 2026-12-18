@@ -264,3 +264,9 @@ def test_the_services_a_packages_script_turns_on_are_enabled_and_started(system,
     vpn.services("testvpn")
     assert [SYSTEMCTL, "enable", "testvpn.service"] in commands.ran
     assert [SYSTEMCTL, "start", "testvpn.service"] in commands.ran
+
+
+def test_install_wont_replace_a_download_source_file_that_belongs_to_something_else(system, refused):
+    (system.path / "repos" / "evenkeel-os-vpn-testvpn.repo").write_text("# someone else's\n")
+    assert refused(vpn.install, "testvpn", app(system, keys={"any": "KEY"})) == \
+        f"{system.path / 'repos' / 'evenkeel-os-vpn-testvpn.repo'} already exists and belongs to something else."

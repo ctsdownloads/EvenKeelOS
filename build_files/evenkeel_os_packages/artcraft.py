@@ -120,7 +120,7 @@ def update(ours):
         reached = reached and bool(version)
         if version and version_key(version) > version_key(r.get("version") or "0") and \
                 fetch_and_install(app, version, windows.run_steps_quietly) == "ok":
-            notify(_("{title} is updated to version {version}.").format(title=r["title"], version=version))
+            notify(_(common.UPDATED).format(title=r["title"], version=version))
     if reached:     # when GitHub couldn't be reached, the next login tries again
         CHECKED.parent.mkdir(parents=True, exist_ok=True)
         CHECKED.touch()

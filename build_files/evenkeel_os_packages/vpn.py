@@ -62,8 +62,9 @@ def install(name, intro=""):
                      "a {maker} account.").format(title=title, maker=maker),
            ok=_("Install {title}").format(title=title)) != "ok":
         return 1
-    notify(_("Adding {title} to the system. A progress window shows it.").format(title=title))
-    if not windows.run_steps(_("Adding {title} to the system. This can take a few minutes.").format(title=title),
+    slow, note = (_(text).format(title=title) for text in common.ADDING)
+    notify(note)
+    if not windows.run_steps(slow,
                              [["pkexec", HELPER, "install", name]]):
         return windows.failed(_("Adding {title} to the system").format(title=title))
     app_list.remember({"title": title, "package": v["packages"][0], "where": "system", "vpn": name})
