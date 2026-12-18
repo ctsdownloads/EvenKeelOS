@@ -6,6 +6,7 @@ from pathlib import Path
 
 import evenkeel_os_tool_notes
 import evenkeel_os_tool_tests
+import evenkeel_os_trial
 import evenkeel_os_ui
 import pytest
 from shell_stand_ins import BUILD_FILES
@@ -47,3 +48,10 @@ def test_every_name_the_check_reads_or_replaces_in_the_job_files_is_there():
             if isinstance(n, ast.Attribute) and getattr(n.value, "id", None) in modules}
     assert {("notes", "notify"), ("notes", "RESTART_QUESTION"), ("rollback_tests", "ROLLBACK_TESTS")} <= used
     assert {(module, name) for module, name in used if not hasattr(modules[module], name)} == set()
+
+
+def test_a_countdown_that_isnt_two_minutes_stops_the_build(check, monkeypatch):
+    monkeypatch.setattr(evenkeel_os_trial, "COUNTDOWN", 60)
+    with pytest.raises(SystemExit) as stopped:
+        check()
+    assert stopped.value.code == "ERROR: restart question: the countdown is 60 seconds, not 120"

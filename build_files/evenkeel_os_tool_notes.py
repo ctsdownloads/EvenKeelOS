@@ -8,6 +8,7 @@ import evenkeel_os_health as health
 import evenkeel_os_jobs as jobs
 import evenkeel_os_tool_tests as rollback_tests
 import evenkeel_os_tool_updates as updates
+import evenkeel_os_trial as trial
 import evenkeel_os_ui as ui
 from evenkeel_os_paths import ADMIN_PROGRAM
 from evenkeel_os_ui import GUI, _, ngettext, notify, say
@@ -151,7 +152,7 @@ def rolled_back_note():
     return 0
 
 
-RESTART_QUESTION = Path(health.QUESTION)    # the boot ID, then what broke
+RESTART_QUESTION = Path(trial.QUESTION)    # the boot ID, then what broke
 
 
 def bullets(names):
@@ -236,7 +237,7 @@ def ask_before_restart(text, ok, other, timed, waits_for_restart_click):
     # zenity's own exit code 1 is a window that couldn't open or lost the screen; Esc opens it again.
     os.environ.update(ZENITY_CANCEL=str(ZENITY_CANCEL_CODE), ZENITY_ESC=str(ZENITY_ESC_CODE))
     notify(_("Your computer needs an answer before it restarts."))
-    end = time.monotonic() + health.COUNTDOWN if timed else None
+    end = time.monotonic() + trial.COUNTDOWN if timed else None
     quick = 0
     waiting = False
     while True:
@@ -274,4 +275,4 @@ def ask_administrator_to_keep(end):
                             timeout=max(int(end - time.monotonic()), 60), check=False).returncode
     except subprocess.TimeoutExpired:
         return 0
-    return health.KEEP_ANSWER if rc == 0 else None
+    return trial.KEEP_ANSWER if rc == 0 else None

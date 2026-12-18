@@ -1,13 +1,8 @@
-big-file | build_files/check-health.py | lines of code | 643
-big-file | build_files/evenkeel_os_health.py | lines of code | 694
 switched-off-warning | boot_test/boot-check | shellcheck disable=SC2329
 switched-off-warning | boot_test/boot-check-root | shellcheck disable=SC2329
-switched-off-warning | boot_test/run-rollback-tests.sh | shellcheck disable=SC2016
 switched-off-warning | build_files/evenkeel-os-box-run | shellcheck disable=SC2016
 switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-network-ask | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
 switched-off-warning | build_files/evenkeel-os-tools | noqa: PLC0415
 switched-off-warning | build_files/evenkeel_os_tool_setup.py | noqa: PLC0415
-switched-off-warning | build_files/greenboot/evenkeel-os-boot-menu-repair | shellcheck disable=SC2016
-switched-off-warning | iso/verify-image.sh | shellcheck disable=SC2016

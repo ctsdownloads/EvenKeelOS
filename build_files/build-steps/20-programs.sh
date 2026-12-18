@@ -5,7 +5,7 @@
 dnf5 -y install /usr/bin/gettext /usr/bin/msgfmt
 command -v gettext >/dev/null || fail "gettext is missing: the shell tools can't show their words"
 # Shared modules (windows, network places, what works, startup room, program paths) and every Wheelhouse job file.
-install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py \
+install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py /ctx/evenkeel_os_trial.py \
   /ctx/evenkeel_os_bootspace.py /ctx/evenkeel_os_jobs.py /ctx/evenkeel_os_paths.py /ctx/evenkeel_os_tool_*.py
 python3 -I /ctx/check-modules-load.py shared || fail "the shared modules do not load"
 # Started from Wheelhouse, a tool's windows show inside it through evenkeel-os-dialog.

@@ -137,9 +137,9 @@ for kind in "${TESTS[@]}"; do
   fi
   if [ "$rc" -ne 0 ]; then
     fail "$kind: the test copy wasn't made: $out"
-    # shellcheck disable=SC2016
-    on 'for d in /sys/class/drm/card[0-9]* /sys/class/sound/card[0-9]*; do
-          echo "$d: $(readlink -f "$d/device/driver") module $(readlink "$d/device/driver/module")"; done' \
+    while read -r d; do
+      echo "$d: $(on readlink -f "$d/device/driver") module $(on readlink "$d/device/driver/module")"
+    done < <(on ls -d '/sys/class/drm/card[0-9]*' '/sys/class/sound/card[0-9]*') \
       | sed 's/^/  driver: /' | tee -a "$OUT/report.txt"
     continue
   fi

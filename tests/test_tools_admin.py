@@ -211,3 +211,20 @@ def test_a_firewall_default_that_fails_says_why(capsys, commands):
     commands.answer("/usr/bin/firewall-cmd", returncode=1, stderr="Error: INVALID_ZONE\n")
     assert stopped_with(admin.firewall_default, capsys) == (
         1, "The firewall didn't take the change: Error: INVALID_ZONE\n")
+
+
+def test_a_rollback_test_that_cant_start_now_stops_with_the_reason_and_its_code(monkeypatch, capsys):
+    monkeypatch.setattr(admin.trial, "test_refusal", lambda: (5, "An update is waiting for a restart.", []))
+    with pytest.raises(SystemExit) as stop:
+        admin.test_rollback("sound")
+    assert (stop.value.code, capsys.readouterr().out) == (5, "An update is waiting for a restart.\n")
+
+
+def test_keep_answers_the_question_this_start_is_asking(monkeypatch, tmp_path, capsys):
+    boot = admin.Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    monkeypatch.setattr(admin.trial, "QUESTION", str(tmp_path / "question"))
+    monkeypatch.setattr(admin.trial, "KEEP", str(tmp_path / "keep"))
+    (tmp_path / "question").write_text(f"{boot}\nSound\n")
+    admin.keep_update()
+    assert (tmp_path / "keep").read_text() == f"{boot}\n"
+    assert capsys.readouterr().out == "done\n"

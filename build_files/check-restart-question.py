@@ -10,6 +10,7 @@ LIB = sys.argv[1] if sys.argv[1:] else "/usr/lib/evenkeel-os"
 os.environ["WAYLAND_DISPLAY"] = "wayland-0"     # a desktop, so the window is shown (to the made-up zenity)
 sys.path.insert(0, LIB)
 import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_trial as trial  # noqa: E402
 import evenkeel_os_paths as paths  # noqa: E402
 import evenkeel_os_tool_notes as notes  # noqa: E402
 import evenkeel_os_tool_tests as rollback_tests  # noqa: E402
@@ -22,8 +23,8 @@ def die(msg):
     sys.exit(f"ERROR: restart question: {msg}")
 
 
-if health.COUNTDOWN != EXPECTED_COUNTDOWN:
-    die(f"the countdown is {health.COUNTDOWN} seconds, not {EXPECTED_COUNTDOWN}")
+if trial.COUNTDOWN != EXPECTED_COUNTDOWN:
+    die(f"the countdown is {trial.COUNTDOWN} seconds, not {EXPECTED_COUNTDOWN}")
 real_run = subprocess.run
 notes.RESTART_QUESTION = Path(tempfile.mkdtemp(), "restart-question")
 
@@ -117,7 +118,7 @@ for kind, other in (("update", "Keep this update"), ("boot-options", "Keep these
         die(f"{kind}: no answer in time gave exit {rc}, not a restart")
     passwords = [126, 0]
     rc, f = ask(kind, "last", [4, 4], passwords=passwords)
-    if rc != health.KEEP_ANSWER or f.asked != len(passwords) \
+    if rc != trial.KEEP_ANSWER or f.asked != len(passwords) \
             or not 0 < int(f.windows[1]["timeout"]) <= int(f.windows[0]["timeout"]):
         die(f"{kind}: Keep, password refused, Keep, password given gave exit {rc} ({f.asked} password asks)")
     rc, f = ask(kind, "first", [4, 0], passwords=[127])

@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
-import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_trial as trial  # noqa: E402
 from evenkeel_os_ui import fail, require_root  # noqa: E402
 
 SETTINGS = "/usr/libexec/evenkeel-os-settings"
@@ -26,7 +26,7 @@ ARM = ["/usr/libexec/evenkeel-os-boot-writable", "/usr/bin/grub2-editenv", "/boo
 
 def check_ready():
     """Refuse when greenboot can't catch the test, or while a test copy or an update is waiting."""
-    code, why, ds = health.test_refusal()
+    code, why, ds = trial.test_refusal()
     if code:
         fail(why, code)
     if len(ds) <= 1:
