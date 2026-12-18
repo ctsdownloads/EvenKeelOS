@@ -113,7 +113,7 @@ extension() {     # $1: uuid, $2: its schema file
   rm -r "$dir/schemas"
 }
 extension logomenu@aryan_k org.gnome.shell.extensions.logo-menu.gschema.xml
-# A Wheelhouse entry under Extensions; Logo Menu has no setting for extra entries. Fails if its menu code changes.
+# Wheelhouse in place of Extensions; Logo Menu has no setting for its entries. Fails if its menu code changes.
 python3 -I /ctx/patch-extensions.py logo-menu /usr/share/gnome-shell/extensions/logomenu@aryan_k/extension.js
 grep -qF "new MenuItem('Wheelhouse'," /usr/share/gnome-shell/extensions/logomenu@aryan_k/extension.js \
   || fail 'the Logo Menu has no Wheelhouse entry'
@@ -153,14 +153,21 @@ install -Dm644 /ctx/evenkeel-os-app-folders.dconf /etc/dconf/db/distro.d/50-even
 dconf update
 HOME=/tmp dconf read /org/gnome/desktop/app-folders/folders/Utilities/apps | grep -q "'evenkeel-os-tools.desktop'" \
   || fail "Wheelhouse is not in the Utilities folder"
+for folder in Utilities System; do
+  apps=$(HOME=/tmp dconf read "/org/gnome/desktop/app-folders/folders/$folder/apps" | tr -d "[],'")
+  [ -n "$apps" ] || fail "the $folder folder has no apps"
+  for a in $apps; do
+    [ -f "/usr/share/applications/$a" ] || fail "the $folder folder names $a, which the image doesn't have"
+  done
+done
 for a in evenkeel-os-update evenkeel-os-install-package evenkeel-os-remove-apps evenkeel-os-repair-boxes \
          evenkeel-os-login-apps evenkeel-os-codecs; do
   grep -qx 'NoDisplay=true' "/usr/share/applications/$a.desktop" \
     || fail "$a still shows in Show Apps; it belongs inside Wheelhouse"
 done
-# Tools for experts stay installed, opened by their command in a terminal, but out of Show Apps and its search.
+# Expert tools (and Extensions, where one switch can turn off the start menu) stay installed but out of Show Apps.
 sed -i -e '/^NoDisplay=/d' -e '/^\[Desktop Entry\]/a NoDisplay=true' \
-  /usr/share/applications/{firewall-config,htop,nvtop,input-remapper-gtk,org.gnome.tweaks}.desktop
+  /usr/share/applications/{firewall-config,htop,nvtop,input-remapper-gtk,org.gnome.tweaks,org.gnome.Extensions}.desktop
 install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_dialogs.py /ctx/evenkeel_os_panel*.py /ctx/evenkeel_os_window_*.py \
   /ctx/evenkeel_os_home.py /ctx/evenkeel_os_tiles.py /ctx/evenkeel_os_answers.py /ctx/evenkeel_os_gtk.py /ctx/evenkeel_os_*_page.py
 # The EvenKeelOS guide in Wheelhouse, Help; New to EvenKeelOS? at login after the setup checklist until ticked.

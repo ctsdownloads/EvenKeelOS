@@ -13,7 +13,7 @@ Coming from Windows: where things are, and what's different.
 3. File Explorer: Files.
 4. Task Manager: Resources. Find it in the start menu.
 5. Word, Excel and PowerPoint: ONLYOFFICE. It opens and saves Office files.
-6. Notepad: Text Editor. Photos: Image Viewer. Videos: Celluloid. Music: Lollypop. PDFs: Papers.
+6. Notepad: Text Editor. Photos: Image Viewer. Videos: Video Player. Music: Music. Paint: Pinta. PDFs: Document Viewer.
 
 ### What's different
 

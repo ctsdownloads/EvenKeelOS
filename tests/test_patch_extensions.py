@@ -9,7 +9,7 @@ PROGRAM = BUILD_FILES / "patch-extensions.py"
 spec = importlib.util.spec_from_file_location("patch_extensions", PROGRAM)
 patch = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(patch)
-LOGO_MENU = f"before\n{patch.LOGO_MENU_AFTER}after\n"
+LOGO_MENU = f"before\n{patch.LOGO_MENU_EXTENSIONS}after\n"
 ARCMENU = f"a {patch.ARCMENU_AVATAR[0]}\nb {patch.ARCMENU_AVATAR[0]}\n{patch.ARCMENU_BACK[0]}\n"
 
 
@@ -20,9 +20,8 @@ def patched(tmp_path, kind, text):
     return patch.main(["patch-extensions.py", kind, str(js)]), js.read_text(encoding="utf-8")
 
 
-def test_logo_menu_gets_wheelhouse_right_under_extensions(tmp_path):
-    assert patched(tmp_path, "logo-menu", LOGO_MENU) == (
-        0, f"before\n{patch.LOGO_MENU_AFTER}{patch.LOGO_MENU_ENTRY}after\n")
+def test_logo_menu_gets_wheelhouse_in_place_of_extensions(tmp_path):
+    assert patched(tmp_path, "logo-menu", LOGO_MENU) == (0, f"before\n{patch.LOGO_MENU_ENTRY}after\n")
 
 
 @pytest.mark.parametrize("text", ["no Extensions entry\n", LOGO_MENU * 2, LOGO_MENU + patch.LOGO_MENU_ENTRY])
