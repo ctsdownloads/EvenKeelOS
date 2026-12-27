@@ -173,6 +173,19 @@ Updates are automatic: `uupd` runs daily at 4 am (or at the next start) for the
 system, Flatpaks, app boxes and Homebrew. A new system is used from the next
 restart.
 
+Automatic updates make no pop-ups, including uupd's own warnings (an update
+failed, no update in over a month, Homebrew apps that need a manual step). When
+one can't finish (offline, low battery or power saver, a busy computer, a server
+that times out), it keeps trying by itself, and again at the next daily run. A
+note says so only when they have failed on 3 different days over at least 3 days,
+today included, and no retry has worked within 15 minutes (an hour if one is
+still running). It shows at most once a day, with a button that opens Updates
+and disk. Any update that works, automatic or System Update, starts the count
+again, and so does the pause after an undo. An automatic update that was skipped,
+on a metered connection (such as a phone hotspot) or because another update was
+running, changes nothing in the count. System Update in Wheelhouse still reports
+its own result.
+
 **System Update** in Wheelhouse, Updates and disk updates now, with no password for the person at
 the computer (from anywhere else, it asks). It shows the download and install
 steps, lists what's new, and warns first on a low battery.

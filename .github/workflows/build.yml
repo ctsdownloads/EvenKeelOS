@@ -203,7 +203,7 @@ jobs:
           path: ${{ runner.temp }}/boot-test-results/
           if-no-files-found: ignore
 
-      # The full codecs on, then System Update twice; nothing is published unless both updates work.
+      # An automatic update, then System Update twice with the full codecs on; nothing is published unless all work.
       - name: Update test
         id: update-test
         timeout-minutes: 120

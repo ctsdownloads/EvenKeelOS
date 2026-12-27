@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for failing automatic updates, only while a failure is noted
+ConditionPathExists=/var/lib/evenkeel-os/updates-failed
+
+[Timer]
+OnCalendar=*:0/20
+
+[Install]
+WantedBy=timers.target

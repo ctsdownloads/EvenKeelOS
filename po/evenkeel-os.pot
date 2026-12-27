@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: EvenKeelOS\n"
 "Report-Msgid-Bugs-To: https://github.com/ctsdownloads/EvenKeelOS/issues\n"
-"POT-Creation-Date: 2026-12-18 22:14+0000\n"
+"POT-Creation-Date: 2026-12-27 05:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -711,6 +711,14 @@ msgid ""
 "Automatic updates could not be paused, so the next one may bring the update "
 "back. If it does, turn off Automatic updates in Wheelhouse and tell your "
 "helper."
+msgstr ""
+
+msgid ""
+"Automatic updates haven't worked for 3 days.\n"
+"\n"
+"Your computer keeps trying by itself. This happens when it's offline, on low "
+"battery or power saver, very busy, or a download keeps failing. Open Updates "
+"to try again now."
 msgstr ""
 
 msgid "Automatic updates on"
@@ -2099,6 +2107,12 @@ msgid "If Brave or Chrome is open, close it and open it again."
 msgstr ""
 
 msgid ""
+"If an update can't finish, for example when the internet drops, it tries "
+"again by itself without a message. Only if updates keep failing on 3 "
+"different days does a note say so."
+msgstr ""
+
+msgid ""
 "If it happens again, tell your helper. Save problem details in Wheelhouse "
 "makes a file to send them."
 msgstr ""
@@ -3268,6 +3282,9 @@ msgid "Open Settings, Sound."
 msgstr ""
 
 msgid "Open Settings, System, Users."
+msgstr ""
+
+msgid "Open Updates"
 msgstr ""
 
 msgid "Open Wheelhouse"
@@ -8980,4 +8997,8 @@ msgstr ""
 
 #. Translators: a change in an update, listed under What is new
 msgid "New music, video and drawing apps that match the desktop"
+msgstr ""
+
+#. Translators: a change in an update, listed under What is new
+msgid "Automatic updates retry quietly instead of showing errors"
 msgstr ""

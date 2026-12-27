@@ -21,7 +21,7 @@ xml+="</gresource></gresources>"
 printf '%s\n' "$xml" >"$d/theme.gresource.xml"
 glib-compile-resources --sourcedir="$d" --target="$G" "$d/theme.gresource.xml"
 for v in dark light; do
-  gresource extract "$G" "/org/gnome/shell/theme/gnome-shell-$v.css" | grep -qF "$rule" \
+  grep -qF "$rule" < <(gresource extract "$G" "/org/gnome/shell/theme/gnome-shell-$v.css") \
     || { echo "ERROR: the lock screen rule is not in GNOME Shell's gnome-shell-$v.css"; exit 1; }
 done
 [ "$(gresource list "$G" | wc -l)" -ge "$(grep -o '<file>' "$d/theme.gresource.xml" | wc -l)" ] \

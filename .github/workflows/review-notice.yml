@@ -61,8 +61,8 @@ jobs:
             fi
             # One comment per commit and result, counting only this workflow's own comments.
             marker="<!-- review notice $(jq -r .headRefOid <<<"$pr") $result -->"
-            if gh pr view "$number" --json comments \
-                 -q '.comments[] | select(.author.login | startswith("github-actions")) | .body' | grep -qF "$marker"; then
+            if grep -qF "$marker" < <(gh pr view "$number" --json comments \
+                 -q '.comments[] | select(.author.login | startswith("github-actions")) | .body'); then
               continue
             fi
             gh pr comment "$number" --body "$text"$'\n\n'"$marker"

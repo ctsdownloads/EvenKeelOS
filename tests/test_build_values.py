@@ -20,7 +20,8 @@ def values(monkeypatch):
 
 
 @pytest.mark.parametrize(("name", "said"), [("artcraft-fingerprint", [artcraft.FINGERPRINT]),
-                                            ("test-services", list(health.TEST_SERVICES))])
+                                            ("test-services", list(health.TEST_SERVICES)),
+                                            ("update-worked", ["Updates Completed Successfully"])])
 def test_each_value_comes_from_the_module_one_a_line(values, capsys, name, said):
     assert values.main(["build-values.py", name]) == 0
     assert capsys.readouterr().out.splitlines() == said
@@ -34,7 +35,8 @@ def test_the_fingerprint_readers_value_is_how_many_the_trial_check_knows(values,
 
 @pytest.mark.parametrize("arguments", [["build-values.py"], ["build-values.py", "everything"]])
 def test_anything_else_gives_the_usage(values, arguments):
-    assert values.main(arguments) == "usage: build-values.py artcraft-fingerprint | test-services | fingerprint-readers"
+    assert values.main(arguments) == ("usage: build-values.py artcraft-fingerprint | test-services | "
+                                      "fingerprint-readers | update-worked")
 
 
 def test_it_runs_as_a_program(monkeypatch, capsys):

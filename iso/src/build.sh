@@ -176,8 +176,8 @@ EOF
 [ "$(HOME=/tmp gsettings get org.gnome.shell.extensions.logo-menu menu-button-system-monitor)" = "'resources'" ] \
   || fail "the live USB's Logo Menu system monitor is not Resources"
 # bootc steps: copy, write settings, then finish.
-bootc install to-filesystem --help | grep -q -- '--skip-finalize' || fail "bootc has no install to-filesystem --skip-finalize"
-bootc install to-filesystem --help | grep -q -- '--bootloader' || fail "bootc has no install to-filesystem --bootloader"
+grep -q -- '--skip-finalize' < <(bootc install to-filesystem --help) || fail "bootc has no install to-filesystem --skip-finalize"
+grep -q -- '--bootloader' < <(bootc install to-filesystem --help) || fail "bootc has no install to-filesystem --bootloader"
 bootc install finalize --help >/dev/null 2>&1 || fail "bootc has no install finalize"
 # Every language offered must work on the installed system.
 rpm -q glibc-all-langpacks >/dev/null || fail "glibc-all-langpacks is missing: the languages offered would not work"

@@ -1,0 +1,113 @@
+#!/usr/bin/python3 -I
+"""Automatic updates that keep failing: count notes each failed day (uupd.service runs it), tell speaks up (a timer)."""
+import os
+import sys
+import time
+
+sys.path.insert(0, "/usr/lib/evenkeel-os")
+import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_trial as trial  # noqa: E402
+from evenkeel_os_paths import TOOLS_PROGRAM  # noqa: E402
+
+FAILED = "/var/lib/evenkeel-os/updates-failed"      # the first failure of each day since an update last worked
+TOLD = "/var/lib/evenkeel-os/updates-stuck-told"
+TIMER = "evenkeel-os-updates-stuck.timer"
+UPDATE_SERVICES = ("uupd.service", "uupd-manual.service")       # the automatic update and System Update
+WORKED = "Updates Completed Successfully"           # uupd's own words; a skipped or failed run never says them
+DAY = 86400
+FAILED_DAYS = 3
+SETTLE = 900                    # seconds a retry has to work before the person is told
+SETTLE_RUNNING = 3600           # longer while an update runs or waits to retry
+NO_ANSWER = 127                 # health.command_output's code for a command that hangs or is missing
+FAILED_RUN = ("exit-code", "signal", "core-dump", "timeout", "watchdog", "oom-kill", "resources", "protocol")
+
+
+def day(when):
+    return time.strftime("%Y-%m-%d", time.localtime(when))
+
+
+def failed_tries():
+    """When each failed day's first failure was; a time later than now (the clock was wrong) is left out."""
+    now = time.time()
+    return sorted(int(w) for w in health.text(health.host_path(FAILED)).split() if w.isdigit() and int(w) <= now)
+
+
+def forget():
+    for path in (FAILED, TOLD):
+        health.host_path(path).unlink(missing_ok=True)
+
+
+def worked_since(when):
+    """Whether an automatic update or a System Update worked since then, by uupd's words in the log; None: no answer."""
+    rc, log = health.command_output(["journalctl", "--quiet", "--no-pager", "--output=cat", f"--since=@{when}",
+                                      f"--grep={WORKED}", *(f"--unit={u}" for u in UPDATE_SERVICES)])
+    return None if rc == NO_ANSWER else WORKED in log
+
+
+def update_running():
+    _rc, states = health.command_output(["systemctl", "show", "--property=ActiveState", "--value", *UPDATE_SERVICES])
+    return "activating" in states.split()
+
+
+def count():
+    """After each automatic update: note the first failure of the day, and start the timer that tells the person."""
+    result = os.environ.get("SERVICE_RESULT")
+    if result == "exec-condition":             # skipped during the pause after an undo: start counting afresh
+        forget()
+    if result not in FAILED_RUN:
+        return 0
+    tries = failed_tries()
+    if tries and worked_since(tries[0]):
+        forget()
+        tries = []
+    now = int(time.time())
+    if day(now) not in map(day, tries):
+        health.write(FAILED, "".join(f"{t}\n" for t in [*tries, now]))
+    health.command_output(["systemctl", "start", "--no-block", TIMER])
+    return 0
+
+
+def time_to_tell(tries):
+    """Whether updates failed on 3 days over at least 3, today too, any retry had its chance, and none told today."""
+    now = time.time()
+    if len(tries) < FAILED_DAYS or now - tries[0] < FAILED_DAYS * DAY or day(tries[-1]) != day(now):
+        return False
+    if now - tries[-1] < (SETTLE_RUNNING if update_running() else SETTLE):
+        return False
+    told = health.host_path(TOLD)
+    return not (told.exists() and 0 <= now - told.stat().st_mtime < DAY)
+
+
+def tell():
+    """Every 20 minutes while a failure is noted: stop once an update works, or tell the person at the computer."""
+    tries = failed_tries()
+    worked = worked_since(tries[0]) if tries else True
+    if worked is None:              # the log didn't answer: look again in 20 minutes
+        return 0
+    if worked:
+        forget()
+        health.command_output(["systemctl", "stop", "--no-block", TIMER])
+        return 0
+    if not time_to_tell(tries) or (who := trial.desktop_user()) is None:
+        return 0
+    name, _uid, display = who
+    # One fixed name, so a note still open isn't joined by another.
+    rc, _out = health.command_output(["systemd-run", f"--machine={name}@.host", "--user", "--no-block", "--quiet",
+                                      "--collect", "--unit=evenkeel-os-updates-stuck-note",
+                                      f"--setenv=WAYLAND_DISPLAY={display}", TOOLS_PROGRAM, "updates-stuck"])
+    if rc == 0:
+        health.write(TOLD, "")
+        print(f"Automatic updates have failed for {FAILED_DAYS} days; told {name}.")
+    return 0
+
+
+def main(argv):
+    jobs = {"count": count, "tell": tell}
+    if len(argv) == 1 and argv[0] in jobs:
+        return jobs[argv[0]]()
+    print("Usage: evenkeel-os-updates-stuck count | tell")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

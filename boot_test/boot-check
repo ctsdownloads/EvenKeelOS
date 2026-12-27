@@ -37,8 +37,8 @@ done
 
 # Running Wheelhouse owns its app name on the session bus, whichever copy of it opened the window.
 tools_up() {
-  gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
-    --method org.freedesktop.DBus.NameHasOwner io.github.ctsdownloads.evenkeel-os.Tools 2>/dev/null | grep -q true
+  grep -q true < <(gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+    --method org.freedesktop.DBus.NameHasOwner io.github.ctsdownloads.evenkeel-os.Tools 2>/dev/null)
 }
 setsid evenkeel-os-tools >/tmp/wheelhouse.log 2>&1 &
 if wait_for 30 tools_up && ! grep -q Traceback /tmp/wheelhouse.log; then pass "Wheelhouse opened"

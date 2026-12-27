@@ -106,7 +106,7 @@ if ! restart_by settings-test; then
   fail "settings: $why"
 else
   end=$((SECONDS + TEST_TIME))
-  result=timeout
+  result="timeout"
   while [ "$SECONDS" -lt "$end" ]; do
     keep_on
     read -r kind at _ < <(on 'systemctl -q is-active greenboot-healthcheck &&
@@ -145,7 +145,7 @@ for kind in "${TESTS[@]}"; do
   fi
   restart_after_wait || { fail "$kind: $why"; continue; }
   end=$((SECONDS + TEST_TIME))
-  result=timeout
+  result="timeout"
   login=$SECONDS
   windows=0
   last_pid=""

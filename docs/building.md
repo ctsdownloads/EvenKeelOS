@@ -12,7 +12,7 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 |------|---------|
 | `Containerfile`, `build_files/build.sh` | Start from Fedora Remix GNOME 45; `build.sh` holds the shared helpers (`fail`, locked versions, user units, a temporary gpg folder, `schemas`) and runs the steps below in order |
 | `build_files/build-steps/10-packages.sh`, `20-programs.sh`, `30-startup.sh`, `40-desktop.sh` | The image, step by step: Fedora's packages, Ghostty, uupd, Homebrew and Bazaar; EvenKeelOS's own programs (Wheelhouse and its tools, network places, sharing, Windows Program) and its name and logo; starting safely (greenboot's automatic rollback, the settings repair, the rollback tests, the boot image); the desktop (fingerprint login, Flathub apps, codecs, wallpapers, icons, menus and layouts, the login screen, Firefox), then the translations, the update signature, one shim and the final checks |
-| `build_files/check-modules-load.py`, `check-xml.py`, `build-values.py`, `patch-extensions.py` | Used by the build steps: the shared modules, Install Package File's parts and every Wheelhouse job load in the image; our polkit policies are well-formed XML; the values the build reads from our modules (the ArtCraft key fingerprint, the services the rollback test may break, how many fingerprint readers the trial check knows); and the Logo Menu Wheelhouse entry and ArcMenu's text-size fix, each stopping the build if the extension's code changed |
+| `build_files/check-modules-load.py`, `check-xml.py`, `build-values.py`, `patch-extensions.py` | Used by the build steps: the shared modules, Install Package File's parts and every Wheelhouse job load in the image; our polkit policies are well-formed XML; the values the build reads from our modules (the ArtCraft key fingerprint, the services the rollback test may break, how many fingerprint readers the trial check knows, what uupd says when an update worked); and the Logo Menu Wheelhouse entry and ArcMenu's text-size fix, each stopping the build if the extension's code changed |
 | `build_files/bluefin-packages.txt` | Fedora packages carried over from Bluefin |
 | `build_files/default-apps.txt`, `flathub-apps.txt`, `flathub-app-changes.txt`, `evenkeel-os-flathub-apps`, `evenkeel-os-flatpak-apps.service`, `evenkeel-os-flathub.service`, `flathub.flatpakrepo` | Default apps, and the Flathub ones installed at the first start with internet. A later change to the Flathub list also goes in `flathub-app-changes.txt` (`+app` adds, `-app` removes): at each start, computers installed earlier make each change they haven't made yet, once, so they match a new install; a new install counts every change as made. Never edit a merged line |
 | `build_files/bazaar-content.yaml`, `build_files/branding/bazaar-banner-light.png`, `bazaar-banner-dark.png` (drawn from the `.svg` files next to them) | Bazaar's Curated tab: the EvenKeelOS banner and the picked apps, with section names in every language. `tests/test_bazaar_content.py` checks every language, the app IDs and the banner |
@@ -21,7 +21,7 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 | `build_files/make-pot.sh`, `po/`, `build_files/check-translatable.py`, `build_files/check-translations.sh`, `build_files/check-pr-title.sh` | [Translations](#translations): the list of words to translate, every language's file, and the checks that no screen text skips it, every language is complete and a PR's title is in "What is new" |
 | `build_files/check-rules.py`, `.github/workflows/rules.yml` | The code rules, checked on every change: comments and docstrings one line (shell, Python, YAML, polkit rules, config and list files), no Python `except` that does nothing and no `contextlib.suppress`. A program's help text, printed from its docstring, may be longer. Shell `2>/dev/null` isn't checked: it's often a fair yes/no test |
 | `boot_test/run-boot-test.sh`, `boot_test/boot-check`, `boot_test/boot-check-root`, `boot_test/check-lib.sh`, `boot_test/Containerfile` | The [boot test](#boot-test): starts each new build in a virtual machine before it's published |
-| `boot_test/run-update-test.sh`, `boot_test/update-step` | The [update test](#update-test): the full codecs on, then System Update twice, before each build is published |
+| `boot_test/run-update-test.sh`, `boot_test/update-step` | The [update test](#update-test): an automatic update, then System Update twice with the full codecs on, before each build is published |
 | `boot_test/run-rollback-tests.sh`, `boot_test/rollback-step` | The [rollback tests](#rollback-tests), when asked for |
 | `build_files/evenkeel_os_health.py` (what works), `evenkeel_os_trial.py` (a new version on trial, asking first, and the program), `greenboot/evenkeel-os-health`, `greenboot/40-evenkeel-os-still-works.sh`, `greenboot/93-evenkeel-os-health-record.sh`, `greenboot/evenkeel-os-health-record.service` | The trial check: after each good start (4 minutes in) a list of what works is saved to `/var/lib/evenkeel-os/health-record.json`; while a new version is on trial, after a login, anything on that list that's broken now fails the start (it waits 2 minutes for slow devices first). Hardware counts only if it's still there (unplugged, switched off in the BIOS or by a privacy switch doesn't count); only USB devices in fixed ports are listed; things switched off by their owner aren't asked for; a start that only changed boot options checks programs only; a mistake in the check itself never fails a start. What broke goes to `/var/lib/evenkeel-os/health-lost`, and to `rolled-back-why` with the next rollback's note. `sudo /usr/libexec/evenkeel-os-health compare --no-wait` runs the comparison by hand |
 | `build_files/check-health.py`, `check_health_computer.py` | Build check: the trial check against a made-up computer (`check_health_computer.py`), with each of 58 changes counted as broken, or not, as it should be, and the driver each rollback test copy blocks; and who it asks before a restart, with what, and which answers keep the version |
@@ -52,6 +52,7 @@ Fedora Remix GNOME 45 (Fedora Silverblue without Fedora's branding), and publish
 | `build_files/evenkeel_os_window_tools.py`, `evenkeel_os_window_cards.py`, `evenkeel_os_window_top.py`, `evenkeel_os_window_state.py` | **Wheelhouse's window parts**: the tabs and the tools list (names, words search finds, what each runs), each tab built from its tools' cards and rows, the top bar with the tabs and search, and reading the state off screen. `evenkeel_os_panel.py` keeps the window itself: moving between pages, running one tool at a time, and the admin helper. The build installs every `evenkeel_os_window_*.py` |
 | `build_files/evenkeel_os_dialogs.py`, `evenkeel-os-dialog`, `check-dialogs.py` | A tool's questions, lists, password box and progress inside the Wheelhouse window: the window's side, the program tools started from it use in place of zenity (same options and answers), and the build check that no tool runs zenity itself and that the answers match |
 | `build_files/evenkeel-os-updates-pause-check`, `50-evenkeel-os-pause.conf` | Skips automatic updates during the pause after an undo |
+| `build_files/51-evenkeel-os-quiet.conf`, `evenkeel-os-updates-stuck`, `evenkeel-os-updates-stuck.service`, `evenkeel-os-updates-stuck.timer` | Keeps automatic updates from making pop-ups (uupd sends them all through `machinectl`, which this run can't reach; the build checks uupd still does) and notes the first failure of each day. While one is noted, the timer looks every 20 minutes: once uupd's log says an automatic update or a System Update worked, the count is dropped (a run uupd skipped never says so); after failures on 3 different days over at least 3 days, today's at least 15 minutes old (an hour while an update runs or waits to retry), it tells the person on the screen, at most once a day. The pause after an undo starts the count again. The boot test makes an automatic update fail, checks the failure is noted and opens the note; the update test installs a release through this service |
 | `build_files/greenboot/`, `evenkeel-os-rolled-back.desktop` | Automatic rollback: greenboot's start-up checks (login screen, networking, a working desktop after a login), the retry counter (2 bad starts) started as soon as an update is installed, a one-time repair of boot menus where greenboot's file ran into the next one (it and the retry-counter step unlock `/boot` only in their own private mount namespace, so an update writing to `/boot` isn't affected), the rollback tests (each breaks one real thing, only with its kernel argument; `check-rollback-tests.py` checks each listed test reaches its piece), the note and update pause after a rollback, and the settings repair (`build_files/greenboot/evenkeel-os-settings` saves, checks and repairs and does the test's delete step; `build_files/greenboot/evenkeel-os-settings-test` is the test, with its own polkit action in the Wheelhouse policy and the admin password every time; the greenboot steps `05-evenkeel-os-settings.sh` (start-up check), `50-evenkeel-os-settings-repair.sh` (after a failed start) and `95-evenkeel-os-settings-save.sh` (after a good start, last); `build_files/check-settings-repair.py` runs the check and repair on a made-up `/etc`, including systemd's generic copies; `build_files/50-evenkeel-os-firstboot.conf` makes the first-start setup ask no questions, so a start without `machine-id` isn't held up before the checks) |
 | `build_files/evenkeel-os-ca-trust.service` | Rebuilds the trusted certificate list from Fedora's current list and the certificates added here at every start (`update-ca-trust extract`), so certificates Fedora replaces or drops are replaced or dropped here too |
 | `build_files/evenkeel-os-codecs`, `-setup`, `-admin`, `-lib.sh`, `rpmfusion-*.repo`, `evenkeel-os-requested` | **Install Media Codecs** and its helpers (`evenkeel-os-requested` reads which codec packages the newest system version asks for) |
@@ -181,21 +182,23 @@ stand-in for their newer `image-builder`. When they retire it, the boot test mov
 
 ### Update test
 
-After the boot test, on every build, the same virtual machine tests System Update on a computer with the full codecs,
-as most computers in use have (`boot_test/run-update-test.sh`; its root steps are `boot_test/update-step`, which the
-test user may run with `sudo` in the test copy only). It runs on a layer over the boot test's disk, so the rollback
-tests still start from a clean disk. One line each:
+After the boot test, on every build, the same virtual machine tests an automatic update, then System Update on a
+computer with the full codecs, as most computers in use have (`boot_test/run-update-test.sh`; its root steps are
+`boot_test/update-step`, which the test user may run with `sudo` in the test copy only). It runs on a layer over the
+boot test's disk, so the rollback tests still start from a clean disk. One line each:
 
-- the daily automatic update is turned off for the test, so it can't run at the same time as System Update, and
-  System Update is set to its system part only: Flathub and Homebrew aren't part of this test, so one of them being
-  down can't stop a build;
+- the daily timer is turned off for the test, so no other update runs at the same time, and updates are set to their
+  system part only, with no battery or network check first: Flathub and Homebrew aren't part of this test, so one of
+  them being down can't stop a build;
 - updates are pointed at a copy of this image kept on the virtual machine (the test's own release), so a newer
   release can be made there with no registry;
+- the automatic update's own service (`uupd.service`, kept from making pop-ups) installs a newer release (this image
+  plus one file) before anything is added to the system, and the release starts;
 - the full codecs are turned on the way the setup window does (`evenkeel-os-codecs-setup full`), and after a
   restart ffmpeg from RPM Fusion is in use instead of ffmpeg-free, and a short H.264 video is made and played back;
-- update 1: a newer release (this image plus one file) is made, System Update's own service (`uupd-manual.service`)
-  finishes without an error and stages it, and after a restart the newer release is running, the full codecs still
-  work and the boot test's desktop checks pass;
+- update 1: a newer release is made, System Update's own service (`uupd-manual.service`) finishes without an error
+  and stages it, and after a restart the newer release is running, the full codecs still work and the boot test's
+  desktop checks pass;
 - update 2, with no newer release: System Update finishes without an error, so does `rpm-ostree upgrade` (what uupd
   runs on a computer with added packages), nothing is staged, and the full codecs still work;
 - rpm-ostree's list of the image's own packages has ffmpeg-free and libavdevice-free, the two the update failure
@@ -203,8 +206,8 @@ tests still start from a clean disk. One line each:
 
 Any FAIL stops the build: nothing is published, and everyone keeps the last good version. It needs RPM Fusion to be
 reachable; if it isn't, the test fails instead of skipping. Results are under **Artifacts** as **update-test**:
-`report.txt`, a screenshot after each restart, and each step's own output (uupd's log of each System Update in
-`uupd-update-1.txt` and `uupd-update-2.txt`).
+`report.txt`, a screenshot after each restart, and each step's own output (uupd's log of each update in
+`uupd-automatic.txt`, `uupd-update-1.txt` and `uupd-update-2.txt`).
 
 ### Rollback tests
 

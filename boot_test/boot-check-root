@@ -48,9 +48,37 @@ rm -f "$doctored"
 # Real breaks as the rollback tests make them: uupd swapped by a bind mount from systemd, firewall and printing off.
 systemd-run -q -p PrivateMounts=yes --unit=evenkeel-os-boot-test-ns /usr/bin/sleep 900
 ns=$(systemctl show -p MainPID --value evenkeel-os-boot-test-ns.service)
+timer=$(systemctl is-active uupd.timer)         # off in the update test, which must stay so
+systemctl stop uupd.timer uupd.service
 systemd-run --wait -q /usr/bin/mount --bind /usr/bin/false /usr/bin/uupd
 broken "a broken update program" "The update program"
+# With the update program broken, a real automatic update fails: it must be noted, and the timer that tells must start.
+systemctl start uupd.service 2>/dev/null
+failed_updates=/var/lib/evenkeel-os/updates-failed
+if [ -s "$failed_updates" ] && wait_for 10 systemctl -q is-active evenkeel-os-updates-stuck.timer; then
+  pass "a failed automatic update is noted"
+else
+  fail "a failed automatic update isn't noted"
+  journalctl -b -u uupd.service -o cat --no-pager | tail -20 | indent
+fi
+systemctl stop uupd.service evenkeel-os-updates-stuck.timer
+# After failures on 3 days the note opens on the desktop; its rules need no update worked, and today's failure.
+now=$(date +%s)
+note=(systemctl "--machine=$SUDO_USER@.host" --user)
+if [ "$(date -d "@$((now - 1200))" +%F)" != "$(date -d "@$now" +%F)" ] \
+  || journalctl -q --grep "Updates Completed Successfully" -u uupd.service -u uupd-manual.service >/dev/null; then
+  echo "SKIP: the note after 3 days of failed updates (just past midnight, or an update worked in this test)"
+else
+  printf '%s\n' $((now - 4 * 86400)) $((now - 3 * 86400)) $((now - 2 * 86400)) $((now - 1200)) > "$failed_updates"
+  out=$(/usr/libexec/evenkeel-os-updates-stuck tell 2>&1)
+  sleep 5
+  if "${note[@]}" -q is-active evenkeel-os-updates-stuck-note.service; then pass "the note after 3 days of failed updates opens"
+  else fail "the note after 3 days of failed updates didn't open: $out"; fi
+  "${note[@]}" stop evenkeel-os-updates-stuck-note.service
+fi
+rm -f "$failed_updates" /var/lib/evenkeel-os/updates-stuck-told
 umount /usr/bin/uupd
+[ "$timer" != active ] || systemctl start uupd.timer
 systemctl stop firewalld.service
 broken "the firewall off" "The firewall"
 systemctl start firewalld.service

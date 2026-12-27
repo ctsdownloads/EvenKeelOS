@@ -80,6 +80,19 @@ install -Dm755 /ctx/evenkeel-os-tools-safe /usr/libexec/evenkeel-os-tools-safe
 install -Dm755 /ctx/evenkeel-os-updates-pause-check /usr/libexec/evenkeel-os-updates-pause-check
 install -Dm644 /ctx/50-evenkeel-os-pause.conf /usr/lib/systemd/system/uupd.service.d/50-evenkeel-os-pause.conf
 grep -qx 'ExecCondition=/usr/libexec/evenkeel-os-updates-pause-check' /usr/lib/systemd/system/uupd.service.d/50-evenkeel-os-pause.conf || fail "automatic updates do not check for a pause"
+# uupd sends every pop-up through machinectl, which its automatic run can't reach: no pop-ups.
+install -Dm644 /ctx/51-evenkeel-os-quiet.conf /usr/lib/systemd/system/uupd.service.d/51-evenkeel-os-quiet.conf
+grep -qx 'InaccessiblePaths=-/usr/bin/machinectl' /usr/lib/systemd/system/uupd.service.d/51-evenkeel-os-quiet.conf \
+  || fail "automatic updates can still make pop-ups"
+if [ "$(grep -aoc notify-send /usr/bin/uupd)" != 1 ] || [ "$(grep -aoc /usr/bin/machinectl /usr/bin/uupd)" != 1 ] \
+  || grep -aqE 'org\.freedesktop\.Notifications|systemd-run' /usr/bin/uupd; then
+  fail "uupd's program changed how it names notify-send or machinectl; check that every pop-up still goes through machinectl"
+fi
+# A note after 3 days of failures: a timer looks while one is noted, and uupd's own words tell when an update worked.
+install -Dm755 /ctx/evenkeel-os-updates-stuck /usr/libexec/evenkeel-os-updates-stuck
+install -Dm644 -t /usr/lib/systemd/system /ctx/evenkeel-os-updates-stuck.service /ctx/evenkeel-os-updates-stuck.timer
+worked=$(python3 -I /ctx/build-values.py update-worked)
+grep -aqF "$worked" /usr/bin/uupd || fail "uupd no longer says when an update worked"
 [ ! -e /usr/lib/systemd/system/uupd-manual.service.d ] || fail "System Update's own run has a drop-in; check it is not paused"
 pause=/var/lib/evenkeel-os/updates-paused-until
 mkdir -p "${pause%/*}"
@@ -217,7 +230,7 @@ python3 -I /ctx/check-windows-programs.py "$data" \
 rm -rf /tmp/winlist
 # Services on by default, including after the first boot; the ones below are switched on where they are installed.
 units=(tailscaled.service podman-auto-update.timer uupd.timer brew-setup.service evenkeel-os-app-updates.timer
-       evenkeel-os-flatpak-languages.timer evenkeel-os-flatpak-languages.path)
+       evenkeel-os-flatpak-languages.timer evenkeel-os-flatpak-languages.path evenkeel-os-updates-stuck.timer)
 { printf 'enable %s\n' "${units[@]}" evenkeel-os-codecs-setup.service evenkeel-os-flathub.service \
     evenkeel-os-flatpak-apps.service evenkeel-os-disk-unlock-check.service greenboot-healthcheck.service \
     greenboot-set-rollback-trigger.service

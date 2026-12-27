@@ -16,6 +16,7 @@
                                     puts back deleted settings
   evenkeel-os-tools rolled-back --at-login   say once that the computer went back or put back settings by itself
   evenkeel-os-tools restart-question KIND first|last   ask before an automatic restart (the startup check runs it)
+  evenkeel-os-tools updates-stuck   say no automatic update has worked for 3 days (after an automatic update fails)
   evenkeel-os-tools boot-space      whether the partition with the kernels has room for the next update
   evenkeel-os-tools test-messages   see a warning (full firmware storage, startup partition, disk unlock) as it shows
   evenkeel-os-tools setup           the setup checklist: media codecs, disk unlock, getting apps, Webcam Control
@@ -104,13 +105,13 @@ def main(argv):
 
 def run_command(args):
     """Do what a command line asks for; the usage text and 2 when it isn't one of the commands."""
+    started_by_the_system = {("setup", "--first-login"): setup.setup_checklist_at_first_login,
+                             ("guide", "--first-login"): guide_at_login, ("updates-stuck",): notes.updates_stuck,
+                             ("rolled-back", "--at-login"): lambda: max(notes.rolled_back_note(), notes.settings_note(),
+                                                                         disk.unlock_note())}
+    if tuple(args) in started_by_the_system:
+        return started_by_the_system[tuple(args)]()
     match args:
-        case ["setup", "--first-login"]:
-            return setup.setup_checklist_at_first_login()
-        case ["guide", "--first-login"]:
-            return guide_at_login()
-        case ["rolled-back", "--at-login"]:
-            return max(notes.rolled_back_note(), notes.settings_note(), disk.unlock_note())
         case ["restart-question", kind, ("first" | "last") as start]:
             return notes.restart_question(kind, start)
         case [tool]:

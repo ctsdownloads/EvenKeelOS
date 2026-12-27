@@ -21,7 +21,7 @@ presets=$(ls /usr/lib/systemd/system-preset/*.preset /usr/lib/systemd/user-prese
 grep -qx /usr/lib/systemd/system-preset/90-default.preset <<<"$presets" || { echo "ERROR: Fedora's preset files were not found"; exit 1; }
 keep=$(mktemp -d)
 for f in $presets; do
-  rpm -qf --qf '%{NAME}\n' "$f" 2>/dev/null | grep -q '^fedora-release' || continue
+  grep -q '^fedora-release' < <(rpm -qf --qf '%{NAME}\n' "$f" 2>/dev/null) || continue
   mkdir -p "$keep$(dirname "$f")"; cp -a "$f" "$keep$f"
 done
 

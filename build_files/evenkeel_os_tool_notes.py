@@ -10,7 +10,7 @@ import evenkeel_os_tool_tests as rollback_tests
 import evenkeel_os_tool_updates as updates
 import evenkeel_os_trial as trial
 import evenkeel_os_ui as ui
-from evenkeel_os_paths import ADMIN_PROGRAM
+from evenkeel_os_paths import ADMIN_PROGRAM, TOOLS_PROGRAM
 from evenkeel_os_ui import GUI, _, ngettext, notify, say
 
 # "update|test|boot-options|settings-test|settings-failed <time>", written by greenboot (90-evenkeel-os-rolled-back.sh)
@@ -32,6 +32,16 @@ def greenboot_state():
     """Whether greenboot's start-up checks are "active" (done and passed), "activating" (running), or neither."""
     r = ui.answer(["systemctl", "is-active", "greenboot-healthcheck.service"])
     return r.stdout.strip() if r else ""
+
+
+def updates_stuck():
+    """Say that automatic updates have failed for 3 days, with a way to the Updates tab."""
+    if ui.ask(_("Automatic updates haven't worked for 3 days.\n\nYour computer keeps trying by itself. This happens "
+                "when it's offline, on low battery or power saver, very busy, or a download keeps failing. Open "
+                "Updates to try again now."),
+              ok=_("Open Updates"), cancel=_("Close"), title=_("Updates")) == "ok":
+        ui.launch([TOOLS_PROGRAM, "--page=updates"])
+    return 0
 
 
 def settings_note():

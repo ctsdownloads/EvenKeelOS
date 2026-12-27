@@ -269,6 +269,8 @@ TOPICS = [
              (N_("Every day at 4 am, or at the next start, the system, your apps and app boxes update."), ""),
              (N_("A new system version is used from the next restart. Keep working, and restart when it suits you."),
               ""),
+             (N_("If an update can't finish, for example when the internet drops, it tries again by itself without "
+                 "a message. Only if updates keep failing on 3 different days does a note say so."), "page:updates"),
              (N_("To update now: open Wheelhouse, Updates and disk, and click Update now. When a new version is "
                  "ready, the same button says Restart now, as on Home."), "page:updates"),
          ]),

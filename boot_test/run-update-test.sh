@@ -1,5 +1,5 @@
 #!/usr/bin/bash
-# Update test: the full codecs on, then System Update twice (a newer release, then none), after run-boot-test.sh.
+# Update test: an automatic update, then System Update twice with the full codecs on, after run-boot-test.sh.
 set -uo pipefail
 
 OUT=${RUNNER_TEMP:-/tmp}/update-test-results
@@ -23,8 +23,8 @@ finish() {
   vm_running && vm_stop
   if [ "$failed" = 0 ]; then
     say "Update test passed."
-    summary "Update test passed: with the full codecs on, System Update installed a newer release and then ran again \
-with nothing new, and the computer kept working. The report is in the update-test download."
+    summary "Update test passed: an automatic update installed a newer release; with the full codecs on, System Update \
+installed another and then ran again with nothing new, and the computer kept working. The report is in the update-test download."
     exit 0
   fi
   say "Update test failed. Nothing is published."
@@ -50,13 +50,23 @@ codecs_work() {
     fail "$1: the full codecs are installed, but an H.264 video couldn't be made and played back."
   else pass "$1: the full codecs are in use, and an H.264 video was made and played back."; fi
 }
-# System Update's own service (its system part), with uupd's own log saved as uupd-$1.txt.
-system_update() {
+# One update's own service (its system part): $1 names its files, $2 is its step; uupd's log goes to uupd-$1.txt.
+update() {
   local rc=0
-  step system-update > "$OUT/$1.txt" 2>&1 || rc=$?
-  on "journalctl -b -u uupd-manual.service -o cat" > "$OUT/uupd-$1.txt"
-  [ "$rc" = 0 ] || step stop-system-update >> "$OUT/$1.txt" 2>&1
+  step "$2" > "$OUT/$1.txt" 2>&1 || rc=$?
+  on "journalctl -b -u uupd.service -u uupd-manual.service -o cat" > "$OUT/uupd-$1.txt"
+  [ "$rc" = 0 ] || step stop-updates >> "$OUT/$1.txt" 2>&1
   return "$rc"
+}
+newer_release() {
+  step newer-release "$1" > "$OUT/release-$1.txt" 2>&1 || stop "the newer release couldn't be made (release-$1.txt)."
+}
+# After an update to newer_release $1: it must be staged, and running after a restart.
+started_release() {
+  staged || stop "the update finished but staged no new version."
+  restart "$1"
+  if step runs-release "$1"; then pass "the newer release started."
+  else stop "the newer release didn't start."; fi
 }
 
 vm_start "$OUT/serial-first.log" "${DEVICES[@]}"
@@ -73,26 +83,29 @@ if on "rpm-ostree status --booted --json | jq -r '.deployments[0][\"container-im
   pass "updates now come from the test's own release."
 else stop "the computer doesn't update from the test's release."; fi
 
+say "An automatic update to a newer release, with nothing added to the system:"
+newer_release automatic
+if update automatic automatic-update; then pass "the automatic update finished without an error."
+else stop "the automatic update failed (automatic.txt and uupd-automatic.txt)."; fi
+started_release automatic
+
 say "Turning on the full codecs the way the setup window does:"
 step full-codecs > "$OUT/full-codecs.txt" 2>&1 || stop "turning on the full codecs failed (full-codecs.txt)."
 restart full-codecs
 codecs_work "After turning them on"
 
 say "Update 1, to a newer release:"
-step newer-release > "$OUT/newer-release.txt" 2>&1 || stop "the newer release couldn't be made (newer-release.txt)."
-if system_update update-1; then pass "System Update finished without an error."
+newer_release update-1
+if update update-1 system-update; then pass "System Update finished without an error."
 else stop "System Update failed (update-1.txt and uupd-update-1.txt)."; fi
-staged || stop "System Update finished but staged no new version."
-restart update-1
-if on 'test -e /usr/share/evenkeel-os-boot-test/newer'; then pass "the newer release started."
-else stop "the newer release didn't start."; fi
+started_release update-1
 codecs_work "After update 1"
 if "${SSH[@]}" /usr/libexec/evenkeel-os-boot-check > "$OUT/desktop-checks.txt" 2>&1; then
   pass "the desktop checks pass on the newer release (desktop-checks.txt)."
 else fail "a desktop check failed on the newer release (desktop-checks.txt)."; fi
 
 say "Update 2, with no newer release:"
-if system_update update-2; then pass "System Update finished without an error."
+if update update-2 system-update; then pass "System Update finished without an error."
 else fail "System Update failed (update-2.txt and uupd-update-2.txt)."; fi
 if step rpm-ostree-upgrade > "$OUT/rpm-ostree-upgrade.txt" 2>&1; then
   pass "rpm-ostree upgrade, which System Update runs on this computer, finished without an error."

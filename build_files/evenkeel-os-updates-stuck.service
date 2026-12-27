@@ -1,0 +1,7 @@
+[Unit]
+Description=Say so when automatic updates have failed for 3 days
+Documentation=https://github.com/ctsdownloads/EvenKeelOS/blob/main/docs/install.md#updating-and-rolling-back
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/evenkeel-os-updates-stuck tell
