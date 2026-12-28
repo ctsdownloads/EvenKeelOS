@@ -9352,3 +9352,128 @@ msgid ""
 msgstr ""
 "인터넷이 끊기는 등의 이유로 업데이트를 끝내지 못하면, 알림 없이 알아서 다시 시도해요. 서로 다른 날 3번에 걸쳐 업데이트가 계속 "
 "실패할 때만 알려 드려요."
+
+msgid "A newer build of the system with the same programs"
+msgstr "같은 프로그램이 들어 있는 더 새로운 시스템 빌드"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "사용되기 전에 더 새로운 시스템 버전으로 교체되었습니다."
+
+msgid "Apps in boxes"
+msgstr "상자 속 앱"
+
+msgid "Automatic update"
+msgstr "자동 업데이트"
+
+msgid "Changes outside updates"
+msgstr "업데이트 외의 변경 사항"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr "업데이트를 클릭하면 EvenKeelOS, 시스템 패키지, 앱의 변경 사항과 버전을 볼 수 있습니다."
+
+msgid "Daily check of added apps"
+msgstr "추가한 앱 일일 확인"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr "지난 1년간의 각 업데이트와 변경 내용입니다. 하나를 클릭하면 목록이 표시됩니다."
+
+msgid "EvenKeelOS changes"
+msgstr "EvenKeelOS 변경 사항"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "제외된 EvenKeelOS 변경 사항"
+
+msgid "Firmware"
+msgstr "펌웨어"
+
+msgid "Firmware update"
+msgstr "펌웨어 업데이트"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr "마지막 확인 이후에 직접 또는 Bazaar 같은 앱으로 변경한 내용입니다."
+
+msgid "Nothing to show yet"
+msgstr "아직 표시할 내용이 없습니다"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Wheelhouse를 열고 업데이트 및 디스크 > 업데이트된 항목으로 가십시오. 지난 1년간의 모든 업데이트가 자동 업데이트를 포함해 "
+"날짜별로 표시됩니다."
+
+msgid "See what an update changed"
+msgstr "업데이트로 바뀐 내용 보기"
+
+msgid "System packages"
+msgstr "시스템 패키지"
+
+msgid "The new system version starts at the next restart."
+msgstr "새 시스템 버전은 다음에 다시 시작할 때 시작됩니다."
+
+msgid "The next update is listed here."
+msgstr "다음 업데이트가 여기에 표시됩니다."
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "이 시스템 버전은 {when}에 처음 시작되었습니다."
+
+msgid "Used the newer version again"
+msgstr "더 새로운 버전을 다시 사용함"
+
+msgid "Went back to the version before"
+msgstr "이전 버전으로 되돌림"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr "날짜별 업데이트 변경 내용: EvenKeelOS, 시스템 패키지, 앱"
+
+msgid "What updated"
+msgstr "업데이트된 항목"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr "기록 내역 이력 변경 변경사항 새로운 점 버전 업데이트 로그"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: 추가됨"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: 제거됨"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: 업데이트됨"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "앱 {n}개"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "EvenKeelOS 변경 사항 {n}개"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "시스템 패키지 {n}개"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "Wheelhouse에서 각 업데이트로 바뀐 내용을 날짜별로 보기"
+
+msgid "This system version was taken out before it was used."
+msgstr "이 시스템 버전은 사용되기 전에 제외되었습니다."

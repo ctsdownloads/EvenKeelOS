@@ -10012,3 +10012,137 @@ msgstr ""
 "Om en uppdatering inte kan bli klar, till exempel när internet försvinner, "
 "försöker den igen av sig själv utan något meddelande. Du får bara veta det "
 "om uppdateringarna fortsätter att misslyckas under 3 olika dagar."
+
+msgid "A newer build of the system with the same programs"
+msgstr "Ett nyare bygge av systemet med samma program"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "En nyare systemversion ersatte den innan den hann användas."
+
+msgid "Apps in boxes"
+msgstr "Program i programlådor"
+
+msgid "Automatic update"
+msgstr "Automatisk uppdatering"
+
+msgid "Changes outside updates"
+msgstr "Ändringar utanför uppdateringar"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"Klicka på en uppdatering för att se ändringarna i EvenKeelOS, systempaketen "
+"och programmen, med deras versioner."
+
+msgid "Daily check of added apps"
+msgstr "Daglig kontroll av tillagda program"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"Varje uppdatering det senaste året, med vad den ändrade. Klicka på en för "
+"att se listan."
+
+msgid "EvenKeelOS changes"
+msgstr "Ändringar i EvenKeelOS"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "Borttagna ändringar i EvenKeelOS"
+
+msgid "Firmware"
+msgstr "Fast programvara"
+
+msgid "Firmware update"
+msgstr "Uppdatering av fast programvara"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr "Gjort sedan förra kontrollen, av dig eller av ett program som Bazaar."
+
+msgid "Nothing to show yet"
+msgstr "Inget att visa än"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Öppna Wheelhouse, Uppdateringar och disk, Vad som uppdaterats. Varje "
+"uppdatering det senaste året visas efter datum, även de automatiska."
+
+msgid "See what an update changed"
+msgstr "Se vad en uppdatering ändrade"
+
+msgid "System packages"
+msgstr "Systempaket"
+
+msgid "The new system version starts at the next restart."
+msgstr "Den nya systemversionen startar vid nästa omstart."
+
+msgid "The next update is listed here."
+msgstr "Nästa uppdatering visas här."
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "Den här systemversionen startade första gången {when}."
+
+msgid "Used the newer version again"
+msgstr "Använde den nyare versionen igen"
+
+msgid "Went back to the version before"
+msgstr "Gick tillbaka till versionen innan"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr ""
+"Vad varje uppdatering ändrade, efter datum: EvenKeelOS, systempaket och "
+"program"
+
+msgid "What updated"
+msgstr "Vad som uppdaterats"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr "historik ändringar ändringslogg nyheter versioner uppdaterat logg"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: tillagt"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: borttaget"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: uppdaterat"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} program"
+msgstr[1] "{n} program"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "{n} ändring i EvenKeelOS"
+msgstr[1] "{n} ändringar i EvenKeelOS"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "{n} systempaket"
+msgstr[1] "{n} systempaket"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "Se vad varje uppdatering ändrade, efter datum, i Wheelhouse"
+
+msgid "This system version was taken out before it was used."
+msgstr "Den här systemversionen togs bort innan den hann användas."

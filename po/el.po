@@ -10389,3 +10389,142 @@ msgstr ""
 "ίντερνετ, προσπαθεί ξανά μόνη της χωρίς μήνυμα. Μόνο αν οι ενημερώσεις "
 "συνεχίζουν να αποτυγχάνουν σε 3 διαφορετικές ημέρες θα σας το πει μια "
 "ειδοποίηση."
+
+msgid "A newer build of the system with the same programs"
+msgstr "Μια νεότερη δομή του συστήματος με τα ίδια προγράμματα"
+
+msgid "A newer system version replaced it before it was used."
+msgstr ""
+"Μια νεότερη έκδοση του συστήματος την αντικατέστησε πριν χρησιμοποιηθεί."
+
+msgid "Apps in boxes"
+msgstr "Εφαρμογές σε κουτιά εφαρμογών"
+
+msgid "Automatic update"
+msgstr "Αυτόματη ενημέρωση"
+
+msgid "Changes outside updates"
+msgstr "Αλλαγές εκτός ενημερώσεων"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"Κάντε κλικ σε μια ενημέρωση για να δείτε τις αλλαγές στο EvenKeelOS, στα "
+"πακέτα συστήματος και στις εφαρμογές, με τις εκδόσεις τους."
+
+msgid "Daily check of added apps"
+msgstr "Καθημερινός έλεγχος των προστιθέμενων εφαρμογών"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"Όλες οι ενημερώσεις του τελευταίου έτους και τι άλλαξε η καθεμία. Κάντε κλικ"
+" σε μία για να δείτε τη λίστα."
+
+msgid "EvenKeelOS changes"
+msgstr "Αλλαγές στο EvenKeelOS"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "Αλλαγές του EvenKeelOS που αφαιρέθηκαν"
+
+msgid "Firmware"
+msgstr "Υλικολογισμικό"
+
+msgid "Firmware update"
+msgstr "Ενημέρωση υλικολογισμικού"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr ""
+"Έγιναν μετά τον τελευταίο έλεγχο, από εσάς ή από μια εφαρμογή όπως το "
+"Bazaar."
+
+msgid "Nothing to show yet"
+msgstr "Δεν υπάρχει κάτι να εμφανιστεί ακόμη"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Ανοίξτε το Wheelhouse, Ενημερώσεις και δίσκος, Τι ενημερώθηκε. Όλες οι "
+"ενημερώσεις του τελευταίου έτους εμφανίζονται κατά ημερομηνία, και οι "
+"αυτόματες."
+
+msgid "See what an update changed"
+msgstr "Δείτε τι άλλαξε μια ενημέρωση"
+
+msgid "System packages"
+msgstr "Πακέτα συστήματος"
+
+msgid "The new system version starts at the next restart."
+msgstr "Η νέα έκδοση του συστήματος θα ξεκινήσει στην επόμενη επανεκκίνηση."
+
+msgid "The next update is listed here."
+msgstr "Η επόμενη ενημέρωση θα εμφανιστεί εδώ."
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "Αυτή η έκδοση του συστήματος ξεκίνησε για πρώτη φορά στις {when}."
+
+msgid "Used the newer version again"
+msgstr "Χρησιμοποιήθηκε ξανά η νεότερη έκδοση"
+
+msgid "Went back to the version before"
+msgstr "Έγινε επιστροφή στην προηγούμενη έκδοση"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr ""
+"Τι άλλαξε κάθε ενημέρωση, κατά ημερομηνία: EvenKeelOS, πακέτα συστήματος και"
+" εφαρμογές"
+
+msgid "What updated"
+msgstr "Τι ενημερώθηκε"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr ""
+"ιστορικό αλλαγές αρχείο αλλαγών τι νέο εκδόσεις ενημερώθηκαν καταγραφή"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: προστέθηκε"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: αφαιρέθηκε"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: ενημερώθηκε"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} εφαρμογή"
+msgstr[1] "{n} εφαρμογές"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "{n} αλλαγή στο EvenKeelOS"
+msgstr[1] "{n} αλλαγές στο EvenKeelOS"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "{n} πακέτο συστήματος"
+msgstr[1] "{n} πακέτα συστήματος"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "Δείτε στο Wheelhouse τι άλλαξε κάθε ενημέρωση, κατά ημερομηνία"
+
+msgid "This system version was taken out before it was used."
+msgstr "Αυτή η έκδοση του συστήματος αφαιρέθηκε πριν χρησιμοποιηθεί."

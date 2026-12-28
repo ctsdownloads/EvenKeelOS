@@ -1,0 +1,388 @@
+#!/usr/bin/python3 -I
+"""Notes what each update changed, for Wheelhouse's What updated page.
+
+Usage: evenkeel-os-update-history before UNIT | ended UNIT | after UNIT | start | mine
+"""
+import fcntl
+import json
+import os
+import pwd
+import shutil
+import signal
+import sys
+import tempfile
+import time
+
+sys.path.insert(0, "/usr/lib/evenkeel-os")
+import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_history as history  # noqa: E402
+from evenkeel_os_packages import app_list, common  # noqa: E402
+from evenkeel_os_ui import answer, require_root, usage  # noqa: E402
+
+PROGRAM = "/usr/libexec/evenkeel-os-update-history"
+BREW = "/home/linuxbrew/.linuxbrew"
+BOX_FILES = ".local/share/containers/storage"
+RPM_LIST = "usr/share/rpm"
+BOX_RPM_LIST = "usr/lib/sysimage/rpm"
+PACKAGES = "%{NAME}\\t%{VERSION}-%{RELEASE}\\n"
+HOLD_UP = 45                         # seconds an update may wait for the look before it
+TIME_LIMIT = 180                     # seconds the look after it may take; the update has ended by then
+PERSON_LIMIT = 15                    # seconds to read one person's apps
+PEOPLE = range(1000, 60001)          # the user IDs of people's accounts
+UNITS = (history.AUTOMATIC, history.ASKED, history.ADDED)
+APP_FIELDS = 3                       # an app is kept as its name, version and build
+MOST_APPS = 5000
+MOST_LETTERS = 200
+
+
+def lines_of(cmd, limit=60):
+    """A program's output lines, or None when it fails or hangs."""
+    r = answer(cmd, limit, env=dict(os.environ, LC_ALL="C.UTF-8"))
+    return r.stdout.splitlines() if r and r.returncode == 0 else None
+
+
+def installed_packages(folder, *names):
+    """{name: version} from an RPM list in a folder, or None when it can't be read."""
+    lines = lines_of(["rpm", "-q", f"--dbpath={folder}", f"--qf={PACKAGES}", *(names or ["-a"])])
+    if lines is None:
+        return None
+    found = {}
+    for line in lines:
+        name, _tab, version = line.partition("\t")
+        if name != "gpg-pubkey":         # a signing key, not a program
+            found.setdefault(name, set()).add(version)
+    return {name: ", ".join(sorted(versions)) for name, versions in found.items()}
+
+
+def flatpaks(where):
+    """{ID: [name, version, build]} of the apps installed with flatpak: --system for everyone, --user for one person."""
+    lines = lines_of(["flatpak", "list", where, "--app", "--columns=application,name,version,active"])
+    if lines is None:
+        return None
+    rows = [line.split("\t") for line in lines]
+    return {row[0]: row[1:] for row in rows if len(row) == APP_FIELDS + 1}
+
+
+def homebrew():
+    """This person's Homebrew programs; Homebrew belongs to the one account that set it up."""
+    top = health.host_path(BREW)
+    if not top.is_dir() or top.stat().st_uid != os.getuid():
+        return {}
+    used = {f.name: health.link_name(top / "opt" / f.name) for f in (top / "Cellar").glob("*")}
+    apps = {f"{c.name} (app)": max((v.name for v in c.glob("[!.]*")), default="")
+            for c in (top / "Caskroom").glob("*")}
+    return {name: [name, version, ""] for name, version in {**used, **apps}.items()}
+
+
+def box_system(files, name):
+    """The folder holding what was changed inside an app box, read without starting it; None when there is no box."""
+    boxes = json.loads((files / "overlay-containers/containers.json").read_text())
+    layer = next((b["layer"] for b in boxes if name in b.get("names", [])), None)
+    return files / "overlay" / layer / "diff" if layer else None
+
+
+def deb_versions(status, names):
+    """The versions of installed packages in an Ubuntu box, from its package list."""
+    found = {}
+    for entry in status.read_text(errors="replace").split("\n\n"):
+        fields = dict(line.split(": ", 1) for line in entry.splitlines() if ": " in line and line[0] != " ")
+        if fields.get("Package") in names and fields.get("Status", "").endswith(" installed"):
+            found[fields["Package"]] = fields.get("Version", "")
+    return found
+
+
+def rpm_versions(folder, names):
+    """The versions of packages in a Fedora box, from a copy of its list: a box in use has the list open."""
+    with tempfile.TemporaryDirectory() as copy:
+        for f in folder.glob("rpmdb.sqlite*"):
+            shutil.copy(f, copy)
+        return installed_packages(copy, *names) or {}
+
+
+def box_apps():
+    """The apps this person put in app boxes, from Install Package File's record; None when a box can't be read."""
+    found = {}
+    for kind, box in common.BOXES.items():
+        apps = {r["package"]: r["title"] for r in app_list.load() if r["where"] == box["name"]}
+        if not apps:
+            continue
+        try:
+            system = box_system(common.HOME / BOX_FILES, box["name"])
+            versions = {} if system is None else deb_versions(system / "var/lib/dpkg/status", apps) if kind == "deb" \
+                else rpm_versions(system / BOX_RPM_LIST, apps)
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+        if versions.keys() != apps.keys():
+            return None
+        found.update({f"{kind}:{package}": [apps[package], version, ""] for package, version in versions.items()})
+    return found
+
+
+def mine():
+    """This person's own apps by where they came from, without the ones that couldn't be read."""
+    found = {history.STORE: flatpaks("--user"), history.BREW: homebrew(), history.BOXES: box_apps()}
+    print(json.dumps({group: apps for group, apps in found.items() if apps is not None}))
+    return 0
+
+
+def checked_apps(text):
+    """What mine printed, trusted only as far as its shape: it comes from a person's own account."""
+    try:
+        groups = json.loads(text)
+        return {group: {str(key)[:MOST_LETTERS]: [str(field)[:MOST_LETTERS] for field in app]
+                        for key, app in list(groups[group].items())[:MOST_APPS] if len(app) == APP_FIELDS}
+                for group in history.GROUPS if group in groups}
+    except (ValueError, TypeError, AttributeError):
+        return {}
+
+
+def account(uid):
+    """The account with this user ID, or None when it was deleted."""
+    try:
+        return pwd.getpwuid(uid)
+    except KeyError:
+        return None
+
+
+def home_of(person):
+    """What tells a home folder from a later one with the same name; None while it isn't there."""
+    try:
+        home = health.host_path(person.pw_dir).stat()
+    except OSError:
+        return None
+    return f"{person.pw_name} {home.st_ino}" if home.st_uid == person.pw_uid else None
+
+
+def people(folder):
+    """Who has apps of their own: everyone logged in or seen before, and Homebrew's owner, logged in or not."""
+    seen = [path.stem.removeprefix("user-") for path in folder.glob("user-*.json")]
+    seen += [path.name for path in health.host_path("/run/user").glob("[0-9]*")]
+    brew = health.host_path(BREW)
+    uids = {int(uid) for uid in seen if uid.isdigit()} | ({brew.stat().st_uid} if brew.is_dir() else set())
+    accounts = [account(uid) for uid in sorted(uids) if uid in PEOPLE]
+    return [person for person in accounts if person and home_of(person)]
+
+
+def apps_of(person):
+    """A person's own apps, read as that person, so nothing in their folders is opened as root."""
+    lines = lines_of(["setpriv", f"--reuid={person.pw_uid}", f"--regid={person.pw_gid}", "--init-groups",
+                      "--reset-env", "env", f"XDG_RUNTIME_DIR=/run/user/{person.pw_uid}", "LC_ALL=C.UTF-8",
+                      PROGRAM, "mine"], PERSON_LIMIT)
+    return checked_apps("\n".join(lines or []))
+
+
+def app_changes(before, now):
+    """[group, name, old version, new version] of each app that differs; a group read for the first time has none."""
+    changes = []
+    for group in before.keys() & now.keys():
+        old, new = before[group], now[group]
+        for key in sorted(old.keys() | new.keys()):
+            was, has = old.get(key), new.get(key)
+            if was != has:
+                changes.append([group, (has or was)[0], was and was[1], has and has[1]])
+    return changes
+
+
+def package_changes(before, now):
+    return [[name, before.get(name), now.get(name)] for name in sorted(before.keys() | now.keys())
+            if before.get(name) != now.get(name)]
+
+
+def new_titles(before, now):
+    """The EvenKeelOS changes in one list and not in the other; each list holds only the latest ones."""
+    if not before:
+        return []
+    oldest = history.change_title(before[-1])[0]
+    found = [history.change_title(line) for line in now if line not in before]
+    return [title for date, title in found if title and date >= oldest]
+
+
+def read_system(deployment):
+    """A system version on disk: its ID, age, packages (None: can't be read) and EvenKeelOS changes."""
+    top = health.version_folder(deployment)
+    return {"id": deployment["checksum"], "base": deployment.get("base-checksum", deployment["checksum"]),
+            "made": deployment.get("timestamp", 0),
+            "packages": installed_packages(top / RPM_LIST),
+            "titles": health.text(top / "usr/share/evenkeel-os/changes.txt").splitlines()}
+
+
+def kind_of_change(saved, old, new, how):
+    """Going back to a version that was here before, or to the newer one again; anything else is what the run was."""
+    if new["base"] == old["base"]:         # the same version, with an app added to it or removed from it
+        return how
+    known = {e["system"][end] for e in saved["entries"] if "system" in e for end in ("from", "to")}
+    if new["id"] in known and new["made"] < old["made"]:
+        return history.UNDO
+    return history.AGAIN if new["id"] in known and how == history.BETWEEN else how
+
+
+def never_used(saved, deployment, on_disk):
+    """The updates noted since this version that never ran, when it is still the one in use: they were taken out."""
+    unused = []             # a version that failed to start is still on the disk: leaving that one is going back
+    for system in (e["system"] for e in reversed(saved["entries"]) if "system" in e):
+        if "started" in system or system["to"] in on_disk:
+            break
+        unused.append(system)
+        if system["from"] == deployment["checksum"]:
+            return unused
+    return []
+
+
+def note_system(saved, deployment, entry, on_disk=()):
+    """Compare the system version with the one last seen; its changes go in the entry when it's another one."""
+    old = saved.get("system")
+    if old and old["id"] == deployment["checksum"]:
+        return
+    new = read_system(deployment)
+    unused = never_used(saved, deployment, on_disk)
+    for system in unused:
+        system["taken_out"] = True
+    if old and not unused:
+        entry["how"] = kind_of_change(saved, old, new, entry["how"])
+        titles = [old["titles"], new["titles"]]
+        if entry["how"] == history.UNDO:
+            titles.reverse()             # what went away again
+        entry["system"] = {"from": old["id"], "to": new["id"], "titles": new_titles(*titles),
+                           "packages": package_changes(old["packages"], new["packages"])
+                           if old["packages"] and new["packages"] else None}
+        new["packages"] = new["packages"] or old["packages"]        # not readable now: the next version tells
+    saved["system"] = new
+
+
+def started_at():
+    try:
+        return int(time.time() - float(health.read("/proc/uptime").split()[0]))
+    except (ValueError, IndexError):
+        return int(time.time())
+
+
+def first_look(saved, versions, booted):
+    """Nothing noted yet: the version before this one is still on the disk, so the latest update can be listed."""
+    before = next((d for d in versions if not d.get("staged") and d["checksum"] != booted["checksum"]
+                   and d.get("timestamp", 0) < booted.get("timestamp", 0)), booted)
+    saved["system"] = read_system(before)
+    entry = {"time": started_at(), "how": history.FIRST}
+    note_system(saved, booted, entry)
+    keep(saved, entry)
+
+
+def keep(saved, entry):
+    """Add an entry that has something in it, and drop the ones over a year old."""
+    if entry.get("apps") or "system" in entry:
+        saved["entries"].append(entry)
+    saved["entries"] = [e for e in saved["entries"] if e["time"] > time.time() - history.KEEP]
+
+
+def note_computer(saved, how, now):
+    """The system and the apps everyone has; whether the system versions could be read."""
+    entry = {"time": now, "how": how}
+    versions = health.deployments() or []
+    booted = next((d for d in versions if d.get("booted")), None)
+    if booted:
+        if "system" not in saved:
+            first_look(saved, versions, booted)
+        note_system(saved, next((d for d in versions if d.get("staged")), booted), entry,
+                    {d["checksum"] for d in versions})
+    note_apps(saved, {history.STORE: flatpaks("--system")}, entry)
+    latest = next((e["system"] for e in reversed(saved["entries"]) if "system" in e), None)
+    if booted and latest and latest["to"] == booted["checksum"]:
+        latest.setdefault("started", started_at())
+    return booted is not None
+
+
+def note_apps(saved, apps, entry):
+    """Compare apps with the ones last seen, and add the entry; a group that couldn't be read keeps its old list."""
+    apps = {group: found for group, found in apps.items() if found is not None}
+    entry["apps"] = app_changes(saved.get("apps", {}), apps)
+    saved["apps"] = {**saved.get("apps", {}), **apps}
+    keep(saved, entry)
+
+
+def save(name, saved, uid=None):
+    """Replace a list in one step; a person's own list can be read only by them."""
+    path = health.host_path(f"{history.FOLDER}/{name}")
+    part = path.with_name(f".{name}.tmp")
+    part.unlink(missing_ok=True)
+    with open(os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as f:
+        json.dump(saved, f)
+        if uid is not None:
+            os.fchown(f.fileno(), uid, -1)
+        os.fchmod(f.fileno(), 0o644 if uid is None else 0o400)
+    os.replace(part, path)
+
+
+def forget_deleted_accounts(folder):
+    for path in folder.glob("user-*.json"):
+        uid = path.stem.removeprefix("user-")
+        if not uid.isdigit() or account(int(uid)) is None:
+            path.unlink()
+
+
+def other_update_running(unit):
+    """Whether another updater is at work; it notes the changes itself. One waiting to try again isn't at work."""
+    # The daily check of added apps doesn't count: it can wait long for an answer, and changes only the next version.
+    for other in (history.AUTOMATIC, history.ASKED):
+        _rc, out = health.command_output(["systemctl", "show", "--property=ActiveState,SubState", f"{other}.service"])
+        if other != unit and "ActiveState=activating" in out and "SubState=auto-restart" not in out:
+            return True
+    return False
+
+
+def ended(unit):
+    """An updater ended: look at what changed in a service of its own, as systemd gives its last step little time."""
+    if os.environ.get("SERVICE_RESULT") != "exec-condition":        # that is a run the pause skipped
+        health.command_output(["systemctl", "start", "--no-block", f"evenkeel-os-update-history@{unit}.service"])
+    return 0
+
+
+def note_person(person, how, now):
+    """A person's own apps; a new account that got a deleted one's ID starts a list of its own."""
+    name, home = history.own_list(person.pw_uid), home_of(person)
+    own = history.load(name)
+    if own.get("home") != home:
+        own = {"home": home, "entries": []}
+    note_apps(own, apps_of(person), {"time": now, "how": how})
+    save(name, own, person.pw_uid)
+
+
+def note(job, unit=""):
+    """Compare everything with what was last seen; the changes belong to the update that ran, or to none."""
+    require_root()
+    if other_update_running(unit):
+        return 0
+    folder = health.host_path(history.FOLDER)
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(os.open(folder / ".lock", os.O_WRONLY | os.O_CREAT, 0o600), "w", encoding="utf-8") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        saved = {"entries": [], **history.load(history.SHARED)}
+        cut_short = saved.pop("running", history.BETWEEN)     # an update not looked at yet: the computer went off
+        how = unit if job == "after" else cut_short
+        now = int(time.time())
+        for person in people(folder):                         # first, so a restart meanwhile keeps whose they are
+            note_person(person, how, now)
+        if not note_computer(saved, how, now) and how in UNITS:
+            saved["running"] = how                            # its system part is looked at next time
+        if job == "before":
+            saved["running"] = unit
+        save(history.SHARED, saved)
+        forget_deleted_accounts(folder)
+    return 0
+
+
+def main(arguments):
+    signal.alarm(HOLD_UP if arguments[:1] == ["before"] else TIME_LIMIT)
+    match arguments:
+        case ["ended", unit] if unit in UNITS:
+            return ended(unit)
+        case ["before" | "after" as job, unit] if unit in UNITS:
+            return note(job, unit)
+        case ["start"]:
+            return note("start")
+        case ["mine"]:
+            return mine()
+        case _:
+            return usage(__doc__)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

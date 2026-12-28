@@ -65,7 +65,8 @@ def test_home_is_its_own_top_then_quick_fixes_with_setup_then_the_footer(panel):
     ("apps", ["apps_start", ("Add apps", ["Get apps", "Install a package file", "Windows programs"]),
               ("Apps you added", ["Remove apps", "Start apps at login", "Repair app boxes"]),
               ("Extras", ["Media codecs", "Remove media codecs", "Get a VPN", "Zoom meetings", "Webcam Control"])]),
-    ("updates", ["updates_start", ("Updates", ["Automatic updates", "Update firmware", "Undo the last update"]),
+    ("updates", ["updates_start", ("Updates", ["What updated", "Automatic updates", "Update firmware",
+                                                    "Undo the last update"]),
                  "disk_start", ("Advanced", ["Boot options", "Restart into BIOS settings", "Test automatic rollback",
                                              "Test warning messages"])]),
     ("network", ["network_page"]), ("sharing", ["sharing_page"]), ("look", ["look_start"]),
@@ -157,12 +158,12 @@ def test_a_page_inside_a_tab_has_a_way_back_to_its_tab_then_its_banner_and_parts
     assert opened == ["network"]
 
 
-def test_the_pages_inside_tabs_are_boot_ports_webcam_the_look_pages_and_the_terminal(panel):
+def test_the_pages_inside_tabs_are_boot_ports_history_webcam_the_look_pages_and_the_terminal(panel):
     shown = window(panel, stack=Widget(), tools=tools(), network=types.SimpleNamespace(
         let_in=types.SimpleNamespace(group="ports group")), webcam=types.SimpleNamespace(group="webcam group"),
         yours=types.SimpleNamespace(pages=[("dark", "A line"), ("slides", ""), ("fonts", "")]),
         help=types.SimpleNamespace(terminal_list=lambda: "commands"))
     cards_in(shown).detail_pages()
     names = [name for _page, name in shown.stack.told("add_named")]
-    assert names == ["boot", "ports", "webcam", "dark", "slides", "fonts", "terminal"]
+    assert names == ["boot", "ports", "history", "webcam", "dark", "slides", "fonts", "terminal"]
     assert callable(shown.show_boot)

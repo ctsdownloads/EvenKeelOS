@@ -9900,3 +9900,146 @@ msgstr ""
 "إذا تعذّر إكمال تحديث، مثلًا عند انقطاع الإنترنت، فسيحاول مرة أخرى من تلقاء "
 "نفسه دون أي رسالة. ولن يظهر لك تنبيه بذلك إلا إذا استمر فشل التحديثات في 3 "
 "أيام مختلفة."
+
+msgid "A newer build of the system with the same programs"
+msgstr "بنية أحدث من النظام بالبرامج نفسها"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "حلّ محله إصدار أحدث من النظام قبل أن يُستخدم."
+
+msgid "Apps in boxes"
+msgstr "التطبيقات في صناديق التطبيقات"
+
+msgid "Automatic update"
+msgstr "تحديث تلقائي"
+
+msgid "Changes outside updates"
+msgstr "تغييرات خارج التحديثات"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"انقر على تحديث لرؤية التغييرات في EvenKeelOS وحزم النظام والتطبيقات، مع "
+"أرقام إصداراتها."
+
+msgid "Daily check of added apps"
+msgstr "الفحص اليومي للتطبيقات المضافة"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"كل تحديثات السنة الأخيرة، مع ما غيّره كل منها. انقر على أحدها لرؤية القائمة."
+
+msgid "EvenKeelOS changes"
+msgstr "تغييرات EvenKeelOS"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "تغييرات EvenKeelOS التي أُزيلت"
+
+msgid "Firmware"
+msgstr "البرامج الثابتة"
+
+msgid "Firmware update"
+msgstr "تحديث البرامج الثابتة"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr "أُجريت منذ آخر فحص، بواسطتك أو بواسطة تطبيق مثل Bazaar."
+
+msgid "Nothing to show yet"
+msgstr "لا يوجد ما يُعرض بعد"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"افتح Wheelhouse، ثم التحديثات والقرص، ثم ما الذي تحدّث. تظهر كل تحديثات "
+"السنة الأخيرة حسب التاريخ، والتلقائية منها أيضًا."
+
+msgid "See what an update changed"
+msgstr "اعرف ما غيّره التحديث"
+
+msgid "System packages"
+msgstr "حزم النظام"
+
+msgid "The new system version starts at the next restart."
+msgstr "يبدأ إصدار النظام الجديد عند إعادة التشغيل التالية."
+
+msgid "The next update is listed here."
+msgstr "سيظهر التحديث التالي هنا."
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "بدأ إصدار النظام هذا لأول مرة في {when}."
+
+msgid "Used the newer version again"
+msgstr "تمت العودة إلى استخدام الإصدار الأحدث"
+
+msgid "Went back to the version before"
+msgstr "تم الرجوع إلى الإصدار السابق"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr "ما غيّره كل تحديث، حسب التاريخ: EvenKeelOS وحزم النظام والتطبيقات"
+
+msgid "What updated"
+msgstr "ما الذي تحدّث"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr "السجل التغييرات سجل التغييرات الجديد الإصدارات التحديثات تحديث"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: تمت الإضافة"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: تمت الإزالة"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: تم التحديث"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} تطبيق"
+msgstr[1] "تطبيق واحد ({n})"
+msgstr[2] "تطبيقان ({n})"
+msgstr[3] "{n} تطبيقات"
+msgstr[4] "{n} تطبيقًا"
+msgstr[5] "{n} تطبيق"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "{n} تغيير في EvenKeelOS"
+msgstr[1] "تغيير واحد ({n}) في EvenKeelOS"
+msgstr[2] "تغييران ({n}) في EvenKeelOS"
+msgstr[3] "{n} تغييرات في EvenKeelOS"
+msgstr[4] "{n} تغييرًا في EvenKeelOS"
+msgstr[5] "{n} تغيير في EvenKeelOS"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "{n} حزمة نظام"
+msgstr[1] "حزمة نظام واحدة ({n})"
+msgstr[2] "حزمتا نظام ({n})"
+msgstr[3] "{n} حزم نظام"
+msgstr[4] "{n} حزمة نظام"
+msgstr[5] "{n} حزمة نظام"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}، {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "اعرف في Wheelhouse ما غيّره كل تحديث، حسب التاريخ"
+
+msgid "This system version was taken out before it was used."
+msgstr "أُزيل إصدار النظام هذا قبل أن يُستخدم."

@@ -1,0 +1,9 @@
+[Unit]
+Description=Note what %i changed, for What updated in Wheelhouse
+Documentation=https://github.com/ctsdownloads/EvenKeelOS/blob/main/docs/wheelhouse.md#what-updated
+
+[Service]
+Type=exec
+ExecStart=-/usr/libexec/evenkeel-os-update-history after %i
+Nice=19
+IOSchedulingClass=idle

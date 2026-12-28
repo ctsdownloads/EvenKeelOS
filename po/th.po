@@ -9856,3 +9856,136 @@ msgstr ""
 "ถ้าการอัปเดตทำไม่เสร็จ เช่น อินเทอร์เน็ตหลุด "
 "ระบบจะลองใหม่เองโดยไม่แสดงข้อความ "
 "จะมีข้อความแจ้งก็ต่อเมื่อการอัปเดตยังล้มเหลวใน 3 วันที่ต่างกันเท่านั้น"
+
+msgid "A newer build of the system with the same programs"
+msgstr "ระบบบิลด์ใหม่กว่าที่มีโปรแกรมชุดเดิม"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "เวอร์ชันระบบที่ใหม่กว่าเข้ามาแทนที่ก่อนที่จะได้ใช้งาน"
+
+msgid "Apps in boxes"
+msgstr "แอปในกล่องแอป"
+
+msgid "Automatic update"
+msgstr "การอัปเดตอัตโนมัติ"
+
+msgid "Changes outside updates"
+msgstr "การเปลี่ยนแปลงนอกการอัปเดต"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"คลิกที่การอัปเดตเพื่อดูการเปลี่ยนแปลงของ EvenKeelOS แพ็กเกจระบบ และแอป "
+"พร้อมเวอร์ชัน"
+
+msgid "Daily check of added apps"
+msgstr "การตรวจสอบแอปที่เพิ่มเข้ามาประจำวัน"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"การอัปเดตทุกครั้งในรอบปีที่ผ่านมา พร้อมสิ่งที่เปลี่ยนไป "
+"คลิกรายการใดรายการหนึ่งเพื่อดูรายละเอียด"
+
+msgid "EvenKeelOS changes"
+msgstr "การเปลี่ยนแปลงของ EvenKeelOS"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "การเปลี่ยนแปลงของ EvenKeelOS ที่ถูกนำออก"
+
+msgid "Firmware"
+msgstr "เฟิร์มแวร์"
+
+msgid "Firmware update"
+msgstr "การอัปเดตเฟิร์มแวร์"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr "ทำหลังการตรวจสอบครั้งล่าสุด โดยคุณหรือโดยแอปอย่าง Bazaar"
+
+msgid "Nothing to show yet"
+msgstr "ยังไม่มีอะไรให้แสดง"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"เปิด Wheelhouse แล้วไปที่ การอัปเดตและดิสก์ จากนั้น มีอะไรอัปเดตบ้าง "
+"การอัปเดตทุกครั้งในรอบปีที่ผ่านมาจะแสดงตามวันที่ "
+"รวมถึงการอัปเดตอัตโนมัติด้วย"
+
+msgid "See what an update changed"
+msgstr "ดูว่าการอัปเดตเปลี่ยนอะไรบ้าง"
+
+msgid "System packages"
+msgstr "แพ็กเกจระบบ"
+
+msgid "The new system version starts at the next restart."
+msgstr "เวอร์ชันระบบใหม่จะเริ่มทำงานเมื่อรีสตาร์ทครั้งถัดไป"
+
+msgid "The next update is listed here."
+msgstr "การอัปเดตครั้งถัดไปจะแสดงที่นี่"
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "เวอร์ชันระบบนี้เริ่มทำงานครั้งแรกเมื่อ {when}"
+
+msgid "Used the newer version again"
+msgstr "กลับมาใช้เวอร์ชันที่ใหม่กว่าอีกครั้ง"
+
+msgid "Went back to the version before"
+msgstr "กลับไปใช้เวอร์ชันก่อนหน้า"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr ""
+"สิ่งที่การอัปเดตแต่ละครั้งเปลี่ยนไป ตามวันที่: EvenKeelOS แพ็กเกจระบบ และแอป"
+
+msgid "What updated"
+msgstr "มีอะไรอัปเดตบ้าง"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr ""
+"ประวัติ การเปลี่ยนแปลง บันทึกการเปลี่ยนแปลง มีอะไรใหม่ เวอร์ชัน อัปเดตแล้ว "
+"ล็อก"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: เพิ่มแล้ว"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: ลบแล้ว"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: อัปเดตแล้ว"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} แอป"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "การเปลี่ยนแปลงใน EvenKeelOS {n} รายการ"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "แพ็กเกจระบบ {n} รายการ"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "ดูว่าการอัปเดตแต่ละครั้งเปลี่ยนอะไรบ้างตามวันที่ได้ใน Wheelhouse"
+
+msgid "This system version was taken out before it was used."
+msgstr "เวอร์ชันระบบนี้ถูกนำออกก่อนที่จะได้ใช้งาน"

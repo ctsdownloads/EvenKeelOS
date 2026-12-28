@@ -5,7 +5,7 @@
 dnf5 -y install /usr/bin/gettext /usr/bin/msgfmt
 command -v gettext >/dev/null || fail "gettext is missing: the shell tools can't show their words"
 # Shared modules (windows, network places, what works, startup room, program paths) and every Wheelhouse job file.
-install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py /ctx/evenkeel_os_trial.py \
+install -Dm644 -t /usr/lib/evenkeel-os /ctx/evenkeel_os_ui.py /ctx/evenkeel_os_network.py /ctx/evenkeel_os_health.py /ctx/evenkeel_os_trial.py /ctx/evenkeel_os_history.py \
   /ctx/evenkeel_os_bootspace.py /ctx/evenkeel_os_jobs.py /ctx/evenkeel_os_paths.py /ctx/evenkeel_os_tool_*.py
 python3 -I /ctx/check-modules-load.py shared || fail "the shared modules do not load"
 # Started from Wheelhouse, a tool's windows show inside it through evenkeel-os-dialog.
@@ -93,7 +93,19 @@ install -Dm755 /ctx/evenkeel-os-updates-stuck /usr/libexec/evenkeel-os-updates-s
 install -Dm644 -t /usr/lib/systemd/system /ctx/evenkeel-os-updates-stuck.service /ctx/evenkeel-os-updates-stuck.timer
 worked=$(python3 -I /ctx/build-values.py update-worked)
 grep -aqF "$worked" /usr/bin/uupd || fail "uupd no longer says when an update worked"
-[ ! -e /usr/lib/systemd/system/uupd-manual.service.d ] || fail "System Update's own run has a drop-in; check it is not paused"
+# What updated in Wheelhouse: each updater notes what was installed before and after it, and each start its version.
+install -Dm755 /ctx/evenkeel-os-update-history /usr/libexec/evenkeel-os-update-history
+install -Dm644 -t /usr/lib/systemd/system /ctx/evenkeel-os-update-history.service /ctx/evenkeel-os-update-history@.service
+ln -sfn ../evenkeel-os-update-history.service \
+  /usr/lib/systemd/system/multi-user.target.wants/evenkeel-os-update-history.service
+mapfile -t updaters < <(python3 -I /ctx/build-values.py updaters)
+[ "${#updaters[@]}" = 3 ] || fail "the updaters that note what they changed couldn't be read"
+for u in "${updaters[@]}"; do
+  [ -f "/usr/lib/systemd/system/$u.service" ] || fail "$u.service is missing, so What updated would not list its updates"
+  install -Dm644 /ctx/52-evenkeel-os-history.conf "/usr/lib/systemd/system/$u.service.d/52-evenkeel-os-history.conf"
+done
+[ "$(ls /usr/lib/systemd/system/uupd-manual.service.d)" = 52-evenkeel-os-history.conf ] \
+  || fail "System Update's own run has another drop-in; check it is not paused"
 pause=/var/lib/evenkeel-os/updates-paused-until
 mkdir -p "${pause%/*}"
 echo $(( $(date +%s) + 3600 )) > "$pause"

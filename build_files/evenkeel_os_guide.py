@@ -274,6 +274,12 @@ TOPICS = [
              (N_("To update now: open Wheelhouse, Updates and disk, and click Update now. When a new version is "
                  "ready, the same button says Restart now, as on Home."), "page:updates"),
          ]),
+         (N_("See what an update changed"), [
+             (N_("Open Wheelhouse, Updates and disk, What updated. Each update of the last year is listed by date, "
+                 "automatic ones too."), "page:history"),
+             (N_("Click an update to see the changes to EvenKeelOS, the system packages and the apps, with their "
+                 "versions."), ""),
+         ]),
          (N_("Turn automatic updates off or on"), [
              (N_("Open Wheelhouse, Updates and disk, Automatic updates. On is recommended."), "page:updates"),
              (N_("Click Turn off or Turn on. Turning them off asks for your password."), ""),

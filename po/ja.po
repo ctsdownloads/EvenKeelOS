@@ -9298,3 +9298,127 @@ msgid ""
 msgstr ""
 "インターネットが切れたときなど、アップデートが完了できない場合は、メッセージを出さずに自動でもう一度試します。3 "
 "日分の別々の日にアップデートが失敗し続けた場合にだけ、お知らせが表示されます。"
+
+msgid "A newer build of the system with the same programs"
+msgstr "同じプログラムを含む、より新しいビルドのシステム"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "使われる前に、より新しいシステムバージョンに置き換えられました。"
+
+msgid "Apps in boxes"
+msgstr "ボックス内のアプリ"
+
+msgid "Automatic update"
+msgstr "自動更新"
+
+msgid "Changes outside updates"
+msgstr "アップデート以外の変更"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr "アップデートをクリックすると、EvenKeelOS、システムパッケージ、アプリの変更内容とバージョンが表示されます。"
+
+msgid "Daily check of added apps"
+msgstr "追加したアプリの毎日の確認"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr "過去1年間の各アップデートと、その変更内容です。クリックすると一覧が表示されます。"
+
+msgid "EvenKeelOS changes"
+msgstr "EvenKeelOS の変更"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "取り消された EvenKeelOS の変更"
+
+msgid "Firmware"
+msgstr "ファームウェア"
+
+msgid "Firmware update"
+msgstr "ファームウェアのアップデート"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr "前回の確認以降に、ご自身または Bazaar などのアプリによって行われた変更です。"
+
+msgid "Nothing to show yet"
+msgstr "まだ表示するものはありません"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Wheelhouse を開き、「アップデートとディスク」にある「更新内容」を選びます。過去1年間のアップデートが、自動更新も含めて日付順に表示されます。"
+
+msgid "See what an update changed"
+msgstr "アップデートの変更内容を見る"
+
+msgid "System packages"
+msgstr "システムパッケージ"
+
+msgid "The new system version starts at the next restart."
+msgstr "新しいシステムバージョンは、次回再起動時に起動します。"
+
+msgid "The next update is listed here."
+msgstr "次のアップデートはここに表示されます。"
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "このシステムバージョンは {when} に初めて起動しました。"
+
+msgid "Used the newer version again"
+msgstr "新しいバージョンを再び使用"
+
+msgid "Went back to the version before"
+msgstr "前のバージョンに戻した"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr "各アップデートの変更内容を日付順に表示：EvenKeelOS、システムパッケージ、アプリ"
+
+msgid "What updated"
+msgstr "更新内容"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr "履歴 変更 変更履歴 新着 バージョン 更新 アップデート ログ"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}：追加"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}：削除"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}：更新"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n}個のアプリ"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "EvenKeelOS の変更{n}件"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "システムパッケージ{n}個"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}、{time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "各アップデートの変更内容を Wheelhouse で日付順に確認できます"
+
+msgid "This system version was taken out before it was used."
+msgstr "このシステムバージョンは、使われる前に取り消されました。"

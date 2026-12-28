@@ -550,6 +550,11 @@ def deployments(*flags, timeout=120):
     return ds if isinstance(ds, list) else None
 
 
+def version_folder(deployment):
+    """Where a system version's files are on the disk."""
+    return host_path(f"/ostree/deploy/{deployment['osname']}/deploy/{deployment['checksum']}.{deployment['serial']}")
+
+
 def requested(deployment):
     """The package names added to a system version, by name or from a file (listed as name-version-release.arch)."""
     return set(deployment.get("requested-packages", [])) | \

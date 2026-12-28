@@ -2,6 +2,7 @@
 from evenkeel_os_gtk import Adw, GObject, Gtk
 import evenkeel_os_boot_page as boot_page
 import evenkeel_os_help_page as help_page
+import evenkeel_os_history_page as history_page
 import evenkeel_os_home as home_page
 import evenkeel_os_letin_page as letin_page
 import evenkeel_os_look_page as look_page
@@ -125,6 +126,9 @@ class ToolCards:
                                               _(boot_page.LINE)), boot.groups)
         self.detail_page("ports", tiles.Banner("security-high-symbolic", tiles.CROWS_NEST, _("Apps and ports let in"),
                                                _(letin_page.LINE)), [w.network.let_in.group])
+        self.history = history_page.HistoryPage()
+        self.detail_page("history", tiles.Banner("view-list-symbolic", tiles.ENGINE_ROOM, _("What updated"),
+                                                 _(history_page.LINE)), [self.history.box])
         camera = next(t for t in w.tools if t.action == "webcam")
         self.detail_page("webcam", tiles.Banner(camera.icon, tiles.WHEELHOUSE, tr(camera.title), tr(camera.about)),
                          [w.webcam.group])

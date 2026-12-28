@@ -186,6 +186,10 @@ on a metered connection (such as a phone hotspot) or because another update was
 running, changes nothing in the count. System Update in Wheelhouse still reports
 its own result.
 
+**What updated** in Wheelhouse, Updates and disk lists each update by date with what
+it changed, automatic ones included. See
+[What updated](wheelhouse.md#what-updated).
+
 **System Update** in Wheelhouse, Updates and disk updates now, with no password for the person at
 the computer (from anywhere else, it asks). It shows the download and install
 steps, lists what's new, and warns first on a low battery.

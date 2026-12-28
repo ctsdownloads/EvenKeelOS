@@ -58,6 +58,19 @@ update() {
   [ "$rc" = 0 ] || step stop-updates >> "$OUT/$1.txt" 2>&1
   return "$rc"
 }
+# What updated in Wheelhouse: the newest entries ($2, a jq test on one) must have what just happened. $1 says it.
+listed() {
+  local list=/var/lib/evenkeel-os/update-history/computer.json
+  if on "for _ in {1..30}; do
+           new=\$(rpm-ostree status --json | jq -r '[.deployments[] | select(.staged)][0].checksum')
+           jq -e --arg new \"\$new\" 'any(.entries[]; $2) and (.system.packages | length > 1000)' $list >/dev/null && exit
+           sleep 2
+         done; exit 1"; then pass "What updated lists $1."
+  else
+    fail "What updated doesn't list $1 (what-updated.txt)."
+    on "jq 'del(.system.packages)' $list" > "$OUT/what-updated.txt"
+  fi
+}
 newer_release() {
   step newer-release "$1" > "$OUT/release-$1.txt" 2>&1 || stop "the newer release couldn't be made (release-$1.txt)."
 }
@@ -87,17 +100,20 @@ say "An automatic update to a newer release, with nothing added to the system:"
 newer_release automatic
 if update automatic automatic-update; then pass "the automatic update finished without an error."
 else stop "the automatic update failed (automatic.txt and uupd-automatic.txt)."; fi
+listed "the automatic update" ".how == \"uupd\" and .system.to == \$new"
 started_release automatic
 
 say "Turning on the full codecs the way the setup window does:"
 step full-codecs > "$OUT/full-codecs.txt" 2>&1 || stop "turning on the full codecs failed (full-codecs.txt)."
 restart full-codecs
 codecs_work "After turning them on"
+listed "the codecs added to the system" 'any(.system.packages[]?; .[0] == "ffmpeg" and .[1] == null)'
 
 say "Update 1, to a newer release:"
 newer_release update-1
 if update update-1 system-update; then pass "System Update finished without an error."
 else stop "System Update failed (update-1.txt and uupd-update-1.txt)."; fi
+listed "System Update" ".how == \"uupd-manual\" and .system.to == \$new"
 started_release update-1
 codecs_work "After update 1"
 if "${SSH[@]}" /usr/libexec/evenkeel-os-boot-check > "$OUT/desktop-checks.txt" 2>&1; then
