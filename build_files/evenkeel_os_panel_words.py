@@ -12,11 +12,11 @@ ZONE_TITLES = {net.HOME: N_("{name} is your home network"), net.WORK: N_("{name}
 NETWORK_COLOURS = {net.HOME: "ek-home", net.PUBLIC: "ek-public"}      # Work keeps the navy every banner has
 # A tool that opens a page of Wheelhouse's own, and the page; tabs, or pages inside a tab.
 SECTION_PAGES = {"layout": "look", "network": "network", "sharing": "sharing", "bootopts": "boot", "webcam": "webcam",
-                 "ports": "ports", "dark": "dark", "slides": "slides", "fonts": "fonts"}
-DETAIL_CARDS = ("bootopts", "webcam")        # pages inside a tab opened from a card of their tool's own
+                 "ports": "ports", "history": "history", "dark": "dark", "slides": "slides", "fonts": "fonts"}
+DETAIL_CARDS = ("bootopts", "webcam", "history")        # pages inside a tab opened from a card of their tool's own
 # The tab each page inside a tab is under.
-DETAIL_TAB = {"boot": "updates", "ports": "network", "webcam": "apps", "dark": "look", "slides": "look",
-              "fonts": "look", "terminal": "help"}
+DETAIL_TAB = {"boot": "updates", "history": "updates", "ports": "network", "webcam": "apps", "dark": "look",
+              "slides": "look", "fonts": "look", "terminal": "help"}
 
 
 class NetworkBanner(NamedTuple):

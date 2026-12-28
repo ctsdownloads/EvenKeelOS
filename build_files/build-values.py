@@ -13,6 +13,7 @@ VALUES = {
     "test-services": lambda: list(health.TEST_SERVICES),         # the services "A system service fails" may break
     "fingerprint-readers": lambda: [str(len(health.fprint_ids()))],  # how many readers the trial check knows
     "update-worked": lambda: [load_program("/usr/libexec/evenkeel-os-updates-stuck", "stuck").WORKED],  # uupd's words
+    "updaters": lambda: list(load_program("/usr/libexec/evenkeel-os-update-history", "note").UNITS),  # their services
 }
 
 

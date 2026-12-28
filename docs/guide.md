@@ -259,6 +259,11 @@ Automatic updates, undoing an update and firmware.
 3. If an update can't finish, for example when the internet drops, it tries again by itself without a message. Only if updates keep failing on 3 different days does a note say so.
 4. To update now: open Wheelhouse, Updates and disk, and click Update now. When a new version is ready, the same button says Restart now, as on Home.
 
+### See what an update changed
+
+1. Open Wheelhouse, Updates and disk, What updated. Each update of the last year is listed by date, automatic ones too.
+2. Click an update to see the changes to EvenKeelOS, the system packages and the apps, with their versions.
+
 ### Turn automatic updates off or on
 
 1. Open Wheelhouse, Updates and disk, Automatic updates. On is recommended.

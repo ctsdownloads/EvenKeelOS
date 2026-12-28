@@ -213,3 +213,38 @@ def test_progress_reads_lines_split_across_reads_and_reports_quiet_times(update,
     assert capsys.readouterr().out == ("0\n# Updating Flatpak: x\n"
                                        "# Updating Flatpak: x  (still working, 2 min so far)\n"
                                        "# Updating the system: it is already up to date.\n")
+
+
+def version_with(computer, titles, **fields):
+    """A system version on the disk with these lines in its list of changes."""
+    d = {"osname": "default", "checksum": "abc", "serial": 0, "timestamp": 1_798_000_000, **fields}
+    share = update_helper.health.version_folder(d) / "usr/share/evenkeel-os"
+    share.mkdir(parents=True)
+    (share / "changes.txt").write_text("\n".join(titles))
+    return d
+
+
+def whats_new_says(monkeypatch, versions, capsys):
+    monkeypatch.setattr(update_helper.health, "deployments", lambda: versions)
+    update_helper.whats_new()
+    return capsys.readouterr().out
+
+
+def test_whats_new_lists_the_waiting_versions_own_changes(computer, monkeypatch, capsys):
+    here = computer / "usr/share/evenkeel-os"
+    here.mkdir(parents=True)
+    (here / "changes.txt").write_text("2026-12-26\tAlready here (#1)\n")
+    waiting = version_with(computer, ["2026-12-27\tFish & chips (#3)", "2026-12-27\tBuild: tidy (#2)",
+                                      "2026-12-26\tAlready here (#1)", "2020-01-01\tLong ago"], staged=True)
+    running = {**waiting, "staged": False, "booted": True, "timestamp": 1_798_000_000}
+    assert whats_new_says(monkeypatch, [waiting, running], capsys) == "What is new:\n- Fish &amp; chips\n"
+
+
+def test_whats_new_shows_eight_and_counts_the_rest(computer, monkeypatch, capsys):
+    waiting = version_with(computer, [f"2027-01-01\tChange {n}" for n in range(10)], staged=True)
+    said = whats_new_says(monkeypatch, [waiting, {**waiting, "staged": False, "booted": True}], capsys)
+    assert said.splitlines()[-2:] == ["- Change 7", "- and 2 more"]
+
+
+def test_whats_new_says_nothing_with_no_version_waiting(monkeypatch, capsys):
+    assert whats_new_says(monkeypatch, None, capsys) == ""

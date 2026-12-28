@@ -10161,3 +10161,141 @@ msgstr ""
 "връзката прекъсне, тя опитва отново сама, без съобщение. Само ако "
 "актуализациите продължат да се провалят в 3 различни дни, ще получите "
 "известие за това."
+
+msgid "A newer build of the system with the same programs"
+msgstr "По-нова компилация на системата със същите програми"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "По-нова версия на системата я замени, преди да бъде използвана."
+
+msgid "Apps in boxes"
+msgstr "Приложения в кутии за приложения"
+
+msgid "Automatic update"
+msgstr "Автоматична актуализация"
+
+msgid "Changes outside updates"
+msgstr "Промени извън актуализациите"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"Щракнете върху актуализация, за да видите промените в EvenKeelOS, системните"
+" пакети и приложенията заедно с версиите им."
+
+msgid "Daily check of added apps"
+msgstr "Ежедневна проверка на добавените приложения"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"Всяка актуализация от последната година и какво е променила. Щракнете върху "
+"някоя, за да видите списъка."
+
+msgid "EvenKeelOS changes"
+msgstr "Промени в EvenKeelOS"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "Премахнати промени в EvenKeelOS"
+
+msgid "Firmware"
+msgstr "Фърмуер"
+
+msgid "Firmware update"
+msgstr "Актуализация на фърмуера"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr ""
+"Направени след последната проверка от вас или от приложение като Bazaar."
+
+msgid "Nothing to show yet"
+msgstr "Все още няма какво да се покаже"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Отворете Wheelhouse, „Актуализации и диск“, „Какво е актуализирано“. Всяка "
+"актуализация от последната година е изброена по дата, включително "
+"автоматичните."
+
+msgid "See what an update changed"
+msgstr "Вижте какво е променила дадена актуализация"
+
+msgid "System packages"
+msgstr "Системни пакети"
+
+msgid "The new system version starts at the next restart."
+msgstr ""
+"Новата версия на системата ще се стартира при следващото рестартиране."
+
+msgid "The next update is listed here."
+msgstr "Следващата актуализация ще се покаже тук."
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "Тази версия на системата се стартира за първи път на {when}."
+
+msgid "Used the newer version again"
+msgstr "По-новата версия отново се използва"
+
+msgid "Went back to the version before"
+msgstr "Извършено връщане към предишната версия"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr ""
+"Какво е променила всяка актуализация, по дата: EvenKeelOS, системни пакети и"
+" приложения"
+
+msgid "What updated"
+msgstr "Какво е актуализирано"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr ""
+"история промени списък с промени какво ново версии актуализирано дневник"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: добавяне"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: премахване"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: актуализиране"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} приложение"
+msgstr[1] "{n} приложения"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "{n} промяна в EvenKeelOS"
+msgstr[1] "{n} промени в EvenKeelOS"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "{n} системен пакет"
+msgstr[1] "{n} системни пакета"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "Вижте в Wheelhouse какво е променила всяка актуализация, по дата"
+
+msgid "This system version was taken out before it was used."
+msgstr "Тази версия на системата беше премахната, преди да бъде използвана."

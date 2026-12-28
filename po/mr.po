@@ -9952,3 +9952,136 @@ msgstr ""
 "इंटरनेट बंद पडल्यासारख्या कारणाने एखादे अपडेट पूर्ण होऊ शकले नाही, तर "
 "कोणताही संदेश न दाखवता ते आपोआप पुन्हा प्रयत्न करते. 3 वेगवेगळ्या दिवशी "
 "अपडेट्स सतत अयशस्वी झाले तरच तसे सांगणारी सूचना येते."
+
+msgid "A newer build of the system with the same programs"
+msgstr "त्याच प्रोग्राम्ससह सिस्टमची नवीन बिल्ड"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "ती वापरली जाण्यापूर्वीच नवीन सिस्टम आवृत्तीने तिची जागा घेतली."
+
+msgid "Apps in boxes"
+msgstr "बॉक्समधील ॲप्स"
+
+msgid "Automatic update"
+msgstr "स्वयंचलित अपडेट"
+
+msgid "Changes outside updates"
+msgstr "अपडेट्सच्या बाहेरील बदल"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"EvenKeelOS, सिस्टम पॅकेजेस आणि ॲप्समधील बदल त्यांच्या आवृत्त्यांसह "
+"पाहण्यासाठी एखाद्या अपडेटवर क्लिक करा."
+
+msgid "Daily check of added apps"
+msgstr "जोडलेल्या ॲप्सची दैनिक तपासणी"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"गेल्या वर्षातील प्रत्येक अपडेट आणि त्याने केलेले बदल. यादी पाहण्यासाठी "
+"एखाद्यावर क्लिक करा."
+
+msgid "EvenKeelOS changes"
+msgstr "EvenKeelOS मधील बदल"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "काढून टाकलेले EvenKeelOS बदल"
+
+msgid "Firmware"
+msgstr "फर्मवेअर"
+
+msgid "Firmware update"
+msgstr "फर्मवेअर अपडेट"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr "शेवटच्या तपासणीनंतर तुम्ही किंवा Bazaar सारख्या ॲपने केलेले."
+
+msgid "Nothing to show yet"
+msgstr "अजून दाखवण्यासारखे काही नाही"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Wheelhouse उघडा, अपडेट्स आणि डिस्क, काय अपडेट झाले. गेल्या वर्षातील प्रत्येक"
+" अपडेट, स्वयंचलित अपडेट्ससह, तारखेनुसार दिलेले आहे."
+
+msgid "See what an update changed"
+msgstr "अपडेटने काय बदलले ते पहा"
+
+msgid "System packages"
+msgstr "सिस्टम पॅकेजेस"
+
+msgid "The new system version starts at the next restart."
+msgstr "नवीन सिस्टम आवृत्ती पुढील रीस्टार्टला सुरू होईल."
+
+msgid "The next update is listed here."
+msgstr "पुढील अपडेट येथे दिसेल."
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "ही सिस्टम आवृत्ती पहिल्यांदा {when} रोजी सुरू झाली."
+
+msgid "Used the newer version again"
+msgstr "नवीन आवृत्ती पुन्हा वापरली"
+
+msgid "Went back to the version before"
+msgstr "आधीच्या आवृत्तीवर परत गेले"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr ""
+"प्रत्येक अपडेटने काय बदलले, तारखेनुसार: EvenKeelOS, सिस्टम पॅकेजेस आणि ॲप्स"
+
+msgid "What updated"
+msgstr "काय अपडेट झाले"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr "इतिहास बदल चेंजलॉग नवीन काय आवृत्त्या अपडेट लॉग"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: जोडले"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: काढले"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: अपडेट केले"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} ॲप"
+msgstr[1] "{n} ॲप्स"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "EvenKeelOS मधील {n} बदल"
+msgstr[1] "EvenKeelOS मधील {n} बदल"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "{n} सिस्टम पॅकेज"
+msgstr[1] "{n} सिस्टम पॅकेजेस"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "प्रत्येक अपडेटने काय बदलले ते Wheelhouse मध्ये तारखेनुसार पहा"
+
+msgid "This system version was taken out before it was used."
+msgstr "ही सिस्टम आवृत्ती वापरली जाण्यापूर्वीच काढून टाकली गेली."

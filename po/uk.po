@@ -10135,3 +10135,141 @@ msgstr ""
 "Якщо оновлення не може завершитися, наприклад коли зникає інтернет, воно "
 "саме пробує знову без жодних повідомлень. Сповіщення з’явиться, лише якщо "
 "оновлення не вдаватимуться протягом 3 різних днів."
+
+msgid "A newer build of the system with the same programs"
+msgstr "Новіша збірка системи з тими самими програмами"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "Новіша версія системи замінила її ще до використання."
+
+msgid "Apps in boxes"
+msgstr "Програми в контейнерах"
+
+msgid "Automatic update"
+msgstr "Автоматичне оновлення"
+
+msgid "Changes outside updates"
+msgstr "Зміни поза оновленнями"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"Натисніть оновлення, щоб побачити зміни в EvenKeelOS, системних пакунках і "
+"програмах разом із їхніми версіями."
+
+msgid "Daily check of added apps"
+msgstr "Щоденна перевірка доданих програм"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"Кожне оновлення за останній рік і те, що воно змінило. Натисніть одне з них,"
+" щоб побачити список."
+
+msgid "EvenKeelOS changes"
+msgstr "Зміни в EvenKeelOS"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "Прибрані зміни в EvenKeelOS"
+
+msgid "Firmware"
+msgstr "Мікропрограма"
+
+msgid "Firmware update"
+msgstr "Оновлення мікропрограми"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr ""
+"Зроблено після останньої перевірки вами або програмою на зразок Bazaar."
+
+msgid "Nothing to show yet"
+msgstr "Поки що нічого показати"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Відкрийте Wheelhouse, «Оновлення та диск», «Що оновилося». Кожне оновлення "
+"за останній рік наведено за датою, зокрема й автоматичні."
+
+msgid "See what an update changed"
+msgstr "Подивіться, що змінило оновлення"
+
+msgid "System packages"
+msgstr "Системні пакунки"
+
+msgid "The new system version starts at the next restart."
+msgstr "Нова версія системи запрацює після наступного перезавантаження."
+
+msgid "The next update is listed here."
+msgstr "Наступне оновлення з’явиться тут."
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "Ця версія системи вперше запустилася {when}."
+
+msgid "Used the newer version again"
+msgstr "Знову використано новішу версію"
+
+msgid "Went back to the version before"
+msgstr "Повернення до попередньої версії"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr ""
+"Що змінило кожне оновлення, за датою: EvenKeelOS, системні пакунки та "
+"програми"
+
+msgid "What updated"
+msgstr "Що оновилося"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr "історія зміни журнал змін що нового версії оновлено журнал"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: додано"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: видалено"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: оновлено"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} програма"
+msgstr[1] "{n} програми"
+msgstr[2] "{n} програм"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "{n} зміна в EvenKeelOS"
+msgstr[1] "{n} зміни в EvenKeelOS"
+msgstr[2] "{n} змін в EvenKeelOS"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "{n} системний пакунок"
+msgstr[1] "{n} системні пакунки"
+msgstr[2] "{n} системних пакунків"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "Дивіться у Wheelhouse, що змінило кожне оновлення, за датою"
+
+msgid "This system version was taken out before it was used."
+msgstr "Цю версію системи прибрали ще до використання."

@@ -250,7 +250,7 @@ def test_the_window_builds_its_pages_tabs_and_handlers_in_order(panel, monkeypat
     tab_keys = [key for key, _name, _icon, _parts in sys.modules["evenkeel_os_window_tools"].TABS]
     assert [args[1] for args in opened.stack.told("add_named")] == (
         tab_keys + ["search", "tool", "guide"] + [f"guide-{topic[0]}" for topic in guide.TOPICS] +
-        ["boot", "ports", "webcam", "dark", "slides", "fonts", "terminal"])
+        ["boot", "ports", "history", "webcam", "dark", "slides", "fonts", "terminal"])
     assert list(opened.top.tabs) == tab_keys
     assert ("close-request", opened.on_close, ()) in opened.handlers
     assert [step for step in JOURNAL if step in INIT_STEPS] == INIT_STEPS[:-1] + [INIT_STEPS[-1]] * len(threads)

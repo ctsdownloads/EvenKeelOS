@@ -10057,3 +10057,137 @@ msgstr ""
 "इन्टरनेट काटिँदा जस्तो अवस्थामा कुनै अपडेट पूरा हुन सकेन भने, कुनै सन्देश "
 "नदेखाई आफैं फेरि प्रयास गर्छ। 3 वटा फरक दिनमा अपडेटहरू असफल भइरहे मात्र "
 "त्यसबारे सूचना आउँछ।"
+
+msgid "A newer build of the system with the same programs"
+msgstr "उही प्रोग्रामहरू भएको सिस्टमको नयाँ बिल्ड"
+
+msgid "A newer system version replaced it before it was used."
+msgstr "यो प्रयोग हुनुअघि नै नयाँ सिस्टम संस्करणले यसलाई प्रतिस्थापन गर्‍यो।"
+
+msgid "Apps in boxes"
+msgstr "बक्सहरूमा भएका एपहरू"
+
+msgid "Automatic update"
+msgstr "स्वचालित अपडेट"
+
+msgid "Changes outside updates"
+msgstr "अपडेटबाहेकका परिवर्तनहरू"
+
+msgid ""
+"Click an update to see the changes to EvenKeelOS, the system packages and "
+"the apps, with their versions."
+msgstr ""
+"EvenKeelOS, सिस्टम प्याकेजहरू र एपहरूमा भएका परिवर्तनहरू तिनका संस्करणसहित "
+"हेर्न कुनै अपडेटमा क्लिक गर्नुहोस्।"
+
+msgid "Daily check of added apps"
+msgstr "थपिएका एपहरूको दैनिक जाँच"
+
+msgid ""
+"Each update of the last year, with what it changed. Click one to see the "
+"list."
+msgstr ""
+"पछिल्लो एक वर्षका हरेक अपडेट र तिनले गरेका परिवर्तनहरू। सूची हेर्न कुनै एकमा"
+" क्लिक गर्नुहोस्।"
+
+msgid "EvenKeelOS changes"
+msgstr "EvenKeelOS का परिवर्तनहरू"
+
+msgid "EvenKeelOS changes taken out"
+msgstr "हटाइएका EvenKeelOS परिवर्तनहरू"
+
+msgid "Firmware"
+msgstr "फर्मवेयर"
+
+msgid "Firmware update"
+msgstr "फर्मवेयर अपडेट"
+
+msgid "Made since the last check, by you or by an app like Bazaar."
+msgstr "पछिल्लो जाँचपछि तपाईंले वा Bazaar जस्तो एपले गरेका।"
+
+msgid "Nothing to show yet"
+msgstr "देखाउनका लागि अहिलेसम्म केही छैन"
+
+msgid ""
+"Open Wheelhouse, Updates and disk, What updated. Each update of the last "
+"year is listed by date, automatic ones too."
+msgstr ""
+"Wheelhouse खोल्नुहोस्, अपडेटहरू र डिस्क, के अपडेट भयो। पछिल्लो एक वर्षका "
+"हरेक अपडेट, स्वचालित पनि, मितिअनुसार सूचीबद्ध छन्।"
+
+msgid "See what an update changed"
+msgstr "अपडेटले के परिवर्तन गर्‍यो हेर्नुहोस्"
+
+msgid "System packages"
+msgstr "सिस्टम प्याकेजहरू"
+
+msgid "The new system version starts at the next restart."
+msgstr "नयाँ सिस्टम संस्करण अर्को रिस्टार्टमा सुरु हुन्छ।"
+
+msgid "The next update is listed here."
+msgstr "अर्को अपडेट यहाँ सूचीबद्ध हुनेछ।"
+
+#, python-brace-format
+msgid "This system version first started on {when}."
+msgstr "यो सिस्टम संस्करण पहिलो पटक {when} मा सुरु भएको थियो।"
+
+msgid "Used the newer version again"
+msgstr "नयाँ संस्करण फेरि प्रयोग गरियो"
+
+msgid "Went back to the version before"
+msgstr "अघिल्लो संस्करणमा फर्कियो"
+
+msgid ""
+"What each update changed, by date: EvenKeelOS, system packages and apps"
+msgstr ""
+"हरेक अपडेटले के परिवर्तन गर्‍यो, मितिअनुसार: EvenKeelOS, सिस्टम प्याकेजहरू र"
+" एपहरू"
+
+msgid "What updated"
+msgstr "के अपडेट भयो"
+
+msgid "history changes changelog what's new versions updated log"
+msgstr "इतिहास परिवर्तनहरू परिवर्तन लग नयाँ के छ संस्करणहरू अपडेट लग"
+
+#, python-brace-format
+msgid "{name}: added"
+msgstr "{name}: थपियो"
+
+#, python-brace-format
+msgid "{name}: removed"
+msgstr "{name}: हटाइयो"
+
+#, python-brace-format
+msgid "{name}: updated"
+msgstr "{name}: अपडेट भयो"
+
+#, python-brace-format
+msgid "{n} app"
+msgid_plural "{n} apps"
+msgstr[0] "{n} एप"
+msgstr[1] "{n} एपहरू"
+
+#, python-brace-format
+msgid "{n} change to EvenKeelOS"
+msgid_plural "{n} changes to EvenKeelOS"
+msgstr[0] "EvenKeelOS मा {n} परिवर्तन"
+msgstr[1] "EvenKeelOS मा {n} परिवर्तनहरू"
+
+#, python-brace-format
+msgid "{n} system package"
+msgid_plural "{n} system packages"
+msgstr[0] "{n} सिस्टम प्याकेज"
+msgstr[1] "{n} सिस्टम प्याकेजहरू"
+
+#. Translators: what happened and the time of day, like "Automatic update,
+#. 4:12 AM".
+#, python-brace-format
+msgid "{what}, {time}"
+msgstr "{what}, {time}"
+
+#. Translators: a change in an update, listed under What is new
+msgid "See what each update changed, by date, in Wheelhouse"
+msgstr "हरेक अपडेटले के परिवर्तन गर्‍यो, Wheelhouse मा मितिअनुसार हेर्नुहोस्"
+
+msgid "This system version was taken out before it was used."
+msgstr "यो सिस्टम संस्करण प्रयोग हुनुअघि नै हटाइयो।"

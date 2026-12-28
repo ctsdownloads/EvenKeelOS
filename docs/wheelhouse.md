@@ -32,7 +32,7 @@ The seven tabs, left to right:
 Every tab starts with a colored banner (its icon, the part of the ship it is, its title and a line about it), then its
 tools as cards under their headings, three or four in a row. A card's name and line open its tool; a card with a
 switch, like Webcam Control, works from the switch too. In a narrow window the cards go one under another. Some cards
-open a page inside the tab, with a button at the top back to the tab: Boot options (Updates and disk), Apps and ports
+open a page inside the tab, with a button at the top back to the tab: What updated and Boot options (Updates and disk), Apps and ports
 let in (Network safety), Webcam Control (Apps), Light and dark, Wallpaper slideshow and Fonts and text size (Look and
 feel), and Prefer the terminal? (Help).
 
@@ -73,11 +73,31 @@ new version ready), amber when they need you, and its button is always the same 
 | Item | What it does |
 |------|--------------|
 | Update button | On the banner, the same update step as the top of Home: **Restart now** when a new version is ready (open apps are asked to close first), **Resume now** when updates are paused, **Turn on** when they're off, otherwise **Update now**, which runs System Update |
+| What updated | Opens a page inside the tab that lists each update by date. See [What updated](#what-updated) |
 | Automatic updates | Turns daily updates on or off. On is recommended. Shows On, Paused or Off. After an undo it shows the pause, with **Resume now** |
 | Update firmware | Installs BIOS and device firmware updates. Keep it plugged in. When a Secure Boot security update doesn't fit in the computer's firmware storage, it says how to make room. See below |
 | Undo the last update | Goes back to the version before the last update |
 
 While automatic updates are on, VPNs, codecs and apps added to the system are checked every day too.
+
+### What updated
+
+Each update of the last year by date, newest first: automatic updates, System Update, the daily check of added apps,
+firmware updates, and going back to the version before. Click one to see:
+
+- **EvenKeelOS changes**: every change to EvenKeelOS itself in that update.
+- **System packages**: each one added, removed or changed, with its old and new version.
+- **Apps**: from the app store, Homebrew and app boxes. An app box lists only the apps you put in it.
+
+Under each update it says when its system version first started, that it starts at the next restart, or that it was
+replaced or taken out before it was used. What you install or remove yourself between updates, and what an app like Bazaar
+updates, is listed as **Changes outside updates**, on the day it was noticed. An app with no new version number just says
+updated. Nothing pops up.
+
+The first time a computer has this page, it lists only the update it came with and
+the firmware updates of the last year. On a shared computer, everyone sees the
+system and the apps everyone has, and only you see your own apps. The lists stay on the computer, in
+`/var/lib/evenkeel-os/update-history`.
 
 ### Apps
 

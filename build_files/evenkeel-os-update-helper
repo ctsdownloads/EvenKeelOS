@@ -1,7 +1,6 @@
 #!/usr/bin/python3 -I
 """System Update's helpers: staged, failed-parts, low-battery, progress, whats-new."""
 
-import gettext
 import json
 import os
 import re
@@ -12,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_history as history  # noqa: E402
 from evenkeel_os_ui import N_, _, human, ngettext  # noqa: E402
 
 SECONDS_PER_MINUTE = 60
@@ -262,24 +262,20 @@ def whats_new():
         ds = health.deployments() or []
         new = next(d for d in ds if d.get("staged"))
         now = next(d for d in ds if d.get("booted"))
-        root = Path(f"/ostree/deploy/{new['osname']}/deploy/{new['checksum']}.{new['serial']}")
+        root = health.version_folder(new)
         lines = (root / "usr/share/evenkeel-os/changes.txt").read_text().splitlines()
     except (KeyError, StopIteration, OSError):
-        sys.exit()
-    try:
-        have = set(Path("/usr/share/evenkeel-os/changes.txt").read_text().splitlines())
-    except OSError:
-        have = set()
+        return
+    have = set(health.read("/usr/share/evenkeel-os/changes.txt").splitlines())
     since = time.strftime("%Y-%m-%d", time.gmtime(int(now.get("timestamp", 0))))
     # The titles' translations come with the new version (po/whats-new.txt), so read them from there.
-    titles = gettext.translation("evenkeel-os", localedir=root / "usr/share/locale", fallback=True)
+    words = history.change_words(new)
     out = []
     for line in lines:
-        date, _tab, title = line.partition("\t")
-        if line in have or date < since or re.match(r"(README|Build)\b", title):
+        date, title = history.change_title(line)
+        if line in have or date < since or not title:
             continue
-        title = titles.gettext(re.sub(r"\s*\(#\d+\)$", "", title))
-        out.append("- " + title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+        out.append("- " + words(title).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
     if out:
         more = len(out) - 8
         rest = ngettext("- and {n} more", "- and {n} more", more).format(n=more) if more > 0 else ""
