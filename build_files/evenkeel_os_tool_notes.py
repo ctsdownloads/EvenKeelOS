@@ -6,12 +6,15 @@ from pathlib import Path
 
 import evenkeel_os_health as health
 import evenkeel_os_jobs as jobs
+import evenkeel_os_screen as screen
+import evenkeel_os_sleep as sleep
+import evenkeel_os_tool_problems as problems
 import evenkeel_os_tool_tests as rollback_tests
 import evenkeel_os_tool_updates as updates
 import evenkeel_os_trial as trial
 import evenkeel_os_ui as ui
 from evenkeel_os_paths import ADMIN_PROGRAM, TOOLS_PROGRAM
-from evenkeel_os_ui import GUI, _, ngettext, notify, say
+from evenkeel_os_ui import GUI, N_, _, ngettext, notify, say
 
 # "update|test|boot-options|settings-test|settings-failed <time>", written by greenboot (90-evenkeel-os-rolled-back.sh)
 ROLLED_BACK = Path("/var/lib/evenkeel-os/rolled-back")
@@ -20,6 +23,8 @@ ROLLED_BACK_SHOWN = jobs.STATE / "rolled-back-shown"     # the automatic rollbac
 # "repair|test <time> <saved time>", then the paths put back; written by evenkeel-os-settings in greenboot's red.d
 SETTINGS_REPAIRED = Path("/var/lib/evenkeel-os/settings-repaired")
 SETTINGS_SHOWN = jobs.STATE / "settings-repaired-shown"   # the settings repair note this user has seen
+SCREEN_SHOWN = jobs.STATE / "screen-errors-shown"         # the screen errors note this user has seen
+NOTE_DAYS = 3
 LISTED_PATHS = 10
 MAX_LISTED_NAMES = 12
 ZENITY_CANCEL_CODE = 4
@@ -162,6 +167,37 @@ def rolled_back_note():
     return 0
 
 
+def screen_note():
+    """Say once, at login, that the update stayed though the log has new screen errors, and save them to a file."""
+    found = screen.read_note()
+    if found is None or greenboot_state() != "active":
+        return 0
+    stamp, errors = found
+    if time.time() - int(stamp) > NOTE_DAYS * ui.SECONDS_PER_DAY:      # an account made later gets no old message
+        return 0
+    if SCREEN_SHOWN.is_file() and SCREEN_SHOWN.read_text().strip() == stamp:
+        return 0
+    text = (_("The update works, but the log has screen errors that weren't there before it:\n{errors}").format(
+        errors=bullets(errors)) + "\n\n" +
+        _("Your computer kept the update, because you could log in. Watch for a screen that flickers, freezes or goes "
+          "black. If that happens, now or later, you can go back to the version before: open Wheelhouse, Updates and "
+          "disk, Undo the last update."))
+    name = f"screen-errors-{time.strftime('%Y-%m-%d-%H%M', time.localtime(int(stamp)))}.txt"
+    try:
+        folder = problems.documents()
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(text + "\n")
+        text += "\n\n" + _("This is saved in {name}, in your Documents folder.").format(name=name)
+    except OSError:
+        print("The screen errors couldn't be saved to a file.")
+    notify(_("The update works, but the log has screen errors."))
+    answer = ui.ask(text, ok=_("Open Wheelhouse"), cancel=_("Close"), title=_("Screen errors"))
+    jobs.remember(SCREEN_SHOWN, stamp)
+    if answer == "ok":
+        ui.launch([TOOLS_PROGRAM, "--page=updates"])
+    return 0
+
+
 RESTART_QUESTION = Path(trial.QUESTION)    # the boot ID, then what broke
 
 
@@ -209,6 +245,78 @@ def restart_test_wording(test, kind, last, broke):
         text += "\n\n" + _("No answer in 2 minutes: it restarts by itself, because this test can leave the "
                            "screen black.")
     return text, _("Restart now"), _("Not yet")
+
+
+def sleep_dialog(*args):
+    """zenity's result for a sleep window; its exit code 1 is then only a window that couldn't open or was lost."""
+    os.environ.update(ZENITY_CANCEL=str(ZENITY_CANCEL_CODE), ZENITY_ESC=str(ZENITY_ESC_CODE))
+    return ui.zenity(*args, "--no-markup", title=_("Sleep test"))
+
+
+def answered(text, ok, cancel, *more):
+    """The button clicked in a sleep window, "esc" when it was closed, or None when it couldn't show or was lost."""
+    r = sleep_dialog("--question", f"--text={text}", f"--ok-label={ok}", f"--cancel-label={cancel}", *more)
+    if r.stdout.strip():                 # the third button, by its words
+        return r.stdout.strip()
+    return {0: ok, ZENITY_CANCEL_CODE: cancel, ZENITY_ESC_CODE: "esc"}.get(r.returncode)
+
+
+def sleep_offer(kind):
+    """Offer the sleep test after an update: sleep.RAN to run it, sleep.NO_THANKS, or 1 when no window could show."""
+    if not GUI:
+        return 1
+    if kind == "update" and jobs.SLEEP_OFFER_OFF.exists():
+        return sleep.NO_THANKS
+    text = (_("Check that sleep still works after this update?") + "\n\n" +
+            _("The screen goes dark for about 20 seconds while the computer sleeps, then it wakes up by itself. Then "
+              "it checks that everything came back, for up to a minute, and a window says how it went. Save your "
+              "work first.") + "\n\n" +
+            _("If something broke, the window offers to go back to the version before the update. If the computer "
+              "doesn't wake up, or the screen stays black, hold the power button until it turns off, then turn it on: "
+              "it goes back by itself."))
+    test_now, stop = _("Test now"), _("Don't ask again")
+    answer = answered(text, test_now, _("No thanks"), f"--extra-button={stop}")
+    if answer == stop:
+        jobs.remember(jobs.SLEEP_OFFER_OFF)
+    if answer is None:
+        return 1
+    return sleep.RAN if answer == test_now else sleep.NO_THANKS
+
+
+def sleep_broken(names):
+    """After the sleep test found a problem: sleep.RAN to go back, sleep.NO_THANKS to keep it, 1 for no answer."""
+    if not GUI:
+        return 1
+    go, keep = _("Go back now"), _("Keep this update")
+    text = (_("Sleep doesn't work right on this version.\n\nThese broke during the sleep test:\n{broke}").format(
+        broke=bullets(names)) + "\n\n" +
+        _("Go back now: the computer restarts on the version from before the update, so save your work first. Your "
+          "files and apps aren't touched. If automatic updates are on, they pause for 3 days, so the same update "
+          "doesn't come straight back.") + "\n\n" +
+        _("Keep this update: choose this if sleep already had this problem before the update. Undo the last update in "
+          "Wheelhouse can still take you back later."))
+    return {go: sleep.RAN, keep: sleep.NO_THANKS}.get(answered(text, go, keep, "--default-cancel"), 1)
+
+
+SLEEP_ENDED = {"fine": updates.SLEEP_WORKS,
+               "same": N_("Nothing new broke in the sleep test. What was already broken after a sleep still is."),
+               "stays": N_("Going back didn't work now. To go back, use Undo the last update in Wheelhouse."),
+               "restart": N_("Restart your computer to go back to the version from before the update.")}
+
+
+def sleep_told(what):
+    """Say how the sleep test ended when there's nothing to choose; 0 once it's been seen, 1 if it couldn't show."""
+    if not GUI:
+        return 1
+    seen = (0, ZENITY_CANCEL_CODE, ZENITY_ESC_CODE)
+    return int(sleep_dialog("--info", f"--text={_(SLEEP_ENDED[what])}").returncode not in seen)
+
+
+def sleep_window(window, words):
+    """One of the sleep test's windows, by the name the startup check starts it with."""
+    if window == "sleep-broken":
+        return sleep_broken(words)
+    return sleep_offer(words[0]) if window == "sleep-offer" else sleep_told(words[0])
 
 
 def restart_update_wording(kind, last, broke):

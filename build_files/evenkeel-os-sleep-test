@@ -1,0 +1,23 @@
+#!/usr/bin/bash
+# One sleep, the normal way (systemctl suspend); a clock alarm wakes it 20 seconds on. The live USB and Wheelhouse use it.
+set -euo pipefail
+stats=/sys/power/suspend_stats
+slept=$(cat "$stats/success")
+for _ in 1 2; do          # once more when it was turned down: a stray wake-up can do that
+  failed=$(cat "$stats/fail")
+  rtcwake -m no -s 20 >/dev/null
+  systemctl suspend --check-inhibitors=no
+  for _ in $(seq 1 120); do
+    sleep 1
+    [ "$(cat "$stats/success")" = "$slept" ] || exit 0
+    [ "$(cat "$stats/fail")" = "$failed" ] || break
+  done
+  for _ in $(seq 1 10); do          # the first try may still be ending, or trying another kind of sleep
+    [ "$(systemctl is-active systemd-suspend.service)" = activating ] || break
+    sleep 1
+  done
+  [ "$(cat "$stats/success")" = "$slept" ] || exit 0
+  [ "$(cat "$stats/fail")" != "$failed" ] || break
+done
+echo "The computer didn't sleep and wake up by itself." >&2
+exit 1

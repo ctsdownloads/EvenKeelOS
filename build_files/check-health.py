@@ -348,6 +348,14 @@ def main():
             {"lpstat -r": (1, "scheduler is not running\n")})), True, "printing"),
         ("a GPU timeout it recovered from", lambda c: c.answers.update(
             {"kernel log": (0, "amdgpu: ring gfx_0.0.0 timeout, but soft recovered\n")}), False),
+        ("a graphics chip that didn't start", lambda c: c.answers.update(
+            {"kernel log": (0, "amdgpu 0000:03:00.0: amdgpu: Fatal error during GPU init\n")}), True,
+         "crash:graphics-start"),
+        ("a graphics chip that stopped answering", lambda c: c.answers.update(
+            {"kernel log": (0, "amdgpu 0000:03:00.0: amdgpu: GPU Recovery Failed: -110\n")}), True,
+         "crash:graphics-hang"),
+        ("a graphics chip restarted in time", lambda c: c.answers.update(
+            {"kernel log": (0, "amdgpu 0000:03:00.0: amdgpu: GPU reset end with ret = 0\n")}), False),
         ("offline (no network at all)", lambda c: None, False),
     ]
     for args in cases:

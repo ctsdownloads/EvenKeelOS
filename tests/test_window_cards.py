@@ -71,7 +71,7 @@ def test_home_is_its_own_top_then_quick_fixes_with_setup_then_the_footer(panel):
                                              "Test warning messages"])]),
     ("network", ["network_page"]), ("sharing", ["sharing_page"]), ("look", ["look_start"]),
     ("help", ["help_start", ("EvenKeelOS guide", ["EvenKeelOS guide", *(t[1] for t in guide.TOPICS)]),
-              ("When something goes wrong", ["Save problem details", "Undo the last update"])])])
+              ("When something goes wrong", ["Save problem details", "Undo the last update", "Test sleep"])])])
 def test_each_tab_is_its_own_sections_then_its_tools_cards_under_their_headings(panel, key, expected):
     held, _made = page_of_tab(panel, key)
     assert held == expected

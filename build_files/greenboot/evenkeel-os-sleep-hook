@@ -1,0 +1,7 @@
+#!/usr/bin/bash
+# After each wake: the sleep rollback test crashes here, in its sleep test only; a real sleep is noted as working here.
+[ "$1" = post ] || exit 0
+grep -qw 'evenkeel_os.test_rollback=sleep' /proc/cmdline \
+  && grep -qs '"step": "testing"' /var/lib/evenkeel-os/sleep-test && echo c > /proc/sysrq-trigger
+[ "$(cat /sys/power/suspend_stats/success)" -gt 0 ] || exit 0
+mkdir -p /var/lib/evenkeel-os && touch /var/lib/evenkeel-os/sleep-worked

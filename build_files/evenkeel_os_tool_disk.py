@@ -6,6 +6,7 @@ from pathlib import Path
 import evenkeel_os_health as health
 import evenkeel_os_tool_common as common
 import evenkeel_os_ui as ui
+from evenkeel_os_paths import SAFE_PROGRAM
 from evenkeel_os_ui import N_, _, ask, free_mb, human, offer_restart, say
 
 UNLOCK_FAILED = N_("Automatic disk unlock didn't work at this start, so the disk password was asked. That happens "
@@ -35,7 +36,7 @@ def turn_off_disk_unlock(w):
     if not pw:
         return 1
     rc = common.run_with_progress(N_("Turning off automatic disk unlock."),
-                                  ["pkexec", common.SAFE, "disk-unlock", "off"], stdin=pw, title=w)
+                                  ["pkexec", SAFE_PROGRAM, "disk-unlock", "off"], stdin=pw, title=w)
     return common.done_disk(rc, _("Unlock disk automatically is off. From your next start, the computer asks for the "
                                   "disk password again."), w)
 
@@ -45,7 +46,7 @@ def enroll_disk_unlock(progress, w):
     pw = common.password(_("Type the disk password (the one you type when the computer starts):"))
     if not pw:
         return None
-    return common.run_with_progress(progress, ["pkexec", common.SAFE, "disk-unlock", "on"], stdin=pw, title=w)
+    return common.run_with_progress(progress, ["pkexec", SAFE_PROGRAM, "disk-unlock", "on"], stdin=pw, title=w)
 
 
 def turn_on_disk_unlock(in_checklist, w):
@@ -102,7 +103,7 @@ def free_space():
     steps = [(N_("Removing unused container images."), ["podman", "image", "prune", "-af"]),
              (N_("Removing your unused app parts."), ["flatpak", "uninstall", "--user", "--unused", "-y",
                                                       "--noninteractive"]),
-             (N_("Removing old system update files and unused app parts."), ["pkexec", common.SAFE, "free-space"])]
+             (N_("Removing old system update files and unused app parts."), ["pkexec", SAFE_PROGRAM, "free-space"])]
     brew = "/home/linuxbrew/.linuxbrew/bin/brew"
     if os.access(brew, os.X_OK):
         steps += [(N_("Removing unused command-line tools."), [brew, "autoremove"]),

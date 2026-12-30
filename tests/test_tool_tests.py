@@ -229,3 +229,9 @@ def test_a_settings_test_that_runs_says_nothing_as_the_computer_restarts(screen)
     screen.answers = ["ok"]
     assert tests_tool.test_settings("Test automatic rollback") == 0
     assert screen.said == []
+
+
+def test_the_freeze_after_sleep_test_says_to_save_before_test_now(screen):
+    screen.answers = ["ok"]
+    assert tests_tool.start_rollback_test("sleep", "Freeze after sleep", "Click Test now.", "w") == 0
+    assert "Save your work before you click Test now" in screen.asked[0][0]

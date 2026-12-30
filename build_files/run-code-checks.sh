@@ -19,10 +19,10 @@ mapfile -t shell <<<"$listed"
 listed=$(python3 build_files/check-rules.py --list js) || exit 1
 mapfile -t js <<<"$listed"
 root_helpers=(evenkeel-os-tools-admin evenkeel-os-tools-safe evenkeel-os-hwrules evenkeel-os-vpn evenkeel-os-app-updates
-  evenkeel-os-updates-stuck evenkeel-os-boot-options evenkeel_os_health.py evenkeel_os_trial.py greenboot/evenkeel-os-settings
-  greenboot/evenkeel-os-settings-test greenboot/evenkeel-os-health check-root-helpers.py check-polkit.py check-vpns.py
-  check-settings-repair.py check-locked-versions.py check-health.py check_health_computer.py evenkeel_os_sharing.py evenkeel_os_letin.py
-  evenkeel_os_ui.py evenkeel_os_network.py)
+  evenkeel-os-updates-stuck evenkeel-os-boot-options evenkeel_os_health.py evenkeel_os_trial.py evenkeel_os_sleep.py
+  greenboot/evenkeel-os-settings greenboot/evenkeel-os-settings-test greenboot/evenkeel-os-health check-root-helpers.py check-polkit.py check-vpns.py
+  check-settings-repair.py check-locked-versions.py check-health.py check-graphics-messages.py check_health_computer.py
+  evenkeel_os_sharing.py evenkeel_os_letin.py evenkeel_os_ui.py evenkeel_os_network.py)
 
 check() {     # $1: what is checked; the rest: the command
   local name=$1

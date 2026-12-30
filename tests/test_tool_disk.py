@@ -4,6 +4,7 @@ import types
 import evenkeel_os_health as health
 import evenkeel_os_ui
 import pytest
+from evenkeel_os_paths import SAFE_PROGRAM
 from tool_fakes import common_tool, disk_tool, everywhere
 
 
@@ -48,7 +49,7 @@ def test_turning_off_disk_unlock_needs_the_answer_and_the_password(disk, screen)
     assert disk_tool.turn_off_disk_unlock("w") == 1
     assert screen.jobs == []
     assert disk_tool.turn_off_disk_unlock("w") == 0
-    assert screen.jobs == [("Turning off automatic disk unlock.", ["pkexec", common_tool.SAFE, "disk-unlock", "off"],
+    assert screen.jobs == [("Turning off automatic disk unlock.", ["pkexec", SAFE_PROGRAM, "disk-unlock", "off"],
                             "secret", "w")]
     assert screen.said == [("info", "Unlock disk automatically is off. From your next start, the computer asks for "
                             "the disk password again.", "w")]
@@ -86,7 +87,7 @@ def test_turning_on_disk_unlock_needs_the_answer_and_the_password(disk, screen):
 def test_turning_on_disk_unlock_offers_a_restart(disk, screen):
     screen.answers = ["ok"]
     assert disk_tool.turn_on_disk_unlock(False, "w") == 0
-    assert screen.jobs == [("Turning on automatic disk unlock.", ["pkexec", common_tool.SAFE, "disk-unlock", "on"],
+    assert screen.jobs == [("Turning on automatic disk unlock.", ["pkexec", SAFE_PROGRAM, "disk-unlock", "on"],
                             "secret", "w")]
     assert screen.restarts == [("It's on. From your next restart, the disk unlocks by itself.", "")]
     assert screen.said == []
@@ -136,7 +137,7 @@ def test_unlock_question_sets_it_up_again_with_the_disk_password(unlock_failed, 
     assert screen.asked[0] == (evenkeel_os_ui._(disk_tool.UNLOCK_FAILED), "Set it up again", "Not now", None,
                                "Unlock disk automatically")
     assert screen.jobs == [("Setting up automatic disk unlock again.",
-                            ["pkexec", common_tool.SAFE, "disk-unlock", "on"], "secret", "Unlock disk automatically")]
+                            ["pkexec", SAFE_PROGRAM, "disk-unlock", "on"], "secret", "Unlock disk automatically")]
     assert screen.said == [("info", "It's set up again. From your next restart, the disk unlocks by itself.",
                             "Unlock disk automatically")]
 
@@ -177,7 +178,7 @@ def test_freeing_space_runs_each_cleanup_there_is_and_says_what_it_freed(monkeyp
     screen.answers = ["ok"]
     assert disk_tool.free_space() == 0
     assert [job[1] for job in screen.jobs] == [["flatpak", "uninstall", "--user", "--unused", "-y",
-                                                "--noninteractive"], ["pkexec", common_tool.SAFE, "free-space"],
+                                                "--noninteractive"], ["pkexec", SAFE_PROGRAM, "free-space"],
                                                [BREW, "autoremove"], [BREW, "cleanup"]]
     assert screen.said == [("info", "Done. 500 MB freed. 1500 MB is free now.", "Free up disk space")]
 

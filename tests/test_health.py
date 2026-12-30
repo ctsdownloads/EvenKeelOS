@@ -122,6 +122,7 @@ def saved(monkeypatch):
 def test_other_kinds_of_test_need_nothing(saved):
     assert health.test_args("quick") == []
     assert health.test_args("freeze") == []
+    assert health.test_args("lockup") == []
 
 
 def test_a_test_needs_a_saved_list_from_this_computer(saved, monkeypatch):
@@ -242,7 +243,7 @@ def test_broken_now_gives_nothing_when_everything_still_works(compared, computer
 
 def on_trial_with_nobody_on_the_screen(monkeypatch, boot_settings):
     """The boot menu's saved settings are given; asking who is on the screen finds nobody."""
-    monkeypatch.setattr(health, "command_output", lambda cmd: (
+    monkeypatch.setattr(health, "command_output", lambda cmd, _timeout=30: (
         (0, boot_settings) if cmd[0] == "grub2-editenv" else (1, "")))
 
 
@@ -295,3 +296,21 @@ def test_compare_with_an_option_it_does_not_have_prints_the_usage(monkeypatch, c
     monkeypatch.setattr(health, "broken_now", lambda wait, path: pytest.fail("compared"))
     assert trial.main(["evenkeel-os-health", "compare", *words]) == USAGE_EXIT
     assert capsys.readouterr().out == trial.USAGE + "\n"
+
+
+@pytest.mark.parametrize(("saved", "want"), [
+    (None, health.NO_SAVED_LIST), ({"machine": "this", "items": {}}, health.NO_SAVED_LIST),
+    ({"machine": "this", "items": {}, "crash_kinds": ["graphics-hang"]}, []),
+    ({"machine": "this", "items": {}, "crashes": {"graphics-hang": "x"}}, health.NOTHING_TO_BREAK)])
+def test_the_graphics_test_needs_a_list_that_covers_the_graphics_chip(monkeypatch, saved, want):
+    monkeypatch.setattr(health, "load", lambda: saved)
+    monkeypatch.setattr(health, "machine", lambda: "this")
+    assert health.test_args("graphics-hang") == want
+
+
+def test_a_new_crash_of_the_system_core_is_named_as_lost(monkeypatch):
+    monkeypatch.setattr(health, "gather", dict)
+    monkeypatch.setattr(health, "own_kargs", list)
+    monkeypatch.setattr(health, "command_output", lambda *_a: (0, "Oops: 0002\n"))
+    assert health.lost({"items": {}, "crashes": {}}) == [
+        ("crash:oops", "The system core crashed (an oops): Oops: 0002")]

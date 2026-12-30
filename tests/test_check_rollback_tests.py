@@ -12,7 +12,9 @@ check = evenkeel_os_ui.load_program("build_files/check-rollback-tests.py", "chec
 
 SHOWN_NAMES = {"quick": "Quick test", "sound": "Sound driver blocked"}
 BREAKING_TEXT = {"quick": "fail quick", "sound": '"sound": (sound, "sound:")'}
-STUCK_UNITS = ("evenkeel-os-test-stuck.service", "evenkeel-os-test-freeze.service", "evenkeel-os-test-update.service")
+STUCK_UNITS = ("evenkeel-os-test-stuck.service", "evenkeel-os-test-freeze.service", "evenkeel-os-test-lockup.service",
+               "evenkeel-os-test-graphics-hang.service", "evenkeel-os-test-black-screen.service",
+               "evenkeel-os-test-update.service")
 RUN_KINDS = ("no-login-screen", "no-networking", "login-loop", "printing", "firewall", "service")
 TEST_FAIL_EXIT = 3
 EXIT_OK = 0

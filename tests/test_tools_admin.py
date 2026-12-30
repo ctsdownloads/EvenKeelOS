@@ -3,8 +3,10 @@ import io
 import evenkeel_os_ui
 import pytest
 
+SLEEP_BROKE, SLEEP_UNTESTABLE = 3, 4
 admin = evenkeel_os_ui.load_program("/usr/libexec/evenkeel-os-tools-admin", "tools_admin")
 HANDLERS = ("updates", "disk_unlock_check", "disk_unlock", "test_rollback_clear", "test_rollback", "keep_update",
+            "sleep_test",
             "firewall", "firewall_default", "sharing_command", "let_in_command", "webcam_control",
             "delete_crash_reports")
 
@@ -33,6 +35,7 @@ def stopped(argv, capsys):
     (["test-rollback", "clear"], ("test_rollback_clear",)),
     (["test-rollback", "quick"], ("test_rollback", "quick")),
     (["keep-update"], ("keep_update",)),
+    (["sleep-test"], ("sleep_test",)),
     (["crash-reports", "delete"], ("delete_crash_reports",)),
     (["firewall", "ssh", "on"], ("firewall", "ssh", "on")),
     (["firewall", "default"], ("firewall_default",)),
@@ -228,3 +231,20 @@ def test_keep_answers_the_question_this_start_is_asking(monkeypatch, tmp_path, c
     admin.keep_update()
     assert (tmp_path / "keep").read_text() == f"{boot}\n"
     assert capsys.readouterr().out == "done\n"
+
+
+@pytest.mark.parametrize(("broke", "code"), [(["Sleep", "Wi-Fi (a)"], SLEEP_BROKE), ([], 0)])
+def test_the_sleep_test_lists_what_stopped_working_after_the_wake(monkeypatch, capsys, broke, code):
+    monkeypatch.setattr(admin.health, "sleep_testable", lambda: True)
+    monkeypatch.setattr(admin.sleep, "test_sleep_once", lambda: broke)
+    with pytest.raises(SystemExit) as stop:
+        admin.sleep_test()
+    assert stop.value.code == code
+    assert capsys.readouterr().out.split("\n") == [*(broke or [""]), ""]
+
+
+def test_the_sleep_test_refuses_where_sleep_cant_be_tested(monkeypatch, capsys):
+    monkeypatch.setattr(admin.health, "sleep_testable", lambda: False)
+    with pytest.raises(SystemExit) as stop:
+        admin.sleep_test()
+    assert stop.value.code == SLEEP_UNTESTABLE

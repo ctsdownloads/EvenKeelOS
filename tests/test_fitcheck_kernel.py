@@ -52,7 +52,7 @@ def test_the_build_names_each_message_or_module_that_is_gone(tmp_path):
     assert kernel.gone_from_kernel(str(tmp_path)) == [
         "sound/soc/sof/snd-sof: " + kernel.fitcheck_sound.SOF_MISSING,
         "sound/soc/amd/yc/snd-soc-acp6x-mach: module not found",
-        "vmlinuz: " + kernel.fitcheck_power.NO_CPC]
+        *(f"vmlinuz: {m}" for m in kernel.IMAGE_MESSAGES)]
 
 
 def test_a_missing_kernel_image_is_named(tmp_path):

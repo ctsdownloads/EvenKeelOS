@@ -2,7 +2,7 @@
 import evenkeel_os_health as health
 import evenkeel_os_ui
 import pytest
-from evenkeel_os_paths import ADMIN_PROGRAM
+from evenkeel_os_paths import ADMIN_PROGRAM, SAFE_PROGRAM
 from tool_fakes import common_tool, dated_by_name, updates_tool, version
 
 BOOTED = version("booted", booted=True, timestamp=200)
@@ -191,7 +191,7 @@ def test_using_the_newer_version_resumes_automatic_updates(monkeypatch, screen):
     monkeypatch.setattr(updates_tool, "paused_until", lambda: next(paused))
     screen.answers = ["ok"]
     assert updates_tool.use_newer_version(BOOTED, NEWER, "w") == 0
-    assert screen.jobs[1] == ("Turning automatic updates back on.", ["pkexec", common_tool.SAFE, "updates", "resume"],
+    assert screen.jobs[1] == ("Turning automatic updates back on.", ["pkexec", SAFE_PROGRAM, "updates", "resume"],
                               None, "w")
     assert screen.restarts == [("Done. The version from [newer] starts at your next restart.",
                                 "Automatic updates are back on.")]
@@ -295,7 +295,7 @@ def test_a_pause_that_works_says_until_when(monkeypatch, screen):
     monkeypatch.setattr(evenkeel_os_ui, "day_text", lambda seconds: f"day {seconds}")
     assert updates_tool.pause_updates("A tool") == ("Automatic updates are paused until day 5000, so the bad update "
                                                     "doesn't come back. They turn back on by themselves.")
-    assert screen.jobs == [("Pausing automatic updates.", ["pkexec", common_tool.SAFE, "updates", "pause"], None,
+    assert screen.jobs == [("Pausing automatic updates.", ["pkexec", SAFE_PROGRAM, "updates", "pause"], None,
                             "A tool")]
 
 
@@ -306,7 +306,7 @@ def automatic(monkeypatch, on, until=None):
 
 
 @pytest.mark.parametrize(("answer", "cmd", "said"), [
-    ("ok", ["pkexec", common_tool.SAFE, "updates", "resume"],
+    ("ok", ["pkexec", SAFE_PROGRAM, "updates", "resume"],
      "Automatic updates are back on. The next daily update runs as normal."),
     ("extra", ["pkexec", ADMIN_PROGRAM, "updates", "off"],
      "Automatic updates are off. Run System Update yourself to update.")])
@@ -333,7 +333,7 @@ def test_turning_automatic_updates_on_needs_no_password(monkeypatch, screen):
     screen.answers = ["ok"]
     assert updates_tool.updates() == 0
     assert screen.asked[0][1:3] == ("Turn on", "Keep them off")
-    assert screen.jobs == [("Turning on automatic updates.", ["pkexec", common_tool.SAFE, "updates", "on"], None,
+    assert screen.jobs == [("Turning on automatic updates.", ["pkexec", SAFE_PROGRAM, "updates", "on"], None,
                             "Automatic updates")]
     assert screen.said == [("info", "Automatic updates are on.", "Automatic updates")]
 

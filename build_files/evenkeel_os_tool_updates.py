@@ -3,12 +3,14 @@ import time
 from pathlib import Path
 
 import evenkeel_os_health as health
+import evenkeel_os_jobs as jobs
 import evenkeel_os_tool_common as common
 import evenkeel_os_ui as ui
-from evenkeel_os_paths import ADMIN_PROGRAM
+from evenkeel_os_paths import ADMIN_PROGRAM, SAFE_PROGRAM
 from evenkeel_os_ui import N_, _, ask, offer_restart, say
 
 PAUSE = Path(health.PAUSE)
+SLEEP_WORKS = N_("Sleep works: the computer slept, woke up by itself, and everything still works.")
 
 
 def updates_on():
@@ -29,7 +31,7 @@ def pause_updates(w):
     """After an undo: pause automatic updates, so the next one doesn't bring the update straight back."""
     if not updates_on():
         return ""
-    common.run_with_progress(N_("Pausing automatic updates."), ["pkexec", common.SAFE, "updates", "pause"], title=w)
+    common.run_with_progress(N_("Pausing automatic updates."), ["pkexec", SAFE_PROGRAM, "updates", "pause"], title=w)
     until = paused_until()
     if not until:
         return _("Automatic updates could not be paused, so the next one may bring the update back. If it does, turn "
@@ -50,7 +52,7 @@ def updates():
                        "yourself.").format(day=ui.day_text(until)),
                      ok=_("Resume now"), cancel=_("Keep the pause"), extra=_("Turn off"), title=w)
         if answer == "ok":
-            step, cmd, text = (N_("Turning automatic updates back on."), ["pkexec", common.SAFE, "updates", "resume"],
+            step, cmd, text = (N_("Turning automatic updates back on."), ["pkexec", SAFE_PROGRAM, "updates", "resume"],
                                _("Automatic updates are back on. The next daily update runs as normal."))
         elif answer == "extra":
             step, cmd, text = off
@@ -67,7 +69,7 @@ def updates():
                  "Turn on. Everything then updates by itself every day at 4 am, and updates fix security problems."),
                ok=_("Turn on"), cancel=_("Keep them off"), title=w) != "ok":
             return 1
-        step, cmd, text = (N_("Turning on automatic updates."), ["pkexec", common.SAFE, "updates", "on"],
+        step, cmd, text = (N_("Turning on automatic updates."), ["pkexec", SAFE_PROGRAM, "updates", "on"],
                            _("Automatic updates are on."))
     rc = common.run_with_progress(step, cmd, title=w)
     if rc == 0:
@@ -198,8 +200,8 @@ def use_newer_version(booted, older, w):
         return 1
     back = ""
     if paused_until():
-        common.run_with_progress(N_("Turning automatic updates back on."), ["pkexec", common.SAFE, "updates", "resume"],
-                                 title=w)
+        common.run_with_progress(N_("Turning automatic updates back on."),
+                                 ["pkexec", SAFE_PROGRAM, "updates", "resume"], title=w)
         back = (_("Automatic updates are still paused after the undo. Resume them in Automatic updates.")
                 if paused_until() else _("Automatic updates are back on."))
     offer_restart(_("Done. The version from {date} starts at your next restart.").format(
@@ -239,3 +241,47 @@ def undo_to_older_version(booted, older, later, w):
     offer_restart(_("Done. The version from {date} starts at your next restart.").format(
         date=when(older, booted)), pause_updates(w))
     return 0
+
+
+SLEEP_TEST_TIME = 400       # seconds for the password, the sleep (up to 2 minutes) and a minute for things to come back
+SLEEP_BROKEN = 3            # the admin helper's sleep-test: something stopped working
+SLEEP_UNTESTABLE = 4        # the admin helper's sleep-test: sleep can't be tested here
+
+
+def test_sleep():
+    """Wheelhouse's Test sleep: one 20-second sleep, then whether everything still works, and Undo if not."""
+    w = _("Test sleep")
+    again = _("Ask after updates again") if jobs.SLEEP_OFFER_OFF.exists() else None
+    answer = ask(_("The computer sleeps for about 20 seconds, then wakes up by itself. The screen goes dark while it "
+                   "sleeps. Then it checks that everything that worked before still works.\n\nSave your work first. If "
+                   "it doesn't wake up, or the screen stays black, hold the power button until it turns off, turn it "
+                   "on, and use Undo the last update if this started after an update."),
+                 ok=_("Test sleep"), extra=again, title=w)
+    if answer == "extra":
+        jobs.SLEEP_OFFER_OFF.unlink(missing_ok=True)
+        say(_("After an update that can affect sleep, your computer offers the sleep test again."), title=w)
+        return 0
+    if answer != "ok":
+        return 1
+    bar = common.busy(_("Testing sleep."), w)
+    r = ui.answer(["pkexec", ADMIN_PROGRAM, "sleep-test"], SLEEP_TEST_TIME)
+    ui.finish(bar)
+    return sleep_result(w, r.returncode if r else 1, r.stdout if r else "")
+
+
+def sleep_result(w, rc, broke):
+    """Say what the sleep test found, and offer Undo when something broke."""
+    if rc == 0:
+        say(_(SLEEP_WORKS), title=w)
+    elif rc == SLEEP_BROKEN:
+        names = "\n".join(f"  \u2022 {health.display(n)}" for n in broke.splitlines() if n)
+        if ask(_("Sleep doesn't work right.\n\nThese broke during the sleep test:\n{broke}\n\nIf this started "
+                 "after an update, Undo the last update can take you back to the version from before "
+                 "it.").format(broke=names), ok=_("Undo the last update"), cancel=_("Close"), title=w) == "ok":
+            return undo_update()
+    elif rc == SLEEP_UNTESTABLE:
+        say(_("Sleep can't be tested on this computer: it hasn't slept and woken up here yet, its clock can't "
+              "wake it up, sleep is switched off, or it's a virtual machine."), "warning", title=w)
+    else:
+        common.not_changed(w, rc)
+    return min(rc, 1)

@@ -9422,3 +9422,294 @@ msgstr "各アップデートの変更内容を Wheelhouse で日付順に確認
 
 msgid "This system version was taken out before it was used."
 msgstr "このシステムバージョンは、使われる前に取り消されました。"
+
+msgid ""
+"After an update that can affect sleep, your computer offers the sleep test "
+"again."
+msgstr "サスペンドに影響する可能性があるアップデートの後は、コンピューターがもう一度サスペンドテストを提案します。"
+
+msgid ""
+"After some updates, a window offers a sleep test when you log in. Save your "
+"work, then click Test now."
+msgstr ""
+"一部のアップデートの後は、ログイン時にサスペンドテストを提案するウィンドウが表示されます。作業内容を保存してから「今すぐテスト」をクリックしてください。"
+
+msgid ""
+"After you log in, a window offers the sleep test: click Test now. The "
+"computer sleeps for 20 seconds and locks up as it wakes. Hold the power "
+"button until it turns off, then turn it on. It goes back to this version by "
+"itself."
+msgstr ""
+"ログインすると、サスペンドテストを提案するウィンドウが表示されます。「今すぐテスト」をクリックしてください。コンピューターは20秒間サスペンドし、復帰するときにフリーズします。電源ボタンを押し続けて電源を切り、その後もう一度電源を入れてください。自動的にこのバージョンに戻ります。"
+
+msgid "Ask after updates again"
+msgstr "アップデート後にまた確認する"
+
+msgid "Check that sleep still works after an update"
+msgstr "アップデート後にサスペンドがまだ正しく動くか確認する"
+
+msgid "Check that sleep still works after this update?"
+msgstr "このアップデートの後もサスペンドが動くか確認しますか？"
+
+msgid "Don't ask again"
+msgstr "今後は確認しない"
+
+msgid "Freeze after sleep"
+msgstr "サスペンド後のフリーズ"
+
+msgid ""
+"Go back now: the computer restarts on the version from before the update, so"
+" save your work first. Your files and apps aren't touched. If automatic "
+"updates are on, they pause for 3 days, so the same update doesn't come "
+"straight back."
+msgstr ""
+"今すぐ戻る：コンピューターはアップデート前のバージョンで再起動するため、まず作業内容を保存してください。ファイルやアプリには手を加えません。自動更新がオンの場合は、同じアップデートがすぐにまた入ってこないよう、3日間一時停止されます。"
+
+msgid ""
+"Going back didn't work now. To go back, use Undo the last update in "
+"Wheelhouse."
+msgstr "今は戻れませんでした。戻るには、Wheelhouse の「最後のアップデートを元に戻す」を使ってください。"
+
+msgid "Graphics chip stops answering"
+msgstr "グラフィックスチップが応答しなくなる"
+
+msgid ""
+"If it doesn't wake up, or the screen stays black, hold the power button "
+"until it turns off, then turn it on. It goes back to the version before by "
+"itself."
+msgstr ""
+"復帰しない場合や画面が黒いままの場合は、電源ボタンを押し続けて電源を切り、その後もう一度電源を入れてください。自動的に以前のバージョンに戻ります。"
+
+msgid ""
+"If something broke, the window offers to go back to the version before the "
+"update. If the computer doesn't wake up, or the screen stays black, hold the"
+" power button until it turns off, then turn it on: it goes back by itself."
+msgstr ""
+"何かが壊れた場合は、アップデート前のバージョンに戻ることをウィンドウが提案します。コンピューターが復帰しない場合や画面が黒いままの場合は、電源ボタンを押し続けて電源を切り、その後もう一度電源を入れてください。自動的に戻ります。"
+
+msgid ""
+"Keep this update: choose this if sleep already had this problem before the "
+"update. Undo the last update in Wheelhouse can still take you back later."
+msgstr ""
+"このアップデートを維持する：アップデート前からサスペンドにこの問題があった場合は、こちらを選んでください。後からでも Wheelhouse "
+"の「最後のアップデートを元に戻す」で戻れます。"
+
+msgid "Locks up while starting"
+msgstr "起動中にフリーズする"
+
+msgid "No thanks"
+msgstr "いいえ、結構です"
+
+msgid ""
+"Nothing new broke in the sleep test. What was already broken after a sleep "
+"still is."
+msgstr "サスペンドテストで新しく壊れたものはありません。以前からサスペンド後に壊れていたものは、今も壊れたままです。"
+
+msgid ""
+"On the startup screen, before the login screen shows, the computer locks up."
+" Hold the power button until it turns off, then turn it on. After the second"
+" lock-up, the next start is back on this version."
+msgstr ""
+"起動画面で、ログイン画面が表示される前にコンピューターがフリーズします。電源ボタンを押し続けて電源を切り、その後もう一度電源を入れてください。2回目のフリーズの後、次回起動時にはこのバージョンに戻ります。"
+
+msgid ""
+"Restart your computer to go back to the version from before the update."
+msgstr "アップデート前のバージョンに戻るには、コンピューターを再起動してください。"
+
+msgid ""
+"Save your work before you click Test now: the computer locks up as it wakes."
+msgstr "「今すぐテスト」をクリックする前に作業内容を保存してください。コンピューターは復帰するときにフリーズします。"
+
+msgid ""
+"Sleep can't be tested on this computer: it hasn't slept and woken up here "
+"yet, its clock can't wake it up, sleep is switched off, or it's a virtual "
+"machine."
+msgstr ""
+"このコンピューターではサスペンドをテストできません。まだここでサスペンドから復帰したことがないか、内蔵時計で復帰させられないか、サスペンドがオフになっているか、仮想マシンです。"
+
+#, python-brace-format
+msgid ""
+"Sleep doesn't work right on this version.\n"
+"\n"
+"These broke during the sleep test:\n"
+"{broke}"
+msgstr ""
+"このバージョンではサスペンドが正しく動きません。\n"
+"\n"
+"サスペンドテスト中に壊れたもの：\n"
+"{broke}"
+
+#, python-brace-format
+msgid ""
+"Sleep doesn't work right.\n"
+"\n"
+"These broke during the sleep test:\n"
+"{broke}\n"
+"\n"
+"If this started after an update, Undo the last update can take you back to the version from before it."
+msgstr ""
+"サスペンドが正しく動きません。\n"
+"\n"
+"サスペンドテスト中に壊れたもの：\n"
+"{broke}\n"
+"\n"
+"アップデートの後にこの問題が始まった場合は、「最後のアップデートを元に戻す」でアップデート前のバージョンに戻れます。"
+
+msgid "Sleep for 20 seconds, then check that everything still works"
+msgstr "20秒間サスペンドしてから、すべてがまだ動くか確認する"
+
+msgid "Sleep test"
+msgstr "サスペンドテスト"
+
+msgid ""
+"Sleep works: the computer slept, woke up by itself, and everything still "
+"works."
+msgstr "サスペンドは正常です：コンピューターはサスペンドして自動的に復帰し、すべてがまだ動いています。"
+
+msgid "Sleep: the computer didn't come back after the sleep test"
+msgstr "サスペンド：サスペンドテストの後、コンピューターが戻ってこなかった"
+
+msgid "Sleep: the computer didn't sleep and wake up by itself"
+msgstr "サスペンド：コンピューターが自動的にサスペンドして復帰しなかった"
+
+msgid "Test now"
+msgstr "今すぐテスト"
+
+msgid "Test sleep"
+msgstr "サスペンドをテスト"
+
+msgid "Testing sleep."
+msgstr "サスペンドをテストしています。"
+
+msgid "The computer locks up as it wakes"
+msgstr "コンピューターが復帰時にフリーズする"
+
+msgid "The computer locks up while starting"
+msgstr "コンピューターが起動中にフリーズする"
+
+msgid ""
+"The computer sleeps for about 20 seconds, then wakes up by itself. The screen goes dark while it sleeps. Then it checks that everything that worked before still works.\n"
+"\n"
+"Save your work first. If it doesn't wake up, or the screen stays black, hold the power button until it turns off, turn it on, and use Undo the last update if this started after an update."
+msgstr ""
+"コンピューターは約20秒間サスペンドしてから、自動的に復帰します。サスペンド中は画面が暗くなります。その後、以前動いていたものがすべてまだ動くか確認します。\n"
+"\n"
+"まず作業内容を保存してください。復帰しない場合や画面が黒いままの場合は、電源ボタンを押し続けて電源を切り、電源を入れ直して、アップデートの後にこの問題が始まったときは「最後のアップデートを元に戻す」を使ってください。"
+
+msgid "The graphics chip didn't start"
+msgstr "グラフィックスチップが起動しなかった"
+
+msgid "The graphics chip stopped answering"
+msgstr "グラフィックスチップが応答しなくなった"
+
+msgid ""
+"The log says the graphics chip stopped answering, as when the screen goes "
+"black; nothing really breaks. The computer restarts by itself soon after the"
+" login screen shows, twice, and the third start is back on this version."
+msgstr ""
+"ログには、画面が黒くなるときのようにグラフィックスチップが応答しなくなったと記録されますが、実際には何も壊れません。ログイン画面が表示されてまもなくコンピューターが自動的に再起動することが2回あり、3回目の起動ではこのバージョンに戻ります。"
+
+msgid "The screen can go black"
+msgstr "画面が黒くなることがある"
+
+msgid ""
+"The screen goes dark for about 20 seconds while the computer sleeps, then it"
+" wakes up by itself. Then it checks that everything came back, for up to a "
+"minute, and a window says how it went. Save your work first."
+msgstr ""
+"コンピューターがサスペンドしている約20秒間は画面が暗くなり、その後自動的に復帰します。それから最長1分かけてすべてが元に戻ったか確認し、結果をウィンドウで知らせます。まず作業内容を保存してください。"
+
+msgid ""
+"The screen goes dark for about 20 seconds, then the computer wakes up by "
+"itself. If something broke, the window says what: click Go back now."
+msgstr ""
+"約20秒間画面が暗くなり、その後コンピューターが自動的に復帰します。何かが壊れた場合は、ウィンドウにその内容が表示されます。「今すぐ戻る」をクリックしてください。"
+
+msgid ""
+"To test it any time, open Wheelhouse, Help, Test sleep. If it freezes in "
+"that test, turn it off and on, then use Undo the last update if it started "
+"after an update."
+msgstr ""
+"いつでもテストするには、Wheelhouse "
+"を開いて「ヘルプ」、「サスペンドをテスト」の順に選びます。そのテストでフリーズした場合は、電源を切って入れ直し、アップデートの後に始まったときは「最後のアップデートを元に戻す」を使ってください。"
+
+msgid "suspend sleep wake resume lid battery"
+msgstr "サスペンド スリープ 休止 復帰 起きない レジューム ふた ノートパソコン バッテリー"
+
+msgid "Black screen"
+msgstr "黒い画面"
+
+msgid ""
+"If that happens, open Wheelhouse, Updates and disk, Undo the last update."
+msgstr "そうなった場合は、Wheelhouse を開き、「アップデートとディスク」の「最後のアップデートを元に戻す」を選んでください。"
+
+msgid "Screen errors"
+msgstr "画面のエラー"
+
+msgid "The connection to the screen failed"
+msgstr "画面への接続に失敗しました"
+
+msgid "The desktop couldn't draw on the screen"
+msgstr "デスクトップが画面に描画できませんでした"
+
+msgid "The graphics chip dropped out"
+msgstr "グラフィックスチップとの接続が失われました"
+
+msgid "The graphics chip's software didn't load"
+msgstr "グラフィックスチップのソフトウェアが読み込まれませんでした"
+
+msgid "The log says the screen stopped updating"
+msgstr "ログには画面の更新が止まったと記録されます"
+
+msgid ""
+"The log says the screen stopped updating; nothing really breaks. Don't log "
+"in: after about 5 minutes the computer restarts by itself. That happens "
+"twice, and the third start is back on this version. If you log in instead, "
+"the version stays and a message shows the error; then open this test again "
+"to remove the test marker. A computer that logs in by itself restarts soon "
+"after the desktop shows, without asking."
+msgstr ""
+"ログには画面の更新が止まったと記録されますが、実際には何も壊れません。ログインしないでください。約5分後にコンピューターが自動的に再起動します。これが2回起こり、3回目の起動ではこのバージョンに戻ります。代わりにログインした場合は、このバージョンのままになり、メッセージにエラーが表示されます。その場合は、このテストをもう一度開いてテストマーカーを削除してください。自動的にログインするコンピューターは、デスクトップが表示されてまもなく、確認なしで再起動します。"
+
+msgid "The screen stopped updating"
+msgstr "画面の更新が止まりました"
+
+msgid ""
+"The update works, but the log has an error about the screen. The message "
+"shows it, and a file in your Documents folder keeps it."
+msgstr ""
+"アップデートは動作していますが、ログに画面に関するエラーがあります。メッセージに表示され、「ドキュメント」フォルダーのファイルにも保存されます。"
+
+#, python-brace-format
+msgid ""
+"The update works, but the log has screen errors that weren't there before it:\n"
+"{errors}"
+msgstr ""
+"アップデートは動作していますが、ログにはアップデート前にはなかった画面のエラーがあります：\n"
+"{errors}"
+
+msgid "The update works, but the log has screen errors."
+msgstr "アップデートは動作していますが、ログに画面のエラーがあります。"
+
+#, python-brace-format
+msgid "This is saved in {name}, in your Documents folder."
+msgstr "これは「ドキュメント」フォルダーの {name} に保存されています。"
+
+msgid "Watch for a screen that flickers, freezes or goes black."
+msgstr "画面がちらついたり、固まったり、黒くなったりしないか注意してください。"
+
+msgid "When a message says there are screen errors"
+msgstr "画面のエラーがあるというメッセージが出たとき"
+
+msgid ""
+"Your computer kept the update, because you could log in. Watch for a screen "
+"that flickers, freezes or goes black. If that happens, now or later, you can"
+" go back to the version before: open Wheelhouse, Updates and disk, Undo the "
+"last update."
+msgstr ""
+"ログインできたため、コンピューターはアップデートを保持しました。画面がちらついたり、固まったり、黒くなったりしないか注意してください。そうなった場合は、今でも後でも、前のバージョンに戻せます。Wheelhouse"
+" を開き、「アップデートとディスク」の「最後のアップデートを元に戻す」を選んでください。"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Undo updates that break sleep or black out the screen"
+msgstr "サスペンドを壊したり画面を黒くしたりするアップデートを元に戻します"

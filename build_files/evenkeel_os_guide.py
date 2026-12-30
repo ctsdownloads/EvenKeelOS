@@ -300,6 +300,22 @@ TOPICS = [
              (N_("A note at the next login says so and names what broke, and automatic updates pause for 3 days."), ""),
              (N_("To check that this works on your computer, see Getting help."), "topic:help"),
          ]),
+         (N_("When a message says there are screen errors"), [
+             (N_("The update works, but the log has an error about the screen. The message shows it, and a file in "
+                 "your Documents folder keeps it."), ""),
+             (N_("Watch for a screen that flickers, freezes or goes black."), ""),
+             (N_("If that happens, open Wheelhouse, Updates and disk, Undo the last update."), "page:updates"),
+         ]),
+         (N_("Check that sleep still works after an update"), [
+             (N_("After some updates, a window offers a sleep test when you log in. Save your work, then click Test "
+                 "now."), ""),
+             (N_("The screen goes dark for about 20 seconds, then the computer wakes up by itself. If something broke, "
+                 "the window says what: click Go back now."), ""),
+             (N_("If it doesn't wake up, or the screen stays black, hold the power button until it turns off, then "
+                 "turn it on. It goes back to the version before by itself."), ""),
+             (N_("To test it any time, open Wheelhouse, Help, Test sleep. If it freezes in that test, turn it off and "
+                 "on, then use Undo the last update if it started after an update."), "page:help"),
+         ]),
          (N_("Update firmware"), [
              (FIRMWARE, ""),
              (N_("Plug the computer in. Open Wheelhouse, Updates and disk, Update firmware."), "page:updates"),

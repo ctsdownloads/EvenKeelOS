@@ -1,0 +1,12 @@
+[Unit]
+Description=Test automatic rollback: log that the graphics chip stopped answering
+ConditionKernelCommandLine=evenkeel_os.test_rollback=graphics-hang
+Before=display-manager.service gdm.service
+
+[Service]
+Type=oneshot
+# The line AMD's driver logs when restarting the chip fails (Red Hat bug 2299241); nothing really breaks.
+ExecStart=/usr/bin/bash -c 'echo "<3>amdgpu 0000:00:00.0: amdgpu: GPU Recovery Failed: -110" > /dev/kmsg'
+
+[Install]
+WantedBy=multi-user.target

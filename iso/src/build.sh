@@ -35,9 +35,8 @@ install -m755 /src/evenkeel-os-installer/evenkeel-os-installer /usr/lib/evenkeel
 install -m644 /src/evenkeel-os-installer/*.py /src/evenkeel-os-installer/*.css /usr/lib/evenkeel-os-installer/
 ln -sf ../lib/evenkeel-os-installer/evenkeel-os-installer /usr/bin/evenkeel-os-installer
 install -Dm755 /src/evenkeel-os-install-engine /usr/libexec/evenkeel-os-install-engine
-# The fit check's sound and sleep test: its tools, and its 20-second sleep as root through pkexec (live USB only).
+# The fit check's sound and sleep test: its tools, and the image's 20-second sleep as root through pkexec (live USB only).
 dnf install -y pipewire-utils wireplumber bluez util-linux ffmpeg-free curl
-install -Dm755 /src/evenkeel-os-sleep-test /usr/libexec/evenkeel-os-sleep-test
 install -Dm644 /src/io.github.ctsdownloads.evenkeel-os.sleep-test.policy \
     /usr/share/polkit-1/actions/io.github.ctsdownloads.evenkeel-os.sleep-test.policy
 # The fit check's touchpad steps: libinput read as root through pkexec (live USB only).
@@ -156,7 +155,7 @@ done
 # Each kernel message the sound and sleep test looks for is still in this kernel (they change between versions).
 gone=$(python3 /usr/lib/evenkeel-os-installer/fitcheck_kernel.py) \
   || fail "the fit check's kernel message check couldn't run"
-[ -z "$gone" ] || fail "the fit check's sound and sleep test looks for kernel messages that are gone: $gone"
+[ -z "$gone" ] || fail "the sound and sleep test or the rollback's screen check looks for kernel messages that are gone: $gone"
 echo "Every kernel message the sound and sleep test looks for is in this kernel."
 for tool in mdadm dmsetup cryptsetup mkfs.fat mkfs.ext4 mkfs.xfs sfdisk wipefs hwclock; do
   command -v "$tool" >/dev/null || fail "$tool is missing (the install engine uses it)"

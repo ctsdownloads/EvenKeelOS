@@ -3,6 +3,7 @@ import runpy
 import sys
 import types
 
+import evenkeel_os_sleep as sleep
 import pytest
 from shell_stand_ins import BUILD_FILES
 
@@ -40,6 +41,19 @@ def test_a_greenboot_check_runs_its_program_and_passes_on_the_exit_code(box, nam
     done = box.execute(hand_off(box, name, program), CODE=code)
     assert box.calls() == [asked]
     assert done.returncode == int(code)
+
+
+def test_the_graphics_check_goes_through_the_other_trial_check(box):
+    script = box.program(GREENBOOT / "25-evenkeel-os-graphics.sh", {'"${0%/*}/40-evenkeel-os-still-works.sh"':
+                         str(hand_off(box, "40-evenkeel-os-still-works.sh", "evenkeel-os-health"))})
+    assert box.execute(script, CODE=str(ODD_CODE)).returncode == ODD_CODE
+    assert box.calls() == ["target graphics"]
+
+
+def test_the_sleep_offer_is_started_without_waiting_for_it(box):
+    box.stand_in("systemctl")
+    assert box.execute(GREENBOOT / "94-evenkeel-os-sleep-offer.sh").returncode == 0
+    assert box.calls() == ["systemctl start --no-block evenkeel-os-sleep-offer.service"]
 
 
 def test_the_health_record_is_started_without_waiting_for_it(box):
@@ -268,3 +282,12 @@ def health(monkeypatch):
 def test_the_health_program_hands_its_arguments_over_and_exits_with_its_answer(health, code):
     argv = ["evenkeel-os-health", "compare", "--no-wait"]
     assert health(argv, code) == (code, argv)
+
+
+@pytest.mark.parametrize(("word", "job"), [("sleep-offer", "offer"), ("sleep-follow-up", "follow_up")])
+def test_the_health_program_runs_the_sleep_test_after_an_update(monkeypatch, word, job):
+    monkeypatch.setattr(sys, "argv", ["evenkeel-os-health", word])
+    monkeypatch.setattr(sleep, job, lambda: ODD_CODE)
+    with pytest.raises(SystemExit) as stopped:
+        runpy.run_path(str(HEALTH), run_name="__main__")
+    assert stopped.value.code == ODD_CODE

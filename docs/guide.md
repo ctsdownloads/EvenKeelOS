@@ -283,6 +283,19 @@ Automatic updates, undoing an update and firmware.
 3. A note at the next login says so and names what broke, and automatic updates pause for 3 days.
 4. To check that this works on your computer, see Getting help.
 
+### When a message says there are screen errors
+
+1. The update works, but the log has an error about the screen. The message shows it, and a file in your Documents folder keeps it.
+2. Watch for a screen that flickers, freezes or goes black.
+3. If that happens, open Wheelhouse, Updates and disk, Undo the last update.
+
+### Check that sleep still works after an update
+
+1. After some updates, a window offers a sleep test when you log in. Save your work, then click Test now.
+2. The screen goes dark for about 20 seconds, then the computer wakes up by itself. If something broke, the window says what: click Go back now.
+3. If it doesn't wake up, or the screen stays black, hold the power button until it turns off, then turn it on. It goes back to the version before by itself.
+4. To test it any time, open Wheelhouse, Help, Test sleep. If it freezes in that test, turn it off and on, then use Undo the last update if it started after an update.
+
 ### Update firmware
 
 1. Firmware is the software built into the computer's own parts, like the BIOS.

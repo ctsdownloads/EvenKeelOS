@@ -22,16 +22,23 @@ rm -f "$menu"
 ! rpm -q greenboot-default-health-checks >/dev/null || fail "Fedora's default greenboot checks are installed; they fail offline"
 install -Dm755 -t /usr/lib/greenboot/check/required.d /ctx/greenboot/00-evenkeel-os-test-quick.sh \
   /ctx/greenboot/05-evenkeel-os-settings.sh /ctx/greenboot/10-evenkeel-os-login-screen.sh \
-  /ctx/greenboot/20-evenkeel-os-networking.sh /ctx/greenboot/30-evenkeel-os-desktop.sh \
+  /ctx/greenboot/20-evenkeel-os-networking.sh /ctx/greenboot/25-evenkeel-os-graphics.sh \
+  /ctx/greenboot/30-evenkeel-os-desktop.sh \
   /ctx/greenboot/40-evenkeel-os-still-works.sh
 # The save (95) runs last: the rollback note (90) reads the settings test's marker, which the save clears.
 install -Dm755 -t /usr/lib/greenboot/green.d /ctx/greenboot/90-evenkeel-os-rolled-back.sh \
-  /ctx/greenboot/93-evenkeel-os-health-record.sh /ctx/greenboot/95-evenkeel-os-settings-save.sh
+  /ctx/greenboot/93-evenkeel-os-health-record.sh /ctx/greenboot/94-evenkeel-os-sleep-offer.sh \
+  /ctx/greenboot/95-evenkeel-os-settings-save.sh
 install -Dm755 /ctx/greenboot/evenkeel-os-health /usr/libexec/evenkeel-os-health
 install -Dm755 /ctx/greenboot/evenkeel-os-wait-started /usr/libexec/evenkeel-os-wait-started
+# The sleep test (the live USB's fit check and Wheelhouse), and after each wake the sleep rollback test or a note.
+install -Dm755 /ctx/evenkeel-os-sleep-test /usr/libexec/evenkeel-os-sleep-test
+install -Dm755 /ctx/greenboot/evenkeel-os-sleep-hook /usr/lib/systemd/system-sleep/evenkeel-os-sleep-hook
+command -v rtcwake >/dev/null || fail "rtcwake is missing; the sleep test wakes the computer with it"
 install -Dm644 -t /usr/lib/systemd/system /ctx/greenboot/evenkeel-os-health-record.service
 # The trial check against a made-up computer: what must count as broken, and what (unplugged, switched off) mustn't.
 python3 -I /ctx/check-health.py /usr/lib/evenkeel-os
+python3 -I /ctx/check-graphics-messages.py /usr/lib/modules /usr/lib/evenkeel-os /usr/lib64
 # The window it opens before a restart: the answers, the countdown and the password, with a made-up zenity.
 python3 -I /ctx/check-restart-question.py /usr/lib/evenkeel-os
 # What the trial check asks must be in the image, under the names it uses.
@@ -96,11 +103,18 @@ done
 for u in "${test_services[@]}"; do systemctl -q is-enabled "$u" && break; done \
   || fail "none of ${test_services[*]} is switched on; pick another test service"
 install -Dm644 -t /usr/lib/systemd/system /ctx/greenboot/evenkeel-os-test-stuck.service \
-  /ctx/greenboot/evenkeel-os-test-freeze.service /ctx/greenboot/evenkeel-os-test-update.service
-systemctl enable evenkeel-os-test-stuck.service evenkeel-os-test-freeze.service evenkeel-os-test-update.service
+  /ctx/greenboot/evenkeel-os-test-freeze.service /ctx/greenboot/evenkeel-os-test-lockup.service \
+  /ctx/greenboot/evenkeel-os-test-graphics-hang.service \
+  /ctx/greenboot/evenkeel-os-test-black-screen.service /ctx/greenboot/evenkeel-os-test-update.service \
+  /ctx/greenboot/evenkeel-os-sleep-offer.service /ctx/greenboot/evenkeel-os-sleep-follow-up.service
+systemctl enable evenkeel-os-test-stuck.service evenkeel-os-test-freeze.service evenkeel-os-test-lockup.service \
+  evenkeel-os-test-graphics-hang.service evenkeel-os-test-black-screen.service evenkeel-os-test-update.service evenkeel-os-sleep-follow-up.service
 [ -x /usr/bin/false ] && [ -x /usr/bin/uupd ] \
   || fail "the update program test needs /usr/bin/false and /usr/bin/uupd"
 for u in gdm.service NetworkManager.service evenkeel-os-test-stuck.service evenkeel-os-test-freeze.service \
+         evenkeel-os-test-lockup.service evenkeel-os-test-graphics-hang.service \
+         evenkeel-os-test-black-screen.service evenkeel-os-sleep-offer.service \
+         evenkeel-os-sleep-follow-up.service \
          greenboot-healthcheck.service cups.service firewalld.service "${test_services[@]}" \
          evenkeel-os-test-update.service evenkeel-os-health-record.service; do
   systemd-analyze verify "$u" 2>&1 | grep -iE "evenkeel|greenboot" && fail "$u has a unit problem"
@@ -115,6 +129,10 @@ for l in multi-user.target.wants/greenboot-healthcheck.service \
          multi-user.target.wants/evenkeel-os-boot-menu-repair.service \
          multi-user.target.wants/evenkeel-os-test-stuck.service \
          multi-user.target.wants/evenkeel-os-test-freeze.service \
+         multi-user.target.wants/evenkeel-os-test-lockup.service \
+         multi-user.target.wants/evenkeel-os-test-graphics-hang.service \
+         multi-user.target.wants/evenkeel-os-test-black-screen.service \
+         multi-user.target.wants/evenkeel-os-sleep-follow-up.service \
          multi-user.target.wants/evenkeel-os-test-update.service; do
   mkdir -p "/usr/lib/systemd/system/${l%/*}"
   ln -sfn "../${l##*/}" "/usr/lib/systemd/system/$l"
