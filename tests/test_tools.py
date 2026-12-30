@@ -18,7 +18,7 @@ def commands_line(monkeypatch):
     everywhere(monkeypatch, "GUI", False)
     monkeypatch.setattr(evenkeel_os_ui, "TITLE", "Wheelhouse")
     for name in ("setup_checklist_at_first_login", "guide_at_login", "rolled_back_note", "settings_note", "unlock_note",
-                 "restart_question"):
+                 "restart_question", "sleep_window"):
         monkeypatch.setattr(module_of(name), name, lambda *args, job=name, **kw: called.append((job, args, kw)) or job)
     monkeypatch.setattr(tools, "TOOLS", [("alpha", "Alpha tool", "Does alpha", lambda: "alpha ran"),
                                          ("beta", "Beta tool", "Does beta", lambda: "beta ran")])
@@ -54,6 +54,11 @@ def test_run_command_gives_the_largest_of_the_notes(commands_line, monkeypatch, 
 def test_run_command_asks_the_restart_question(commands_line):
     assert tools.run_command(["restart-question", "update", "last"]) == "restart_question"
     assert commands_line == [("restart_question", ("update", "last"), {})]
+
+
+def test_run_command_offers_the_sleep_test(commands_line):
+    assert tools.run_command(["sleep-offer", "update"]) == "sleep_window"
+    assert commands_line == [("sleep_window", ("sleep-offer", ["update"]), {})]
 
 
 def test_run_command_runs_a_tool_by_name_under_its_own_title(commands_line):

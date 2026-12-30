@@ -6,6 +6,7 @@ from evenkeel_os_ui import N_
 
 STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "evenkeel-os"
 SETUP_DONE = STATE / "setup-done"       # the setup checklist got to its end, so Home stops offering it
+SLEEP_OFFER_OFF = STATE / "sleep-test-off"   # "Don't ask again" clicked in the sleep test offered after an update
 GUIDE_HIDDEN = STATE / "guide-hidden"     # "Don't show this again" ticked in New to EvenKeelOS?
 
 
@@ -26,6 +27,7 @@ JOBS = {
     "bios": (N_("Restart into BIOS settings"), N_("Open the computer's own settings screen")),
     "updates": (N_("Automatic updates"), N_("Turn them on or off")),
     "undo-update": (N_("Undo the last update"), N_("Go back to the version from before the last update")),
+    "test-sleep": (N_("Test sleep"), N_("Sleep for 20 seconds, then check that everything still works")),
     "problem-details": (N_("Save problem details"), N_("A file of recent errors to email to your helper")),
     "setup": (N_("Setup checklist"), N_("Media codecs, disk unlock, getting apps and Webcam Control, one at a time")),
     "layout": (N_("Desktop layout"), N_("Standard top bar, or Windows-style bottom bar and start menu")),

@@ -5,13 +5,15 @@
   evenkeel-os-tools-admin disk-unlock on|off      (the disk password on standard input)
   evenkeel-os-tools-admin disk-unlock check
   evenkeel-os-tools-admin test-rollback KIND      KIND: quick, no-login-screen, no-networking, stuck, login-loop,
-                                                  freeze, sound, wifi, bluetooth, graphics, printing, firewall,
-                                                  update-program, service
+                                                  freeze, lockup, graphics-hang, black-screen, sleep, sound,
+                                                  wifi, bluetooth, graphics, printing, firewall, update-program, service
                                                   (exit 4: installed before greenboot, 5: an update is waiting,
                                                   6: this start is a test copy, 7: no list of what works yet,
                                                   8: nothing here to break, 9: the driver is built in)
   evenkeel-os-tools-admin test-rollback clear     take the test marker off the version running now
   evenkeel-os-tools-admin keep-update             keep the new version a failed startup check is asking about
+  evenkeel-os-tools-admin sleep-test              one 20-second sleep (exit 3: something stopped working, printed
+                                                  one a line; 4: sleep can't be tested here)
   evenkeel-os-tools-admin firewall SERVICE on|off  SERVICE: ssh, ipp; on Home networks only
   evenkeel-os-tools-admin firewall default        a network with no place set is a Public place
   evenkeel-os-tools-admin sharing on|off          Shared folders, on Home networks only (exit 3: no password yet)
@@ -39,6 +41,7 @@ from pathlib import Path
 sys.path.insert(0, "/usr/lib/evenkeel-os")
 import evenkeel_os_bootspace as bootspace  # noqa: E402
 import evenkeel_os_health as health  # noqa: E402
+import evenkeel_os_sleep as sleep  # noqa: E402
 import evenkeel_os_trial as trial  # noqa: E402
 import evenkeel_os_letin as letin  # noqa: E402
 import evenkeel_os_network as net  # noqa: E402
@@ -141,8 +144,9 @@ def disk_unlock(state):
     print("done")
 
 
-TEST_KINDS = ("quick", "no-login-screen", "no-networking", "stuck", "login-loop", "freeze", "sound", "wifi",
-              "bluetooth", "graphics", "printing", "firewall", "update-program", "service")
+TEST_KINDS = ("quick", "no-login-screen", "no-networking", "stuck", "login-loop", "freeze", "lockup",
+              "graphics-hang", "black-screen", "sleep", "sound", "wifi", "bluetooth", "graphics", "printing",
+              "firewall", "update-program", "service")
 
 
 def test_rollback_clear():
@@ -181,6 +185,15 @@ def test_rollback(kind):
     Path(health.LOST).unlink(missing_ok=True)
     cmd = ["/usr/bin/rpm-ostree", "kargs", f"--append=evenkeel_os.test_rollback={kind}"]
     sys.exit(subprocess.run(cmd + [f"--append={a}" for a in extra], check=False).returncode)
+
+
+def sleep_test():
+    """Wheelhouse's Test sleep: one 20-second sleep; exit 3 and what stopped working, one a line, if anything did."""
+    if not health.sleep_testable():
+        fail("Sleep can't be tested here: it hasn't worked on this computer yet, or its clock can't wake it.", 4)
+    gone = sleep.test_sleep_once()
+    print("\n".join(gone))
+    sys.exit(3 if gone else 0)
 
 
 def keep_update():
@@ -588,6 +601,8 @@ def main(argv):
             test_rollback(kind)
         case ["keep-update"]:
             keep_update()
+        case ["sleep-test"]:
+            sleep_test()
         case ["crash-reports", "delete"]:
             delete_crash_reports()
         case ["firewall" | "sharing" | "let-in", *_rest]:

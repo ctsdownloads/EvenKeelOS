@@ -10158,3 +10158,334 @@ msgstr "Погледајте у Wheelhouse шта је свако ажурира
 
 msgid "This system version was taken out before it was used."
 msgstr "Ова верзија система је уклоњена пре него што је употребљена."
+
+msgid ""
+"After an update that can affect sleep, your computer offers the sleep test "
+"again."
+msgstr ""
+"После ажурирања које може да утиче на спавање, рачунар поново нуди пробу "
+"спавања."
+
+msgid ""
+"After some updates, a window offers a sleep test when you log in. Save your "
+"work, then click Test now."
+msgstr ""
+"После неких ажурирања, прозор при пријави нуди пробу спавања. Сачувајте свој"
+" рад, па кликните на Испробај сада."
+
+msgid ""
+"After you log in, a window offers the sleep test: click Test now. The "
+"computer sleeps for 20 seconds and locks up as it wakes. Hold the power "
+"button until it turns off, then turn it on. It goes back to this version by "
+"itself."
+msgstr ""
+"Када се пријавите, прозор нуди пробу спавања: кликните на Испробај сада. "
+"Рачунар спава 20 секунди и заледи се при буђењу. Држите дугме за напајање "
+"док се не угаси, па га укључите. Сам се враћа на ову верзију."
+
+msgid "Ask after updates again"
+msgstr "Поново питај после ажурирања"
+
+msgid "Check that sleep still works after an update"
+msgstr "Провери да ли спавање и даље ради после ажурирања"
+
+msgid "Check that sleep still works after this update?"
+msgstr "Проверити да ли спавање и даље ради после овог ажурирања?"
+
+msgid "Don't ask again"
+msgstr "Не питај поново"
+
+msgid "Freeze after sleep"
+msgstr "Замрзавање после спавања"
+
+msgid ""
+"Go back now: the computer restarts on the version from before the update, so"
+" save your work first. Your files and apps aren't touched. If automatic "
+"updates are on, they pause for 3 days, so the same update doesn't come "
+"straight back."
+msgstr ""
+"Врати се сада: рачунар се поново покреће на верзији од пре ажурирања, зато "
+"прво сачувајте свој рад. Ваше датотеке и апликације се не дирају. Ако су "
+"аутоматска ажурирања укључена, паузирају се на 3 дана, да се исто ажурирање "
+"не би одмах вратило."
+
+msgid ""
+"Going back didn't work now. To go back, use Undo the last update in "
+"Wheelhouse."
+msgstr ""
+"Враћање сада није успело. Да бисте се вратили, користите Поништи последње "
+"ажурирање у Wheelhouse-у."
+
+msgid "Graphics chip stops answering"
+msgstr "Графички чип престаје да одговара"
+
+msgid ""
+"If it doesn't wake up, or the screen stays black, hold the power button "
+"until it turns off, then turn it on. It goes back to the version before by "
+"itself."
+msgstr ""
+"Ако се не пробуди или екран остане црн, држите дугме за напајање док се не "
+"угаси, па га укључите. Сам се враћа на претходну верзију."
+
+msgid ""
+"If something broke, the window offers to go back to the version before the "
+"update. If the computer doesn't wake up, or the screen stays black, hold the"
+" power button until it turns off, then turn it on: it goes back by itself."
+msgstr ""
+"Ако се нешто покварило, прозор нуди повратак на верзију од пре ажурирања. "
+"Ако се рачунар не пробуди или екран остане црн, држите дугме за напајање док"
+" се не угаси, па га укључите: сам се враћа."
+
+msgid ""
+"Keep this update: choose this if sleep already had this problem before the "
+"update. Undo the last update in Wheelhouse can still take you back later."
+msgstr ""
+"Задржи ово ажурирање: изаберите ово ако је спавање имало овај проблем и пре "
+"ажурирања. Поништи последње ажурирање у Wheelhouse-у може и касније да вас "
+"врати."
+
+msgid "Locks up while starting"
+msgstr "Заледи се при покретању"
+
+msgid "No thanks"
+msgstr "Не, хвала"
+
+msgid ""
+"Nothing new broke in the sleep test. What was already broken after a sleep "
+"still is."
+msgstr ""
+"У проби спавања ништа ново се није покварило. Оно што је већ било покварено "
+"после спавања и даље је покварено."
+
+msgid ""
+"On the startup screen, before the login screen shows, the computer locks up."
+" Hold the power button until it turns off, then turn it on. After the second"
+" lock-up, the next start is back on this version."
+msgstr ""
+"На екрану покретања, пре него што се појави екран за пријаву, рачунар се "
+"заледи. Држите дугме за напајање док се не угаси, па га укључите. После "
+"другог замрзавања, следеће покретање је поново на овој верзији."
+
+msgid ""
+"Restart your computer to go back to the version from before the update."
+msgstr ""
+"Поново покрените рачунар да бисте се вратили на верзију од пре ажурирања."
+
+msgid ""
+"Save your work before you click Test now: the computer locks up as it wakes."
+msgstr ""
+"Сачувајте свој рад пре него што кликнете на Испробај сада: рачунар се заледи"
+" при буђењу."
+
+msgid ""
+"Sleep can't be tested on this computer: it hasn't slept and woken up here "
+"yet, its clock can't wake it up, sleep is switched off, or it's a virtual "
+"machine."
+msgstr ""
+"Спавање не може да се испроба на овом рачунару: овде још није спавао и "
+"пробудио се, његов сат не може да га пробуди, спавање је искључено или је "
+"ово виртуелна машина."
+
+#, python-brace-format
+msgid ""
+"Sleep doesn't work right on this version.\n"
+"\n"
+"These broke during the sleep test:\n"
+"{broke}"
+msgstr ""
+"Спавање не ради како треба на овој верзији.\n"
+"\n"
+"Ово се покварило током пробе спавања:\n"
+"{broke}"
+
+#, python-brace-format
+msgid ""
+"Sleep doesn't work right.\n"
+"\n"
+"These broke during the sleep test:\n"
+"{broke}\n"
+"\n"
+"If this started after an update, Undo the last update can take you back to the version from before it."
+msgstr ""
+"Спавање не ради како треба.\n"
+"\n"
+"Ово се покварило током пробе спавања:\n"
+"{broke}\n"
+"\n"
+"Ако је ово почело после ажурирања, Поништи последње ажурирање може да вас врати на верзију од пре њега."
+
+msgid "Sleep for 20 seconds, then check that everything still works"
+msgstr "Спавај 20 секунди, па провери да ли све и даље ради"
+
+msgid "Sleep test"
+msgstr "Проба спавања"
+
+msgid ""
+"Sleep works: the computer slept, woke up by itself, and everything still "
+"works."
+msgstr "Спавање ради: рачунар је спавао, сам се пробудио и све и даље ради."
+
+msgid "Sleep: the computer didn't come back after the sleep test"
+msgstr "Спавање: рачунар се није вратио после пробе спавања"
+
+msgid "Sleep: the computer didn't sleep and wake up by itself"
+msgstr "Спавање: рачунар није сам заспао и пробудио се"
+
+msgid "Test now"
+msgstr "Испробај сада"
+
+msgid "Test sleep"
+msgstr "Испробај спавање"
+
+msgid "Testing sleep."
+msgstr "Испробавање спавања."
+
+msgid "The computer locks up as it wakes"
+msgstr "Рачунар се заледи при буђењу"
+
+msgid "The computer locks up while starting"
+msgstr "Рачунар се заледи при покретању"
+
+msgid ""
+"The computer sleeps for about 20 seconds, then wakes up by itself. The screen goes dark while it sleeps. Then it checks that everything that worked before still works.\n"
+"\n"
+"Save your work first. If it doesn't wake up, or the screen stays black, hold the power button until it turns off, turn it on, and use Undo the last update if this started after an update."
+msgstr ""
+"Рачунар спава око 20 секунди, па се сам пробуди. Екран је таман док спава. Затим проверава да ли све што је раније радило и даље ради.\n"
+"\n"
+"Прво сачувајте свој рад. Ако се не пробуди или екран остане црн, држите дугме за напајање док се не угаси, укључите га и користите Поништи последње ажурирање ако је ово почело после ажурирања."
+
+msgid "The graphics chip didn't start"
+msgstr "Графички чип се није покренуо"
+
+msgid "The graphics chip stopped answering"
+msgstr "Графички чип је престао да одговара"
+
+msgid ""
+"The log says the graphics chip stopped answering, as when the screen goes "
+"black; nothing really breaks. The computer restarts by itself soon after the"
+" login screen shows, twice, and the third start is back on this version."
+msgstr ""
+"Дневник каже да је графички чип престао да одговара, као кад екран поцрни; "
+"ништа се заправо не квари. Рачунар се сам поново покрене убрзо након што се "
+"појави екран за пријаву, двапут, а треће покретање је поново на овој "
+"верзији."
+
+msgid "The screen can go black"
+msgstr "Екран може да поцрни"
+
+msgid ""
+"The screen goes dark for about 20 seconds while the computer sleeps, then it"
+" wakes up by itself. Then it checks that everything came back, for up to a "
+"minute, and a window says how it went. Save your work first."
+msgstr ""
+"Екран је таман око 20 секунди док рачунар спава, а затим се он сам пробуди. "
+"Потом до једног минута проверава да ли се све вратило, а прозор јавља како "
+"је прошло. Прво сачувајте свој рад."
+
+msgid ""
+"The screen goes dark for about 20 seconds, then the computer wakes up by "
+"itself. If something broke, the window says what: click Go back now."
+msgstr ""
+"Екран је таман око 20 секунди, а затим се рачунар сам пробуди. Ако се нешто "
+"покварило, прозор каже шта: кликните на Врати се сада."
+
+msgid ""
+"To test it any time, open Wheelhouse, Help, Test sleep. If it freezes in "
+"that test, turn it off and on, then use Undo the last update if it started "
+"after an update."
+msgstr ""
+"Да бисте га испробали било када, отворите Wheelhouse, Помоћ, Испробај "
+"спавање. Ако се заледи у тој проби, искључите га и укључите, па користите "
+"Поништи последње ажурирање ако је почело после ажурирања."
+
+msgid "suspend sleep wake resume lid battery"
+msgstr "обустављање спавање мировање буђење наставак поклопац лаптоп батерија"
+
+msgid "Black screen"
+msgstr "Црни екран"
+
+msgid ""
+"If that happens, open Wheelhouse, Updates and disk, Undo the last update."
+msgstr ""
+"Ако се то деси, отворите Wheelhouse, Ажурирања и диск, Поништи последње "
+"ажурирање."
+
+msgid "Screen errors"
+msgstr "Грешке екрана"
+
+msgid "The connection to the screen failed"
+msgstr "Веза са екраном није успела"
+
+msgid "The desktop couldn't draw on the screen"
+msgstr "Радна површина није могла да црта по екрану"
+
+msgid "The graphics chip dropped out"
+msgstr "Веза са графичким чипом је прекинута"
+
+msgid "The graphics chip's software didn't load"
+msgstr "Софтвер графичког чипа се није учитао"
+
+msgid "The log says the screen stopped updating"
+msgstr "Дневник каже да је екран престао да се освежава"
+
+msgid ""
+"The log says the screen stopped updating; nothing really breaks. Don't log "
+"in: after about 5 minutes the computer restarts by itself. That happens "
+"twice, and the third start is back on this version. If you log in instead, "
+"the version stays and a message shows the error; then open this test again "
+"to remove the test marker. A computer that logs in by itself restarts soon "
+"after the desktop shows, without asking."
+msgstr ""
+"Дневник каже да је екран престао да се освежава; ништа се заправо не квари. "
+"Немојте се пријављивати: након отприлике 5 минута рачунар се сам поново "
+"покрене. То се деси двапут, а треће покретање је поново на овој верзији. Ако"
+" се ипак пријавите, верзија остаје и порука приказује грешку; тада поново "
+"отворите ову пробу да уклоните ознаку пробе. Рачунар који се сам пријављује "
+"поново се покрене убрзо након што се појави радна површина, без питања."
+
+msgid "The screen stopped updating"
+msgstr "Екран је престао да се освежава"
+
+msgid ""
+"The update works, but the log has an error about the screen. The message "
+"shows it, and a file in your Documents folder keeps it."
+msgstr ""
+"Ажурирање ради, али у дневнику постоји грешка у вези са екраном. Порука је "
+"приказује, а чува је и датотека у вашој фасцикли Документа."
+
+#, python-brace-format
+msgid ""
+"The update works, but the log has screen errors that weren't there before it:\n"
+"{errors}"
+msgstr ""
+"Ажурирање ради, али у дневнику постоје грешке екрана којих пре њега није било:\n"
+"{errors}"
+
+msgid "The update works, but the log has screen errors."
+msgstr "Ажурирање ради, али у дневнику постоје грешке екрана."
+
+#, python-brace-format
+msgid "This is saved in {name}, in your Documents folder."
+msgstr "Ово је сачувано у {name}, у вашој фасцикли Документа."
+
+msgid "Watch for a screen that flickers, freezes or goes black."
+msgstr "Пазите да ли екран трепери, замрзава се или поцрни."
+
+msgid "When a message says there are screen errors"
+msgstr "Када порука каже да постоје грешке екрана"
+
+msgid ""
+"Your computer kept the update, because you could log in. Watch for a screen "
+"that flickers, freezes or goes black. If that happens, now or later, you can"
+" go back to the version before: open Wheelhouse, Updates and disk, Undo the "
+"last update."
+msgstr ""
+"Ваш рачунар је задржао ажурирање, јер сте могли да се пријавите. Пазите да "
+"ли екран трепери, замрзава се или поцрни. Ако се то деси, сада или касније, "
+"можете се вратити на претходну верзију: отворите Wheelhouse, Ажурирања и "
+"диск, Поништи последње ажурирање."
+
+#. Translators: a change in an update, listed under What is new
+msgid "Undo updates that break sleep or black out the screen"
+msgstr "Поништавање ажурирања која кваре спавање или остављају црн екран"

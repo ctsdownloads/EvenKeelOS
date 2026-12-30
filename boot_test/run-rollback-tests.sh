@@ -8,8 +8,8 @@ HERE=$(dirname "$0")
 . "$HERE/vm.sh"
 # The names in a list assigned in a Python file: $1 the file, $2 the list (read the way the build check reads it).
 assigned() { python3 -I "$HERE/../build_files/check-rollback-tests.py" names "$1" "$2"; }
-# Wheelhouse's tests, less the two a virtual machine has no chip for: Wi-Fi and Bluetooth.
-mapfile -t TESTS < <(assigned "$HERE/../build_files/evenkeel-os-tools-admin" TEST_KINDS | grep -vxE 'wifi|bluetooth')
+# Wheelhouse's tests, less those a virtual machine can't run: no Wi-Fi or Bluetooth chip, and no sleep.
+mapfile -t TESTS < <(assigned "$HERE/../build_files/evenkeel-os-tools-admin" TEST_KINDS | grep -vxE 'wifi|bluetooth|sleep')
 # The tests that ask first before each restart: those checked after login (Wheelhouse's rollback test list).
 mapfile -t ASKS < <(assigned "$HERE/../build_files/evenkeel_os_tool_tests.py" AFTER_LOGIN_TESTS)
 WAIT=90             # seconds from staging to the restart: longer than rpm-ostreed's old 60-second idle exit

@@ -243,6 +243,47 @@ def test_a_rollback_after_a_boot_options_change_says_where_to_see_them(monkeypat
     assert (tmp_path / "state" / "rolled-back-shown").read_text() == "1765000000"
 
 
+@pytest.fixture
+def screen_errors(monkeypatch, tmp_path, screen):
+    """A login after an update that stayed with a screen error, its Documents folder and the windows opened."""
+    home = types.SimpleNamespace(documents=tmp_path / "Documents", launched=[],
+                                 found=(str(int(time.time())), ["Link: x"]))
+    monkeypatch.setattr(notes_tool, "greenboot_state", lambda: "active")
+    monkeypatch.setattr(notes_tool.screen, "read_note", lambda: home.found)
+    monkeypatch.setattr(evenkeel_os_jobs, "STATE", tmp_path / "state")
+    monkeypatch.setattr(notes_tool, "SCREEN_SHOWN", tmp_path / "state" / "screen-shown")
+    monkeypatch.setattr(notes_tool.problems, "documents", lambda: home.documents)
+    monkeypatch.setattr(evenkeel_os_ui, "ask", screen.ask)
+    monkeypatch.setattr(evenkeel_os_ui, "launch", home.launched.append)
+    return home
+
+
+def test_screen_errors_are_shown_once_and_saved_with_the_way_back(screen_errors, screen):
+    screen.answers = ["ok"]
+    assert notes_tool.screen_note() == notes_tool.screen_note() == 0
+    (asked, *_buttons), = screen.asked
+    (saved,) = screen_errors.documents.iterdir()
+    assert "Link: x" in asked and "Undo the last update" in asked and saved.name in asked
+    assert saved.read_text().strip() == asked.rsplit("\n\n", 1)[0]
+    assert screen_errors.launched == [[notes_tool.TOOLS_PROGRAM, "--page=updates"]]
+
+
+def test_screen_errors_are_shown_even_when_the_file_cant_be_saved(screen_errors, screen):
+    screen_errors.documents.write_text("a file is in the way")
+    screen.answers = [None]
+    assert notes_tool.screen_note() == 0
+    assert "Documents" not in screen.asked[0][0] and screen_errors.launched == []
+
+
+@pytest.mark.parametrize(("found", "state"), [
+    (None, "active"), (("1765000000", ["old"]), "active"), ((str(int(time.time())), ["x"]), "activating")])
+def test_old_or_unfinished_screen_errors_say_nothing(screen_errors, screen, monkeypatch, found, state):
+    monkeypatch.setattr(notes_tool, "greenboot_state", lambda: state)
+    screen_errors.found = found
+    assert notes_tool.screen_note() == 0
+    assert screen.asked == []
+
+
 def test_the_settings_note_is_said_once_for_each_repair(monkeypatch, screen, commands, tmp_path):
     commands.answer("gsettings", stdout="'24h'\n")
     now = int(time.time())

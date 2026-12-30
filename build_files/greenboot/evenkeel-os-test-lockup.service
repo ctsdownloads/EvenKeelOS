@@ -1,0 +1,14 @@
+[Unit]
+Description=Test automatic rollback: lock up the computer before the login screen
+ConditionKernelCommandLine=evenkeel_os.test_rollback=lockup
+After=systemd-journal-flush.service
+Before=display-manager.service gdm.service
+
+[Service]
+Type=oneshot
+# A kernel crash on the startup screen; the kernel stays frozen (no automatic restart) until the power button.
+ExecStart=/usr/bin/bash -c 'sleep 5; echo c > /proc/sysrq-trigger'
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

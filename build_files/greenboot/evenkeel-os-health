@@ -1,8 +1,15 @@
 #!/usr/bin/python3 -I
-"""The trial check (evenkeel_os_trial): trial judges a new version, record saves what works, compare finds breaks."""
+"""The startup checks (trial, graphics, record, compare), and the sleep test after an update (sleep-*)."""
 import sys
 
 sys.path.insert(0, "/usr/lib/evenkeel-os")
+import evenkeel_os_sleep as sleep  # noqa: E402
 import evenkeel_os_trial as trial  # noqa: E402
 
-sys.exit(trial.main(sys.argv))
+match sys.argv[1:]:
+    case ["sleep-offer"]:
+        sys.exit(sleep.offer())
+    case ["sleep-follow-up"]:
+        sys.exit(sleep.follow_up())
+    case _:
+        sys.exit(trial.main(sys.argv))

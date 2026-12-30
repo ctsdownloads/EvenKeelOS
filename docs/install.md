@@ -208,8 +208,10 @@ screen or networking fails or doesn't start within 3 minutes, when it freezes
 or hangs before the checks finish (turning it off and on counts, from the first
 start of a new version), or, for a new
 version, when a login doesn't reach a working desktop (no desktop after a
-minute, or two logins that end within a minute: a login loop). Being offline,
-or nobody logging in, never counts as a failure. It works however long after an
+minute, or two logins that end within a minute: a login loop), or when the
+graphics chip didn't start or stopped answering, or with new screen errors and
+no login (**Black screen** below). Otherwise, being offline or nobody logging in
+never counts as a failure. It works however long after an
 update you restart (from the update after the one that brought this).
 
 **Asked first.** When the problem is found after a login, a window opens on
@@ -238,12 +240,58 @@ boot options (Wheelhouse, Boot options) checks programs, not hardware, since
 those settings may switch hardware off on purpose; disk unlock doesn't count
 after a firmware or Secure Boot change; what's checked is that each thing is
 there and its program answers, not that sound plays, Wi-Fi connects or a page
-prints. Not caught: suspend and resume, external monitors, VPNs, print quality,
-sound or the camera inside one app, app crashes, graphics chip hangs, Secure
-Boot switched off, and a freeze long after login; use Undo for those. It works
+prints. Not caught: external monitors, VPNs, print quality, sound or the camera
+inside one app, app crashes, a graphics chip that hangs more than about 20
+seconds after the login screen shows, Secure Boot switched off, and a freeze
+long after login; use Undo for those. It works
 on computers installed from a live USB made after it was added (November 2026):
 the boot menu's counter is set up only at install. **Test automatic rollback**
 in [Wheelhouse](wheelhouse.md#wheelhouse) checks it.
+
+**Graphics chip.** While the login screen shows on a new version's first starts,
+the system log is watched for about 20 seconds for the lines the Intel and AMD
+drivers write when the chip didn't start, or stopped answering and restarting it
+didn't help. A chip that recovers doesn't count, and neither does a line that was
+there at the last good start. NVIDIA's open-source driver isn't covered.
+
+**Black screen.** Other lines are signs of a black screen but can also come from
+a screen that works: the graphics chip's software didn't load, the connection to
+the screen failed, the screen stopped updating, the chip dropped out, or GNOME
+couldn't draw. When one is new since the last good start, a login decides:
+
+- **Nobody logs in within 5 minutes:** the start counts as bad, so after two the
+  computer goes back. That can also happen when the screen works and nobody is
+  there. Turning the computer off and on during the wait counts as a bad start
+  too. Only the first 2 minutes of the login screen count: later the monitor
+  turns off, which can log the same lines.
+- **Someone logs in**, at the screen or over SSH: the update stays. A window shows the error, says what to
+  watch for and that **Undo the last update** in Wheelhouse can take you back
+  later. The same text is saved as `screen-errors-` and the date in Documents.
+- **The computer logs in by itself:** that doesn't show that the screen works,
+  so the window under **Asked first** opens. An error that comes only after
+  that login leaves the note instead.
+
+A black screen that leaves no such line isn't caught, and neither is one that
+starts after the login or after those 2 minutes.
+
+**Sleep test after an update.** Sleep can only be checked by sleeping, so after
+an update that changed the kernel, systemd, or the graphics or processor
+firmware, a window offers to test it at login, once the start has passed its
+checks. **Test now** sleeps the computer for about 20 seconds; it wakes up by
+itself, and what worked before the sleep must work after it (it waits up to a
+minute). A window then says how it went. If something broke, it says what, with
+**Go back now** and **Keep this update**; it waits for your answer, and what you
+keep isn't counted against later updates until a test shows it working again. If
+the computer froze or the screen stayed black, hold the power button until it
+turns off, then turn it on: it goes back by itself. Either way the next login says why, and
+automatic updates pause for 3 days. A power cut
+during the test, or before you close that window (for up to 10 minutes), counts
+as a freeze; a normal restart doesn't, and the test is offered again. **No
+thanks** skips it for this update, **Don't ask again** for every update (**Ask
+after updates again** in **Test sleep**, in Wheelhouse, turns it back on). It's offered only when the
+computer has slept and woken up before on EvenKeelOS, its clock can wake it, and
+sleep isn't switched off, and there's a version to go back to; never in a virtual
+machine.
 
 **Settings repair.** After each good start, a copy of the system settings
 folder `/etc` is saved in `/sysroot/evenkeel-os/settings`. `/sysroot` stays

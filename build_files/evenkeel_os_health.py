@@ -5,12 +5,14 @@ import re
 import time
 from pathlib import Path
 
+import evenkeel_os_crashes as failures
 import evenkeel_os_network as net
 from evenkeel_os_ui import _, N_, answer, write_file
 
 ROOT = Path("/")                       # the build checks point this at a made-up computer
 RECORD = "/var/lib/evenkeel-os/health-record.json"
 LOST = "/var/lib/evenkeel-os/health-lost"
+SLEEP_WORKED = "/var/lib/evenkeel-os/sleep-worked"          # the after-wake hook's note
 DISK_UNLOCK_ON = "/var/lib/evenkeel-os/disk-unlock-on"
 UNLOCK_SET_UP_NOW = "/run/evenkeel-os/disk-unlock-set-up"     # set up since this start, so this start's failure is old
 PAUSE = "/var/lib/evenkeel-os/updates-paused-until"   # after an undo; read by evenkeel-os-updates-pause-check
@@ -32,12 +34,6 @@ BUILT_IN_DRIVERS = 9
 BUILT_IN_NAME = "built in"
 UNIT_LEADING_COLUMNS = 4      # systemctl list-units: unit, load, active, sub; the description follows
 EFI_ATTRIBUTE_BYTES = 4
-# Only the system core's own crashes count: not an app's fault (traps: ...), GPU hangs or firmware restarts.
-CRASHES = {"kernel-bug": re.compile(r"\bBUG: |kernel BUG at "), "oops": re.compile(r"\bOops: "),
-           "gpf": re.compile(r"^(?!traps: ).*general protection fault")}
-CRASH_NAMES = {"kernel-bug": N_("The system core reported a bug"),
-               "oops": N_("The system core crashed (an oops)"),
-               "gpf": N_("The system core crashed (a protection fault)")}
 
 
 def host_path(path):
@@ -63,7 +59,7 @@ def read(path, default=""):
 
 def command_output(cmd, timeout=30):
     """(exit code, output); 127 when the program is missing or hangs."""
-    r = answer(cmd, timeout, env=dict(os.environ, LC_ALL="C"))
+    r = answer(cmd, timeout, env=dict(os.environ, LC_ALL="C"), errors="replace")
     return (r.returncode, r.stdout) if r else (127, "")
 
 
@@ -420,13 +416,13 @@ def failed_services():
 
 
 def crashes():
-    _rc, out = command_output(["journalctl", "-k", "-b", "-o", "cat", "--no-pager"], 60)
-    found = {}
-    for line in out.splitlines():
-        for kind, pattern in CRASHES.items():
-            if kind not in found and pattern.search(line):
-                found[kind] = line.strip()[:160]
-    return found
+    return failures.kinds(command_output(["journalctl", "-k", "-b", "-o", "cat", "--no-pager"], 60)[1])
+
+
+def screen_errors():
+    """Signs of a black screen in this start's log, the kernel's and GNOME's; each kind's first line."""
+    return failures.kinds(command_output(["journalctl", "-b", "-o", "cat", "--no-pager", "_TRANSPORT=kernel", "+",
+                                          "_COMM=gnome-shell"], 60)[1], failures.SCREEN_ERRORS)
 
 
 def machine():
@@ -550,6 +546,11 @@ def deployments(*flags, timeout=120):
     return ds if isinstance(ds, list) else None
 
 
+def version_name(deployment):
+    """A system version's own name; a rollback test's copy differs from its original only in the last number."""
+    return f"{deployment['checksum']}.{deployment['serial']}"
+
+
 def version_folder(deployment):
     """Where a system version's files are on the disk."""
     return host_path(f"/ostree/deploy/{deployment['osname']}/deploy/{deployment['checksum']}.{deployment['serial']}")
@@ -586,7 +587,7 @@ NAME_PATTERNS = (
 
 def display(name):
     """A saved item name in the person's language, for a window or note; the saved text itself stays English."""
-    for kind in CRASH_NAMES.values():
+    for kind in failures.CRASH_NAMES.values():
         if name.startswith(kind + ": "):
             return _(kind) + name[len(kind):]
     for pattern, text, fields in NAME_PATTERNS:
@@ -611,9 +612,8 @@ def lost(record):
                 out.append((key, item["name"]))
         elif key not in now and all(holds(n) for n in item.get("needs", [])):
             out.append((key, item["name"]))
-    for kind, line in crashes().items():
-        if kind not in record.get("crashes", {}):
-            out.append((f"crash:{kind}", f"{CRASH_NAMES[kind]}: {line}"))
+    for kind, line in failures.new_since(record, crashes()).items():
+        out.append((f"crash:{kind}", failures.in_words(kind, line)))
     return out
 
 
@@ -621,6 +621,7 @@ def lost(record):
 DRIVER_TESTS = {"sound": (sound, "sound:"), "wifi": (networks, "wifi:"), "bluetooth": (bluetooth, "bluetooth:"),
                 "graphics": (graphics, "graphics:")}
 SOFTWARE_TESTS = {"printing": "printing", "firewall": "firewall", "update-program": "update-program"}
+GRAPHICS_TESTS = {"graphics-hang": "graphics-hang", "black-screen": "screen-stuck"}      # what each one logs
 TRIAL_TESTS = (*DRIVER_TESTS, *SOFTWARE_TESTS, "service")    # the tests this check fails
 
 
@@ -631,16 +632,26 @@ def loadable(mod):
 
 def test_args(kind):
     """Kernel arguments a rollback test needs, or an exit code: 7 no saved list, 8 nothing to break, 9 built in."""
-    if kind not in DRIVER_TESTS and kind not in SOFTWARE_TESTS and kind != "service":
+    if kind == "sleep":
+        return [] if sleep_testable() else NOTHING_TO_BREAK
+    if kind not in DRIVER_TESTS and kind not in SOFTWARE_TESTS and kind not in ("service", *GRAPHICS_TESTS):
         return []
     rec = load()
     if rec is None or rec.get("machine") != machine():
         return NO_SAVED_LIST
     if kind in DRIVER_TESTS:
         return driver_test_args(kind, rec)
-    if kind in SOFTWARE_TESTS:
-        return [] if SOFTWARE_TESTS[kind] in rec["items"] else NOTHING_TO_BREAK
-    return [] if any(f"service:{u}" in rec["items"] for u in TEST_SERVICES) else NOTHING_TO_BREAK
+    return saved_list_covers(kind, rec)
+
+
+def saved_list_covers(kind, rec):
+    """No kernel arguments when the saved list has what this test breaks, or the exit code for why it can't run."""
+    if kind in GRAPHICS_TESTS:         # a list saved before this check existed
+        if GRAPHICS_TESTS[kind] in rec.get("crashes", {}):
+            return NOTHING_TO_BREAK        # it was there before, so the test's line wouldn't be new
+        return [] if GRAPHICS_TESTS[kind] in rec.get("crash_kinds", failures.OLD_KINDS) else NO_SAVED_LIST
+    needed = {SOFTWARE_TESTS[kind]} if kind in SOFTWARE_TESTS else {f"service:{u}" for u in TEST_SERVICES}
+    return [] if needed & rec["items"].keys() else NOTHING_TO_BREAK
 
 
 def driver_test_args(kind, rec):
@@ -680,10 +691,21 @@ def record(settle=240):
         up = 0
     if up < settle:
         time.sleep(settle - up)
-    rec = {"format": FORMAT, "machine": machine(), "time": int(time.time()), "items": gather(), "crashes": crashes(),
-           "kargs": own_kargs()}
+    rec = {"format": FORMAT, "machine": machine(), "time": int(time.time()), "items": gather(),
+           "crashes": crashes() | screen_errors(),
+           "crash_kinds": sorted(failures.CRASHES | failures.SCREEN_ERRORS), "kargs": own_kargs()}
     write(RECORD, json.dumps(rec, indent=1, sort_keys=True) + "\n")
     return len(rec["items"])
+
+
+def sleep_testable():
+    """Whether sleep can be tested: it worked here before, and the clock can wake the computer."""
+    can_wake = read("/sys/class/rtc/rtc0/device/power/wakeup").strip() == "enabled"
+    if not can_wake or not host_path(SLEEP_WORKED).exists():
+        return False
+    if "masked" in command_output(["systemctl", "is-enabled", "sleep.target", "suspend.target"])[1]:
+        return False
+    return command_output(["systemd-detect-virt", "--vm", "--quiet"])[0] != 0
 
 
 def broken_now(wait=None, path=RECORD):

@@ -28,6 +28,13 @@ PIECES = {
                    "evenkeel-os-test-fail login-loop"),
     "freeze": ("Freeze", f"{SYSTEM_UNITS}/evenkeel-os-test-freeze.service",
                "ConditionKernelCommandLine=evenkeel_os.test_rollback=freeze"),
+    "lockup": ("Locks up while starting", f"{SYSTEM_UNITS}/evenkeel-os-test-lockup.service",
+               "ConditionKernelCommandLine=evenkeel_os.test_rollback=lockup"),
+    "graphics-hang": ("Graphics chip stops answering", f"{SYSTEM_UNITS}/evenkeel-os-test-graphics-hang.service",
+                      "amdgpu: GPU Recovery Failed: -110"),
+    "black-screen": ("Black screen", f"{SYSTEM_UNITS}/evenkeel-os-test-black-screen.service", "flip_done timed out"),
+    "sleep": ("Freeze after sleep", "/usr/lib/systemd/system-sleep/evenkeel-os-sleep-hook",
+              "evenkeel_os.test_rollback=sleep"),
     # Driver tests: the admin helper blocks the driver this computer uses (evenkeel_os_health.test_args).
     "sound": ("Sound driver blocked", HEALTH, '"sound": (sound, "sound:")'),
     "wifi": ("Wi-Fi driver blocked", HEALTH, '"wifi": (networks, "wifi:")'),
@@ -112,7 +119,8 @@ def check_pieces(tests):
             sys.exit(f"ERROR: test {kind}: {path} doesn't contain {text!r}")
     # Switched on from /usr, which systemctl is-enabled doesn't read: deleting /etc can't switch them off.
     for unit in ("evenkeel-os-test-stuck.service", "evenkeel-os-test-freeze.service",
-                 "evenkeel-os-test-update.service"):
+                 "evenkeel-os-test-lockup.service", "evenkeel-os-test-graphics-hang.service",
+                 "evenkeel-os-test-black-screen.service", "evenkeel-os-test-update.service"):
         if not Path(f"{SYSTEM_UNITS}/multi-user.target.wants/{unit}").is_file():
             sys.exit(f"ERROR: {unit} isn't switched on from {SYSTEM_UNITS}/multi-user.target.wants")
 
@@ -154,7 +162,8 @@ def check_service_drop_ins():
 def check_login_tests():
     """The tests that need a login say so when picked."""
     after = set(assigned(ROLLBACK_LIST, "AFTER_LOGIN_TESTS"))
-    if after != set(PIECES) - {"quick", "no-login-screen", "no-networking", "stuck", "login-loop", "freeze"}:
+    if after != set(PIECES) - {"quick", "no-login-screen", "no-networking", "stuck", "login-loop", "freeze",
+                               "lockup", "graphics-hang", "black-screen", "sleep"}:
         sys.exit(f"ERROR: the tests that wait for a login {sorted(after)} don't match the tests added for the trial "
                  "check")
 

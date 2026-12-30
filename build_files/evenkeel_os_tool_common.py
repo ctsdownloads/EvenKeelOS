@@ -8,7 +8,6 @@ import evenkeel_os_health as health
 import evenkeel_os_ui as ui
 from evenkeel_os_ui import GUI, _, say
 
-SAFE = "/usr/libexec/evenkeel-os-tools-safe"
 CACHE = Path.home() / ".cache" / "evenkeel-os"
 LOG = CACHE / "tools.log"
 DISK_UNLOCK_ON = Path(health.DISK_UNLOCK_ON)

@@ -101,6 +101,22 @@ ROLLBACK_TESTS = [
     ("freeze", N_("Freeze"), N_("About 20 seconds after the login screen shows, the computer locks up. Hold the "
                                 "power button until it turns off, then turn it on. After the second freeze, the "
                                 "next start is back on this version.")),
+    ("lockup", N_("Locks up while starting"), N_("On the startup screen, before the login screen shows, the computer "
+                                                 "locks up. Hold the power button until it turns off, then turn it on. "
+                                                 "After the second lock-up, the next start is back on this version.")),
+    ("graphics-hang", N_("Graphics chip stops answering"),
+     N_("The log says the graphics chip stopped answering, as when the screen goes black; nothing really breaks. The "
+        "computer restarts by itself soon after the login screen shows, twice, and the third start is back on this "
+        "version.")),
+    ("black-screen", N_("Black screen"),
+     N_("The log says the screen stopped updating; nothing really breaks. Don't log in: after about 5 minutes the "
+        "computer restarts by itself. That happens twice, and the third start is back on this version. If you log in "
+        "instead, the version stays and a message shows the error; then open this test again to remove the test "
+        "marker. A computer that logs in by itself restarts soon after the desktop shows, without asking.")),
+    ("sleep", N_("Freeze after sleep"),
+     N_("After you log in, a window offers the sleep test: click Test now. The computer sleeps for 20 seconds and "
+        "locks up as it wakes. Hold the power button until it turns off, then turn it on. It goes back to this version "
+        "by itself.")),
     ("sound", N_("Sound driver blocked"), N_("The sound chip's driver is blocked, so there's no sound.")),
     ("wifi", N_("Wi-Fi driver blocked"), N_("The Wi-Fi card's driver is blocked, so there's no Wi-Fi.")),
     ("bluetooth", N_("Bluetooth driver blocked"), N_("The Bluetooth driver is blocked, so there's no Bluetooth.")),
@@ -121,6 +137,10 @@ ROLLBACK_TESTS = [
 TEST_SHORT = {"quick": N_("A start-up check fails"), "no-login-screen": N_("The login screen doesn't start"),
               "no-networking": N_("Networking doesn't start"), "stuck": N_("Starting hangs (about 7 minutes)"),
               "login-loop": N_("Logging in drops you back"), "freeze": N_("The computer locks up"),
+              "lockup": N_("The computer locks up while starting"),
+              "graphics-hang": N_("The screen can go black"),
+              "black-screen": N_("The log says the screen stopped updating"),
+              "sleep": N_("The computer locks up as it wakes"),
               "sound": N_("No sound"), "wifi": N_("No Wi-Fi"), "bluetooth": N_("No Bluetooth"),
               "graphics": N_("Basic graphics only"), "printing": N_("Printing doesn't start"),
               "firewall": N_("The firewall doesn't start"), "update-program": N_("Updates can't run"),
@@ -185,9 +205,13 @@ def start_rollback_test(kind, name, see, w):
     if kind in AFTER_LOGIN_TESTS:
         see = f"{see} {_(AFTER_LOGIN)}"
     # Tests that break the start before the desktop have no window to ask on.
-    first = (_("Save your work first.") if kind in AFTER_LOGIN_TESTS else
-             _("Save your work first: once it starts, it can't be stopped. It breaks the start before there's a "
-               "desktop to ask on, so it restarts without asking and ends by itself."))
+    if kind in AFTER_LOGIN_TESTS:
+        first = _("Save your work first.")
+    elif kind == "sleep":
+        first = _("Save your work before you click Test now: the computer locks up as it wakes.")
+    else:
+        first = _("Save your work first: once it starts, it can't be stopped. It breaks the start before there's a "
+                  "desktop to ask on, so it restarts without asking and ends by itself.")
     # Translators: {name} is the test's name, {steps} what it does, {save} what to do before it starts.
     if ask(_("{name}: {steps}\n\nWhen it comes back, a message says the test worked, and the test copy is removed. "
              "Don't turn the computer off during the test unless the steps say to. {save}\n\nThe test copy takes "

@@ -19,7 +19,9 @@ MODULE_MESSAGES = {
     "sound/hda/common/snd-hda-codec": ["autoconfig for %s:", "speaker_outs=%d", "type:%s"],
     "sound/soc/amd/yc/snd-soc-acp6x-mach": [fitcheck_sound.ACP_MIC],
 }
-IMAGE_MESSAGES = [fitcheck_power.NO_CPC]            # amd-pstate is built into the kernel image itself
+# Built into the kernel image itself: amd-pstate's, and those the automatic rollback's screen check looks for.
+IMAGE_MESSAGES = [fitcheck_power.NO_CPC, "flip_done timed out", "commit wait timed out",
+                  "Direct firmware load for %s failed"]
 WINDOW_LOG_MAX = 31                                 # the kernel image is packed with a long zstd window
 
 

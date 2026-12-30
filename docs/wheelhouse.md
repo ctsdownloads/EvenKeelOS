@@ -404,6 +404,7 @@ own pages with everything below.
 |------|--------------|
 | EvenKeelOS guide | How to do things, step by step. It opens on a list of topics: **New to EvenKeelOS?**, **The desktop**, **Files**, **Apps**, **Internet and networks**, **Printing**, **Updates and safety**, **Making it yours**, **Disk and startup** and **Getting help**, each also a card on Help. A topic is a page of numbered steps. **Show me** next to a step opens the Wheelhouse page, Settings page or topic it names, and the back arrow at the top left goes back one page at a time, to the guide. The same text is in [EvenKeelOS guide](guide.md). At login, **New to EvenKeelOS?** opens after the setup checklist, until **Don't show this again at login** at its end is ticked, and never after **I already use Linux** in the installer |
 | Undo the last update | Goes back to the version before the last update |
+| Test sleep | Puts the computer to sleep for 20 seconds, then checks that everything still works |
 | Save problem details | Saves recent errors to one file to email your helper |
 | Prefer the terminal? | A card under **When something goes wrong** that opens a page with every tool's command, each with a copy button |
 
@@ -472,10 +473,29 @@ bad update doesn't come straight back; they turn back on by themselves. System
 Update still works by hand. If the problem returns after the pause, turn off
 Automatic updates and tell your helper.
 
+**Test sleep.** The computer sleeps for about 20 seconds and wakes up by itself.
+Then it says whether everything that worked before the sleep still works, or
+lists what broke and offers **Undo the last update**. It says so when sleep can't
+be tested: the computer hasn't slept and woken up here yet, its clock can't wake
+it, sleep is switched off, or it's a virtual machine. If the computer freezes in
+this test or the screen stays black, nothing goes back by itself: turn it off and on, then use Undo. Needs the admin password. When the sleep test
+offered after updates was turned off with **Don't ask again**, **Ask after updates
+again** here turns it back on (see [Updating and rolling
+back](install.md#updating-and-rolling-back)).
+
 **Test automatic rollback.** Pick a real problem to test: **Quick test** (a
 start-up check fails), **No login screen**, **No networking**, **Stuck while
 starting**, **Login loop**, or **Freeze** (a kernel crash at the login screen;
-you turn it off and on), or one that breaks something that worked: **Sound
+you turn it off and on), **Locks up while starting** (the same, before the login
+screen), **Graphics chip stops answering** (it writes the line AMD's driver logs
+when restarting the chip fails; nothing really breaks), **Black screen** (it
+writes the line logged when the screen stops updating: with no login it goes back
+after two 5-minute waits, and with a login the version stays and a window shows
+the error; open this test again to remove its marker; a computer that logs in by itself
+restarts without asking), **Freeze after sleep**
+(click **Test now** when the sleep test is offered; the computer locks up as it
+wakes, and turning it off and on once brings this version back; **No thanks** ends
+the test at the next restart), or one that breaks something that worked: **Sound
 driver blocked**, **Wi-Fi driver blocked**, **Bluetooth driver blocked**,
 **Graphics driver blocked** (each blocks the driver this computer uses with
 `module_blacklist=`), **Printing service off**, **Firewall off**, **Update

@@ -1,0 +1,13 @@
+[Unit]
+Description=Go back to the version before when the sleep test froze the computer
+ConditionPathExists=/var/lib/evenkeel-os/sleep-test
+After=dbus.socket
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/evenkeel-os-health sleep-follow-up
+TimeoutStartSec=2min
+
+[Install]
+WantedBy=multi-user.target

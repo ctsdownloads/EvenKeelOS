@@ -2,7 +2,9 @@
 import runpy
 import sys
 
+import evenkeel_os_crashes as crashes
 import evenkeel_os_health as health
+import evenkeel_os_screen as screen
 import evenkeel_os_trial as trial
 import pytest
 from shell_stand_ins import BUILD_FILES
@@ -136,3 +138,188 @@ def test_it_runs_as_a_program(monkeypatch, capsys):
         runpy.run_path(str(BUILD_FILES / "evenkeel_os_trial.py"), run_name="__main__")
     assert stopped.value.code == USAGE_EXIT
     assert capsys.readouterr().out == trial.USAGE + "\n"
+
+
+GRAPHICS_LINE = "amdgpu: GPU Recovery Failed: -110"
+
+
+@pytest.fixture
+def on_trial(ready, monkeypatch):
+    """A new version on trial after a good start whose list covers the graphics chip; the log's lines and the waits."""
+    saved = {"machine": "this one", "crashes": {}, "crash_kinds": sorted(crashes.CRASHES | crashes.SCREEN_ERRORS)}
+    fake = {"log": [], "saved": saved, "waits": [], "root": ready}
+    monkeypatch.setattr(trial, "on_trial", lambda: True)
+    monkeypatch.setattr(health, "load", lambda *_a: fake["saved"])
+    monkeypatch.setattr(health, "machine", lambda: "this one")
+    monkeypatch.setattr(health, "command_output", lambda *_a: (0, fake["log"].pop(0) if fake["log"] else ""))
+    monkeypatch.setattr(trial.time, "sleep", fake["waits"].append)
+    monkeypatch.setattr(trial, "ask_first", lambda: 1)
+    return fake
+
+
+def test_a_graphics_chip_that_stops_answering_fails_the_trial_and_is_named(on_trial):
+    on_trial["log"] = ["", GRAPHICS_LINE]
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 1
+    assert health.read(health.LOST).splitlines()[1] == f"The graphics chip stopped answering: {GRAPHICS_LINE}"
+    assert on_trial["waits"] == [5]
+
+
+@pytest.mark.parametrize("line", ["", "Oops: 0002", "amdgpu: GPU reset end with ret = 0",
+                                  "amdgpu 0000:03:00.0: [drm] device wedged, but recovered through reset"])
+def test_a_graphics_chip_that_works_or_recovers_passes(on_trial, line):
+    on_trial["log"] = [line] * trial.GRAPHICS_LOOKS
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 0
+    assert len(on_trial["waits"]) == trial.GRAPHICS_LOOKS + trial.SCREEN_LOOKS
+
+
+@pytest.mark.parametrize("saved", [
+    None, {"machine": "another"}, {"machine": "this one"},
+    {"machine": "this one", "crash_kinds": ["graphics-hang"], "crashes": {"graphics-hang": GRAPHICS_LINE}}])
+def test_no_list_an_older_list_or_the_same_failure_before_never_undoes_an_update(on_trial, saved):
+    on_trial["saved"], on_trial["log"] = saved, [GRAPHICS_LINE] * trial.GRAPHICS_LOOKS
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 0
+
+
+def test_graphics_are_not_judged_outside_a_trial(on_trial, monkeypatch):
+    monkeypatch.setattr(trial, "on_trial", lambda: False)
+    on_trial["log"] = [GRAPHICS_LINE]
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 0
+    assert on_trial["log"] == [GRAPHICS_LINE]
+
+
+LINK_LINE = "amdgpu 0000:c1:00.0: [drm] enabling link 0 failed: 15"
+LINK_WORDS = f"The connection to the screen failed: {LINK_LINE}"
+WHO = ("matt", "1000", "wayland-0")
+
+
+@pytest.fixture
+def dark(on_trial, monkeypatch):
+    """A new version on trial with a new screen error in its log; who logs in, look by look."""
+    on_trial["people"] = []
+    monkeypatch.setattr(health, "crashes", dict)
+    monkeypatch.setattr(health, "screen_errors", lambda: {"screen-link": LINK_LINE})
+    monkeypatch.setattr(trial, "desktop_user", lambda: on_trial["people"].pop(0) if on_trial["people"] else None)
+    monkeypatch.setattr(screen, "someone_logged_in", lambda: trial.desktop_user() is not None)
+    return on_trial
+
+
+def test_a_screen_error_with_no_login_for_5_minutes_counts_as_a_black_screen(dark):
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 1
+    assert health.read(health.LOST).splitlines()[1] == LINK_WORDS
+    assert sum(dark["waits"][trial.GRAPHICS_LOOKS:]) == 5 * 60
+
+
+def test_a_login_keeps_an_update_with_a_screen_error(dark):
+    dark["people"] = [None, WHO]
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 0
+    assert not health.host_path(health.LOST).exists()
+
+
+@pytest.mark.parametrize("setting", ["AutomaticLoginEnable=True", "TimedLoginEnable = true"])
+def test_a_computer_that_logs_in_by_itself_asks(dark, setting):
+    dark["people"] = [WHO]
+    settings = health.host_path(screen.LOGIN_SETTINGS)
+    settings.parent.mkdir(parents=True)
+    settings.write_text(f"[daemon]\n{setting}\n")
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 1
+    assert len(dark["waits"]) == trial.GRAPHICS_LOOKS
+
+
+def test_a_screen_error_that_was_there_before_the_update_never_counts(dark):
+    dark["saved"]["crashes"] = {"screen-link": LINK_LINE}
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 0
+    assert sum(dark["waits"]) == 2 * 60
+
+
+def test_the_look_for_screen_errors_ends_at_a_login(dark, monkeypatch):
+    monkeypatch.setattr(health, "screen_errors", dict)
+    dark["people"] = [None, WHO]
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 0
+    assert len(dark["waits"]) == trial.GRAPHICS_LOOKS + 1
+
+
+@pytest.mark.parametrize(("kind", "left"), [("update", True), ("boot-options", False)])
+def test_an_update_that_stays_with_a_screen_error_leaves_a_note_for_the_login(dark, monkeypatch, kind, left):
+    running = {"checksum": "new", "serial": 0, "booted": True}
+    dark["people"] = [WHO]
+    monkeypatch.setattr(health, "broken_now", list)
+    monkeypatch.setattr(health, "deployments", lambda: [running])
+    monkeypatch.setattr(trial, "trial_kind", lambda: kind)
+    assert trial.main(["evenkeel-os-health", "trial"]) == 0
+    assert (screen.read_note() is not None) is left
+    if left:
+        stamp, errors = screen.read_note()
+        assert stamp.isdigit() and errors == [LINK_WORDS]
+        running["checksum"] = "newer"
+        assert screen.read_note() is None
+
+
+def test_a_screen_error_up_to_two_minutes_in_counts_and_a_later_one_doesnt(dark, monkeypatch):
+    seen = iter([{}] * (trial.SCREEN_LOOKS - 1) + [{"screen-link": LINK_LINE}])
+    monkeypatch.setattr(health, "screen_errors", lambda: next(seen))
+    monkeypatch.setattr(health, "broken_now", list)
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 1
+    monkeypatch.setattr(health, "screen_errors", lambda: {"screen-link": LINK_LINE})
+    assert trial.main(["evenkeel-os-health", "trial"]) == 0
+    assert screen.read_note() is None
+
+
+def test_a_login_during_the_wait_keeps_the_update_and_leaves_the_note(dark, monkeypatch):
+    monkeypatch.setattr(health, "broken_now", list)
+    monkeypatch.setattr(health, "deployments", lambda: [{"checksum": "new", "serial": 0, "booted": True}])
+    monkeypatch.setattr(trial, "trial_kind", lambda: "update")
+    dark["people"] = [None, None, WHO, WHO]
+    assert trial.main(["evenkeel-os-health", "graphics"]) == trial.main(["evenkeel-os-health", "trial"]) == 0
+    assert screen.read_note()[1] == [LINK_WORDS]
+
+
+def test_a_real_failure_still_goes_back_when_the_disk_is_full(on_trial, monkeypatch):
+    def full(*_args):
+        raise OSError("disk full")
+    monkeypatch.setattr(health, "write", full)
+    on_trial["log"] = [GRAPHICS_LINE]
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 1
+
+
+@pytest.mark.parametrize("step", ["graphics", "trial"])
+def test_a_mistake_in_the_screen_check_never_counts_against_an_update(dark, monkeypatch, capsys, step):
+    def mistake():
+        raise OSError("disk full")
+    monkeypatch.setattr(health, "broken_now", list)
+    monkeypatch.setattr(health, "screen_errors", mistake)
+    assert trial.main(["evenkeel-os-health", step]) == 0
+    assert "disk full" in capsys.readouterr().out
+
+
+def test_a_list_saved_before_the_screen_check_counts_nothing(dark):
+    dark["saved"]["crash_kinds"] = sorted(crashes.CRASHES)
+    assert trial.main(["evenkeel-os-health", "graphics"]) == 0
+
+
+@pytest.mark.parametrize(("log", "someone"), [("New session 2 of user matt.\n", True), ("", False)])
+def test_a_login_since_the_start_is_read_from_the_log(monkeypatch, log, someone):
+    asked = []
+    monkeypatch.setattr(health, "command_output", lambda cmd, _timeout: asked.append(cmd) or (0, log))
+    assert screen.someone_logged_in() is someone
+    assert {"-b", "CLASS=user", f"MESSAGE_ID={screen.NEW_SESSION}"} <= set(asked[0])
+
+
+def test_an_update_without_screen_errors_leaves_no_note(dark, monkeypatch):
+    monkeypatch.setattr(health, "broken_now", list)
+    monkeypatch.setattr(health, "screen_errors", dict)
+    monkeypatch.setattr(trial, "trial_kind", lambda: "update")
+    assert trial.main(["evenkeel-os-health", "trial"]) == 0
+    assert screen.read_note() is None
+
+
+@pytest.mark.parametrize(("line", "kind"), [
+    ("amdgpu 0000:c1:00.0: Direct firmware load for amdgpu/dcn_dmcub.bin failed with error -2", "screen-firmware"),
+    ("[drm] *ERROR* [CRTC:80:crtc-0] flip_done timed out", "screen-stuck"),
+    ("amdgpu 0000:03:00.0: amdgpu: device lost from bus!", "screen-lost"),
+    ("Failed to post KMS update: Invalid argument", "screen-draw"),
+    ("iwlwifi 0000:01:00.0: Direct firmware load for iwlwifi-x.ucode failed with error -2", None)])
+def test_only_errors_about_the_screen_are_screen_errors(monkeypatch, line, kind):
+    asked = []
+    monkeypatch.setattr(health, "command_output", lambda cmd, _timeout: asked.append(cmd) or (0, line))
+    assert health.screen_errors() == ({kind: line} if kind else {})
+    assert asked[0][-3:] == ["_TRANSPORT=kernel", "+", "_COMM=gnome-shell"]

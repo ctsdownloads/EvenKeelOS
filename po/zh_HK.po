@@ -9308,3 +9308,285 @@ msgstr "在 Wheelhouse 中按日期查看每次更新改了甚麼"
 
 msgid "This system version was taken out before it was used."
 msgstr "此系統版本在使用之前已被撤走。"
+
+msgid ""
+"After an update that can affect sleep, your computer offers the sleep test "
+"again."
+msgstr "在可能影響睡眠的更新之後，你的電腦會再次提供睡眠測試。"
+
+msgid ""
+"After some updates, a window offers a sleep test when you log in. Save your "
+"work, then click Test now."
+msgstr "某些更新之後，當你登入時，會有視窗提供睡眠測試。請儲存你的工作，然後點擊「立即測試」。"
+
+msgid ""
+"After you log in, a window offers the sleep test: click Test now. The "
+"computer sleeps for 20 seconds and locks up as it wakes. Hold the power "
+"button until it turns off, then turn it on. It goes back to this version by "
+"itself."
+msgstr ""
+"登入後，會有視窗提供睡眠測試：點擊「立即測試」。電腦會睡眠 20 秒，並在喚醒時當機。長按電源按鈕直至關機，然後再開機。它會自行回到這個版本。"
+
+msgid "Ask after updates again"
+msgstr "更新後再次詢問"
+
+msgid "Check that sleep still works after an update"
+msgstr "更新後檢查睡眠是否仍然正常"
+
+msgid "Check that sleep still works after this update?"
+msgstr "要檢查這次更新後睡眠是否仍然正常嗎？"
+
+msgid "Don't ask again"
+msgstr "不要再詢問"
+
+msgid "Freeze after sleep"
+msgstr "睡眠後當機"
+
+msgid ""
+"Go back now: the computer restarts on the version from before the update, so"
+" save your work first. Your files and apps aren't touched. If automatic "
+"updates are on, they pause for 3 days, so the same update doesn't come "
+"straight back."
+msgstr ""
+"立即返回：電腦會以更新前的版本重新啟動，所以請先儲存你的工作。你的檔案和應用程式不會受到影響。如果自動更新已開啟，它們會暫停 3 "
+"日，令同一個更新不會馬上回來。"
+
+msgid ""
+"Going back didn't work now. To go back, use Undo the last update in "
+"Wheelhouse."
+msgstr "現在返回不成功。如要返回，請使用 Wheelhouse 中的「撤銷上次更新」。"
+
+msgid "Graphics chip stops answering"
+msgstr "顯示晶片停止回應"
+
+msgid ""
+"If it doesn't wake up, or the screen stays black, hold the power button "
+"until it turns off, then turn it on. It goes back to the version before by "
+"itself."
+msgstr "如果它沒有喚醒，或畫面一直是黑色，請長按電源按鈕直至關機，然後再開機。它會自行回到之前的版本。"
+
+msgid ""
+"If something broke, the window offers to go back to the version before the "
+"update. If the computer doesn't wake up, or the screen stays black, hold the"
+" power button until it turns off, then turn it on: it goes back by itself."
+msgstr "如果有東西壞了，視窗會提供返回更新前版本的選項。如果電腦沒有喚醒，或畫面一直是黑色，請長按電源按鈕直至關機，然後再開機：它會自行返回。"
+
+msgid ""
+"Keep this update: choose this if sleep already had this problem before the "
+"update. Undo the last update in Wheelhouse can still take you back later."
+msgstr "保留此更新：如果睡眠在更新前已有這個問題，請選擇此項。之後仍可用 Wheelhouse 中的「撤銷上次更新」返回。"
+
+msgid "Locks up while starting"
+msgstr "啟動時當機"
+
+msgid "No thanks"
+msgstr "不用了，謝謝"
+
+msgid ""
+"Nothing new broke in the sleep test. What was already broken after a sleep "
+"still is."
+msgstr "睡眠測試中沒有新的東西壞掉。原本睡眠後已經壞掉的東西仍然是壞的。"
+
+msgid ""
+"On the startup screen, before the login screen shows, the computer locks up."
+" Hold the power button until it turns off, then turn it on. After the second"
+" lock-up, the next start is back on this version."
+msgstr "在啟動畫面，登入畫面出現之前，電腦會當機。長按電源按鈕直至關機，然後再開機。第二次當機後，下次啟動時會回到這個版本。"
+
+msgid ""
+"Restart your computer to go back to the version from before the update."
+msgstr "重新啟動電腦即可回到更新前的版本。"
+
+msgid ""
+"Save your work before you click Test now: the computer locks up as it wakes."
+msgstr "點擊「立即測試」前請先儲存你的工作：電腦會在喚醒時當機。"
+
+msgid ""
+"Sleep can't be tested on this computer: it hasn't slept and woken up here "
+"yet, its clock can't wake it up, sleep is switched off, or it's a virtual "
+"machine."
+msgstr "這部電腦無法測試睡眠：它在這裏還未睡眠並喚醒過、它的時鐘無法喚醒它、睡眠功能已關閉，或它是虛擬機器。"
+
+#, python-brace-format
+msgid ""
+"Sleep doesn't work right on this version.\n"
+"\n"
+"These broke during the sleep test:\n"
+"{broke}"
+msgstr ""
+"這個版本的睡眠功能運作不正常。\n"
+"\n"
+"睡眠測試期間以下項目壞了：\n"
+"{broke}"
+
+#, python-brace-format
+msgid ""
+"Sleep doesn't work right.\n"
+"\n"
+"These broke during the sleep test:\n"
+"{broke}\n"
+"\n"
+"If this started after an update, Undo the last update can take you back to the version from before it."
+msgstr ""
+"睡眠功能運作不正常。\n"
+"\n"
+"睡眠測試期間以下項目壞了：\n"
+"{broke}\n"
+"\n"
+"如果問題在更新後開始，「撤銷上次更新」可讓你回到更新前的版本。"
+
+msgid "Sleep for 20 seconds, then check that everything still works"
+msgstr "睡眠 20 秒，然後檢查一切是否仍然正常"
+
+msgid "Sleep test"
+msgstr "睡眠測試"
+
+msgid ""
+"Sleep works: the computer slept, woke up by itself, and everything still "
+"works."
+msgstr "睡眠功能正常：電腦已睡眠並自行喚醒，一切仍然正常運作。"
+
+msgid "Sleep: the computer didn't come back after the sleep test"
+msgstr "睡眠：睡眠測試後電腦沒有恢復"
+
+msgid "Sleep: the computer didn't sleep and wake up by itself"
+msgstr "睡眠：電腦沒有自行睡眠和喚醒"
+
+msgid "Test now"
+msgstr "立即測試"
+
+msgid "Test sleep"
+msgstr "測試睡眠"
+
+msgid "Testing sleep."
+msgstr "正在測試睡眠。"
+
+msgid "The computer locks up as it wakes"
+msgstr "電腦在喚醒時當機"
+
+msgid "The computer locks up while starting"
+msgstr "電腦在啟動時當機"
+
+msgid ""
+"The computer sleeps for about 20 seconds, then wakes up by itself. The screen goes dark while it sleeps. Then it checks that everything that worked before still works.\n"
+"\n"
+"Save your work first. If it doesn't wake up, or the screen stays black, hold the power button until it turns off, turn it on, and use Undo the last update if this started after an update."
+msgstr ""
+"電腦會睡眠約 20 秒，然後自行喚醒。睡眠期間畫面會變黑。之後它會檢查之前正常的一切是否仍然正常。\n"
+"\n"
+"請先儲存你的工作。如果它沒有喚醒，或畫面一直是黑色，請長按電源按鈕直至關機，再開機，如果問題是在更新後開始，請使用「撤銷上次更新」。"
+
+msgid "The graphics chip didn't start"
+msgstr "顯示晶片沒有啟動"
+
+msgid "The graphics chip stopped answering"
+msgstr "顯示晶片已停止回應"
+
+msgid ""
+"The log says the graphics chip stopped answering, as when the screen goes "
+"black; nothing really breaks. The computer restarts by itself soon after the"
+" login screen shows, twice, and the third start is back on this version."
+msgstr ""
+"記錄指顯示晶片已停止回應，就像畫面變黑時一樣；實際上沒有任何東西壞掉。登入畫面出現後不久，電腦會自行重新啟動兩次，第三次啟動時回到這個版本。"
+
+msgid "The screen can go black"
+msgstr "畫面可能變黑"
+
+msgid ""
+"The screen goes dark for about 20 seconds while the computer sleeps, then it"
+" wakes up by itself. Then it checks that everything came back, for up to a "
+"minute, and a window says how it went. Save your work first."
+msgstr "電腦睡眠期間，畫面會變黑約 20 秒，然後它會自行喚醒。之後它會用最多一分鐘檢查一切是否恢復，並由視窗告知結果。請先儲存你的工作。"
+
+msgid ""
+"The screen goes dark for about 20 seconds, then the computer wakes up by "
+"itself. If something broke, the window says what: click Go back now."
+msgstr "畫面會變黑約 20 秒，然後電腦會自行喚醒。如果有東西壞了，視窗會說明是甚麼：點擊「立即返回」。"
+
+msgid ""
+"To test it any time, open Wheelhouse, Help, Test sleep. If it freezes in "
+"that test, turn it off and on, then use Undo the last update if it started "
+"after an update."
+msgstr ""
+"想隨時測試，請開啟 Wheelhouse、「說明」、「測試睡眠」。如果它在測試中當機，請關機再開機，如果問題是在更新後開始，請使用「撤銷上次更新」。"
+
+msgid "suspend sleep wake resume lid battery"
+msgstr "睡眠 暫停 休眠 喚醒 恢復 上蓋 手提電腦 電池"
+
+msgid "Black screen"
+msgstr "黑色畫面"
+
+msgid ""
+"If that happens, open Wheelhouse, Updates and disk, Undo the last update."
+msgstr "如果發生這種情況，請開啟 Wheelhouse，選「更新與磁碟」，「撤銷上次更新」。"
+
+msgid "Screen errors"
+msgstr "畫面錯誤"
+
+msgid "The connection to the screen failed"
+msgstr "與畫面的連接失敗"
+
+msgid "The desktop couldn't draw on the screen"
+msgstr "桌面無法在畫面上繪圖"
+
+msgid "The graphics chip dropped out"
+msgstr "與顯示晶片失去聯繫"
+
+msgid "The graphics chip's software didn't load"
+msgstr "顯示晶片的軟件沒有載入"
+
+msgid "The log says the screen stopped updating"
+msgstr "記錄指畫面已停止更新"
+
+msgid ""
+"The log says the screen stopped updating; nothing really breaks. Don't log "
+"in: after about 5 minutes the computer restarts by itself. That happens "
+"twice, and the third start is back on this version. If you log in instead, "
+"the version stays and a message shows the error; then open this test again "
+"to remove the test marker. A computer that logs in by itself restarts soon "
+"after the desktop shows, without asking."
+msgstr ""
+"記錄指畫面已停止更新；實際上沒有任何東西壞掉。請不要登入：大約 5 "
+"分鐘後，電腦會自行重新啟動。這會發生兩次，第三次啟動時回到這個版本。如果你改為登入，版本會保留，並有訊息顯示錯誤；之後請再次開啟這項測試，以移除測試標記。自動登入的電腦會在桌面出現後不久重新啟動，不會先詢問。"
+
+msgid "The screen stopped updating"
+msgstr "畫面已停止更新"
+
+msgid ""
+"The update works, but the log has an error about the screen. The message "
+"shows it, and a file in your Documents folder keeps it."
+msgstr "更新運作正常，但記錄中有一項關於畫面的錯誤。訊息會顯示它，你的「文件」資料夾中亦有一個檔案保存它。"
+
+#, python-brace-format
+msgid ""
+"The update works, but the log has screen errors that weren't there before it:\n"
+"{errors}"
+msgstr ""
+"更新運作正常，但記錄中有更新前沒有的畫面錯誤：\n"
+"{errors}"
+
+msgid "The update works, but the log has screen errors."
+msgstr "更新運作正常，但記錄中有畫面錯誤。"
+
+#, python-brace-format
+msgid "This is saved in {name}, in your Documents folder."
+msgstr "這已儲存在 {name}，位於你的「文件」資料夾。"
+
+msgid "Watch for a screen that flickers, freezes or goes black."
+msgstr "留意畫面有否閃爍、凍結或變黑。"
+
+msgid "When a message says there are screen errors"
+msgstr "當訊息指有畫面錯誤時"
+
+msgid ""
+"Your computer kept the update, because you could log in. Watch for a screen "
+"that flickers, freezes or goes black. If that happens, now or later, you can"
+" go back to the version before: open Wheelhouse, Updates and disk, Undo the "
+"last update."
+msgstr ""
+"因為你能夠登入，電腦保留了這次更新。留意畫面有否閃爍、凍結或變黑。如果發生這種情況，不論現在或以後，你都可以回到之前的版本：開啟 "
+"Wheelhouse，選「更新與磁碟」，「撤銷上次更新」。"
+
+#. Translators: a change in an update, listed under What is new
+msgid "Undo updates that break sleep or black out the screen"
+msgstr "撤銷令睡眠出問題或令畫面變黑的更新"

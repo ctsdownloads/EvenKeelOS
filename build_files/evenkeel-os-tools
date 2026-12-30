@@ -9,13 +9,17 @@
   evenkeel-os-tools bios            restart into the BIOS settings
   evenkeel-os-tools updates         turn automatic updates on or off
   evenkeel-os-tools undo-update     go back to the system version from before the last update
+  evenkeel-os-tools test-sleep      sleep for 20 seconds, then check that everything still works
   evenkeel-os-tools problem-details save the computer's recent error messages to a file, for your helper
   evenkeel-os-tools layout          switch between the standard and the Windows-style desktop layout
   evenkeel-os-tools vpn             get a VPN app (Mullvad, Proton, IVPN or NordVPN) that keeps updating
   evenkeel-os-tools test-rollback   check that the computer goes back by itself when a new version won't start, and
                                     puts back deleted settings
   evenkeel-os-tools rolled-back --at-login   say once that the computer went back or put back settings by itself
-  evenkeel-os-tools restart-question KIND first|last   ask before an automatic restart (the startup check runs it)
+  evenkeel-os-tools restart-question KIND first|last   ask before an automatic restart (the startup check)
+  evenkeel-os-tools sleep-offer update|sleep   offer the sleep test after an update (the startup check runs it)
+  evenkeel-os-tools sleep-broken NAMES…       ask whether to go back after a sleep test found these broken
+  evenkeel-os-tools sleep-told fine|same|stays|restart  say how the sleep test ended
   evenkeel-os-tools updates-stuck   say no automatic update has worked for 3 days (after an automatic update fails)
   evenkeel-os-tools boot-space      whether the partition with the kernels has room for the next update
   evenkeel-os-tools test-messages   see a warning (full firmware storage, startup partition, disk unlock) as it shows
@@ -57,7 +61,8 @@ def get_vpn():
 TOOLS = [(key, *jobs.JOBS[key], fn) for key, fn in (
     ("firmware", firmware.firmware), ("disk-unlock", disk.disk_unlock), ("free-space", disk.free_space),
     ("bios", disk.bios),
-    ("updates", updates.updates), ("undo-update", updates.undo_update), ("problem-details", problems.problem_details),
+    ("updates", updates.updates), ("undo-update", updates.undo_update), ("test-sleep", updates.test_sleep),
+    ("problem-details", problems.problem_details),
     ("setup", setup.setup_checklist), ("layout", setup.layout), ("vpn", get_vpn),
     ("test-rollback", rollback_tests.test_rollback),
     ("test-messages", rollback_tests.test_messages))]
@@ -108,12 +113,15 @@ def run_command(args):
     started_by_the_system = {("setup", "--first-login"): setup.setup_checklist_at_first_login,
                              ("guide", "--first-login"): guide_at_login, ("updates-stuck",): notes.updates_stuck,
                              ("rolled-back", "--at-login"): lambda: max(notes.rolled_back_note(), notes.settings_note(),
+                                                                         notes.screen_note(),
                                                                          disk.unlock_note())}
     if tuple(args) in started_by_the_system:
         return started_by_the_system[tuple(args)]()
     match args:
         case ["restart-question", kind, ("first" | "last") as start]:
             return notes.restart_question(kind, start)
+        case [("sleep-offer" | "sleep-broken" | "sleep-told") as window, _what, *_more]:
+            return notes.sleep_window(window, args[1:])
         case [tool]:
             for key, name, _about, fn in TOOLS + UNLISTED_TOOLS:
                 if tool == key:

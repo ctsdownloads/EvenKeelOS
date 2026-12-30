@@ -176,6 +176,8 @@ def tool_list():
         Tool("help", N_("When something goes wrong"), N_("Undo the last update"),
              N_("If it started after an update, go back to the version from before it"), "edit-undo-symbolic",
              t + ["undo-update"], "evenkeel-os-tools undo-update", UNDO_WORDS),
+        Tool("help", N_("When something goes wrong"), *jobs.JOBS["test-sleep"], "weather-clear-night-symbolic",
+             t + ["test-sleep"], "evenkeel-os-tools test-sleep", N_("suspend sleep wake resume lid battery")),
         Tool("safety", N_("Advanced"), *jobs.JOBS["test-rollback"], "view-refresh-symbolic",
              t + ["test-rollback"], "evenkeel-os-tools test-rollback", N_("greenboot repair settings"), look="small"),
         Tool("safety", N_("Advanced"), *jobs.JOBS["test-messages"], "dialog-warning-symbolic",

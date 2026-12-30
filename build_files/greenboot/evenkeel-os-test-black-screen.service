@@ -1,0 +1,12 @@
+[Unit]
+Description=Test automatic rollback: log that the screen stopped updating
+ConditionKernelCommandLine=evenkeel_os.test_rollback=black-screen
+Before=display-manager.service gdm.service
+
+[Service]
+Type=oneshot
+# The line the kernel logs when the screen stops updating; nothing really breaks.
+ExecStart=/usr/bin/bash -c 'echo "<3>[drm] *ERROR* flip_done timed out" > /dev/kmsg'
+
+[Install]
+WantedBy=multi-user.target

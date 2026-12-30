@@ -1,0 +1,8 @@
+[Unit]
+Description=Offer the sleep test after an update
+# Started by 94-evenkeel-os-sleep-offer.sh; it waits until the start counts as good.
+After=greenboot-healthcheck.service
+
+[Service]
+Type=exec
+ExecStart=/usr/libexec/evenkeel-os-health sleep-offer
